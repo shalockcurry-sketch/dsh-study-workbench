@@ -1,4 +1,0 @@
-✗ Python workbench/05-工具/详解.py —                                                                                            ^^^ SyntaxError: f-string expression part cannot include a backslash
-
-44 ✓ / 0 ! / 1 ✗
-EXIT=1
