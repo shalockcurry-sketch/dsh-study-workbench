@@ -74,6 +74,8 @@ FORMULA_RE = re.compile(
     re.S,
 )
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
+BULLET_RE = re.compile(r"^\s*[-*+]\s+")
+ORDERED_RE = re.compile(r"^\s*\d+[.、)]\s+")
 CJK_RE = re.compile(r"[\u3400-\u9fff]")
 
 
@@ -985,10 +987,10 @@ def render_prose(text: str) -> str:
             out.append(render_table(lines))
             continue
         if all(re.match(r"^\s*[-*+]\s+", line) for line in lines):
-            out.append("<ul>" + "".join(f"<li>{inline_md(re.sub(r'^\s*[-*+]\s+', '', line))}</li>" for line in lines) + "</ul>")
+            out.append("<ul>" + "".join(f"<li>{inline_md(BULLET_RE.sub('', line))}</li>" for line in lines) + "</ul>")
             continue
         if all(re.match(r"^\s*\d+[.、)]\s+", line) for line in lines):
-            out.append("<ol>" + "".join(f"<li>{inline_md(re.sub(r'^\s*\d+[.、)]\s+', '', line))}</li>" for line in lines) + "</ol>")
+            out.append("<ol>" + "".join(f"<li>{inline_md(ORDERED_RE.sub('', line))}</li>" for line in lines) + "</ol>")
             continue
         if all(line.strip().startswith(">") for line in lines):
             inner = "<br>".join(inline_md(re.sub(r"^\s*>\s?", "", line)) for line in lines)
