@@ -1,0 +1,30 @@
+# ============================================================================
+# dsh-control-workbench —— DSH bundle patch（插件唯一登记入口）
+# ============================================================================
+# 本插件通过 profile package.json 的 dependencies + dsh.profile.bundles 登记
+# （安装：node scripts/install.mjs，或 dsh plugin --profile desktop add link:<插件目录>）。
+# DSH 启动时应用本文件：向根 bundle 插入一行插件声明（含 15 个功能开关默认值）。
+# 开关由 05-工具\toggle_workbench.mjs 维护（改 config / disabled 就改本文件），
+# 也可在 DSH 设置页直接拨动（volatile 配置，以设置页/最近一次改动为准）。
+# ============================================================================
+
+- insert:
+    - id: control-workbench
+      name: dsh-control-workbench
+      config:
+        coach: true
+        theory: true
+        tutor: true
+        simlab: true
+        model: true
+        measurement: true
+        kaoyan: true
+        research: true
+        web: true
+        schedule: true
+        ask: true
+        todo: true
+        cockpit: true
+        quiz: true
+        mindmap: true
+

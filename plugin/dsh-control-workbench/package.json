@@ -1,0 +1,61 @@
+{
+  "name": "dsh-control-workbench",
+  "version": "0.21.1",
+  "description": "把自动控制原理、测控基础与考研复习整合成一个 DSH 工作台插件：五个右侧栏面板、15 个功能开关、本地台账与 AI 家教入口。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "control-theory",
+    "study-workbench",
+    "kaoyan",
+    "blender",
+    "3d-modeling"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.2-rc.3"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "react": "^18.2.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shalockcurry-sketch/dsh-control-study-workbench.git",
+    "directory": "plugin/dsh-control-workbench"
+  },
+  "bugs": {
+    "url": "https://github.com/shalockcurry-sketch/dsh-control-study-workbench/issues"
+  },
+  "homepage": "https://github.com/shalockcurry-sketch/dsh-control-study-workbench#readme",
+  "license": "MIT"
+}
