@@ -1,0 +1,32 @@
+name: patch-python311
+
+on:
+  push:
+    paths:
+      - .github/workflows/patch-python311.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply Python 3.11 compatibility fix
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 5 --retry-delay 5 -o /tmp/detail.py "https://aka.doubaocdn.com/s/9FbzvKGQUb"
+          cp /tmp/detail.py "workbench/05-工具/详解.py"
+          git config user.name "dsh-patch"
+          git config user.email "dsh-patch@users.noreply.github.com"
+          git add "workbench/05-工具/详解.py"
+          if git diff --cached --quiet; then
+            echo "No change"
+            exit 0
+          fi
+          git commit -m "fix: keep 详解.py compatible with Python 3.11"
+          git push origin HEAD:main
