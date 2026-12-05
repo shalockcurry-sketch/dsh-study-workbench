@@ -26,8 +26,8 @@ node scripts/check.mjs
 ## 开发环境
 
 ```powershell
-git clone https://github.com/shalockcurry-sketch/dsh-control-study-workbench.git
-cd dsh-control-study-workbench
+git clone https://github.com/shalockcurry-sketch/dsh-study-workbench.git
+cd dsh-study-workbench
 node --version    # >= 18
 python --version  # >= 3.10
 node scripts/check.mjs

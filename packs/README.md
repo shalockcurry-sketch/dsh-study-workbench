@@ -8,7 +8,7 @@
 |---|---|---|
 | `control` | 自动化/测控→控制考研 | `node scripts/install.mjs --pack control` |
 
-`control` 包内还保留旧版控制教练预设（`preset/control-study-workbench`），它按旧开关名和 7 个控制技能写的；新安装默认用通用预设，若手动切到旧预设，请按包内说明使用。
+`control` 包内还保留一个专用预设（`preset/control-study-workbench`）：它调的是本包自带的 7 个控制技能（`control-*`、`auto-control-theory`、`measurement-signal-foundation`），开关名与环境变量已对齐 v1.0.0（`pack` 取代旧的 `measurement`，`STUDY_WORKBENCH_ROOT` 取代旧的 `CONTROL_WORKBENCH_ROOT`）。新安装默认用通用预设，想要控制专用的每日闭环时再切到它。
 
 ## 包目录约定
 

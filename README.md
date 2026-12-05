@@ -86,7 +86,7 @@ v1.0 做了四层拆分：
 ## 目录结构
 
 ```text
-dsh-control-study-workbench/
+dsh-study-workbench/
 ├─ plugin/dsh-control-workbench/   # DSH 插件（包名保留兼容）
 │  ├─ lib/index.js                 # 服务端：台账/资源/配置/路由
 │  ├─ lib/client.js                # 客户端：五个面板与设置页
@@ -122,8 +122,8 @@ dsh-control-study-workbench/
 ### 一键安装（通用模板）
 
 ```powershell
-git clone https://github.com/shalockcurry-sketch/dsh-control-study-workbench.git
-cd dsh-control-study-workbench
+git clone https://github.com/shalockcurry-sketch/dsh-study-workbench.git
+cd dsh-study-workbench
 node scripts/install.mjs
 ```
 

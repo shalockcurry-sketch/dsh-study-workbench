@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 — 收尾对齐
+
+- 仓库改名为 `dsh-study-workbench`（旧地址由 GitHub 自动跳转），README、英文 README、安装/贡献文档与 `package.json` 的 clone、homepage、issues 链接同步更新。
+- `packs/control` 的专用预设对齐 v1.0.0 约定：`measurement` → `pack`、`CONTROL_WORKBENCH_ROOT` → `STUDY_WORKBENCH_ROOT`（旧名仍兼容）、右侧栏「控制学习」→「学习」、插件版本号改为 1.0.0；`preset.yml` 说明同步。
+- 控制包工作台脚本 `toggle_workbench.mjs` / `workspace_auto.mjs` / `插件开关.yaml` 的开关 id 与状态文件 `format` 统一为通用版（`pack`、`study-workbench-switches`、`cockpit` 标签「看板数据与诊断」），避免插件读不到开关。
+- `packs/README.md` 说明控制包预设与通用插件的关系。
+
 ## 1.0.0 — 通用学习工作台
 
 - 产品层从“测控 → 控制考研专用”改为“通用核心 + 可替换专业包”；科目、错题本、知识地图、导图目录、题库和考试阶段全部由 `05-工具/工作台配置.json` 驱动。

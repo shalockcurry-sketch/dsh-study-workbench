@@ -2,7 +2,7 @@
 
 控制学习工作台的 DSH 插件。它把「测控 → 控制考研」的学习流程收进 DSH 右侧栏，并提供设置页里的 15 个功能开关。
 
-> 这是 `dsh-control-study-workbench` 仓库的一部分。完整安装、截图与工作流见[仓库根 README](https://github.com/shalockcurry-sketch/dsh-control-study-workbench)。
+> 这是 `dsh-study-workbench` 仓库的一部分。完整安装、截图与工作流见[仓库根 README](https://github.com/shalockcurry-sketch/dsh-study-workbench)。
 
 ## 功能
 

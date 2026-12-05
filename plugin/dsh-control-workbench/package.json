@@ -1,6 +1,6 @@
 {
   "name": "dsh-control-workbench",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "DSH 学习工作台通用版（包名保留以兼容旧安装）：任意专业可用的右侧栏学习面板、每日闭环、间隔复习、错题队列、笔记、网课与 AI 家教入口；专业内容以 packs 形式替换。",
   "keywords": [
     "dsh",
@@ -54,12 +54,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/shalockcurry-sketch/dsh-control-study-workbench.git",
+    "url": "git+https://github.com/shalockcurry-sketch/dsh-study-workbench.git",
     "directory": "plugin/dsh-control-workbench"
   },
   "bugs": {
-    "url": "https://github.com/shalockcurry-sketch/dsh-control-study-workbench/issues"
+    "url": "https://github.com/shalockcurry-sketch/dsh-study-workbench/issues"
   },
-  "homepage": "https://github.com/shalockcurry-sketch/dsh-control-study-workbench#readme",
+  "homepage": "https://github.com/shalockcurry-sketch/dsh-study-workbench#readme",
   "license": "MIT"
 }

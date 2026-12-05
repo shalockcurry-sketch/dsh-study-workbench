@@ -43,8 +43,8 @@ The plugin package name `dsh-control-workbench` and the `/api/control-workbench/
 Requirements: Windows 10/11, DSH Desktop `>= 0.2.2-rc.3` launched at least once, Python 3.10+, Node.js 18+.
 
 ```powershell
-git clone https://github.com/shalockcurry-sketch/dsh-control-study-workbench.git
-cd dsh-control-study-workbench
+git clone https://github.com/shalockcurry-sketch/dsh-study-workbench.git
+cd dsh-study-workbench
 
 # Generic workspace
 node scripts/install.mjs

@@ -55,14 +55,14 @@ const FEATURES = {
   tutor:       { label: '追问讲解与诊断补强', type: 'skill',    folder: 'control-socratic-tutor' },
   simlab:      { label: '仿真实验',           type: 'skill',    folder: 'control-sim-lab' },
   model:       { label: '三维建模',           type: 'skill',    folder: 'blender-modeling' },
-  measurement: { label: '测控基础',           type: 'skill',    folder: 'measurement-signal-foundation' },
+  pack:        { label: '测控基础（专业包技能）', type: 'skill',    folder: 'measurement-signal-foundation' },
   kaoyan:      { label: '考研规划与择校',     type: 'skill',    folder: 'control-kaoyan-roadmap' },
   research:    { label: '科研入门',           type: 'skill',    folder: 'control-research-entry' },
   web:         { label: '联网检索',           type: 'behavior' },
   schedule:    { label: '定时提醒',           type: 'behavior' },
   ask:         { label: '主动提问与追问',     type: 'behavior' },
   todo:        { label: '任务清单',           type: 'behavior' },
-  cockpit:     { label: '驾驶舱与诊断脚本',   type: 'behavior' },
+  cockpit:     { label: '看板数据与诊断',     type: 'behavior' },
   quiz:        { label: '抽测自测',           type: 'behavior' },
   mindmap:     { label: '思维导图',           type: 'behavior' },
 }
@@ -108,10 +108,10 @@ function moveSkill(id, on) {
 
 function writeStateFile(state) {
   const lines = [
-    '# 控制学习工作台 · 功能开关状态',
+    '# 学习工作台 · 功能开关状态',
     '# 由插件 dsh-control-workbench（DSH 启动时同步）与 05-工具\\toggle_workbench.mjs（手动切换时）共同维护。',
     '# 人设规则：先读本文件；off 的功能不使用其技能/工具/脚本；技能开关改动后重启 DSH 生效。',
-    'format: control-workbench-switches',
+    'format: study-workbench-switches',
     'version: 1',
     `updated_at: ${new Date().toISOString()}`,
     `workbench_root: ${path.dirname(HERE)}`,

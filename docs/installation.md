@@ -13,8 +13,8 @@
 ## 2. 一键安装
 
 ```powershell
-git clone https://github.com/shalockcurry-sketch/dsh-control-study-workbench.git
-cd dsh-control-study-workbench
+git clone https://github.com/shalockcurry-sketch/dsh-study-workbench.git
+cd dsh-study-workbench
 node scripts/install.mjs
 ```
 
