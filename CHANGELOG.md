@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.0 — 通用学习工作台
+
+- 产品层从“测控 → 控制考研专用”改为“通用核心 + 可替换专业包”；科目、错题本、知识地图、导图目录、题库和考试阶段全部由 `05-工具/工作台配置.json` 驱动。
+- 通用模板改为 `01-专业课` / `03-基础课`，控制内容整体下沉到 `packs/control/`，保留为可安装的示例包。
+- 插件新增 `readWorkbenchConfig()`、`primarySubject()`、`wrongBookId()`、`explainSourceFiles()`；资源发现不再写死自动控制原理目录。
+- 8 个技能开关改为通用路由：`study-coach`、`concept-tutor`、`socratic-tutor`、`sim-lab`、`blender-modeling`、`major-pack-builder`、`exam-roadmap`、`research-entry`；`measurement` 开关改为 `pack`。
+- 新增 7 个通用技能、通用「学习工作台教练」预设，以及 `scripts/new-major.mjs` 专业包脚手架。
+- 安装器支持 `--pack <id>`、`--list-packs`、`--root`、`--skip-workbench`、`--force-workbench` 等参数；默认安装通用模板，控制包单独安装。
+- 兼容旧安装：插件包名 `dsh-control-workbench`、插件 id `control-workbench`、API 前缀 `/api/control-workbench/*` 和旧环境变量/指针文件继续保留。
+- 通用模板移除控制专用驾驶舱、题库、导图生成物和悬浮看板文案；悬浮看板改为通用「学习看板」，无考试日期时显示「未设置」。
+- README、英文 README、架构/安装/面板/流程/隐私/截图文档与横幅全部改为通用语境。
+
 ## 0.21.1 — 首个公开版本
 
 - 打包插件、教练预设、7 个学习技能与工作台模板；

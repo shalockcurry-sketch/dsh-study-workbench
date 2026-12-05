@@ -2,7 +2,7 @@
 //
 // 语义：
 //   · 会话工作区在 $env:STUDY_WORKBENCH_ROOT之下 → 学习工作区：15 项自动启用（尊重全局关掉的项），人设主动使用；
-//   · 其他工作区 → 默认 15 项全关，只当普通助教，不读工作台文件、不引用导图/驾驶舱/题库；
+//   · 其他工作区 → 默认 15 项全关，只当普通助教，不读工作台文件、不引用导图/看板/题库；
 //   · 用户在本会话里显式说「本会话关掉/打开 X」→ 记为 manual 覆盖，跨自动检测保留。
 //
 // 用法（在会话工作区里执行，脚本自己取当前目录）：
@@ -49,7 +49,7 @@ const FEATURES = {
   schedule: { label: '定时提醒', type: 'behavior' },
   ask: { label: '主动提问与追问', type: 'behavior' },
   todo: { label: '任务清单', type: 'behavior' },
-  cockpit: { label: '驾驶舱与诊断脚本', type: 'behavior' },
+  cockpit: { label: '看板数据与诊断', type: 'behavior' },
   quiz: { label: '抽测自测', type: 'behavior' },
   mindmap: { label: '思维导图', type: 'behavior' },
 }

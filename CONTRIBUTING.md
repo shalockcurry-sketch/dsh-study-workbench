@@ -33,10 +33,10 @@ python --version  # >= 3.10
 node scripts/check.mjs
 ```
 
-工作台脚本的默认根目录是仓库内 `workbench/`，也可以用 `CONTROL_WORKBENCH_ROOT` 指向别处：
+工作台脚本的默认根目录是仓库内 `workbench/`，也可以用 `STUDY_WORKBENCH_ROOT` 指向别处（旧版 `CONTROL_WORKBENCH_ROOT` 仍兼容）：
 
 ```powershell
-$env:CONTROL_WORKBENCH_ROOT = (Resolve-Path .\workbench).Path
+$env:STUDY_WORKBENCH_ROOT = (Resolve-Path .\workbench).Path
 python .\workbench\05-工具\看板数据.py --out .\workbench\05-工具\看板数据.json --date 2027-10-15
 ```
 
@@ -51,7 +51,7 @@ python .\workbench\05-工具\看板数据.py --out .\workbench\05-工具\看板�
 ## 修改插件
 
 1. 先读 `plugin/dsh-control-workbench/lib/index.js` 顶部的路径解析与路由常量；
-2. 不要在源码里写死个人绝对路径，使用 `CONTROL_WORKBENCH_ROOT`、`DSH_HOME` 或相对路径；
+2. 不要在源码里写死个人绝对路径，使用 `STUDY_WORKBENCH_ROOT`（旧 `CONTROL_WORKBENCH_ROOT` 兼容）、`DSH_HOME` 或相对路径；
 3. 客户端改动尽量保持零新增运行时依赖，React 由 DSH 注入；
 4. 改完运行：
 
@@ -65,8 +65,8 @@ node scripts/check.mjs
 ## 修改技能
 
 - 一个技能只做一件事，触发条件写清楚；
-- 工作台路径统一用 `$env:CONTROL_WORKBENCH_ROOT`；
-- 不编造论文、DOI、招生人数或分数线；不确定的信息写“以目标校当年招生目录为准”；
+- 工作台路径统一用 `$env:STUDY_WORKBENCH_ROOT`（旧版 `CONTROL_WORKBENCH_ROOT` 仍可用）；
+- 不编造论文、DOI、招生人数或分数线；不确定的信息写“以官方当年通知为准”；
 - 不在技能里要求覆盖用户笔记；新增内容写新文件或追加带日期的小节；
 - 改完检查技能目录能被复制到 `$DSH_HOME/skills` 并被 DSH 识别。
 

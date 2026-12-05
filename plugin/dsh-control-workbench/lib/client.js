@@ -27,7 +27,7 @@ window.__ModuleLoader__.load({
       { id: "schedule", kind: "行为", label: "定时提醒", hint: "off 时人设不创建定时任务" },
       { id: "ask", kind: "行为", label: "主动提问与追问", hint: "off 时不用 ask_user，改为正文轻提问" },
       { id: "todo", kind: "行为", label: "任务清单", hint: "off 时不用 todo_write" },
-      { id: "cockpit", kind: "行为", label: "驾驶舱与诊断脚本", hint: "off 时不引用驾驶舱 / 诊断.py / 学习档案" },
+      { id: "cockpit", kind: "行为", label: "看板数据与诊断", hint: "off 时不引用看板数据 / 诊断脚本 / 学习档案" },
       { id: "quiz", kind: "行为", label: "抽测自测", hint: "off 时不主动抽题考问" },
       { id: "mindmap", kind: "行为", label: "思维导图", hint: "off 时不引用 / 不重建导图" },
     ];
@@ -6317,11 +6317,11 @@ window.__ModuleLoader__.load({
               label: "刷新",
               node: h("button", { className: "cwb-rl-tool-btn", type: "button", onClick: () => { void load(); } }, "↻ 刷新"),
             },
-            {
+            ...(docs.some((item) => item.id === "cockpit") ? [{
               id: "cockpit",
-              label: "驾驶舱",
+              label: "学习驾驶舱",
               node: h("a", { className: "cwb-rl-tool-btn", href: resourceUrl("05-工具/学习驾驶舱.html"), target: "_blank", rel: "noopener noreferrer" }, "驾驶舱 ↗"),
-            },
+            }] : []),
             {
               id: "formulas",
               label: "公式卡计数",
@@ -8899,7 +8899,7 @@ window.__ModuleLoader__.load({
           },
             `第 ${phase.day || 0}/${phase.total || 0} 天 · ${phase.pct || 0}%`,
             phase.next ? ` · 下一阶段 ${phase.next.in_days} 天后` : "",
-            dash.exam ? ` · 距初试 ${dash.exam.days} 天` : "",
+            dash.exam ? ` · 距考试 ${dash.exam.days} 天` : "",
             dash.review ? ` · 到期复习 ${dash.review.due || 0}` : "",
             dash.wrong ? ` · 到期错题 ${dash.wrong.due || 0}` : "",
           ),
@@ -9656,7 +9656,7 @@ window.__ModuleLoader__.load({
                 h("b", null, examDays === null ? "—" : examDays),
                 h("span", null, "DAYS"),
               ),
-              h("div", { className: "cwb-imm-exam-date" }, `${exam.date || "未设置日期"} · 初试`),
+              h("div", { className: "cwb-imm-exam-date" }, `${exam.date || "未设置日期"} · 考试`),
             ),
             h("section", { className: "cwb-imm-card cwb-imm-next" },
               h("div", { className: "cwb-imm-card-label" }, "NEXT UP"),
@@ -10143,7 +10143,7 @@ window.__ModuleLoader__.load({
               layoutActions(layout),
               h("button", {
                 className: "cwb-btn cwb-btn-immersive", type: "button", onClick: enterImmersive,
-                title: "全屏时钟、初试倒计时与专注计时",
+                title: "全屏时钟、考试倒计时与专注计时",
               }, "⛶ 沉浸学习"),
               h("button", { className: "cwb-btn", onClick: () => { void load(true); }, disabled: refreshing, title: "重跑 看板数据.py 并刷新" },
                 refreshing ? "刷新中…" : "刷新"),
@@ -10191,7 +10191,7 @@ window.__ModuleLoader__.load({
               ),
               h("div", { className: "cwb-hero-exam" },
                 h("b", null, String((d.exam || {}).days ?? "—")),
-                h("span", null, `距初试 · 基准 ${(d.exam || {}).date || "未设置"}`),
+                h("span", null, `距考试 · 基准 ${(d.exam || {}).date || "未设置"}`),
               ),
             ),
           ),
@@ -10284,7 +10284,7 @@ window.__ModuleLoader__.load({
           h("div", { className: "cwb-resource-banner", "data-layout-id": "resource", "data-layout-label": "学习资源入口" },
             h("div", { className: "cwb-resource-banner-copy" },
               h("b", null, "学习资源"),
-              h("span", null, "思维导图 · 仿真图 · 题库 · 计算题 · 公式卡 · 驾驶舱"),
+              h("span", null, "思维导图 · 仿真图 · 题库 · 计算题 · 公式卡"),
             ),
             h("button", {
               className: "cwb-btn", type: "button",
@@ -10675,7 +10675,7 @@ window.__ModuleLoader__.load({
             id: "resources",
             order: 22,
             title: () => "学习资源",
-            description: () => "思维导图、仿真图、题库、计算题、公式卡与驾驶舱",
+            description: () => "思维导图、仿真图、题库、计算题与公式卡",
             icon: ResourceIcon,
           }],
         }), "control-workbench: resources tab type");

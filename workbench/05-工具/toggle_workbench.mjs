@@ -62,7 +62,7 @@ const FEATURES = {
   schedule:    { label: '定时提醒',           type: 'behavior' },
   ask:         { label: '主动提问与追问',     type: 'behavior' },
   todo:        { label: '任务清单',           type: 'behavior' },
-  cockpit:     { label: '驾驶舱与诊断脚本',   type: 'behavior' },
+  cockpit:     { label: '看板数据与诊断',     type: 'behavior' },
   quiz:        { label: '抽测自测',           type: 'behavior' },
   mindmap:     { label: '思维导图',           type: 'behavior' },
 }

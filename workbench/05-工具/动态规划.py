@@ -229,7 +229,7 @@ def build_actions(gap: bool, focus_chapters: list[dict], review: dict) -> list[d
         return [
             {
                 "title": "建基线（30 min）",
-                "body": f"打开 `05-工具\\学习驾驶舱.html`（如果当前专业包提供），把已学章节在 `{SUBJECT_DIR}\\知识地图.md` 标成「学过 / 能讲」；没有驾驶舱就直接改 Markdown。",
+                "body": f"打开 `{SUBJECT_DIR}\\知识地图.md`，把已学章节标成「学过 / 能讲」；如果还没有知识地图，就先按教材目录建一份。",
                 "accept": "`学习档案.json` 存在；知识地图不再全是「未学」，或你能明确说出“这周确实还没开始”。",
                 "hours": 0.5,
             },

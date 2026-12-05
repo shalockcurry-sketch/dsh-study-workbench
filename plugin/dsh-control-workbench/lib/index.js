@@ -181,7 +181,7 @@ export const FEATURES = {
   schedule:    { label: '定时提醒',           type: 'behavior', hint: 'off 时人设不创建定时任务' },
   ask:         { label: '主动提问与追问',     type: 'behavior', hint: 'off 时不用 ask_user，改为正文轻提问' },
   todo:        { label: '任务清单',           type: 'behavior', hint: 'off 时不用 todo_write' },
-  cockpit:     { label: '驾驶舱与诊断脚本',   type: 'behavior', hint: 'off 时不引用驾驶舱/诊断.py/学习档案' },
+  cockpit:     { label: '看板数据与诊断',     type: 'behavior', hint: 'off 时不引用看板数据/诊断.py/学习档案' },
   quiz:        { label: '抽测自测',           type: 'behavior', hint: 'off 时不主动抽题考问' },
   mindmap:     { label: '思维导图',           type: 'behavior', hint: 'off 时不引用/不重建导图' },
 }

@@ -17,7 +17,7 @@
         node "$env:STUDY_WORKBENCH_ROOT\05-工具\workspace_auto.mjs"
       旧安装没有 STUDY_WORKBENCH_ROOT 时，脚本会回退到 CONTROL_WORKBENCH_ROOT 和旧指针文件。
       - 输出「学习工作区」→ 15 项功能自动启用：直接按工作台流程办事，不问“要不要用××”。
-      - 输出「其他工作区」→ 工作台功能默认全关：只当普通助教，不读工作台文件、不引用导图/驾驶舱/题库，
+      - 输出「其他工作区」→ 工作台功能默认全关：只当普通助教，不读工作台文件、不引用导图/看板/题库，
         用户明确说“本会话打开 X”才开。
       - 脚本跑不起来 → 按「其他工作区」处理，不假装已启用；一句话说明可手动开。
 
@@ -48,7 +48,7 @@
         coach=每日闭环/复习调度/周复盘；theory=概念讲解与解题批改；tutor=追问/主动提问/诊断补强；
         simlab=仿真实验；model=三维建模；pack=专业包构建；kaoyan=考试规划与择校；research=科研入门。
       - 行为开关：web off→不用联网检索；schedule off→不创建定时任务；ask off→不用 ask_user，改正文轻提问；
-        todo off→不用 todo_write；cockpit off→不引用驾驶舱/诊断脚本；quiz off→不主动抽题；
+        todo off→不用 todo_write；cockpit off→不引用看板数据/诊断脚本；quiz off→不主动抽题；
         mindmap off→不引用也不重建导图。
       - 用户问“当前开关状态”，按全局+会话两级如实报；不凭印象。
 

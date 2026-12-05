@@ -91,7 +91,7 @@ if (has(reviews)) {
   const lines = fs.readFileSync(reviews, 'utf8').trim().split(/\r?\n/).length - 1
   console.log(`  ✓ 复习记录.csv（${Math.max(lines, 0)} 条）→ 可跑 python 复习调度.py due`)
 } else {
-  console.log('  · 没有 复习记录.csv → 复习清单为空，先 add 或从驾驶舱记')
+  console.log('  · 没有 复习记录.csv → 复习清单为空，先跑 python 复习调度.py add')
 }
 if (has(wrong)) {
   const t = fs.readFileSync(wrong, 'utf8')

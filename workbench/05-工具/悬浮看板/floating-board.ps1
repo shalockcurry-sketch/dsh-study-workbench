@@ -1,5 +1,5 @@
 ﻿<#
-  DSH · 控制学习 桌面悬浮看板 1.0
+  DSH · 学习看板 桌面悬浮看板 1.0
   ------------------------------------------------
   无边框 / 始终置顶 / 可拖动 / 可折叠 / 三套主题
   数据来自 ..\看板数据.json（由 ..\看板数据.py 生成）
@@ -71,7 +71,6 @@ $script:Workbench    = Split-Path -Parent $script:ToolDir
 $script:DataScript   = Join-Path $script:ToolDir '看板数据.py'
 $script:DataPath     = Join-Path $script:ToolDir '看板数据.json'
 $script:CheckinScript= Join-Path $script:ToolDir '打卡.py'
-$script:CockpitPath  = Join-Path $script:ToolDir '学习驾驶舱.html'
 $script:ConfigPath   = Join-Path $PSScriptRoot '配置.json'
 $script:Closing      = $false
 $script:Ready        = $false
@@ -279,7 +278,7 @@ $xamlText = @'
           <Grid x:Name="DragHeader" Grid.Row="0" Height="24" Background="Transparent">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
               <Ellipse Width="8" Height="8" Fill="{DynamicResource Accent}"/>
-              <TextBlock Text="DSH · 控制学习" Margin="8,0,0,0" FontSize="11.5"
+              <TextBlock Text="DSH · 学习" Margin="8,0,0,0" FontSize="11.5"
                          FontWeight="SemiBold" Foreground="{DynamicResource Ink}"
                          VerticalAlignment="Center"/>
             </StackPanel>
@@ -298,7 +297,7 @@ $xamlText = @'
               <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel>
-              <TextBlock Text="距初试" FontSize="10" Foreground="{DynamicResource Muted}"/>
+              <TextBlock Text="距考试" FontSize="10" Foreground="{DynamicResource Muted}"/>
               <StackPanel Orientation="Horizontal" Margin="0,1,0,0">
                 <TextBlock x:Name="ExamDays" Text="—" FontSize="44" FontWeight="Bold"
                            FontFamily="Segoe UI Variable Display, Microsoft YaHei UI"
@@ -306,7 +305,7 @@ $xamlText = @'
                 <TextBlock Text="天" FontSize="12" Foreground="{DynamicResource Muted}"
                            VerticalAlignment="Bottom" Margin="5,0,0,9"/>
               </StackPanel>
-              <TextBlock x:Name="ExamDate" Text="2028-12-23" FontSize="9.5"
+              <TextBlock x:Name="ExamDate" Text="未设置考试日期" FontSize="9.5"
                          Foreground="{DynamicResource Faint}" Margin="1,1,0,0"/>
             </StackPanel>
             <StackPanel Grid.Column="1" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="0,0,0,7">
@@ -460,7 +459,7 @@ $xamlText = @'
             </Grid.ColumnDefinitions>
             <Button x:Name="BtnCheckin" Grid.Column="0" Content="＋ 30 min" Style="{StaticResource PrimaryBtn}"
                     Margin="0,0,4,0" ToolTip="记 30 分钟学习到「综合」"/>
-            <Button x:Name="BtnOpen" Grid.Column="1" Content="打开驾驶舱" Style="{StaticResource GhostBtn}"
+            <Button x:Name="BtnOpen" Grid.Column="1" Content="打开工作台" Style="{StaticResource GhostBtn}"
                     Margin="4,0,4,0"/>
             <Button x:Name="BtnRefresh" Grid.Column="2" Content="刷新" Style="{StaticResource GhostBtn}"
                     Margin="4,0,0,0"/>
@@ -739,16 +738,23 @@ function Update-UI {
     }
 
     # 倒计时
-    $days = [int]$d.exam.days
-    $script:E.ExamDays.Text = [string]$days
-    $script:E.MiniDays.Text = [string]$days
-    $examDateText = [string]$d.exam.date
-    try {
-        $ed = [datetime]::ParseExact($examDateText, 'yyyy-MM-dd', $null)
-        $wk = '日一二三四五六'[[int]$ed.DayOfWeek]
-        $script:E.ExamDate.Text = "$examDateText · 周$wk"
-    } catch {
-        $script:E.ExamDate.Text = $examDateText
+    $exam = $d.exam
+    $examDateText = if ($null -ne $exam) { [string]$exam.date } else { '' }
+    if ($null -eq $exam -or $null -eq $exam.days -or [string]::IsNullOrWhiteSpace($examDateText)) {
+        $script:E.ExamDays.Text = '—'
+        $script:E.MiniDays.Text = '—'
+        $script:E.ExamDate.Text = if ([string]::IsNullOrWhiteSpace($examDateText)) { '未设置考试日期' } else { $examDateText }
+    } else {
+        $days = [int]$exam.days
+        $script:E.ExamDays.Text = [string]$days
+        $script:E.MiniDays.Text = [string]$days
+        try {
+            $ed = [datetime]::ParseExact($examDateText, 'yyyy-MM-dd', $null)
+            $wk = '日一二三四五六'[[int]$ed.DayOfWeek]
+            $script:E.ExamDate.Text = "$examDateText · 周$wk"
+        } catch {
+            $script:E.ExamDate.Text = $examDateText
+        }
     }
 
     # 阶段
@@ -856,11 +862,11 @@ function Start-DataRefresh {
     $script:RefreshTimer.Start()
 }
 
-function Open-Cockpit {
-    if (Test-Path -LiteralPath $script:CockpitPath) {
-        Start-Process -FilePath $script:CockpitPath
+function Open-Workbench {
+    if (Test-Path -LiteralPath $script:Workbench) {
+        Start-Process -FilePath explorer.exe -ArgumentList $script:Workbench
     } else {
-        Show-Toast '找不到 学习驾驶舱.html'
+        Show-Toast '找不到工作台目录'
     }
 }
 
@@ -962,8 +968,8 @@ $script:E.BtnTheme.Add_Click({
     Show-Toast "主题 · $($script:Themes[$idx].Name)"
 })
 $script:E.BtnRefresh.Add_Click({ Start-DataRefresh; Show-Toast '正在刷新…' })
-$script:E.BtnOpen.Add_Click({ Open-Cockpit })
-$script:E.BtnWeak.Add_Click({ Open-Cockpit })
+$script:E.BtnOpen.Add_Click({ Open-Workbench })
+$script:E.BtnWeak.Add_Click({ Open-Workbench })
 $script:E.BtnCheckin.Add_Click({
     if ($script:Closing) { return }
     if (-not $script:PyExe) { Show-Toast '未找到 Python'; return }

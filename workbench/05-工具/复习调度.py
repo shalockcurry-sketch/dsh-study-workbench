@@ -223,7 +223,7 @@ def cmd_grade(topic, g):
 def cmd_due(limit, mode_filter=None):
     rows = load()
     if not rows:
-        print("台账为空。用 add 添加，或从驾驶舱导出学习档案后由人设补录。")
+        print("台账为空。用 add 添加，或按 工作台配置.json 的科目手动补录。")
         return
     if mode_filter:
         rows = [r for r in rows if r["mode"] == mode_filter]

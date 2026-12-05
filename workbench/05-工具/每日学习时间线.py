@@ -714,7 +714,7 @@ function renderStats(){
   const warnings = (p.warnings || []).filter(Boolean);
   $("#progressNote").textContent = warnings.length
     ? `${warnings[0]}；进度卡显示的是当前汇总，时间线仍按笔记日期显示。`
-    : `距初试 ${fmtNum(exam.days)} 天 · 已有 ${fmtNum(checkin.days_total)} 个打卡学习日 · 复习 ${fmtNum(review.total)} 项 / 错题 ${fmtNum(wrong.total)} 道`;
+    : `距考试 ${fmtNum(exam.days)} 天 · 已有 ${fmtNum(checkin.days_total)} 个打卡学习日 · 复习 ${fmtNum(review.total)} 项 / 错题 ${fmtNum(wrong.total)} 道`;
   $("#periodNote").textContent = s.earliest && s.earliest !== "—"
     ? `记录范围：${s.earliest} → ${s.latest} · 笔记 ${fmtNum(s.total)} 篇 · 打卡 ${fmtNum(s.studyDays)} 天`
     : "尚未形成时间线";

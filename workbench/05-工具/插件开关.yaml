@@ -56,7 +56,7 @@ features:
     type: behavior
     on: true
   cockpit:
-    label: 驾驶舱与诊断脚本
+    label: 看板数据与诊断
     type: behavior
     on: true
   quiz:
