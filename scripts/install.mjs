@@ -29,6 +29,28 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const REPO = path.resolve(HERE, '..')
 const args = process.argv.slice(2)
 
+if (args.includes('--help') || args.includes('-h')) {
+  console.log(`学习工作台 · 安装器
+
+用法：node scripts/install.mjs [选项]（不带参数即装通用模板到 ~/study-workbench）
+
+  --pack <id>          安装指定专业包（默认 generic）；--list-packs 查看可用包
+  --list-packs         只列出可用专业包，不做任何安装
+  --root <目录>        工作台根目录（默认 ~/study-workbench；--workbench 同义）
+  --dsh-home <目录>    DSH_HOME（默认 ~/.dsh）
+  --profile <名字>     profile 名（默认 desktop）
+  --skip-workbench     不复制工作台模板
+  --force-workbench    覆盖已有工作台模板
+  --skip-plugin        不登记插件到 profile
+  --skip-skills        不安装技能
+  --skip-preset        不安装预设
+  --force-preset       覆盖已有预设
+
+注意：本安装器会直接改写 DSH_HOME 下的 profile（package.json / cordis.patch.yml）、
+技能目录和预设目录。只想试装时请显式传 --root 和 --dsh-home 到临时目录。`)
+  process.exit(0)
+}
+
 function opt(name, fallback = '') {
   const prefix = `--${name}=`
   const hit = args.find((arg) => arg.startsWith(prefix))

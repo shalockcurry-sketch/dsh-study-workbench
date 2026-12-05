@@ -6,6 +6,7 @@
 - `packs/control` 的专用预设对齐 v1.0.0 约定：`measurement` → `pack`、`CONTROL_WORKBENCH_ROOT` → `STUDY_WORKBENCH_ROOT`（旧名仍兼容）、右侧栏「控制学习」→「学习」、插件版本号改为 1.0.0；`preset.yml` 说明同步。
 - 控制包工作台脚本 `toggle_workbench.mjs` / `workspace_auto.mjs` / `插件开关.yaml` 的开关 id 与状态文件 `format` 统一为通用版（`pack`、`study-workbench-switches`、`cockpit` 标签「看板数据与诊断」），避免插件读不到开关。
 - `packs/README.md` 说明控制包预设与通用插件的关系。
+- `scripts/install.mjs` 支持 `--help` / `-h`：以前传未知参数（例如 `--help`）会直接执行安装，现在只打印用法与「会改写什么」。安装器仍然需要 profile 已存在（`DSH_HOME/profiles/<name>/package.json` 与 `cordis.patch.yml`）。
 
 ## 1.0.0 — 通用学习工作台
 
