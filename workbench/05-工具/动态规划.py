@@ -16,16 +16,24 @@ import argparse
 import importlib.util
 import json
 import os
+import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import 工作台配置 as wbcfg  # noqa: E402
+
+_PRIMARY = wbcfg.primary_subject()
+SUBJECT_DIR = _PRIMARY["dir"]
+SUBJECT_NAME = _PRIMARY["name"]
 DASH = HERE / "看板数据.json"
 PLAN_CONFIG = Path(os.environ.get("STUDY_PLAN_CONFIG", HERE / "规划配置.json"))
 OUT = Path(os.environ.get("STUDY_PLAN_OUT", ROOT / "00-规划" / "动态周计划.md"))
-KNOWLEDGE = ROOT / "01-自动控制原理" / "知识地图.md"
-WRONG_BOOK = ROOT / "01-自动控制原理" / "错题本.md"
+KNOWLEDGE = ROOT / SUBJECT_DIR / "知识地图.md"
+WRONG_BOOK = ROOT / _PRIMARY["wrong_book"]
 
 START_MARK = "<!-- AUTO-PLAN:START -->"
 END_MARK = "<!-- AUTO-PLAN:END -->"
@@ -113,7 +121,7 @@ def plan_context(week_start: date, week_end: date) -> dict:
             rhythm[key] = value
     other_active = [plan for plan in active if str(plan.get("kind") or "") == "other"]
     coursework_reserve = max(0.0, float(rhythm.get("coursework_reserve_hours") or 0))
-    # 没有「其他科目」计划时，先把课程作业保底从考研容量里扣掉，避免周计划把整周吃满。
+    # 没有「其他科目」计划时，先把课程作业保底从主考试容量里扣掉，避免周计划把整周吃满。
     if hasattr(module, "capacity_for_plans"):
         plan_capacity, coursework_reserve = module.capacity_for_plans(active, capacity, cfg)
     else:
@@ -221,7 +229,7 @@ def build_actions(gap: bool, focus_chapters: list[dict], review: dict) -> list[d
         return [
             {
                 "title": "建基线（30 min）",
-                "body": "打开 `05-工具\\学习驾驶舱.html`，把已学章节在 `01-自动控制原理\\知识地图.md` 标成「学过 / 能讲」，再导出 `05-工具\\学习档案.json`。",
+                "body": f"打开 `05-工具\\学习驾驶舱.html`（如果当前专业包提供），把已学章节在 `{SUBJECT_DIR}\\知识地图.md` 标成「学过 / 能讲」；没有驾驶舱就直接改 Markdown。",
                 "accept": "`学习档案.json` 存在；知识地图不再全是「未学」，或你能明确说出“这周确实还没开始”。",
                 "hours": 0.5,
             },
@@ -232,9 +240,9 @@ def build_actions(gap: bool, focus_chapters: list[dict], review: dict) -> list[d
                 "hours": 3.0,
             },
             {
-                "title": "自控第 1 章（2 × 60 min）",
-                "body": "看知识地图第 1 章 + 跑 `02-仿真实验\\01_step_response.py`，写 3 行「改动 → 观察 → 解释」。",
-                "accept": "能不看书画出框图化简流程，回答「解决什么 / 凭什么 / 何时失效」三问。",
+                "title": f"{SUBJECT_NAME}第 1 章（2 × 60 min）",
+                "body": f"看 `{SUBJECT_DIR}\\知识地图.md` 第 1 章，完成教材例题或 3 道基础题，写 3 行「做了什么 → 观察到什么 → 怎么解释」。",
+                "accept": "能不看书画出这一章的结构图，回答「解决什么 / 凭什么 / 何时失效」三问。",
                 "hours": 2.0,
             },
         ]
@@ -358,7 +366,7 @@ def build_rhythm_section(context: dict, week_start: date, week_end: date, headin
     lines = [heading, ""]
     lines.append(
         f"- **本科课程优先**：本周至少留 **{reserve:g} h** 给课程作业/实验报告/课程复习；"
-        "课程 DDL 和课程考试优先于考研新学，冲突时先保课程。"
+        "课程 DDL 和课程考试优先于主考试新学，冲突时先保课程。"
     )
     if reserve > 0:
         lines.append(
@@ -367,15 +375,15 @@ def build_rhythm_section(context: dict, week_start: date, week_end: date, headin
         )
     if context.get("coursework_active"):
         lines.append(
-            f"- **其他科目计划**：已开启，用它承接课程任务；本周分配 **{allocated:g} h**，不并进考研三件事。"
+            f"- **其他科目计划**：已开启，用它承接课程任务；本周分配 **{allocated:g} h**，不并进主考试三件事。"
         )
         if allocated + 0.01 < reserve:
             lines.append(
-                f"- ⚠ 其他科目只分到 {allocated:g} h，低于保底 {reserve:g} h；先砍考研新学，把差额补回课程。"
+                f"- ⚠ 其他科目只分到 {allocated:g} h，低于保底 {reserve:g} h；先砍主考试新学，把差额补回课程。"
             )
     else:
         lines.append(
-            f"- **其他科目计划未开启**：这 {reserve:g} h 仍预留给课程作业，不挪给考研；"
+            f"- **其他科目计划未开启**：这 {reserve:g} h 仍预留给课程作业，不挪给主考试；"
             "可在「学习计划」里开启「其他科目」承接。"
         )
     lines.append(
@@ -392,7 +400,7 @@ def build_rhythm_section(context: dict, week_start: date, week_end: date, headin
         f"周末 ≤ **{float(rhythm.get('max_weekend_hours') or 6):g} h**；每 90 min 休息 10 min，"
         f"睡眠 ≥ **{float(rhythm.get('min_sleep_hours') or 7):g} h**。"
     )
-    lines.append("- **课程考试前 2 周**：考研降到维持模式（数学 1 h + 复习 30 min/天），其余给课程；绩点不能崩。")
+    lines.append("- **课程考试前 2 周**：主考试降到维持模式（数学 1 h + 复习 30 min/天），其余给课程；绩点不能崩。")
     lines.append("")
     return lines
 
@@ -638,7 +646,7 @@ def build_master_block(
     lines.append("- 只有「进行中」的计划参与自动排程；暂停/结束一个计划不改变其他计划状态。")
     lines.append("- 多计划同时进行时，按申请时长 × 优先级分配每周容量；申请超额时同比缩放，不硬塞。")
     lines.append("- 科目暂停与计划状态互不自动改写；到期复习 > 到期错题 > 新学。")
-    lines.append("- 课程作业/实验报告 DDL 与课程考试优先于考研新学；周日轻量、法定节假日减量、每日限时，冲突时先保课程和休息。")
+    lines.append("- 课程作业/实验报告 DDL 与课程考试优先于主考试新学；周日轻量、法定节假日减量、每日限时，冲突时先保课程和休息。")
     lines.append("- 连续两周计划完成率低于 70%，下一周减 20% 任务量，不加时长。")
     lines.append("- 阶段表、P0–P7 验收和院校目标不自动改；要改总纲方向，仍需你确认。")
     lines.append("")
@@ -725,3 +733,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

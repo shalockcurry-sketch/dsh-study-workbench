@@ -1,0 +1,74 @@
+# 控制学习工作台 · 功能开关状态（示例）
+# 插件会在启动时按实际工作台根目录重写本文件；也可以运行
+#   node 05-工具/toggle_workbench.mjs list
+# 查看状态。
+format: control-workbench-switches
+version: 2
+workbench_root: .
+master: on
+features:
+  coach:
+    label: 学习流程教练
+    type: skill
+    on: true
+  theory:
+    label: 概念讲解与解题批改
+    type: skill
+    on: true
+  tutor:
+    label: 追问讲解与诊断补强
+    type: skill
+    on: true
+  simlab:
+    label: 仿真实验
+    type: skill
+    on: true
+  model:
+    label: 三维建模
+    type: skill
+    on: true
+  measurement:
+    label: 测控基础
+    type: skill
+    on: true
+  kaoyan:
+    label: 考研规划与择校
+    type: skill
+    on: true
+  research:
+    label: 科研入门
+    type: skill
+    on: true
+  web:
+    label: 联网检索
+    type: behavior
+    on: true
+  schedule:
+    label: 定时提醒
+    type: behavior
+    on: true
+  ask:
+    label: 主动提问与追问
+    type: behavior
+    on: true
+  todo:
+    label: 任务清单
+    type: behavior
+    on: true
+  cockpit:
+    label: 驾驶舱与诊断脚本
+    type: behavior
+    on: true
+  quiz:
+    label: 抽测自测
+    type: behavior
+    on: true
+  mindmap:
+    label: 思维导图
+    type: behavior
+    on: true
+health:
+  moved: []
+  missing: []
+  conflicts: []
+  failed: []

@@ -13,7 +13,7 @@
   - 热力图字符：██ 达标  ▓▓ 学了但没到目标  ·· 休息日  留空 没记录
 
 用法：
-  python 打卡.py done --min 45 --tasks 3 --subject "自动控制原理"
+  python 打卡.py done --min 45 --tasks 3 --subject "专业课"
   python 打卡.py rest
   python 打卡.py streak
   python 打卡.py heatmap --weeks 12
@@ -264,7 +264,7 @@ def cmd_goal(arg):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="控制学习工作台 · 学习打卡")
+    ap = argparse.ArgumentParser(description="学习工作台 · 学习打卡")
     sub = ap.add_subparsers(dest="cmd")
     p_done = sub.add_parser("done")
     p_done.add_argument("--min", type=int, default=0)

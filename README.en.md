@@ -1,69 +1,154 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="DSH Control Study Workbench" width="100%">
+  <img src="assets/banner.svg" alt="DSH Study Workbench" width="100%">
 </p>
 
-<h1 align="center">DSH Control Study Workbench</h1>
-<p align="center"><strong>A local-first study workbench for control-theory graduate entrance exams, built as a DSH plugin.</strong></p>
+<h1 align="center">DSH Study Workbench</h1>
+<p align="center"><strong>Generic core + replaceable major packs.</strong> A local-first DSH plugin, preset, and study workspace for any major.</p>
 
-> This is a **DSH (DeepSeek Harness) plugin + coach preset + seven study skills + a portable workbench template**, not a standalone application. The UI lives in DSH's right sidebar; the data lives in plain Markdown, CSV and JSON on your own machine.
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-5eead4.svg"></a>
+  <img alt="DSH" src="https://img.shields.io/badge/DSH-%E2%89%A50.2.2--rc.3-8b7cff.svg">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows-2563eb.svg">
+  <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-fbbf24.svg">
+</p>
 
-## What it does
+> This is not a standalone app. It is a **DSH plugin + coach preset + generic workspace + major packs**.
+> The core does not assume a major. Subjects, wrong-book paths, mind-map directories, and exam dates come from `05-工具/工作台配置.json`.
+> Control Science is included as a complete example pack; law, mechanical engineering, medicine, and computer science can use the same structure.
 
-The project connects the daily loop that is usually scattered across note apps, spreadsheets and video players:
+## What changed in v1.0
 
-- **planning and quotas** → **knowledge maps** → **simulation and question bank** → **spaced review** → **mistake rework** → **weekly retrospective**.
+The old version was hard-coded for "Measurement & Control → Control Theory graduate entrance exam". v1.0 splits it into:
 
-The coach preset reads local ledgers such as `看板数据.json`, `复习记录.csv`, `错题复习.json` and `学习档案.json`, so the AI does not need a cloud copy of your study history.
+| Layer | Contents | Major-specific? |
+|---|---|---|
+| Generic core | five right-sidebar panels, 15 switches, daily loop, spaced repetition, wrong-question queue, notes, videos, resources, Vibe lessons | No |
+| Workspace config | `05-工具/工作台配置.json`: major, subjects, wrong book, mind-map dirs, question banks, exam phases | One per workspace |
+| Generic skills | `study-coach`, `concept-tutor`, `socratic-tutor`, `sim-lab`, `exam-roadmap`, `research-entry`, `major-pack-builder` | No |
+| Major pack | `packs/control/`: control workspace, 7 control skills, legacy control preset | Yes, replaceable |
 
-## Highlights
+The plugin package name `dsh-control-workbench` and the `/api/control-workbench/*` routes are kept for backward compatibility. User-facing labels, default template, and skill routing are generic.
 
-- **Five sidebar panels**: Control Study, Daily Study, Learning Resources, Online Courses, and Vibe Learning.
-- **15 feature switches** in a dedicated DSH settings section: 8 skill switches and 7 behavior switches.
-- **Seven study skills**: coach, control theory, Socratic tutoring, simulation lab, measurement foundations, exam roadmap, and research entry.
-- **A complete workbench template**: plans, knowledge maps, 16 mind-map PNGs, 6 simulation scripts, 40 multiple-choice questions, 12 calculation problems, a browser cockpit, spaced repetition, mistake queue, course-video player, HTML explanation workshop, and a 3D modeling example.
-- **Local-first and inspectable**: no database, no account sync, no proprietary format.
+## Features
 
-## Screenshots
-
-| Study plan and auto-planning switch | Immersive study · starry night |
-| --- | --- |
-| ![Study plan](assets/screenshots/study-plan-switch.png) | ![Immersive study](assets/screenshots/immersive-starry.png) |
+- **Study dashboard**: streaks, today's minutes, due reviews, due wrong questions, 12-week heatmap, subject quotas, note summary.
+- **Resources**: mind maps discovered from `subjects[].mindmap_dirs`; question banks, formula cards, and cockpit shown only if present.
+- **Video library**: local videos/links, categories, progress, markers, speed, loop, autoplay, subtitles, background audio.
+- **Vibe lessons**: step-by-step micro-lessons from `05-工具/可视化课程/*.json`.
+- **15 switches**: skill switches are hard (directory moves), behavior switches are soft (persona obeys).
+- **Local-first**: Markdown / CSV / JSON ledgers; no upload of study data.
 
 ## Quick start
 
-Requirements: DSH desktop `>= 0.2.2-rc.3`, Node.js 18+, Python 3.10+ (NumPy/SciPy/Matplotlib, optional `control`), Windows 10/11.
+Requirements: Windows 10/11, DSH Desktop `>= 0.2.2-rc.3` launched at least once, Python 3.10+, Node.js 18+.
 
 ```powershell
 git clone https://github.com/shalockcurry-sketch/dsh-control-study-workbench.git
 cd dsh-control-study-workbench
+
+# Generic workspace
 node scripts/install.mjs
+
+# Control Science example pack
+node scripts/install.mjs --pack control
+
+# List packs
+node scripts/install.mjs --list-packs
+
+# Scaffold your own major
+node scripts/new-major.mjs Law --id law --dir 01-Law
+node scripts/install.mjs --pack law
 ```
 
-The installer copies the workbench template to `%USERPROFILE%\study-workbench`, links the plugin into the DSH `desktop` profile, installs the seven skills, and registers the coach preset. It never overwrites existing notes.
+Default roots:
 
-After installation, fully quit and restart DSH, create a session, and choose **“控制学习教练”**. The five panels should appear in the right sidebar.
+- generic: `%USERPROFILE%\study-workbench`
+- control pack: `%USERPROFILE%\study-workbench-control`
 
-See the Chinese [README](README.md) and [installation guide](docs/installation.md) for manual steps and custom paths.
+The installer never overwrites an existing workspace; use `--force-workbench` (backup first) if you really mean it.
+
+After installation, fully quit DSH (window + tray), reopen it, and choose the **Study Workbench Coach** preset.
+
+## Workspace config
+
+`05-工具/工作台配置.json` is the single source for major-specific paths:
+
+```json
+{
+  "version": 1,
+  "name": "DSH Study Workbench",
+  "major": "Law",
+  "exam": { "name": "Bar Exam", "date": "2027-09-19", "phases": [] },
+  "subjects": [
+    {
+      "id": "major",
+      "name": "Civil Law",
+      "dir": "01-Civil-Law",
+      "wrong_book": "01-Civil-Law/错题本.md",
+      "mindmap_dirs": ["01-Civil-Law/思维导图"],
+      "question_bank": "05-工具/题库.md",
+      "calc_bank": "05-工具/计算题.md"
+    }
+  ],
+  "note_subjects": ["未分类", "Civil Law", "Criminal Law", "English", "规划", "复盘"]
+}
+```
+
+The plugin, `brief.mjs`, `笔记.py`, `错题重做.py`, `薄弱点.py`, `动态规划.py`, and `看板数据.py` all read this file. If it is missing, legacy control workspaces fall back to `01-自动控制原理/错题本.md`.
+
+## Common commands
+
+```powershell
+node 05-工具\brief.mjs
+python 05-工具\科目.py list
+python 05-工具\复习调度.py due
+python 05-工具\错题重做.py due
+python 05-工具\打卡.py done --subject "专业课" --min 45 --tasks 3
+
+python 05-工具\看板数据.py --out 05-工具\看板数据.json
+python 05-工具\笔记.py build
+
+node scripts/check.mjs
+```
 
 ## Repository layout
 
 ```text
-plugin/      DSH plugin package
-preset/      Coach agent preset
-skills/      Seven standalone study skills
-workbench/   Portable study workbench template and demo data
-scripts/     Installer and repository checks
-docs/        Architecture, panels, workflows, privacy, screenshots
-assets/      Banner and screenshots
+plugin/dsh-control-workbench/   # DSH plugin (legacy package name)
+preset/study-workbench/         # generic coach preset
+skills/                         # 7 built-in generic skills (Blender optional)
+workbench/                      # generic workspace template
+packs/control/                  # Control Science example pack
+scripts/install.mjs             # installer with --pack
+scripts/new-major.mjs           # scaffold a major pack
+scripts/check.mjs               # repository checks
+docs/                           # installation, architecture, panels, workflows, privacy
 ```
 
-## Scope and limitations
+## Design principles
 
-- The sidebar UI requires DSH and its client UI injection points.
-- The workbench scripts are best tested on Windows PowerShell; Linux/macOS need path and command adjustments.
-- Exam dates, subject lists and score lines in the template are examples only. Always check the target university's current admissions catalogue.
-- The repository does **not** include Bilibili course videos, promotional videos, DSH installers, or any third-party copyrighted course material.
+- **Config-driven**: no major paths hard-coded in the core.
+- **Pack isolation**: control content lives in `packs/control/`, not in the default template.
+- **Backward compatible**: old package name, routes, pointer files, and control paths still work.
+- **Never overwrite user data**: the installer fills missing files only.
+- **Verifiable actions**: every planned task says what "done" means.
+
+## Boundaries
+
+- Not a school LMS; it does not replace course platforms.
+- Exam policies, quotas, and deadlines must be checked against official sources.
+- Medical, legal, and financial content is for study explanation only, not professional advice.
+- 3D modeling requires Blender and the `blender-modeling` skill; other features work without it.
+
+## Docs
+
+- [Installation and packs](docs/installation.md)
+- [Architecture and config](docs/architecture.md)
+- [Panels](docs/panels.md)
+- [Workflows](docs/workflows.md)
+- [Privacy](docs/privacy.md)
+- [Screenshots](docs/screenshots.md)
 
 ## License
 
-[MIT](LICENSE) © 2026 shalockcurry-sketch
+MIT. See [LICENSE](LICENSE).

@@ -1,7 +1,7 @@
 // brief.mjs —— 今日事实卡：把「日期 / 阶段 / 倒计时 / 数据是否齐」算准，人设只管出主意
 //
 // 用法：
-//   node "$env:CONTROL_WORKBENCH_ROOT\05-工具\brief.mjs"
+//   node "$env:STUDY_WORKBENCH_ROOT\05-工具\brief.mjs"
 //
 // 只读，不写任何文件。日期一律按本机当天计算，不做心算。
 import fs from 'node:fs'
@@ -12,19 +12,17 @@ import { spawnSync } from 'node:child_process'
 const TOOLS = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.dirname(TOOLS)
 
-// 与 00-规划\学习总规划.md 的六阶段总表一致；改规划时同步这里
-const PHASES = [
-  { id: 'P0', from: '2026-11-01', to: '2027-01-31', name: '地基', topic: '数学课学扎实 + 自控入门 + Python 上手' },
-  { id: 'P1', from: '2027-02-01', to: '2027-06-30', name: '铺开', topic: '数学一第一轮 + 自控 5–8 章 + 英语词汇' },
-  { id: 'P2', from: '2027-07-01', to: '2027-08-31', name: '加速', topic: '数学强化启动 + 自控二轮 + 真题初探' },
-  { id: 'P3', from: '2027-09-01', to: '2028-01-31', name: '定型', topic: '专业课二轮 + 数学强化完 + 英语真题' },
-  { id: 'P4', from: '2028-02-01', to: '2028-06-30', name: '收敛', topic: '定校 + 专业课三轮 + 政治启动' },
-  { id: 'P5', from: '2028-07-01', to: '2028-08-31', name: '冲刺', topic: '全科强化 + 成套模考' },
-  { id: 'P6', from: '2028-09-01', to: '2028-12-31', name: '决战', topic: '报名 + 冲刺 + 初试' },
-  { id: 'P7', from: '2029-01-01', to: '2029-05-31', name: '复试', topic: '复试 + 调剂预案' },
-]
-// 初试按惯例在 12 月第三个周末；官方日期以目标校当年招生目录为准
-const EXAM = '2028-12-23'
+// 阶段、考试日期、主科目都从 工作台配置.json 读；旧版没有配置时回退到控制模板。
+const CONFIG_PATH = path.join(TOOLS, '工作台配置.json')
+let CFG = {}
+try { CFG = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8')) } catch { CFG = {} }
+const SUBJECTS = Array.isArray(CFG.subjects) && CFG.subjects.length
+  ? CFG.subjects
+  : [{ name: '自动控制原理', dir: '01-自动控制原理', wrong_book: '01-自动控制原理/错题本.md' }]
+const PRIMARY = SUBJECTS[0]
+const PHASES = Array.isArray(CFG.exam?.phases) ? CFG.exam.phases : []
+const EXAM = String(CFG.exam?.date || '')
+const EXAM_NAME = String(CFG.exam?.name || '目标考试')
 
 const pad = (n) => String(n).padStart(2, '0')
 const today = new Date()
@@ -41,21 +39,25 @@ if (phase) {
   const total = diffDays(phase.from, phase.to) + 1
   const done = diffDays(phase.from, iso) + 1
   console.log(`阶段：${phase.id} ${phase.name}（${phase.from} ~ ${phase.to}，第 ${done}/${total} 天，${Math.round((done / total) * 100)}%）`)
-  console.log(`本阶段主题：${phase.topic}`)
+  console.log(`本阶段主题：${phase.topic || '—'}`)
   const next = PHASES[idx + 1]
   if (next) console.log(`下一阶段：${next.id} ${next.name} 从 ${next.from} 起（还有 ${diffDays(iso, next.from)} 天）`)
 } else {
-  console.log(`阶段：不在 P0–P7 区间内（今天 ${iso}）——规划表可能需要更新`)
+  console.log('阶段：未设置（在 工作台配置.json 的 exam.phases 里填写阶段表）')
 }
 
-const toExam = diffDays(iso, EXAM)
-console.log(`距初试：${toExam} 天（基准 ${EXAM}，按 12 月第三个周末惯例，官方日期以目标校当年招生目录为准）`)
+if (EXAM) {
+  const toExam = diffDays(iso, EXAM)
+  console.log(`距${EXAM_NAME}：${toExam} 天（基准 ${EXAM}；以官方通知为准）`)
+} else {
+  console.log(`距${EXAM_NAME}：未设置日期（在 工作台配置.json 的 exam.date 里填写）`)
+}
 
 // ── 数据是否齐 ────────────────────────────────────────────────────────────
 const has = (p) => fs.existsSync(p)
 const archive = path.join(TOOLS, '学习档案.json')
 const reviews = path.join(TOOLS, '复习记录.csv')
-const wrong = path.join(ROOT, '01-自动控制原理', '错题本.md')
+const wrong = path.join(ROOT, PRIMARY.wrong_book || `${PRIMARY.dir}/错题本.md`)
 const checkin = path.join(TOOLS, '打卡记录.csv')
 
 // 直接问命令行，保证口径与脚本一致（不在这份文件里重算间隔）
@@ -205,7 +207,7 @@ if (has(subjectCfg)) {
 // ── 下一步该跑什么 ────────────────────────────────────────────────────────
 console.log('')
 if (!planStatus || !planStatus.has_active) {
-  console.log('自动规划暂停：先到右侧栏「控制学习 → 学习计划」开启一个计划；开启前不排三件事。')
+  console.log('自动规划暂停：先到右侧栏「学习 → 学习计划」开启一个计划；开启前不排三件事。')
   console.log('  （仍可手动跑 复习调度.py due 清理已存在的到期项，不会自动生成计划）')
 } else {
   console.log('建议先执行（有数据才跑）：')

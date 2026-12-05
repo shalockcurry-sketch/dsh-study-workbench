@@ -1,8 +1,8 @@
-# 控制学习工作台 · 功能开关状态（示例）
+# 学习工作台 · 功能开关状态（示例）
 # 插件会在启动时按实际工作台根目录重写本文件；也可以运行
 #   node 05-工具/toggle_workbench.mjs list
 # 查看状态。
-format: control-workbench-switches
+format: study-workbench-switches
 version: 2
 workbench_root: .
 master: on
@@ -27,12 +27,12 @@ features:
     label: 三维建模
     type: skill
     on: true
-  measurement:
-    label: 测控基础
+  pack:
+    label: 专业包构建
     type: skill
     on: true
   kaoyan:
-    label: 考研规划与择校
+    label: 考试规划与择校
     type: skill
     on: true
   research:

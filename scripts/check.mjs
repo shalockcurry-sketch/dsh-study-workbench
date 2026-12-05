@@ -23,9 +23,11 @@ function exists(rel, level = 'bad') {
 for (const rel of [
   'README.md', 'LICENSE', 'plugin/dsh-control-workbench/package.json',
   'plugin/dsh-control-workbench/lib/index.js', 'plugin/dsh-control-workbench/lib/client.js',
-  'preset/control-study-workbench/agent.cordis.yml',
-  'workbench/01-自动控制原理/知识地图.md', 'workbench/05-工具/学习驾驶舱.html',
+  'preset/study-workbench/agent.cordis.yml', 'preset/study-workbench/preset.yml',
+  'workbench/01-专业课/知识地图.md', 'workbench/05-工具/工作台配置.json',
   'workbench/05-工具/看板数据.py', 'workbench/05-工具/题库.md',
+  'packs/control/pack.json', 'packs/control/workbench/01-自动控制原理/知识地图.md',
+  'packs/control/workbench/05-工具/工作台配置.json',
 ]) exists(rel)
 
 // JSON 可解析
@@ -44,9 +46,10 @@ for (const file of jsonFiles) {
   catch (error) { add('bad', `JSON ${path.relative(ROOT, file)}`, error.message) }
 }
 
-// Python 语法
+// Python 语法（通用模板 + 所有专业包）
 const pyFiles = []
 function walkExt(dir, ext, out) {
+  if (!fs.existsSync(dir)) return
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.name === '.git' || entry.name === 'node_modules' || entry.name === '__pycache__') continue
     const p = path.join(dir, entry.name)
@@ -55,6 +58,7 @@ function walkExt(dir, ext, out) {
   }
 }
 walkExt(path.join(ROOT, 'workbench'), '.py', pyFiles)
+walkExt(path.join(ROOT, 'packs'), '.py', pyFiles)
 for (const file of pyFiles) {
   const check = spawnSync(process.env.PYTHON || 'python', ['-m', 'py_compile', file], { encoding: 'utf8' })
   if (check.status === 0) add('ok', `Python ${path.relative(ROOT, file)}`)
@@ -62,10 +66,29 @@ for (const file of pyFiles) {
 }
 
 // Node 语法（服务端入口；client.js 由 DSH 打包器处理，跳过）
-for (const rel of ['plugin/dsh-control-workbench/lib/index.js', 'scripts/install.mjs', 'scripts/check.mjs']) {
+for (const rel of [
+  'plugin/dsh-control-workbench/lib/index.js',
+  'scripts/install.mjs', 'scripts/check.mjs', 'scripts/new-major.mjs',
+]) {
   const check = spawnSync(process.execPath, ['--check', path.join(ROOT, rel)], { encoding: 'utf8' })
   if (check.status === 0) add('ok', `Node ${rel}`)
   else add('bad', `Node ${rel}`, (check.stderr || '').trim().split('\n').slice(-2).join(' '))
+}
+
+// 专业包清单
+const packsRoot = path.join(ROOT, 'packs')
+if (fs.existsSync(packsRoot)) {
+  for (const entry of fs.readdirSync(packsRoot, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue
+    const manifest = path.join(packsRoot, entry.name, 'pack.json')
+    if (!fs.existsSync(manifest)) continue
+    try {
+      const data = JSON.parse(fs.readFileSync(manifest, 'utf8'))
+      if (!data.id || !data.workbench) add('bad', `pack ${entry.name}`, '缺少 id 或 workbench')
+      else if (!fs.existsSync(path.join(packsRoot, entry.name, data.workbench))) add('bad', `pack ${entry.name}`, `workbench 不存在：${data.workbench}`)
+      else add('ok', `pack ${data.id}`)
+    } catch (error) { add('bad', `pack ${entry.name}`, error.message) }
+  }
 }
 
 // 本机绝对路径 / 用户名泄漏

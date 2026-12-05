@@ -15,25 +15,22 @@ import argparse
 import importlib.util
 import json
 import math
+import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import 工作台配置 as wbcfg  # noqa: E402
+
+_CFG = wbcfg.load()
 DATA_FILE = HERE / "看板数据.json"
 
-# 与 brief.mjs / 00-规划\学习总规划.md 保持同步
-PHASES = [
-    {"id": "P0", "from": "2026-11-01", "to": "2027-01-31", "name": "地基", "topic": "数学课学扎实 + 自控入门 + Python 上手"},
-    {"id": "P1", "from": "2027-02-01", "to": "2027-06-30", "name": "铺开", "topic": "数学一第一轮 + 自控 5–8 章 + 英语词汇"},
-    {"id": "P2", "from": "2027-07-01", "to": "2027-08-31", "name": "加速", "topic": "数学强化启动 + 自控二轮 + 真题初探"},
-    {"id": "P3", "from": "2027-09-01", "to": "2028-01-31", "name": "定型", "topic": "专业课二轮 + 数学强化完 + 英语真题"},
-    {"id": "P4", "from": "2028-02-01", "to": "2028-06-30", "name": "收敛", "topic": "定校 + 专业课三轮 + 政治启动"},
-    {"id": "P5", "from": "2028-07-01", "to": "2028-08-31", "name": "冲刺", "topic": "全科强化 + 成套模考"},
-    {"id": "P6", "from": "2028-09-01", "to": "2028-12-31", "name": "决战", "topic": "报名 + 冲刺 + 初试"},
-    {"id": "P7", "from": "2029-01-01", "to": "2029-05-31", "name": "复试", "topic": "复试 + 调剂预案"},
-]
-EXAM = "2028-12-23"  # 12 月第三个周末惯例，官方日期以目标校招生目录为准
+PHASES = _CFG["exam"].get("phases") or []
+EXAM = str(_CFG["exam"].get("date") or "")
+EXAM_NAME = str(_CFG["exam"].get("name") or "目标考试")
 WEEKDAY = "一二三四五六日"
 
 
@@ -317,7 +314,7 @@ def build(today: date) -> dict:
     phase = build_phase(today)
     warnings = []
     if not phase:
-        warnings.append("不在 P0–P7 区间内，规划表可能需要更新")
+        warnings.append("没有当前阶段：在 工作台配置.json 的 exam.phases 里填写阶段表，或忽略")
     if not (HERE / "科目配置.json").exists():
         warnings.append("没有 科目配置.json，先跑 python 05-工具\\科目.py init")
     if not (HERE / "打卡记录.csv").exists():
@@ -329,7 +326,11 @@ def build(today: date) -> dict:
         "date": today.isoformat(),
         "weekday": WEEKDAY[today.weekday()],
         "phase": phase,
-        "exam": {"date": EXAM, "days": diff_days(today.isoformat(), EXAM)},
+        "exam": {
+            "name": EXAM_NAME,
+            "date": EXAM,
+            "days": diff_days(today.isoformat(), EXAM) if EXAM else None,
+        },
         "checkin": build_checkin(today),
         "review": build_review(today),
         "wrong": build_wrong(today),
@@ -341,7 +342,7 @@ def build(today: date) -> dict:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="控制学习工作台 · 看板数据聚合")
+    ap = argparse.ArgumentParser(description="学习工作台 · 看板数据聚合")
     ap.add_argument("--out", default=None, help="输出 JSON 文件（默认打印到 stdout）")
     ap.add_argument("--date", default=None, help="按指定日期试算，格式 YYYY-MM-DD")
     ap.add_argument("--quiet", action="store_true", help="写文件时只输出 OK")

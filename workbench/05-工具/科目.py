@@ -11,10 +11,10 @@
   python 科目.py init                 # 首次生成默认配置（已有则不覆盖）
   python 科目.py init --force         # 重建默认配置（会把旧配置备份成 .bak）
   python 科目.py list                 # 全部科目：类型 / 窗口 / 剩余天数 / 进度 / 今日配额
-  python 科目.py plan "期末冲刺·自控"   # 这个科目该按什么机制跑
-  python 科目.py quota "期末冲刺·自控"  # 冲刺配额对账（长期给本周时段建议）
-  python 科目.py done "期末冲刺·自控" --units 2   # 记进度：又完成 2 章/套
-  python 科目.py set "期末冲刺·自控" --from 2026-12-01 --to 2027-01-15 --total 12
+  python 科目.py plan "期末冲刺"   # 这个科目该按什么机制跑
+  python 科目.py quota "期末冲刺"  # 冲刺配额对账（长期给本周时段建议）
+  python 科目.py done "期末冲刺" --units 2   # 记进度：又完成 2 章/套
+  python 科目.py set "期末冲刺" --from 2026-12-01 --to 2027-01-15 --total 12
   python 科目.py set "数学一" --type long --hours-week 8
   python 科目.py add --type long --name "概率论" --hours-week 4
   python 科目.py add --type sprint --name "信号冲刺" --from 2027-05-01 --to 2027-06-15 --total 10 --unit 章 --hours-day 1.5
@@ -41,24 +41,14 @@ CHECKIN = HERE / "打卡记录.csv"
 
 DEFAULTS = {
     "version": 1,
-    "note": "窗口与总量是按常见校历/考试节奏填的模板，按本校校历和目标校招生简章改",
+    "note": "通用模板：科目名、周时长和冲刺窗口按自己的培养方案改；两套机制不要混用",
     "long": [
-        {"id": "math", "name": "数学一", "hours_per_week": 8, "note": "课本 + 660 题，P0–P6 主线"},
-        {"id": "english", "name": "英语一", "hours_per_week": 4, "note": "词汇每天 20 分钟，真题从 P3 起"},
-        {"id": "auto", "name": "自动控制原理", "hours_per_week": 6, "note": "专业课主线，配知识地图与错题本"},
-        {"id": "measure", "name": "测控基础", "hours_per_week": 3, "note": "传感器 / 误差 / 信号，跟课程同步"},
+        {"id": "major", "name": "专业课", "hours_per_week": 6, "note": "本专业主线，配知识地图与错题本"},
+        {"id": "foundation", "name": "基础课", "hours_per_week": 3, "note": "专业基础或跨学科基础"},
+        {"id": "math", "name": "数学", "hours_per_week": 8, "note": "按课程进度或考试大纲推进"},
+        {"id": "english", "name": "英语", "hours_per_week": 4, "note": "词汇 + 阅读，长期不断线"},
     ],
-    "sprint": [
-        {"id": "final-auto", "name": "期末冲刺·自控", "from": "2026-12-01", "to": "2027-01-15",
-         "total_units": 12, "done_units": 0, "unit": "章", "hours_per_day": 1.5,
-         "note": "按教学周倒排；窗口按本校校历改"},
-        {"id": "mock", "name": "真题模考", "from": "2028-10-01", "to": "2028-12-20",
-         "total_units": 20, "done_units": 0, "unit": "套", "hours_per_day": 2.0,
-         "note": "近 20 年真题，一周 2–3 套，含批改与错题回炉"},
-        {"id": "reinterview", "name": "复试准备", "from": "2029-01-01", "to": "2029-03-31",
-         "total_units": 6, "done_units": 0, "unit": "轮", "hours_per_day": 2.0,
-         "note": "笔试+面试+英语口语，按轮推进"},
-    ],
+    "sprint": [],
 }
 
 
@@ -87,8 +77,8 @@ def init(force=False):
         print(f"旧配置已备份：{bak.name}")
     save(DEFAULTS)
     print(f"已生成默认配置：{CFG}")
-    print("长期 4 门：" + "、".join(s["name"] for s in DEFAULTS["long"]))
-    print("冲刺 3 个：" + "、".join(s["name"] for s in DEFAULTS["sprint"]))
+    print("长期：" + "、".join(s["name"] for s in DEFAULTS["long"]))
+    print("冲刺：0 个（用 科目.py add --type sprint 按自己的考试添加）")
 
 
 def all_subjects(cfg):
@@ -306,7 +296,7 @@ def cmd_list(cfg):
                   + pad("已暂停", 26) + pad("不计配额，复习照常", 24) + "—")
             continue
         if s["type"] == "long":
-            win = "长期（P0–P6）"
+            win = "长期（间隔复习）"
             state = f"本周目标 {s.get('hours_per_week', 0)} 小时"
             quota = "间隔重复，上限 240 天"
         else:
@@ -502,7 +492,7 @@ def cmd_check(cfg):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="控制学习工作台 · 科目分流（长期 / 冲刺）")
+    ap = argparse.ArgumentParser(description="学习工作台 · 科目分流（长期 / 冲刺）")
     sub = ap.add_subparsers(dest="cmd")
     p_init = sub.add_parser("init"); p_init.add_argument("--force", action="store_true")
     sub.add_parser("list")

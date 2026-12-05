@@ -1,14 +1,17 @@
-// dsh-control-workbench —— 控制学习工作台插件（功能开关中枢）
+// dsh-control-workbench —— 学习工作台插件（功能开关中枢）
 //
 // 职责（全部是文件级副作用，不注入任何 DSH 服务，绝不因出错影响宿主启动）：
 //   1. 把 Config 导出成 DSH 设置页里的 15 个功能开关（每个字段 volatile）；
-//   2. DSH 启动 / 设置变更时，按开关状态把 7 个自有技能目录在
+//   2. DSH 启动 / 设置变更时，按开关状态把 8 个通用技能目录在
 //      $DSH_HOME/skills（启用）与 $DSH_HOME/skills-off（停用）之间搬移；
-//   3. 把当前开关状态写进工作台 `05-工具\插件开关.yaml`，供「控制学习教练」
+//   3. 把当前开关状态写进工作台 `05-工具\插件开关.yaml`，供「学习工作台教练」
 //      人设读取并遵守（off 的功能不启用）。
 //
+// 这个包名保留 dsh-control-workbench 以兼容旧安装；产品层已通用化：
+// 科目、错题本、导图目录都从 `05-工具/工作台配置.json` 读取，不再写死某个专业。
+//
 // 开关分两类：
-//   · skill（7 个）—— 硬开关：技能目录搬移，会话的 skill 目录里直接看不到；
+//   · skill（8 个）—— 硬开关：技能目录搬移，会话的 skill 目录里直接看不到；
 //   · behavior（7 个）—— 软开关：写进状态文件，由人设遵守（web/schedule/ask/todo
 //     等工具行由宿主提供，插件不动宿主组合，避免影响其他会话）。
 import fs from 'node:fs'
@@ -24,15 +27,17 @@ const DSH_HOME = process.env.DSH_HOME || path.join(os.homedir(), '.dsh')
 const SKILLS_DIR = path.join(DSH_HOME, 'skills')
 const SKILLS_OFF_DIR = path.join(DSH_HOME, 'skills-off')
 
-/** 工作台根目录解析顺序：环境变量 → DSH 指针文件 → ~/study-workbench。 */
+/** 工作台根目录解析顺序：新环境变量 → 旧环境变量 → 新/旧 DSH 指针文件 → ~/study-workbench。 */
 function resolveWorkbenchRoot() {
-  const fromEnv = String(process.env.CONTROL_WORKBENCH_ROOT || '').trim()
+  const fromEnv = String(process.env.STUDY_WORKBENCH_ROOT || process.env.CONTROL_WORKBENCH_ROOT || '').trim()
   if (fromEnv) return path.resolve(fromEnv)
-  try {
-    const pointer = path.join(DSH_HOME, 'control-workbench-root.txt')
-    const fromFile = fs.readFileSync(pointer, 'utf8').trim()
-    if (fromFile) return path.resolve(fromFile)
-  } catch { /* 指针文件不存在时使用默认目录 */ }
+  for (const name of ['study-workbench-root.txt', 'control-workbench-root.txt']) {
+    try {
+      const pointer = path.join(DSH_HOME, name)
+      const fromFile = fs.readFileSync(pointer, 'utf8').trim()
+      if (fromFile) return path.resolve(fromFile)
+    } catch { /* 指针文件不存在时继续找 */ }
+  }
   return path.join(os.homedir(), 'study-workbench')
 }
 
@@ -40,6 +45,7 @@ function resolveWorkbenchRoot() {
 const WORKBENCH_ROOT = resolveWorkbenchRoot()
 const STATE_FILE = path.join(WORKBENCH_ROOT, '05-工具', '插件开关.yaml')
 const TOOLS_DIR = path.join(WORKBENCH_ROOT, '05-工具')
+const WORKBENCH_CONFIG_FILE = path.join(TOOLS_DIR, '工作台配置.json')
 const DASH_SCRIPT = path.join(TOOLS_DIR, '看板数据.py')
 const DASH_FILE = path.join(TOOLS_DIR, '看板数据.json')
 const DASH_ROUTE = '/api/control-workbench/status'
@@ -51,7 +57,81 @@ const PLAN_SCRIPT = path.join(TOOLS_DIR, '规划.py')
 const PLAN_ROUTE = '/api/control-workbench/plans'
 const LEDGER_ROUTE = '/api/control-workbench/ledger'
 const WRONG_BOOK_ROUTE = '/api/control-workbench/wrong-book'
-const WRONG_BOOK_ID = '01-自动控制原理/错题本.md'
+
+/** 通用工作台配置：科目/错题本/导图目录都从这里来。
+ *  旧版没有 工作台配置.json 时，按目录推断成控制模板，保证旧安装能继续打开。 */
+function normalizeRel(value) {
+  return String(value || '').replace(/\\/g, '/').replace(/^\/+|\/+$/g, '')
+}
+
+function readWorkbenchConfig() {
+  let data = null
+  try {
+    const parsed = JSON.parse(fs.readFileSync(WORKBENCH_CONFIG_FILE, 'utf8'))
+    if (parsed && typeof parsed === 'object') data = parsed
+  } catch { /* 缺文件或 JSON 坏了，走推断 */ }
+  let subjects = Array.isArray(data?.subjects) ? data.subjects : []
+  subjects = subjects
+    .filter((item) => item && typeof item === 'object' && item.dir)
+    .map((item, index) => {
+      const dir = normalizeRel(item.dir)
+      return {
+        ...item,
+        id: String(item.id || dir || `subject-${index + 1}`),
+        name: String(item.name || path.basename(dir) || `科目${index + 1}`),
+        dir,
+        wrong_book: normalizeRel(item.wrong_book || `${dir}/错题本.md`),
+        mindmap_dirs: Array.isArray(item.mindmap_dirs) && item.mindmap_dirs.length
+          ? item.mindmap_dirs.map(normalizeRel).filter(Boolean)
+          : [`${dir}/思维导图`],
+        question_bank: normalizeRel(item.question_bank || '05-工具/题库.md'),
+        calc_bank: normalizeRel(item.calc_bank || '05-工具/计算题.md'),
+      }
+    })
+  if (!subjects.length) {
+    if (fs.existsSync(path.join(WORKBENCH_ROOT, '01-自动控制原理'))) {
+      subjects = [{
+        id: 'auto', name: '自动控制原理', dir: '01-自动控制原理',
+        wrong_book: '01-自动控制原理/错题本.md',
+        mindmap_dirs: ['01-自动控制原理/思维导图'],
+        question_bank: '05-工具/题库.md', calc_bank: '05-工具/计算题.md',
+      }]
+    } else {
+      subjects = [{
+        id: 'major', name: '专业课', dir: '01-专业课',
+        wrong_book: '01-专业课/错题本.md',
+        mindmap_dirs: ['01-专业课/思维导图'],
+        question_bank: '05-工具/题库.md', calc_bank: '05-工具/计算题.md',
+      }]
+    }
+  }
+  return {
+    ...(data || {}),
+    name: String(data?.name || 'DSH 学习工作台'),
+    major: String(data?.major || '通用'),
+    subjects,
+    note_subjects: Array.isArray(data?.note_subjects) && data.note_subjects.length
+      ? data.note_subjects.map(String)
+      : ['未分类', '专业课', '基础课', '数学', '英语', '科研', '规划', '复盘'],
+  }
+}
+
+function primarySubject() {
+  return readWorkbenchConfig().subjects[0]
+}
+
+function wrongBookId() {
+  return primarySubject().wrong_book
+}
+
+function explainSourceFiles() {
+  const subject = primarySubject()
+  return [
+    { path: subject.question_bank, title: '自测题库', subject: subject.name },
+    { path: subject.calc_bank, title: '计算题', subject: subject.name },
+  ]
+}
+
 const WRONG_SCRIPT = path.join(TOOLS_DIR, '错题重做.py')
 const REVIEW_SCRIPT = path.join(TOOLS_DIR, '复习调度.py')
 const NOTES_SCRIPT = path.join(TOOLS_DIR, '笔记.py')
@@ -66,10 +146,6 @@ const EXPLAIN_SCRIPT = path.join(TOOLS_DIR, '详解.py')
 const EXPLAIN_ROUTE = '/api/control-workbench/explain'
 const EXPLAIN_DIR = path.join(WORKBENCH_ROOT, '06-笔记', '详解')
 const EXPLAIN_SOURCE_DIR = path.join(WORKBENCH_ROOT, '06-笔记', '详解源')
-const EXPLAIN_SOURCE_FILES = [
-  { path: '05-工具/题库.md', title: '自测题库', subject: '自动控制原理' },
-  { path: '05-工具/计算题.md', title: '计算题', subject: '自动控制原理' },
-]
 const NOTES_IMPORT_DIR = path.join(WORKBENCH_ROOT, '06-笔记', '导入')
 const IMPORT_ASSET_DIR = path.join(WORKBENCH_ROOT, '06-笔记', '导入资料')
 const VIDEO_LIBRARY_FILE = path.join(TOOLS_DIR, '网课库.json')
@@ -90,16 +166,17 @@ const VIDEO_MAX_SUBTITLE = 5 * 1024 * 1024
 export const name = 'control-workbench'
 export const inject = []
 
-/** 15 个功能开关的元数据；folder 只出现在 skill 型开关上（对应 $DSH_HOME/skills 里的目录名）。 */
+/** 15 个功能开关的元数据；folder 只出现在 skill 型开关上（对应 $DSH_HOME/skills 里的目录名）。
+ *  通用技能与专业包技能可以并存；这里只登记通用技能，控制包额外技能不占开关。 */
 export const FEATURES = {
-  coach:       { label: '学习流程教练',       type: 'skill',    folder: 'control-study-coach',        hint: '今日三件事/复习调度/周复盘' },
-  theory:      { label: '概念讲解与解题批改', type: 'skill',    folder: 'auto-control-theory',        hint: '自控原理推导与批改' },
-  tutor:       { label: '追问讲解与诊断补强', type: 'skill',    folder: 'control-socratic-tutor',     hint: '六段讲解/主动提问/掌握诊断' },
-  simlab:      { label: '仿真实验',           type: 'skill',    folder: 'control-sim-lab',            hint: 'python-control 仿真与出图' },
-  model:       { label: '三维建模',           type: 'skill',    folder: 'blender-modeling',           hint: 'Blender 白模/曲面/装配/导出' },
-  measurement: { label: '测控基础',           type: 'skill',    folder: 'measurement-signal-foundation', hint: '误差/传感器/信号采集' },
-  kaoyan:      { label: '考研规划与择校',     type: 'skill',    folder: 'control-kaoyan-roadmap',     hint: '时间轴/择校/真题策略' },
-  research:    { label: '科研入门',           type: 'skill',    folder: 'control-research-entry',     hint: '文献/复现/联系导师' },
+  coach:       { label: '学习流程教练',       type: 'skill',    folder: 'study-coach',        hint: '今日三件事/复习调度/周复盘' },
+  theory:      { label: '概念讲解与解题批改', type: 'skill',    folder: 'concept-tutor',      hint: '按科目讲解概念、推导与批改' },
+  tutor:       { label: '追问讲解与诊断补强', type: 'skill',    folder: 'socratic-tutor',     hint: '六段讲解/主动提问/掌握诊断' },
+  simlab:      { label: '仿真实验',           type: 'skill',    folder: 'sim-lab',            hint: 'Python/数值实验与出图' },
+  model:       { label: '三维建模',           type: 'skill',    folder: 'blender-modeling',   hint: 'Blender 白模/曲面/装配/导出' },
+  pack:        { label: '专业包构建',         type: 'skill',    folder: 'major-pack-builder', hint: '把任意专业接进工作台' },
+  kaoyan:      { label: '考试规划与择校',     type: 'skill',    folder: 'exam-roadmap',       hint: '时间轴/择校/真题策略' },
+  research:    { label: '科研入门',           type: 'skill',    folder: 'research-entry',     hint: '文献/复现/联系导师' },
   web:         { label: '联网检索',           type: 'behavior', hint: 'off 时人设不使用联网检索' },
   schedule:    { label: '定时提醒',           type: 'behavior', hint: 'off 时人设不创建定时任务' },
   ask:         { label: '主动提问与追问',     type: 'behavior', hint: 'off 时不用 ask_user，改为正文轻提问' },
@@ -238,10 +315,10 @@ function syncSkillFolders(state) {
 /** 把开关状态写成工作台里的状态文件，供人设读取；内容没变就不重写（避免每次启动都改 mtime）。 */
 function writeStateFile(state, health) {
   const lines = [
-    '# 控制学习工作台 · 功能开关状态',
+    '# 学习工作台 · 功能开关状态',
     '# 由插件 dsh-control-workbench（DSH 启动时同步）与 05-工具\\toggle_workbench.mjs（手动切换时）共同维护。',
     '# 人设规则：先读本文件；off 的功能不使用其技能/工具/脚本；技能开关改动后重启 DSH 生效。',
-    'format: control-workbench-switches',
+    'format: study-workbench-switches',
     'version: 2',
     `updated_at: ${new Date().toISOString()}`,
     `workbench_root: ${WORKBENCH_ROOT}`,
@@ -522,6 +599,7 @@ async function handleDashRequest(request) {
   return jsonResponse({
     ...data,
     workbench_root: WORKBENCH_ROOT,
+    workbench: readWorkbenchConfig(),
     served_at: new Date().toISOString(),
     stale: Boolean(dashCache.error),
     ...(dashCache.error ? { error: dashCache.error } : {}),
@@ -716,7 +794,7 @@ function explainFileSubject(file) {
 
 function listExplainSources() {
   const list = []
-  for (const item of EXPLAIN_SOURCE_FILES) {
+  for (const item of explainSourceFiles()) {
     const abs = path.join(WORKBENCH_ROOT, item.path)
     if (fs.existsSync(abs)) {
       list.push({ ...item, exists: true, size: fs.statSync(abs).size })
@@ -1782,31 +1860,21 @@ function resourcePath(abs) {
 function mindmapCategory(group, order, title) {
   if (group === '仿真实验') return '仿真实验'
   if (group === '全流程') return '全流程'
-  if (group === '测控基础') {
-    if (/传感器/.test(title)) return '传感器'
-    if (/误差/.test(title)) return '误差与不确定度'
-    if (/信号/.test(title)) return '信号与采集'
-    return '测控总览'
-  }
   const n = Number.parseInt(order, 10)
   if (!Number.isFinite(n) || n === 0) return '总览'
-  if (n <= 2) return '基础与建模'
-  if (n <= 4) return '系统分析'
-  if (n <= 7) return '频域与校正'
-  return '离散与非线性'
+  if (n <= 2) return '基础'
+  if (n <= 4) return '进阶'
+  if (n <= 7) return '综合'
+  return '拓展'
 }
 
 const MINDMAP_CATEGORY_RANK = {
   全流程: 0,
   总览: 1,
-  基础与建模: 2,
-  系统分析: 3,
-  频域与校正: 4,
-  离散与非线性: 5,
-  测控总览: 6,
-  传感器: 7,
-  误差与不确定度: 8,
-  信号与采集: 9,
+  基础: 2,
+  进阶: 3,
+  综合: 4,
+  拓展: 5,
   仿真实验: 99,
 }
 
@@ -1985,38 +2053,38 @@ function readText(abs) {
 }
 
 function handleResourcesRequest() {
+  const cfg = readWorkbenchConfig()
   const maps = []
   const fullMap = path.join(WORKBENCH_ROOT, '00-规划', '全流程思维导图.png')
   if (fs.existsSync(fullMap)) maps.push(chartMeta(fullMap, '全流程'))
-  maps.push(...listPngResources(path.join(WORKBENCH_ROOT, '01-自动控制原理', '思维导图'), '自动控制原理'))
-  maps.push(...listPngResources(path.join(WORKBENCH_ROOT, '03-测控基础'), '测控基础'))
+  for (const subject of cfg.subjects) {
+    for (const dir of subject.mindmap_dirs || []) {
+      const abs = path.join(WORKBENCH_ROOT, dir)
+      if (fs.existsSync(abs)) maps.push(...listPngResources(abs, subject.name))
+    }
+  }
   const simulations = listPngResources(path.join(WORKBENCH_ROOT, '02-仿真实验', 'out'), '仿真实验')
-    .map((item) => {
-      const names = {
-        '01_step_response': '阶跃响应',
-        '02_pid_tuning': 'PID 调参',
-        '03_bode_margins': 'Bode 裕度',
-        '04_root_locus': '根轨迹',
-        '05_state_space': '状态空间',
-        '06_discretization': '离散化',
-      }
-      return { ...item, title: names[item.path.split('/').pop().replace(/\.png$/i, '')] || item.title }
-    })
-  const quizPath = path.join(WORKBENCH_ROOT, '05-工具', '题库.md')
-  const calcPath = path.join(WORKBENCH_ROOT, '05-工具', '计算题.md')
+  const subject = cfg.subjects[0]
+  const quizPath = path.join(WORKBENCH_ROOT, subject.question_bank || '05-工具/题库.md')
+  const calcPath = path.join(WORKBENCH_ROOT, subject.calc_bank || '05-工具/计算题.md')
   const formulaPath = path.join(WORKBENCH_ROOT, '05-工具', '公式卡片.csv')
+  const cockpitPath = path.join(WORKBENCH_ROOT, '05-工具', '学习驾驶舱.html')
   const quizText = readText(quizPath)
   const calcText = readText(calcPath)
   const formulaRows = parseCsv(readText(formulaPath))
   const quizCount = Number((quizText.match(/共\s*(\d+)\s*题/) || [])[1]) || (quizText.match(/^\*\*\d+\.\*\*/gm) || []).length
   const calcCount = Number((calcText.match(/共\s*(\d+)\s*道/) || [])[1]) || (calcText.match(/^##\s*题\s*\d+/gm) || []).length
   const docBase = [
-    { id: 'quiz', title: '自测题库', kind: 'markdown', path: resourcePath(quizPath), meta: `${quizCount} 题 · 按章分组`, hint: '合上书先做，再对答案' },
-    { id: 'calc', title: '计算题', kind: 'markdown', path: resourcePath(calcPath), meta: `${calcCount} 道 · 含详解`, hint: '先手写步骤，再展开答案' },
+    { id: 'quiz', title: `${subject.name} · 自测题库`, kind: 'markdown', path: resourcePath(quizPath), meta: `${quizCount} 题 · 按章分组`, hint: '合上书先做，再对答案' },
+    { id: 'calc', title: `${subject.name} · 计算题`, kind: 'markdown', path: resourcePath(calcPath), meta: `${calcCount} 道 · 含详解`, hint: '先手写步骤，再展开答案' },
     { id: 'formula', title: '公式卡片', kind: 'formula', path: resourcePath(formulaPath), meta: `${Math.max(0, formulaRows.length - 1)} 张 · Anki CSV`, hint: '碎片时间背公式' },
-    { id: 'cockpit', title: '学习驾驶舱', kind: 'html', path: resourcePath(path.join(WORKBENCH_ROOT, '05-工具', '学习驾驶舱.html')), meta: '8 页 · 总览/导图/自测/诊断', hint: '完整的手工看板与自测入口' },
-    { id: 'diagnose', title: '学习诊断', kind: 'note', path: '', meta: '读学习档案 → 薄弱章', hint: 'python 05-工具\\诊断.py --file 学习档案.json' },
   ]
+  if (fs.existsSync(cockpitPath)) {
+    docBase.push({ id: 'cockpit', title: '学习驾驶舱', kind: 'html', path: resourcePath(cockpitPath), meta: '总览/导图/自测/诊断', hint: '完整的手工看板与自测入口' })
+  }
+  if (fs.existsSync(path.join(WORKBENCH_ROOT, '05-工具', '诊断.py'))) {
+    docBase.push({ id: 'diagnose', title: '学习诊断', kind: 'note', path: '', meta: '读学习档案 → 薄弱章', hint: 'python 05-工具\\诊断.py --file 学习档案.json' })
+  }
   return jsonResponse({
     ok: true,
     stats: {
@@ -2037,21 +2105,29 @@ function handleResourcesRequest() {
   })
 }
 
-const RESOURCE_FILES = new Set([
-  '00-规划/全流程思维导图.png',
-  '00-规划/全流程思维导图.md',
-  '05-工具/题库.md',
-  '05-工具/计算题.md',
-  '05-工具/公式卡片.csv',
-  '05-工具/学习驾驶舱.html',
-])
+function resourceFiles() {
+  const cfg = readWorkbenchConfig()
+  const subject = cfg.subjects[0]
+  return new Set([
+    '00-规划/全流程思维导图.png',
+    '00-规划/全流程思维导图.md',
+    subject.question_bank || '05-工具/题库.md',
+    subject.calc_bank || '05-工具/计算题.md',
+    '05-工具/公式卡片.csv',
+    '05-工具/学习驾驶舱.html',
+  ])
+}
 
 function isAllowedResource(rel) {
   const p = String(rel || '').replace(/\\/g, '/')
   if (!p || p.startsWith('..') || p.includes('\0')) return false
-  if (RESOURCE_FILES.has(p)) return true
-  if (p.startsWith('01-自动控制原理/思维导图/') && /\.(png|md)$/i.test(p)) return true
-  if (p.startsWith('03-测控基础/') && /(^|\/)思维导图.*\.(png|md)$/i.test(p)) return true
+  if (resourceFiles().has(p)) return true
+  const cfg = readWorkbenchConfig()
+  for (const subject of cfg.subjects) {
+    for (const dir of subject.mindmap_dirs || []) {
+      if (p.startsWith(dir + '/') && /\.(png|md)$/i.test(p)) return true
+    }
+  }
   if (p.startsWith('02-仿真实验/out/') && /\.png$/i.test(p)) return true
   if (p.startsWith('06-笔记/详解/') && /\.(html|png|jpe?g|svg|webp|gif)$/i.test(p)) return true
   return false
@@ -2097,16 +2173,18 @@ async function handleNoteContentRequest(request) {
     id = new URL(request.url).searchParams.get('id') || ''
   } catch { /* URL 解析失败按空 id 处理 */ }
   const wanted = String(id).replace(/\\/g, '/')
+  const subject = primarySubject()
+  const wrongId = wrongBookId()
   let note = (notesCache.data?.notes || []).find((item) => String(item.id).replace(/\\/g, '/') === wanted)
   // 错题本已从笔记索引独立出去，但仍允许通过同一个只读正文接口打开。
-  if (!note && wanted === WRONG_BOOK_ID) {
+  if (!note && wanted === wrongId) {
     note = {
-      id: WRONG_BOOK_ID,
+      id: wrongId,
       title: '错题本',
-      subject: '自动控制原理',
+      subject: subject.name,
       type: '错题',
       updated: '',
-      path: '01-自动控制原理\\错题本.md',
+      path: subject.wrong_book.replace(/\//g, '\\'),
     }
   }
   // 索引可能比磁盘旧；找不到时强制重扫一次再试。
@@ -2175,7 +2253,7 @@ async function handleWrongBookSaveRequest(request) {
   }
 
   const root = path.resolve(WORKBENCH_ROOT)
-  const abs = path.resolve(root, '01-自动控制原理', '错题本.md')
+  const abs = path.resolve(root, primarySubject().wrong_book)
   const rel = path.relative(root, abs)
   if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) {
     return jsonResponse({ ok: false, error: '错题本路径不在工作台内' }, 400)
@@ -2210,8 +2288,8 @@ async function handleWrongBookSaveRequest(request) {
       message: '错题本已保存',
       bytes: Buffer.byteLength(next, 'utf8'),
       updated: new Date().toISOString(),
-      id: WRONG_BOOK_ID,
-      path: WRONG_BOOK_ID,
+      id: wrongBookId(),
+      path: wrongBookId(),
     })
   } catch (error) {
     try { fs.unlinkSync(tmp) } catch { /* 临时文件已清理 */ }

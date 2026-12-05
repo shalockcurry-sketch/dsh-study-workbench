@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "DSH 学习工作台",
+  "major": "通用",
+  "exam": {
+    "name": "目标考试",
+    "date": "",
+    "phases": []
+  },
+  "subjects": [
+    {
+      "id": "major",
+      "name": "专业课",
+      "dir": "01-专业课",
+      "wrong_book": "01-专业课/错题本.md",
+      "mindmap_dirs": ["01-专业课/思维导图"],
+      "question_bank": "05-工具/题库.md",
+      "calc_bank": "05-工具/计算题.md"
+    },
+    {
+      "id": "foundation",
+      "name": "基础课",
+      "dir": "03-基础课",
+      "wrong_book": "03-基础课/错题本.md",
+      "mindmap_dirs": ["03-基础课"]
+    }
+  ],
+  "note_subjects": ["未分类", "专业课", "基础课", "数学", "英语", "政治", "科研", "规划", "复盘"]
+}

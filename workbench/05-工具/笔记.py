@@ -1,16 +1,17 @@
 """笔记汇总与分类：扫描工作台里的 Markdown，生成一份可筛选的笔记索引。
 
 数据源：
-  - 已有学习文档：00-规划 / 01-自动控制原理 / 03-测控基础 / 04-科研 / 99-每周复盘.md
+  - 已有学习文档：00-规划 / 04-科研 / 99-每周复盘.md
+  - 科目目录：由 工作台配置.json 的 subjects 决定（默认 01-专业课、03-基础课）
   - 新笔记：06-笔记/**/*.md（带 frontmatter：title / subject / type / tags）
-  - 01-自动控制原理/错题本.md 是独立台账，不进入笔记索引（面板「打开错题本」直接读）
+  - 各科目错题本是独立台账，不进入笔记索引（面板「打开错题本」直接读）
 
 用法：
   python 笔记.py build                         # 生成 笔记汇总.json
   python 笔记.py list                          # 按科目/类型看全部笔记
-  python 笔记.py list --subject 自动控制原理 --type 章节精华
+  python 笔记.py list --subject 专业课 --type 章节精华
   python 笔记.py stats                         # 科目/类型/标签计数
-  python 笔记.py add --title "根轨迹分离点" --subject 自动控制原理 --type 随手笔记 --tags "根轨迹,易错" --content "..."
+  python 笔记.py add --title "一个概念怎么用" --subject 专业课 --type 随手笔记 --tags "概念,易错" --content "..."
   python 笔记.py add --json note.json          # 面板/宿主用：从 JSON 读 title/subject/type/tags/content
 """
 from __future__ import annotations
@@ -26,17 +27,17 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 NOTES_DIR = ROOT / "06-笔记"
 OUT = HERE / "笔记汇总.json"
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import 工作台配置 as wbcfg  # noqa: E402
 
+_CFG = wbcfg.load()
 # 扫描哪些目录；值是默认科目。06-笔记 单独处理，frontmatter 里的 subject 优先。
-ROOTS = [
-    ("00-规划", "规划"),
-    ("01-自动控制原理", "自动控制原理"),
-    ("03-测控基础", "测控基础"),
-    ("04-科研", "科研"),
-]
+ROOTS = [("00-规划", "规划"), ("04-科研", "科研")]
+ROOTS += [(s["dir"], s["name"]) for s in _CFG["subjects"]]
 EXTRA_FILES = [ROOT / "99-每周复盘.md"]
 # 错题本是独立台账：仍由 错题重做.py / 看板数据.py / 面板「打开错题本」读取，但不进入笔记索引。
-NON_NOTE_FILES = {(ROOT / "01-自动控制原理" / "错题本.md").resolve()}
+NON_NOTE_FILES = {(ROOT / s["wrong_book"]).resolve() for s in _CFG["subjects"]}
 
 DEFAULT_SUBJECT = "未分类"
 DEFAULT_TYPE = "随手笔记"
@@ -352,7 +353,7 @@ def cmd_add(args) -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="控制学习工作台 · 笔记汇总与分类")
+    ap = argparse.ArgumentParser(description="学习工作台 · 笔记汇总与分类")
     sub = ap.add_subparsers(dest="cmd")
     p_build = sub.add_parser("build")
     p_build.add_argument("--out")
@@ -390,3 +391,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

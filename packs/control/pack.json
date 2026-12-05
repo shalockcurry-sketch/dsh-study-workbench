@@ -1,0 +1,21 @@
+{
+  "id": "control",
+  "name": "控制科学与工程示例包",
+  "version": "1.0.0",
+  "description": "测控→控制考研的完整示例：自动控制原理知识地图、思维导图、6 个仿真、题库/计算题/驾驶舱，以及 7 个控制专用技能和旧版控制教练预设。",
+  "skills": [
+    "control-study-coach",
+    "auto-control-theory",
+    "control-socratic-tutor",
+    "control-sim-lab",
+    "measurement-signal-foundation",
+    "control-kaoyan-roadmap",
+    "control-research-entry"
+  ],
+  "workbench": "workbench",
+  "preset": "preset/control-study-workbench",
+  "notes": [
+    "安装后工作台会直接使用控制模板；通用模板不会被覆盖。",
+    "旧版控制预设仍可用，但推荐用通用预设 + 本包技能。"
+  ]
+}

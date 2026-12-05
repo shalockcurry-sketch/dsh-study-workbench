@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "note": "窗口与总量是按常见校历/考试节奏填的模板，按本校校历和目标校招生简章改",
+  "long": [
+    {
+      "id": "math",
+      "name": "数学一",
+      "hours_per_week": 8,
+      "note": "课本 + 660 题，P0–P6 主线",
+      "paused": true
+    },
+    {
+      "id": "english",
+      "name": "英语一",
+      "hours_per_week": 4,
+      "note": "词汇每天 20 分钟，真题从 P3 起",
+      "paused": true
+    },
+    {
+      "id": "auto",
+      "name": "自动控制原理",
+      "hours_per_week": 6,
+      "note": "专业课主线，配知识地图与错题本",
+      "paused": true
+    },
+    {
+      "id": "measure",
+      "name": "测控基础",
+      "hours_per_week": 3,
+      "note": "传感器 / 误差 / 信号，跟课程同步",
+      "paused": true
+    }
+  ],
+  "sprint": [
+    {
+      "id": "final-auto",
+      "name": "期末冲刺·自控",
+      "from": "2026-12-01",
+      "to": "2027-01-15",
+      "total_units": 12,
+      "done_units": 0,
+      "unit": "章",
+      "hours_per_day": 1.5,
+      "note": "按教学周倒排；窗口按本校校历改",
+      "paused": true
+    },
+    {
+      "id": "mock",
+      "name": "真题模考",
+      "from": "2028-10-01",
+      "to": "2028-12-20",
+      "total_units": 20,
+      "done_units": 0,
+      "unit": "套",
+      "hours_per_day": 2.0,
+      "note": "近 20 年真题，一周 2–3 套，含批改与错题回炉"
+    },
+    {
+      "id": "reinterview",
+      "name": "复试准备",
+      "from": "2029-01-01",
+      "to": "2029-03-31",
+      "total_units": 6,
+      "done_units": 0,
+      "unit": "轮",
+      "hours_per_day": 2.0,
+      "note": "笔试+面试+英语口语，按轮推进"
+    }
+  ]
+}

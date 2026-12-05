@@ -1,4 +1,4 @@
-// toggle_workbench.mjs —— 控制学习工作台插件的命令行开关
+// toggle_workbench.mjs —— 学习工作台插件的命令行开关
 //
 // 用法（在工作台根目录下）：
 //   node 05-工具\toggle_workbench.mjs list              列出全部开关状态
@@ -12,10 +12,10 @@
 //
 // 开关机制：
 //   · 状态源 = 插件自带 cordis.patch.yml（DSH 通过 profile bundles 应用它；改本文件即改插件声明）；
-//   · skill 型（coach/theory/tutor/simlab/model/measurement/kaoyan/research）：
+//   · skill 型（coach/theory/tutor/simlab/model/pack/kaoyan/research）：
 //     把技能目录在 $DSH_HOME\skills 与 $DSH_HOME\skills-off 之间搬移（硬开关）；
 //   · behavior 型（web/schedule/ask/todo/cockpit/quiz/mindmap）：
-//     写入状态文件，由「控制学习教练」人设遵守（软开关）。
+//     写入状态文件，由「学习工作台教练」人设遵守（软开关）。
 //   改动后重启 DSH 生效。
 import fs from 'node:fs'
 import path from 'node:path'
@@ -27,7 +27,7 @@ const DSH_HOME = process.env.DSH_HOME || path.join(os.homedir(), '.dsh')
 const SKILLS_DIR = path.join(DSH_HOME, 'skills')
 const SKILLS_OFF_DIR = path.join(DSH_HOME, 'skills-off')
 function pluginDir() {
-  const fromEnv = String(process.env.DSH_CONTROL_WORKBENCH_PLUGIN || '').trim()
+  const fromEnv = String(process.env.DSH_STUDY_WORKBENCH_PLUGIN || process.env.DSH_CONTROL_WORKBENCH_PLUGIN || '').trim()
   if (fromEnv) return path.resolve(fromEnv)
   const installed = path.join(DSH_HOME, 'profiles', 'desktop', 'node_modules', 'dsh-control-workbench')
   if (fs.existsSync(installed)) return installed
@@ -39,7 +39,7 @@ const SESSION_DIR = path.join(HERE, '会话开关')
 
 const HEADER = [
   '# ============================================================================',
-  '# dsh-control-workbench —— DSH bundle patch（插件唯一登记入口）',
+  '# dsh-control-workbench —— DSH bundle patch（插件唯一登记入口；包名保留以兼容旧版）',
   '# ============================================================================',
   '# 本插件通过 profile package.json 的 dependencies + dsh.profile.bundles 登记',
   '# （安装：node scripts/install.mjs 或 dsh plugin --profile desktop add link:<插件目录>）。',
@@ -50,14 +50,14 @@ const HEADER = [
 ].join('\n')
 
 const FEATURES = {
-  coach:       { label: '学习流程教练',       type: 'skill',    folder: 'control-study-coach' },
-  theory:      { label: '概念讲解与解题批改', type: 'skill',    folder: 'auto-control-theory' },
-  tutor:       { label: '追问讲解与诊断补强', type: 'skill',    folder: 'control-socratic-tutor' },
-  simlab:      { label: '仿真实验',           type: 'skill',    folder: 'control-sim-lab' },
+  coach:       { label: '学习流程教练',       type: 'skill',    folder: 'study-coach' },
+  theory:      { label: '概念讲解与解题批改', type: 'skill',    folder: 'concept-tutor' },
+  tutor:       { label: '追问讲解与诊断补强', type: 'skill',    folder: 'socratic-tutor' },
+  simlab:      { label: '仿真实验',           type: 'skill',    folder: 'sim-lab' },
   model:       { label: '三维建模',           type: 'skill',    folder: 'blender-modeling' },
-  measurement: { label: '测控基础',           type: 'skill',    folder: 'measurement-signal-foundation' },
-  kaoyan:      { label: '考研规划与择校',     type: 'skill',    folder: 'control-kaoyan-roadmap' },
-  research:    { label: '科研入门',           type: 'skill',    folder: 'control-research-entry' },
+  pack:        { label: '专业包构建',         type: 'skill',    folder: 'major-pack-builder' },
+  kaoyan:      { label: '考试规划与择校',     type: 'skill',    folder: 'exam-roadmap' },
+  research:    { label: '科研入门',           type: 'skill',    folder: 'research-entry' },
   web:         { label: '联网检索',           type: 'behavior' },
   schedule:    { label: '定时提醒',           type: 'behavior' },
   ask:         { label: '主动提问与追问',     type: 'behavior' },
@@ -108,10 +108,10 @@ function moveSkill(id, on) {
 
 function writeStateFile(state) {
   const lines = [
-    '# 控制学习工作台 · 功能开关状态',
+    '# 学习工作台 · 功能开关状态',
     '# 由插件 dsh-control-workbench（DSH 启动时同步）与 05-工具\\toggle_workbench.mjs（手动切换时）共同维护。',
     '# 人设规则：先读本文件；off 的功能不使用其技能/工具/脚本；技能开关改动后重启 DSH 生效。',
-    'format: control-workbench-switches',
+    'format: study-workbench-switches',
     'version: 1',
     `updated_at: ${new Date().toISOString()}`,
     `workbench_root: ${path.dirname(HERE)}`,
@@ -129,7 +129,7 @@ function writeStateFile(state) {
 }
 
 function printList(state) {
-  console.log(`插件 dsh-control-workbench 总开关：${state.master === 'on' ? '启用' : '停用'}`)
+  console.log(`插件 dsh-control-workbench（学习工作台）总开关：${state.master === 'on' ? '启用' : '停用'}`)
   console.log('功能开关（重启 DSH 后生效）：')
   for (const id of IDS) {
     const meta = FEATURES[id]
@@ -139,7 +139,7 @@ function printList(state) {
   }
 }
 
-/** 会话级覆盖：05-工具\会话开关\<会话id>.yaml（由「控制学习教练」人设在本会话内读写）。 */
+/** 会话级覆盖：05-工具\会话开关\<会话id>.yaml（由「学习工作台教练」人设在本会话内读写）。 */
 function readSessionFile(id) {
   const f = path.join(SESSION_DIR, `${id}.yaml`)
   if (!fs.existsSync(f)) return null

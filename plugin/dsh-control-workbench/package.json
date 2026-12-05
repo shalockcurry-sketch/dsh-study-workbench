@@ -1,13 +1,17 @@
 {
   "name": "dsh-control-workbench",
-  "version": "0.21.1",
-  "description": "把自动控制原理、测控基础与考研复习整合成一个 DSH 工作台插件：五个右侧栏面板、15 个功能开关、本地台账与 AI 家教入口。",
+  "version": "1.0.0",
+  "description": "DSH 学习工作台通用版（包名保留以兼容旧安装）：任意专业可用的右侧栏学习面板、每日闭环、间隔复习、错题队列、笔记、网课与 AI 家教入口；专业内容以 packs 形式替换。",
   "keywords": [
     "dsh",
     "dsh-plugin",
     "deepseek-harness",
-    "control-theory",
     "study-workbench",
+    "study-planner",
+    "spaced-repetition",
+    "major-pack",
+    "any-major",
+    "control-theory",
     "kaoyan",
     "blender",
     "3d-modeling"

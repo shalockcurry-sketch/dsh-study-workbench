@@ -2,16 +2,17 @@
 """薄弱点清单 1.0：把「知识地图状态 + 错题本 + 复习遗忘」合成一张可执行清单。
 
 事实源：
-  01-自动控制原理/知识地图.md 的「## 章节表」
-  01-自动控制原理/错题本.md 的「## 记录表」
+  工作台配置.json 里主科目的 知识地图.md 的「## 章节表」
+  同一科目的 错题本.md 的「## 记录表」
   05-工具/复习记录.csv（存在时）
 输出：
-  默认打印 JSON；--out 写 Markdown（也支持 .json）
+  默认打印 JSON；--out 写 Markdown（也支持 .json）。
 
 用法：
   python 05-工具\薄弱点.py
   python 05-工具\薄弱点.py --out 05-工具\薄弱点清单.md
   python 05-工具\薄弱点.py --date 2026-12-01
+  python 05-工具\薄弱点.py --subject 基础课
 """
 from __future__ import annotations
 
@@ -19,22 +20,29 @@ import argparse
 import csv
 import json
 import re
+import sys
 from collections import Counter, defaultdict
 from datetime import date, datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-MAP = ROOT / "01-自动控制原理" / "知识地图.md"
-WRONG = ROOT / "01-自动控制原理" / "错题本.md"
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import 工作台配置 as wbcfg  # noqa: E402
+
+_CFG = wbcfg.load()
+_SUBJECT = _CFG["subjects"][0]
+MAP = ROOT / _SUBJECT["dir"] / "知识地图.md"
+WRONG = ROOT / _SUBJECT["wrong_book"]
 REVIEW = HERE / "复习记录.csv"
 
 STATUS_SCORE = {"未学": 24, "学过": 12, "能讲": 0}
 ERROR_LABEL = {
     "C": "概念不清",
-    "M": "模型错",
-    "J": "判据用错",
-    "A": "算术/代数",
+    "M": "模型/方法错",
+    "J": "判断/推理错",
+    "A": "算术/表达",
     "R": "审题",
     "T": "时间",
 }
@@ -194,8 +202,7 @@ def render_markdown(data: dict) -> str:
     lines = [
         "# 薄弱点清单",
         "",
-        f"> 自动生成：{data['generated_at']}｜口径：知识地图状态 + 错题本记录 + 复习遗忘。",
-        "> 修改源文件后重跑：`python 05-工具\\薄弱点.py --out 05-工具\\薄弱点清单.md`。",
+        f"> 自动生成：{data['generated_at']}｜口径：知识地图状态 + 错题本记录 + 复习遗忘。",        "> 修改源文件后重跑：`python 05-工具\\薄弱点.py --out 05-工具\\薄弱点清单.md`。",
         "",
         "## 优先补强",
         "",
@@ -250,12 +257,26 @@ def render_markdown(data: dict) -> str:
     return "\n".join(lines)
 
 
+def use_subject(name: str) -> None:
+    global MAP, WRONG, _SUBJECT
+    for subject in _CFG["subjects"]:
+        if name in {subject["name"], subject["id"], subject["dir"]}:
+            _SUBJECT = subject
+            MAP = ROOT / subject["dir"] / "知识地图.md"
+            WRONG = ROOT / subject["wrong_book"]
+            return
+    raise SystemExit(f"工作台配置里没有这个科目：{name}")
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="控制学习工作台 · 薄弱点清单")
+    ap = argparse.ArgumentParser(description="学习工作台 · 薄弱点清单")
     ap.add_argument("--out", default=None, help="输出文件（.md 或 .json）")
     ap.add_argument("--date", default=None, help="按指定日期生成，格式 YYYY-MM-DD")
+    ap.add_argument("--subject", default=None, help="科目名/ID/目录，默认取配置里的第一个")
     ap.add_argument("--quiet", action="store_true", help="不打印写出提示")
     args = ap.parse_args()
+    if args.subject:
+        use_subject(args.subject)
 
     today = date.fromisoformat(args.date) if args.date else date.today()
     data = build(today)

@@ -7,12 +7,12 @@
   - 有原图就嵌入原图；没有原图时自动生成「解题路径图」；
   - 自动识别 A/B/C/D 选项与答案，正确项单独高亮；
   - 公式用 matplotlib.mathtext 转成内嵌 SVG，离线也能看；
-  - 不依赖任何科目专用字段，适用于高数、英语、自控、力学等。
+  - 不依赖任何科目专用字段，适用于数学、英语、专业课、力学等。
 
 用法：
   python 详解.py "05-工具\题库.md"
   python 详解.py "06-笔记\详解源\高数-极限.md" --out "06-笔记\详解\高数-极限.html"
-  python 详解.py "05-工具\计算题.md" --title "计算题详解" --subject "自动控制原理"
+  python 详解.py "05-工具\计算题.md" --title "计算题详解" --subject "专业课"
 
 输入格式（推荐，全部可选）：
   # 科目 / 试卷标题
@@ -55,7 +55,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable
 
-WORKBENCH_ROOT = Path(os.environ.get("CONTROL_WORKBENCH_ROOT") or os.environ.get("STUDY_WORKBENCH") or Path(__file__).resolve().parents[1])
+WORKBENCH_ROOT = Path(os.environ.get("STUDY_WORKBENCH_ROOT") or os.environ.get("CONTROL_WORKBENCH_ROOT") or os.environ.get("STUDY_WORKBENCH") or Path(__file__).resolve().parents[1])
 DEFAULT_OUT_DIR = WORKBENCH_ROOT / "06-笔记" / "详解"
 SOURCE_DIR = WORKBENCH_ROOT / "06-笔记" / "详解源"
 MAX_IMAGE_BYTES = 8 * 1024 * 1024

@@ -1,7 +1,8 @@
 """错题重做队列 1.0（Quizlet / Anki 式：按当天 → 3 → 7 → 21 天推题）。
 
-事实源：01-自动控制原理/错题本.md 的「## 记录表」小节。
+事实源：工作台配置里主科目的错题本（默认 01-专业课/错题本.md）的「## 记录表」小节。
 状态文件：同目录 错题复习.json（记录每次打勾的日期，便于算下次到期）。
+旧版没有 工作台配置.json 时，自动回退到 01-自动控制原理/错题本.md。
 
 规则：
   - 记录表每行最后是「复习（1/2/3/4）」勾选格 ☐☐☐☐。
@@ -29,7 +30,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-NOTE = ROOT / "01-自动控制原理" / "错题本.md"
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import 工作台配置 as wbcfg  # noqa: E402
+
+NOTE = wbcfg.wrong_book()
 STATE = HERE / "错题复习.json"
 STEPS = [1, 3, 7, 21]      # 名义日程，用于文案
 GAPS = [1, 2, 4, 14]       # 实际间隔：按上次复习日往后推
@@ -212,7 +217,7 @@ def cmd_tick(state, idx, when):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="控制学习工作台 · 错题重做队列")
+    ap = argparse.ArgumentParser(description="学习工作台 · 错题重做队列")
     sub = ap.add_subparsers(dest="cmd")
     sub.add_parser("due")
     sub.add_parser("list")
@@ -239,3 +244,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

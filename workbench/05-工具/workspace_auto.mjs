@@ -1,7 +1,7 @@
 // workspace_auto.mjs —— 按「会话所在工作区」自动套用 15 个功能开关
 //
 // 语义：
-//   · 会话工作区在 $env:CONTROL_WORKBENCH_ROOT之下 → 学习工作区：15 项自动启用（尊重全局关掉的项），人设主动使用；
+//   · 会话工作区在 $env:STUDY_WORKBENCH_ROOT之下 → 学习工作区：15 项自动启用（尊重全局关掉的项），人设主动使用；
 //   · 其他工作区 → 默认 15 项全关，只当普通助教，不读工作台文件、不引用导图/驾驶舱/题库；
 //   · 用户在本会话里显式说「本会话关掉/打开 X」→ 记为 manual 覆盖，跨自动检测保留。
 //
@@ -22,12 +22,14 @@ const SESSION_DIR = path.join(HERE, '会话开关')
 const STATE_FILE = path.join(HERE, '插件开关.yaml')
 const DSH_HOME = process.env.DSH_HOME || path.join(process.env.USERPROFILE || '', '.dsh')
 function configuredRoot() {
-  const fromEnv = String(process.env.CONTROL_WORKBENCH_ROOT || '').trim()
+  const fromEnv = String(process.env.STUDY_WORKBENCH_ROOT || process.env.CONTROL_WORKBENCH_ROOT || '').trim()
   if (fromEnv) return path.resolve(fromEnv)
-  try {
-    const fromFile = fs.readFileSync(path.join(DSH_HOME, 'control-workbench-root.txt'), 'utf8').trim()
-    if (fromFile) return path.resolve(fromFile)
-  } catch { /* 未安装时退回脚本所在工作台 */ }
+  for (const name of ['study-workbench-root.txt', 'control-workbench-root.txt']) {
+    try {
+      const fromFile = fs.readFileSync(path.join(DSH_HOME, name), 'utf8').trim()
+      if (fromFile) return path.resolve(fromFile)
+    } catch { /* 继续找下一个 */ }
+  }
   return path.dirname(HERE)
 }
 const WORKBENCH_ROOT = configuredRoot()
@@ -40,8 +42,8 @@ const FEATURES = {
   tutor: { label: '追问讲解与诊断补强', type: 'skill' },
   simlab: { label: '仿真实验', type: 'skill' },
   model: { label: '三维建模', type: 'skill' },
-  measurement: { label: '测控基础', type: 'skill' },
-  kaoyan: { label: '考研规划与择校', type: 'skill' },
+  pack: { label: '专业包构建', type: 'skill' },
+  kaoyan: { label: '考试规划与择校', type: 'skill' },
   research: { label: '科研入门', type: 'skill' },
   web: { label: '联网检索', type: 'behavior' },
   schedule: { label: '定时提醒', type: 'behavior' },

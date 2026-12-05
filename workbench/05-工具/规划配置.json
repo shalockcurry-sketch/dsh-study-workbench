@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "示例配置：只排 state=active 且时间窗与本周重叠的计划；把日期、科目和时长改成自己的。",
+  "note": "通用模板：只排 state=active 且时间窗覆盖目标周的计划；先改成自己的考试与日期。",
   "settings": {
     "weekly_capacity_hours": 14.0,
     "round_to": 0.5,
@@ -17,41 +17,34 @@
   },
   "plans": [
     {
-      "id": "kaoyan",
-      "name": "考研",
-      "kind": "kaoyan",
+      "id": "main-exam",
+      "name": "主考试",
+      "kind": "exam",
       "state": "paused",
-      "start": "2027-09-01",
-      "end": "2028-12-20",
-      "exam": "2028-12-20",
+      "start": "2027-03-01",
+      "end": "",
+      "exam": "",
       "weekly_hours": 10,
       "priority": 3,
-      "subjects": [
-        "数学一",
-        "英语一",
-        "自动控制原理",
-        "测控基础"
-      ],
-      "note": "示例计划：院校未定，以目标校当年招生目录为准。"
+      "subjects": ["专业课", "基础课", "数学", "英语"],
+      "note": "改成主考试、证书、课程或校内考试；日期以官方通知为准。"
     },
     {
-      "id": "cet6",
-      "name": "六级",
-      "kind": "cet6",
+      "id": "certificate",
+      "name": "证书/语言",
+      "kind": "certificate",
       "state": "paused",
       "start": "2027-03-01",
       "end": "",
       "exam": "",
       "weekly_hours": 3,
       "priority": 4,
-      "subjects": [
-        "英语"
-      ],
-      "note": "示例计划：考试日期未定，开启前补日期或目标分数。"
+      "subjects": ["英语"],
+      "note": "四六级、雅思、计算机等级等。"
     },
     {
-      "id": "other",
-      "name": "其他科目",
+      "id": "coursework",
+      "name": "课程与竞赛",
       "kind": "other",
       "state": "paused",
       "start": "2027-03-01",
@@ -59,10 +52,8 @@
       "exam": "",
       "weekly_hours": 4,
       "priority": 2,
-      "subjects": [
-        "课程/期末/竞赛"
-      ],
-      "note": "示例计划：课程作业、期末或竞赛。"
+      "subjects": ["课程/期末/竞赛"],
+      "note": "课程作业、期末、竞赛。"
     }
   ],
   "auto_plan": true

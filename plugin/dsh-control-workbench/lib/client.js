@@ -1,5 +1,5 @@
 // dsh-control-workbench 客户端半边（浏览器）：
-//   在 DSH 设置面板里注册一个独立的「控制设置」分区（settings.section 槽位），
+//   在 DSH 设置面板里注册一个独立的「学习设置」分区（settings.section 槽位），
 //   分区内渲染 15 个功能开关，读写走宿主 configForms（与 DSH 自带设置页同一份
 //   配置镜像与写入通道，见 dsh-settings 的 ConfigForms/volatile 机制）。
 // 打包约定（同 @linxin666/dsh-client-ui-skill-explorer）：
@@ -16,12 +16,12 @@ window.__ModuleLoader__.load({
 
     const FEATURES = [
       { id: "coach", kind: "技能", label: "学习流程教练", hint: "每日闭环 · 复习调度 · 周复盘" },
-      { id: "theory", kind: "技能", label: "概念讲解与解题批改", hint: "自控原理推导与解题批改" },
+      { id: "theory", kind: "技能", label: "概念讲解与解题批改", hint: "按科目讲解 · 推导 · 批改" },
       { id: "tutor", kind: "技能", label: "追问讲解与诊断补强", hint: "六段讲解 · 主动提问 · 掌握诊断" },
-      { id: "simlab", kind: "技能", label: "仿真实验", hint: "python-control 仿真与出图" },
+      { id: "simlab", kind: "技能", label: "仿真实验", hint: "Python / 数值实验与出图" },
       { id: "model", kind: "技能", label: "三维建模", hint: "Blender 白模 · 曲面 · 装配 · 导出" },
-      { id: "measurement", kind: "技能", label: "测控基础", hint: "误差 · 传感器 · 信号采集" },
-      { id: "kaoyan", kind: "技能", label: "考研规划与择校", hint: "时间轴 · 择校 · 真题策略" },
+      { id: "pack", kind: "技能", label: "专业包构建", hint: "把任意专业接进工作台" },
+      { id: "kaoyan", kind: "技能", label: "考试规划与择校", hint: "时间轴 · 择校 · 真题策略" },
       { id: "research", kind: "技能", label: "科研入门", hint: "文献 · 复现 · 联系导师" },
       { id: "web", kind: "行为", label: "联网检索", hint: "off 时人设不使用联网检索" },
       { id: "schedule", kind: "行为", label: "定时提醒", hint: "off 时人设不创建定时任务" },
@@ -3293,7 +3293,7 @@ window.__ModuleLoader__.load({
 
       return react.createElement("div", { className: "cwb-settings" },
         react.createElement("div", { className: "cwb-head" },
-          react.createElement("span", { className: "cwb-title" }, "控制学习工作台 · 功能开关"),
+          react.createElement("span", { className: "cwb-title" }, "学习工作台 · 功能开关"),
           react.createElement("span", { className: "cwb-sub" }, "dsh-control-workbench"),
           react.createElement("span", { className: "cwb-count" }, `开启 ${onCount}/${FEATURES.length}`),
           react.createElement("button", {
@@ -3327,7 +3327,7 @@ window.__ModuleLoader__.load({
       );
     }
 
-    /* ── 学习看板：DSH 右侧栏「控制学习」标签页 ─────────────────────── */
+    /* ── 学习看板：DSH 右侧栏「学习」标签页 ─────────────────────── */
 
     const h = react.createElement;
     const DASH_URL = "api/control-workbench/status";
@@ -3335,10 +3335,8 @@ window.__ModuleLoader__.load({
     const SUBJECT_URL = "api/control-workbench/subjects";
     const PLAN_URL = "api/control-workbench/plans";
     const LEDGER_URL = "api/control-workbench/ledger";
-    const WRONG_BOOK_ID = "01-自动控制原理/错题本.md";
     const WRONG_BOOK_SAVE_URL = "api/control-workbench/wrong-book";
-    const NOTES_URL = "api/control-workbench/notes";
-    const NOTE_CONTENT_URL = "api/control-workbench/note-content";
+    const NOTES_URL = "api/control-workbench/notes";    const NOTE_CONTENT_URL = "api/control-workbench/note-content";
     const IMPORT_URL = "api/control-workbench/import";
     const ASSET_URL = "api/control-workbench/asset";
     const RESOURCES_URL = "api/control-workbench/resources";
@@ -4045,7 +4043,7 @@ window.__ModuleLoader__.load({
               }, saving ? "保存中…" : "保存修改"),
             ] : [
               h("span", { className: "cwb-card-meta", key: "hint" },
-                editable ? "可编辑台账 · 保存后写回 01-自动控制原理\\错题本.md" : "只读预览 · 修改请编辑原文件"),
+                editable ? "可编辑台账 · 保存后写回主科目的错题本" : "只读预览 · 修改请编辑原文件"),
               editable && state.status === "ready" ? h("button", {
                 className: "cwb-btn", type: "button", key: "edit", onClick: startEdit,
               }, "编辑") : null,
@@ -4106,7 +4104,7 @@ window.__ModuleLoader__.load({
       );
     }
 
-    const PLAN_KIND_LABELS = { kaoyan: "考研", cet6: "六级", other: "其他" };
+    const PLAN_KIND_LABELS = { exam: "主考试", kaoyan: "考研", cet6: "六级", certificate: "证书/语言", other: "其他" };
 
     function planKindLabel(kind) {
       return PLAN_KIND_LABELS[kind] || kind || "其他";
@@ -4156,8 +4154,10 @@ window.__ModuleLoader__.load({
             className: "cwb-input", value: draft.kind || "other",
             onChange: (event) => setField("kind", event.target.value),
           },
+            h("option", { value: "exam" }, "主考试"),
             h("option", { value: "kaoyan" }, "考研"),
             h("option", { value: "cet6" }, "六级"),
+            h("option", { value: "certificate" }, "证书/语言"),
             h("option", { value: "other" }, "其他"),
           )),
           field("每周申请（小时）", textInput("hours", "number", "4", "0.5", { min: 0.5 })),
@@ -4365,7 +4365,7 @@ window.__ModuleLoader__.load({
       );
     }
 
-    const NOTE_SUBJECTS = ["未分类", "自动控制原理", "测控基础", "数学一", "英语一", "科研", "规划", "复盘"];
+    const NOTE_SUBJECTS = ["未分类", "专业课", "基础课", "数学", "英语", "政治", "科研", "规划", "复盘"];
     const NOTE_TYPES = ["随手笔记", "概念", "方法", "易错", "错题", "实验记录", "阅读", "复盘", "导入文件"];
 
     function ExplainPanel() {
@@ -4480,7 +4480,7 @@ window.__ModuleLoader__.load({
           h("label", { className: "cwb-field" },
             h("span", { className: "cwb-field-label" }, "科目（可选）"),
             h("input", {
-              className: "cwb-input", value: subject, placeholder: "例如：数学一 / 英语一 / 自控",
+              className: "cwb-input", value: subject, placeholder: "例如：专业课 / 数学 / 英语",
               onChange: (event) => setSubject(event.target.value),
             }),
           ),
@@ -4681,7 +4681,7 @@ window.__ModuleLoader__.load({
             field("标题", textInput("title", "一句话标题")),
             field("科目", picker("subject", subjectOptions)),
             field("类型", picker("type", typeOptions)),
-            field("标签", textInput("tags", "逗号分隔，例如 根轨迹, 易错")),
+            field("标签", textInput("tags", "逗号分隔，例如 公式, 易错")),
             field("正文", h("textarea", {
               className: "cwb-input cwb-textarea", value: draft.content,
               placeholder: "可以直接粘贴 Markdown…",
@@ -4957,7 +4957,7 @@ window.__ModuleLoader__.load({
     }
 
     function mapSubjectRank(item) {
-      return { "自动控制原理": 0, "测控基础": 1, "全流程": 2 }[item && item.group] ?? 9;
+      return { "全流程": 0 }[item && item.group] ?? 9;
     }
 
     function localDateKey(date = new Date()) {
@@ -5322,8 +5322,9 @@ window.__ModuleLoader__.load({
         };
       });
 
-      const groupOrder = ["自动控制原理", "测控基础", "全流程"];
-      const groupColor = { "自动控制原理": "#5b8cff", "测控基础": "#2ec4a6", "全流程": "#a78bfa" };
+      const groupOrder = ["全流程"];
+      const groupColor = {};
+      const GROUP_PALETTE = ["#5b8cff", "#2ec4a6", "#a78bfa", "#f59e0b", "#ef4444", "#06b6d4", "#84cc16"];
       const groupNames = Array.from(new Set(maps.map((item) => item.group || "未分类"))).sort((a, b) => {
         const ai = groupOrder.indexOf(a);
         const bi = groupOrder.indexOf(b);
@@ -5332,6 +5333,7 @@ window.__ModuleLoader__.load({
         if (bi < 0) return -1;
         return ai - bi;
       });
+      groupNames.forEach((name, index) => { groupColor[name] = GROUP_PALETTE[index % GROUP_PALETTE.length]; });
       const groupTree = groupNames.map((group) => {
         const items = maps.filter((item) => (item.group || "未分类") === group);
         const categoryMap = new Map();
@@ -6192,7 +6194,7 @@ window.__ModuleLoader__.load({
       const emptyHint = scope === "fav" ? "点任意卡片右上角的星标，就能在这里集中复习。"
         : scope === "mastered" ? "打开导图后点「标记掌握」，这里会成为你的复习清单。"
         : scope === "recent" ? "打开任意导图后，最近浏览会自动出现在这里。"
-        : "试试搜索「时域」「根轨迹」，或切换左侧分类。";
+        : "试试搜索「第 1 章」「重点」，或切换左侧分类。";
       const mapContent = filteredMaps.length
         ? (mode === "graph" ? graphView
           : mode === "list" ? h("div", { className: "cwb-rl-list" }, filteredMaps.map((item) => listRow(item, filteredMaps)))
@@ -7386,7 +7388,7 @@ window.__ModuleLoader__.load({
               h("label", null, "标题（可留空）"),
               h("input", {
                 type: "text",
-                placeholder: "例如：自动控制原理 第 3 讲",
+                placeholder: "例如：专业课 第 3 讲",
                 value: importForm.title,
                 onChange: (event) => setImportForm((prev) => ({ ...prev, title: event.target.value })),
               }),
@@ -7396,7 +7398,7 @@ window.__ModuleLoader__.load({
               h("input", {
                 type: "text",
                 list: "cwb-video-categories",
-                placeholder: "数学一 / 自动控制原理 / 新分类",
+                placeholder: "专业课 / 基础课 / 新分类",
                 value: importForm.category,
                 onChange: (event) => setImportForm((prev) => ({ ...prev, category: event.target.value })),
               }),
@@ -7433,7 +7435,7 @@ window.__ModuleLoader__.load({
                 value: categoryDraft,
                 onChange: (event) => setCategoryDraft(event.target.value),
                 onKeyDown: (event) => { if (event.key === "Enter") { event.preventDefault(); void createCategory(); } },
-                placeholder: "新分类名，例如：自动控制原理",
+                placeholder: "新分类名，例如：专业课",
                 "aria-label": "新分类名",
               }),
               h("button", { type: "button", className: "cwb-btn primary", disabled: categoryBusy || !categoryDraft.trim(), onClick: () => void createCategory() }, categoryBusy ? "处理中…" : "新建"),
@@ -8993,7 +8995,7 @@ window.__ModuleLoader__.load({
       const text = request && request.text ? String(request.text).trim() : "";
       const item = request && request.item ? request.item : null;
       const base = [
-        "请使用 control-socratic-tutor 技能，按「模式 F：拍题诊断与错题归档」带我。",
+        "请使用 socratic-tutor 技能，按「模式 F：拍题诊断与错题归档」带我。",
         "不要直接给完整答案；先让我说思路或卡点，再按七段诊断，最后归档。",
         "只处理这一道题/这一件事，不要一次铺开多章。",
         "公式用 LaTeX；结论要点名适用条件。",
@@ -9003,7 +9005,7 @@ window.__ModuleLoader__.load({
           base,
           "我接下来会在这个对话里上传题目截图。请先等我发图，不要先给答案。",
           "收到图后：先用一句话确认题目考什么；再问我“第一步会怎么做”；等我回答后再找最早出错的一步。",
-          "诊断完成后，把这道题追加到 01-自动控制原理/错题本.md 的「## 记录表」（7 列，不抄整题），并运行：",
+          "诊断完成后，把这道题追加到 主科目的错题本 的「## 记录表」（7 列，不抄整题），并运行：",
           "python 05-工具/薄弱点.py --out 05-工具/薄弱点清单.md",
           "最后告诉我写了哪一行、薄弱点清单更新了什么。",
         ].join("\n");
@@ -9012,7 +9014,7 @@ window.__ModuleLoader__.load({
         return [
           base,
           "现在做「复盘已有错题」，不是讲新知识。",
-          "先读 01-自动控制原理/错题本.md，并运行 python 05-工具/错题重做.py due 取今天到期的题。",
+          "先读 主科目的错题本，并运行 python 05-工具/错题重做.py due 取今天到期的题。",
           "一次只问一道：先让我重做，不要先给答案；我答完再指出第一处错误、给一句提醒。",
           "做对后运行 python 05-工具/错题重做.py tick <序号>；做错就保留队列并补记错因。",
           "复盘结束运行 python 05-工具/薄弱点.py --out 05-工具/薄弱点清单.md，用三行话说清最该补哪章、为什么、下一步做什么。",
@@ -9020,16 +9022,16 @@ window.__ModuleLoader__.load({
       }
       if (mode === "plan") {
         return [
-          "请使用 control-study-coach 技能，按工作台真实台账给我今天的学习安排。",
+          "请使用 study-coach 技能，按工作台真实台账给我今天的学习安排。",
           "先运行 python 05-工具/规划.py list --json：如果没有进行中的计划（has_active=false），不要生成三件事，也不要运行动态规划.py，只告诉我先去右侧栏「学习计划」开启一个计划。",
-          "有进行中计划时，读 00-规划/动态周计划.md、01-自动控制原理/知识地图.md、01-自动控制原理/错题本.md，并运行 python 05-工具/科目.py list、python 05-工具/复习调度.py due、python 05-工具/错题重做.py due。",
+          "有进行中计划时，读 00-规划/动态周计划.md、主科目的知识地图.md、主科目的错题本，并运行 python 05-工具/科目.py list、python 05-工具/复习调度.py due、python 05-工具/错题重做.py due。",
           "只给「进行中」计划分别三件事（复习 / 新学 / 输出），每个计划合计不超过 90 分钟，按动态周计划的分配取舍；每件事带验收标准。",
           "不要按理想六小时排，不要把长期和冲刺混成一张清单；暂停/结束/未开启的计划不要排。",
         ].join("\n");
       }
       if (mode === "explain") {
         return [
-          "请使用 control-socratic-tutor 技能，按「模式 G：详细解析排版」处理下面这道题，适用于所有科目。",
+          "请使用 socratic-tutor 技能，按「模式 G：详细解析排版」处理下面这道题，适用于所有科目。",
           "先读 05-工具/详解规范.md，不要凭记忆手写 HTML。",
           "把题目整理成规范 Markdown：## 题 N：标题；### 题干；### 选项（每个选项单独一行）；### 答案；### 解题步骤（1. 2. 3. 每步独立）；### 图示；### 易错；### 考点。",
           "公式用 LaTeX；有原题图就写 ![](相对路径) 或让我补图，没有图就由脚本自动生成解题路径图，不要伪造学科示意图。",
@@ -9043,7 +9045,7 @@ window.__ModuleLoader__.load({
       }
       if (mode === "quiz") {
         return [
-          "请使用 control-study-coach 技能，从 05-工具/题库.md 抽 5 道当前章节的题考我。",
+          "请使用 study-coach 技能，从 当前科目的题库 抽 5 道当前章节的题考我。",
           "一次只发题目，不发答案；等我作答后再逐题判分。",
           "判分给三样：正确答案、错在哪一步、下次识别特征；错题按 C/M/J/A/R/T 归类。",
           "如果正确率低于 60%，停止推新章，告诉我回补哪一节。",
@@ -9061,7 +9063,7 @@ window.__ModuleLoader__.load({
         base,
         "请按这个顺序带我：先让我说思路；我只说“不会”时给一个最小入口提示；我作答后找出最早出错的一步；按 C/M/J/A/R/T 归一个主因；再做七段诊断。",
         "七段：考点 → 入口 → 标准解法（关键步骤）→ 关键变形 → 易错点 → 迁移信号 → 一道变式（先不给答案）。",
-        "诊断完成后，把这道题追加到 01-自动控制原理/错题本.md 的「## 记录表」（7 列，不抄整题），并运行：",
+        "诊断完成后，把这道题追加到 主科目的错题本 的「## 记录表」（7 列，不抄整题），并运行：",
         "python 05-工具/薄弱点.py --out 05-工具/薄弱点清单.md",
         "最后告诉我写了哪一行、薄弱点清单更新了什么。",
         "",
@@ -9098,7 +9100,7 @@ window.__ModuleLoader__.load({
           className: "cwb-free-input",
           value: topic,
           onChange: (event) => setTopic(event.target.value),
-          placeholder: "例：根轨迹的分离点怎么求 / 第 3 章稳态误差 / 随便讲讲 PID",
+          placeholder: "例：第 3 章的核心概念怎么理解 / 这道课后题卡在第一步 / 随便讲讲这个模型",
         }),
         h("div", { className: "cwb-free-actions" },
           h("button", { className: "primary", type: "button", disabled: !topic.trim(), onClick: () => start("explain") }, "讲清楚"),
@@ -9932,7 +9934,7 @@ window.__ModuleLoader__.load({
           h("div", { className: "cwb-board-inner" },
             h("div", { className: "cwb-board-head" },
               h("div", null,
-                h("h1", { className: "cwb-board-title" }, "控制学习 · 今日看板"),
+                h("h1", { className: "cwb-board-title" }, "学习 · 今日看板"),
                 h("p", { className: "cwb-board-sub" }, "长期靠间隔重复，冲刺靠每日配额。"),
               ),
               h("div", { className: "cwb-board-actions" },
@@ -9972,9 +9974,9 @@ window.__ModuleLoader__.load({
         const text = String(topic || "").trim();
         if (!text) return;
         const prompts = {
-          explain: `请使用 control-socratic-tutor 技能，按「模式 A：详细解读」详细讲讲「${text}」，讲完用 3 个问题考我。`,
-          quiz: `请使用 control-socratic-tutor 技能，按「模式 B：主动提问」围绕「${text}」先问我 3 个递进问题，不要先给答案。`,
-          diagnose: `请使用 control-socratic-tutor 技能，按「模式 E：掌握诊断与补强」诊断我对「${text}」的掌握程度，先用 3 个问题探测，再给补强顺序。`,
+          explain: `请使用 socratic-tutor 技能，按「模式 A：详细解读」详细讲讲「${text}」，讲完用 3 个问题考我。`,
+          quiz: `请使用 socratic-tutor 技能，按「模式 B：主动提问」围绕「${text}」先问我 3 个递进问题，不要先给答案。`,
+          diagnose: `请使用 socratic-tutor 技能，按「模式 E：掌握诊断与补强」诊断我对「${text}」的掌握程度，先用 3 个问题探测，再给补强顺序。`,
         };
         setTutorText(text);
         props.onStartTutor({ mode: `free-${kind}`, text: prompts[kind] || prompts.explain, item: null });
@@ -10132,7 +10134,7 @@ window.__ModuleLoader__.load({
         h("div", { className: "cwb-board-inner" },
           h("div", { className: "cwb-board-head" },
             h("div", null,
-              h("h1", { className: "cwb-board-title" }, learnMode === "free" ? "控制学习 · 自由学习" : "控制学习 · 今日看板"),
+              h("h1", { className: "cwb-board-title" }, learnMode === "free" ? "学习 · 自由学习" : "学习 · 今日看板"),
               h("p", { className: "cwb-board-sub" }, learnMode === "free"
                 ? "不排计划，不催进度；你说学什么，就学什么。"
                 : "长期靠间隔重复，冲刺靠每日配额；数据直接来自 05-工具 台账。"),
@@ -10244,7 +10246,7 @@ window.__ModuleLoader__.load({
               className: "cwb-input cwb-tutor-input",
               value: tutorText,
               onChange: (event) => setTutorText(event.target.value),
-              placeholder: "粘贴题目文字，或写：第 4 章稳态误差，我卡在第一步…",
+              placeholder: "粘贴题目文字，或写：第 4 章这道题，我卡在第一步…",
             }),
             h("div", { className: "cwb-tutor-actions" },
               h("button", {
@@ -10414,7 +10416,7 @@ window.__ModuleLoader__.load({
               ),
               wr.empty
                 ? h("div", { className: "cwb-empty" },
-                  "错题本记录表为空。做题错了就在 01-自动控制原理\\错题本.md 的「## 记录表」添一行。")
+                  "错题本记录表为空。做题错了就在主科目的错题本「## 记录表」添一行。")
                 : (wrongRows.length ? wrongRows : h("div", { className: "cwb-empty" }, "今天没有要重做的错题。")),
               !wr.empty && wr.more ? h("div", { className: "cwb-row-sub", style: { marginTop: 6 } }, `还有 ${wr.more} 道未显示`) : null,
               wr.next ? h("div", { className: "cwb-row-sub", style: { marginTop: 6 } },
@@ -10444,7 +10446,11 @@ window.__ModuleLoader__.load({
           ),
 
           wrongBookOpen ? h(NoteReader, {
-            note: { id: WRONG_BOOK_ID, title: "错题本", subject: "自动控制原理", type: "错题", path: WRONG_BOOK_ID },
+            note: (() => {
+              const subject = (d.workbench && d.workbench.subjects && d.workbench.subjects[0]) || {};
+              const id = subject.wrong_book || "01-专业课/错题本.md";
+              return { id, title: "错题本", subject: subject.name || "专业课", type: "错题", path: id };
+            })(),
             editable: true,
             startEditing: wrongBookEdit,
             onSaved: async () => { await load(true); },
@@ -10553,7 +10559,7 @@ window.__ModuleLoader__.load({
           name: "settings.section",
           id: "control-workbench",
           order: 50,
-          label: () => "控制设置",
+          label: () => "学习设置",
           inject: () => ({ form, describe }),
         }, Section));
       } catch (error) {
@@ -10630,11 +10636,11 @@ window.__ModuleLoader__.load({
           id: TAB_ID,
           kind: TAB_KIND,
           priority: "extension",
-          title: () => "控制学习",
+          title: () => "学习",
           guide: [{
             id: "dashboard",
             order: 20,
-            title: () => "控制学习",
+            title: () => "学习",
             description: () => "连续打卡 / 到期复习 / 科目配额 / 错题",
             icon: BoardIcon,
           }],

@@ -362,7 +362,7 @@ def cmd_remove(topic, mode=None):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="控制学习工作台 · 间隔复习 3.0（长期 / 冲刺）")
+    ap = argparse.ArgumentParser(description="学习工作台 · 间隔复习 3.0（长期 / 冲刺）")
     sub = ap.add_subparsers(dest="cmd")
     p_add = sub.add_parser("add"); p_add.add_argument("topic"); p_add.add_argument("--mode", choices=["long", "sprint"], default="long")
     p_grade = sub.add_parser("grade"); p_grade.add_argument("topic"); p_grade.add_argument("grade", choices=GRADES)
