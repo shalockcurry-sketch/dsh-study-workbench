@@ -556,6 +556,59 @@ window.__ModuleLoader__.load({
           radial-gradient(28% 26% at 74% 60%, rgba(190,235,220,0.20), transparent 72%);
         --imm-texture: radial-gradient(rgba(20,70,85,0.06) 0.6px, transparent 0.7px);
       }
+      .cwb-imm[data-theme="aurora-snow"] {
+        --imm-bg: #07142b;
+        --imm-ink: #eef6ff;
+        --imm-muted: rgba(226,240,255,0.68);
+        --imm-faint: rgba(226,240,255,0.42);
+        --imm-line: rgba(160,220,255,0.18);
+        --imm-card: rgba(10,26,52,0.46);
+        --imm-card-strong: rgba(14,34,66,0.72);
+        --imm-accent: #5eead4;
+        --imm-accent-soft: rgba(94,234,212,0.18);
+        --imm-accent-2: #93c5fd;
+        --imm-on-accent: #06231f;
+        --imm-ring-track: rgba(160,220,255,0.14);
+        --imm-shadow: 0 18px 60px rgba(2,10,26,0.42);
+        --imm-clock-shadow: 0 10px 60px rgba(94,234,212,0.22);
+        --imm-wall:
+          radial-gradient(46% 34% at 24% 26%, rgba(94,234,212,0.46), transparent 70%),
+          radial-gradient(38% 30% at 60% 18%, rgba(129,140,248,0.34), transparent 72%),
+          radial-gradient(50% 34% at 84% 38%, rgba(56,189,248,0.22), transparent 72%),
+          radial-gradient(60% 44% at 50% 100%, rgba(112,150,210,0.34), transparent 74%),
+          linear-gradient(180deg, #04091a 0%, #0a1a3a 36%, #123259 62%, #dbe8f7 100%);
+        --imm-aurora:
+          linear-gradient(104deg, transparent 10%, rgba(94,234,212,0.30) 28%, rgba(129,140,248,0.22) 45%, rgba(56,189,248,0.16) 60%, transparent 80%),
+          radial-gradient(44% 30% at 26% 28%, rgba(94,234,212,0.42), transparent 72%),
+          radial-gradient(36% 26% at 52% 16%, rgba(129,140,248,0.34), transparent 72%),
+          radial-gradient(30% 26% at 78% 40%, rgba(56,189,248,0.24), transparent 72%);
+        --imm-texture: radial-gradient(rgba(255,255,255,0.07) 0.6px, transparent 0.7px);
+      }
+      .cwb-imm[data-theme="wheat-dusk"] {
+        --imm-bg: #f0b45c;
+        --imm-ink: #3b2414;
+        --imm-muted: rgba(59,36,20,0.66);
+        --imm-faint: rgba(59,36,20,0.40);
+        --imm-line: rgba(110,66,30,0.18);
+        --imm-card: rgba(255,246,226,0.48);
+        --imm-card-strong: rgba(255,248,232,0.76);
+        --imm-accent: #b85a26;
+        --imm-accent-soft: rgba(184,90,38,0.16);
+        --imm-accent-2: #6d7c3e;
+        --imm-on-accent: #fffaf0;
+        --imm-ring-track: rgba(110,66,30,0.14);
+        --imm-shadow: 0 18px 60px rgba(110,66,25,0.20);
+        --imm-clock-shadow: 0 10px 60px rgba(255,196,110,0.44);
+        --imm-wall:
+          radial-gradient(50% 40% at 68% 52%, rgba(255,204,110,0.70), transparent 70%),
+          radial-gradient(42% 32% at 18% 14%, rgba(255,226,180,0.52), transparent 70%),
+          radial-gradient(64% 44% at 50% 100%, rgba(168,112,36,0.52), transparent 72%),
+          linear-gradient(180deg, #f6d79e 0%, #f1ba68 30%, #e6934c 56%, #c1763b 78%, #6f4e2c 100%);
+        --imm-aurora:
+          radial-gradient(30% 28% at 68% 50%, rgba(255,236,190,0.40), transparent 72%),
+          radial-gradient(28% 26% at 22% 28%, rgba(255,214,160,0.24), transparent 72%);
+        --imm-texture: radial-gradient(rgba(110,60,20,0.07) 0.6px, transparent 0.7px);
+      }
       .cwb-imm-wall {
         position: absolute; inset: -12%; z-index: 0; pointer-events: none;
         background: var(--imm-wall); background-size: 100% 220%;
@@ -637,7 +690,7 @@ window.__ModuleLoader__.load({
       .cwb-imm-particles i {
         left: var(--x); top: var(--y); width: var(--s); height: var(--s);
       }
-      .cwb-imm-haze, .cwb-imm-weather, .cwb-imm-foreground, .cwb-imm-bokeh, .cwb-imm-birds, .cwb-imm-town, .cwb-imm-train {
+      .cwb-imm-haze, .cwb-imm-weather, .cwb-imm-foreground, .cwb-imm-bokeh, .cwb-imm-birds, .cwb-imm-town, .cwb-imm-town2, .cwb-imm-train, .cwb-imm-train2 {
         position: absolute; opacity: 0; pointer-events: none;
       }
       .cwb-imm-haze {
@@ -1253,26 +1306,50 @@ window.__ModuleLoader__.load({
         filter: blur(10px); transform: skewX(-10deg); z-index: 5;
       }
       .cwb-imm[data-theme="seaside-town"] .cwb-imm-town {
-        opacity: 1; right: -1%; bottom: 17%; width: 29%; height: 40%; z-index: 4;
+        opacity: 1; right: 13.5%; bottom: 17%; width: 15.5%; height: 42%; z-index: 5;
         background:
           radial-gradient(circle at 17% 74%, rgba(255,214,150,0.90) 0 2.4%, transparent 5.4%),
-          repeating-linear-gradient(90deg, #d66a46 0 10px, #f5e5d2 10px 20px) 4% 56% / 30% 7% no-repeat,
+          repeating-linear-gradient(90deg, #d66a46 0 9px, #f5e5d2 9px 18px) 4% 56% / 30% 7% no-repeat,
           linear-gradient(180deg, rgba(64,103,112,0.88) 0 64%, rgba(196,220,208,0.62) 64% 100%) 8% 64% / 20% 28% no-repeat,
           linear-gradient(180deg, #f3e2c8, #e6cfae) 7% 61% / 22% 31% no-repeat,
-          linear-gradient(90deg, rgba(58,80,90,0.18), transparent 17%),
+          linear-gradient(90deg, rgba(58,80,90,0.16), transparent 16%),
           linear-gradient(180deg, #f3e2c8 0 66%, #d9bf9b 66% 100%);
         border-radius: 3px 3px 0 0;
-        box-shadow: -10px 16px 30px rgba(40,80,95,0.18);
+        box-shadow: -10px 16px 30px rgba(40,80,95,0.20);
       }
       .cwb-imm[data-theme="seaside-town"] .cwb-imm-town::before {
         content: ""; position: absolute; left: -5%; right: -5%; top: -4%; height: 8%;
-        background: repeating-linear-gradient(90deg, #a75442 0 12px, #8c4437 12px 15px);
+        background: repeating-linear-gradient(90deg, #a75442 0 11px, #8c4437 11px 14px);
         border-radius: 4px 4px 0 0; box-shadow: 0 3px 0 rgba(88,43,33,0.25);
       }
       .cwb-imm[data-theme="seaside-town"] .cwb-imm-town::after {
-        content: ""; position: absolute; left: 8%; right: 8%; top: 14%; height: 20%; opacity: 0.78;
+        content: ""; position: absolute; left: 8%; right: 8%; top: 13%; height: 18%; opacity: 0.78;
         background:
-          repeating-linear-gradient(90deg, #4c7581 0 25px, #f1e2cb 25px 30px, transparent 30px 43px);
+          repeating-linear-gradient(90deg, #4c7581 0 20px, #f1e2cb 20px 24px, transparent 24px 34px);
+        filter: drop-shadow(0 2px 2px rgba(40,70,80,0.12));
+      }
+      /* 第二栋店铺：更低、偏右，青瓦屋顶 + 青白遮阳棚，与主楼错落成排 */
+      .cwb-imm[data-theme="seaside-town"] .cwb-imm-town2 {
+        opacity: 1; right: -1%; bottom: 17%; width: 14.5%; height: 31%; z-index: 4;
+        background:
+          radial-gradient(circle at 79% 74%, rgba(255,222,164,0.86) 0 2.4%, transparent 5.4%),
+          repeating-linear-gradient(90deg, #3d7e93 0 9px, #f3eee0 9px 18px) 62% 55% / 32% 6.5% no-repeat,
+          linear-gradient(180deg, rgba(60,96,104,0.88) 0 64%, rgba(198,222,210,0.62) 64% 100%) 68% 63% / 22% 27% no-repeat,
+          linear-gradient(180deg, #f7ead6, #ecd8ba) 66% 60% / 25% 30% no-repeat,
+          linear-gradient(90deg, rgba(58,80,90,0.22), transparent 18%),
+          linear-gradient(180deg, #f7ead6 0 66%, #dcc39e 66% 100%);
+        border-radius: 3px 3px 0 0;
+        box-shadow: -8px 12px 24px rgba(40,80,95,0.16);
+      }
+      .cwb-imm[data-theme="seaside-town"] .cwb-imm-town2::before {
+        content: ""; position: absolute; left: -5%; right: -5%; top: -4%; height: 8%;
+        background: repeating-linear-gradient(90deg, #4a7f92 0 10px, #3b6b7d 10px 13px);
+        border-radius: 4px 4px 0 0; box-shadow: 0 3px 0 rgba(38,72,84,0.26);
+      }
+      .cwb-imm[data-theme="seaside-town"] .cwb-imm-town2::after {
+        content: ""; position: absolute; left: 8%; right: 8%; top: 13%; height: 21%; opacity: 0.76;
+        background:
+          repeating-linear-gradient(90deg, #466f7a 0 18px, #f5ead6 18px 22px, transparent 22px 31px);
         filter: drop-shadow(0 2px 2px rgba(40,70,80,0.12));
       }
       .cwb-imm[data-theme="seaside-town"] .cwb-imm-foreground {
@@ -1433,17 +1510,17 @@ window.__ModuleLoader__.load({
         filter: blur(0.35px);
       }
       .cwb-imm[data-theme="water-train"] .cwb-imm-train {
-        opacity: 1; left: 3%; bottom: 25%; width: 48%; height: 13%; z-index: 5;
+        opacity: 1; left: 22.4%; bottom: 25%; width: 26.6%; height: 13%; z-index: 5;
         background:
-          radial-gradient(circle at 18% 31%, rgba(255,224,158,0.88) 0 3px, transparent 4px),
-          radial-gradient(circle at 41% 31%, rgba(255,216,148,0.78) 0 2.6px, transparent 3.6px),
-          radial-gradient(circle at 63% 31%, rgba(255,224,158,0.82) 0 2.8px, transparent 3.8px),
-          radial-gradient(circle at 84% 31%, rgba(255,218,152,0.72) 0 2.4px, transparent 3.4px),
+          radial-gradient(circle at 24% 31%, rgba(255,224,158,0.88) 0 3px, transparent 4px),
+          radial-gradient(circle at 46% 31%, rgba(255,216,148,0.78) 0 2.8px, transparent 3.8px),
+          radial-gradient(circle at 68% 31%, rgba(255,224,158,0.82) 0 2.8px, transparent 3.8px),
+          radial-gradient(circle at 86% 31%, rgba(255,218,152,0.72) 0 2.4px, transparent 3.4px),
           linear-gradient(90deg, transparent 0 46.5%, rgba(20,50,70,0.18) 46.5% 47.5%, transparent 47.5%),
           linear-gradient(180deg, rgba(255,255,255,0.88) 0 6%, transparent 6% 9%, transparent 9%),
-          repeating-linear-gradient(90deg, rgba(31,54,68,0.86) 0 16px, transparent 16px 27px) 5% 20% / 86% 23% no-repeat,
+          repeating-linear-gradient(90deg, rgba(31,54,68,0.86) 0 15px, transparent 15px 26px) 6% 20% / 86% 23% no-repeat,
           linear-gradient(180deg, #f8f2de 0 54%, #2c7ebd 54% 92%, #1d5b89 92% 100%);
-        border-radius: 9px 3px 3px 7px;
+        border-radius: 2px 3px 3px 2px;
         box-shadow:
           0 4px 0 #9b8d72, 0 7px 0 #6f6451,
           0 13px 0 rgba(37,78,72,0.34),
@@ -1460,6 +1537,35 @@ window.__ModuleLoader__.load({
         box-shadow: inset 0 3px 0 rgba(255,255,255,0.55);
       }
       .cwb-imm[data-theme="water-train"] .cwb-imm-train::after {
+        content: ""; position: absolute; left: 2%; right: 2%; bottom: -1%; height: 10%;
+        background: radial-gradient(circle at 28px 50%, #15262d 0 4.5px, transparent 5.5px) 0 0 / 68px 100% repeat-x;
+        opacity: 0.90;
+      }
+      /* 后一节车厢：圆尾、车顶空调箱，经车钩与车头连成两节编组 */
+      .cwb-imm[data-theme="water-train"] .cwb-imm-train2 {
+        opacity: 1; left: 1%; bottom: 25%; width: 20.8%; height: 13%; z-index: 5;
+        background:
+          linear-gradient(90deg, #b7c5c8 0 100%) 26% 1% / 24% 5% no-repeat,
+          linear-gradient(90deg, #a7b6ba 0 100%) 55% 1.6% / 13% 3.6% no-repeat,
+          radial-gradient(circle at 24% 31%, rgba(255,224,158,0.84) 0 2.8px, transparent 3.8px),
+          radial-gradient(circle at 52% 31%, rgba(255,216,148,0.76) 0 2.6px, transparent 3.6px),
+          radial-gradient(circle at 80% 31%, rgba(255,224,158,0.80) 0 2.6px, transparent 3.6px),
+          linear-gradient(90deg, transparent 0 45%, rgba(20,50,70,0.16) 45% 46%, transparent 46%),
+          linear-gradient(180deg, rgba(255,255,255,0.86) 0 6%, transparent 6% 9%, transparent 9%),
+          repeating-linear-gradient(90deg, rgba(31,54,68,0.84) 0 15px, transparent 15px 26px) 6% 20% / 86% 23% no-repeat,
+          linear-gradient(180deg, #f8f2de 0 54%, #2c7ebd 54% 92%, #1d5b89 92% 100%);
+        border-radius: 8px 2px 2px 8px;
+        box-shadow:
+          0 4px 0 #9b8d72, 0 7px 0 #6f6451,
+          0 13px 0 rgba(37,78,72,0.34),
+          0 20px 28px rgba(20,70,95,0.22);
+        -webkit-box-reflect: below 1px linear-gradient(transparent 40%, rgba(0,0,0,0.36));
+      }
+      .cwb-imm[data-theme="water-train"] .cwb-imm-train2::before {
+        content: ""; position: absolute; right: -5%; bottom: 26%; width: 6%; height: 22%;
+        background: #2a3f49; border-radius: 2px;
+      }
+      .cwb-imm[data-theme="water-train"] .cwb-imm-train2::after {
         content: ""; position: absolute; left: 2%; right: 2%; bottom: -1%; height: 10%;
         background: radial-gradient(circle at 28px 50%, #15262d 0 4.5px, transparent 5.5px) 0 0 / 68px 100% repeat-x;
         opacity: 0.90;
@@ -1510,6 +1616,144 @@ window.__ModuleLoader__.load({
       .cwb-imm[data-theme="water-train"] .cwb-imm-bokeh { opacity: 0; }
       .cwb-imm[data-theme="water-train"] .cwb-imm-particles i { opacity: 0; }
 
+      /* 极光雪原：极夜星空、流动极光、雪丘与飘雪 */
+      .cwb-imm[data-theme="aurora-snow"] .cwb-imm-sun { opacity: 0; }
+      .cwb-imm[data-theme="aurora-snow"] .cwb-imm-wall::before { background-size: 140% 140%; }
+      .cwb-imm[data-theme="aurora-snow"] .cwb-imm-moon {
+        opacity: 0.90; right: 17%; top: 10%; width: 70px; height: 70px;
+        filter: drop-shadow(0 0 20px rgba(190,225,255,0.45)) drop-shadow(0 0 54px rgba(110,220,210,0.20));
+      }
+      .cwb-imm[data-theme="aurora-snow"] .cwb-imm-cloud { filter: blur(30px); }
+      .cwb-imm[data-theme="aurora-snow"] .cwb-imm-cloud.c1 {
+        opacity: 0.22; top: 20%; left: 4%; width: 340px; height: 72px;
+        background: rgba(110,220,210,0.26);
+        animation: cwb-imm-cloud 120s ease-in-out infinite alternate;
+      }
+      .cwb-imm[data-theme="aurora-snow"] .cwb-imm-cloud.c2 {
+        opacity: 0.18; top: 30%; right: 6%; width: 300px; height: 66px;
+        background: rgba(140,150,245,0.24);
+        animation: cwb-imm-cloud 140s ease-in-out -42s infinite alternate-reverse;
+      }
+      .cwb-imm[data-theme="aurora-snow"] .cwb-imm-cloud.c3 { opacity: 0; }
+      .cwb-imm[data-theme="aurora-snow"] .cwb-imm-hill.h1 {
+        opacity: 0.92; height: 34%; bottom: -2%;
+        clip-path: polygon(0 100%, 0 64%, 10% 42%, 20% 58%, 32% 26%, 44% 52%, 55% 34%, 68% 60%, 80% 30%, 92% 54%, 100% 44%, 100% 100%);
+        background: linear-gradient(180deg, #d5e4f6 0%, #8aa7cc 34%, #45628f 72%, #2c456d 100%);
+      }
+      .cwb-imm[data-theme="aurora-snow"] .cwb-imm-hill.h2 {
+        opacity: 0.96; height: 24%; bottom: -6%;
+        clip-path: polygon(0 100%, 0 70%, 16% 48%, 32% 66%, 48% 38%, 64% 62%, 80% 46%, 92% 64%, 100% 54%, 100% 100%);
+        background: linear-gradient(180deg, #eef6ff 0%, #b6cdea 48%, #7693bb 100%);
+      }
+      .cwb-imm[data-theme="aurora-snow"] .cwb-imm-hill.h3 {
+        opacity: 0.98; height: 13%; bottom: -7%;
+        clip-path: polygon(0 100%, 0 56%, 14% 38%, 30% 54%, 46% 30%, 62% 50%, 78% 36%, 92% 52%, 100% 44%, 100% 100%);
+        background: linear-gradient(180deg, #ffffff 0%, #dbe9f8 52%, #adc6e2 100%);
+      }
+      .cwb-imm[data-theme="aurora-snow"] .cwb-imm-haze {
+        opacity: 0.50; bottom: 11%; height: 18%;
+        background: linear-gradient(180deg, transparent, rgba(180,225,250,0.34) 56%, rgba(220,240,255,0.08));
+      }
+      .cwb-imm[data-theme="aurora-snow"] .cwb-imm-weather {
+        opacity: 0.62;
+        background:
+          radial-gradient(circle, rgba(255,255,255,0.88) 0 1.2px, transparent 1.8px) 0 0 / 92px 112px,
+          radial-gradient(circle, rgba(235,246,255,0.72) 0 1px, transparent 1.6px) 44px 56px / 134px 156px;
+        filter: none; animation: cwb-imm-snowfall 19s linear infinite;
+      }
+      .cwb-imm[data-theme="aurora-snow"] .cwb-imm-shine {
+        opacity: 0.36; right: 9%; bottom: 8%; width: 17%; height: 28%;
+        background: linear-gradient(180deg, rgba(120,235,215,0.30), transparent 78%);
+        filter: blur(20px); transform: skewX(-8deg);
+      }
+      .cwb-imm[data-theme="aurora-snow"] .cwb-imm-birds,
+      .cwb-imm[data-theme="aurora-snow"] .cwb-imm-bokeh { opacity: 0; }
+      .cwb-imm[data-theme="aurora-snow"] .cwb-imm-particles i {
+        opacity: 0.78; border-radius: 50%; background: #fff;
+        box-shadow: 0 0 6px rgba(190,235,255,0.90);
+        animation: cwb-imm-twinkle var(--d) ease-in-out var(--delay) infinite;
+      }
+
+      /* 麦浪黄昏：低垂落日、暖云、远丘与金色麦浪 */
+      .cwb-imm[data-theme="wheat-dusk"] .cwb-imm-wall { background-size: 100% 165%; }
+      .cwb-imm[data-theme="wheat-dusk"] .cwb-imm-sun {
+        opacity: 0.96; right: 21%; top: 38%; width: 230px; height: 230px;
+        background: radial-gradient(circle at 46% 46%, #fff6d2 0 8%, #ffc466 28%, rgba(255,138,58,0.50) 56%, transparent 72%);
+        filter: blur(1px); box-shadow: 0 0 170px rgba(255,160,70,0.46);
+      }
+      .cwb-imm[data-theme="wheat-dusk"] .cwb-imm-moon { opacity: 0; }
+      .cwb-imm[data-theme="wheat-dusk"] .cwb-imm-cloud { filter: blur(14px); }
+      .cwb-imm[data-theme="wheat-dusk"] .cwb-imm-cloud.c1 {
+        opacity: 0.52; top: 12%; left: 2%; width: 360px; height: 92px;
+        background: rgba(255,222,180,0.60);
+        animation: cwb-imm-cloud 100s ease-in-out infinite alternate;
+      }
+      .cwb-imm[data-theme="wheat-dusk"] .cwb-imm-cloud.c2 {
+        opacity: 0.42; top: 26%; right: 4%; width: 300px; height: 84px;
+        background: rgba(255,190,150,0.46);
+        animation: cwb-imm-cloud 124s ease-in-out -36s infinite alternate-reverse;
+      }
+      .cwb-imm[data-theme="wheat-dusk"] .cwb-imm-cloud.c3 {
+        opacity: 0.30; top: 6%; left: 48%; width: 240px; height: 64px;
+        background: rgba(255,236,208,0.42);
+        animation: cwb-imm-cloud 142s ease-in-out -58s infinite alternate;
+      }
+      .cwb-imm[data-theme="wheat-dusk"] .cwb-imm-hill.h1 {
+        opacity: 0.62; height: 28%; bottom: 6%;
+        clip-path: polygon(0 100%, 0 62%, 14% 44%, 30% 58%, 46% 34%, 62% 54%, 78% 40%, 92% 56%, 100% 46%, 100% 100%);
+        background: linear-gradient(180deg, #b9845e, #86604a 70%, #6f4f3f 100%);
+      }
+      .cwb-imm[data-theme="wheat-dusk"] .cwb-imm-hill.h2 {
+        opacity: 0.74; height: 22%; bottom: -4%;
+        clip-path: polygon(0 100%, 0 70%, 18% 50%, 34% 66%, 52% 42%, 68% 62%, 84% 46%, 100% 64%, 100% 100%);
+        background: linear-gradient(180deg, #9c6e3c, #6e4c2a);
+      }
+      .cwb-imm[data-theme="wheat-dusk"] .cwb-imm-hill.h3 { opacity: 0; }
+      .cwb-imm[data-theme="wheat-dusk"] .cwb-imm-haze {
+        opacity: 0.50; bottom: 12%; height: 24%;
+        background: linear-gradient(180deg, transparent, rgba(255,205,140,0.42) 52%, rgba(255,160,90,0.08));
+      }
+      .cwb-imm[data-theme="wheat-dusk"] .cwb-imm-birds {
+        opacity: 0.42; color: rgba(70,40,24,0.72); left: 14%; top: 16%; transform: scale(0.80);
+      }
+      .cwb-imm[data-theme="wheat-dusk"] .cwb-imm-birds i { opacity: 0.55; }
+      .cwb-imm[data-theme="wheat-dusk"] .cwb-imm-shine {
+        opacity: 0.50; right: 18%; bottom: 16%; width: 22%; height: 34%;
+        background: linear-gradient(180deg, rgba(255,226,160,0.44), transparent 80%);
+        filter: blur(20px); transform: skewX(-8deg);
+      }
+      .cwb-imm[data-theme="wheat-dusk"] .cwb-imm-foreground {
+        opacity: 0.96; height: 26%; bottom: -2%; z-index: 6;
+        clip-path: polygon(0 34%, 8% 24%, 17% 32%, 27% 18%, 38% 30%, 49% 20%, 60% 32%, 71% 16%, 82% 28%, 92% 22%, 100% 30%, 100% 100%, 0 100%);
+        background:
+          repeating-linear-gradient(86deg, transparent 0 5px, rgba(120,72,24,0.45) 5px 6px, transparent 6px 12px),
+          repeating-linear-gradient(96deg, transparent 0 8px, rgba(158,102,36,0.42) 8px 9px, transparent 9px 17px),
+          linear-gradient(180deg, rgba(233,178,86,0.92) 0%, #d59a45 34%, #a8702f 72%, #7c5126 100%);
+        transform-origin: bottom center;
+        animation: cwb-imm-wheat 9s ease-in-out infinite alternate;
+      }
+      .cwb-imm[data-theme="wheat-dusk"] .cwb-imm-foreground::before {
+        content: ""; position: absolute; left: 0; right: 0; top: 12%; height: 52%; opacity: 0.86;
+        background:
+          radial-gradient(circle at 5% 34%, #ffe4a0 0 2px, transparent 3px),
+          radial-gradient(circle at 13% 52%, #ffd27a 0 2.2px, transparent 3.2px),
+          radial-gradient(circle at 21% 30%, #ffe9b0 0 1.8px, transparent 2.8px),
+          radial-gradient(circle at 30% 48%, #ffd27a 0 2.2px, transparent 3.2px),
+          radial-gradient(circle at 39% 28%, #ffe4a0 0 2px, transparent 3px),
+          radial-gradient(circle at 48% 46%, #ffe9b0 0 1.8px, transparent 2.8px),
+          radial-gradient(circle at 57% 30%, #ffd27a 0 2.2px, transparent 3.2px),
+          radial-gradient(circle at 66% 50%, #ffe4a0 0 2px, transparent 3px),
+          radial-gradient(circle at 75% 28%, #ffe9b0 0 1.8px, transparent 2.8px),
+          radial-gradient(circle at 84% 46%, #ffd27a 0 2.2px, transparent 3.2px),
+          radial-gradient(circle at 93% 32%, #ffe4a0 0 2px, transparent 3px);
+      }
+      .cwb-imm[data-theme="wheat-dusk"] .cwb-imm-particles i {
+        opacity: 0.78; width: calc(var(--s) * 0.9); height: calc(var(--s) * 0.9);
+        border-radius: 50%; background: rgba(255,236,180,0.94);
+        box-shadow: 0 0 8px rgba(255,205,120,0.75);
+        animation: cwb-imm-wind calc(var(--d) * 1.25) linear var(--delay) infinite;
+      }
+
       .cwb-imm-top {
         position: absolute; z-index: 4; top: 22px; left: 50%; transform: translateX(-50%);
         width: min(1320px, calc(100% - 56px)); display: flex; align-items: center;
@@ -1540,6 +1784,12 @@ window.__ModuleLoader__.load({
       .cwb-imm-live i {
         width: 5px; height: 5px; border-radius: 50%; background: var(--imm-accent-2);
         box-shadow: 0 0 10px var(--imm-accent-2); animation: cwb-imm-pulse 2.4s ease-in-out infinite;
+      }
+      .cwb-imm-theme-now {
+        display: inline-block; max-width: 96px; overflow: hidden; text-overflow: ellipsis;
+        font-size: 8.5px; line-height: 1; letter-spacing: 0.08em; white-space: nowrap;
+        padding: 5px 9px; border-radius: 999px; border: 1px solid var(--imm-line);
+        background: var(--imm-card); color: var(--imm-ink);
       }
       .cwb-imm-auto {
         font: inherit; font-size: 8.5px; line-height: 1; letter-spacing: 0.08em; cursor: pointer;
@@ -1581,6 +1831,8 @@ window.__ModuleLoader__.load({
       .cwb-imm-theme[data-theme="ghibli-dusk"] { background: linear-gradient(145deg, #f7d7b8 0 42%, #c9644b 43% 100%); }
       .cwb-imm-theme[data-theme="seaside-town"] { background: linear-gradient(145deg, #2f8dcf 0 38%, #f6f0df 38% 70%, #c96a45 71% 100%); }
       .cwb-imm-theme[data-theme="water-train"] { background: linear-gradient(145deg, #a8e3f2 0 42%, #2f7fbe 43% 70%, #4e8b5f 71% 100%); }
+      .cwb-imm-theme[data-theme="aurora-snow"] { background: linear-gradient(145deg, #081a33 0 40%, #6ee7cf 41% 68%, #eef7ff 69% 100%); }
+      .cwb-imm-theme[data-theme="wheat-dusk"] { background: linear-gradient(145deg, #f9dfa8 0 38%, #e5a146 39% 70%, #8a6a3c 71% 100%); }
       .cwb-imm-theme:hover { transform: scale(1.16); }
       .cwb-imm-theme.is-on { box-shadow: 0 0 0 2px var(--imm-accent), 0 0 10px var(--imm-accent-soft); }
       .cwb-imm-theme.is-dynamic.is-on { box-shadow: 0 0 0 2px var(--imm-accent), 0 0 14px var(--imm-accent); }
@@ -1866,6 +2118,14 @@ window.__ModuleLoader__.load({
         15% { opacity: 0.60; }
         100% { opacity: 0; transform: translate3d(14vw, -8vh, 0) scale(1.1); }
       }
+      @keyframes cwb-imm-snowfall {
+        from { background-position: 0 -112px, 44px -156px; }
+        to { background-position: 26px 112px, 78px 156px; }
+      }
+      @keyframes cwb-imm-wheat {
+        from { transform: skewX(-0.6deg) scaleY(1); }
+        to { transform: skewX(0.8deg) scaleY(1.012); }
+      }
       @keyframes cwb-imm-rays {
         0%, 100% { opacity: 0.30; transform: translate3d(-2%, 0, 0) rotate(-2deg) scale(1); }
         50% { opacity: 0.52; transform: translate3d(1%, -1%, 0) rotate(1deg) scale(1.04); }
@@ -1926,8 +2186,10 @@ window.__ModuleLoader__.load({
         .cwb-imm-top { width: calc(100% - 24px); top: 12px; }
         .cwb-imm-brand span { display: none; }
         .cwb-imm-live { display: none; }
-        .cwb-imm-themes { gap: 4px; padding: 3px; }
-        .cwb-imm-theme { width: 10px; height: 10px; }
+        .cwb-imm-theme-now { display: none; }
+        .cwb-imm-themes { gap: 4px; padding: 3px; max-width: 46vw; overflow-x: auto; scrollbar-width: none; }
+        .cwb-imm-themes::-webkit-scrollbar { display: none; }
+        .cwb-imm-theme { width: 10px; height: 10px; flex: none; }
         .cwb-imm-theme::after { inset: -5px; }
         .cwb-imm-layout {
           top: 58px; bottom: 8px; width: calc(100% - 24px);
@@ -1951,8 +2213,10 @@ window.__ModuleLoader__.load({
       }
       @media (max-width: 860px) and (orientation: portrait) {
         .cwb-imm[data-theme="water-train"] .cwb-imm-town { width: 34%; height: 32%; bottom: 15%; }
-        .cwb-imm[data-theme="water-train"] .cwb-imm-train { width: 64%; height: 10%; bottom: 24%; }
-        .cwb-imm[data-theme="seaside-town"] .cwb-imm-town { width: 38%; height: 32%; bottom: 18%; }
+        .cwb-imm[data-theme="water-train"] .cwb-imm-train { left: 33%; width: 35%; height: 10%; bottom: 24%; }
+        .cwb-imm[data-theme="water-train"] .cwb-imm-train2 { left: 1.5%; width: 31%; height: 10%; bottom: 24%; }
+        .cwb-imm[data-theme="seaside-town"] .cwb-imm-town { right: 18%; width: 20.5%; height: 32%; bottom: 18%; }
+        .cwb-imm[data-theme="seaside-town"] .cwb-imm-town2 { width: 19%; height: 24.5%; bottom: 18%; }
         .cwb-imm[data-theme="seaside-town"] .cwb-imm-foreground { height: 22%; }
       }
       @media (max-height: 700px) and (min-width: 1061px) {
@@ -2018,6 +2282,16 @@ window.__ModuleLoader__.load({
       .cwb-plan-summary .cwb-row-sub { margin-top: 0; }
       .cwb-plan-auto { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 11px; opacity: .9; }
       .cwb-plan-auto-label { opacity: .66; white-space: nowrap; }
+      .cwb-plan-cap {
+        margin: 4px 0 10px; padding: 9px 10px;
+        border: 1px solid rgba(127,127,127,0.16); border-radius: 9px; background: rgba(127,127,127,0.05);
+      }
+      .cwb-plan-cap-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 11px; opacity: 0.72; }
+      .cwb-plan-cap-row b { font-size: 11.5px; font-weight: 600; opacity: 1; color: inherit; }
+      .cwb-plan-cap-bar { margin-top: 6px; height: 6px; border-radius: 999px; background: rgba(127,127,127,0.18); overflow: hidden; }
+      .cwb-plan-cap-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #4c8dff, #34d399); transition: width 0.25s ease; }
+      .cwb-plan-cap-bar i.is-off { background: rgba(127,127,127,0.5); }
+      .cwb-plan-cap-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; font-size: 10.5px; opacity: 0.56; }
       .cwb-plan-switch {
         position: relative; width: 38px; height: 20px; padding: 0; flex: none;
         border-radius: 10px; border: 1px solid rgba(128,128,128,0.45);
@@ -2138,7 +2412,8 @@ window.__ModuleLoader__.load({
       .cwb-cal-head-actions button { height: 22px; min-width: 22px; padding: 0 5px; border: 1px solid rgba(127,127,127,0.16); border-radius: 6px; background: rgba(15,23,38,0.6); color: inherit; font: 12px/20px inherit; cursor: pointer; opacity: 0.78; }
       .cwb-cal-head-actions button:hover { opacity: 1; border-color: rgba(76,141,255,0.4); background: rgba(76,141,255,0.10); }
       .cwb-cal-head-actions .cwb-cal-today { font-size: 9.5px; font-family: inherit; opacity: 0.62; }
-      .cwb-cal-hint { margin: 0 0 5px; font-size: 9px; line-height: 1.4; opacity: 0.38; }
+      .cwb-cal-hint { margin: 0 0 5px; font-size: 9px; line-height: 1.4; opacity: 0.38; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+      .cwb-cal-month-stats { margin-left: auto; opacity: 0.95; color: #7fb4ff; font-weight: 600; white-space: nowrap; }
       .cwb-cal-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; padding: 0 1px; margin: 1px 0 2px; }
       .cwb-cal-weekdays span { text-align: center; font-size: 9px; line-height: 1.4; opacity: 0.4; }
       .cwb-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; touch-action: pan-y; user-select: none; }
@@ -2360,6 +2635,54 @@ window.__ModuleLoader__.load({
       .cwb-rl-doc-info span { font-size: 9.5px; opacity: 0.52; }
       .cwb-rl-doc-info em { font-size: 9px; font-style: normal; opacity: 0.35; }
       .cwb-rl-doc-row > .cwb-mini, .cwb-rl-doc-row > a.cwb-mini { flex: none; text-decoration: none; }
+      .cwb-quiz-run {
+        margin: 4px 0 14px; padding: 12px; border-radius: 12px;
+        border: 1px solid rgba(76,141,255,0.26);
+        background: linear-gradient(160deg, rgba(20,34,60,0.78), rgba(10,18,34,0.66));
+      }
+      .cwb-quiz-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+      .cwb-quiz-head > div:first-child { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+      .cwb-quiz-head b { font-size: 13px; }
+      .cwb-quiz-head span { font-size: 10px; opacity: 0.52; }
+      .cwb-quiz-head-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+      .cwb-quiz-filters { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 9px; }
+      .cwb-quiz-chip {
+        font: inherit; font-size: 10px; line-height: 1.4; padding: 3px 8px; border-radius: 999px; cursor: pointer;
+        border: 1px solid rgba(127,127,127,0.25); background: transparent; color: inherit; opacity: 0.62; white-space: nowrap;
+      }
+      .cwb-quiz-chip:hover { opacity: 0.95; background: rgba(255,255,255,0.06); }
+      .cwb-quiz-chip.is-on { opacity: 1; color: #cfe0ff; border-color: rgba(76,141,255,0.6); background: rgba(76,141,255,0.18); }
+      .cwb-quiz-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 9px; font-size: 10px; opacity: 0.72; }
+      .cwb-quiz-only { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+      .cwb-quiz-only input { width: 12px; height: 12px; margin: 0; accent-color: #5b8cff; }
+      .cwb-quiz-count { margin-left: auto; opacity: 0.72; }
+      .cwb-quiz-keys { opacity: 0.62; font-size: 10px; white-space: nowrap; }
+      .cwb-quiz-card { margin-top: 9px; padding: 11px 12px; border-radius: 10px; background: rgba(8,14,26,0.46); border: 1px solid rgba(127,127,127,0.14); }
+      .cwb-quiz-question { font-size: 13px; line-height: 1.6; font-weight: 600; }
+      .cwb-quiz-options { display: flex; flex-direction: column; gap: 6px; margin-top: 9px; }
+      .cwb-quiz-option {
+        display: flex; align-items: flex-start; gap: 8px; width: 100%; text-align: left; font: inherit; font-size: 12px; line-height: 1.55;
+        padding: 7px 9px; border-radius: 8px; cursor: pointer; color: inherit;
+        border: 1px solid rgba(127,127,127,0.22); background: rgba(255,255,255,0.03);
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .cwb-quiz-option:hover:not(:disabled) { border-color: rgba(76,141,255,0.55); background: rgba(76,141,255,0.10); }
+      .cwb-quiz-option:disabled { cursor: default; }
+      .cwb-quiz-option b { flex: none; width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; border: 1px solid rgba(127,127,127,0.35); opacity: 0.72; }
+      .cwb-quiz-option.is-answer { border-color: rgba(46,196,166,0.70); background: rgba(46,196,166,0.14); }
+      .cwb-quiz-option.is-answer b { color: #063c31; background: #5fe0c4; border-color: #5fe0c4; opacity: 1; }
+      .cwb-quiz-option.is-wrong { border-color: rgba(255,99,99,0.65); background: rgba(255,99,99,0.12); }
+      .cwb-quiz-option.is-wrong b { color: #4a0b0b; background: #ff8b8b; border-color: #ff8b8b; opacity: 1; }
+      .cwb-quiz-explain { margin-top: 9px; padding: 8px 10px; border-radius: 8px; font-size: 11px; line-height: 1.65; }
+      .cwb-quiz-explain.is-ok { border: 1px solid rgba(46,196,166,0.36); background: rgba(46,196,166,0.08); }
+      .cwb-quiz-explain.is-bad { border: 1px solid rgba(255,99,99,0.36); background: rgba(255,99,99,0.08); }
+      .cwb-quiz-verdict { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-weight: 600; margin-bottom: 3px; }
+      .cwb-quiz-verdict span { font-weight: 400; opacity: 0.75; }
+      .cwb-quiz-note { opacity: 0.82; }
+      .cwb-quiz-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+      .cwb-quiz-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+      .cwb-quiz-session { font-size: 10px; opacity: 0.55; }
+      .cwb-quiz-empty { margin-top: 9px; padding: 10px; border-radius: 9px; border: 1px dashed rgba(127,127,127,0.3); font-size: 11.5px; opacity: 0.7; line-height: 1.6; }
       .cwb-rl-modal { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(4,8,18,0.86); backdrop-filter: blur(10px); }
       .cwb-rl-dialog { display: flex; flex-direction: column; width: min(900px, 94vw); max-height: 92vh; overflow: hidden; border: 1px solid rgba(127,127,127,0.24); border-radius: 14px; background: #101827; box-shadow: 0 24px 80px rgba(0,0,0,0.5); }
       .cwb-rl-dialog-head { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; padding: 11px 13px; border-bottom: 1px solid rgba(127,127,127,0.14); }
@@ -2488,6 +2811,10 @@ window.__ModuleLoader__.load({
       .cwb-rl-quiz-head span { font-size: 9px; opacity: 0.42; }
       .cwb-rl-quiz-actions { display: flex; gap: 4px; flex-wrap: wrap; }
       .cwb-rl-quiz-toggle { display: flex; align-items: center; gap: 5px; font-size: 9px; opacity: 0.6; cursor: pointer; }
+      .cwb-rl-quiz-toggles { display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; }
+      .cwb-rl-mm-outline-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 2px 8px; }
+      .cwb-rl-mm-outline-tools .cwb-rl-mm-search { flex: 1 1 160px; min-width: 120px; font-size: 10.5px; padding: 5px 9px; border-radius: 8px; }
+      .cwb-rl-mm-outline-tools .cwb-rl-pill { flex: none; }
       .cwb-rl-quiz-toggle input { width: 12px; height: 12px; margin: 0; accent-color: #5b8cff; }
       .cwb-rl-quiz-card {
         flex: 1; min-height: 255px; display: flex; flex-direction: column; justify-content: flex-start; gap: 11px;
@@ -2649,6 +2976,41 @@ window.__ModuleLoader__.load({
       .cwb-mode-seg button:hover { opacity: 1; background: rgba(255,255,255,0.07); }
       .cwb-mode-seg button.is-on { opacity: 1; color: #fff; background: #4c8dff; box-shadow: 0 2px 8px rgba(76,141,255,0.28); }
       .cwb-mode-seg button:disabled { opacity: 0.4; cursor: wait; }
+      .cwb-quicknav {
+        position: sticky; top: 0; z-index: 30; margin: 0 -2px 12px;
+        padding: 7px 2px 6px;
+        background: linear-gradient(180deg, rgba(11,18,32,0.94) 0%, rgba(11,18,32,0.82) 70%, rgba(11,18,32,0) 100%);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      }
+      .cwb-quicknav-track {
+        display: flex; align-items: center; gap: 5px; overflow-x: auto; padding: 1px 0 2px;
+        scrollbar-width: none;
+      }
+      .cwb-quicknav-track::-webkit-scrollbar { display: none; }
+      .cwb-quicknav-chip {
+        flex: none; font: inherit; font-size: 11px; line-height: 1.3; white-space: nowrap; cursor: pointer;
+        padding: 4px 9px; border-radius: 999px; color: inherit; opacity: 0.68;
+        border: 1px solid rgba(127,127,127,0.22); background: rgba(255,255,255,0.035);
+        transition: opacity 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      }
+      .cwb-quicknav-chip:hover { opacity: 1; background: rgba(76,141,255,0.16); border-color: rgba(76,141,255,0.45); }
+      .cwb-quicknav-chip.is-active {
+        opacity: 1; color: #fff; font-weight: 650;
+        background: rgba(76,141,255,0.30); border-color: rgba(76,141,255,0.72);
+        box-shadow: 0 0 0 1px rgba(76,141,255,0.22), 0 2px 10px rgba(76,141,255,0.20);
+      }
+      .cwb-quicknav-chip:focus-visible { outline: 2px solid rgba(76,141,255,0.7); outline-offset: 1px; }
+      .cwb-quicknav-top { margin-left: auto; opacity: 0.58; }
+      .cwb-quicknav-progress {
+        height: 2px; margin-top: 3px; border-radius: 999px; overflow: hidden;
+        background: rgba(127,127,127,0.16);
+      }
+      .cwb-quicknav-progress i {
+        display: block; height: 100%; border-radius: inherit;
+        background: linear-gradient(90deg, #4c8dff, #6fd6ff);
+        transition: width 0.12s linear;
+      }
+      .cwb-board [data-layout-id] { scroll-margin-top: 48px; }
       .cwb-free {
         position: relative; overflow: hidden; margin: 12px 0;
         padding: 16px; border: 1px solid rgba(76,141,255,0.28); border-radius: 14px;
@@ -2723,6 +3085,18 @@ window.__ModuleLoader__.load({
         background: rgba(76,141,255,0.12); color: #cfe0ff; font: inherit; font-size: 10.5px; cursor: pointer; white-space: nowrap;
       }
       .cwb-video-tool:hover { background: rgba(76,141,255,0.22); }
+      .cwb-video-statuschips {
+        display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; padding-top: 8px;
+        border-top: 1px dashed rgba(127,127,127,0.14);
+      }
+      .cwb-video-statuschip {
+        display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px;
+        border: 1px solid rgba(127,127,127,0.16); border-radius: 6px;
+        background: transparent; color: inherit; font: inherit; font-size: 10px; cursor: pointer; opacity: 0.64;
+      }
+      .cwb-video-statuschip:hover { opacity: 1; border-color: rgba(111,214,255,0.4); }
+      .cwb-video-statuschip.is-on { opacity: 1; color: #d9f4ff; font-weight: 600; border-color: rgba(111,214,255,0.55); background: rgba(111,214,255,0.14); }
+      .cwb-video-statuschip em { font-style: normal; font-size: 9px; opacity: 0.6; }
       .cwb-video-cats { display: flex; gap: 5px; flex-wrap: wrap; }
       .cwb-video-chip {
         display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px;
@@ -2995,6 +3369,8 @@ window.__ModuleLoader__.load({
       .cwb-vibe-lesson-card b { display: block; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; font-weight: 620; }
       .cwb-vibe-lesson-card em { display: block; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-style: normal; font-size: 9px; opacity: 0.42; }
       .cwb-vibe-lesson-card .done { position: absolute; right: 6px; top: 6px; width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.16); }
+      .cwb-vibe-card-progress { display: block; height: 3px; margin-top: 6px; border-radius: 999px; overflow: hidden; background: rgba(127,127,127,0.16); }
+      .cwb-vibe-card-progress i { display: block; height: 100%; border-radius: inherit; background: var(--vibe-accent, #8b7cff); opacity: 0.9; }
       .cwb-vibe-toolbar { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 9px; }
       .cwb-vibe-toolbar .spacer { flex: 1; }
       .cwb-vibe-mini {
@@ -3036,6 +3412,10 @@ window.__ModuleLoader__.load({
       .cwb-vibe-progress-label { flex: none; font-size: 9.5px; opacity: 0.55; font-variant-numeric: tabular-nums; }
       .cwb-vibe-dots { display: flex; gap: 4px; flex: none; }
       .cwb-vibe-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(127,127,127,0.26); }
+      button.cwb-vibe-dot { position: relative; border: 0; padding: 0; cursor: pointer; }
+      button.cwb-vibe-dot::after { content: ""; position: absolute; inset: -5px; }
+      button.cwb-vibe-dot:hover { transform: scale(1.35); }
+      button.cwb-vibe-dot:focus-visible { outline: 2px solid rgba(139,124,255,0.75); outline-offset: 2px; }
       .cwb-vibe-dot.is-done { background: rgba(34,197,94,0.8); }
       .cwb-vibe-dot.is-now { background: var(--vibe-accent, #8b7cff); box-shadow: 0 0 0 2px rgba(139,124,255,0.18); }
       .cwb-vibe-body-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 18px; padding: 14px 15px 16px; align-items: start; }
@@ -3215,6 +3595,3159 @@ window.__ModuleLoader__.load({
         .cwb-mode-seg button { flex: 1; }
         .cwb-free { padding: 13px; }
       }
+
+      /* ══════════════════════════════════════════════════════════════
+         Claude × ChatGPT 主题（v0.25.0）
+         暖纸底色 + 陶土强调（Claude） × 黑白极简、胶囊分段与留白（ChatGPT）
+         仅作用于学习工作台主界面；沉浸学习场景主题保持原样
+         ══════════════════════════════════════════════════════════════ */
+      .cwb-board, .cwb-vibe-page {
+        --cw-paper: #F7F5F0;
+        --cw-paper-deep: #F0ECE4;
+        --cw-surface: #FFFFFF;
+        --cw-surface-soft: #FBF9F5;
+        --cw-ink: #1F1E1D;
+        --cw-ink-2: #4A4742;
+        --cw-muted: #6F6A62;
+        --cw-faint: #9A948A;
+        --cw-line: #E6E1D8;
+        --cw-line-strong: #D8D0C4;
+        --cw-clay: #C96442;
+        --cw-clay-deep: #A84F31;
+        --cw-clay-soft: #F7E8E0;
+        --cw-clay-line: #E7C7B7;
+        --cw-sage: #2F7D62;
+        --cw-sage-soft: #EAF5F0;
+        --cw-amber: #B7791F;
+        --cw-amber-soft: #FBF2E4;
+        --cw-red: #B5412F;
+        --cw-red-soft: #FBEDE9;
+        --cw-ink-soft: #F1EDE6;
+        --cw-shadow-sm: 0 1px 2px rgba(31,30,29,0.04);
+        --cw-shadow-md: 0 1px 2px rgba(31,30,29,0.04), 0 10px 28px rgba(31,30,29,0.05);
+        --cw-font: "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+        --cw-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+        color-scheme: light;
+        color: var(--cw-ink);
+        background: var(--cw-paper);
+        font-family: var(--cw-font);
+        -webkit-font-smoothing: antialiased;
+        scrollbar-color: #D8D0C4 transparent;
+        scrollbar-width: thin;
+      }
+      .cwb-board *, .cwb-vibe-page * { border-color: var(--cw-line); }
+      .cwb-board ::selection, .cwb-vibe-page ::selection { background: rgba(201,100,66,0.22); color: var(--cw-ink); }
+      .cwb-board ::-webkit-scrollbar, .cwb-vibe-page ::-webkit-scrollbar { width: 8px; height: 8px; }
+      .cwb-board ::-webkit-scrollbar-track, .cwb-vibe-page ::-webkit-scrollbar-track { background: transparent; }
+      .cwb-board ::-webkit-scrollbar-thumb, .cwb-vibe-page ::-webkit-scrollbar-thumb { border-radius: 999px; background: #D8D0C4; }
+      .cwb-board-inner { max-width: 1080px; padding: 22px 24px 48px; }
+      .cwb-vibe-inner { max-width: 1050px; padding: 22px 24px 52px; }
+      
+      /* ── 页头与通用控件 ── */
+      .cwb-board-head { align-items: center; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--cw-line); }
+      .cwb-board-title { font-family: var(--cw-serif); font-size: 25px; font-weight: 600; letter-spacing: -0.015em; color: var(--cw-ink); }
+      .cwb-board-sub { margin-top: 5px; font-size: 12.5px; line-height: 1.65; color: var(--cw-muted); opacity: 1; }
+      .cwb-board-actions { gap: 8px; }
+      .cwb-btn {
+        border: 1px solid var(--cw-line-strong); border-radius: 10px; padding: 7px 14px;
+        background: var(--cw-surface); color: var(--cw-ink); font-weight: 500;
+        box-shadow: var(--cw-shadow-sm); transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      }
+      .cwb-btn:hover { background: #F3EFE8; border-color: #CDC4B6; }
+      .cwb-btn.primary { border-color: var(--cw-ink); background: var(--cw-ink); color: #FFFFFF; }
+      .cwb-btn.primary:hover { background: #34322F; border-color: #34322F; }
+      .cwb-btn.primary:disabled, .cwb-btn:disabled { opacity: 0.45; box-shadow: none; }
+      .cwb-btn-immersive { border-color: #2B2A27; background: #1F1E1D; color: #F7F5F0; }
+      .cwb-btn-immersive:hover { border-color: #3A3834; background: #34322F; }
+      .cwb-btn:focus-visible, .cwb-mini:focus-visible, .cwb-chip:focus-visible, .cwb-quicknav-chip:focus-visible,
+      .cwb-video-btn:focus-visible, .cwb-rl-tool-btn:focus-visible, .cwb-rl-pill:focus-visible, .cwb-vibe-btn:focus-visible {
+        outline: 2px solid rgba(201,100,66,0.65); outline-offset: 2px;
+      }
+      .cwb-mini {
+        border: 1px solid var(--cw-line-strong); border-radius: 8px; padding: 4px 9px;
+        background: var(--cw-surface); color: var(--cw-ink-2); font-weight: 500;
+        transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+      .cwb-mini:hover { background: #F3EFE8; border-color: #CDC4B6; color: var(--cw-ink); }
+      .cwb-mini.primary { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-mini.primary:hover { background: #F2DCD1; border-color: #DDB7A3; }
+      .cwb-mini.danger { border-color: #E7C0B6; color: var(--cw-red); background: var(--cw-surface); }
+      .cwb-mini.danger:hover { background: var(--cw-red-soft); }
+      .cwb-chip { border: 1px solid var(--cw-line); background: var(--cw-surface); color: var(--cw-muted); opacity: 1; padding: 3px 10px; font-size: 11.5px; }
+      .cwb-chip:hover { background: #F3EFE8; color: var(--cw-ink); }
+      .cwb-chip.active { border-color: var(--cw-ink); background: var(--cw-ink); color: #FFFFFF; }
+      .cwb-tag { border-color: var(--cw-line); background: #F7F4EE; color: var(--cw-muted); opacity: 1; padding: 1px 9px; font-weight: 500; }
+      .cwb-tag.blue { border-color: #D6E0EA; background: #EEF3F8; color: #3D5A80; }
+      .cwb-tag.red { border-color: #EBCBC1; background: #FBEDE9; color: #B5432F; }
+      .cwb-tag.green { border-color: #C4E5DA; background: var(--cw-sage-soft); color: #1B7054; }
+      .cwb-tag.amber { border-color: #ECD5B4; background: var(--cw-amber-soft); color: #955817; }
+      .cwb-tag.purple, .cwb-tag.violet { border-color: #DCD3EA; background: #F3EFF9; color: #674C87; }
+      
+      /* 输入框统一 */
+      .cwb-input, .cwb-textarea, .cwb-topic input, .cwb-note-dialog input, .cwb-note-dialog textarea,
+      .cwb-rl-search, .cwb-rl-edit input, .cwb-rl-mm-search, .cwb-video-search, .cwb-video-select,
+      .cwb-video-category-add input, .cwb-video-category-name input, .cwb-video-field input,
+      .cwb-video-field select, .cwb-video-field textarea, .cwb-video-ask input, .cwb-video-ask textarea,
+      .cwb-video-note-input, .cwb-vplayer-markedit input, .cwb-vibe-topic input, .cwb-vibe-teach textarea,
+      .cwb-vibe-modal textarea, .cwb-free-input {
+        border-color: var(--cw-line-strong); background: var(--cw-surface); color: var(--cw-ink);
+      }
+      .cwb-input::placeholder, .cwb-textarea::placeholder, .cwb-rl-search input::placeholder,
+      .cwb-video-search input::placeholder, .cwb-video-ask-input::placeholder, .cwb-video-note-input::placeholder,
+      .cwb-vibe-topic input::placeholder, .cwb-vibe-teach textarea::placeholder, .cwb-vibe-modal textarea::placeholder,
+      .cwb-free-input::placeholder, .cwb-tutor-input::placeholder { color: #9A948A; opacity: 1; }
+      .cwb-input:focus, .cwb-textarea:focus, .cwb-rl-search:focus-within, .cwb-video-search:focus-within,
+      .cwb-video-select:focus, .cwb-video-category-add input:focus, .cwb-video-category-name input:focus,
+      .cwb-video-field input:focus, .cwb-video-field select:focus, .cwb-video-field textarea:focus,
+      .cwb-video-ask-input:focus, .cwb-video-note-input:focus, .cwb-vibe-topic input:focus,
+      .cwb-vibe-teach textarea:focus, .cwb-vibe-modal textarea:focus, .cwb-free-input:focus,
+      .cwb-tutor-input:focus, .cwb-rl-edit input:focus {
+        outline: 0; border-color: var(--cw-clay); box-shadow: 0 0 0 3px rgba(201,100,66,0.14);
+      }
+      
+      /* ── 卡片、空态与通用行 ── */
+      .cwb-card {
+        border: 1px solid var(--cw-line); border-radius: 16px; padding: 18px 20px;
+        background: var(--cw-surface); box-shadow: var(--cw-shadow-md); color: var(--cw-ink);
+      }
+      .cwb-card.cwb-page-dark { border-color: var(--cw-line); background: var(--cw-surface); }
+      .cwb-card-title { font-size: 15.5px; font-weight: 650; letter-spacing: -0.005em; color: var(--cw-ink); }
+      .cwb-card-meta { color: var(--cw-muted); opacity: 1; }
+      .cwb-row { border-bottom-color: #EFEAE2; }
+      .cwb-row-sub { color: var(--cw-muted); opacity: 1; }
+      .cwb-row-side { color: var(--cw-muted); opacity: 1; }
+      .cwb-empty { border: 1px dashed var(--cw-line-strong); background: var(--cw-surface-soft); color: var(--cw-muted); opacity: 1; border-radius: 12px; }
+      .cwb-warn { border-color: #ECD5B4; background: var(--cw-amber-soft); color: #8A5218; border-radius: 12px; }
+      .cwb-msg { border-color: #C4E5DA; background: var(--cw-sage-soft); color: #1B7054; border-radius: 10px; }
+      .cwb-foot { color: var(--cw-muted); opacity: 1; }
+      .cwb-ledger-all { border-top-color: #E9E4DB; }
+      .cwb-ledger-all > summary { color: var(--cw-muted); opacity: 1; }
+      .cwb-ledger-all > summary:hover { color: var(--cw-clay-deep); opacity: 1; }
+      
+      /* 可移动布局编辑态 */
+      .cwb-layout-item.is-editing { outline-color: rgba(201,100,66,0.55); }
+      .cwb-layout-item.is-drop-target { outline-color: var(--cw-clay); background: rgba(201,100,66,0.06); }
+      .cwb-layout-handle { border-color: var(--cw-clay-line); background: var(--cw-surface); color: var(--cw-clay-deep); box-shadow: var(--cw-shadow-sm); }
+      .cwb-layout-handle:hover { background: var(--cw-clay-soft); }
+      .cwb-layout-hint { border-color: var(--cw-clay-line); background: #FBF4EF; color: var(--cw-muted); opacity: 1; }
+      .cwb-layout-hint b { color: var(--cw-clay-deep); }
+      
+      /* ── 看板：Hero / KPI / 进度条 / 热力图 / 科目 / 计划 / 家教 ── */
+      .cwb-hero {
+        border: 1px solid var(--cw-line); border-radius: 18px; padding: 20px 22px;
+        background: linear-gradient(135deg, #FFFFFF 0%, #FBF6EF 100%);
+        box-shadow: var(--cw-shadow-md);
+      }
+      .cwb-hero-date { font-family: var(--cw-serif); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; color: var(--cw-ink); }
+      .cwb-hero-topic { color: var(--cw-muted); opacity: 1; line-height: 1.65; }
+      .cwb-hero-exam b { font-family: var(--cw-serif); font-size: 32px; font-weight: 600; color: var(--cw-clay); letter-spacing: -0.02em; }
+      .cwb-hero-exam span { color: var(--cw-muted); opacity: 1; }
+      .cwb-kpi {
+        border: 1px solid var(--cw-line); border-radius: 14px; padding: 14px 16px;
+        background: var(--cw-surface); box-shadow: var(--cw-shadow-sm);
+      }
+      .cwb-kpi-label { color: var(--cw-muted); opacity: 1; font-size: 11.5px; }
+      .cwb-kpi-value { font-size: 27px; font-weight: 680; color: var(--cw-ink); letter-spacing: -0.02em; }
+      .cwb-kpi-value small { color: var(--cw-muted); opacity: 1; }
+      .cwb-kpi-sub { color: var(--cw-faint); opacity: 1; }
+      .cwb-bar { background: #EEE9E0; height: 6px; }
+      .cwb-bar > i { background: var(--cw-clay); }
+      .cwb-bar.green > i { background: #4E9076; }
+      .cwb-bar.amber > i { background: #C9933C; }
+      .cwb-bar.red > i { background: #C25644; }
+      .cwb-bar.paused > i { background: #C9C1B5; }
+      .cwb-heat-cell { background: #EEE9E0; border-radius: 4px; }
+      .cwb-heat-cell.lv1, .cwb-heat-legend i.lv1 { background: #F0D3A4; }
+      .cwb-heat-cell.lv2, .cwb-heat-legend i.lv2 { background: #E4A17E; }
+      .cwb-heat-cell.lv3, .cwb-heat-legend i.lv3 { background: var(--cw-clay); }
+      .cwb-heat-legend i { background: #EEE9E0; }
+      .cwb-heat-legend { color: var(--cw-muted); opacity: 1; }
+      .cwb-subject { border-bottom-color: #EFEAE2; }
+      .cwb-subject.paused { opacity: 0.68; }
+      .cwb-subject-hint { color: var(--cw-muted); opacity: 1; }
+      .cwb-subject-num { color: var(--cw-muted); opacity: 1; }
+      .cwb-modebar {
+        border: 1px solid var(--cw-line); border-radius: 14px;
+        background: var(--cw-surface); box-shadow: var(--cw-shadow-sm);
+      }
+      .cwb-modebar-copy span { color: var(--cw-muted); opacity: 1; }
+      .cwb-mode-seg { border: 1px solid var(--cw-line); background: #EFEAE2; border-radius: 10px; }
+      .cwb-mode-seg button { color: var(--cw-muted); opacity: 1; border-radius: 7px; font-weight: 500; }
+      .cwb-mode-seg button:hover { background: rgba(255,255,255,0.72); color: var(--cw-ink); }
+      .cwb-mode-seg button.is-on { background: var(--cw-surface); color: var(--cw-ink); box-shadow: var(--cw-shadow-sm); font-weight: 600; }
+      .cwb-quicknav {
+        top: 0; margin: 0 -4px 14px; padding: 8px 4px 7px;
+        background: linear-gradient(180deg, rgba(247,245,240,0.98) 0%, rgba(247,245,240,0.92) 76%, rgba(247,245,240,0) 100%);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      }
+      .cwb-quicknav-chip {
+        padding: 5px 11px; font-size: 11.5px; color: var(--cw-muted); opacity: 1;
+        border: 1px solid transparent; background: transparent; font-weight: 500;
+      }
+      .cwb-quicknav-chip:hover { background: #ECE7DE; border-color: transparent; color: var(--cw-ink); }
+      .cwb-quicknav-chip.is-active {
+        color: #FFFFFF; background: var(--cw-ink); border-color: var(--cw-ink);
+        box-shadow: 0 2px 8px rgba(31,30,29,0.18); font-weight: 600;
+      }
+      .cwb-quicknav-top { color: var(--cw-muted); }
+      .cwb-quicknav-progress { height: 2px; background: #E8E2D8; }
+      .cwb-quicknav-progress i { background: linear-gradient(90deg, var(--cw-clay), #D9A441); }
+      .cwb-plan-summary .cwb-row-sub { color: var(--cw-muted); }
+      .cwb-plan-auto-label { color: var(--cw-muted); opacity: 1; }
+      .cwb-plan-cap { border: 1px solid var(--cw-line); border-radius: 12px; background: #FAF8F3; }
+      .cwb-plan-cap-row { color: var(--cw-muted); opacity: 1; }
+      .cwb-plan-cap-row b { color: var(--cw-ink); }
+      .cwb-plan-cap-bar { background: #EAE4DA; }
+      .cwb-plan-cap-bar i { background: linear-gradient(90deg, var(--cw-clay), #D9A441); }
+      .cwb-plan-cap-bar i.is-off { background: #C9C1B5; }
+      .cwb-plan-cap-legend { color: var(--cw-faint); opacity: 1; }
+      .cwb-plan-switch { border-color: #D5CEC2; background: #D5CEC2; }
+      .cwb-plan-switch::after { background: #FFFFFF; box-shadow: 0 1px 3px rgba(31,30,29,0.24); }
+      .cwb-plan-switch[aria-checked="true"] { background: var(--cw-clay); border-color: var(--cw-clay); }
+      .cwb-plan-switch:focus-visible { outline-color: rgba(201,100,66,0.6); }
+      .cwb-plan { border-bottom-color: #EFEAE2; }
+      .cwb-plan.is-on { border-color: #D5E5DC; border-radius: 12px; background: #F4F9F6; }
+      .cwb-plan-meta { color: var(--cw-muted); opacity: 1; }
+      .cwb-plan-note { color: var(--cw-muted); opacity: 1; }
+      .cwb-plan-empty { border: 1px dashed #E6C99F; background: var(--cw-amber-soft); color: #8A5218; border-radius: 10px; }
+      .cwb-form { border: 1px solid var(--cw-line); background: var(--cw-surface-soft); border-radius: 12px; }
+      .cwb-form-hint { color: var(--cw-muted); opacity: 1; }
+      .cwb-field-label { color: var(--cw-muted); opacity: 1; }
+      .cwb-form-static { color: var(--cw-muted); opacity: 1; }
+      .cwb-tutor {
+        border: 1px solid #E0D9CE; border-radius: 18px;
+        background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF7 100%);
+        box-shadow: 0 1px 2px rgba(31,30,29,0.04), 0 12px 32px rgba(31,30,29,0.06);
+        backdrop-filter: none;
+      }
+      .cwb-tutor-eyebrow { color: var(--cw-clay-deep); opacity: 1; letter-spacing: 0.14em; }
+      .cwb-tutor-title { font-family: var(--cw-serif); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+      .cwb-tutor-sub { color: var(--cw-muted); opacity: 1; }
+      .cwb-tutor-input { background: #F8F6F1; border-color: #E2DBD0; border-radius: 12px; padding: 10px 12px; }
+      .cwb-tutor-actions .cwb-btn { background: var(--cw-surface); border-color: var(--cw-line-strong); color: var(--cw-ink-2); box-shadow: none; }
+      .cwb-tutor-actions .cwb-btn:hover { background: #F3EFE8; border-color: #CDC4B6; color: var(--cw-ink); }
+      .cwb-tutor-actions .cwb-btn.primary { background: var(--cw-clay); border-color: var(--cw-clay); color: #FFFFFF; }
+      .cwb-tutor-actions .cwb-btn.primary:hover { background: var(--cw-clay-deep); border-color: var(--cw-clay-deep); }
+      .cwb-tutor-hint { color: var(--cw-faint); opacity: 1; }
+      .cwb-tutor-weak { border-top-color: #EDE7DD; }
+      .cwb-tutor-weak-head { color: var(--cw-muted); opacity: 1; }
+      .cwb-weak-row { border-bottom-color: #F0EBE3; }
+      .cwb-weak-row:hover .cwb-weak-title { color: var(--cw-clay-deep); }
+      .cwb-weak-rank { background: var(--cw-clay-soft); color: var(--cw-clay-deep); border-radius: 6px; font-weight: 600; }
+      .cwb-weak-meta { color: var(--cw-muted); opacity: 1; }
+      .cwb-tutor-weak-empty { color: var(--cw-muted); opacity: 1; }
+      .cwb-explain-intro { color: var(--cw-muted); opacity: 1; }
+      .cwb-explain-last { border-color: #C4E5DA; background: var(--cw-sage-soft); border-radius: 10px; }
+      .cwb-explain-last a { color: var(--cw-clay-deep); }
+      .cwb-explain-list { border-top-color: #EFEAE2; }
+      .cwb-explain-item { border-bottom-color: #F2EEE7; }
+      .cwb-explain-item a:hover { color: var(--cw-clay-deep); }
+      .cwb-resource-banner { border: 1px solid var(--cw-line); border-radius: 14px; background: linear-gradient(120deg, #FFFFFF, #FBF5EE); box-shadow: var(--cw-shadow-sm); }
+      .cwb-resource-banner-copy span { color: var(--cw-muted); opacity: 1; }
+      .cwb-resource-kpi { border-color: var(--cw-line); background: var(--cw-surface); border-radius: 10px; }
+      .cwb-resource-kpi span { color: var(--cw-muted); opacity: 1; }
+      .cwb-resource-card { border-color: var(--cw-line); background: var(--cw-surface); border-radius: 10px; }
+      .cwb-resource-card:hover { border-color: var(--cw-clay-line); }
+      .cwb-resource-preview { border-color: var(--cw-clay-line); background: #FBF5EF; border-radius: 11px; }
+      .cwb-resource-preview img { background: #F3EFE8; }
+      .cwb-resource-doc-row { border-bottom-color: #EFEAE2; }
+      .cwb-resource-md { color: var(--cw-ink); }
+      .cwb-resource-formula th { background: #FAF7F1; }
+      .cwb-resource-note a { color: var(--cw-clay-deep); }
+      .cwb-resource-note code { background: var(--cw-ink-soft); }
+      
+      /* ── 笔记列表与弹窗 ── */
+      .cwb-note-tools .cwb-note-search { background: var(--cw-surface); }
+      .cwb-note { border-bottom-color: #EFEAE2; }
+      .cwb-note-button { border-bottom-color: #EFEAE2; }
+      .cwb-note-button:hover { background: #FAF4EE; }
+      .cwb-note-date, .cwb-note-meta { color: var(--cw-muted); opacity: 1; }
+      .cwb-note-excerpt { color: var(--cw-ink-2); opacity: 1; }
+      .cwb-mini-tag { background: var(--cw-ink-soft); color: var(--cw-muted); }
+      .cwb-note-dialog-mask, .cwb-rl-modal, .cwb-video-modal, .cwb-vibe-modal {
+        background: rgba(31,30,29,0.42); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      }
+      .cwb-note-dialog, .cwb-rl-dialog, .cwb-video-modal-card, .cwb-vibe-modal-card {
+        border: 1px solid var(--cw-line); border-radius: 18px; background: var(--cw-surface); color: var(--cw-ink);
+        box-shadow: 0 24px 70px rgba(31,30,29,0.22);
+      }
+      .cwb-note-dialog-head, .cwb-rl-dialog-head, .cwb-video-modal-head, .cwb-vibe-modal-head {
+        border-bottom-color: #ECE7DE; background: var(--cw-surface);
+      }
+      .cwb-note-dialog-title span, .cwb-rl-dialog-sub, .cwb-video-modal-title span { color: var(--cw-muted); opacity: 1; }
+      .cwb-note-dialog-foot, .cwb-rl-dialog-foot { border-top-color: #ECE7DE; background: #FAF8F4; }
+      .cwb-note-editor {
+        border: 1px solid var(--cw-line-strong); border-radius: 12px; background: #FAF8F4; color: var(--cw-ink);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      .cwb-note-editor:focus { border-color: var(--cw-clay); box-shadow: 0 0 0 3px rgba(201,100,66,0.14); }
+      .cwb-note-save { background: var(--cw-clay); border-color: var(--cw-clay); color: #FFFFFF; }
+      
+      /* ── 每日学习：KPI / 整月日历 / 当日面板 / 详情 ── */
+      .cwb-daily-kpi { border: 1px solid var(--cw-line); border-radius: 12px; background: var(--cw-surface); box-shadow: var(--cw-shadow-sm); }
+      .cwb-daily-kpi b { color: var(--cw-ink); }
+      .cwb-daily-kpi span { color: var(--cw-muted); opacity: 1; }
+      .cwb-daily-progress { background: #EEE9E0; }
+      .cwb-daily-progress > i { background: var(--cw-clay); }
+      .cwb-cal-month-title b { font-family: var(--cw-serif); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--cw-ink); }
+      .cwb-cal-month-title span { color: var(--cw-muted); opacity: 1; }
+      .cwb-cal-head-actions button { border: 1px solid var(--cw-line); border-radius: 8px; background: var(--cw-surface); color: var(--cw-ink-2); opacity: 1; box-shadow: var(--cw-shadow-sm); }
+      .cwb-cal-head-actions button:hover { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-cal-head-actions .cwb-cal-today { color: var(--cw-ink-2); opacity: 1; }
+      .cwb-cal-hint { color: var(--cw-faint); opacity: 1; }
+      .cwb-cal-month-stats { color: var(--cw-clay-deep); opacity: 1; }
+      .cwb-cal-weekdays span { color: var(--cw-faint); opacity: 1; }
+      .cwb-cal-day { border-radius: 10px; }
+      .cwb-cal-day:hover { background: #F5F1EA; border-color: var(--cw-line); }
+      .cwb-cal-day.is-on { border-color: var(--cw-clay-line); background: #FBF1EC; }
+      .cwb-cal-day.is-on .cwb-cal-daynum { color: var(--cw-clay-deep); }
+      .cwb-cal-day.is-today .cwb-cal-daynum { background: var(--cw-clay); color: #FFFFFF; box-shadow: 0 3px 10px rgba(201,100,66,0.28); }
+      .cwb-cal-day.is-today .cwb-cal-daynum { color: #FFFFFF; }
+      .cwb-cal-dot { background: var(--cw-clay); }
+      .cwb-cal-dot.is-study { background: #D9A441; }
+      .cwb-cal-lunar { color: var(--cw-faint); opacity: 1; }
+      .cwb-cal-panel { border: 1px solid var(--cw-line); border-radius: 12px; background: #FAF8F4; }
+      .cwb-cal-panel-head span, .cwb-cal-panel-head em { color: var(--cw-muted); opacity: 1; }
+      .cwb-cal-empty { color: var(--cw-muted); opacity: 1; }
+      .cwb-daily-note { border: 1px solid var(--cw-line); border-radius: 10px; background: var(--cw-surface); }
+      .cwb-daily-note:hover { border-color: var(--cw-clay-line); background: #FDF6F2; }
+      .cwb-daily-note-meta { color: var(--cw-muted); opacity: 1; }
+      .cwb-daily-detail h3 { font-family: var(--cw-serif); font-size: 19px; font-weight: 600; }
+      .cwb-daily-detail-meta { color: var(--cw-muted); opacity: 1; }
+      .cwb-daily-import-ok { border-color: #C4E5DA; background: var(--cw-sage-soft); color: #1B7054; }
+      .cwb-daily-attachment { border-color: var(--cw-line); background: var(--cw-surface-soft); border-radius: 10px; }
+      .cwb-daily-attachment-head { border-bottom-color: #ECE7DE; color: var(--cw-muted); opacity: 1; }
+      .cwb-daily-attachment-head a { color: var(--cw-clay-deep); }
+      .cwb-daily-attachment-img { background: #F3EFE8; }
+      .cwb-daily-attachment-hint { color: var(--cw-faint); opacity: 1; }
+      
+      /* ── 学习资源（知识地图 / 模型卡 / 自测） ── */
+      .cwb-rl {
+        border: 0; border-radius: 0; background: transparent; backdrop-filter: none; gap: 10px; padding: 0;
+      }
+      .cwb-rl-hero {
+        border: 1px solid var(--cw-line); border-radius: 18px;
+        background: linear-gradient(135deg, #FFFFFF 0%, #FBF4EC 100%);
+        box-shadow: var(--cw-shadow-md); padding: 18px 18px 16px;
+      }
+      .cwb-rl-hero::after { border-color: rgba(201,100,66,0.14); }
+      .cwb-rl-kicker { color: var(--cw-clay-deep); opacity: 1; font-weight: 600; }
+      .cwb-rl-hero h3 { font-family: var(--cw-serif); font-size: 23px; font-weight: 600; letter-spacing: -0.015em; color: var(--cw-ink); }
+      .cwb-rl-hero p { color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-progress-num b { color: var(--cw-ink); }
+      .cwb-rl-progress-num span { color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-progress-bar { background: #EAE4DA; }
+      .cwb-rl-progress-bar i { background: linear-gradient(90deg, var(--cw-clay), #D9A441); }
+      .cwb-rl-resume { border: 1px solid var(--cw-clay-line); border-radius: 12px; background: #FBF2ED; }
+      .cwb-rl-resume:hover { background: #F7E8DF; border-color: #DDB7A3; }
+      .cwb-rl-resume-kicker { color: var(--cw-clay-deep); opacity: 1; }
+      .cwb-rl-resume-go { color: var(--cw-clay-deep); }
+      .cwb-rl-stat { border: 1px solid var(--cw-line); border-radius: 11px; background: var(--cw-surface); box-shadow: var(--cw-shadow-sm); }
+      .cwb-rl-stat span { color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-tool-btn { border: 1px solid var(--cw-line-strong); border-radius: 9px; background: var(--cw-surface); color: var(--cw-ink-2); }
+      .cwb-rl-tool-btn:hover { background: #F3EFE8; border-color: #CDC4B6; }
+      .cwb-rl-tools-note { color: var(--cw-faint); opacity: 1; }
+      .cwb-rl-tabs { border: 1px solid var(--cw-line); border-radius: 11px; background: #EFEAE2; }
+      .cwb-rl-tab { border-radius: 8px; color: var(--cw-muted); opacity: 1; font-weight: 500; }
+      .cwb-rl-tab:hover { background: rgba(255,255,255,0.65); opacity: 1; color: var(--cw-ink); }
+      .cwb-rl-tab.is-on { background: var(--cw-surface); color: var(--cw-ink); box-shadow: var(--cw-shadow-sm); font-weight: 650; }
+      .cwb-rl-tab em { background: #E4DED3; color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-tab.is-on em { background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-rl-search { border: 1px solid var(--cw-line-strong); border-radius: 10px; background: var(--cw-surface); }
+      .cwb-rl-search-icon { color: var(--cw-faint); opacity: 1; }
+      .cwb-rl-search input::placeholder { color: var(--cw-faint); opacity: 1; }
+      .cwb-rl-clear { background: var(--cw-ink-soft); color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-sort, .cwb-rl-view-switch { border: 1px solid var(--cw-line); border-radius: 10px; background: #EFEAE2; }
+      .cwb-rl-sort button, .cwb-rl-view-switch button { color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-sort button:hover, .cwb-rl-view-switch button:hover { opacity: 1; color: var(--cw-ink); }
+      .cwb-rl-sort button.is-on, .cwb-rl-view-switch button.is-on { background: var(--cw-surface); color: var(--cw-ink); box-shadow: var(--cw-shadow-sm); opacity: 1; font-weight: 600; }
+      .cwb-rl-filter-label { color: var(--cw-faint); opacity: 1; }
+      .cwb-rl-chip-btn { border: 1px solid var(--cw-line); border-radius: 999px; background: var(--cw-surface); color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-chip-btn:hover { color: var(--cw-ink); border-color: var(--cw-line-strong); opacity: 1; }
+      .cwb-rl-chip-btn.is-on { border-color: var(--cw-ink); background: var(--cw-ink); color: #FFFFFF; opacity: 1; }
+      .cwb-rl-chip-btn.is-on em { color: #E8E2D8; }
+      .cwb-rl-result { color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-clear-result { color: var(--cw-clay-deep); }
+      .cwb-rl-rail { border: 1px solid var(--cw-line); border-radius: 13px; background: var(--cw-surface-soft); }
+      .cwb-rl-rail-head { color: var(--cw-faint); opacity: 1; }
+      .cwb-rl-rail-smart, .cwb-rl-tree-group { border-top-color: #EFEAE2; border-bottom-color: #EFEAE2; }
+      .cwb-rl-tree-group-head { color: var(--cw-ink-2); opacity: 1; }
+      .cwb-rl-tree-group-head:hover { background: #F1EDE6; opacity: 1; }
+      .cwb-rl-tree-group-head.is-on { background: var(--cw-clay-soft); }
+      .cwb-rl-tree-item { color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-tree-item:hover { background: #F1EDE6; opacity: 1; color: var(--cw-ink); }
+      .cwb-rl-tree-item.is-on { background: var(--cw-clay-soft); color: var(--cw-ink); font-weight: 600; box-shadow: inset 2px 0 0 var(--cw-clay); }
+      .cwb-rl-tree-bar { background: #E8E2D8; }
+      .cwb-rl-card {
+        border: 1px solid var(--cw-line); border-radius: 14px; background: var(--cw-surface);
+        box-shadow: var(--cw-shadow-sm); transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+      .cwb-rl-card:hover { transform: translateY(-1px); border-color: #D6B7A6; box-shadow: 0 8px 22px rgba(31,30,29,0.08); }
+      .cwb-rl-thumb { background: #F4F1EA; }
+      .cwb-rl-thumb img { background: #FFFFFF; }
+      .cwb-rl-card-title { color: var(--cw-ink); }
+      .cwb-rl-card-meta .cwb-rl-chip, .cwb-rl-chip { background: var(--cw-clay-soft); color: var(--cw-clay-deep); border-radius: 5px; }
+      .cwb-rl-chapter { color: var(--cw-faint); opacity: 1; }
+      .cwb-rl-topics span { background: var(--cw-ink-soft); color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-card-body { padding: 9px 10px 10px; }
+      .cwb-rl-card-title { font-size: 12px; line-height: 1.45; font-weight: 600; }
+      .cwb-rl-list-row { border: 1px solid var(--cw-line); border-left: 3px solid var(--cwb-rl-accent, var(--cw-clay)); border-radius: 11px; background: var(--cw-surface); box-shadow: var(--cw-shadow-sm); }
+      .cwb-rl-list-row:hover { background: #FBF7F2; border-color: #D6B7A6; border-left-color: var(--cwb-rl-accent, var(--cw-clay)); }
+      .cwb-rl-list-main span { color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-list-tags em { background: var(--cw-ink-soft); color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-list-thumb { background: #FFFFFF; }
+      .cwb-rl-mini-state { background: var(--cw-sage); color: #FFFFFF; }
+      .cwb-rl-list-fav:hover, .cwb-rl-list-fav.is-on { color: #C98A2E; opacity: 1; }
+      .cwb-rl-custom { background: var(--cw-amber-soft); color: #955817; }
+      .cwb-rl-empty { border-color: var(--cw-line-strong); border-radius: 12px; background: var(--cw-surface-soft); color: var(--cw-muted); }
+      .cwb-rl-empty span { color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-section-head span, .cwb-rl-section-count { color: var(--cw-faint); opacity: 1; }
+      .cwb-rl-doc-row { border-bottom-color: #EFEAE2; }
+      .cwb-rl-doc-icon { background: var(--cw-clay-soft); color: var(--cw-clay-deep); border-radius: 8px; }
+      .cwb-rl-doc-info span, .cwb-rl-doc-info em { color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-graph {
+        border: 1px solid var(--cw-line); border-radius: 14px; background: #FBF9F5; color: var(--cw-ink);
+      }
+      .cwb-rl-graph-line { stroke: #DCD4C8; }
+      .cwb-rl-graph-root rect { fill: var(--cw-clay-soft); stroke: var(--cw-clay); }
+      .cwb-rl-graph-root text { fill: var(--cw-clay-deep); }
+      .cwb-rl-gnode rect { fill: #FFFFFF; stroke: var(--cwb-rl-accent, var(--cw-clay)); }
+      .cwb-rl-gnode text { fill: var(--cw-ink); }
+      .cwb-rl-gnode.is-on rect { fill: var(--cw-clay-soft); }
+      .cwb-rl-cnode rect { fill: #FFFFFF; stroke: #D9D1C4; }
+      .cwb-rl-cnode text { fill: var(--cw-ink-2); }
+      .cwb-rl-cnode.is-on rect { fill: var(--cw-clay-soft); stroke: var(--cw-clay); }
+      .cwb-rl-graph-count { fill: #8E887E !important; }
+      .cwb-rl-graph-legend { color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-zoom { border: 1px solid var(--cw-line); border-radius: 9px; background: rgba(255,255,255,0.94); color: var(--cw-ink); box-shadow: var(--cw-shadow-sm); }
+      .cwb-rl-zoom button:hover { background: #F1EDE6; }
+      .cwb-rl-detail-back { border: 1px solid var(--cw-line-strong); border-radius: 8px; background: var(--cw-surface); color: var(--cw-ink-2); opacity: 1; }
+      .cwb-rl-detail-back:hover { border-color: var(--cw-clay-line); color: var(--cw-clay-deep); opacity: 1; }
+      .cwb-rl-detail-bar > span { color: var(--cw-faint); opacity: 1; }
+      .cwb-rl-detail.is-focus { background: rgba(247,245,240,0.97); backdrop-filter: blur(12px); }
+      .cwb-rl-detail.is-focus .cwb-rl-detail-bar { color: var(--cw-ink); }
+      .cwb-rl-dialog-tabs { border-bottom: 1px solid var(--cw-line); background: #FAF8F4; }
+      .cwb-rl-dialog-tabs > button { color: var(--cw-muted); opacity: 1; font-weight: 500; }
+      .cwb-rl-dialog-tabs > button:hover { background: #F1EDE6; opacity: 1; color: var(--cw-ink); }
+      .cwb-rl-dialog-tabs > button.is-on { color: var(--cw-ink); border-bottom-color: var(--cw-clay); font-weight: 650; }
+      .cwb-rl-dialog-tabs em { color: var(--cw-faint); opacity: 1; }
+      .cwb-rl-pill { border: 1px solid var(--cw-line-strong); border-radius: 9px; background: var(--cw-surface); color: var(--cw-ink-2); font-weight: 500; }
+      .cwb-rl-pill:hover { background: #F3EFE8; border-color: #CDC4B6; }
+      .cwb-rl-pill.is-on { border-color: var(--cw-ink); background: var(--cw-ink); color: #FFFFFF; }
+      .cwb-rl-dialog-foot { background: #FAF8F4; }
+      .cwb-rl-dialog-meta p { color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-dialog-topics span { background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-rl-path { color: var(--cw-faint); opacity: 1; }
+      .cwb-rl-dialog-nav span { color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-dialog-img { background: #F7F5F0; }
+      .cwb-rl-mm-tools button { border: 1px solid var(--cw-line-strong); border-radius: 7px; background: var(--cw-surface); color: var(--cw-ink-2); opacity: 1; }
+      .cwb-rl-mm-tools button:hover { border-color: var(--cw-clay-line); color: var(--cw-clay-deep); }
+      .cwb-rl-mm-tools span, .cwb-rl-mm-tools i { color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-mm-canvas { background: #FFFFFF; }
+      .cwb-rl-mm-zoom-hint span { background: rgba(31,30,29,0.72); color: #F7F5F0; }
+      .cwb-rl-mm-scroll { background: var(--cw-surface); padding: 12px 14px 16px; }
+      .cwb-rl-mm-outline-head { border-bottom-color: #EFEAE2; }
+      .cwb-rl-mm-outline-head span { color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-mm-quiz-summary { background: #FAF8F4; border: 1px solid var(--cw-line); border-radius: 10px; }
+      .cwb-rl-mm-quiz-summary span { color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-mm-node-row.is-branch:hover { background: #F5F1EA; }
+      .cwb-rl-mm-node-caret, .cwb-rl-mm-node-count { color: var(--cw-faint); opacity: 1; }
+      .cwb-rl-mm-node-mastery.is-learning { background: #EEF3F8; color: #3D5A80; }
+      .cwb-rl-mm-node-mastery.is-mastered { background: var(--cw-sage-soft); color: #1B7054; }
+      .cwb-rl-mm-node-mastery.is-weak { background: var(--cw-red-soft); color: var(--cw-red); }
+      .cwb-rl-mm-node-children { border-left-color: #ECE7DE; }
+      .cwb-rl-mm-source-tools span { color: var(--cw-faint); opacity: 1; }
+      .cwb-rl-mm-source { border: 1px solid var(--cw-line); border-radius: 10px; background: #FAF8F4; color: #3A3631; }
+      .cwb-rl-mm-source-note { color: var(--cw-faint); opacity: 1; }
+      .cwb-rl-mm-empty { color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-mm-outline-tools .cwb-rl-mm-search { border: 1px solid var(--cw-line-strong); border-radius: 9px; background: var(--cw-surface); }
+      .cwb-rl-quiz-head span { color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-quiz-meta { color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-quiz-meta em { background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-rl-quiz-meta b { color: var(--cw-amber); }
+      .cwb-rl-quiz-card {
+        border: 1px solid var(--cw-line); border-radius: 14px;
+        background: linear-gradient(160deg, #FFFFFF 0%, #FBF7F1 100%);
+        box-shadow: var(--cw-shadow-sm);
+      }
+      .cwb-rl-quiz-front { font-family: var(--cw-serif); font-weight: 600; letter-spacing: -0.005em; color: var(--cw-ink); }
+      .cwb-rl-quiz-answer { border-left: 3px solid var(--cw-clay); border-radius: 0 10px 10px 0; background: #FBF2ED; color: var(--cw-ink); }
+      .cwb-rl-quiz-reveal { border: 1px solid var(--cw-clay); border-radius: 9px; background: var(--cw-clay); color: #FFFFFF; font-weight: 500; }
+      .cwb-rl-quiz-reveal:hover { background: var(--cw-clay-deep); }
+      .cwb-rl-quiz-rate span { color: var(--cw-faint); opacity: 1; }
+      .cwb-rl-quiz-rate button { border: 1px solid var(--cw-line-strong); border-radius: 9px; background: var(--cw-surface); color: var(--cw-ink-2); font-weight: 500; }
+      .cwb-rl-quiz-rate button:hover { border-color: #CDC4B6; background: #F3EFE8; color: var(--cw-ink); }
+      .cwb-rl-quiz-rate .is-again:hover { border-color: #E3B6AB; background: var(--cw-red-soft); color: var(--cw-red); }
+      .cwb-rl-quiz-rate .is-hard:hover { border-color: #E6C99F; background: var(--cw-amber-soft); color: var(--cw-amber); }
+      .cwb-rl-quiz-rate .is-good:hover { border-color: #B4DACA; background: var(--cw-sage-soft); color: var(--cw-sage); }
+      .cwb-rl-quiz-note { color: var(--cw-faint); opacity: 1; }
+      .cwb-rl-quiz-toggle { color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-quiz-toggle input, .cwb-quiz-only input { accent-color: var(--cw-clay); }
+      .cwb-rl-edit label span { color: var(--cw-faint); opacity: 1; }
+      .cwb-rl-edit input { border: 1px solid var(--cw-line-strong); border-radius: 7px; background: var(--cw-surface); }
+      .cwb-rl-reset-cat { border: 1px solid var(--cw-line-strong); border-radius: 7px; color: var(--cw-muted); opacity: 1; }
+      .cwb-rl-reset-cat:hover { opacity: 1; border-color: var(--cw-clay-line); color: var(--cw-clay-deep); }
+      
+      /* 题库自测（资源面板） */
+      .cwb-quiz-run {
+        border: 1px solid var(--cw-line); border-radius: 16px;
+        background: linear-gradient(160deg, #FFFFFF 0%, #FAF7F2 100%);
+        box-shadow: var(--cw-shadow-sm); padding: 14px;
+      }
+      .cwb-quiz-head b { font-size: 14px; color: var(--cw-ink); }
+      .cwb-quiz-head span { color: var(--cw-muted); opacity: 1; }
+      .cwb-quiz-chip { border: 1px solid var(--cw-line); border-radius: 999px; background: var(--cw-surface); color: var(--cw-muted); opacity: 1; }
+      .cwb-quiz-chip:hover { background: #F3EFE8; color: var(--cw-ink); opacity: 1; }
+      .cwb-quiz-chip.is-on { border-color: var(--cw-ink); background: var(--cw-ink); color: #FFFFFF; }
+      .cwb-quiz-bar { color: var(--cw-muted); opacity: 1; }
+      .cwb-quiz-keys { color: var(--cw-faint); opacity: 1; }
+      .cwb-quiz-card { border: 1px solid var(--cw-line); border-radius: 12px; background: var(--cw-surface); }
+      .cwb-quiz-question { font-size: 13.5px; color: var(--cw-ink); }
+      .cwb-quiz-option { border: 1px solid var(--cw-line); border-radius: 10px; background: #FCFBF8; color: var(--cw-ink); }
+      .cwb-quiz-option:hover:not(:disabled) { border-color: #D8B09A; background: #FBF2ED; }
+      .cwb-quiz-option b { border: 1px solid var(--cw-line-strong); color: var(--cw-muted); opacity: 1; }
+      .cwb-quiz-option.is-answer { border-color: #9FCDBB; background: var(--cw-sage-soft); }
+      .cwb-quiz-option.is-answer b { background: var(--cw-sage); border-color: var(--cw-sage); color: #FFFFFF; }
+      .cwb-quiz-option.is-wrong { border-color: #E3B4A8; background: var(--cw-red-soft); }
+      .cwb-quiz-option.is-wrong b { background: var(--cw-red); border-color: var(--cw-red); color: #FFFFFF; }
+      .cwb-quiz-explain.is-ok { border: 1px solid #B9DACA; background: var(--cw-sage-soft); }
+      .cwb-quiz-explain.is-bad { border: 1px solid #E7BEB3; background: var(--cw-red-soft); }
+      .cwb-quiz-empty { border: 1px dashed var(--cw-line-strong); color: var(--cw-muted); opacity: 1; border-radius: 10px; }
+      .cwb-quiz-session { color: var(--cw-muted); opacity: 1; }
+      
+      /* Markdown 正文 */
+      .cwb-md { color: var(--cw-ink); }
+      .cwb-md blockquote { border-left: 3px solid var(--cw-clay-line); background: #FAF6F0; color: var(--cw-ink-2); opacity: 1; }
+      .cwb-md pre { border: 1px solid #2A2927; border-radius: 12px; background: #1F1E1D; color: #F2EFE9; }
+      .cwb-md code { background: var(--cw-ink-soft); color: #5A4437; border-radius: 5px; padding: 1px 5px; }
+      .cwb-md pre code { background: transparent; color: inherit; }
+      .cwb-md th, .cwb-md td { border-color: #E8E2D8; }
+      .cwb-md th { background: #FAF8F4; }
+      .cwb-md tbody tr:nth-child(even) td { background: #FCFBF8; }
+      .cwb-md hr { border-top-color: var(--cw-line); }
+      
+      /* ── 自由学习 ── */
+      .cwb-free {
+        border: 1px solid var(--cw-line); border-radius: 18px;
+        background: linear-gradient(135deg, #FFFFFF 0%, #FBF5EE 100%);
+        box-shadow: var(--cw-shadow-md);
+      }
+      .cwb-free-kicker { color: var(--cw-clay-deep); opacity: 1; font-weight: 600; }
+      .cwb-free-title { font-family: var(--cw-serif); font-size: 22px; font-weight: 600; letter-spacing: -0.015em; }
+      .cwb-free-sub { color: var(--cw-muted); opacity: 1; }
+      .cwb-free-input { background: #FAF8F4; border-color: var(--cw-line-strong); border-radius: 12px; }
+      .cwb-free-actions button { border: 1px solid var(--cw-line-strong); border-radius: 10px; background: var(--cw-surface); color: var(--cw-ink-2); font-weight: 500; }
+      .cwb-free-actions button:hover { background: #F3EFE8; border-color: #CDC4B6; color: var(--cw-ink); }
+      .cwb-free-actions button.primary { background: var(--cw-clay); border-color: var(--cw-clay); color: #FFFFFF; }
+      .cwb-free-actions button.primary:hover { background: var(--cw-clay-deep); border-color: var(--cw-clay-deep); }
+      .cwb-free-note { color: var(--cw-faint); opacity: 1; }
+      .cwb-free-chip { border: 1px dashed var(--cw-line-strong); background: var(--cw-surface); color: var(--cw-muted); opacity: 1; }
+      .cwb-free-chip:hover { border-color: var(--cw-clay-line); color: var(--cw-clay-deep); opacity: 1; }
+      
+      /* ── 网课 ── */
+      .cwb-video-page { gap: 12px; }
+      .cwb-video-hero {
+        border: 1px solid var(--cw-line); border-radius: 18px; padding: 18px 18px 16px;
+        background: linear-gradient(135deg, #FFFFFF 0%, #FBF4EC 100%);
+        box-shadow: var(--cw-shadow-md);
+      }
+      .cwb-video-kicker { color: var(--cw-clay-deep); opacity: 1; font-weight: 600; }
+      .cwb-video-hero h3 { font-family: var(--cw-serif); font-size: 23px; font-weight: 600; letter-spacing: -0.015em; color: var(--cw-ink); }
+      .cwb-video-hero p { color: var(--cw-muted); opacity: 1; }
+      .cwb-video-stats b { color: var(--cw-ink); }
+      .cwb-video-stats span { color: var(--cw-muted); opacity: 1; }
+      .cwb-video-resume { border: 1px solid var(--cw-clay-line); border-radius: 12px; background: #FBF2ED; }
+      .cwb-video-resume:hover { background: #F7E8DF; border-color: #DDB7A3; }
+      .cwb-video-resume em { color: var(--cw-muted); opacity: 1; }
+      .cwb-video-search { border: 1px solid var(--cw-line-strong); border-radius: 10px; background: var(--cw-surface); }
+      .cwb-video-search span { color: var(--cw-faint); opacity: 1; }
+      .cwb-video-select { border: 1px solid var(--cw-line-strong); border-radius: 10px; background: var(--cw-surface); color: var(--cw-ink); }
+      .cwb-video-tool { border: 1px solid var(--cw-line-strong); border-radius: 10px; background: var(--cw-surface); color: var(--cw-ink-2); font-weight: 500; }
+      .cwb-video-tool:hover { background: #F3EFE8; border-color: #CDC4B6; color: var(--cw-ink); }
+      .cwb-video-statuschips { border-top: 1px dashed var(--cw-line-strong); }
+      .cwb-video-statuschip { border: 1px solid var(--cw-line); border-radius: 999px; background: var(--cw-surface); color: var(--cw-muted); opacity: 1; padding: 4px 10px; }
+      .cwb-video-statuschip:hover { border-color: var(--cw-line-strong); color: var(--cw-ink); opacity: 1; }
+      .cwb-video-statuschip.is-on { border-color: var(--cw-ink); background: var(--cw-ink); color: #FFFFFF; font-weight: 600; }
+      .cwb-video-chip { border: 1px solid var(--cw-line); border-radius: 999px; background: var(--cw-surface); color: var(--cw-muted); opacity: 1; }
+      .cwb-video-chip:hover { border-color: var(--cw-line-strong); color: var(--cw-ink); opacity: 1; }
+      .cwb-video-chip.is-on { border-color: var(--cw-ink); background: var(--cw-ink); color: #FFFFFF; }
+      .cwb-video-item {
+        border: 1px solid var(--cw-line); border-radius: 14px; padding: 9px 10px;
+        background: var(--cw-surface); box-shadow: var(--cw-shadow-sm);
+        transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      }
+      .cwb-video-item:hover { border-color: #D6B7A6; background: #FDFAF6; box-shadow: 0 6px 18px rgba(31,30,29,0.06); }
+      .cwb-video-thumb { border-radius: 9px; background: linear-gradient(135deg, #2B2A27, #4A4640); color: #F7F5F0; }
+      .cwb-video-thumb.is-url { background: linear-gradient(135deg, #2F7D62, #3D5A80); }
+      .cwb-video-thumb span { background: rgba(31,30,29,0.64); color: #FFFFFF; }
+      .cwb-video-title { color: var(--cw-ink); }
+      .cwb-video-meta { color: var(--cw-muted); opacity: 1; }
+      .cwb-video-ext-link { color: var(--cw-clay-deep); opacity: 1; }
+      .cwb-video-tag { background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-video-progress { background: #EAE4DA; }
+      .cwb-video-progress i { background: linear-gradient(90deg, var(--cw-clay), #D9A441); }
+      .cwb-video-side b { color: var(--cw-muted); opacity: 1; }
+      .cwb-video-mini { border: 1px solid var(--cw-line); border-radius: 8px; background: var(--cw-surface); color: var(--cw-muted); }
+      .cwb-video-mini:hover { border-color: #E3B6AB; background: var(--cw-red-soft); color: var(--cw-red); }
+      .cwb-video-empty { border: 1px dashed var(--cw-line-strong); border-radius: 14px; background: var(--cw-surface-soft); color: var(--cw-muted); opacity: 1; }
+      .cwb-video-toast { color: var(--cw-clay-deep); background: var(--cw-clay-soft); border-radius: 8px; padding: 6px 9px; }
+      .cwb-video-modal-close { border: 1px solid var(--cw-line-strong); border-radius: 9px; color: var(--cw-muted); }
+      .cwb-video-modal-close:hover { background: #F3EFE8; color: var(--cw-ink); }
+      .cwb-video-head-cat { color: var(--cw-muted); opacity: 1; }
+      .cwb-video-head-cat select { border: 1px solid var(--cw-line-strong); border-radius: 7px; background: var(--cw-surface); color: var(--cw-ink); }
+      .cwb-video-ask { border: 1px solid var(--cw-line); border-radius: 14px; background: #FAF8F4; margin: 14px 14px 0; }
+      .cwb-video-ask-head b { color: var(--cw-ink); }
+      .cwb-video-ask-head span { color: var(--cw-muted); opacity: 1; }
+      .cwb-video-ask-tip { color: var(--cw-faint) !important; opacity: 1 !important; }
+      .cwb-video-ask-chip { border: 1px dashed var(--cw-line-strong); background: var(--cw-surface); color: var(--cw-muted); opacity: 1; }
+      .cwb-video-ask-chip:hover { border-color: var(--cw-clay-line); color: var(--cw-clay-deep); opacity: 1; }
+      .cwb-video-ask-input { border: 1px solid var(--cw-line-strong); border-radius: 10px; background: var(--cw-surface); }
+      .cwb-video-ask-foot { color: var(--cw-faint); opacity: 1; }
+      .cwb-video-notes { background: var(--cw-surface); }
+      .cwb-video-notes-head span { color: var(--cw-muted); opacity: 1; }
+      .cwb-video-note-empty { border: 1px dashed var(--cw-line-strong); border-radius: 10px; background: var(--cw-surface-soft); color: var(--cw-muted); opacity: 1; }
+      .cwb-video-note-input { border: 1px solid var(--cw-line-strong); border-radius: 10px; background: #FAF8F4; }
+      .cwb-video-category-row { border: 1px solid var(--cw-line); border-radius: 10px; background: var(--cw-surface-soft); }
+      .cwb-video-category-name span { color: var(--cw-muted); opacity: 1; }
+      .cwb-video-category-actions .cwb-video-mini.is-danger { color: var(--cw-red); }
+      .cwb-video-category-tip { color: var(--cw-faint); opacity: 1; }
+      .cwb-video-import-tabs { border: 1px solid var(--cw-line); border-radius: 10px; background: #EFEAE2; }
+      .cwb-video-import-tabs button { color: var(--cw-muted); opacity: 1; }
+      .cwb-video-import-tabs button.is-on { background: var(--cw-surface); color: var(--cw-ink); box-shadow: var(--cw-shadow-sm); font-weight: 600; }
+      .cwb-video-field label { color: var(--cw-muted); opacity: 1; }
+      .cwb-video-import-hint { color: var(--cw-muted); opacity: 1; }
+      .cwb-video-import-error, .cwb-video-category-actions .cwb-video-mini.is-danger { color: var(--cw-red); }
+      
+      /* 播放器保留深色影院感，只把强调色换成陶土 */
+      .cwb-vplayer { color: #EDE9E2; }
+      .cwb-vplayer-fill { background: linear-gradient(90deg, var(--cw-clay), #E0A45A); }
+      .cwb-vplayer-knob { box-shadow: 0 0 0 2px rgba(201,100,66,0.5); }
+      .cwb-vplayer-btn.is-on { color: #E9A184; }
+      .cwb-vplayer-toggle.is-on { border-color: rgba(201,100,66,0.7); background: rgba(201,100,66,0.22); color: #F2D2C5; }
+      .cwb-vplayer-toggle.cwb-vplayer-bg { border-color: rgba(120,180,150,0.36); color: #B7E0CF; }
+      .cwb-vplayer-bigplay:hover { background: rgba(201,100,66,0.72); }
+      .cwb-vplayer-pop { border-color: #4A4038; background: #262320; box-shadow: 0 14px 40px rgba(0,0,0,0.5); }
+      .cwb-vplayer-pop-btn { border-color: #4C443C; background: rgba(255,255,255,0.05); }
+      .cwb-vplayer-pop-btn:hover { border-color: var(--cw-clay); }
+      .cwb-video-mini-player {
+        border: 1px solid #4A4038; border-radius: 14px; background: rgba(31,30,29,0.97); color: #F7F3EC;
+        box-shadow: 0 16px 46px rgba(0,0,0,0.4);
+      }
+      .cwb-video-mini-badge { background: var(--cw-clay); color: #FFFFFF; }
+      .cwb-video-mini-btn { border-color: #4C443C; color: #EDE7DD; }
+      .cwb-video-mini-btn:hover { border-color: var(--cw-clay); }
+      .cwb-video-mini-btn.is-close { color: #FFA79A; }
+      .cwb-bg-player {
+        border: 1px solid #4A4038; border-radius: 14px; background: rgba(31,30,29,0.97); color: #F7F3EC;
+        box-shadow: 0 16px 46px rgba(0,0,0,0.4);
+      }
+      .cwb-bg-badge { background: rgba(47,125,98,0.28); color: #B7E0CF; }
+      .cwb-bg-progress { background: rgba(255,255,255,0.14); }
+      .cwb-bg-progress i { background: linear-gradient(90deg, var(--cw-clay), #E0A45A); }
+      .cwb-bg-close { color: rgba(247,243,236,0.6); }
+      .cwb-bg-close:hover { background: rgba(255,255,255,0.1); color: #FFFFFF; }
+      .cwb-bg-btn { border-color: #4C443C; }
+      .cwb-bg-btn:hover { border-color: var(--cw-clay); }
+      .cwb-bg-btn.is-primary { border-color: var(--cw-clay); color: #F2D2C5; }
+      
+      /* ── Vibe 学习 ── */
+      .cwb-vibe-page { background: var(--cw-paper); }
+      .cwb-vibe-hero {
+        border: 1px solid var(--cw-line); border-radius: 18px;
+        background: linear-gradient(135deg, #FFFFFF 0%, #FBF4EC 100%);
+        box-shadow: var(--cw-shadow-md); padding: 19px 20px 17px;
+      }
+      .cwb-vibe-kicker { color: var(--cw-clay-deep); opacity: 1; font-weight: 600; letter-spacing: 0.14em; }
+      .cwb-vibe-hero h3 { font-family: var(--cw-serif); font-size: 26px; font-weight: 600; letter-spacing: -0.015em; color: var(--cw-ink); }
+      .cwb-vibe-hero p { color: var(--cw-muted); opacity: 1; }
+      .cwb-vibe-hero-mark {
+        border: 1px solid #2B2A27; border-radius: 18px; background: #1F1E1D; color: #F7F5F0;
+        box-shadow: 0 8px 22px rgba(31,30,29,0.16);
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      }
+      .cwb-vibe-statrow span { color: var(--cw-muted); opacity: 1; }
+      .cwb-vibe-statrow b { color: var(--cw-ink); opacity: 1; }
+      .cwb-vibe-library { gap: 8px; margin: 12px 0 14px; }
+      .cwb-vibe-lesson-card {
+        --vibe-accent: var(--cw-clay) !important;
+        border: 1px solid var(--cw-line); border-radius: 13px; background: var(--cw-surface);
+        box-shadow: var(--cw-shadow-sm); padding: 10px 10px 9px;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      }
+      .cwb-vibe-lesson-card::before { width: 3px; opacity: 0.85; border-radius: 0 3px 3px 0; }
+      .cwb-vibe-lesson-card:hover { border-color: #D6B7A6; background: #FDFAF6; box-shadow: 0 6px 16px rgba(31,30,29,0.06); }
+      .cwb-vibe-lesson-card.is-on { border-color: var(--cw-ink); background: #FFFFFF; box-shadow: 0 0 0 1px var(--cw-ink), 0 8px 20px rgba(31,30,29,0.08); }
+      .cwb-vibe-lesson-card .num { color: var(--cw-faint); opacity: 1; }
+      .cwb-vibe-lesson-card .subj { color: var(--cw-muted); opacity: 1; }
+      .cwb-vibe-lesson-card em { color: var(--cw-faint); opacity: 1; }
+      .cwb-vibe-lesson-card .done { background: var(--cw-sage); box-shadow: 0 0 0 3px rgba(47,125,98,0.16); }
+      .cwb-vibe-card-progress { background: #EAE4DA; }
+      .cwb-vibe-card-progress i { background: var(--cw-clay); }
+      .cwb-vibe-mini { border: 1px solid var(--cw-line-strong); border-radius: 9px; background: var(--cw-surface); color: var(--cw-ink-2); opacity: 1; font-weight: 500; }
+      .cwb-vibe-mini:hover { opacity: 1; border-color: #CDC4B6; background: #F3EFE8; color: var(--cw-ink); }
+      .cwb-vibe-mini.primary { border-color: var(--cw-ink); background: var(--cw-ink); color: #FFFFFF; }
+      .cwb-vibe-mini.primary:hover { background: #34322F; border-color: #34322F; }
+      .cwb-vibe-status { color: var(--cw-muted); opacity: 1; }
+      .cwb-vibe-topic input { border: 1px solid var(--cw-line-strong); border-radius: 9px; background: var(--cw-surface); color: var(--cw-ink); }
+      .cwb-vibe-empty { border: 1px dashed var(--cw-line-strong); border-radius: 14px; background: var(--cw-surface-soft); color: var(--cw-muted); opacity: 1; }
+      .cwb-vibe-toast { border: 1px solid var(--cw-clay-line); border-radius: 10px; background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-vibe-stage {
+        --vibe-accent: var(--cw-clay) !important;
+        border: 1px solid var(--cw-line); border-radius: 18px; background: var(--cw-surface);
+        box-shadow: var(--cw-shadow-md);
+      }
+      .cwb-vibe-stage-head { padding: 16px 18px 0; }
+      .cwb-vibe-subject { border: 1px solid var(--cw-clay-line); border-radius: 999px; background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-weight: 500; }
+      .cwb-vibe-stage-title { font-family: var(--cw-serif); font-size: 21px; font-weight: 600; letter-spacing: -0.01em; color: var(--cw-ink); }
+      .cwb-vibe-goal { color: var(--cw-muted); opacity: 1; }
+      .cwb-vibe-progress-bar { background: #EAE4DA; height: 5px; }
+      .cwb-vibe-progress-bar i { background: var(--cw-clay); }
+      .cwb-vibe-progress-label { color: var(--cw-muted); opacity: 1; }
+      .cwb-vibe-dot { background: #D9D1C4; }
+      .cwb-vibe-dot.is-done { background: var(--cw-sage); }
+      .cwb-vibe-dot.is-now { background: var(--cw-clay); box-shadow: 0 0 0 2px rgba(201,100,66,0.2); }
+      button.cwb-vibe-dot:focus-visible { outline-color: rgba(201,100,66,0.7); }
+      .cwb-vibe-body-grid { padding: 16px 18px 18px; gap: 20px; }
+      .cwb-vibe-step-kicker { color: var(--cw-clay-deep); opacity: 1; font-weight: 600; }
+      .cwb-vibe-copy h4 { font-size: 17px; color: var(--cw-ink); font-weight: 650; }
+      .cwb-vibe-text { color: var(--cw-ink-2); opacity: 1; line-height: 2.0; font-size: 13px; }
+      .cwb-vibe-text::selection { background: rgba(201,100,66,0.24); color: var(--cw-ink); }
+      .cwb-vibe-hint { color: var(--cw-faint); opacity: 1; }
+      .cwb-vibe-hint i { background: var(--cw-clay); }
+      .cwb-vibe-selection { border: 1px solid var(--cw-line-strong); border-radius: 10px; background: var(--cw-surface); color: var(--cw-ink); box-shadow: 0 10px 28px rgba(31,30,29,0.18); }
+      .cwb-vibe-selection button { border-radius: 6px; background: var(--cw-clay); color: #FFFFFF; }
+      .cwb-vibe-selection button:hover { background: var(--cw-clay-deep); }
+      .cwb-vibe-aside { border-left: 3px solid var(--cw-clay-line); border-radius: 0 9px 9px 0; background: #FAF5EF; color: var(--cw-muted); opacity: 1; }
+      .cwb-vibe-takeaway { border: 1px dashed #B4DACA; border-radius: 10px; background: var(--cw-sage-soft); color: #1B6B50; }
+      .cwb-vibe-visual {
+        border: 1px solid #EBE5DA; border-radius: 14px; background: #FAF8F4;
+      }
+      .cwb-vibe-visual-cap, .cwb-vibe-note { color: var(--cw-faint); opacity: 1; }
+      .cwb-vibe-flow-node { border: 1px solid var(--cw-line-strong); border-radius: 11px; background: var(--cw-surface); color: var(--cw-ink); box-shadow: var(--cw-shadow-sm); }
+      .cwb-vibe-flow-node em { color: var(--cw-muted); opacity: 1; }
+      .cwb-vibe-flow-node.tone-blue, .cwb-vibe-compare-col.tone-blue { border-color: #C9D8E8; background: #F1F5FA; }
+      .cwb-vibe-flow-node.tone-purple { border-color: #DDD3EA; background: #F5F1FA; }
+      .cwb-vibe-flow-node.tone-green, .cwb-vibe-compare-col.tone-green { border-color: #B9DACA; background: var(--cw-sage-soft); }
+      .cwb-vibe-flow-node.tone-amber, .cwb-vibe-compare-col.tone-amber { border-color: #E6C99F; background: var(--cw-amber-soft); }
+      .cwb-vibe-flow-node.tone-red, .cwb-vibe-compare-col.tone-red { border-color: #E3B6AB; background: var(--cw-red-soft); }
+      .cwb-vibe-flow-arrow { color: #A69F94; }
+      .cwb-vibe-formula .big { color: var(--cw-ink); }
+      .cwb-vibe-formula .sub { color: var(--cw-clay-deep); opacity: 1; }
+      .cwb-vibe-compare-col { border: 1px solid var(--cw-line); border-radius: 11px; background: var(--cw-surface); }
+      .cwb-vibe-compare-col ul { color: var(--cw-muted); opacity: 1; }
+      .cwb-vibe-table th, .cwb-vibe-table td { border-bottom-color: #E9E3D9; color: var(--cw-ink-2); }
+      .cwb-vibe-table th { color: var(--cw-clay-deep); opacity: 1; }
+      .cwb-vibe-table td { opacity: 1; }
+      .cwb-vibe-table td:first-child { color: var(--cw-ink); opacity: 1; font-weight: 500; }
+      .cwb-vibe-stage-foot { padding: 0 18px 16px; }
+      .cwb-vibe-btn { border: 1px solid var(--cw-line-strong); border-radius: 10px; background: var(--cw-surface); color: var(--cw-ink-2); font-weight: 500; height: 32px; }
+      .cwb-vibe-btn:hover { border-color: #CDC4B6; background: #F3EFE8; color: var(--cw-ink); }
+      .cwb-vibe-btn.primary { border-color: var(--cw-ink); background: var(--cw-ink); color: #FFFFFF; }
+      .cwb-vibe-btn.primary:hover { background: #34322F; border-color: #34322F; }
+      .cwb-vibe-btn.ghost { border-color: transparent; background: transparent; color: var(--cw-muted); opacity: 1; }
+      .cwb-vibe-btn.ghost:hover { background: #F1EDE6; color: var(--cw-ink); }
+      .cwb-vibe-teach {
+        border: 1px solid var(--cw-line); border-radius: 16px; background: var(--cw-surface);
+        box-shadow: var(--cw-shadow-sm); padding: 15px 16px;
+      }
+      .cwb-vibe-teach-head b { font-family: var(--cw-serif); font-size: 16px; font-weight: 600; }
+      .cwb-vibe-teach-head span { color: var(--cw-muted); opacity: 1; }
+      .cwb-vibe-teach textarea { border: 1px solid var(--cw-line-strong); border-radius: 12px; background: #FAF8F4; color: var(--cw-ink); }
+      .cwb-vibe-check { border: 1px solid var(--cw-line); border-radius: 11px; background: #FAF8F4; }
+      .cwb-vibe-check-top b.good { color: var(--cw-sage); }
+      .cwb-vibe-check-top b.mid { color: var(--cw-amber); }
+      .cwb-vibe-check-top b.low { color: var(--cw-red); }
+      .cwb-vibe-check-top span { color: var(--cw-muted); opacity: 1; }
+      .cwb-vibe-chip { border: 1px solid var(--cw-line); color: var(--cw-muted); opacity: 1; }
+      .cwb-vibe-chip.ok { border-color: #B4DACA; background: var(--cw-sage-soft); color: #1B7054; }
+      .cwb-vibe-chip.miss { border-color: #E6C99F; background: var(--cw-amber-soft); color: #8A5218; }
+      .cwb-vibe-teach-note { color: var(--cw-faint); opacity: 1; }
+      .cwb-vibe-complete { border: 1px solid #B9DACA; border-radius: 13px; background: var(--cw-sage-soft); }
+      .cwb-vibe-complete b { color: #1B7054; }
+      .cwb-vibe-complete span { color: var(--cw-muted); opacity: 1; }
+      .cwb-vibe-modal-card { border: 1px solid var(--cw-line); background: var(--cw-surface); }
+      .cwb-vibe-modal-head button:hover { background: #F1EDE6; }
+      .cwb-vibe-quote { border-left: 3px solid var(--cw-clay); border-radius: 0 9px 9px 0; background: #FAF5EF; color: var(--cw-ink-2); opacity: 1; }
+      .cwb-vibe-field-label { color: var(--cw-muted); opacity: 1; }
+      .cwb-vibe-quick button { border: 1px dashed var(--cw-line-strong); background: var(--cw-surface); color: var(--cw-muted); opacity: 1; }
+      .cwb-vibe-quick button:hover { border-color: var(--cw-clay-line); color: var(--cw-clay-deep); opacity: 1; }
+      .cwb-vibe-modal-hint { color: var(--cw-faint); opacity: 1; }
+      .cwb-vibe-modal-ok { border: 1px solid #B4DACA; border-radius: 9px; background: var(--cw-sage-soft); color: #1B7054; }
+      .cwb-vibe-modal-err { color: var(--cw-red); }
+      
+      /* Vibe 示意图 SVG：把原来面向深色底的硬编码颜色改写成浅纸底可读的暖色 */
+      .cwb-vibe-visual svg text { fill: #6F6A62; }
+      .cwb-vibe-visual svg text[fill="#eaf1ff"] { fill: #1F1E1D; }
+      .cwb-vibe-visual svg text[fill^="rgba(134,239,172"] { fill: #2F7D62; }
+      .cwb-vibe-visual svg text[fill^="rgba(255,154,157"] { fill: #B5412F; }
+      .cwb-vibe-visual svg line[stroke^="rgba(180,205,235"] { stroke: #D8D0C4; }
+      .cwb-vibe-visual svg path[stroke^="rgba(180,205,235"] { stroke: #B9B1A5; }
+      .cwb-vibe-visual svg path[fill^="rgba(207,224,255"] { fill: #8C857B; }
+      .cwb-vibe-visual svg rect[fill^="rgba(18,29,48"] { fill: #FFFFFF; }
+      .cwb-vibe-visual svg rect[fill^="rgba(34,197,94"] { fill: #EAF5F0; }
+      .cwb-vibe-visual svg circle[fill="#0b1322"] { fill: #FFFFFF; }
+      .cwb-vibe-visual svg circle[fill^="rgba(8,14,26"] { fill: #FFFFFF; stroke: #B7791F; }
+      .cwb-vibe-visual svg g[stroke="#ff9a9d"] line { stroke: #B5412F; }
+      
+      /* 设置页开关保持随宿主，只把强调色统一为陶土 */
+      .cwb-settings .cwb-switch[aria-checked="true"] { background: var(--cw-clay, #C96442); border-color: var(--cw-clay, #C96442); }
+      
+      /* ── 窄容器（右侧栏）适配 ── */
+      @container (max-width: 600px) {
+        .cwb-board-inner { padding: 14px 14px 32px; }
+        .cwb-vibe-inner { padding: 14px 14px 36px; }
+        .cwb-board-head { padding-bottom: 11px; margin-bottom: 12px; }
+        .cwb-board-title { font-size: 21px; }
+        .cwb-board-sub { font-size: 11.5px; }
+        .cwb-hero { padding: 15px 16px; border-radius: 16px; }
+        .cwb-hero-date { font-size: 18px; }
+        .cwb-hero-exam b { font-size: 25px; }
+        .cwb-kpi { padding: 11px 12px; border-radius: 12px; }
+        .cwb-kpi-value { font-size: 22px; }
+        .cwb-card { padding: 14px 14px; border-radius: 14px; }
+        .cwb-tutor { padding: 14px 14px; border-radius: 16px; }
+        .cwb-tutor-title { font-size: 16px; }
+        .cwb-rl-hero, .cwb-video-hero, .cwb-vibe-hero { padding: 15px 15px 14px; border-radius: 16px; }
+        .cwb-rl-hero h3, .cwb-video-hero h3 { font-size: 20px; }
+        .cwb-vibe-hero h3 { font-size: 21px; }
+        .cwb-vibe-stage-title { font-size: 18px; }
+        .cwb-vibe-body-grid { padding: 12px 13px 14px; gap: 14px; }
+        .cwb-vibe-stage-head { padding: 13px 13px 0; }
+        .cwb-vibe-stage-foot { padding: 0 13px 13px; }
+        .cwb-vibe-teach { padding: 12px 13px; }
+        .cwb-quicknav { margin: 0 -2px 12px; padding: 7px 2px 6px; }
+      }
+      
+      /* ══════════════════════════════════════════════════════════════
+         排版与阅读增强（v0.26.0）
+         字号 / 密度 / 阅读字体偏好 + Markdown 阅读排版 + 工具弹层
+         ══════════════════════════════════════════════════════════════ */
+      .cwb-board, .cwb-vibe-page {
+        --cw-read-size: 14.5px;
+        --cw-read-leading: 1.88;
+        --cw-read-font: var(--cw-font);
+        --cw-density-pad-y: 18px;
+        --cw-density-pad-x: 20px;
+        --cw-density-gap: 14px;
+        font-variant-numeric: tabular-nums;
+        text-rendering: optimizeLegibility;
+      }
+      .cwb-board[data-cw-font="sm"], .cwb-vibe-page[data-cw-font="sm"] { --cw-read-size: 13.5px; }
+      .cwb-board[data-cw-font="lg"], .cwb-vibe-page[data-cw-font="lg"] { --cw-read-size: 16.5px; }
+      .cwb-board[data-cw-read="serif"], .cwb-vibe-page[data-cw-read="serif"] { --cw-read-font: var(--cw-serif); }
+      .cwb-board[data-cw-space="tight"], .cwb-vibe-page[data-cw-space="tight"] { --cw-density-pad-y: 14px; --cw-density-pad-x: 16px; --cw-density-gap: 10px; }
+      .cwb-board[data-cw-space="loose"], .cwb-vibe-page[data-cw-space="loose"] { --cw-density-pad-y: 22px; --cw-density-pad-x: 26px; --cw-density-gap: 18px; }
+      
+      /* 密度：三档统一卡片、页边与模块节奏 */
+      .cwb-board[data-cw-space="tight"] .cwb-board-inner { padding: 16px 18px 36px; }
+      .cwb-board[data-cw-space="loose"] .cwb-board-inner { padding: 26px 28px 56px; }
+      .cwb-vibe-page[data-cw-space="tight"] .cwb-vibe-inner { padding: 16px 18px 38px; }
+      .cwb-vibe-page[data-cw-space="loose"] .cwb-vibe-inner { padding: 26px 28px 60px; }
+      .cwb-board[data-cw-space] .cwb-card, .cwb-vibe-page[data-cw-space] .cwb-card { padding: var(--cw-density-pad-y) var(--cw-density-pad-x); }
+      .cwb-board[data-cw-space="tight"] .cwb-card-head, .cwb-vibe-page[data-cw-space="tight"] .cwb-card-head { margin-bottom: 9px; }
+      .cwb-board[data-cw-space="loose"] .cwb-card-head, .cwb-vibe-page[data-cw-space="loose"] .cwb-card-head { margin-bottom: 15px; }
+      .cwb-board[data-cw-space="tight"] .cwb-hero { padding: 16px 18px; }
+      .cwb-board[data-cw-space="loose"] .cwb-hero { padding: 24px 26px; }
+      .cwb-board[data-cw-space="tight"] .cwb-kpi { padding: 11px 13px; }
+      .cwb-board[data-cw-space="loose"] .cwb-kpi { padding: 17px 19px; }
+      .cwb-board[data-cw-space="tight"] .cwb-grid { gap: 10px; margin-top: 10px; }
+      .cwb-board[data-cw-space="loose"] .cwb-grid { gap: 18px; margin-top: 18px; }
+      .cwb-board[data-cw-space="tight"] .cwb-kpis { gap: 9px; margin-top: 10px; }
+      .cwb-board[data-cw-space="loose"] .cwb-kpis { gap: 15px; margin-top: 18px; }
+      .cwb-board[data-cw-space="tight"] .cwb-tutor { padding: 15px 17px; }
+      .cwb-board[data-cw-space="loose"] .cwb-tutor { padding: 23px 25px; }
+      .cwb-board[data-cw-space="tight"] .cwb-tutor-input { padding: 8px 10px; }
+      .cwb-board[data-cw-space="loose"] .cwb-tutor-input { padding: 13px 15px; }
+      .cwb-board[data-cw-space="tight"] .cwb-plan, .cwb-board[data-cw-space="tight"] .cwb-subject { padding-top: 7px; padding-bottom: 7px; }
+      .cwb-board[data-cw-space="loose"] .cwb-plan, .cwb-board[data-cw-space="loose"] .cwb-subject { padding-top: 12px; padding-bottom: 12px; }
+      .cwb-board[data-cw-space="tight"] .cwb-daily-timeline .cwb-cal-grid { gap: 5px; }
+      .cwb-board[data-cw-space="loose"] .cwb-daily-timeline .cwb-cal-grid { gap: 9px; }
+      .cwb-board[data-cw-space="tight"] .cwb-rl-hero, .cwb-board[data-cw-space="tight"] .cwb-video-hero { padding: 14px 15px 13px; }
+      .cwb-board[data-cw-space="loose"] .cwb-rl-hero, .cwb-board[data-cw-space="loose"] .cwb-video-hero { padding: 23px 23px 20px; }
+      .cwb-vibe-page[data-cw-space="tight"] .cwb-vibe-hero { padding: 14px 15px; }
+      .cwb-vibe-page[data-cw-space="loose"] .cwb-vibe-hero { padding: 24px 24px 22px; }
+      .cwb-vibe-page[data-cw-space] .cwb-vibe-stage-head { padding-left: var(--cw-density-pad-x); padding-right: var(--cw-density-pad-x); }
+      .cwb-vibe-page[data-cw-space] .cwb-vibe-stage-foot { padding-left: var(--cw-density-pad-x); padding-right: var(--cw-density-pad-x); padding-bottom: var(--cw-density-pad-y); }
+      
+      /* 标题与辅助文字节奏 */
+      .cwb-card-title { line-height: 1.35; }
+      .cwb-card-meta { font-size: 12px; line-height: 1.5; }
+      .cwb-board-sub { max-width: 64ch; }
+      .cwb-hero-topic { max-width: 76ch; }
+      .cwb-foot { font-size: 11.5px; line-height: 1.65; }
+      .cwb-note-dialog-title b { font-family: var(--cw-serif); font-size: 17px; font-weight: 600; line-height: 1.4; }
+      .cwb-rl-card-title { line-height: 1.55; }
+      .cwb-video-list .cwb-video-title, .cwb-video-title { line-height: 1.45; }
+      .cwb-vibe-goal { line-height: 1.7; }
+      .cwb-vibe-copy h4 { line-height: 1.5; }
+      
+      /* Markdown 阅读排版：字号 / 行高 / 行宽 / 标题层级 / 表格与代码 */
+      .cwb-md {
+        font-family: var(--cw-read-font);
+        font-size: var(--cw-read-size);
+        line-height: var(--cw-read-leading);
+        max-width: 74ch;
+        overflow-wrap: anywhere;
+      }
+      .cwb-note-dialog-body .cwb-md { max-width: 74ch; }
+      .cwb-daily-detail .cwb-md { max-width: 74ch; }
+      .cwb-video-notes-body .cwb-md { max-width: none; }
+      .cwb-md > :first-child { margin-top: 0; }
+      .cwb-md > :last-child { margin-bottom: 0; }
+      .cwb-md p { margin: 0.72em 0; }
+      .cwb-md h1, .cwb-md h2, .cwb-md h3, .cwb-md h4, .cwb-md h5 {
+        font-family: var(--cw-serif);
+        color: var(--cw-ink);
+        line-height: 1.35;
+        margin: 1.25em 0 0.5em;
+        font-weight: 600;
+      }
+      .cwb-md h1 { font-size: 1.58em; letter-spacing: -0.015em; }
+      .cwb-md h2 { font-size: 1.32em; letter-spacing: -0.01em; padding-bottom: 0.28em; border-bottom: 1px solid var(--cw-line); }
+      .cwb-md h3 { font-size: 1.14em; }
+      .cwb-md h4, .cwb-md h5 { font-size: 1em; }
+      .cwb-md ul, .cwb-md ol { margin: 0.65em 0; padding-left: 1.45em; }
+      .cwb-md li { margin: 0.28em 0; }
+      .cwb-md li > p { margin: 0.25em 0; }
+      .cwb-md blockquote { margin: 0.9em 0; padding: 8px 14px; border-left: 3px solid var(--cw-clay-line); border-radius: 0 10px 10px 0; background: #FAF6F0; color: var(--cw-ink-2); }
+      .cwb-md blockquote p { margin: 0.35em 0; }
+      .cwb-md code { font-size: 0.9em; border-radius: 5px; padding: 1px 5px; }
+      .cwb-md pre { margin: 0.9em 0; padding: 13px 15px; border-radius: 12px; font-size: 0.88em; line-height: 1.65; overflow: auto; }
+      .cwb-md pre code { padding: 0; font-size: inherit; }
+      .cwb-md table { width: 100%; margin: 0.9em 0; border-collapse: collapse; font-size: 0.94em; }
+      .cwb-md th, .cwb-md td { padding: 7px 10px; text-align: left; vertical-align: top; }
+      .cwb-md img { max-width: 100%; border-radius: 10px; }
+      .cwb-md hr { margin: 1.4em 0; }
+      .cwb-vibe-text { font-family: var(--cw-read-font); font-size: var(--cw-read-size); line-height: var(--cw-read-leading); max-width: 68ch; }
+      
+      /* 排版控制按钮与弹层 */
+      .cwb-typemenu { position: relative; display: inline-flex; }
+      .cwb-typemenu-btn { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+      .cwb-typemenu-pop {
+        position: absolute; top: calc(100% + 8px); right: 0; z-index: 80;
+        width: 276px; max-width: calc(100vw - 32px); padding: 14px 14px 12px;
+        border: 1px solid var(--cw-line); border-radius: 14px;
+        background: var(--cw-surface); color: var(--cw-ink); box-shadow: 0 16px 44px rgba(31,30,29,0.16);
+        animation: cwb-pop-in 0.14s ease-out; transform-origin: top right;
+      }
+      @keyframes cwb-pop-in {
+        from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+        to { opacity: 1; transform: none; }
+      }
+      @media (prefers-reduced-motion: reduce) { .cwb-typemenu-pop { animation: none; } }
+      .cwb-typemenu-pop::before { content: "阅读排版"; display: block; margin-bottom: 10px; font-family: var(--cw-serif); font-size: 14px; font-weight: 600; color: var(--cw-ink); }
+      .cwb-typemenu-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0; }
+      .cwb-typemenu-label { font-size: 12px; color: var(--cw-muted); white-space: nowrap; }
+      .cwb-typemenu-seg { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--cw-line); border-radius: 9px; background: #EFEAE2; }
+      .cwb-typemenu-seg button { border: 0; border-radius: 7px; padding: 4px 9px; background: transparent; color: var(--cw-muted); font: inherit; font-size: 11.5px; line-height: 1.4; cursor: pointer; white-space: nowrap; }
+      .cwb-typemenu-seg button:hover { color: var(--cw-ink); }
+      .cwb-typemenu-seg button.is-on { background: var(--cw-surface); color: var(--cw-ink); font-weight: 600; box-shadow: var(--cw-shadow-sm); }
+      .cwb-typemenu-seg button:focus-visible { outline: 2px solid rgba(201,100,66,0.6); outline-offset: 1px; }
+      .cwb-typemenu-hint { margin-top: 10px; padding-top: 9px; border-top: 1px solid #EFEAE2; font-size: 11px; line-height: 1.55; color: var(--cw-faint); }
+      
+      /* 阅读工具条（笔记弹窗 / 每日详情） */
+      .cwb-readtools {
+        display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; flex-shrink: 0;
+        padding: 8px 12px; border-bottom: 1px solid #ECE7DE; background: #FAF8F4; color: var(--cw-muted);
+      }
+      .cwb-readtools-stat { margin-right: auto; font-size: 11.5px; color: var(--cw-muted); white-space: nowrap; }
+      .cwb-readtools-group { display: inline-flex; align-items: center; gap: 4px; }
+      .cwb-readtools-level { min-width: 34px; text-align: center; font-size: 11.5px; color: var(--cw-muted); }
+      .cwb-readtools .cwb-mini { padding: 4px 8px; font-size: 11.5px; }
+      .cwb-readtools .cwb-mini.is-on { border-color: var(--cw-ink); background: var(--cw-ink); color: #FFFFFF; }
+      
+      /* 首页简报按钮 */
+      .cwb-hero-copy { margin-top: 6px; }
+      .cwb-hero-copy.is-done { border-color: #C4E5DA; background: var(--cw-sage-soft); color: #1B7054; }
+      
+      @media (max-width: 600px) {
+        .cwb-typemenu-pop { right: auto; left: 0; transform-origin: top left; }
+        .cwb-readtools { padding: 7px 10px; }
+        .cwb-readtools-stat { flex-basis: 100%; }
+      }
+      
+      /* ══════════════════════════════════════════════════════════════
+         快捷操作与深度阅读（v0.27.0）
+         看板快捷命令面板 + 笔记文内目录 + Vibe 课程筛选与键盘导航
+         ══════════════════════════════════════════════════════════════ */
+      .cwb-board-actions { flex-wrap: wrap; justify-content: flex-end; row-gap: 6px; }
+      .cwb-cmdk-trigger { white-space: nowrap; }
+      .cwb-md h1, .cwb-md h2, .cwb-md h3, .cwb-md h4 { scroll-margin-top: 14px; }
+      
+      /* 笔记文内目录条（位于工具条下方、正文滚动区之外） */
+      .cwb-readtoc {
+        display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+        padding: 6px 12px; border-bottom: 1px solid #ECE7DE; background: #FDFCFA;
+        min-width: 0;
+      }
+      .cwb-readtoc-label {
+        flex: none; font-size: 10.5px; letter-spacing: 0.1em; color: var(--cw-faint);
+        text-transform: uppercase; white-space: nowrap;
+      }
+      .cwb-readtoc-list {
+        display: flex; align-items: center; gap: 3px; min-width: 0;
+        overflow-x: auto; scrollbar-width: thin; padding: 1px 0 2px;
+      }
+      .cwb-readtoc-item {
+        flex: none; border: 0; border-radius: 999px; padding: 4px 9px;
+        background: transparent; color: var(--cw-muted);
+        font: inherit; font-size: 11.5px; line-height: 1.4; white-space: nowrap; cursor: pointer;
+        max-width: 220px; overflow: hidden; text-overflow: ellipsis;
+      }
+      .cwb-readtoc-item:hover { background: #F2EDE5; color: var(--cw-ink); }
+      .cwb-readtoc-item.is-l1 { color: var(--cw-ink); font-weight: 600; }
+      .cwb-readtoc-item.is-l3, .cwb-readtoc-item.is-l4 { font-size: 11px; }
+      .cwb-readtoc-item.is-on { background: var(--cw-ink); color: #FFFFFF; font-weight: 600; }
+      .cwb-readtoc-item:focus-visible { outline: 2px solid rgba(201,100,66,0.6); outline-offset: 1px; }
+      
+      /* 看板快捷命令面板 */
+      .cwb-cmdk-mask {
+        position: fixed; inset: 0; z-index: 240;
+        display: flex; align-items: flex-start; justify-content: center;
+        padding: 11vh 16px 20px; background: rgba(31,30,29,0.34);
+        backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+        --cw-surface: #FFFFFF; --cw-ink: #1F1E1D; --cw-muted: #6F6A62; --cw-faint: #9A948A;
+        --cw-line: #E6E1D8; --cw-clay: #C96442; --cw-clay-line: #E7C7B7; --cw-clay-deep: #A84F31;
+        font-family: "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      }
+      .cwb-cmdk {
+        width: min(580px, 100%); max-height: 72vh; display: flex; flex-direction: column;
+        overflow: hidden; border: 1px solid var(--cw-line); border-radius: 16px;
+        background: var(--cw-surface); color: var(--cw-ink);
+        box-shadow: 0 26px 80px rgba(31,30,29,0.30);
+        animation: cwb-pop-in 0.16s ease-out; transform-origin: 50% 0;
+      }
+      .cwb-cmdk-input {
+        display: flex; align-items: center; gap: 10px; flex: none;
+        padding: 14px 16px; border-bottom: 1px solid #ECE7DE;
+      }
+      .cwb-cmdk-icon { flex: none; font-size: 12px; color: var(--cw-clay); letter-spacing: 0.02em; }
+      .cwb-cmdk-input input {
+        flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+        color: var(--cw-ink); font: inherit; font-size: 15px; line-height: 1.6;
+      }
+      .cwb-cmdk-input input::placeholder { color: var(--cw-faint); }
+      .cwb-cmdk-input kbd {
+        flex: none; font: inherit; font-size: 10.5px; color: var(--cw-muted);
+        padding: 2px 6px; border: 1px solid var(--cw-line); border-radius: 6px; background: #FAF8F4;
+      }
+      .cwb-cmdk-list { min-height: 0; overflow: auto; padding: 6px 8px 8px; }
+      .cwb-cmdk-group {
+        padding: 8px 10px 4px; font-size: 10.5px; letter-spacing: 0.1em;
+        color: var(--cw-faint); text-transform: uppercase;
+      }
+      .cwb-cmdk-item {
+        width: 100%; display: flex; align-items: center; gap: 10px;
+        border: 0; border-radius: 10px; padding: 9px 10px;
+        background: transparent; color: var(--cw-ink); font: inherit; text-align: left; cursor: pointer;
+      }
+      .cwb-cmdk-item.is-on { background: #F5EFE7; }
+      .cwb-cmdk-item:focus-visible { outline: 2px solid rgba(201,100,66,0.6); outline-offset: -2px; }
+      .cwb-cmdk-item .label { flex: 1; min-width: 0; font-size: 13px; font-weight: 550; line-height: 1.45; }
+      .cwb-cmdk-item .hint {
+        flex: none; max-width: 44%; font-size: 11px; color: var(--cw-muted);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .cwb-cmdk-item .key {
+        flex: none; font-size: 10.5px; color: var(--cw-faint);
+        padding: 1px 6px; border: 1px solid var(--cw-line); border-radius: 5px; background: #FAF8F4;
+      }
+      .cwb-cmdk-item.is-on .key { border-color: var(--cw-clay-line); background: #FFFFFF; color: var(--cw-clay-deep); }
+      .cwb-cmdk-empty { padding: 26px 16px; text-align: center; font-size: 12.5px; color: var(--cw-muted); }
+      .cwb-cmdk-foot {
+        flex: none; display: flex; align-items: center; gap: 14px;
+        padding: 8px 15px; border-top: 1px solid #ECE7DE; background: #FAF8F4;
+        font-size: 11px; color: var(--cw-faint);
+      }
+      
+      /* Vibe 课程筛选与键盘提示 */
+      .cwb-vibe-filter {
+        display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
+        margin: 0 0 9px;
+      }
+      .cwb-vibe-filter .cwb-input {
+        flex: 1; min-width: 160px; max-width: 460px; padding: 7px 11px; border-radius: 10px;
+        font: inherit; font-size: 12px;
+      }
+      .cwb-vibe-filter-count { font-size: 11px; color: var(--cw-muted); white-space: nowrap; }
+      .cwb-vibe-keys {
+        font-size: 10.5px; color: var(--cw-faint); white-space: nowrap;
+        padding: 2px 7px; border: 1px solid var(--cw-line); border-radius: 999px; background: #FAF8F4;
+      }
+      @container (max-width: 700px) {
+        .cwb-board-head { flex-wrap: wrap; row-gap: 10px; }
+        .cwb-board-actions { width: 100%; justify-content: flex-start; }
+      }
+      @media (max-width: 600px) {
+        .cwb-cmdk-mask { padding: 8vh 10px 14px; }
+        .cwb-cmdk-item .hint { max-width: 36%; }
+        .cwb-cmdk-foot { gap: 10px; font-size: 10.5px; }
+        .cwb-readtoc { padding: 5px 10px; }
+        .cwb-readtoc-item { max-width: 160px; font-size: 11px; }
+        .cwb-vibe-keys { display: none; }
+        .cwb-vibe-filter .cwb-input { min-width: 130px; }
+      }
+      /* ══════════════════════════════════════════════════════════════
+         键盘效率与每日阅读（v0.28.0）
+         月历键盘导航 + 每日详情文内目录 + 筛选反馈 + 资源搜索 /
+         ══════════════════════════════════════════════════════════════ */
+      .cwb-cal-hint { font-size: 10.5px; line-height: 1.55; gap: 4px 10px; }
+      .cwb-cal-hint-keys { color: var(--cw-faint); }
+      .cwb-cal-filter-hit {
+        color: var(--cw-clay-deep); font-weight: 600;
+        padding: 1px 7px; border: 1px solid var(--cw-clay-line); border-radius: 999px;
+        background: var(--cw-clay-soft); white-space: nowrap;
+      }
+      .cwb-cal-back-today { flex: none; white-space: nowrap; }
+      .cwb-cal-day:focus-visible {
+        outline: 2px solid rgba(201,100,66,0.65); outline-offset: 1px;
+        border-color: var(--cw-clay-line); background: #FBF1EC;
+      }
+      .cwb-cal-day.is-today:focus-visible { background: #FBF1EC; }
+      .cwb-filter-clear { white-space: nowrap; color: var(--cw-clay-deep); border-color: var(--cw-clay-line); background: var(--cw-clay-soft); }
+      .cwb-filter-clear:hover { background: #F2DCD1; border-color: #DDB7A3; }
+      
+      .cwb-note-filterbar {
+        display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px;
+        margin: 0 0 9px; padding: 6px 10px;
+        border: 1px solid var(--cw-line); border-radius: 10px; background: var(--cw-surface-soft);
+        font-size: 11px; color: var(--cw-muted);
+      }
+      .cwb-note-filterbar-count { color: var(--cw-ink-2); font-weight: 600; }
+      .cwb-note-filterbar-hint { color: var(--cw-faint); }
+      
+      .cwb-daily-detail .cwb-readtoc.cwb-daily-readtoc {
+        margin: 10px 0 6px; border: 1px solid var(--cw-line); border-radius: 12px;
+        background: #FDFCFA; padding: 6px 10px;
+      }
+      .cwb-daily-readtoc .cwb-readtoc-list { max-width: 100%; }
+      .cwb-daily-detail .cwb-md { margin-top: 10px; }
+      
+      .cwb-rl-result .cwb-rl-shortcut-hint {
+        margin-left: auto; flex: none; max-width: none;
+        color: var(--cw-faint); font-size: 10px; white-space: nowrap;
+      }
+      @media (max-width: 600px) {
+        .cwb-rl-result .cwb-rl-shortcut-hint { display: none; }
+        .cwb-cal-hint-keys { flex-basis: 100%; }
+        .cwb-daily-detail .cwb-readtoc.cwb-daily-readtoc { padding: 5px 8px; }
+      }
+      
+      /* ============================================================
+         赛博朋克图表（v0.29.0）· 赛博数据舱
+         保留暖纸主界面，只在图表区使用霓虹暗色仪表风格
+         ============================================================ */
+      .cwb-viz-wrap { margin-top: 14px; }
+      .cwb-viz {
+        --neon-bg: #070812;
+        --neon-panel: #0c1020;
+        --neon-cyan: #00e5ff;
+        --neon-magenta: #ff2bd6;
+        --neon-violet: #8b5cf6;
+        --neon-lime: #c8ff4d;
+        --neon-amber: #ffbe6b;
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        padding: 18px;
+        border-radius: 16px;
+        background:
+          radial-gradient(circle at 10% 0%, rgba(0, 229, 255, .17), transparent 40%),
+          radial-gradient(circle at 92% 4%, rgba(255, 43, 214, .16), transparent 44%),
+          radial-gradient(circle at 50% 112%, rgba(139, 92, 246, .16), transparent 48%),
+          linear-gradient(135deg, #070812 0%, #0a0d1c 52%, #090713 100%);
+        border: 1px solid rgba(0, 229, 255, .28);
+        box-shadow: inset 0 0 0 1px rgba(255, 43, 214, .07), 0 18px 44px rgba(5, 7, 18, .28), 0 0 32px rgba(0, 229, 255, .08);
+        color: #e8f4ff;
+        font-family: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Microsoft YaHei", monospace;
+      }
+      .cwb-viz::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(0, 229, 255, .06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 229, 255, .06) 1px, transparent 1px);
+        background-size: 28px 28px;
+        -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .95), rgba(0, 0, 0, .28));
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, .95), rgba(0, 0, 0, .28));
+      }
+      .cwb-viz::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        opacity: .8;
+        background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px);
+      }
+      .cwb-viz > * { position: relative; z-index: 1; }
+      .cwb-viz-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+      .cwb-viz-kicker { display: flex; align-items: center; gap: 7px; font-size: 10px; letter-spacing: .16em; color: var(--neon-cyan); text-transform: uppercase; }
+      .cwb-viz-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--neon-magenta); box-shadow: 0 0 10px var(--neon-magenta), 0 0 20px rgba(255, 43, 214, .6); animation: cwbNeonPulse 1.8s ease-in-out infinite; }
+      @keyframes cwbNeonPulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+      .cwb-viz-title { margin: 5px 0 2px; font-family: "Noto Serif SC", "Songti SC", Georgia, serif; font-size: 24px; font-weight: 800; letter-spacing: .05em; color: #fff; text-shadow: 0 0 18px rgba(0, 229, 255, .45), 2px 0 0 rgba(255, 43, 214, .55), -2px 0 0 rgba(0, 229, 255, .45); }
+      .cwb-viz-sub { margin: 0; max-width: 700px; color: #8fa3ba; font-size: 11.5px; line-height: 1.65; }
+      .cwb-viz-badge { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; padding: 7px 11px; border: 1px solid rgba(0, 229, 255, .32); border-radius: 4px; background: rgba(0, 229, 255, .06); font-size: 9.5px; letter-spacing: .14em; color: #8fa3ba; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+      .cwb-viz-badge span { color: var(--neon-lime); font-weight: 700; }
+      .cwb-viz-badge b { color: #dff7ff; font-weight: 600; font-size: 11px; letter-spacing: .04em; }
+      
+      .cwb-neon-rings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+      .cwb-neon-ring-card {
+        display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px;
+        background: linear-gradient(145deg, rgba(16, 22, 44, .92), rgba(8, 10, 22, .94));
+        border: 1px solid rgba(0, 229, 255, .18);
+        border-radius: 6px;
+        clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+      }
+      .cwb-neon-ring { position: relative; width: 86px; height: 86px; flex: none; }
+      .cwb-neon-ring::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px dashed rgba(0, 229, 255, .26); pointer-events: none; }
+      .cwb-neon-ring::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .06); pointer-events: none; }
+      .cwb-neon-ring-dial {
+        position: absolute; inset: 0; border-radius: 50%;
+        background: conic-gradient(from -90deg, var(--c1, #00e5ff) 0deg, var(--c2, #8b5cf6) calc(var(--pct, 0) * 3.6deg), rgba(255, 255, 255, .08) calc(var(--pct, 0) * 3.6deg) 360deg);
+        -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+        mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+        filter: drop-shadow(0 0 6px var(--c1, #00e5ff));
+        transition: background .45s ease;
+      }
+      .cwb-neon-ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; pointer-events: none; }
+      .cwb-neon-ring-center b { font-size: 19px; font-weight: 800; color: #fff; letter-spacing: -.02em; line-height: 1; text-shadow: 0 0 12px var(--c2, #8b5cf6); font-variant-numeric: tabular-nums; }
+      .cwb-neon-ring-center small { font-size: 8px; letter-spacing: .12em; color: #7f95ae; }
+      .cwb-neon-ring-card[data-tone="violet"] { --c1: #8b5cf6; --c2: #00e5ff; }
+      .cwb-neon-ring-card[data-tone="cyan"] { --c1: #00e5ff; --c2: #8b5cf6; }
+      .cwb-neon-ring-card[data-tone="magenta"] { --c1: #ff2bd6; --c2: #ffbe6b; }
+      .cwb-neon-ring-card[data-tone="lime"] { --c1: #c8ff4d; --c2: #00e5ff; }
+      .cwb-neon-ring-card.is-empty .cwb-neon-ring-dial { opacity: .35; filter: none; }
+      .cwb-neon-ring-card.is-empty .cwb-neon-ring-center b { color: #7f95ae; text-shadow: none; }
+      .cwb-neon-ring-meta { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+      .cwb-neon-ring-meta b { font-size: 12px; color: #eaf6ff; letter-spacing: .02em; }
+      .cwb-neon-ring-meta span { font-size: 10px; color: #8499b2; line-height: 1.45; overflow-wrap: anywhere; }
+      
+      .cwb-viz-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 10px; }
+      .cwb-neon-card {
+        position: relative; min-width: 0; padding: 13px 14px 12px;
+        background: linear-gradient(160deg, rgba(15, 21, 43, .94), rgba(7, 9, 20, .96));
+        border: 1px solid rgba(0, 229, 255, .16);
+        border-radius: 6px;
+        clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+      }
+      .cwb-neon-card::before { content: ""; position: absolute; left: 0; top: 0; width: 52px; height: 2px; background: linear-gradient(90deg, var(--neon-cyan), transparent); box-shadow: 0 0 8px var(--neon-cyan); }
+      .cwb-neon-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+      .cwb-neon-eyebrow { display: block; margin-bottom: 3px; font-size: 9px; letter-spacing: .14em; color: #7f95ae; text-transform: uppercase; }
+      .cwb-neon-card-head h3 { margin: 0; font-size: 13.5px; font-weight: 700; color: #eef8ff; letter-spacing: .02em; }
+      .cwb-neon-big { text-align: right; line-height: 1.1; }
+      .cwb-neon-big b { display: block; font-size: 24px; font-weight: 800; color: #fff; text-shadow: 0 0 14px rgba(255, 43, 214, .55); font-variant-numeric: tabular-nums; }
+      .cwb-neon-big small { font-size: 9px; color: #7f95ae; letter-spacing: .04em; }
+      .cwb-neon-count { flex: none; padding: 3px 7px; font-size: 10px; color: #a9bdd4; white-space: nowrap; border: 1px solid rgba(139, 92, 246, .35); background: rgba(139, 92, 246, .12); border-radius: 3px; }
+      
+      .cwb-neon-plot { padding-top: 4px; }
+      .cwb-neon-plot-area { position: relative; height: 142px; margin: 6px 2px 0; }
+      .cwb-neon-grid { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(to top, rgba(0, 229, 255, .16) 1px, transparent 1px); background-size: 100% 25%; border-bottom: 1px solid rgba(0, 229, 255, .22); }
+      .cwb-neon-goal { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed rgba(200, 255, 77, .55); pointer-events: none; z-index: 2; }
+      .cwb-neon-goal span { position: absolute; right: 0; top: -16px; padding: 1px 5px; font-size: 9px; line-height: 1.4; color: #c8ff4d; background: rgba(7, 8, 18, .88); border: 1px solid rgba(200, 255, 77, .3); border-radius: 2px; white-space: nowrap; }
+      .cwb-neon-bars { position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-end; gap: 6px; padding: 0 4px; }
+      .cwb-neon-col { position: relative; flex: 1 1 0; min-width: 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+      .cwb-neon-col-bar { position: relative; width: min(26px, 62%); height: var(--h, 0%); min-height: 3px; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, #00e5ff 0%, #7c5cff 48%, #ff2bd6 100%); box-shadow: 0 0 10px rgba(0, 229, 255, .45), 0 0 18px rgba(255, 43, 214, .28); transition: height .45s cubic-bezier(.2, .8, .2, 1); }
+      .cwb-neon-col-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 2px; background: #dffcff; box-shadow: 0 0 6px #00e5ff; }
+      .cwb-neon-col-val { position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); font-size: 10px; font-weight: 700; color: #bdf4ff; text-shadow: 0 0 8px rgba(0, 229, 255, .6); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .cwb-neon-col.is-zero .cwb-neon-col-bar { min-height: 2px; background: rgba(0, 229, 255, .24); box-shadow: none; }
+      .cwb-neon-col.is-zero .cwb-neon-col-bar::before { background: rgba(0, 229, 255, .4); box-shadow: none; }
+      .cwb-neon-col.is-zero .cwb-neon-col-val { color: #5e738b; font-weight: 600; text-shadow: none; }
+      .cwb-neon-axis { display: flex; gap: 6px; padding: 6px 4px 0; }
+      .cwb-neon-axis span { flex: 1 1 0; min-width: 0; text-align: center; font-size: 9.5px; color: #8499b2; white-space: nowrap; }
+      .cwb-neon-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(0, 229, 255, .1); font-size: 9.5px; color: #8499b2; }
+      .cwb-neon-swatch { display: inline-block; width: 9px; height: 9px; margin-right: 4px; border-radius: 2px; vertical-align: -1px; }
+      .cwb-neon-swatch.is-actual { background: linear-gradient(135deg, #00e5ff, #ff2bd6); box-shadow: 0 0 6px rgba(0, 229, 255, .5); }
+      .cwb-neon-swatch.is-target { background: repeating-linear-gradient(135deg, rgba(0, 229, 255, .65) 0 2px, rgba(0, 229, 255, .2) 2px 4px); }
+      .cwb-neon-swatch.is-goal { width: 12px; height: 0; border-top: 1px dashed #c8ff4d; border-radius: 0; vertical-align: 3px; }
+      .cwb-neon-note { margin-top: 10px; padding: 6px 8px; border: 1px dashed rgba(255, 190, 107, .35); border-radius: 3px; background: rgba(255, 190, 107, .07); color: #ffcf94; font-size: 10px; line-height: 1.5; }
+      .cwb-neon-empty { padding: 18px 10px; border: 1px dashed rgba(0, 229, 255, .2); color: #7f95ae; font-size: 11px; text-align: center; }
+      
+      .cwb-neon-hrows { display: flex; flex-direction: column; gap: 11px; }
+      .cwb-neon-group { display: flex; flex-direction: column; gap: 9px; }
+      .cwb-neon-group + .cwb-neon-group { margin-top: 2px; padding-top: 11px; border-top: 1px solid rgba(0, 229, 255, .1); }
+      .cwb-neon-group-title { margin-bottom: 1px; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: #6f86a0; }
+      .cwb-neon-hrow { display: flex; flex-direction: column; gap: 4px; }
+      .cwb-neon-hrow-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
+      .cwb-neon-hrow-head b { font-size: 11.5px; font-weight: 600; color: #e8f4ff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .cwb-neon-hrow-meta { flex: none; font-size: 9.5px; color: #8fa3ba; white-space: nowrap; }
+      .cwb-neon-track { position: relative; height: 8px; overflow: hidden; border-radius: 2px; border: 1px solid rgba(0, 229, 255, .1); background: rgba(255, 255, 255, .05); }
+      .cwb-neon-track-target { position: absolute; left: 0; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, rgba(0, 229, 255, .42) 0 3px, rgba(0, 229, 255, .12) 3px 6px); border-right: 1px solid rgba(0, 229, 255, .55); }
+      .cwb-neon-track-target.is-full { border-right: none; opacity: .55; }
+      .cwb-neon-track-actual { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 1px; background: linear-gradient(90deg, #00e5ff, #8b5cf6 55%, #ff2bd6); box-shadow: 0 0 10px rgba(255, 43, 214, .55); }
+      .cwb-neon-hrow.is-paused .cwb-neon-hrow-head b { color: #93a2b5; }
+      .cwb-neon-hrow.is-paused .cwb-neon-track-target { opacity: .45; }
+      .cwb-neon-hrow.is-paused .cwb-neon-hrow-meta { color: #c79a66; }
+      .cwb-neon-sprint .cwb-neon-track-actual { background: linear-gradient(90deg, #c8ff4d, #00e5ff); box-shadow: 0 0 10px rgba(200, 255, 77, .45); }
+      
+      .cwb-viz-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(0, 229, 255, .12); font-size: 9.5px; color: #71869e; line-height: 1.5; }
+      
+      @container (max-width: 820px) {
+        .cwb-viz { padding: 14px; }
+        .cwb-neon-rings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .cwb-viz-grid { grid-template-columns: 1fr; }
+      }
+      @container (max-width: 460px) {
+        .cwb-viz { padding: 12px; }
+        .cwb-neon-rings { grid-template-columns: 1fr; }
+        .cwb-viz-head { flex-direction: column; }
+        .cwb-viz-badge { align-items: flex-start; }
+        .cwb-viz-title { font-size: 21px; }
+        .cwb-neon-big b { font-size: 20px; }
+        .cwb-neon-axis span { font-size: 8.5px; }
+        .cwb-viz-foot { flex-direction: column; align-items: flex-start; }
+      }
+      @media (max-width: 820px) {
+        .cwb-viz { padding: 14px; }
+        .cwb-neon-rings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .cwb-viz-grid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 460px) {
+        .cwb-viz { padding: 12px; }
+        .cwb-neon-rings { grid-template-columns: 1fr; }
+        .cwb-viz-head { flex-direction: column; }
+        .cwb-viz-badge { align-items: flex-start; }
+        .cwb-viz-title { font-size: 21px; }
+        .cwb-neon-big b { font-size: 20px; }
+        .cwb-neon-axis span { font-size: 8.5px; }
+        .cwb-viz-foot { flex-direction: column; align-items: flex-start; }
+      }
+      
+      /* v0.29 图表卡等高时让柱状图区填满可用高度 */
+      .cwb-neon-card { display: flex; flex-direction: column; }
+      .cwb-neon-bars-card .cwb-neon-plot { flex: 1 1 auto; display: flex; flex-direction: column; }
+      .cwb-neon-bars-card .cwb-neon-plot-area { flex: 1 1 auto; height: auto; min-height: 142px; }
+      .cwb-neon-bars-card .cwb-neon-legend,
+      .cwb-neon-bars-card .cwb-neon-note { margin-top: auto; }
+      
+      /* ============================================================
+         赛博数据舱 2.0（v0.30.0）· 7天/4周切换 + 科目目标配比环形图
+         ============================================================ */
+      .cwb-neon-bars-head-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none; }
+      .cwb-neon-range { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid rgba(0, 229, 255, .24); border-radius: 4px; background: rgba(2, 5, 14, .55); }
+      .cwb-neon-range button { appearance: none; border: 0; background: transparent; color: #7f95ae; font: inherit; font-size: 9px; line-height: 1.4; padding: 2px 7px; border-radius: 2px; cursor: pointer; white-space: nowrap; transition: color .15s ease, background .15s ease; }
+      .cwb-neon-range button:hover { color: #dff7ff; }
+      .cwb-neon-range button.is-on { color: #f2ffff; background: linear-gradient(90deg, rgba(0, 229, 255, .26), rgba(255, 43, 214, .26)); box-shadow: inset 0 0 8px rgba(0, 229, 255, .22), 0 0 8px rgba(255, 43, 214, .18); text-shadow: 0 0 8px rgba(0, 229, 255, .55); }
+      .cwb-neon-range button:focus-visible { outline: 1px solid #00e5ff; outline-offset: 1px; }
+      
+      .cwb-viz-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, .84fr); }
+      .cwb-neon-donut-card { min-width: 0; }
+      .cwb-neon-donut-body { display: flex; flex-direction: column; align-items: stretch; min-width: 0; }
+      .cwb-neon-donut-wrap { position: relative; width: 132px; height: 132px; margin: 2px auto 10px; flex: none; }
+      .cwb-neon-donut-wrap::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px dashed rgba(0, 229, 255, .25); pointer-events: none; }
+      .cwb-neon-donut-wrap::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; box-shadow: 0 0 18px rgba(0, 229, 255, .16); pointer-events: none; }
+      .cwb-neon-donut {
+        position: absolute; inset: 0; border-radius: 50%;
+        -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 17px), #000 calc(100% - 16px));
+        mask: radial-gradient(farthest-side, transparent calc(100% - 17px), #000 calc(100% - 16px));
+        filter: drop-shadow(0 0 8px rgba(0, 229, 255, .35));
+      }
+      .cwb-neon-donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; pointer-events: none; }
+      .cwb-neon-donut-center b { font-size: 24px; font-weight: 800; line-height: 1; color: #fff; letter-spacing: -.02em; text-shadow: 0 0 14px rgba(0, 229, 255, .6); font-variant-numeric: tabular-nums; }
+      .cwb-neon-donut-center small { font-size: 8.5px; letter-spacing: .14em; color: #7f95ae; }
+      .cwb-neon-donut-legend { display: grid; grid-template-columns: 1fr; gap: 5px; min-width: 0; }
+      .cwb-neon-donut-item { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 10px; line-height: 1.45; color: #d5e8fb; }
+      .cwb-neon-donut-item i { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--seg, #00e5ff); box-shadow: 0 0 6px var(--seg, #00e5ff); }
+      .cwb-neon-donut-item b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .cwb-neon-donut-item span { margin-left: auto; flex: none; color: #8fa3ba; font-size: 9px; white-space: nowrap; }
+      .cwb-neon-donut-item.is-paused { opacity: .62; }
+      .cwb-neon-donut-item.is-paused span::after { content: " · 停"; color: #c79a66; }
+      .cwb-neon-donut-foot { margin-top: auto; padding-top: 9px; border-top: 1px solid rgba(0, 229, 255, .1); font-size: 9px; line-height: 1.5; color: #71869e; }
+      .cwb-neon-donut-card .cwb-neon-note { margin-top: 8px; }
+      
+      .cwb-neon-col-bar { transition: height .45s cubic-bezier(.2, .8, .2, 1), filter .15s ease; }
+      .cwb-neon-col:hover .cwb-neon-col-bar { filter: brightness(1.16) saturate(1.08); }
+      
+      @container (max-width: 1040px) {
+        .cwb-viz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .cwb-neon-donut-card { grid-column: 1 / -1; }
+        .cwb-neon-donut-body { flex-direction: row; align-items: center; gap: 18px; }
+        .cwb-neon-donut-wrap { margin: 0; }
+        .cwb-neon-donut-legend { flex: 1 1 auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
+        .cwb-neon-donut-foot { margin-top: 10px; }
+      }
+      @media (max-width: 1040px) {
+        .cwb-viz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .cwb-neon-donut-card { grid-column: 1 / -1; }
+        .cwb-neon-donut-body { flex-direction: row; align-items: center; gap: 18px; }
+        .cwb-neon-donut-wrap { margin: 0; }
+        .cwb-neon-donut-legend { flex: 1 1 auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
+        .cwb-neon-donut-foot { margin-top: 10px; }
+      }
+      @container (max-width: 820px) {
+        .cwb-viz-grid { grid-template-columns: 1fr; }
+        .cwb-neon-donut-card { grid-column: auto; }
+        .cwb-neon-donut-body { flex-direction: column; align-items: stretch; gap: 0; }
+        .cwb-neon-donut-wrap { margin: 2px auto 10px; }
+        .cwb-neon-donut-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
+      }
+      @media (max-width: 820px) {
+        .cwb-viz-grid { grid-template-columns: 1fr; }
+        .cwb-neon-donut-card { grid-column: auto; }
+        .cwb-neon-donut-body { flex-direction: column; align-items: stretch; gap: 0; }
+        .cwb-neon-donut-wrap { margin: 2px auto 10px; }
+        .cwb-neon-donut-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cwb-viz-dot { animation: none; }
+        .cwb-neon-col-bar, .cwb-neon-ring-dial, .cwb-neon-range button { transition: none; }
+      }
+      
+      /* ============================================================
+         全板块联动优化（v0.31.0）
+         本周节奏条 / 笔记排序与加载更多 / 资源随机与记忆 / 网课筛选 / Vibe 状态筛选
+         ============================================================ */
+      /* 学习看板 · 笔记排序与分页 */
+      .cwb-note-tools .cwb-note-sort { flex: 0 0 auto; min-width: 108px; }
+      .cwb-note-more {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 12px 2px 2px;
+      }
+      .cwb-note-more .cwb-btn { flex: none; }
+      
+      /* 每日学习 · 本周节奏条 */
+      .cwb-cal-stack { display: flex; flex-direction: column; gap: 10px; }
+      .cwb-week-strip {
+        border: 1px solid var(--cw-line); border-radius: 14px;
+        background: #FDFCFA; padding: 11px 13px 9px;
+      }
+      .cwb-week-head {
+        display: flex; align-items: baseline; justify-content: space-between;
+        flex-wrap: wrap; gap: 4px 12px; margin-bottom: 8px;
+      }
+      .cwb-week-title { display: flex; align-items: baseline; gap: 8px; }
+      .cwb-week-title b { font-family: var(--cw-serif); font-size: 14px; color: var(--cw-ink); }
+      .cwb-week-title span { font-size: 10.5px; color: var(--cw-faint); font-variant-numeric: tabular-nums; }
+      .cwb-week-stats { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 10px; font-size: 10.5px; color: var(--cw-muted); }
+      .cwb-week-stats span { white-space: nowrap; }
+      .cwb-week-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+      .cwb-week-day {
+        display: flex; flex-direction: column; align-items: center; gap: 4px;
+        border: 1px solid transparent; border-radius: 10px; padding: 5px 2px 4px;
+        background: transparent; color: var(--cw-muted); cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+      .cwb-week-day:hover { background: #F6F1E9; border-color: var(--cw-line); }
+      .cwb-week-day.is-on { background: var(--cw-clay-soft); border-color: var(--cw-clay-line); }
+      .cwb-week-day:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 1px; }
+      .cwb-week-wd { font-size: 10px; line-height: 1.2; color: var(--cw-faint); }
+      .cwb-week-day.is-today .cwb-week-wd { color: var(--cw-clay-deep); font-weight: 700; }
+      .cwb-week-day.is-on .cwb-week-wd { color: var(--cw-clay-deep); }
+      .cwb-week-bar {
+        display: flex; align-items: flex-end; justify-content: center;
+        width: 100%; height: 34px; border-radius: 5px; background: #F3EFE8; overflow: hidden;
+      }
+      .cwb-week-bar i {
+        display: block; width: 56%; max-width: 18px; min-height: 0; border-radius: 4px 4px 0 0;
+        background: linear-gradient(180deg, var(--cw-clay) 0%, #DDA58B 100%);
+        transition: height 0.2s ease;
+      }
+      .cwb-week-day.is-rest .cwb-week-bar { background: repeating-linear-gradient(135deg, #F3EFE8 0 4px, #EAE3D8 4px 8px); }
+      .cwb-week-day.is-on .cwb-week-bar i { background: linear-gradient(180deg, #B65536 0%, #C96442 100%); }
+      .cwb-week-min { font-size: 10.5px; line-height: 1.2; color: var(--cw-ink-2); font-variant-numeric: tabular-nums; }
+      .cwb-week-dot { display: block; width: 4px; height: 4px; border-radius: 50%; background: transparent; }
+      .cwb-week-dot.has { background: var(--cw-clay); }
+      .cwb-week-legend {
+        display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 10px;
+        margin-top: 7px; font-size: 10px; color: var(--cw-faint);
+      }
+      
+      /* 学习资源 · 随机一张 */
+      .cwb-rl-random {
+        flex: none; border: 1px solid var(--cw-clay-line); border-radius: 999px;
+        background: var(--cw-clay-soft); color: var(--cw-clay-deep);
+        padding: 3px 10px; font-size: 10.5px; font-weight: 600; cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+      .cwb-rl-random:hover { background: #F5E3D9; border-color: #D7A58F; }
+      .cwb-rl-random:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 1px; }
+      
+      /* Vibe 学习 · 状态筛选 */
+      .cwb-vibe-statuschips { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; }
+      .cwb-vibe-statuschip {
+        display: inline-flex; align-items: center; gap: 5px;
+        border: 1px solid var(--cw-line); border-radius: 999px; background: var(--cw-surface);
+        color: var(--cw-muted); padding: 4px 10px; font-size: 11px; line-height: 1.3; cursor: pointer;
+        transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+      }
+      .cwb-vibe-statuschip em { font-style: normal; font-size: 10px; color: var(--cw-faint); font-variant-numeric: tabular-nums; }
+      .cwb-vibe-statuschip:hover { border-color: var(--cw-line-strong); color: var(--cw-ink); }
+      .cwb-vibe-statuschip.is-on { border-color: var(--cw-ink); background: var(--cw-ink); color: #FFFFFF; font-weight: 600; }
+      .cwb-vibe-statuschip.is-on em { color: rgba(255,255,255,0.72); }
+      .cwb-vibe-statuschip:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 1px; }
+      .cwb-vibe-empty .cwb-vibe-mini { margin-left: 8px; }
+      
+      @media (max-width: 600px) {
+        .cwb-week-strip { padding: 9px 9px 7px; }
+        .cwb-week-days { gap: 3px; }
+        .cwb-week-bar { height: 28px; }
+        .cwb-week-stats { font-size: 10px; gap: 2px 7px; }
+        .cwb-week-legend { font-size: 9.5px; }
+        .cwb-note-more { flex-wrap: wrap; }
+        .cwb-rl-result .cwb-rl-random { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cwb-week-day, .cwb-week-bar i, .cwb-rl-random, .cwb-vibe-statuschip { transition: none; }
+      }
+      
+      /* 全板块联动优化（v0.32.0） */
+      .cwb-kpi-link { cursor: pointer; transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease; }
+      .cwb-kpi-link:hover { border-color: var(--cw-clay-line); box-shadow: var(--cw-shadow); transform: translateY(-1px); }
+      .cwb-kpi-link:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
+      .cwb-kpi-arrow { margin-left: 5px; color: var(--cw-clay); font-size: 10.5px; opacity: 0.75; }
+      .cwb-kpi-link:hover .cwb-kpi-arrow { opacity: 1; }
+      
+      .cwb-cal-copy { flex: none; }
+      
+      .cwb-rl-listcopy { flex: none; border: 1px solid var(--cw-line-strong); border-radius: 999px; background: var(--cw-surface); color: var(--cw-muted); padding: 3px 10px; font-size: 10.5px; font-weight: 600; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+      .cwb-rl-listcopy:hover { border-color: var(--cw-ink); color: var(--cw-ink); }
+      .cwb-rl-listcopy.is-done { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-rl-listcopy:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 1px; }
+      .cwb-rl-detail-bar { flex-wrap: wrap; row-gap: 5px; }
+      .cwb-rl-detail-hint { flex: 1 1 100%; order: 3; text-align: center; font-size: 10.5px; color: var(--cw-faint); opacity: 1; letter-spacing: 0.01em; }
+      .cwb-rl-detail.is-focus .cwb-rl-detail-hint { color: var(--cw-muted); }
+      
+      .cwb-video-tool { flex: none; border: 1px solid var(--cw-clay-line); border-radius: 8px; background: var(--cw-clay-soft); color: var(--cw-clay-deep); padding: 5px 10px; font-size: 11px; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums; }
+      .cwb-video-tool:hover { background: #F5E3D9; border-color: #D7A58F; }
+      .cwb-video-tool:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 1px; }
+      .cwb-video-stamps { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin: 0 0 8px; padding: 0 1px; }
+      .cwb-video-stamps > span { font-size: 10.5px; color: var(--cw-faint); margin-right: 2px; }
+      .cwb-video-stamp { border: 1px solid var(--cw-line); border-radius: 999px; background: var(--cw-surface); color: var(--cw-clay-deep); padding: 2px 8px; font-size: 10.5px; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums; }
+      .cwb-video-stamp:hover { border-color: var(--cw-clay); background: var(--cw-clay-soft); }
+      .cwb-video-stamp:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 1px; }
+      
+      .cwb-vibe-stage-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px; }
+      .cwb-vibe-copybtn { margin-left: auto; }
+      
+      @media (max-width: 600px) {
+        .cwb-rl-detail-hint { font-size: 10px; }
+        .cwb-rl-listcopy { padding: 3px 8px; }
+        .cwb-vibe-copybtn { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cwb-kpi-link, .cwb-rl-listcopy, .cwb-video-tool, .cwb-video-stamp { transition: none; }
+      }
+      
+      /* 学习效率增强（v0.33.0） */
+      .cwb-sc-trigger { flex: none; }
+      
+      .cwb-sc-mask { position: fixed; inset: 0; z-index: 9998; display: flex; align-items: flex-start; justify-content: center; padding: 7vh 16px 24px; background: rgba(31,30,29,0.42); backdrop-filter: blur(3px); box-sizing: border-box; }
+      .cwb-sc { width: min(780px, 100%); max-height: 84vh; overflow: auto; box-sizing: border-box; padding: 18px 20px 12px; border: 1px solid var(--cw-line); border-radius: 18px; background: var(--cw-surface); color: var(--cw-ink); box-shadow: 0 26px 80px rgba(31,30,29,0.30); animation: cwb-pop-in 0.16s ease-out; }
+      .cwb-sc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+      .cwb-sc-head b { display: block; font-family: var(--cw-serif); font-size: 18px; font-weight: 650; letter-spacing: -0.01em; }
+      .cwb-sc-head span { display: block; margin-top: 3px; font-size: 11.5px; color: var(--cw-muted); }
+      .cwb-sc-close { flex: none; width: 30px; height: 30px; border: 1px solid var(--cw-line-strong); border-radius: 9px; background: var(--cw-surface); color: var(--cw-muted); font-size: 16px; line-height: 1; cursor: pointer; }
+      .cwb-sc-close:hover { background: #F3EFE8; color: var(--cw-ink); }
+      .cwb-sc-close:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
+      .cwb-sc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+      .cwb-sc-group { border: 1px solid var(--cw-line); border-radius: 12px; background: #FAF8F4; padding: 9px 12px 6px; }
+      .cwb-sc-group h4 { margin: 0 0 5px; font-family: var(--cw-serif); font-size: 13px; font-weight: 650; color: var(--cw-ink); }
+      .cwb-sc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px dashed var(--cw-line); font-size: 11.5px; color: var(--cw-muted); }
+      .cwb-sc-row:last-child { border-bottom: 0; }
+      .cwb-sc-row kbd { flex: none; border: 1px solid var(--cw-line-strong); border-radius: 6px; background: var(--cw-surface); color: var(--cw-ink); padding: 1px 6px; font: 600 10.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
+      .cwb-sc-foot { margin-top: 11px; text-align: center; font-size: 10.5px; color: var(--cw-faint); }
+      
+      .cwb-week-copy { flex: none; border: 1px solid var(--cw-line-strong); border-radius: 999px; background: var(--cw-surface); color: var(--cw-muted); padding: 2px 9px; font-size: 10.5px; font-weight: 600; line-height: 1.5; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease; }
+      .cwb-week-copy:hover { border-color: var(--cw-ink); color: var(--cw-ink); }
+      .cwb-week-copy.is-done { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-week-copy:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 1px; }
+      
+      .cwb-video-modal-nav { display: flex; align-items: center; gap: 4px; margin-left: auto; flex: none; }
+      .cwb-video-navbtn { white-space: nowrap; }
+      .cwb-video-navbtn:disabled { opacity: 0.42; cursor: default; }
+      
+      .cwb-vibe-statuschips .cwb-vibe-random { margin-left: auto; border-style: dashed; }
+      .cwb-vibe-statuschips .cwb-vibe-random:hover { border-color: var(--cw-clay); color: var(--cw-clay-deep); }
+      
+      @media (max-width: 640px) {
+        .cwb-sc-mask { padding: 4vh 10px 16px; }
+        .cwb-sc { padding: 14px 12px 10px; border-radius: 14px; }
+        .cwb-sc-grid { grid-template-columns: 1fr; gap: 8px; }
+        .cwb-video-modal-nav { margin-left: 0; }
+        .cwb-vibe-statuschips .cwb-vibe-random { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cwb-sc { animation: none; }
+        .cwb-week-copy { transition: none; }
+      }
+      
+      /* 网课学习体验升级（v0.34.0） */
+      .cwb-video-badge {
+        display: inline-flex; align-items: center; padding: 1px 6px; border: 1px solid var(--cw-line);
+        border-radius: 999px; background: var(--cw-surface-soft); color: var(--cw-muted);
+        font-size: 9.5px; line-height: 1.5; white-space: nowrap;
+      }
+      .cwb-video-badge.is-note {
+        border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-weight: 600;
+      }
+      .cwb-video-note-preview {
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        margin-top: 4px; font-size: 10.5px; line-height: 1.55; color: var(--cw-muted);
+      }
+      .cwb-video-note-preview b { margin-right: 4px; font-weight: 600; color: var(--cw-clay-deep); }
+      
+      .cwb-video-star {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 24px; height: 24px; padding: 0; border: 1px solid var(--cw-line); border-radius: 8px;
+        background: var(--cw-surface); color: var(--cw-faint); font-size: 13px; line-height: 1;
+        cursor: pointer; transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      }
+      .cwb-video-star:hover { border-color: #D7A58F; background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-video-star.is-on { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay); }
+      .cwb-video-star:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 1px; }
+      
+      .cwb-video-favbtn { white-space: nowrap; }
+      .cwb-video-favbtn.is-on { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-video-favbtn.is-on:hover { border-color: var(--cw-clay); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-video-navbtn:disabled:hover { border-color: var(--cw-line); background: var(--cw-surface); color: var(--cw-muted); }
+      .cwb-video-copynote { white-space: nowrap; }
+      .cwb-video-notes-head { justify-content: flex-start; flex-wrap: wrap; }
+      .cwb-video-notes-head > span { margin-right: auto; }
+      
+      @media (max-width: 640px) {
+        .cwb-video-modal-nav { flex-wrap: wrap; justify-content: flex-end; }
+        .cwb-video-note-preview { font-size: 10px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cwb-video-star { transition: none; }
+      }
+      
+      /* 网课选集与筛选完善（v0.35.0） */
+      .cwb-video-listbtn { white-space: nowrap; }
+      .cwb-video-listbtn.is-on { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-video-listbtn.is-on:hover { border-color: var(--cw-clay); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      
+      .cwb-vplayer-queue {
+        border-bottom: 1px solid #ECE7DE; background: #FAF8F4;
+        padding: 10px 14px 12px; max-height: 268px; display: flex; flex-direction: column; min-height: 0;
+      }
+      .cwb-vplayer-queue-head { display: flex; align-items: center; gap: 8px; flex: none; margin-bottom: 7px; }
+      .cwb-vplayer-queue-head b { font-family: var(--cw-serif); font-size: 13px; color: var(--cw-ink); }
+      .cwb-vplayer-queue-head span { margin-right: auto; font-size: 10.5px; color: var(--cw-muted); }
+      .cwb-vplayer-queue-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; overflow: auto; min-height: 0; padding-right: 2px; }
+      .cwb-vplayer-queue-item {
+        display: flex; align-items: center; gap: 7px; width: 100%; min-width: 0; text-align: left;
+        border: 1px solid var(--cw-line); border-radius: 10px; background: var(--cw-surface);
+        padding: 7px 9px; color: var(--cw-ink); font: inherit; cursor: pointer;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .cwb-vplayer-queue-item:hover { border-color: #D7A58F; background: #FDFAF6; }
+      .cwb-vplayer-queue-item.is-on { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); }
+      .cwb-vplayer-queue-item:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 1px; }
+      .cwb-vplayer-queue-idx { flex: none; width: 22px; font-size: 10px; color: var(--cw-faint); font-variant-numeric: tabular-nums; }
+      .cwb-vplayer-queue-main { min-width: 0; flex: 1; }
+      .cwb-vplayer-queue-main b { display: block; font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .cwb-vplayer-queue-main em { display: block; margin-top: 1px; font-style: normal; font-size: 9.5px; color: var(--cw-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .cwb-vplayer-queue-now { flex: none; font-style: normal; font-size: 9px; font-weight: 700; color: var(--cw-clay-deep); }
+      
+      .cwb-video-empty-why { display: block; margin-bottom: 5px; font-size: 10.5px; color: var(--cw-muted); overflow-wrap: anywhere; }
+      .cwb-video-empty-msg { display: block; color: var(--cw-ink-2); }
+      .cwb-video-empty-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+      
+      @media (max-width: 640px) {
+        .cwb-vplayer-queue { padding: 9px 10px 10px; max-height: 240px; }
+        .cwb-vplayer-queue-list { grid-template-columns: 1fr; }
+        .cwb-vplayer-queue-head b { font-size: 12.5px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cwb-vplayer-queue-item { transition: none; }
+      }
+      
+      /* 跨面板检索与导航打磨（v0.36.0） */
+      .cwb-vplayer-queue-tools { display: flex; align-items: center; gap: 6px; flex: none; margin-bottom: 7px; }
+      .cwb-vplayer-queue-search {
+        flex: 1; min-width: 0; display: flex; align-items: center; gap: 5px; height: 28px;
+        padding: 0 8px; border: 1px solid var(--cw-line-strong); border-radius: 8px;
+        background: var(--cw-surface); color: var(--cw-muted);
+      }
+      .cwb-vplayer-queue-search:focus-within { border-color: var(--cw-clay); box-shadow: 0 0 0 2px rgba(201,100,66,0.12); }
+      .cwb-vplayer-queue-search > span { flex: none; font-size: 12px; opacity: 0.65; }
+      .cwb-vplayer-queue-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--cw-ink); font: inherit; font-size: 11px; }
+      .cwb-vplayer-queue-search input::placeholder { color: var(--cw-faint); opacity: 1; }
+      .cwb-vplayer-queue-clear {
+        flex: none; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%;
+        background: var(--cw-surface-soft); color: var(--cw-muted); font-size: 12px; line-height: 1; cursor: pointer;
+      }
+      .cwb-vplayer-queue-clear:hover { background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-vplayer-queue-favchip {
+        flex: none; height: 28px; padding: 0 10px; border: 1px solid var(--cw-line); border-radius: 999px;
+        background: var(--cw-surface); color: var(--cw-muted); font: 600 10.5px/1 "Microsoft YaHei", sans-serif;
+        cursor: pointer; white-space: nowrap; transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+      }
+      .cwb-vplayer-queue-favchip:hover { border-color: #D7A58F; color: var(--cw-clay-deep); }
+      .cwb-vplayer-queue-favchip.is-on { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-vplayer-queue-favchip:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 1px; }
+      .cwb-vplayer-queue-empty {
+        padding: 14px 10px; border: 1px dashed var(--cw-line); border-radius: 10px;
+        background: var(--cw-surface); color: var(--cw-muted); font-size: 11px; line-height: 1.7; text-align: center;
+      }
+      
+      @media (max-width: 640px) {
+        .cwb-vplayer-queue-tools { flex-wrap: wrap; }
+        .cwb-vplayer-queue-search { flex: 1 1 100%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cwb-vplayer-queue-favchip { transition: none; }
+      }
+      
+      /* ══════════════════════════════════════════════════════════════
+         风格分离 · Claude / ChatGPT 可切换 + 日历日期直达（v0.37.0）
+         默认 Claude：暖纸、陶土、衬线标题；
+         ChatGPT：纯白极简、黑白灰、无衬线、细边框与轻阴影。
+         ══════════════════════════════════════════════════════════════ */
+      .cwb-headprefs { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .cwb-style-switch {
+        display: inline-flex; align-items: center; gap: 2px; padding: 2px;
+        border: 1px solid var(--cw-line); border-radius: 999px; background: #EFEAE2;
+      }
+      .cwb-style-switch button {
+        border: 0; border-radius: 999px; padding: 4px 10px; background: transparent;
+        color: var(--cw-muted); font: 500 11px/1.4 var(--cw-font); cursor: pointer; white-space: nowrap;
+        transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      }
+      .cwb-style-switch button:hover { color: var(--cw-ink); }
+      .cwb-style-switch button.is-on { background: var(--cw-surface); color: var(--cw-ink); font-weight: 650; box-shadow: var(--cw-shadow-sm); }
+      .cwb-style-switch button:focus-visible { outline: 2px solid rgba(201,100,66,0.6); outline-offset: 1px; }
+      
+      /* 日历：日期输入 + 跳转按钮 */
+      .cwb-cal-jump { display: inline-flex; align-items: center; gap: 3px; margin-right: 3px; }
+      .cwb-cal-head-actions .cwb-cal-jump-input {
+        width: 122px; height: 24px; padding: 0 6px; border: 1px solid var(--cw-line);
+        border-radius: 8px; background: var(--cw-surface); color: var(--cw-ink-2);
+        font: inherit; font-size: 11px; line-height: 22px; box-shadow: var(--cw-shadow-sm);
+      }
+      .cwb-cal-head-actions .cwb-cal-jump-input:focus { outline: 0; border-color: var(--cw-clay); box-shadow: 0 0 0 2px rgba(201,100,66,0.14); }
+      .cwb-cal-head-actions .cwb-cal-jump-go { min-width: 36px; font-size: 10.5px; font-weight: 600; }
+      .cwb-cal-head-actions .cwb-cal-jump-go:disabled { opacity: 0.45; cursor: default; }
+      @media (max-width: 560px) {
+        .cwb-cal-head-actions { flex-wrap: wrap; justify-content: flex-end; row-gap: 5px; }
+        .cwb-cal-jump { width: 100%; justify-content: flex-end; margin-right: 0; }
+        .cwb-cal-head-actions .cwb-cal-jump-input { width: 148px; height: 28px; }
+        .cwb-cal-head-actions .cwb-cal-jump-go { height: 28px; }
+      }
+      @media (prefers-reduced-motion: reduce) { .cwb-style-switch button { transition: none; } }
+      
+      /* ── ChatGPT 风格：纯白极简、黑白灰、无衬线、轻量化 ── */
+      .cwb-board[data-cw-style="chatgpt"], .cwb-vibe-page[data-cw-style="chatgpt"] {
+        --cw-paper: #FFFFFF;
+        --cw-paper-deep: #F4F4F5;
+        --cw-surface: #FFFFFF;
+        --cw-surface-soft: #F7F7F8;
+        --cw-ink: #0D0D0D;
+        --cw-ink-2: #353535;
+        --cw-muted: #6B6B6B;
+        --cw-faint: #9B9B9B;
+        --cw-line: #E5E5E5;
+        --cw-line-strong: #D4D4D4;
+        --cw-clay: #0D0D0D;
+        --cw-clay-deep: #000000;
+        --cw-clay-soft: #F1F1F1;
+        --cw-clay-line: #D9D9D9;
+        --cw-sage: #10A37F;
+        --cw-sage-soft: #E9F7F2;
+        --cw-amber: #B45309;
+        --cw-amber-soft: #FFF6E8;
+        --cw-red: #D92D20;
+        --cw-red-soft: #FEF0EE;
+        --cw-ink-soft: #F2F2F2;
+        --cw-shadow-sm: 0 1px 1px rgba(0,0,0,0.03);
+        --cw-shadow-md: 0 1px 2px rgba(0,0,0,0.03), 0 4px 12px rgba(0,0,0,0.04);
+        --cw-font: "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+        --cw-serif: "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+        background: #FFFFFF; color: #0D0D0D; scrollbar-color: #C9C9C9 transparent;
+      }
+      .cwb-board[data-cw-style="chatgpt"] ::selection, .cwb-vibe-page[data-cw-style="chatgpt"] ::selection { background: rgba(13,13,13,0.12); color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] ::-webkit-scrollbar-thumb, .cwb-vibe-page[data-cw-style="chatgpt"] ::-webkit-scrollbar-thumb { background: #C9C9C9; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-board-inner { max-width: 1060px; padding: 24px 28px 52px; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-inner { max-width: 1030px; padding: 24px 28px 56px; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-board-head { border-bottom-color: #ECECEC; padding-bottom: 15px; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-board-title { font-family: var(--cw-font); font-size: 26px; font-weight: 650; letter-spacing: -0.03em; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-board-sub { color: #6B6B6B; font-size: 13px; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-btn {
+        border-color: #D4D4D4; border-radius: 10px; background: #FFFFFF; color: #0D0D0D; box-shadow: none;
+      }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-btn:hover { background: #F4F4F4; border-color: #BDBDBD; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-btn.primary,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-btn-immersive { border-color: #0D0D0D; background: #0D0D0D; color: #FFFFFF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-btn.primary:hover,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-btn-immersive:hover { border-color: #2F2F2F; background: #2F2F2F; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-mini { border-color: #D4D4D4; background: #FFFFFF; color: #353535; box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-mini:hover { background: #F4F4F4; border-color: #BDBDBD; color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-mini.primary { border-color: #D4D4D4; background: #F1F1F1; color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-mini.primary:hover { background: #E8E8E8; border-color: #BDBDBD; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-mini { border-color: #D4D4D4; background: #FFFFFF; color: #353535; box-shadow: none; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-mini:hover { background: #F4F4F4; border-color: #BDBDBD; color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chip,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-chip { border-color: #E5E5E5; background: #FFFFFF; color: #6B6B6B; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chip:hover,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-chip:hover { background: #F4F4F4; color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chip.active,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-chip.active { border-color: #0D0D0D; background: #0D0D0D; color: #FFFFFF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-tag,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-tag { border-color: #E5E5E5; background: #F4F4F4; color: #525252; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-tag.blue,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-tag.blue { border-color: #D6E4FF; background: #EEF4FF; color: #1D4ED8; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-tag.green,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-tag.green { border-color: #BFE8DB; background: #E9F7F2; color: #0B7A5D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-tag.amber,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-tag.amber { border-color: #F3D9B8; background: #FFF6E8; color: #9A4A0B; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-tag.red,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-tag.red { border-color: #F5C7C2; background: #FEF0EE; color: #B42318; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-tag.purple,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-tag.violet,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-tag.purple,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-tag.violet { border-color: #E2D9F3; background: #F4F0FB; color: #5B3E96; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-btn:focus-visible,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-mini:focus-visible,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chip:focus-visible,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-quicknav-chip:focus-visible,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-mini:focus-visible { outline-color: rgba(13,13,13,0.45); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-style-switch,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-style-switch { border-color: #E5E5E5; background: #F4F4F4; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-style-switch button.is-on,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-style-switch button.is-on { background: #FFFFFF; color: #0D0D0D; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-style-switch button:focus-visible,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-style-switch button:focus-visible { outline-color: rgba(13,13,13,0.5); }
+      
+      /* 卡片 / 空态 / 弹窗：更轻的边框与阴影 */
+      .cwb-board[data-cw-style="chatgpt"] .cwb-card,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-card { border-color: #E5E5E5; border-radius: 14px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,0.025); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-card-title { font-weight: 650; letter-spacing: -0.015em; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-row,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-subject,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-plan,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-note,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-note-button,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-resource-doc-row,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-doc-row,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-explain-list { border-color: #EFEFEF; border-bottom-color: #EFEFEF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-empty,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-empty { border-color: #D4D4D4; border-radius: 12px; background: #FAFAFA; color: #6B6B6B; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-note-dialog-mask,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-modal,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-modal,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-vibe-modal { background: rgba(0,0,0,0.42); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-note-dialog,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-dialog,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-modal-card,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-vibe-modal-card { border-color: #E5E5E5; border-radius: 16px; background: #FFFFFF; box-shadow: 0 24px 70px rgba(0,0,0,0.2); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-note-dialog-head,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-dialog-head,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-modal-head,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-vibe-modal-head { border-bottom-color: #ECECEC; background: #FFFFFF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-note-dialog-foot,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-dialog-foot,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-dialog-tabs,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-note-editor,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cal-panel,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-mm-quiz-summary,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-mm-source { background: #FAFAFA; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-note-editor:focus,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-input:focus,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-textarea:focus,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-search:focus-within,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-search:focus-within,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-input:focus { border-color: #0D0D0D; box-shadow: 0 0 0 3px rgba(13,13,13,0.08); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-input::placeholder,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-textarea::placeholder { color: #9B9B9B; }
+      
+      /* 看板 Hero / KPI / 模式条 / 快捷导航 */
+      .cwb-board[data-cw-style="chatgpt"] .cwb-hero { border-color: #E5E5E5; border-radius: 16px; background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 100%); box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-hero-date { font-family: var(--cw-font); font-weight: 650; letter-spacing: -0.025em; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-hero-exam b { font-family: var(--cw-font); color: #0D0D0D; font-weight: 700; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-kpi { border-color: #E5E5E5; border-radius: 12px; background: #FFFFFF; box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-kpi-value { font-weight: 700; letter-spacing: -0.03em; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-bar { background: #EDEDED; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-bar > i { background: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-bar.green > i { background: #10A37F; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-bar.amber > i { background: #D97706; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-bar.red > i { background: #DC2626; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-bar.paused > i { background: #C4C4C4; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-heat-cell,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-heat-legend i { background: #EDEDED; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-heat-cell.lv1,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-heat-legend i.lv1 { background: #D4D4D4; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-heat-cell.lv2,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-heat-legend i.lv2 { background: #8C8C8C; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-heat-cell.lv3,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-heat-legend i.lv3 { background: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-modebar { border-color: #E5E5E5; border-radius: 14px; background: #FFFFFF; box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-mode-seg { border-color: #E5E5E5; border-radius: 999px; background: #F4F4F4; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-mode-seg button { border-radius: 999px; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-mode-seg button:hover { background: rgba(255,255,255,0.7); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-mode-seg button.is-on { background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-quicknav { background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.94) 76%, rgba(255,255,255,0) 100%); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-quicknav-chip:hover { background: #F4F4F4; color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-quicknav-chip.is-active { background: #0D0D0D; border-color: #0D0D0D; color: #FFFFFF; box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-quicknav-progress { background: #ECECEC; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-quicknav-progress i { background: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-plan-cap { border-color: #E5E5E5; border-radius: 12px; background: #FAFAFA; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-plan-cap-bar { background: #E8E8E8; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-plan-cap-bar i { background: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-plan-cap-bar i.is-off { background: #C4C4C4; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-plan-switch { border-color: #D4D4D4; background: #D4D4D4; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-plan-switch[aria-checked="true"] { border-color: #0D0D0D; background: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-plan.is-on { border-color: #E5E5E5; background: #FAFAFA; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-plan-empty,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-warn { border-color: #F3D9B8; background: #FFF6E8; color: #9A4A0B; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-msg { border-color: #BFE8DB; background: #E9F7F2; color: #0B7A5D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-layout-hint { border-color: #D9D9D9; background: #FAFAFA; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-layout-hint b { color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-layout-handle { border-color: #D4D4D4; color: #0D0D0D; }
+      
+      /* AI 家教 / 详细解析 / 资源 / 自由学习 */
+      .cwb-board[data-cw-style="chatgpt"] .cwb-tutor { border-color: #E5E5E5; border-radius: 16px; background: #FFFFFF; box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-tutor-eyebrow,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-free-kicker,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-kicker,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-kicker,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-vibe-kicker { color: #6B6B6B; letter-spacing: 0.14em; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-tutor-title,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-tutor-title,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-free-title,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-hero h3,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-hero h3,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-vibe-hero h3 { font-family: var(--cw-font); font-weight: 650; letter-spacing: -0.025em; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-tutor-input,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-free-input,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-vibe-teach textarea,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-note-input { border-color: #E5E5E5; background: #F7F7F8; border-radius: 12px; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-tutor-actions .cwb-btn.primary,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-free-actions button.primary { background: #0D0D0D; border-color: #0D0D0D; color: #FFFFFF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-tutor-actions .cwb-btn.primary:hover,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-free-actions button.primary:hover { background: #2F2F2F; border-color: #2F2F2F; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-tutor-weak { border-top-color: #EFEFEF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-weak-row { border-bottom-color: #F1F1F1; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-weak-row:hover .cwb-weak-title { color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-weak-rank { background: #F1F1F1; color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-resource-banner,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-hero,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-hero,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-vibe-hero,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-free { border-color: #E5E5E5; border-radius: 16px; background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 100%); box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-resource-preview,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-card,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-list-row,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-graph,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-detail.is-focus { border-color: #E5E5E5; background: #FAFAFA; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-card:hover { border-color: #BDBDBD; box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-list-row:hover { background: #FAFAFA; border-color: #BDBDBD; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-thumb,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-dialog-img,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-mm-canvas,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-vibe-visual { background: #F7F7F8; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-tabs,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-sort,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-view-switch,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-import-tabs { border-color: #E5E5E5; background: #F4F4F4; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-tab.is-on,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-sort button.is-on,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-view-switch button.is-on,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-import-tabs button.is-on { background: #FFFFFF; color: #0D0D0D; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-resume,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-resume { border-color: #D9D9D9; background: #F7F7F8; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-resume:hover,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-resume:hover { border-color: #BDBDBD; background: #F1F1F1; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-progress-bar,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-progress,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-vibe-card-progress,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-vibe-progress-bar,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-daily-progress { background: #EDEDED; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-progress-bar i,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-progress i { background: linear-gradient(90deg, #0D0D0D, #737373); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-chip,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-card-meta .cwb-rl-chip,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-tag,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-toast,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-dialog-topics span { border-color: #E5E5E5; background: #F1F1F1; color: #353535; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-tree-item:hover,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-tree-group-head:hover,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-zoom button:hover,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-dialog-tabs > button:hover,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-mm-node-row.is-branch:hover,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-readtoc-item:hover { background: #F1F1F1; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-tree-item.is-on,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-tree-group-head.is-on { background: #F1F1F1; color: #0D0D0D; box-shadow: inset 2px 0 0 #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-quiz-card,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-quiz-run { border-color: #E5E5E5; background: #FFFFFF; box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-quiz-front { font-family: var(--cw-font); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-quiz-answer,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-quiz-meta em { border-left-color: #0D0D0D; background: #F7F7F8; color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-quiz-reveal { border-color: #0D0D0D; background: #0D0D0D; color: #FFFFFF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-quiz-option { border-color: #E5E5E5; background: #FAFAFA; color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-quiz-option:hover:not(:disabled) { border-color: #BDBDBD; background: #F4F4F4; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-md blockquote { border-left-color: #D4D4D4; background: #FAFAFA; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-md code { background: #F2F2F2; color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-md pre { border-color: #27272A; background: #18181B; color: #F4F4F5; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-md th { background: #FAFAFA; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-md th,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-md td { border-color: #E5E5E5; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-md tbody tr:nth-child(even) td { background: #FAFAFA; }
+      
+      /* 笔记 / 每日学习 / 日历 */
+      .cwb-board[data-cw-style="chatgpt"] .cwb-note-button:hover { background: #FAFAFA; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-daily-kpi { border-color: #E5E5E5; border-radius: 12px; background: #FFFFFF; box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-daily-kpi b { font-weight: 700; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-week-strip { border-color: #E5E5E5; border-radius: 12px; background: #FAFAFA; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-week-title b { font-family: var(--cw-font); font-weight: 650; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-week-day:hover { background: #F1F1F1; border-color: #E5E5E5; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-week-day.is-on { border-color: #D4D4D4; background: #ECECEC; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-week-day.is-on .cwb-week-wd,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-week-day.is-today .cwb-week-wd { color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-week-bar { background: #EDEDED; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-week-bar i { background: linear-gradient(180deg, #0D0D0D 0%, #737373 100%); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-week-day.is-on .cwb-week-bar i { background: linear-gradient(180deg, #000000 0%, #3F3F46 100%); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-week-day.is-rest .cwb-week-bar { background: repeating-linear-gradient(135deg, #F1F1F1 0 4px, #E5E5E5 4px 8px); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-week-dot.has,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cal-dot { background: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cal-dot.is-study { background: #10A37F; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cal-month-title b { font-family: var(--cw-font); font-weight: 650; letter-spacing: -0.025em; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cal-month-stats { color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cal-head-actions button { border-color: #E5E5E5; border-radius: 8px; background: #FFFFFF; color: #353535; box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cal-head-actions button:hover:not(:disabled) { border-color: #BDBDBD; background: #F4F4F4; color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cal-head-actions .cwb-cal-jump-input { border-color: #D4D4D4; border-radius: 8px; background: #FFFFFF; color: #0D0D0D; box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cal-day:hover { background: #F5F5F5; border-color: #E5E5E5; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cal-day.is-on { border-color: #BDBDBD; background: #F1F1F1; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cal-day.is-on .cwb-cal-daynum { color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cal-day.is-today .cwb-cal-daynum { background: #0D0D0D; color: #FFFFFF; box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cal-day:focus-visible,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cal-day.is-today:focus-visible { outline-color: rgba(13,13,13,0.55); border-color: #BDBDBD; background: #F4F4F4; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cal-filter-hit { border-color: #D4D4D4; background: #F1F1F1; color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cal-panel,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-daily-attachment,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-note-filterbar { border-color: #E5E5E5; background: #FAFAFA; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-daily-note { border-color: #E5E5E5; background: #FFFFFF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-daily-note:hover { border-color: #BDBDBD; background: #F7F7F8; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-daily-detail h3 { font-family: var(--cw-font); font-weight: 650; letter-spacing: -0.02em; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-readtools,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cmdk-input { border-bottom-color: #ECECEC; background: #FAFAFA; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-readtoc,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-daily-detail .cwb-readtoc.cwb-daily-readtoc { border-color: #ECECEC; background: #FAFAFA; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-readtools .cwb-mini.is-on,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-readtoc-item.is-on { border-color: #0D0D0D; background: #0D0D0D; color: #FFFFFF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-readtoc-item:focus-visible { outline-color: rgba(13,13,13,0.5); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-typemenu-seg { border-color: #E5E5E5; background: #F4F4F4; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-typemenu-seg button.is-on { background: #FFFFFF; color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-typemenu-pop { border-color: #E5E5E5; box-shadow: 0 16px 44px rgba(0,0,0,0.14); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-typemenu-pop::before { font-family: var(--cw-font); font-weight: 650; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-typemenu-hint { border-top-color: #EFEFEF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cmdk-mask { --cw-surface: #FFFFFF; --cw-ink: #0D0D0D; --cw-muted: #6B6B6B; --cw-faint: #9B9B9B; --cw-line: #E5E5E5; --cw-clay: #0D0D0D; --cw-clay-line: #D4D4D4; --cw-clay-deep: #000000; background: rgba(0,0,0,0.38); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cmdk { border-color: #E5E5E5; border-radius: 16px; box-shadow: 0 26px 80px rgba(0,0,0,0.24); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cmdk-item.is-on { background: #F4F4F4; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cmdk-input kbd,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cmdk-item .key { border-color: #E5E5E5; background: #FAFAFA; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cmdk-foot { border-top-color: #ECECEC; background: #FAFAFA; }
+      
+      /* 网课：列表更干净，播放器保留深色影院感但改为 ChatGPT 绿强调 */
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-item { border-color: #E5E5E5; background: #FFFFFF; box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-item:hover { border-color: #BDBDBD; background: #FAFAFA; box-shadow: 0 6px 16px rgba(0,0,0,0.05); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-thumb { background: linear-gradient(135deg, #18181B, #3F3F46); color: #FAFAFA; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-thumb.is-url { background: linear-gradient(135deg, #0F766E, #1D4ED8); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-tool:hover,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-modal-close:hover { background: #F4F4F4; border-color: #BDBDBD; color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-statuschip.is-on,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-chip.is-on,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-statuschip.is-on,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-chip-btn.is-on,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-quiz-chip.is-on { border-color: #0D0D0D; background: #0D0D0D; color: #FFFFFF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-ask { border-color: #E5E5E5; background: #FAFAFA; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-notes { background: #FFFFFF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-empty,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-note-empty { border-color: #D4D4D4; background: #FAFAFA; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-vplayer-fill { background: linear-gradient(90deg, #10A37F, #5EEAD4); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-vplayer-knob { box-shadow: 0 0 0 2px rgba(16,163,127,0.55); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-vplayer-btn.is-on { color: #5EEAD4; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-vplayer-toggle.is-on { border-color: rgba(16,163,127,0.7); background: rgba(16,163,127,0.22); color: #C7F5EA; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-vplayer-bigplay:hover { background: rgba(16,163,127,0.78); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-vplayer-pop-btn:hover,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-mini-btn:hover,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-bg-btn:hover { border-color: #10A37F; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-mini-badge { background: #10A37F; color: #FFFFFF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-bg-progress i { background: linear-gradient(90deg, #10A37F, #5EEAD4); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-bg-btn.is-primary { border-color: #10A37F; color: #C7F5EA; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-vplayer-queue-item:hover { border-color: #BDBDBD; background: #FAFAFA; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-vplayer-queue-item.is-on { border-color: #0D0D0D; background: #F1F1F1; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-vplayer-queue-favchip.is-on { border-color: #0D0D0D; background: #0D0D0D; color: #FFFFFF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-head-cat select { border-color: #D4D4D4; background: #FFFFFF; color: #0D0D0D; }
+      
+      /* Vibe 学习 */
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-hero-mark { border-color: #0D0D0D; border-radius: 16px; background: #0D0D0D; color: #FFFFFF; box-shadow: none; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-lesson-card { border-color: #E5E5E5; background: #FFFFFF; box-shadow: none; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-lesson-card:hover { border-color: #BDBDBD; background: #FAFAFA; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-lesson-card.is-on { border-color: #0D0D0D; background: #FFFFFF; box-shadow: 0 0 0 1px #0D0D0D; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-stage { border-color: #E5E5E5; border-radius: 16px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,0.025); }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-stage-title { font-family: var(--cw-font); font-weight: 650; letter-spacing: -0.025em; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-subject { border-color: #D4D4D4; background: #F1F1F1; color: #0D0D0D; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-stage-title { color: #0D0D0D; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-progress-bar,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-card-progress { background: #EDEDED; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-progress-bar i,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-card-progress i { background: #0D0D0D; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-dot { background: #D4D4D4; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-dot.is-now { background: #0D0D0D; box-shadow: 0 0 0 2px rgba(13,13,13,0.16); }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-step-kicker { color: #6B6B6B; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-aside,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-quote { border-left-color: #D4D4D4; background: #F7F7F8; color: #525252; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-takeaway { border-color: #BFE8DB; background: #E9F7F2; color: #0B7A5D; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-visual { border-color: #E5E5E5; background: #F7F7F8; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-teach { border-color: #E5E5E5; background: #FFFFFF; box-shadow: none; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-check { border-color: #E5E5E5; background: #FAFAFA; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-btn:hover { border-color: #BDBDBD; background: #F4F4F4; color: #0D0D0D; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-btn.primary { border-color: #0D0D0D; background: #0D0D0D; color: #FFFFFF; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-btn.primary:hover { border-color: #2F2F2F; background: #2F2F2F; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-btn.ghost:hover { background: #F1F1F1; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-teach textarea { border-color: #E5E5E5; background: #FAFAFA; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-selection { border-color: #D4D4D4; box-shadow: 0 10px 26px rgba(0,0,0,0.14); }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-selection button { background: #0D0D0D; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-chip.ok { border-color: #BFE8DB; background: #E9F7F2; color: #0B7A5D; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-complete { border-color: #BFE8DB; background: #E9F7F2; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-table th { color: #6B6B6B; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-table th,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-table td { border-bottom-color: #ECECEC; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-meta-key { color: #6B6B6B; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-flow-arrow { color: #9B9B9B; }
+      
+      /* 窄容器下头部控件与日历日期框 */
+      @container (max-width: 600px) {
+        .cwb-headprefs { gap: 4px; }
+        .cwb-style-switch button { padding: 4px 8px; font-size: 10.5px; }
+      }
+      @media (max-width: 600px) {
+        .cwb-board[data-cw-style="chatgpt"] .cwb-board-inner { padding: 16px 15px 38px; }
+        .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-inner { padding: 16px 15px 42px; }
+        .cwb-board[data-cw-style="chatgpt"] .cwb-board-title { font-size: 22px; }
+      }
+      
+      /* ══════════════════════════════════════════════════════════════
+         v0.37.1 双风格差异强化：Claude 更暖更编辑感，ChatGPT 更冷静更极简
+         两套风格各自显式定义，切换时背景、卡片、主按钮、标题、强调色同时变化
+         ══════════════════════════════════════════════════════════════ */
+      
+      /* ── Claude：奶油羊皮纸 + 陶土橙 + 衬线标题 + 柔和暖投影 ── */
+      .cwb-board[data-cw-style="claude"], .cwb-vibe-page[data-cw-style="claude"] {
+        --cw-paper: #F3EBDD;
+        --cw-paper-deep: #EADBC6;
+        --cw-surface: #FFFDF8;
+        --cw-surface-soft: #FAF3E7;
+        --cw-ink: #2A211B;
+        --cw-ink-2: #54463C;
+        --cw-muted: #7A6A5C;
+        --cw-faint: #A39484;
+        --cw-line: #E2D1BC;
+        --cw-line-strong: #D1BAA0;
+        --cw-clay: #C05A36;
+        --cw-clay-deep: #9B4527;
+        --cw-clay-soft: #F6E0D2;
+        --cw-clay-line: #E3BEA8;
+        --cw-sage: #2F7D62;
+        --cw-sage-soft: #E7F2EC;
+        --cw-amber: #A86512;
+        --cw-amber-soft: #F8E8D0;
+        --cw-red: #AD3B28;
+        --cw-red-soft: #F9E4DD;
+        --cw-ink-soft: #EFE4D4;
+        --cw-shadow-sm: 0 1px 2px rgba(90,54,32,0.07);
+        --cw-shadow-md: 0 2px 4px rgba(90,54,32,0.05), 0 14px 34px rgba(90,54,32,0.09);
+        --cw-font: "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+        --cw-serif: "Palatino Linotype", "Book Antiqua", "Songti SC", "STSong", "SimSun", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+        background: radial-gradient(1100px 420px at 12% -8%, rgba(192,90,54,0.14), transparent 62%), linear-gradient(180deg, #F6EFE3 0%, #F1E7D7 100%);
+        border-top: 3px solid #C05A36;
+        color: #2A211B;
+        scrollbar-color: #C9AE90 transparent;
+      }
+      .cwb-board[data-cw-style="claude"] ::selection, .cwb-vibe-page[data-cw-style="claude"] ::selection { background: rgba(192,90,54,0.24); color: #2A211B; }
+      .cwb-board[data-cw-style="claude"] .cwb-board-head { border-bottom: 1px dashed #D4BDA3; }
+      .cwb-board[data-cw-style="claude"] .cwb-board-title { font-family: var(--cw-serif); font-size: 28px; font-weight: 700; letter-spacing: 0.012em; color: #2A211B; }
+      .cwb-board[data-cw-style="claude"] .cwb-board-sub { color: #7A6A5C; }
+      .cwb-board[data-cw-style="claude"] .cwb-card,
+      .cwb-vibe-page[data-cw-style="claude"] .cwb-card,
+      .cwb-board[data-cw-style="claude"] .cwb-kpi,
+      .cwb-board[data-cw-style="claude"] .cwb-tutor,
+      .cwb-board[data-cw-style="claude"] .cwb-modebar,
+      .cwb-board[data-cw-style="claude"] .cwb-rl-hero,
+      .cwb-board[data-cw-style="claude"] .cwb-video-hero,
+      .cwb-board[data-cw-style="claude"] .cwb-vibe-hero,
+      .cwb-board[data-cw-style="claude"] .cwb-free {
+        border-color: #E2D1BC; border-radius: 16px; background: #FFFDF8; box-shadow: 0 2px 4px rgba(90,54,32,0.04), 0 10px 26px rgba(90,54,32,0.07);
+      }
+      .cwb-board[data-cw-style="claude"] .cwb-card-title,
+      .cwb-board[data-cw-style="claude"] .cwb-tutor-title,
+      .cwb-board[data-cw-style="claude"] .cwb-free-title,
+      .cwb-board[data-cw-style="claude"] .cwb-daily-detail h3 { font-family: var(--cw-serif); font-weight: 700; letter-spacing: 0.005em; color: #2A211B; }
+      .cwb-board[data-cw-style="claude"] .cwb-btn { border-radius: 12px; border-color: #D1BAA0; background: #FFFDF8; color: #2A211B; }
+      .cwb-board[data-cw-style="claude"] .cwb-btn:hover { background: #F6EBDD; border-color: #C7A888; }
+      .cwb-board[data-cw-style="claude"] .cwb-btn.primary { border-color: #C05A36; background: #C05A36; color: #FFFFFF; box-shadow: 0 4px 12px rgba(192,90,54,0.22); }
+      .cwb-board[data-cw-style="claude"] .cwb-btn.primary:hover { border-color: #A84B2C; background: #A84B2C; }
+      .cwb-board[data-cw-style="claude"] .cwb-btn-immersive { border-color: #3A2A20; background: #3A2A20; color: #FFF8EF; }
+      .cwb-board[data-cw-style="claude"] .cwb-btn-immersive:hover { border-color: #55402F; background: #55402F; }
+      .cwb-board[data-cw-style="claude"] .cwb-mini { border-radius: 9px; border-color: #D1BAA0; background: #FFFDF8; color: #54463C; }
+      .cwb-board[data-cw-style="claude"] .cwb-mini:hover { background: #F6EBDD; border-color: #C7A888; color: #2A211B; }
+      .cwb-board[data-cw-style="claude"] .cwb-mini.primary { border-color: #E3BEA8; background: #F6E0D2; color: #9B4527; }
+      .cwb-board[data-cw-style="claude"] .cwb-style-switch { border-color: #D6BEA2; background: #EADBC7; }
+      .cwb-board[data-cw-style="claude"] .cwb-style-switch button.is-on,
+      .cwb-vibe-page[data-cw-style="claude"] .cwb-style-switch button.is-on { background: #FFFDF8; color: #9B4527; box-shadow: 0 1px 3px rgba(120,70,40,0.16); }
+      .cwb-board[data-cw-style="claude"] .cwb-chip { border-color: #E2D1BC; background: #FFFDF8; color: #7A6A5C; }
+      .cwb-board[data-cw-style="claude"] .cwb-chip:hover { background: #F6EBDD; color: #2A211B; }
+      .cwb-board[data-cw-style="claude"] .cwb-chip.active { border-color: #C05A36; background: #C05A36; color: #FFFFFF; }
+      .cwb-board[data-cw-style="claude"] .cwb-tag { border-color: #E2D1BC; background: #F5E9DA; color: #7A6A5C; }
+      .cwb-board[data-cw-style="claude"] .cwb-tag.blue { border-color: #D8C7B2; background: #F3E8D8; color: #8A5A3C; }
+      .cwb-board[data-cw-style="claude"] .cwb-tag.green { border-color: #C4E0D3; background: #E7F2EC; color: #25634F; }
+      .cwb-board[data-cw-style="claude"] .cwb-tag.amber { border-color: #EAD0A9; background: #F8E8D0; color: #8E5410; }
+      .cwb-board[data-cw-style="claude"] .cwb-mode-seg { border-color: #E2D1BC; background: #F5EADB; }
+      .cwb-board[data-cw-style="claude"] .cwb-mode-seg button.is-on { background: #FFFDF8; color: #9B4527; box-shadow: 0 1px 4px rgba(120,70,40,0.14); }
+      .cwb-board[data-cw-style="claude"] .cwb-quicknav { background: linear-gradient(180deg, rgba(246,239,227,0.98) 0%, rgba(244,235,222,0.95) 76%, rgba(244,235,222,0) 100%); }
+      .cwb-board[data-cw-style="claude"] .cwb-quicknav-chip:hover { background: #F6EBDD; color: #2A211B; }
+      .cwb-board[data-cw-style="claude"] .cwb-quicknav-chip.is-active { border-color: #C05A36; background: #C05A36; color: #FFFFFF; box-shadow: 0 3px 10px rgba(192,90,54,0.22); }
+      .cwb-board[data-cw-style="claude"] .cwb-quicknav-progress { background: #E7D5BF; }
+      .cwb-board[data-cw-style="claude"] .cwb-quicknav-progress i { background: linear-gradient(90deg, #C05A36, #E0A05A); }
+      .cwb-board[data-cw-style="claude"] .cwb-hero {
+        border-color: #E6C5AB; border-radius: 20px;
+        background: linear-gradient(135deg, #FFF7EB 0%, #F9E4D1 100%);
+        box-shadow: 0 3px 6px rgba(140,80,45,0.05), 0 18px 40px rgba(140,80,45,0.10);
+      }
+      .cwb-board[data-cw-style="claude"] .cwb-hero-date { font-family: var(--cw-serif); font-size: 30px; font-weight: 700; color: #2A211B; letter-spacing: 0.01em; }
+      .cwb-board[data-cw-style="claude"] .cwb-hero-exam b { font-family: var(--cw-serif); color: #C05A36; }
+      .cwb-board[data-cw-style="claude"] .cwb-kpi-value { color: #9B4527; font-family: var(--cw-serif); }
+      .cwb-board[data-cw-style="claude"] .cwb-bar { background: #E9D8C4; }
+      .cwb-board[data-cw-style="claude"] .cwb-bar > i { background: linear-gradient(90deg, #C05A36, #DE8B55); }
+      .cwb-board[data-cw-style="claude"] .cwb-plan-cap { border-color: #E2D1BC; border-radius: 14px; background: #F8EDDF; }
+      .cwb-board[data-cw-style="claude"] .cwb-plan-cap-bar { background: #E7D5BF; }
+      .cwb-board[data-cw-style="claude"] .cwb-plan-cap-bar i { background: #C05A36; }
+      .cwb-board[data-cw-style="claude"] .cwb-plan-switch[aria-checked="true"] { border-color: #C05A36; background: #C05A36; }
+      .cwb-board[data-cw-style="claude"] .cwb-plan.is-on { border-color: #E2D1BC; background: #FFF8EE; }
+      .cwb-board[data-cw-style="claude"] .cwb-tutor-eyebrow,
+      .cwb-board[data-cw-style="claude"] .cwb-free-kicker,
+      .cwb-board[data-cw-style="claude"] .cwb-rl-kicker,
+      .cwb-board[data-cw-style="claude"] .cwb-video-kicker,
+      .cwb-board[data-cw-style="claude"] .cwb-vibe-kicker { color: #B05332; letter-spacing: 0.13em; }
+      .cwb-board[data-cw-style="claude"] .cwb-tutor-input,
+      .cwb-board[data-cw-style="claude"] .cwb-free-input,
+      .cwb-board[data-cw-style="claude"] .cwb-video-note-input { border-color: #E2D1BC; background: #FAF0E2; border-radius: 12px; }
+      .cwb-board[data-cw-style="claude"] .cwb-tutor-actions .cwb-btn.primary,
+      .cwb-board[data-cw-style="claude"] .cwb-free-actions button.primary { border-color: #C05A36; background: #C05A36; color: #FFFFFF; }
+      .cwb-board[data-cw-style="claude"] .cwb-rl-card:hover,
+      .cwb-board[data-cw-style="claude"] .cwb-video-item:hover { border-color: #CFAE90; box-shadow: 0 4px 10px rgba(120,70,40,0.08), 0 14px 30px rgba(120,70,40,0.10); }
+      .cwb-board[data-cw-style="claude"] .cwb-rl-chip,
+      .cwb-board[data-cw-style="claude"] .cwb-video-tag { border-color: #E2D1BC; background: #F5E9DA; color: #7A6A5C; }
+      .cwb-board[data-cw-style="claude"] .cwb-vplayer-queue-favchip.is-on { border-color: #C05A36; background: #C05A36; color: #FFFFFF; }
+      .cwb-vibe-page[data-cw-style="claude"] .cwb-vibe-hero-mark { border-color: #C05A36; background: #C05A36; color: #FFF8EF; box-shadow: 0 6px 16px rgba(192,90,54,0.25); }
+      .cwb-vibe-page[data-cw-style="claude"] .cwb-vibe-lesson-card.is-on { border-color: #C05A36; background: #FFF8EE; box-shadow: 0 0 0 1px #C05A36; }
+      .cwb-vibe-page[data-cw-style="claude"] .cwb-vibe-progress-bar i,
+      .cwb-vibe-page[data-cw-style="claude"] .cwb-vibe-card-progress i { background: linear-gradient(90deg, #C05A36, #DE8B55); }
+      .cwb-vibe-page[data-cw-style="claude"] .cwb-vibe-btn.primary { border-color: #C05A36; background: #C05A36; color: #FFFFFF; }
+      .cwb-vibe-page[data-cw-style="claude"] .cwb-vibe-btn.primary:hover { border-color: #A84B2C; background: #A84B2C; }
+      .cwb-board[data-cw-style="claude"] .cwb-cal-day.is-today .cwb-cal-daynum { background: #C05A36; color: #FFFFFF; }
+      .cwb-board[data-cw-style="claude"] .cwb-cal-day.is-on { border-color: #C05A36; background: #F8E6D8; }
+      
+      /* ── ChatGPT：纯白画布 + 黑白灰极简 + 无衬线 + 绿色点缀 + 利落小圆角 ── */
+      .cwb-board[data-cw-style="chatgpt"], .cwb-vibe-page[data-cw-style="chatgpt"] {
+        background: #FFFFFF;
+        border-top: 3px solid #10A37F;
+        color: #0D0D0D;
+      }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-board-head { border-bottom: 1px solid #ECECEC; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-board-title { font-family: var(--cw-font); font-size: 26px; font-weight: 700; letter-spacing: -0.035em; color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-card,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-card,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-kpi,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-tutor,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-modebar {
+        border-color: #E5E5E5; border-radius: 12px; background: #FFFFFF; box-shadow: none;
+      }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-card-title,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-tutor-title,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-free-title,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-daily-detail h3 { font-family: var(--cw-font); font-weight: 700; letter-spacing: -0.025em; color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-hero {
+        border-color: #E5E5E5; border-radius: 14px; background: #F7F7F8;
+        box-shadow: none;
+      }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-hero-date { font-family: var(--cw-font); font-size: 27px; font-weight: 700; color: #0D0D0D; letter-spacing: -0.03em; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-hero-exam b { font-family: var(--cw-font); color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-kpi-value { color: #0D0D0D; font-family: var(--cw-font); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-quicknav { background: linear-gradient(180deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.95) 76%, rgba(255,255,255,0) 100%); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-quicknav-progress i { background: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-tutor { background: #FAFAFA; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-tutor-input { border-color: #E5E5E5; background: #FFFFFF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-btn.primary,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-btn-immersive,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-tutor-actions .cwb-btn.primary,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-plan-switch[aria-checked="true"] { border-color: #0D0D0D; background: #0D0D0D; color: #FFFFFF; box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-card:hover,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-item:hover { border-color: #C9C9C9; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-kicker,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-kicker,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-vibe-kicker,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-tutor-eyebrow,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-free-kicker { color: #6B6B6B; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cal-day.is-today .cwb-cal-daynum { background: #0D0D0D; color: #FFFFFF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-cal-day.is-on { border-color: #0D0D0D; background: #F1F1F1; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-hero-mark { border-color: #0D0D0D; background: #0D0D0D; color: #FFFFFF; box-shadow: none; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-lesson-card.is-on { border-color: #0D0D0D; background: #FAFAFA; box-shadow: 0 0 0 1px #0D0D0D; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-btn.primary { border-color: #0D0D0D; background: #0D0D0D; color: #FFFFFF; }
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-progress-bar i,
+      .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-card-progress i { background: #10A37F; }
+      
+      /* ══════════════════════════════════════════════════════════════
+         v0.38.0 排版精修：网格化页头、留白节奏、Hero 分栏、容器自适应
+         所有关键响应式布局都走 @container（按面板宽度而非窗口宽度）
+         ══════════════════════════════════════════════════════════════ */
+      .cwb-board, .cwb-vibe-page { line-height: 1.6; }
+      .cwb-board[data-cw-style] .cwb-board-inner { max-width: 1120px; margin: 0 auto; padding: 26px 30px 64px; }
+      .cwb-vibe-page[data-cw-style] .cwb-vibe-inner { max-width: 1080px; margin: 0 auto; padding: 26px 30px 64px; }
+      
+      /* 标题与正文的换行、行高 */
+      .cwb-board-title, .cwb-hero-date, .cwb-card-title, .cwb-tutor-title,
+      .cwb-rl-hero h3, .cwb-video-hero h3, .cwb-vibe-hero h3, .cwb-vibe-stage-title,
+      .cwb-cal-month-title b { text-wrap: balance; }
+      .cwb-board-sub, .cwb-hero-topic, .cwb-tutor-sub, .cwb-row-sub, .cwb-empty { text-wrap: pretty; overflow-wrap: anywhere; }
+      
+      /* 页头：标题 / 副标题在左，工具栏在右；窄容器自动叠放 */
+      .cwb-board-head {
+        display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end;
+        gap: 16px 24px; padding-bottom: 16px; margin-bottom: 14px;
+      }
+      .cwb-board-head > div:first-child { min-width: 0; }
+      .cwb-board-title { margin: 0; line-height: 1.22; }
+      .cwb-board-sub { margin: 6px 0 0; max-width: 60ch; line-height: 1.7; }
+      .cwb-board-actions {
+        display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap;
+        gap: 7px; max-width: 730px; padding-left: 18px; border-left: 1px solid var(--cw-line);
+      }
+      .cwb-board-actions > * { flex: none; }
+      .cwb-board-actions .cwb-mini, .cwb-board-actions .cwb-btn { white-space: nowrap; padding-top: 5px; padding-bottom: 5px; }
+      .cwb-headprefs { display: inline-flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+      
+      /* 模式条与吸顶导航 */
+      .cwb-modebar {
+        display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+        gap: 10px 18px; margin: 12px 0; padding: 11px 16px;
+      }
+      .cwb-modebar-copy { flex: 1 1 300px; min-width: 0; }
+      .cwb-modebar-copy b { line-height: 1.4; }
+      .cwb-modebar-copy span { line-height: 1.55; }
+      .cwb-mode-seg { flex: none; border-radius: 999px; padding: 3px; }
+      .cwb-mode-seg button { border-radius: 999px; padding: 5px 12px; }
+      .cwb-quicknav { margin: 2px -4px 14px; padding: 8px 4px 6px; }
+      .cwb-quicknav-track { gap: 4px; padding: 2px 0 3px; }
+      .cwb-quicknav-chip { padding: 5px 12px; line-height: 1.45; }
+      
+      /* Hero：左侧日期与主题，右侧倒计时独立成列 */
+      .cwb-hero { padding: 22px 24px; overflow: hidden; }
+      .cwb-hero-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; }
+      .cwb-hero-top > div:first-child { min-width: 0; }
+      .cwb-hero-date { line-height: 1.24; }
+      .cwb-hero-topic { margin-top: 9px; max-width: 62ch; line-height: 1.75; }
+      .cwb-hero-exam {
+        display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 3px;
+        min-width: 178px; padding: 6px 0 6px 24px; border-left: 1px solid var(--cw-line); text-align: right;
+      }
+      .cwb-hero-exam b { font-size: 38px; line-height: 1; font-variant-numeric: tabular-nums; }
+      .cwb-hero-exam span { display: block; margin-top: 0; font-size: 11.5px; line-height: 1.5; white-space: nowrap; }
+      .cwb-hero-copy { margin-top: 9px; }
+      
+      /* KPI：纵向信息层级清晰，小字允许两行而不被截断 */
+      .cwb-kpis { gap: 12px; margin-top: 14px; }
+      .cwb-kpi { display: flex; flex-direction: column; justify-content: flex-start; gap: 5px; min-width: 0; }
+      .cwb-kpi-label { margin: 0; line-height: 1.4; letter-spacing: 0.02em; }
+      .cwb-kpi-value { margin-top: 0; line-height: 1.08; font-variant-numeric: tabular-nums; }
+      .cwb-kpi-sub {
+        margin-top: 0; line-height: 1.5; white-space: normal; overflow: visible; text-overflow: clip;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere;
+      }
+      
+      /* 卡片与长文本：不裁切中文，标题与元信息对齐更稳 */
+      .cwb-grid { gap: 14px; margin-top: 14px; }
+      .cwb-card { min-width: 0; }
+      .cwb-card-head { align-items: center; gap: 6px 10px; margin-bottom: 11px; }
+      .cwb-card-title { line-height: 1.4; }
+      .cwb-card-head .cwb-card-meta { white-space: normal; line-height: 1.5; text-align: right; font-variant-numeric: tabular-nums; }
+      .cwb-card .cwb-row-sub { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.6; }
+      .cwb-card .cwb-row-title {
+        line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+        white-space: normal; overflow: hidden; overflow-wrap: anywhere;
+      }
+      .cwb-card .cwb-stats { gap: 6px 14px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+      .cwb-tutor { padding: 20px 22px; }
+      .cwb-tutor-top { align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+      .cwb-tutor-sub { line-height: 1.7; }
+      .cwb-tutor-input { display: block; width: 100%; min-height: 76px; margin-top: 12px; padding: 11px 14px; line-height: 1.7; resize: vertical; }
+      .cwb-tutor-actions { gap: 8px; margin-top: 12px; }
+      .cwb-tutor-hint { line-height: 1.65; }
+      .cwb-rl-result { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px; padding: 2px 1px; line-height: 1.5; }
+      .cwb-rl-result > b { font-weight: 650; }
+      
+      /* 日历与本周节奏：头部与控件对齐、换行更自然 */
+      .cwb-cal-stack { gap: 12px; }
+      .cwb-week-strip { padding: 12px 14px 10px; }
+      .cwb-cal-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+      .cwb-cal-head-actions { margin-left: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+      .cwb-cal-hint { margin: 0 0 6px; line-height: 1.6; }
+      
+      /* 按面板宽度自适应（而不是只按浏览器窗口） */
+      @container (max-width: 900px) {
+        .cwb-board-head { grid-template-columns: 1fr; align-items: start; gap: 12px; }
+        .cwb-board-actions { max-width: none; justify-content: flex-start; padding-left: 0; border-left: 0; }
+      }
+      @container (max-width: 860px) {
+        .cwb-grid { grid-template-columns: 1fr; }
+      }
+      @container (max-width: 780px) {
+        .cwb-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .cwb-hero-top { grid-template-columns: 1fr; gap: 14px; }
+        .cwb-hero-exam {
+          flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: flex-start;
+          gap: 6px 10px; min-width: 0; padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--cw-line); text-align: left;
+        }
+        .cwb-hero-exam b { font-size: 30px; }
+        .cwb-hero-exam .cwb-hero-copy { margin: 0 0 0 auto; }
+        .cwb-hero-exam span { white-space: normal; }
+      }
+      @container (max-width: 680px) {
+        .cwb-cal-head { align-items: flex-start; }
+        .cwb-cal-head-actions { width: 100%; margin-left: 0; justify-content: flex-start; }
+        .cwb-cal-jump { margin-right: auto; }
+      }
+      @container (max-width: 600px) {
+        .cwb-board[data-cw-style] .cwb-board-inner { padding: 16px 15px 40px; }
+        .cwb-vibe-page[data-cw-style] .cwb-vibe-inner { padding: 16px 15px 44px; }
+        .cwb-board[data-cw-style] .cwb-board-title { font-size: 22px; }
+        .cwb-board[data-cw-style] .cwb-board-sub { font-size: 12px; line-height: 1.65; }
+        .cwb-board-actions { gap: 6px; }
+        .cwb-headprefs { flex-wrap: wrap; }
+        .cwb-modebar { padding: 10px 12px; }
+        .cwb-hero { padding: 16px 16px; }
+        .cwb-board[data-cw-style] .cwb-hero-date { font-size: 23px; }
+        .cwb-board[data-cw-style] .cwb-hero-exam b { font-size: 30px; }
+        .cwb-hero-topic { line-height: 1.65; }
+        .cwb-kpi { padding: 12px 13px; }
+        .cwb-kpi-value { font-size: 23px; }
+        .cwb-card { padding: 15px 15px; }
+        .cwb-tutor { padding: 16px 15px; }
+        .cwb-tutor-actions .cwb-btn { flex: 1 1 calc(50% - 4px); justify-content: center; text-align: center; padding: 7px 10px; }
+        .cwb-card-head .cwb-card-meta { text-align: left; }
+        .cwb-cal-head-actions .cwb-cal-jump-input { width: 140px; height: 28px; }
+        .cwb-cal-head-actions .cwb-cal-jump-go { height: 28px; }
+        .cwb-quicknav { margin: 0 -2px 12px; padding: 7px 2px 5px; }
+        .cwb-quicknav-chip { padding: 5px 11px; }
+      }
+      
+      /* ══════════════════════════════════════════════════════════════
+         v0.39.0 统一学习工作台：一个入口 + 五分支按需独立打开
+         ══════════════════════════════════════════════════════════════ */
+      .cwb-board.cwb-wb-shell {
+        display: flex; flex-direction: column; height: 100%; min-height: 0; overflow: hidden; padding: 0;
+        font-family: var(--cw-font); color: var(--cw-ink);
+      }
+      .cwb-wb-shell * { box-sizing: border-box; }
+      .cwb-wb-top {
+        flex: none; display: flex; align-items: center; gap: 8px; min-height: 46px;
+        padding: 7px 14px; border-bottom: 1px solid var(--cw-line);
+        background: rgba(255,253,248,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        position: relative; z-index: 5;
+      }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-top { background: rgba(255,255,255,0.94); border-bottom-color: #E5E5E5; }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-top { border-bottom-color: #E2D1BC; }
+      .cwb-wb-brand { flex: none; display: inline-flex; align-items: center; gap: 7px; min-width: 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.01em; color: var(--cw-ink); }
+      .cwb-wb-brand-mark { width: 25px; height: 25px; border-radius: 8px; display: grid; place-items: center; flex: none; background: var(--cw-clay); color: #fff; box-shadow: var(--cw-shadow-sm); }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-brand-mark { background: #C05A36; }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-brand-label { font-family: var(--cw-serif); font-size: 14px; }
+      .cwb-wb-tabs { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 3px; overflow-x: auto; overflow-y: hidden; padding: 2px 0; scrollbar-width: none; }
+      .cwb-wb-tabs::-webkit-scrollbar { display: none; }
+      .cwb-wb-tab {
+        flex: none; display: inline-flex; align-items: center; gap: 5px; border: 1px solid transparent;
+        border-radius: 999px; padding: 5px 10px; background: transparent; color: var(--cw-muted);
+        font: inherit; font-size: 11.5px; line-height: 1.35; white-space: nowrap; cursor: pointer;
+        transition: background .15s ease, color .15s ease, border-color .15s ease;
+      }
+      .cwb-wb-tab svg { flex: none; opacity: .78; }
+      .cwb-wb-tab:hover { background: var(--cw-surface-soft); color: var(--cw-ink); }
+      .cwb-wb-tab:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 1px; }
+      .cwb-wb-tab.is-active { background: var(--cw-clay-soft); border-color: var(--cw-clay-line); color: var(--cw-clay-deep); font-weight: 650; }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-tab.is-active { background: #F6E0D2; border-color: #E3BEA8; color: #9B4527; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-tab.is-active { background: #F1F1F1; border-color: #D9D9D9; color: #0D0D0D; }
+      .cwb-wb-homebtn { gap: 4px; }
+      .cwb-wb-tab-glyph { font-size: 13px; line-height: 1; }
+      .cwb-wb-solo-entry {
+        flex: none; border: 1px solid var(--cw-line); border-radius: 999px; padding: 4px 10px;
+        background: var(--cw-surface); color: var(--cw-muted); font: inherit; font-size: 11px; line-height: 1.4;
+        white-space: nowrap; cursor: pointer;
+      }
+      .cwb-wb-solo-entry:hover { border-color: var(--cw-clay-line); color: var(--cw-clay-deep); background: var(--cw-surface-soft); }
+      .cwb-wb-solo-bar { display: none; }
+      .cwb-wb-body { flex: 1 1 auto; min-height: 0; min-width: 0; position: relative; display: flex; overflow: hidden; }
+      .cwb-wb-pane { flex: 1 1 auto; min-height: 0; min-width: 0; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+      .cwb-wb-pane[hidden] { display: none !important; }
+      .cwb-wb-pane > .cwb-board[data-cw-style], .cwb-wb-pane > .cwb-vibe-page[data-cw-style] {
+        flex: 1 1 auto; min-height: 0; height: 100%; border-top: 0; background: transparent;
+      }
+      
+      /* 工作台总览：五张分支卡 */
+      .cwb-wb-home { flex: 1 1 auto; min-height: 0; overflow: auto; }
+      .cwb-wb-home-inner { max-width: 1120px; margin: 0 auto; padding: 28px 30px 64px; }
+      .cwb-wb-home-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px 24px; flex-wrap: wrap; margin-bottom: 20px; }
+      .cwb-wb-home-kicker { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--cw-muted); font-weight: 650; }
+      .cwb-wb-home-title { margin: 7px 0 8px; font-size: 30px; line-height: 1.18; font-weight: 760; letter-spacing: .005em; color: var(--cw-ink); text-wrap: balance; }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-home-title { font-family: var(--cw-serif); font-weight: 700; letter-spacing: .01em; }
+      .cwb-wb-home-sub { margin: 0; max-width: 64ch; font-size: 13px; line-height: 1.75; color: var(--cw-muted); text-wrap: pretty; }
+      .cwb-wb-home-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+      .cwb-wb-home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .cwb-wb-branch {
+        position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 186px;
+        padding: 18px 18px 15px; text-align: left; border: 1px solid var(--cw-line); border-radius: 16px;
+        background: var(--cw-surface); color: var(--cw-ink); cursor: pointer; box-shadow: var(--cw-shadow-sm);
+        transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; outline: none;
+      }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-branch { border-radius: 12px; box-shadow: none; }
+      .cwb-wb-branch:hover, .cwb-wb-branch:focus-visible { transform: translateY(-2px); border-color: var(--cw-clay-line); box-shadow: var(--cw-shadow-md); }
+      .cwb-wb-branch:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
+      .cwb-wb-branch-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+      .cwb-wb-branch-icon { width: 38px; height: 38px; border-radius: 12px; flex: none; display: grid; place-items: center; background: var(--cw-clay-soft); color: var(--cw-clay-deep); border: 1px solid var(--cw-clay-line); }
+      .cwb-wb-branch-names { min-width: 0; flex: 1 1 auto; }
+      .cwb-wb-branch-name { font-size: 15px; line-height: 1.35; font-weight: 700; color: var(--cw-ink); }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-branch-name { font-family: var(--cw-serif); font-weight: 700; font-size: 16px; }
+      .cwb-wb-branch-kicker { margin-top: 2px; font-size: 9px; letter-spacing: .14em; color: var(--cw-muted); opacity: .78; }
+      .cwb-wb-key { flex: none; align-self: flex-start; font-size: 10px; line-height: 1.4; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--cw-line); color: var(--cw-muted); background: var(--cw-surface-soft); white-space: nowrap; }
+      .cwb-wb-branch-desc { margin: 0; font-size: 12.5px; line-height: 1.68; color: var(--cw-muted); text-wrap: pretty; }
+      .cwb-wb-branch-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
+      .cwb-wb-chip { font-size: 10px; line-height: 1.4; padding: 2px 7px; border-radius: 999px; background: var(--cw-surface-soft); border: 1px solid var(--cw-line); color: var(--cw-muted); }
+      .cwb-wb-branch-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 4px; }
+      .cwb-wb-open { font-size: 11.5px; font-weight: 650; color: var(--cw-clay-deep); display: inline-flex; align-items: center; gap: 4px; }
+      .cwb-wb-solo-btn {
+        flex: none; border: 1px solid var(--cw-line); border-radius: 999px; padding: 3px 9px; background: transparent;
+        color: var(--cw-muted); font: inherit; font-size: 10.5px; line-height: 1.4; cursor: pointer; white-space: nowrap;
+      }
+      .cwb-wb-solo-btn:hover { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-wb-solo-btn.is-primary { background: var(--cw-clay); border-color: var(--cw-clay); color: #fff; font-weight: 650; }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-solo-btn.is-primary { background: #C05A36; border-color: #C05A36; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-solo-btn.is-primary { background: #0D0D0D; border-color: #0D0D0D; color: #fff; }
+      .cwb-wb-home-foot { margin-top: 16px; font-size: 11.5px; line-height: 1.6; color: var(--cw-muted); }
+      .cwb-wb-home-foot b { color: var(--cw-ink); font-weight: 650; }
+      
+      /* 独立窗口：当前分支铺满全屏，退出后回到原工作台 */
+      .cwb-wb-shell.is-solo {
+        position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 9998; border-top: 0;
+        box-shadow: 0 0 0 1px rgba(0,0,0,0.12), 0 24px 80px rgba(0,0,0,0.28);
+      }
+      .cwb-wb-shell.is-solo .cwb-wb-top { display: none; }
+      .cwb-wb-shell.is-solo .cwb-wb-solo-bar {
+        flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 7px 12px; border-bottom: 1px solid var(--cw-line); background: var(--cw-surface-soft);
+        color: var(--cw-ink); font-size: 11.5px;
+      }
+      .cwb-wb-solo-title { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .cwb-wb-solo-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+      
+      @container (max-width: 820px) {
+        .cwb-wb-home-inner { padding: 20px 18px 48px; }
+        .cwb-wb-home-grid { grid-template-columns: 1fr; }
+        .cwb-wb-branch { min-height: 0; }
+      }
+      @container (max-width: 640px) {
+        .cwb-wb-top { padding: 6px 9px; gap: 5px; min-height: 42px; }
+        .cwb-wb-brand-label { display: none; }
+        .cwb-wb-tab { padding: 5px 8px; font-size: 11px; gap: 4px; }
+        .cwb-wb-home-inner { padding: 16px 14px 44px; }
+        .cwb-board[data-cw-style] .cwb-wb-home-title { font-size: 24px; }
+        .cwb-wb-home-head { gap: 10px; margin-bottom: 14px; }
+        .cwb-wb-home-grid { gap: 10px; }
+        .cwb-wb-branch { padding: 15px 15px 13px; }
+        .cwb-wb-solo-entry { padding: 4px 8px; }
+      }
+      
+      /* ══════════════════════════════════════════════════════════════
+         v0.40.0 学习工作台排版与界面精修：主入口聚焦 + 结构层次 + 细节质感
+         ══════════════════════════════════════════════════════════════ */
+      
+      /* 顶部栏：更清晰的品牌锚点与胶囊层级 */
+      .cwb-wb-top { min-height: 48px; padding: 8px 16px; gap: 10px; }
+      .cwb-wb-brand { gap: 8px; }
+      .cwb-wb-brand-mark { width: 26px; height: 26px; border-radius: 9px; }
+      .cwb-wb-tabs { gap: 4px; padding: 3px 2px; scroll-snap-type: x proximity; }
+      .cwb-wb-tab { padding: 5px 11px; scroll-snap-align: start; }
+      .cwb-wb-tab.is-active { box-shadow: 0 1px 3px rgba(42,33,27,0.07); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-tab.is-active { box-shadow: none; }
+      .cwb-wb-solo-entry {
+        padding: 5px 11px; background: var(--cw-surface-soft); border-color: var(--cw-clay-line);
+        color: var(--cw-clay-deep); font-weight: 650; transition: background .15s ease, border-color .15s ease;
+      }
+      .cwb-wb-solo-entry:hover { background: var(--cw-clay-soft); }
+      
+      /* 分支视图：顶部工作台栏 + 内嵌看板之间收紧留白 */
+      .cwb-wb-pane .cwb-board[data-cw-style] .cwb-board-inner { padding-top: 20px; }
+      .cwb-wb-pane .cwb-vibe-page[data-cw-style] .cwb-vibe-inner { padding-top: 20px; }
+      
+      /* 总览页头：左侧标题文案 + 右侧继续入口与快捷键提示 */
+      .cwb-wb-home-inner { max-width: 1080px; padding: 30px 32px 64px; }
+      .cwb-wb-home-head { align-items: flex-start; gap: 18px 26px; margin-bottom: 18px; }
+      .cwb-wb-home-copy { min-width: 0; flex: 1 1 420px; }
+      .cwb-wb-home-title { margin: 7px 0 9px; font-size: 32px; }
+      .cwb-wb-home-sub { max-width: 60ch; }
+      .cwb-wb-home-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 9px; padding-top: 2px; }
+      .cwb-wb-resume {
+        display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--cw-clay-line);
+        border-radius: 999px; padding: 6px 13px 6px 10px; background: var(--cw-surface);
+        color: var(--cw-clay-deep); font: inherit; font-size: 11.5px; font-weight: 650; line-height: 1.35;
+        cursor: pointer; white-space: nowrap; box-shadow: var(--cw-shadow-sm);
+        transition: background .15s ease, transform .15s ease, border-color .15s ease;
+      }
+      .cwb-wb-resume:hover { background: var(--cw-clay-soft); transform: translateY(-1px); }
+      .cwb-wb-resume-arrow { font-size: 13px; line-height: 1; }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-home-title { font-size: 34px; }
+      
+      /* 核心入口：学习看板大卡，横向信息 + 右侧主操作 */
+      .cwb-wb-branch.is-feature {
+        width: 100%; display: flex; flex-direction: row; align-items: center; gap: 20px;
+        min-height: 178px; padding: 24px 24px 22px; border-radius: 20px; overflow: hidden;
+        border-color: var(--cw-clay-line);
+        background: radial-gradient(520px 210px at 100% 0%, var(--cw-clay-soft) 0%, transparent 68%), var(--cw-surface);
+      }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-branch.is-feature {
+        background: radial-gradient(520px 210px at 100% 0%, #F6E0D2 0%, rgba(246,224,210,0) 70%), #FFFDF8;
+        border-color: #E3BEA8;
+      }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-branch.is-feature {
+        border-radius: 14px; border-color: #D9D9D9; box-shadow: none;
+        background: radial-gradient(520px 210px at 100% 0%, #F1F1F1 0%, rgba(241,241,241,0) 70%), #FFFFFF;
+      }
+      .cwb-wb-branch.is-feature::after {
+        content: ""; position: absolute; right: -46px; top: -78px; width: 220px; height: 220px;
+        border-radius: 50%; border: 1px solid var(--cw-clay-line); opacity: .38; pointer-events: none;
+        box-shadow: 0 0 0 28px rgba(192,90,54,0.035), 0 0 0 56px rgba(192,90,54,0.022);
+      }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-branch.is-feature::after {
+        border-color: #E5E5E5; opacity: .65; box-shadow: 0 0 0 28px rgba(0,0,0,0.022), 0 0 0 56px rgba(0,0,0,0.014);
+      }
+      .cwb-wb-branch.is-feature > * { position: relative; z-index: 1; }
+      .cwb-wb-branch.is-feature:hover, .cwb-wb-branch.is-feature:focus-visible { transform: translateY(-2px); border-color: var(--cw-clay); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-branch.is-feature:hover,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-branch.is-feature:focus-visible { border-color: #0D0D0D; }
+      .cwb-wb-feature-icon {
+        width: 56px; height: 56px; border-radius: 17px; flex: none; display: grid; place-items: center;
+        background: var(--cw-clay); color: #fff; box-shadow: 0 7px 18px rgba(192,90,54,0.22);
+      }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-feature-icon { background: #0D0D0D; box-shadow: none; }
+      .cwb-wb-feature-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+      .cwb-wb-feature-main .cwb-wb-branch-kicker { margin-top: 0; }
+      .cwb-wb-feature-main .cwb-wb-branch-name { font-size: 18px; }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-feature-main .cwb-wb-branch-name { font-size: 22px; }
+      .cwb-wb-feature-main .cwb-wb-branch-desc { max-width: 62ch; font-size: 12.5px; line-height: 1.7; }
+      .cwb-wb-feature-main .cwb-wb-branch-meta { margin-top: 5px; }
+      .cwb-wb-feature-side { flex: none; display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding-left: 10px; }
+      .cwb-wb-feature-side .cwb-wb-key { align-self: flex-end; }
+      .cwb-wb-feature-open {
+        border: 1px solid var(--cw-clay); border-radius: 12px; padding: 8px 15px;
+        background: var(--cw-clay); color: #fff; font: inherit; font-size: 12.5px; font-weight: 650; line-height: 1.35;
+        white-space: nowrap; cursor: pointer; text-align: center;
+        box-shadow: 0 4px 12px rgba(192,90,54,0.18); transition: filter .15s ease, transform .15s ease;
+      }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-feature-open { background: #C05A36; border-color: #C05A36; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-feature-open { background: #0D0D0D; border-color: #0D0D0D; box-shadow: none; }
+      .cwb-wb-feature-open:hover { filter: brightness(.95); transform: translateY(-1px); }
+      .cwb-wb-feature-open:focus-visible, .cwb-wb-solo-btn:focus-visible, .cwb-wb-resume:focus-visible, .cwb-wb-solo-entry:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
+      .cwb-wb-feature-side .cwb-wb-solo-btn { padding: 5px 10px; text-align: center; font-size: 10.5px; }
+      
+      /* 其他分支区：标题条 + 2×2 网格 */
+      .cwb-wb-home-section { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 20px 2px 10px; }
+      .cwb-wb-home-section-title { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--cw-ink); }
+      .cwb-wb-home-section-title::before { content: ""; display: block; width: 3px; height: 12px; border-radius: 999px; background: var(--cw-clay); }
+      .cwb-wb-home-section-note { font-size: 10.5px; line-height: 1.4; color: var(--cw-muted); }
+      .cwb-wb-home-grid.is-rest { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+      .cwb-wb-branch:not(.is-feature) { min-height: 180px; padding: 17px 18px 14px; gap: 9px; }
+      .cwb-wb-branch:not(.is-feature) .cwb-wb-branch-desc { flex: 1 1 auto; }
+      .cwb-wb-branch:not(.is-feature) .cwb-wb-branch-foot { margin-top: 1px; }
+      
+      /* Claude 暖纸主题：其他分支用低饱和暖色区分图标，保持整体克制 */
+      .cwb-board[data-cw-style="claude"] .cwb-wb-branch.is-daily .cwb-wb-branch-icon { background: #F8E8D0; border-color: #EBD4B1; color: #8E5410; }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-branch.is-resources .cwb-wb-branch-icon { background: #E8F1E9; border-color: #C7DDCD; color: #2F6A50; }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-branch.is-videos .cwb-wb-branch-icon { background: #E8EFF7; border-color: #C7D6E8; color: #365F8C; }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-branch.is-vibe .cwb-wb-branch-icon { background: #EFEAF7; border-color: #D8CDE9; color: #5F4A8A; }
+      
+      /* 页脚状态：虚线分隔，形成完整收尾 */
+      .cwb-wb-home-foot {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--cw-line);
+        font-size: 11px; line-height: 1.6; color: var(--cw-muted);
+      }
+      .cwb-wb-home-foot b { color: var(--cw-ink); font-weight: 650; }
+      
+      /* 独立窗口条：统一按钮尺寸 */
+      .cwb-wb-shell.is-solo .cwb-wb-solo-bar { padding: 8px 14px; background: var(--cw-surface); box-shadow: var(--cw-shadow-sm); }
+      .cwb-wb-solo-actions .cwb-wb-solo-btn { padding: 4px 11px; font-size: 11px; }
+      
+      /* 响应式：总览在中窄容器保留两列，更窄才单列 */
+      @container (max-width: 820px) {
+        .cwb-wb-home-inner { padding: 22px 20px 52px; }
+        .cwb-wb-home-side { align-items: flex-start; width: 100%; padding-top: 0; }
+        .cwb-wb-home-grid.is-rest { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @container (max-width: 780px) {
+        .cwb-wb-branch.is-feature { flex-wrap: wrap; align-items: flex-start; gap: 13px 15px; padding: 19px 18px 17px; }
+        .cwb-wb-feature-main { flex: 1 1 calc(100% - 70px); }
+        .cwb-wb-feature-side { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; padding-left: 0; }
+        .cwb-wb-feature-side .cwb-wb-key { align-self: center; }
+        .cwb-wb-feature-open { flex: 1 1 140px; }
+        .cwb-wb-feature-side .cwb-wb-solo-btn { align-self: stretch; display: inline-flex; align-items: center; justify-content: center; }
+      }
+      @container (max-width: 760px) {
+        .cwb-wb-home-grid, .cwb-wb-home-grid.is-rest { grid-template-columns: 1fr; }
+        .cwb-wb-branch:not(.is-feature) { min-height: 0; }
+        .cwb-wb-home-section { margin-top: 17px; }
+      }
+      @container (max-width: 680px) {
+        .cwb-wb-pane .cwb-vibe-page[data-cw-style] .cwb-vibe-inner { padding-top: 16px; }
+      }
+      @container (max-width: 640px) {
+        .cwb-wb-top { padding: 7px 10px; gap: 6px; min-height: 44px; }
+        .cwb-wb-home-inner { padding: 16px 14px 44px; }
+        .cwb-board[data-cw-style] .cwb-wb-home-title,
+        .cwb-board[data-cw-style="claude"] .cwb-wb-home-title { font-size: 26px; }
+        .cwb-wb-home-head { gap: 11px; margin-bottom: 14px; }
+        .cwb-wb-home-side { gap: 7px; }
+        .cwb-wb-home-badges { gap: 5px; }
+        .cwb-wb-branch.is-feature { gap: 12px; padding: 16px 15px 14px; border-radius: 16px; }
+        .cwb-wb-feature-icon { width: 46px; height: 46px; border-radius: 14px; }
+        .cwb-board[data-cw-style] .cwb-wb-feature-main .cwb-wb-branch-name { font-size: 20px; }
+        .cwb-wb-feature-main { flex-basis: calc(100% - 62px); }
+        .cwb-wb-home-grid, .cwb-wb-home-grid.is-rest { gap: 10px; }
+        .cwb-wb-branch:not(.is-feature) { padding: 15px 15px 13px; }
+        .cwb-wb-home-section-note { display: none; }
+        .cwb-wb-home-foot { font-size: 10.5px; margin-top: 13px; padding-top: 10px; }
+        .cwb-wb-solo-entry { padding: 4px 9px; font-size: 10.5px; }
+      }
+      
+      /* ══════════════════════════════════════════════════════════════
+         v0.41.0 环形图重绘：SVG 圆角进度环 + 分段环形图 + 图表两列重排
+         ══════════════════════════════════════════════════════════════ */
+      
+      /* 四项 KPI 进度环：SVG 圆角描边取代 conic-gradient + mask 的锯齿与硬边 */
+      .cwb-neon-rings { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+      .cwb-neon-ring-card { padding: 12px 13px; gap: 13px; border-color: rgba(0,229,255,.16); }
+      .cwb-neon-ring { width: 88px; height: 88px; }
+      .cwb-neon-ring::before { inset: -4px; border: 0; border-radius: 50%; background: radial-gradient(circle, rgba(0,229,255,.10) 0%, rgba(0,229,255,0) 68%); }
+      .cwb-neon-ring::after { display: none; }
+      .cwb-neon-ring-svg { position: relative; z-index: 1; display: block; width: 100%; height: 100%; overflow: visible; }
+      .cwb-neon-ring-orbit { stroke: rgba(0,229,255,.20); stroke-dasharray: 1 5; }
+      .cwb-neon-ring-inner { stroke: rgba(255,255,255,.06); }
+      .cwb-neon-ring-track { stroke: rgba(255,255,255,.085); }
+      .cwb-neon-ring-arc { filter: drop-shadow(0 0 4px var(--c1, #00e5ff)); transition: stroke-dashoffset .65s cubic-bezier(.2,.8,.2,1); }
+      .cwb-neon-ring-dot { filter: drop-shadow(0 0 4px #fff); }
+      .cwb-neon-ring-center { z-index: 2; }
+      .cwb-neon-ring-center b { font-size: 20px; letter-spacing: -.01em; }
+      .cwb-neon-ring-center small { margin-top: 2px; font-size: 7.5px; letter-spacing: .14em; opacity: .85; }
+      .cwb-neon-ring-card[data-tone="violet"] { --c1: #8b5cf6; }
+      .cwb-neon-ring-card[data-tone="cyan"] { --c1: #00e5ff; }
+      .cwb-neon-ring-card[data-tone="magenta"] { --c1: #ff2bd6; }
+      .cwb-neon-ring-card[data-tone="lime"] { --c1: #c8ff4d; }
+      .cwb-neon-ring-card.is-empty .cwb-neon-ring-svg { opacity: .42; filter: grayscale(.35); }
+      .cwb-neon-ring-card.is-empty .cwb-neon-ring::before { background: none; }
+      .cwb-neon-ring-card.is-empty .cwb-neon-ring-center b { color: #8ea4bd; }
+      .cwb-neon-ring-meta { gap: 5px; }
+      .cwb-neon-ring-meta b { font-size: 12.5px; }
+      .cwb-neon-ring-meta span { font-size: 10px; line-height: 1.5; }
+      
+      /* 图表区两列重排：柱状图与科目进度并排，配比环形图整行展开 */
+      .cwb-viz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .cwb-neon-card { padding: 14px 15px 13px; }
+      .cwb-neon-card-head { margin-bottom: 12px; }
+      .cwb-neon-card-head h3 { font-size: 14px; }
+      .cwb-neon-bars-card .cwb-neon-plot-area { min-height: 150px; }
+      .cwb-neon-hrow-head b { font-size: 12px; }
+      .cwb-neon-hrow-meta { font-size: 9.5px; }
+      .cwb-neon-donut-card { grid-column: 1 / -1; }
+      .cwb-neon-donut-body { flex-direction: row; align-items: center; gap: 24px; }
+      .cwb-neon-donut-wrap { width: 148px; height: 148px; margin: 0; flex: none; }
+      .cwb-neon-donut-wrap::before, .cwb-neon-donut-wrap::after { display: none; }
+      .cwb-neon-donut-svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 8px rgba(0,229,255,.18)); }
+      .cwb-neon-donut-orbit { stroke: rgba(0,229,255,.22); stroke-dasharray: 1 5; }
+      .cwb-neon-donut-track { stroke: rgba(255,255,255,.065); }
+      .cwb-neon-donut-seg { transition: opacity .2s ease; }
+      .cwb-neon-donut-seg.is-paused { opacity: .36; }
+      .cwb-neon-donut-center b { font-size: 27px; }
+      .cwb-neon-donut-center small { margin-top: 3px; font-size: 9px; }
+      .cwb-neon-donut-legend { flex: 1 1 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 16px; }
+      .cwb-neon-donut-item {
+        display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-width: 0;
+        padding: 8px 10px; border: 1px solid rgba(0,229,255,.12); border-radius: 5px; background: rgba(2,6,18,.36);
+        font-size: 10px; line-height: 1.45; color: #d5e8fb;
+      }
+      .cwb-neon-donut-item.is-paused { opacity: .78; }
+      .cwb-neon-donut-item-top { display: flex; align-items: center; gap: 7px; min-width: 0; }
+      .cwb-neon-donut-item .cwb-neon-donut-dot {
+        width: 8px; height: 8px; margin: 0; flex: none; border-radius: 50%;
+        background: var(--seg, #00e5ff); box-shadow: 0 0 7px var(--seg, #00e5ff);
+      }
+      .cwb-neon-donut-item b { min-width: 0; flex: 0 1 auto; font-size: 11.5px; font-weight: 600; color: #e3f2ff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .cwb-neon-donut-item .cwb-neon-donut-val { margin-left: auto; flex: none; font-size: 9.5px; color: #8fa3ba; white-space: nowrap; }
+      .cwb-neon-donut-item.is-paused .cwb-neon-donut-val::after { content: " · 停"; color: #c79a66; }
+      .cwb-neon-donut-item .cwb-neon-donut-dot::after,
+      .cwb-neon-donut-item .cwb-neon-donut-fill::after { content: none !important; display: none !important; }
+      .cwb-neon-donut-item-bar { height: 4px; border-radius: 999px; background: rgba(255,255,255,.07); overflow: hidden; }
+      .cwb-neon-donut-item .cwb-neon-donut-fill {
+        display: block; margin: 0; height: 100%; min-width: 2px; border-radius: 999px;
+        background: var(--seg, #00e5ff); box-shadow: 0 0 8px rgba(0,229,255,.18);
+      }
+      .cwb-neon-donut-item.is-paused .cwb-neon-donut-fill { opacity: .65; }
+      .cwb-neon-donut-card .cwb-neon-note { margin-top: 10px; }
+      .cwb-neon-donut-foot { margin-top: 10px; padding-top: 9px; }
+      
+      /* 响应式：环形图 4→2→1，配比卡保持整行、窄屏环图与图例上下排 */
+      @container (max-width: 900px) {
+        .cwb-neon-rings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @container (max-width: 820px) {
+        .cwb-viz-grid { grid-template-columns: 1fr; }
+        .cwb-neon-donut-card { grid-column: auto; }
+        .cwb-neon-donut-body { flex-direction: row; align-items: center; gap: 18px; }
+        .cwb-neon-donut-wrap { width: 132px; height: 132px; margin: 0; }
+        .cwb-neon-donut-legend { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px 10px; }
+        .cwb-neon-donut-item { padding: 7px 8px; }
+      }
+      @container (max-width: 560px) {
+        .cwb-neon-donut-body { flex-direction: column; align-items: stretch; gap: 0; }
+        .cwb-neon-donut-wrap { width: 140px; height: 140px; margin: 2px auto 14px; }
+        .cwb-neon-donut-legend { grid-template-columns: 1fr; }
+      }
+      @container (max-width: 460px) {
+        .cwb-neon-rings { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 900px) {
+        .cwb-neon-rings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 820px) {
+        .cwb-viz-grid { grid-template-columns: 1fr; }
+        .cwb-neon-donut-card { grid-column: auto; }
+        .cwb-neon-donut-body { flex-direction: row; align-items: center; gap: 18px; }
+        .cwb-neon-donut-wrap { width: 132px; height: 132px; margin: 0; }
+        .cwb-neon-donut-legend { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px 10px; }
+        .cwb-neon-donut-item { padding: 7px 8px; }
+      }
+      @media (max-width: 560px) {
+        .cwb-neon-donut-body { flex-direction: column; align-items: stretch; gap: 0; }
+        .cwb-neon-donut-wrap { width: 140px; height: 140px; margin: 2px auto 14px; }
+        .cwb-neon-donut-legend { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 460px) {
+        .cwb-neon-rings { grid-template-columns: 1fr; }
+      }
+      
+      /* ══════════════════════════════════════════════════════════════
+         v0.42.0 固定会话对话框 + 第三种风格 DSH（深海蓝白）+ 顶栏风格快切
+         ══════════════════════════════════════════════════════════════ */
+      
+      /* ── 顶栏风格快切：Claude / ChatGPT / DSH 随时可切 ── */
+      .cwb-wb-style {
+        flex: none; display: inline-flex; align-items: center; gap: 2px; padding: 2px;
+        border: 1px solid var(--cw-line); border-radius: 999px; background: var(--cw-surface-soft);
+      }
+      .cwb-wb-style-btn {
+        border: 0; border-radius: 999px; padding: 4px 8px; background: transparent;
+        color: var(--cw-muted); font: 500 10.5px/1.35 var(--cw-font); cursor: pointer; white-space: nowrap;
+        transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+      }
+      .cwb-wb-style-btn:hover { color: var(--cw-ink); }
+      .cwb-wb-style-btn.is-on { background: var(--cw-surface); color: var(--cw-clay-deep); font-weight: 700; box-shadow: var(--cw-shadow-sm); }
+      .cwb-wb-style-btn:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 1px; }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-style { background: #EADBC7; border-color: #D6BEA2; }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-style-btn.is-on { background: #FFFDF8; color: #9B4527; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-style { background: #F4F4F4; border-color: #E5E5E5; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-style-btn.is-on { background: #FFFFFF; color: #0D0D0D; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-style { background: #E7EEFF; border-color: #C7D4FF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-style-btn.is-on { background: #FFFFFF; color: #2F4FD8; box-shadow: 0 1px 3px rgba(47,79,216,.18); }
+      
+      /* ── 固定会话对话框：停靠在工作台底部，不随分支内容滚走 ── */
+      .cwb-chatdock {
+        flex: none; position: relative; z-index: 6; border-top: 1px solid var(--cw-line);
+        background: var(--cw-surface); color: var(--cw-ink);
+        box-shadow: 0 -8px 24px rgba(32,45,70,.07);
+        font-family: var(--cw-font);
+      }
+      .cwb-chatdock * { box-sizing: border-box; }
+      .cwb-chatdock-bar { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 5px 12px; }
+      .cwb-chatdock-id { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 0 1 auto; }
+      .cwb-chatdock-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--cw-sage); box-shadow: 0 0 0 3px var(--cw-sage-soft); }
+      .cwb-chatdock-dot.is-running { background: var(--cw-clay); box-shadow: 0 0 0 3px var(--cw-clay-soft); }
+      .cwb-chatdock-dot.is-off { background: var(--cw-faint); box-shadow: 0 0 0 3px var(--cw-ink-soft); }
+      .cwb-chatdock-label { flex: none; font-size: 11px; font-weight: 700; letter-spacing: .02em; color: var(--cw-ink); }
+      .cwb-chatdock-session {
+        min-width: 0; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        padding: 1px 7px; border-radius: 999px; background: var(--cw-surface-soft); border: 1px solid var(--cw-line);
+        font-size: 10px; line-height: 1.45; color: var(--cw-muted);
+      }
+      .cwb-chatdock-status { flex: none; margin-left: auto; font-size: 10px; line-height: 1.4; color: var(--cw-muted); white-space: nowrap; }
+      .cwb-chatdock-ghost, .cwb-chatdock-toggle {
+        flex: none; border: 1px solid var(--cw-line); border-radius: 999px; background: transparent;
+        color: var(--cw-muted); font: inherit; font-size: 10px; line-height: 1.3; padding: 3px 8px; cursor: pointer; white-space: nowrap;
+        transition: background .15s ease, border-color .15s ease, color .15s ease;
+      }
+      .cwb-chatdock-ghost { color: var(--cw-clay-deep); border-color: var(--cw-clay-line); background: var(--cw-clay-soft); }
+      .cwb-chatdock-toggle:hover, .cwb-chatdock-ghost:hover { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-chatdock-ghost:focus-visible, .cwb-chatdock-toggle:focus-visible, .cwb-chatdock-chip:focus-visible, .cwb-chatdock-send:focus-visible {
+        outline: 2px solid var(--cw-clay); outline-offset: 1px;
+      }
+      .cwb-chatdock-body { display: flex; flex-direction: column; gap: 6px; padding: 0 12px 9px; }
+      .cwb-chatdock-quick { display: flex; align-items: center; gap: 5px; overflow-x: auto; padding-bottom: 1px; scrollbar-width: none; }
+      .cwb-chatdock-quick::-webkit-scrollbar { display: none; }
+      .cwb-chatdock-chip {
+        flex: none; border: 1px solid var(--cw-line); border-radius: 999px; padding: 3px 9px;
+        background: var(--cw-surface-soft); color: var(--cw-muted); font: inherit; font-size: 10px; line-height: 1.35;
+        cursor: pointer; white-space: nowrap; transition: background .15s ease, border-color .15s ease, color .15s ease;
+      }
+      .cwb-chatdock-chip:hover { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-chatdock-compose { display: flex; align-items: flex-end; gap: 7px; }
+      .cwb-chatdock-input {
+        flex: 1 1 auto; min-width: 0; min-height: 42px; max-height: 116px; resize: none;
+        border: 1px solid var(--cw-line-strong); border-radius: 12px; padding: 9px 11px;
+        background: var(--cw-surface); color: var(--cw-ink); font: inherit; font-size: 12px; line-height: 1.55;
+        outline: 0; box-shadow: var(--cw-shadow-sm); transition: border-color .15s ease, box-shadow .15s ease;
+      }
+      .cwb-chatdock-input:focus { border-color: var(--cw-clay); box-shadow: 0 0 0 3px var(--cw-clay-soft); }
+      .cwb-chatdock-input::placeholder { color: var(--cw-faint); opacity: 1; }
+      .cwb-chatdock-send {
+        flex: none; height: 36px; padding: 0 15px; border: 1px solid var(--cw-clay); border-radius: 11px;
+        background: var(--cw-clay); color: #FFFFFF; font: inherit; font-size: 11.5px; font-weight: 650; line-height: 1;
+        cursor: pointer; box-shadow: 0 3px 10px rgba(77,107,254,.18); transition: filter .15s ease, transform .15s ease;
+      }
+      .cwb-chatdock-send:hover:not(:disabled) { filter: brightness(.95); transform: translateY(-1px); }
+      .cwb-chatdock-send:disabled { opacity: .42; cursor: default; box-shadow: none; transform: none; }
+      .cwb-chatdock-notice { font-size: 10px; line-height: 1.45; padding: 3px 8px; border-radius: 6px; background: var(--cw-surface-soft); color: var(--cw-muted); }
+      .cwb-chatdock-notice.is-ok { background: var(--cw-sage-soft); color: var(--cw-sage); }
+      .cwb-chatdock-notice.is-error { background: var(--cw-red-soft); color: var(--cw-red); }
+      .cwb-chatdock.is-collapsed .cwb-chatdock-bar { padding-bottom: 6px; }
+      .cwb-chatdock.is-collapsed .cwb-chatdock-session { max-width: 180px; }
+      
+      /* 对话框随三套风格分别着色 */
+      .cwb-board[data-cw-style="claude"] .cwb-chatdock { background: #FFFDF8; border-top-color: #E2D1BC; }
+      .cwb-board[data-cw-style="claude"] .cwb-chatdock-send { background: #C05A36; border-color: #C05A36; box-shadow: 0 3px 10px rgba(192,90,54,.20); }
+      .cwb-board[data-cw-style="claude"] .cwb-chatdock-input { background: #FFFDF8; border-color: #D9C6AF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chatdock { background: #FFFFFF; border-top-color: #E5E5E5; box-shadow: 0 -4px 16px rgba(0,0,0,.04); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chatdock-send { background: #0D0D0D; border-color: #0D0D0D; box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chatdock-input { border-color: #D4D4D4; border-radius: 10px; box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chatdock-toggle { border-radius: 8px; }
+      
+      /* ── DSH 风格：深海蓝白、科技蓝强调、清透层次、干净无衬线 ── */
+      .cwb-board[data-cw-style="dsh"], .cwb-vibe-page[data-cw-style="dsh"] {
+        --cw-paper: #F4F7FC;
+        --cw-paper-deep: #E8EEF9;
+        --cw-surface: #FFFFFF;
+        --cw-surface-soft: #F1F5FD;
+        --cw-ink: #101C35;
+        --cw-ink-2: #2C3E5C;
+        --cw-muted: #5F7190;
+        --cw-faint: #8C9BB4;
+        --cw-line: #DDE7F6;
+        --cw-line-strong: #C6D6EF;
+        --cw-clay: #4D6BFE;
+        --cw-clay-deep: #2F4FD8;
+        --cw-clay-soft: #EBF0FF;
+        --cw-clay-line: #C7D4FF;
+        --cw-sage: #168A6E;
+        --cw-sage-soft: #E6F7F2;
+        --cw-amber: #B26A0A;
+        --cw-amber-soft: #FFF5E4;
+        --cw-red: #D93A3A;
+        --cw-red-soft: #FEF0F0;
+        --cw-ink-soft: #E9EFF9;
+        --cw-shadow-sm: 0 1px 2px rgba(32,64,130,.05);
+        --cw-shadow-md: 0 2px 4px rgba(32,64,130,.05), 0 10px 28px rgba(45,89,180,.09);
+        --cw-font: "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+        --cw-serif: "Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+        background: radial-gradient(900px 420px at 100% -10%, rgba(77,107,254,.10) 0%, rgba(77,107,254,0) 62%), #F4F7FC;
+        color: #101C35;
+        scrollbar-color: #BFCDE6 transparent;
+      }
+      .cwb-board[data-cw-style="dsh"] ::selection, .cwb-vibe-page[data-cw-style="dsh"] ::selection { background: rgba(77,107,254,.16); color: #101C35; }
+      .cwb-board[data-cw-style="dsh"] ::-webkit-scrollbar-thumb, .cwb-vibe-page[data-cw-style="dsh"] ::-webkit-scrollbar-thumb { background: #BFCDE6; }
+      .cwb-board[data-cw-style="dsh"] .cwb-board-inner { max-width: 1060px; padding: 24px 28px 52px; }
+      .cwb-vibe-page[data-cw-style="dsh"] .cwb-vibe-inner { max-width: 1030px; padding: 24px 28px 56px; }
+      .cwb-board[data-cw-style="dsh"] .cwb-board-head { border-bottom-color: #DDE7F6; padding-bottom: 15px; }
+      .cwb-board[data-cw-style="dsh"] .cwb-board-title { font-family: var(--cw-font); font-weight: 720; letter-spacing: -.025em; }
+      .cwb-board[data-cw-style="dsh"] .cwb-board-sub { color: #5F7190; font-size: 13px; }
+      .cwb-board[data-cw-style="dsh"] .cwb-card,
+      .cwb-vibe-page[data-cw-style="dsh"] .cwb-card {
+        border-color: #DDE7F6; border-radius: 14px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(32,64,130,.04);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-card-title, .cwb-vibe-page[data-cw-style="dsh"] .cwb-card-title { font-weight: 680; letter-spacing: -.01em; }
+      .cwb-board[data-cw-style="dsh"] .cwb-btn {
+        border-color: #C6D6EF; border-radius: 10px; background: #FFFFFF; color: #101C35; box-shadow: none;
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-btn:hover { background: #F1F5FD; border-color: #AFC3E6; }
+      .cwb-board[data-cw-style="dsh"] .cwb-btn.primary,
+      .cwb-board[data-cw-style="dsh"] .cwb-btn-immersive {
+        border-color: #4D6BFE; background: linear-gradient(180deg, #5B78FF, #4562F2); color: #FFFFFF;
+        box-shadow: 0 4px 12px rgba(77,107,254,.22);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-btn.primary:hover,
+      .cwb-board[data-cw-style="dsh"] .cwb-btn-immersive:hover { background: linear-gradient(180deg, #526FF7, #3E5AE8); }
+      .cwb-board[data-cw-style="dsh"] .cwb-mini,
+      .cwb-vibe-page[data-cw-style="dsh"] .cwb-mini { border-color: #C6D6EF; background: #FFFFFF; color: #2C3E5C; box-shadow: none; }
+      .cwb-board[data-cw-style="dsh"] .cwb-mini:hover,
+      .cwb-vibe-page[data-cw-style="dsh"] .cwb-mini:hover { background: #F1F5FD; border-color: #AFC3E6; color: #101C35; }
+      .cwb-board[data-cw-style="dsh"] .cwb-mini.primary { border-color: #C7D4FF; background: #EBF0FF; color: #2F4FD8; }
+      .cwb-board[data-cw-style="dsh"] .cwb-chip,
+      .cwb-vibe-page[data-cw-style="dsh"] .cwb-chip { border-color: #DDE7F6; background: #F7FAFF; color: #5F7190; }
+      .cwb-board[data-cw-style="dsh"] .cwb-chip:hover,
+      .cwb-vibe-page[data-cw-style="dsh"] .cwb-chip:hover { background: #EBF0FF; color: #2F4FD8; border-color: #C7D4FF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-chip.active,
+      .cwb-vibe-page[data-cw-style="dsh"] .cwb-chip.active { border-color: #4D6BFE; background: #4D6BFE; color: #FFFFFF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-tag,
+      .cwb-vibe-page[data-cw-style="dsh"] .cwb-tag { border-color: #DDE7F6; background: #F1F5FD; color: #506484; }
+      .cwb-board[data-cw-style="dsh"] .cwb-tag.blue { border-color: #C7D4FF; background: #EBF0FF; color: #2F4FD8; }
+      .cwb-board[data-cw-style="dsh"] .cwb-style-switch,
+      .cwb-vibe-page[data-cw-style="dsh"] .cwb-style-switch { border-color: #C7D4FF; background: #E7EEFF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-style-switch button.is-on,
+      .cwb-vibe-page[data-cw-style="dsh"] .cwb-style-switch button.is-on { background: #FFFFFF; color: #2F4FD8; box-shadow: 0 1px 3px rgba(47,79,216,.18); }
+      .cwb-board[data-cw-style="dsh"] .cwb-style-switch button:focus-visible,
+      .cwb-vibe-page[data-cw-style="dsh"] .cwb-style-switch button:focus-visible { outline-color: rgba(77,107,254,.65); }
+      .cwb-board[data-cw-style="dsh"] .cwb-row,
+      .cwb-board[data-cw-style="dsh"] .cwb-subject,
+      .cwb-board[data-cw-style="dsh"] .cwb-plan,
+      .cwb-board[data-cw-style="dsh"] .cwb-note,
+      .cwb-board[data-cw-style="dsh"] .cwb-note-button,
+      .cwb-board[data-cw-style="dsh"] .cwb-resource-doc-row,
+      .cwb-board[data-cw-style="dsh"] .cwb-rl-doc-row,
+      .cwb-board[data-cw-style="dsh"] .cwb-explain-list { border-color: #E4ECF8; }
+      .cwb-board[data-cw-style="dsh"] .cwb-empty,
+      .cwb-vibe-page[data-cw-style="dsh"] .cwb-empty { border-color: #C6D6EF; border-radius: 12px; background: #F7FAFF; color: #5F7190; }
+      .cwb-board[data-cw-style="dsh"] .cwb-tag.green { border-color: #BDE6DC; background: #E6F7F2; color: #157A69; }
+      .cwb-board[data-cw-style="dsh"] .cwb-tag.amber { border-color: #F3D9B8; background: #FFF5E4; color: #9A4A0B; }
+      .cwb-board[data-cw-style="dsh"] .cwb-tag.red { border-color: #F5C7C2; background: #FEF0F0; color: #B42318; }
+      .cwb-board[data-cw-style="dsh"] .cwb-tag.purple,
+      .cwb-board[data-cw-style="dsh"] .cwb-tag.violet { border-color: #D9D6FF; background: #F0EFFF; color: #4F46B8; }
+      .cwb-board[data-cw-style="dsh"] .cwb-btn:focus-visible,
+      .cwb-board[data-cw-style="dsh"] .cwb-mini:focus-visible,
+      .cwb-board[data-cw-style="dsh"] .cwb-chip:focus-visible { outline-color: rgba(77,107,254,.6); }
+      
+      /* DSH 工作台专属 */
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-top { background: rgba(250,252,255,.92); border-bottom-color: #DDE7F6; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-brand-mark { background: linear-gradient(135deg, #5B7CFF, #3F5EF0); box-shadow: 0 4px 12px rgba(77,107,254,.28); }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-brand-label { font-weight: 720; letter-spacing: .01em; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-tab.is-active { background: #E9EFFF; border-color: #C7D4FF; color: #2F4FD8; box-shadow: 0 1px 3px rgba(47,79,216,.10); }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-branch {
+        border-color: #DDE7F6; border-radius: 14px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(32,64,130,.04);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-branch:hover,
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-branch:focus-visible { border-color: #AFC3E6; box-shadow: 0 8px 24px rgba(45,89,180,.10); }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-branch.is-feature {
+        border-color: #C7D4FF; border-radius: 18px;
+        background: radial-gradient(520px 210px at 100% 0%, #E9EFFF 0%, rgba(233,239,255,0) 70%), #FFFFFF;
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-branch.is-feature::after {
+        border-color: #C7D4FF; opacity: .7; box-shadow: 0 0 0 28px rgba(77,107,254,.05), 0 0 0 56px rgba(77,107,254,.03);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-feature-icon { background: linear-gradient(135deg, #5B7CFF, #3F5EF0); box-shadow: 0 7px 18px rgba(77,107,254,.25); }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-feature-open {
+        background: linear-gradient(180deg, #5B78FF, #4562F2); border-color: #4D6BFE; box-shadow: 0 4px 12px rgba(77,107,254,.22);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-resume {
+        border-color: #C7D4FF; color: #2F4FD8; box-shadow: 0 2px 8px rgba(77,107,254,.10);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-resume:hover { background: #E9EFFF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-solo-entry { border-color: #C7D4FF; background: #EBF0FF; color: #2F4FD8; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-solo-entry:hover { background: #E0E8FF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-branch.is-daily .cwb-wb-branch-icon { background: #EAF3FF; border-color: #C9DDF8; color: #2563B8; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-branch.is-resources .cwb-wb-branch-icon { background: #E6F8F3; border-color: #BDE6DC; color: #157A69; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-branch.is-videos .cwb-wb-branch-icon { background: #EEF0FF; border-color: #D3D8FF; color: #4A52C8; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-branch.is-vibe .cwb-wb-branch-icon { background: #E8F7FB; border-color: #C2E4EF; color: #16718C; }
+      .cwb-board[data-cw-style="dsh"] .cwb-chatdock {
+        background: linear-gradient(180deg, rgba(255,255,255,.99), rgba(246,249,255,.99));
+        border-top-color: #C7D4FF; box-shadow: 0 -8px 26px rgba(45,89,180,.10);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-chatdock-send {
+        background: linear-gradient(180deg, #5B78FF, #4562F2); border-color: #4D6BFE; box-shadow: 0 3px 10px rgba(77,107,254,.25);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-chatdock-input { border-color: #C6D6EF; background: #FBFDFF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-chatdock-session { border-color: #D3DFF7; background: #F4F8FF; color: #40557A; }
+      .cwb-board[data-cw-style="dsh"] .cwb-chatdock-chip:hover { border-color: #C7D4FF; background: #EBF0FF; color: #2F4FD8; }
+      
+      /* DSH 看板：把暖色遗留面统一收进蓝白体系 */
+      .cwb-board[data-cw-style="dsh"] .cwb-hero {
+        border-color: #C7D4FF;
+        background: radial-gradient(600px 220px at 100% 0%, #E9EFFF 0%, rgba(233,239,255,0) 72%), linear-gradient(135deg, #FFFFFF 0%, #F7FAFF 100%);
+        box-shadow: 0 2px 4px rgba(32,64,130,.04), 0 10px 28px rgba(45,89,180,.08);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-hero-exam { border-left-color: #DDE7F6; }
+      .cwb-board[data-cw-style="dsh"] .cwb-hero-exam b { color: #4D6BFE; }
+      .cwb-board[data-cw-style="dsh"] .cwb-kpi { border-color: #DDE7F6; box-shadow: 0 1px 2px rgba(32,64,130,.04); }
+      .cwb-board[data-cw-style="dsh"] .cwb-modebar { border-color: #DDE7F6; background: #FFFFFF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-mode-seg { border-color: #C7D4FF; background: #EBF0FF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-mode-seg button:hover { background: rgba(255,255,255,.72); color: #101C35; }
+      .cwb-board[data-cw-style="dsh"] .cwb-mode-seg button.is-on { background: #FFFFFF; color: #2F4FD8; box-shadow: 0 1px 3px rgba(47,79,216,.16); }
+      .cwb-board[data-cw-style="dsh"] .cwb-quicknav {
+        background: linear-gradient(180deg, rgba(244,247,252,.98) 0%, rgba(244,247,252,.92) 76%, rgba(244,247,252,0) 100%);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-quicknav-chip:hover { background: #E7EEFF; color: #2F4FD8; }
+      .cwb-board[data-cw-style="dsh"] .cwb-quicknav-chip.is-active {
+        background: #4D6BFE; border-color: #4D6BFE; color: #FFFFFF; box-shadow: 0 2px 8px rgba(77,107,254,.25);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-quicknav-progress { background: #DDE7F6; }
+      .cwb-board[data-cw-style="dsh"] .cwb-quicknav-progress i { background: linear-gradient(90deg, #4D6BFE, #38BDF8); }
+      .cwb-board[data-cw-style="dsh"] .cwb-bar { background: #E7EEFF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-bar.green > i { background: #1E9E7A; }
+      .cwb-board[data-cw-style="dsh"] .cwb-bar.amber > i { background: #D99A2B; }
+      .cwb-board[data-cw-style="dsh"] .cwb-bar.red > i { background: #D9534F; }
+      .cwb-board[data-cw-style="dsh"] .cwb-bar.paused > i { background: #B9C8E2; }
+      .cwb-board[data-cw-style="dsh"] .cwb-heat-cell,
+      .cwb-board[data-cw-style="dsh"] .cwb-heat-legend i { background: #E7EEFF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-heat-cell.lv1,
+      .cwb-board[data-cw-style="dsh"] .cwb-heat-legend i.lv1 { background: #C7D8FF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-heat-cell.lv2,
+      .cwb-board[data-cw-style="dsh"] .cwb-heat-legend i.lv2 { background: #93AEFF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-heat-cell.lv3,
+      .cwb-board[data-cw-style="dsh"] .cwb-heat-legend i.lv3 { background: #4D6BFE; }
+      .cwb-board[data-cw-style="dsh"] .cwb-subject { border-bottom-color: #E7EEF9; }
+      .cwb-board[data-cw-style="dsh"] .cwb-plan { border-bottom-color: #E7EEF9; }
+      .cwb-board[data-cw-style="dsh"] .cwb-plan.is-on { border-color: #C7D4FF; background: #F4F8FF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-plan-cap { border-color: #DDE7F6; background: #F7FAFF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-plan-cap-bar { background: #E7EEFF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-plan-cap-bar i { background: linear-gradient(90deg, #4D6BFE, #38BDF8); }
+      .cwb-board[data-cw-style="dsh"] .cwb-plan-switch { border-color: #C6D6EF; background: #C6D6EF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-plan-switch[aria-checked="true"] { background: #4D6BFE; border-color: #4D6BFE; }
+      .cwb-board[data-cw-style="dsh"] .cwb-plan-empty { border-color: #C7D4FF; background: #F1F5FD; color: #40557A; }
+      .cwb-board[data-cw-style="dsh"] .cwb-tutor {
+        border-color: #DDE7F6; background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%);
+        box-shadow: 0 1px 2px rgba(32,64,130,.04), 0 12px 32px rgba(45,89,180,.07);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-tutor-eyebrow { color: #2F4FD8; }
+      .cwb-board[data-cw-style="dsh"] .cwb-tutor-input { background: #F4F8FF; border-color: #D3DFF7; }
+      .cwb-board[data-cw-style="dsh"] .cwb-tutor-actions .cwb-btn { border-color: #C6D6EF; background: #FFFFFF; color: #2C3E5C; }
+      .cwb-board[data-cw-style="dsh"] .cwb-tutor-actions .cwb-btn:hover { background: #F1F5FD; border-color: #AFC3E6; color: #101C35; }
+      .cwb-board[data-cw-style="dsh"] .cwb-tutor-actions .cwb-btn.primary {
+        background: linear-gradient(180deg, #5B78FF, #4562F2); border-color: #4D6BFE; color: #FFFFFF;
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-tutor-weak { border-top-color: #E7EEF9; }
+      .cwb-board[data-cw-style="dsh"] .cwb-weak-row { border-bottom-color: #EDF2FB; }
+      .cwb-board[data-cw-style="dsh"] .cwb-explain-last { border-color: #BDE6DC; background: #E6F7F2; }
+      .cwb-board[data-cw-style="dsh"] .cwb-explain-list { border-top-color: #E7EEF9; }
+      .cwb-board[data-cw-style="dsh"] .cwb-explain-item { border-bottom-color: #EDF2FB; }
+      
+      /* 响应式：窄容器下压缩对话框与顶栏风格切换 */
+      @container (max-width: 720px) {
+        .cwb-wb-style-btn { padding: 4px 6px; font-size: 10px; }
+        .cwb-chatdock-session { max-width: 150px; }
+      }
+      @container (max-width: 580px) {
+        .cwb-chatdock-status { display: none; }
+        .cwb-chatdock-session { max-width: 126px; }
+        .cwb-chatdock-bar { padding: 5px 9px; gap: 5px; }
+        .cwb-chatdock-body { padding: 0 9px 8px; }
+        .cwb-chatdock-input { padding: 8px 9px; font-size: 11.5px; }
+        .cwb-chatdock-send { padding: 0 12px; height: 34px; }
+        .cwb-wb-style-btn { padding: 4px 5px; font-size: 9.5px; }
+      }
+      @media (max-width: 640px) {
+        .cwb-wb-style-btn { padding: 4px 6px; font-size: 10px; }
+        .cwb-chatdock-status { display: none; }
+        .cwb-chatdock-session { max-width: 126px; }
+        .cwb-chatdock-bar { padding: 5px 9px; gap: 5px; }
+        .cwb-chatdock-body { padding: 0 9px 8px; }
+        .cwb-chatdock-send { padding: 0 12px; height: 34px; }
+      }
+      
     `;
 
     function useSnapshot(form) {
@@ -3327,7 +6860,7 @@ window.__ModuleLoader__.load({
       );
     }
 
-    /* ── 学习看板：DSH 右侧栏「学习」标签页 ─────────────────────── */
+    /* ── 学习看板：DSH 右侧栏「学习工作台」标签页 ─────────────────────── */
 
     const h = react.createElement;
     const DASH_URL = "api/control-workbench/status";
@@ -3336,7 +6869,8 @@ window.__ModuleLoader__.load({
     const PLAN_URL = "api/control-workbench/plans";
     const LEDGER_URL = "api/control-workbench/ledger";
     const WRONG_BOOK_SAVE_URL = "api/control-workbench/wrong-book";
-    const NOTES_URL = "api/control-workbench/notes";    const NOTE_CONTENT_URL = "api/control-workbench/note-content";
+    const NOTES_URL = "api/control-workbench/notes";
+    const NOTE_CONTENT_URL = "api/control-workbench/note-content";
     const IMPORT_URL = "api/control-workbench/import";
     const ASSET_URL = "api/control-workbench/asset";
     const RESOURCES_URL = "api/control-workbench/resources";
@@ -3375,6 +6909,12 @@ window.__ModuleLoader__.load({
       return h > 0 ? `${h}:${p(m)}:${p(s)}` : `${m}:${p(s)}`;
     }
 
+    function videoStampSeconds(text) {
+      const parts = String(text || "").replace(/[\[\]]/g, "").split(":").map((part) => Number(part));
+      if (!parts.length || parts.some((part) => !Number.isFinite(part) || part < 0)) return 0;
+      return parts.reduce((total, part) => total * 60 + part, 0);
+    }
+
     function videoPercent(video) {
       const history = video && video.history ? video.history : null;
       if (!history) return 0;
@@ -3388,7 +6928,16 @@ window.__ModuleLoader__.load({
       loop: "dsh-control-workbench.video.loop",
       next: "dsh-control-workbench.video.next",
       background: "dsh-control-workbench.video.background",
+      fav: "dsh-control-workbench.video.favorites.v1",
     };
+    function readVideoFavorites() {
+      try {
+        const raw = JSON.parse(window.localStorage.getItem(VIDEO_PREFS.fav) || "[]");
+        return Array.isArray(raw) ? raw.filter((id) => typeof id === "string" && id) : [];
+      } catch {
+        return [];
+      }
+    }
 
     function readVideoPref(key, fallback) {
       try {
@@ -3870,6 +7419,455 @@ window.__ModuleLoader__.load({
       );
     }
 
+    // ── v0.26.0：阅读排版偏好（字号 / 密度 / 阅读字体）与本机工具 ──
+    const TYPE_PREF_KEY = "dsh-control-workbench.type-prefs.v1";
+    const TYPE_PREF_EVENT = "cwb:type-prefs";
+    const TYPE_FONT_OPTIONS = [["sm", "小"], ["md", "标准"], ["lg", "大"]];
+    const TYPE_SPACE_OPTIONS = [["tight", "紧凑"], ["normal", "标准"], ["loose", "宽松"]];
+    const TYPE_READ_OPTIONS = [["sans", "无衬线"], ["serif", "衬线"]];
+    const TYPE_STYLE_OPTIONS = [["claude", "Claude"], ["chatgpt", "ChatGPT"], ["dsh", "DSH"]];
+
+    function normalizeTypePrefs(value) {
+      const source = value && typeof value === "object" ? value : {};
+      const fontSize = TYPE_FONT_OPTIONS.some(([id]) => id === source.fontSize) ? source.fontSize : "md";
+      const density = TYPE_SPACE_OPTIONS.some(([id]) => id === source.density) ? source.density : "normal";
+      const reading = TYPE_READ_OPTIONS.some(([id]) => id === source.reading) ? source.reading : "sans";
+      const style = TYPE_STYLE_OPTIONS.some(([id]) => id === source.style) ? source.style : "claude";
+      return { fontSize, density, reading, style };
+    }
+
+    function readTypePrefs() {
+      try {
+        const raw = window.localStorage.getItem(TYPE_PREF_KEY);
+        if (!raw) return normalizeTypePrefs(null);
+        return normalizeTypePrefs(JSON.parse(raw));
+      } catch {
+        return normalizeTypePrefs(null);
+      }
+    }
+
+    function useTypePrefs() {
+      const [prefs, setPrefs] = react.useState(readTypePrefs);
+      react.useEffect(() => {
+        const sync = (event) => {
+          const detail = event && event.type === TYPE_PREF_EVENT && event.detail ? event.detail : null;
+          setPrefs(detail ? normalizeTypePrefs(detail) : readTypePrefs());
+        };
+        window.addEventListener(TYPE_PREF_EVENT, sync);
+        window.addEventListener("storage", sync);
+        return () => {
+          window.removeEventListener(TYPE_PREF_EVENT, sync);
+          window.removeEventListener("storage", sync);
+        };
+      }, []);
+      const update = react.useCallback((patch) => {
+        const next = normalizeTypePrefs({ ...readTypePrefs(), ...(patch || {}) });
+        try { window.localStorage.setItem(TYPE_PREF_KEY, JSON.stringify(next)); } catch { /* 无 localStorage 时只在本次会话生效 */ }
+        setPrefs(next);
+        try { window.dispatchEvent(new window.CustomEvent(TYPE_PREF_EVENT, { detail: next })); } catch { /* 忽略事件派发失败 */ }
+      }, []);
+      return [prefs, update];
+    }
+
+    function typeRootAttrs(prefs) {
+      return {
+        "data-cw-font": prefs.fontSize,
+        "data-cw-space": prefs.density,
+        "data-cw-read": prefs.reading,
+        "data-cw-style": prefs.style || "claude",
+      };
+    }
+
+    async function copyTextToClipboard(text) {
+      const value = String(text || "");
+      if (!value) return false;
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          await navigator.clipboard.writeText(value);
+          return true;
+        }
+      } catch {
+        /* 退回到 execCommand */
+      }
+      try {
+        const area = document.createElement("textarea");
+        area.value = value;
+        area.setAttribute("readonly", "readonly");
+        area.style.position = "fixed";
+        area.style.left = "-9999px";
+        area.style.top = "0";
+        document.body.appendChild(area);
+        area.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(area);
+        return Boolean(ok);
+      } catch {
+        return false;
+      }
+    }
+
+    function TypeMenu() {
+      const [prefs, updatePrefs] = useTypePrefs();
+      const [open, setOpen] = react.useState(false);
+      const boxRef = react.useRef(null);
+      react.useEffect(() => {
+        if (!open) return undefined;
+        const onDown = (event) => {
+          if (boxRef.current && typeof boxRef.current.contains === "function" && !boxRef.current.contains(event.target)) setOpen(false);
+        };
+        const onKey = (event) => { if (event.key === "Escape") setOpen(false); };
+        document.addEventListener("mousedown", onDown);
+        window.addEventListener("keydown", onKey);
+        return () => {
+          document.removeEventListener("mousedown", onDown);
+          window.removeEventListener("keydown", onKey);
+        };
+      }, [open]);
+      const row = (label, options, key) => h("div", { className: "cwb-typemenu-row", key },
+        h("span", { className: "cwb-typemenu-label" }, label),
+        h("div", { className: "cwb-typemenu-seg", role: "group", "aria-label": label },
+          options.map(([id, text]) => h("button", {
+            key: id, type: "button", className: prefs[key] === id ? "is-on" : "",
+            "aria-pressed": prefs[key] === id ? "true" : "false",
+            onClick: () => updatePrefs({ [key]: id }),
+          }, text)),
+        ),
+      );
+      return h("div", { className: "cwb-headprefs", ref: boxRef },
+        h("div", { className: "cwb-style-switch", role: "group", "aria-label": "界面风格" },
+          TYPE_STYLE_OPTIONS.map(([id, text]) => h("button", {
+            key: id, type: "button",
+            className: prefs.style === id ? "is-on" : "",
+            "aria-pressed": prefs.style === id ? "true" : "false",
+            title: id === "claude"
+              ? "Claude 风格：暖纸底色、陶土强调、衬线标题"
+              : id === "chatgpt"
+                ? "ChatGPT 风格：纯白极简、黑白灰、无衬线标题"
+                : "DSH 风格：深海蓝白、科技蓝强调、清透层次与轻量蓝调",
+            onClick: () => updatePrefs({ style: id }),
+          }, text)),
+        ),
+        h("div", { className: "cwb-typemenu" },
+          h("button", {
+            type: "button", className: "cwb-mini cwb-typemenu-btn",
+            "aria-haspopup": "dialog", "aria-expanded": open ? "true" : "false",
+            title: "调整阅读字号、界面密度与阅读字体（只保存在本机）",
+            onClick: () => setOpen((value) => !value),
+          }, "Aa 排版"),
+          open ? h("div", { className: "cwb-typemenu-pop", role: "dialog", "aria-label": "阅读排版设置" },
+            row("阅读字号", TYPE_FONT_OPTIONS, "fontSize"),
+            row("界面密度", TYPE_SPACE_OPTIONS, "density"),
+            row("阅读字体", TYPE_READ_OPTIONS, "reading"),
+            h("div", { className: "cwb-typemenu-hint" }, "界面风格与排版偏好只保存在本机浏览器，不写台账；阅读字号作用于笔记、讲义与复述正文。"),
+          ) : null,
+        ),
+      );
+    }
+
+    function readingStats(text) {
+      const value = String(text || "");
+      const chars = value.replace(/\s+/g, "").length;
+      return { chars, minutes: chars ? Math.max(1, Math.round(chars / 380)) : 0 };
+    }
+
+    function ReadingTools(props) {
+      const [prefs, updatePrefs] = useTypePrefs();
+      const [copied, setCopied] = react.useState(null);
+      const text = String(props && props.text ? props.text : "");
+      const stats = readingStats(text);
+      const fontIndex = TYPE_FONT_OPTIONS.findIndex(([id]) => id === prefs.fontSize);
+      const fontLabel = (TYPE_FONT_OPTIONS[fontIndex] || TYPE_FONT_OPTIONS[1])[1];
+      const stepFont = (delta) => {
+        const nextIndex = Math.max(0, Math.min(TYPE_FONT_OPTIONS.length - 1, fontIndex + delta));
+        if (nextIndex !== fontIndex) updatePrefs({ fontSize: TYPE_FONT_OPTIONS[nextIndex][0] });
+      };
+      const copy = async () => {
+        const ok = await copyTextToClipboard(text);
+        setCopied(ok ? "ok" : "fail");
+        window.setTimeout(() => setCopied(null), 1600);
+      };
+      return h("div", { className: "cwb-readtools", role: "toolbar", "aria-label": "阅读工具" },
+        h("span", { className: "cwb-readtools-stat" },
+          stats.chars ? `${stats.chars} 字 · 约 ${stats.minutes} 分钟` : "暂无正文"),
+        h("div", { className: "cwb-readtools-group", role: "group", "aria-label": "阅读字号" },
+          h("button", {
+            type: "button", className: "cwb-mini", title: "减小阅读字号",
+            disabled: fontIndex <= 0, onClick: () => stepFont(-1),
+          }, "A−"),
+          h("span", { className: "cwb-readtools-level" }, fontLabel),
+          h("button", {
+            type: "button", className: "cwb-mini", title: "增大阅读字号",
+            disabled: fontIndex >= TYPE_FONT_OPTIONS.length - 1, onClick: () => stepFont(1),
+          }, "A+"),
+        ),
+        h("button", {
+          type: "button", className: `cwb-mini${prefs.reading === "serif" ? " is-on" : ""}`,
+          title: "切换阅读字体：无衬线 / 衬线",
+          "aria-pressed": prefs.reading === "serif" ? "true" : "false",
+          onClick: () => updatePrefs({ reading: prefs.reading === "serif" ? "sans" : "serif" }),
+        }, prefs.reading === "serif" ? "衬线" : "无衬线"),
+        text ? h("button", {
+          type: "button", className: "cwb-mini", title: "复制当前正文 Markdown",
+          onClick: () => { void copy(); },
+        }, copied === "ok" ? "已复制" : copied === "fail" ? "复制失败" : "复制正文") : null,
+      );
+    }
+
+    function extractMarkdownOutline(source) {
+      const lines = String(source || "").replace(/\r\n/g, "\n").split("\n");
+      const items = [];
+      let inCode = false;
+      for (const raw of lines) {
+        const line = raw.replace(/\t/g, "    ");
+        if (/^```/.test(line.trim())) { inCode = !inCode; continue; }
+        if (inCode) continue;
+        const matched = line.match(/^(#{1,4})\s+(.*)$/);
+        if (!matched) continue;
+        const text = matched[2]
+          .replace(/`([^`]+)`/g, "$1")
+          .replace(/\*\*([^*]+)\*\*/g, "$1")
+          .replace(/\*([^*]+)\*/g, "$1")
+          .replace(/~~([^~]+)~~/g, "$1")
+          .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+          .trim();
+        if (text) items.push({ level: matched[1].length, text });
+        if (items.length >= 40) break;
+      }
+      return items;
+    }
+
+    function CommandPalette(props) {
+      const open = Boolean(props && props.open);
+      const commands = Array.isArray(props && props.commands) ? props.commands : [];
+      const [query, setQuery] = react.useState("");
+      const [index, setIndex] = react.useState(0);
+      const inputRef = react.useRef(null);
+      react.useEffect(() => {
+        if (!open) return undefined;
+        setQuery("");
+        setIndex(0);
+        const timer = window.setTimeout(() => {
+          if (inputRef.current && typeof inputRef.current.focus === "function") inputRef.current.focus();
+        }, 30);
+        return () => window.clearTimeout(timer);
+      }, [open]);
+      react.useEffect(() => {
+        if (!open) return undefined;
+        const onKey = (event) => {
+          if (event.key !== "Escape") return;
+          event.preventDefault();
+          if (props && typeof props.onClose === "function") props.onClose();
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+      }, [open, props && props.onClose]);
+      if (!open) return null;
+      const needle = query.trim().toLowerCase();
+      const items = commands.filter((cmd) => {
+        if (!needle) return true;
+        const haystack = [cmd.label, cmd.hint, cmd.group, cmd.keywords].filter(Boolean).join(" ").toLowerCase();
+        return haystack.includes(needle);
+      });
+      const activeIndex = items.length ? Math.min(index, items.length - 1) : -1;
+      const close = () => { if (props && typeof props.onClose === "function") props.onClose(); };
+      const run = (cmd) => {
+        if (!cmd) return;
+        close();
+        if (typeof cmd.run === "function") {
+          try { cmd.run(); } catch { /* 命令失败不影响面板关闭 */ }
+        }
+      };
+      const onInputKey = (event) => {
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          setIndex((value) => (items.length ? (Math.min(value, items.length - 1) + 1) % items.length : 0));
+        } else if (event.key === "ArrowUp") {
+          event.preventDefault();
+          setIndex((value) => (items.length ? (Math.min(value, items.length - 1) + items.length - 1) % items.length : 0));
+        } else if (event.key === "Enter") {
+          event.preventDefault();
+          if (activeIndex >= 0) run(items[activeIndex]);
+        }
+      };
+      let lastGroup = "";
+      const listNodes = [];
+      items.forEach((cmd, i) => {
+        if (cmd.group && cmd.group !== lastGroup) {
+          lastGroup = cmd.group;
+          listNodes.push(h("div", { key: `g-${cmd.group}`, className: "cwb-cmdk-group" }, cmd.group));
+        }
+        listNodes.push(h("button", {
+          key: cmd.id || `cmd-${i}`, type: "button",
+          className: `cwb-cmdk-item${i === activeIndex ? " is-on" : ""}`,
+          onMouseEnter: () => setIndex(i),
+          onClick: () => run(cmd),
+        },
+          h("span", { className: "label" }, cmd.label || ""),
+          cmd.hint ? h("span", { className: "hint" }, cmd.hint) : null,
+          cmd.key ? h("span", { className: "key" }, cmd.key) : null,
+        ));
+      });
+      return h("div", { className: "cwb-cmdk-mask", onClick: close },
+        h("div", {
+          className: "cwb-cmdk", role: "dialog", "aria-modal": "true", "aria-label": "快捷命令",
+          onClick: (event) => event.stopPropagation(),
+        },
+          h("div", { className: "cwb-cmdk-input" },
+            h("span", { className: "cwb-cmdk-icon", "aria-hidden": "true" }, "⌕"),
+            h("input", {
+              ref: inputRef, value: query, onChange: (event) => { setQuery(event.target.value); setIndex(0); },
+              onKeyDown: onInputKey, placeholder: "搜索页面区块或动作…",
+              "aria-label": "搜索页面区块或动作", autoComplete: "off", spellCheck: false,
+            }),
+            h("kbd", null, "Esc"),
+          ),
+          h("div", { className: "cwb-cmdk-list", role: "listbox", "aria-label": "命令列表" },
+            items.length ? listNodes : h("div", { className: "cwb-cmdk-empty" }, "没有匹配的区块或动作。"),
+          ),
+          h("div", { className: "cwb-cmdk-foot" },
+            h("span", null, "↑↓ 选择"), h("span", null, "Enter 执行"), h("span", null, "Esc 关闭"),
+          ),
+        ),
+      );
+    }
+
+    const SHORTCUT_GROUPS = [
+      {
+        id: "dashboard", title: "学习看板",
+        rows: [
+          ["Alt + 1–5", "切换到对应工作台分支"],
+          ["Alt + 0", "回到工作台总览"],
+          ["Ctrl / ⌘ + K", "打开快捷命令面板"],
+          ["?", "打开这张快捷键速查表"],
+          ["↑ / ↓", "在快捷命令中上下选择"],
+          ["Enter", "执行快捷命令"],
+          ["Esc", "关闭弹层 / 退出预览"],
+        ],
+      },
+      {
+        id: "daily", title: "每日学习",
+        rows: [
+          ["← / →", "前一天 / 后一天"],
+          ["PgUp / PgDn", "上一月 / 下一月"],
+          ["Home", "回到今天"],
+        ],
+      },
+      {
+        id: "resources", title: "学习资源",
+        rows: [
+          ["/", "聚焦搜索框"],
+          ["← / →", "预览中切换上一张 / 下一张导图"],
+          ["F", "预览沉浸看图"],
+          ["+ / − / 0", "放大 / 缩小 / 重置缩放"],
+          ["S / M", "预览中收藏 / 标记已掌握"],
+          ["Esc", "清空搜索 / 返回知识地图"],
+        ],
+      },
+      {
+        id: "video", title: "网课",
+        rows: [
+          ["/", "聚焦搜索框"],
+          ["空格", "播放 / 暂停"],
+          ["← / →", "快退 / 快进 5 秒"],
+          ["[ / ]", "降低 / 提高播放倍速"],
+          ["F", "播放器全屏"],
+          ["M", "静音 / 取消静音"],
+          ["Esc", "清空搜索 / 关闭播放器"],
+        ],
+      },
+      {
+        id: "vibe", title: "Vibe 学习",
+        rows: [
+          ["/", "聚焦课程筛选框"],
+          ["Esc", "清空筛选 / 取消聚焦"],
+          ["← / →", "上一步 / 下一步"],
+          ["1 – 9", "直接跳到第 N 步"],
+        ],
+      },
+      {
+        id: "immersive", title: "沉浸学习",
+        rows: [
+          ["空格", "开始 / 暂停专注计时"],
+          ["← / →", "切换上一套 / 下一套主题"],
+          ["T", "开关主题自动轮换"],
+          ["Esc", "退出沉浸学习"],
+        ],
+      },
+    ];
+
+    function ShortcutSheet(props) {
+      const open = Boolean(props && props.open);
+      const closeRef = react.useRef(null);
+      react.useEffect(() => {
+        if (!open) return undefined;
+        const onKey = (event) => {
+          if (event.key !== "Escape") return;
+          event.preventDefault();
+          if (props && typeof props.onClose === "function") props.onClose();
+        };
+        window.addEventListener("keydown", onKey);
+        const timer = window.setTimeout(() => {
+          if (closeRef.current && typeof closeRef.current.focus === "function") closeRef.current.focus();
+        }, 30);
+        return () => {
+          window.removeEventListener("keydown", onKey);
+          window.clearTimeout(timer);
+        };
+      }, [open, props && props.onClose]);
+      if (!open) return null;
+      const close = () => { if (props && typeof props.onClose === "function") props.onClose(); };
+      return h("div", { className: "cwb-sc-mask", onClick: close },
+        h("div", {
+          className: "cwb-sc", role: "dialog", "aria-modal": "true", "aria-label": "快捷键速查",
+          onClick: (event) => event.stopPropagation(),
+        },
+          h("div", { className: "cwb-sc-head" },
+            h("div", null,
+              h("b", null, "快捷键速查"),
+              h("span", null, "按 ? 可随时打开；各面板只在对应标签页生效"),
+            ),
+            h("button", { ref: closeRef, type: "button", className: "cwb-sc-close", onClick: close, "aria-label": "关闭快捷键速查" }, "×"),
+          ),
+          h("div", { className: "cwb-sc-grid" },
+            SHORTCUT_GROUPS.map((group) => h("section", { key: group.id, className: "cwb-sc-group" },
+              h("h4", null, group.title),
+              group.rows.map(([keys, desc]) => h("div", { key: `${group.id}-${keys}-${desc}`, className: "cwb-sc-row" },
+                h("span", null, desc),
+                h("kbd", null, keys),
+              )),
+            )),
+          ),
+          h("div", { className: "cwb-sc-foot" }, "输入框聚焦时快捷键暂停生效；Esc 可先退出输入或关闭弹层"),
+        ),
+      );
+    }
+
+    function buildDailyBrief(data, weakPoints) {
+      const d = data && typeof data === "object" ? data : {};
+      const ck = d.checkin || {};
+      const rv = d.review || {};
+      const wr = d.wrong || {};
+      const ph = d.phase || {};
+      const ex = d.exam || {};
+      const lines = [`【学习简报】${d.date || ""}${d.weekday ? ` 周${d.weekday}` : ""}`];
+      if (ph && ph.id) {
+        lines.push(`阶段：${ph.id} ${ph.name || ""} · 第 ${ph.day || 0}/${ph.total || 0} 天（${ph.pct || 0}%）${ex.days != null ? ` · 距考试 ${ex.days} 天` : ""}`);
+      }
+      lines.push(`打卡：连续 ${ck.streak || 0} 天（最长 ${ck.best || 0} 天）· 今日 ${ck.today_minutes || 0}/${ck.goal || 60} 分钟`);
+      lines.push(`到期：复习 ${rv.due || 0} 项（冲刺 ${rv.due_sprint || 0} / 长期 ${rv.due_long || 0}）· 错题 ${wr.due || 0} 道（已过关 ${wr.passed || 0}/${wr.total || 0}）`);
+      const top = (Array.isArray(weakPoints) ? weakPoints : []).slice(0, 3);
+      if (top.length) {
+        lines.push("最该补的 3 章：");
+        top.forEach((item, index) => {
+          lines.push(`${index + 1}. ${item.chapter || item.name || "未命名"}（${item.status || "未知"}${item.errors ? ` · 错题 ${item.errors}` : ""}）`);
+        });
+      } else {
+        lines.push("最该补的 3 章：暂无薄弱点数据");
+      }
+      lines.push("（以上来自 05-工具 看板数据；没有记录的项目保持 0，未编造进度）");
+      return lines.join("\n");
+    }
+
     function NoteReader(props) {
       const note = props.note || {};
       const editable = Boolean(props.editable);
@@ -3879,7 +7877,9 @@ window.__ModuleLoader__.load({
       const [saving, setSaving] = react.useState(false);
       const [saveError, setSaveError] = react.useState(null);
       const [savedMessage, setSavedMessage] = react.useState(null);
+      const [activeHeading, setActiveHeading] = react.useState(0);
       const closeRef = react.useRef(null);
+      const bodyRef = react.useRef(null);
 
       react.useEffect(() => {
         let alive = true;
@@ -3888,6 +7888,7 @@ window.__ModuleLoader__.load({
         setDraft("");
         setSaveError(null);
         setSavedMessage(null);
+        setActiveHeading(0);
         (async () => {
           try {
             const url = new URL(`${NOTE_CONTENT_URL}?id=${encodeURIComponent(note.id || "")}`, document.baseURI).href;
@@ -3991,6 +7992,43 @@ window.__ModuleLoader__.load({
         }
       };
 
+      const jumpToHeading = (index) => {
+        setActiveHeading(index);
+        const body = bodyRef.current;
+        if (!body || typeof body.querySelectorAll !== "function") return;
+        const nodes = body.querySelectorAll(".cwb-md h1, .cwb-md h2, .cwb-md h3, .cwb-md h4");
+        const target = nodes[index];
+        if (target && typeof target.scrollIntoView === "function") {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      };
+      const outline = state.status === "ready" && !editing ? extractMarkdownOutline(state.content) : [];
+      const showOutline = outline.length >= 2;
+      react.useEffect(() => {
+        if (!showOutline) return undefined;
+        const body = bodyRef.current;
+        if (!body) return undefined;
+        let raf = 0;
+        const update = () => {
+          raf = 0;
+          const nodes = body.querySelectorAll(".cwb-md h1, .cwb-md h2, .cwb-md h3, .cwb-md h4");
+          if (!nodes.length) return;
+          const bodyTop = body.getBoundingClientRect().top;
+          let current = 0;
+          nodes.forEach((node, i) => {
+            if (node.getBoundingClientRect().top - bodyTop <= 76) current = i;
+          });
+          setActiveHeading(current);
+        };
+        const onScroll = () => { if (!raf) raf = window.requestAnimationFrame(update); };
+        body.addEventListener("scroll", onScroll, { passive: true });
+        update();
+        return () => {
+          body.removeEventListener("scroll", onScroll);
+          if (raf) window.cancelAnimationFrame(raf);
+        };
+      }, [showOutline, state.content]);
+
       return h("div", {
         className: "cwb-note-dialog-mask", role: "dialog", "aria-modal": "true",
         onClick: () => requestClose(),
@@ -4003,7 +8041,20 @@ window.__ModuleLoader__.load({
             ),
             h("button", { className: "cwb-mini", type: "button", onClick: () => requestClose() }, "关闭"),
           ),
-          h("div", { className: "cwb-note-dialog-body" },
+          state.status === "ready" && !editing ? h(ReadingTools, { text: state.content }) : null,
+          outline.length >= 2 ? h("nav", { className: "cwb-readtoc", "aria-label": "文内目录" },
+            h("span", { className: "cwb-readtoc-label" }, "目录"),
+            h("div", { className: "cwb-readtoc-list" },
+              outline.map((item, index) => h("button", {
+                key: `toc-${index}`, type: "button",
+                className: `cwb-readtoc-item is-l${item.level}${activeHeading === index ? " is-on" : ""}`,
+                title: item.text,
+                "aria-current": activeHeading === index ? "true" : undefined,
+                onClick: () => jumpToHeading(index),
+              }, item.text)),
+            ),
+          ) : null,
+          h("div", { className: "cwb-note-dialog-body", ref: bodyRef },
             state.status === "loading" ? h("div", { className: "cwb-empty" }, "正在读取正文…") : null,
             state.status === "error" ? h("div", null,
               h("div", { className: "cwb-warn" }, state.error || "正文读取失败"),
@@ -4084,7 +8135,7 @@ window.__ModuleLoader__.load({
                 h("option", { value: "sprint" }, "冲刺"),
               )
             : h("span", { className: "cwb-form-static" }, sprint ? "冲刺" : "长期")),
-          field("名称", textInput("name", "text", "例如 数学一")),
+          field("名称", textInput("name", "text", "例如 数学")),
           sprint ? null : field("每周目标（小时）", textInput("hours_week", "number", "4", "0.5")),
           sprint ? field("开始日期", textInput("from", "date")) : null,
           sprint ? field("结束日期", textInput("to", "date")) : null,
@@ -4104,7 +8155,7 @@ window.__ModuleLoader__.load({
       );
     }
 
-    const PLAN_KIND_LABELS = { exam: "主考试", kaoyan: "考研", cet6: "六级", certificate: "证书/语言", other: "其他" };
+    const PLAN_KIND_LABELS = { kaoyan: "考研", cet6: "六级", other: "其他" };
 
     function planKindLabel(kind) {
       return PLAN_KIND_LABELS[kind] || kind || "其他";
@@ -4154,10 +8205,8 @@ window.__ModuleLoader__.load({
             className: "cwb-input", value: draft.kind || "other",
             onChange: (event) => setField("kind", event.target.value),
           },
-            h("option", { value: "exam" }, "主考试"),
             h("option", { value: "kaoyan" }, "考研"),
             h("option", { value: "cet6" }, "六级"),
-            h("option", { value: "certificate" }, "证书/语言"),
             h("option", { value: "other" }, "其他"),
           )),
           field("每周申请（小时）", textInput("hours", "number", "4", "0.5", { min: 0.5 })),
@@ -4284,6 +8333,13 @@ window.__ModuleLoader__.load({
       const data = state.data || {};
       const plans = Array.isArray(data.plans) ? data.plans : [];
       const capacity = Number(data.settings?.weekly_capacity_hours || 0);
+      const reserve = Number(data.coursework_reserve_hours || 0);
+      const planCap = Number(data.settings?.plan_capacity_hours ?? Math.max(0, capacity - reserve));
+      const allocatedTotal = Number(data.allocated_total || 0);
+      const requestedTotal = plans
+        .filter((plan) => plan.state === "active")
+        .reduce((sum, plan) => sum + (Number(plan.weekly_hours) || 0), 0);
+      const capPct = planCap > 0 ? Math.min(100, Math.round((allocatedTotal / planCap) * 100)) : 0;
       const scheduled = Number(data.scheduled_count || 0);
       const activeCount = Number(data.active_count || 0);
       const autoPlan = data.auto_plan !== false;
@@ -4305,7 +8361,7 @@ window.__ModuleLoader__.load({
           ),
           h("div", { className: "cwb-plan-meta" },
             h("span", null, `${planWindowText(plan)}${typeof plan.days_left === "number" ? (plan.days_left >= 0 ? ` · 剩 ${plan.days_left} 天` : ` · 已过 ${Math.abs(plan.days_left)} 天`) : ""}`),
-            h("span", null, `申请 ${planHours(plan.weekly_hours)} · 本周 ${planHours(plan.allocated_hours)}`),
+            h("span", null, `申请 ${planHours(plan.weekly_hours)} · ${!active ? "本周 0h" : !autoPlan ? "自动规划关闭" : plan.scheduled ? `本周 ${planHours(plan.allocated_hours)}` : `本周 0h（${plan.state_label || "未在时间窗"}）`}`),
           ),
           plan.note ? h("div", { className: "cwb-plan-note", title: plan.note }, plan.note) : null,
           h("div", { className: "cwb-plan-ctrl" },
@@ -4325,7 +8381,7 @@ window.__ModuleLoader__.load({
 
       return h(Card, {
         title: "学习计划",
-        meta: `本周容量 ${capacity ? planHours(capacity) : "未配置"}`,
+        meta: `本周容量 ${capacity ? planHours(capacity) : "未配置"}${reserve ? ` · 课程保底 ${planHours(reserve)}` : ""}`,
         actions: [h("button", {
           className: "cwb-mini", type: "button", disabled: refreshing,
           onClick: () => { void load(true); },
@@ -4345,6 +8401,27 @@ window.__ModuleLoader__.load({
             }),
           ),
         ),
+        capacity > 0 ? h("div", { className: "cwb-plan-cap" },
+          h("div", { className: "cwb-plan-cap-row" },
+            h("span", null, `可分配 ${planHours(planCap)}（容量 ${planHours(capacity)} − 课程保底 ${planHours(reserve)}）`),
+            h("b", null, !activeCount
+              ? "暂无启用计划"
+              : autoPlan
+                ? `已分配 ${planHours(allocatedTotal)} / ${planHours(planCap)}`
+                : `申请 ${planHours(requestedTotal)} · 自动规划关闭，暂不分配`),
+          ),
+          h("div", { className: "cwb-plan-cap-bar", "aria-hidden": "true" },
+            h("i", { className: autoPlan ? "" : "is-off", style: { width: `${autoPlan ? capPct : 0}%` } }),
+          ),
+          h("div", { className: "cwb-plan-cap-legend" },
+            h("span", null, `申请合计 ${planHours(requestedTotal)}`),
+            autoPlan && activeCount
+              ? h("span", null, requestedTotal > allocatedTotal + 0.001
+                ? `按优先级缩放到 ${planHours(allocatedTotal)}`
+                : `按申请时长分配 ${planHours(allocatedTotal)}`)
+              : h("span", null, activeCount ? "打开自动规划后按申请时长 × 优先级分配" : "开启任一计划后开始分配"),
+          ),
+        ) : null,
         !data.has_active
           ? h("div", { className: "cwb-plan-empty" }, emptyText)
           : null,
@@ -4527,12 +8604,15 @@ window.__ModuleLoader__.load({
       const [subject, setSubject] = react.useState("");
       const [type, setType] = react.useState("");
       const [query, setQuery] = react.useState("");
+      const [noteSort, setNoteSort] = react.useState("default");
+      const [noteLimit, setNoteLimit] = react.useState(40);
       const [formOpen, setFormOpen] = react.useState(false);
       const [draft, setDraft] = react.useState(() => blankNoteDraft());
       const [saving, setSaving] = react.useState(false);
       const [formError, setFormError] = react.useState(null);
       const [formMessage, setFormMessage] = react.useState(null);
       const [reader, setReader] = react.useState(null);
+      const noteSearchRef = react.useRef(null);
 
       const load = react.useCallback(async (force) => {
         try {
@@ -4560,6 +8640,24 @@ window.__ModuleLoader__.load({
         return () => clearInterval(timer);
       }, [load]);
 
+      react.useEffect(() => {
+        const onKey = (event) => {
+          if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+          if (reader) return;
+          const target = event.target;
+          const tag = target && target.tagName ? String(target.tagName).toLowerCase() : "";
+          if (target && (target.isContentEditable || tag === "input" || tag === "textarea" || tag === "select")) return;
+          const input = noteSearchRef.current;
+          if (!input || typeof input.getClientRects !== "function" || input.getClientRects().length === 0) return;
+          if (document.querySelector(".cwb-note-dialog-mask, .cwb-rl-detail, .cwb-video-modal, .cwb-cmdk")) return;
+          event.preventDefault();
+          input.focus();
+          if (typeof input.select === "function") input.select();
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+      }, [reader]);
+
       const data = state.data || {};
       const notes = Array.isArray(data.notes) ? data.notes : [];
       const subjectCounts = Array.isArray(data.subjects) ? data.subjects : [];
@@ -4574,7 +8672,12 @@ window.__ModuleLoader__.load({
         const hay = `${n.title} ${n.excerpt} ${(n.tags || []).join(" ")}`.toLowerCase();
         return hay.includes(needle);
       });
-      const shown = filtered.slice(0, 40);
+      const sortedNotes = filtered.slice();
+      if (noteSort === "updated") sortedNotes.sort((a, b) => String(b.updated || "").localeCompare(String(a.updated || "")));
+      else if (noteSort === "words") sortedNotes.sort((a, b) => (Number(b.words) || 0) - (Number(a.words) || 0));
+      else if (noteSort === "title") sortedNotes.sort((a, b) => String(a.title || "").localeCompare(String(b.title || ""), "zh-CN"));
+      const shown = sortedNotes.slice(0, noteLimit);
+      const filterActive = Boolean(subject || type || needle);
 
       const openForm = () => {
         setDraft(blankNoteDraft());
@@ -4660,10 +8763,28 @@ window.__ModuleLoader__.load({
             typeOptions.map((x) => h("option", { value: x, key: x }, x)),
           ),
           h("input", {
+            ref: noteSearchRef,
             className: "cwb-input cwb-note-search", value: query,
-            placeholder: "搜索标题 / 标签 / 摘要",
-            onChange: (event) => setQuery(event.target.value),
+            placeholder: "搜索标题 / 标签 / 摘要（按 / 聚焦）",
+            "aria-keyshortcuts": "/",
+            onChange: (event) => { setQuery(event.target.value); setNoteLimit(40); },
+            onKeyDown: (event) => {
+              if (event.key !== "Escape") return;
+              event.preventDefault();
+              if (query) { setQuery(""); setNoteLimit(40); }
+              else if (event.currentTarget && typeof event.currentTarget.blur === "function") event.currentTarget.blur();
+            },
           }),
+          h("select", {
+            className: "cwb-input cwb-note-sort", value: noteSort,
+            "aria-label": "笔记排序",
+            onChange: (event) => { setNoteSort(event.target.value); setNoteLimit(40); },
+          },
+            h("option", { value: "default" }, "默认顺序"),
+            h("option", { value: "updated" }, "最近更新"),
+            h("option", { value: "words" }, "字数最多"),
+            h("option", { value: "title" }, "按标题"),
+          ),
           h("button", {
             className: "cwb-btn", type: "button", disabled: saving,
             onClick: () => { setFormMessage(null); void load(true); },
@@ -4706,12 +8827,29 @@ window.__ModuleLoader__.load({
             onClick: () => setSubject(subject === x.name ? "" : x.name),
           }, `${x.name} ${x.count}`)),
         ) : null,
+        state.status === "ready" && notes.length
+          ? h("div", { className: "cwb-note-filterbar" },
+              h("span", { className: "cwb-note-filterbar-count" },
+                filterActive ? `筛选命中 ${filtered.length} / ${notes.length} 篇` : `共 ${notes.length} 篇`),
+              filterActive ? h("button", {
+                className: "cwb-mini", type: "button",
+                onClick: () => { setSubject(""); setType(""); setQuery(""); },
+              }, "清除筛选") : null,
+              filtered.length > shown.length ? h("span", { className: "cwb-note-filterbar-hint" }, `显示前 ${shown.length} 篇，缩小筛选可看更多`) : null,
+            )
+          : null,
         state.status === "loading"
           ? h("div", { className: "cwb-empty" }, "正在读取笔记索引…")
           : (notes.length
             ? h("div", { className: "cwb-note-list" },
                 noteRows.length ? noteRows : h("div", { className: "cwb-empty" }, "没有匹配的笔记。"),
-                filtered.length > shown.length ? h("div", { className: "cwb-row-sub" }, `还有 ${filtered.length - shown.length} 篇未显示，缩小筛选或搜索。`) : null,
+                filtered.length > shown.length ? h("div", { className: "cwb-note-more" },
+                  h("span", { className: "cwb-row-sub" }, `已显示 ${shown.length} / ${filtered.length} 篇`),
+                  h("button", {
+                    className: "cwb-btn", type: "button",
+                    onClick: () => setNoteLimit((value) => value + 40),
+                  }, "加载更多"),
+                ) : null,
               )
             : h("div", { className: "cwb-empty" }, "还没有笔记。把 Markdown 放进 06-笔记，或点「新建笔记」。")),
         reader ? h(NoteReader, { note: reader, onClose: () => setReader(null) }) : null,
@@ -4911,6 +9049,24 @@ window.__ModuleLoader__.load({
 
     const MAP_META_KEY = "dsh-control-workbench.mindmap-meta.v1";
     const MAP_QUIZ_KEY = "dsh-control-workbench.mindmap-quiz.v1";
+    const RESOURCE_PREF_KEY = "dsh-control-workbench.resource-prefs.v1";
+
+    function readResourcePrefs() {
+      const fallback = { view: "maps", scope: "all", mode: "grid", sort: "recommended" };
+      try {
+        if (typeof window === "undefined") return fallback;
+        const parsed = JSON.parse(window.localStorage.getItem(RESOURCE_PREF_KEY) || "null");
+        if (!parsed || typeof parsed !== "object") return fallback;
+        const view = ["maps", "sims", "tools"].includes(parsed.view) ? parsed.view : fallback.view;
+        const mode = ["grid", "list", "graph"].includes(parsed.mode) ? parsed.mode : fallback.mode;
+        const sort = ["recommended", "recent", "title"].includes(parsed.sort) ? parsed.sort : fallback.sort;
+        const scope = typeof parsed.scope === "string" && (["all", "recent", "fav", "mastered"].includes(parsed.scope) || /^(group|category):.+/.test(parsed.scope))
+          ? parsed.scope : fallback.scope;
+        return { view, scope, mode, sort };
+      } catch {
+        return fallback;
+      }
+    }
 
     function readMapMeta() {
       const empty = { favorites: [], recent: {}, mastered: [], categories: {}, tags: {} };
@@ -5086,15 +9242,24 @@ window.__ModuleLoader__.load({
 
     function MindmapQuizPanel({ root, title, group, path }) {
       const [includeLeaves, setIncludeLeaves] = react.useState(false);
+      const [onlyDue, setOnlyDue] = react.useState(false);
       const [index, setIndex] = react.useState(0);
       const [revealed, setRevealed] = react.useState(false);
       const [progress, setProgress] = react.useState(() => readQuizProgress(path));
       const cards = react.useMemo(() => buildMindmapQuizCards(root, includeLeaves), [root, includeLeaves]);
-      const card = cards.length ? cards[Math.min(index, cards.length - 1)] : null;
-      const dueCount = cards.filter((item) => {
+      const todayKey = localDateKey();
+      const isDueCard = (item) => {
         const entry = progress[item.id];
-        return !entry || !entry.due || entry.due <= localDateKey();
+        return !entry || !entry.due || entry.due <= todayKey;
+      };
+      const dueCount = cards.filter(isDueCard).length;
+      const testedCount = cards.filter((item) => Boolean(progress[item.id])).length;
+      const masteredCount = cards.filter((item) => {
+        const entry = progress[item.id];
+        return Boolean(entry) && entry.rating !== "again" && Number(entry.reps) >= 2 && Number(entry.interval) >= 3;
       }).length;
+      const pool = onlyDue ? cards.filter(isDueCard) : cards;
+      const card = pool.length ? pool[Math.min(index, pool.length - 1)] : null;
 
       react.useEffect(() => {
         setProgress(readQuizProgress(path));
@@ -5105,7 +9270,7 @@ window.__ModuleLoader__.load({
       react.useEffect(() => {
         setIndex(0);
         setRevealed(false);
-      }, [includeLeaves]);
+      }, [includeLeaves, onlyDue]);
 
       const rate = (rating) => {
         if (!card) return;
@@ -5113,7 +9278,7 @@ window.__ModuleLoader__.load({
         setProgress(next);
         saveQuizProgress(path, next);
         setRevealed(false);
-        setIndex((value) => (cards.length ? (value + 1) % cards.length : 0));
+        setIndex((value) => (onlyDue ? value : (pool.length ? (value + 1) % pool.length : 0)));
       };
 
       const exportCsv = () => {
@@ -5133,35 +9298,76 @@ window.__ModuleLoader__.load({
       };
 
       const jumpToDue = () => {
-        const nextIndex = cards.findIndex((item) => {
-          const entry = progress[item.id];
-          return !entry || !entry.due || entry.due <= localDateKey();
-        });
+        if (onlyDue) {
+          setIndex(0);
+          setRevealed(false);
+          return;
+        }
+        const nextIndex = cards.findIndex((item) => isDueCard(item));
         if (nextIndex >= 0) {
           setIndex(nextIndex);
           setRevealed(false);
         }
       };
 
+      react.useEffect(() => {
+        const onKey = (event) => {
+          const tag = event.target && event.target.tagName;
+          if (tag === "INPUT" || tag === "TEXTAREA" || (event.target && event.target.isContentEditable)) return;
+          if (!card || !pool.length) return;
+          if (event.key === " ") {
+            if (tag === "BUTTON") return;
+            event.preventDefault();
+            setRevealed(true);
+            return;
+          }
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            setRevealed(false);
+            setIndex((value) => (value - 1 + pool.length) % pool.length);
+            return;
+          }
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            setRevealed(false);
+            setIndex((value) => (value + 1) % pool.length);
+            return;
+          }
+          if (revealed && (event.key === "1" || event.key === "2" || event.key === "3")
+            && !event.metaKey && !event.ctrlKey && !event.altKey) {
+            event.preventDefault();
+            rate(event.key === "1" ? "again" : event.key === "2" ? "hard" : "good");
+          }
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+      }, [card, revealed, pool.length, progress, onlyDue, includeLeaves, path]);
+
       return h("div", { className: "cwb-rl-mm-scroll cwb-rl-quiz" },
         h("div", { className: "cwb-rl-quiz-head" },
           h("div", null,
             h("b", null, "导图闪卡"),
-            h("span", null, `${cards.length} 张 · 今日到期 ${dueCount} · 来自 ${group || "知识地图"}`),
+            h("span", null, `${cards.length} 张 · 已测 ${testedCount} · 掌握 ${masteredCount} · 今日到期 ${dueCount} · 来自 ${group || "知识地图"}`),
           ),
           h("div", { className: "cwb-rl-quiz-actions" },
             h("button", { type: "button", className: "cwb-rl-pill", onClick: jumpToDue, disabled: !dueCount }, "从到期开始"),
             h("button", { type: "button", className: "cwb-rl-pill", onClick: exportCsv, disabled: !cards.length }, "导出 CSV"),
           ),
         ),
-        h("label", { className: "cwb-rl-quiz-toggle" },
-          h("input", { type: "checkbox", checked: includeLeaves, onChange: (event) => setIncludeLeaves(event.target.checked) }),
-          h("span", null, "含叶子节点归属（题量更大，适合二轮）"),
+        h("div", { className: "cwb-rl-quiz-toggles" },
+          h("label", { className: "cwb-rl-quiz-toggle" },
+            h("input", { type: "checkbox", checked: includeLeaves, onChange: (event) => setIncludeLeaves(event.target.checked) }),
+            h("span", null, "含叶子节点归属（题量更大，适合二轮）"),
+          ),
+          h("label", { className: "cwb-rl-quiz-toggle" },
+            h("input", { type: "checkbox", checked: onlyDue, onChange: (event) => setOnlyDue(event.target.checked) }),
+            h("span", null, `只练到期（${dueCount}）`),
+          ),
         ),
         card
           ? h("div", { className: "cwb-rl-quiz-card" },
               h("div", { className: "cwb-rl-quiz-meta" },
-                h("span", null, `${index + 1} / ${cards.length}`),
+                h("span", null, `${Math.min(index, pool.length - 1) + 1} / ${pool.length}`),
                 h("em", null, card.kindLabel),
                 h("span", null, card.pathLabel),
                 h("b", { className: "cwb-rl-quiz-due" }, quizDueLabel(progress[card.id])),
@@ -5181,19 +9387,19 @@ window.__ModuleLoader__.load({
                   : null,
               ),
               h("div", { className: "cwb-rl-quiz-nav" },
-                h("button", { type: "button", className: "cwb-rl-pill", onClick: () => { setIndex((value) => (value - 1 + cards.length) % cards.length); setRevealed(false); } }, "← 上一张"),
-                h("button", { type: "button", className: "cwb-rl-pill", onClick: () => { setIndex((value) => (value + 1) % cards.length); setRevealed(false); } }, "下一张 →"),
-                h("button", { type: "button", className: "cwb-rl-pill", onClick: () => { setIndex(Math.floor(Math.random() * cards.length)); setRevealed(false); } }, "随机一张"),
+                h("button", { type: "button", className: "cwb-rl-pill", onClick: () => { setIndex((value) => (value - 1 + pool.length) % pool.length); setRevealed(false); } }, "← 上一张"),
+                h("button", { type: "button", className: "cwb-rl-pill", onClick: () => { setIndex((value) => (value + 1) % pool.length); setRevealed(false); } }, "下一张 →"),
+                h("button", { type: "button", className: "cwb-rl-pill", onClick: () => { setIndex(Math.floor(Math.random() * pool.length)); setRevealed(false); } }, "随机一张"),
               ),
             )
-          : h("div", { className: "cwb-rl-mm-empty" }, "这张导图还没有可生成闪卡的分支。"),
+          : h("div", { className: "cwb-rl-mm-empty" }, onlyDue ? "目前没有到期的卡片；取消「只练到期」可继续刷全部。" : "这张导图还没有可生成闪卡的分支。"),
         h("p", { className: "cwb-rl-quiz-note" },
-          "自测进度保存在本机浏览器（localStorage），不写复习台账；需要 Anki 时导出 CSV 即可。",
+          "自测进度保存在本机浏览器（localStorage），不写复习台账；需要 Anki 时导出 CSV 即可。快捷键：空格 显示答案 · ← → 切卡 · 1 不会 / 2 模糊 / 3 记得。",
         ),
       );
     }
 
-    function MindmapOutlineNode({ node, depth, accent, path = [], quizProgress = {} }) {
+    function MindmapOutlineNode({ node, depth, accent, path = [], quizProgress = {}, forceOpen = false }) {
       const children = node && Array.isArray(node.children) ? node.children : [];
       const hasChildren = children.length > 0;
       const nodePath = [...path, node.text];
@@ -5208,6 +9414,7 @@ window.__ModuleLoader__.load({
             : "learning";
       const masteryLabel = { unseen: "未测", weak: "待巩固", learning: "在学", mastered: "已掌握" }[mastery];
       const [open, setOpen] = react.useState(depth < 2);
+      const isOpen = forceOpen || open;
       return h("div", {
         className: "cwb-rl-mm-node",
         "data-depth": depth,
@@ -5217,10 +9424,10 @@ window.__ModuleLoader__.load({
           type: "button",
           className: `cwb-rl-mm-node-row ${hasChildren ? "is-branch" : ""}`,
           style: { paddingLeft: `${8 + depth * 14}px` },
-          onClick: hasChildren ? () => setOpen((value) => !value) : undefined,
-          "aria-expanded": hasChildren ? open : undefined,
+          onClick: hasChildren && !forceOpen ? () => setOpen((value) => !value) : undefined,
+          "aria-expanded": hasChildren ? isOpen : undefined,
         },
-          h("span", { className: `cwb-rl-mm-node-caret ${open ? "is-open" : ""}` }, hasChildren ? "▸" : ""),
+          h("span", { className: `cwb-rl-mm-node-caret ${isOpen ? "is-open" : ""}` }, hasChildren ? "▸" : ""),
           h("span", { className: "cwb-rl-mm-node-dot" }),
           h("span", { className: "cwb-rl-mm-node-text" }, node.text),
           hasChildren && quizEntry
@@ -5231,7 +9438,7 @@ window.__ModuleLoader__.load({
             : null,
           hasChildren ? h("em", { className: "cwb-rl-mm-node-count" }, children.length) : null,
         ),
-        hasChildren && open
+        hasChildren && isOpen
           ? h("div", { className: "cwb-rl-mm-node-children", style: { marginLeft: `${12 + depth * 14}px` } },
               children.map((child, index) => h(MindmapOutlineNode, {
                 key: `${child.text}-${index}`,
@@ -5240,8 +9447,243 @@ window.__ModuleLoader__.load({
                 accent,
                 path: nodePath,
                 quizProgress,
+                forceOpen,
               })))
           : null,
+      );
+    }
+
+    function filterOutlineNode(node, needle) {
+      if (!node) return null;
+      const text = String(node.text || "").toLowerCase();
+      if (text.includes(needle)) return node;
+      const children = Array.isArray(node.children) ? node.children : [];
+      const kept = children.map((child) => filterOutlineNode(child, needle)).filter(Boolean);
+      return kept.length ? { ...node, children: kept } : null;
+    }
+
+    function outlineToMarkdown(node) {
+      const lines = [];
+      const walk = (item, depth) => {
+        if (!item) return;
+        lines.push(`${"  ".repeat(depth)}- ${item.text}`);
+        const children = Array.isArray(item.children) ? item.children : [];
+        children.forEach((child) => walk(child, depth + 1));
+      };
+      walk(node, 0);
+      return lines.join("\n");
+    }
+
+    const QUIZ_HISTORY_KEY = "cwb-quiz-bank-history-v1";
+
+    function quizSeed(text) {
+      let hash = 2166136261;
+      const str = String(text || "");
+      for (let i = 0; i < str.length; i += 1) {
+        hash ^= str.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      return hash >>> 0;
+    }
+
+    function quizShuffle(list, seed) {
+      const arr = list.slice();
+      let state = (seed || 1) >>> 0;
+      for (let i = arr.length - 1; i > 0; i -= 1) {
+        state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+        const j = state % (i + 1);
+        const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      }
+      return arr;
+    }
+
+    function loadQuizHistory() {
+      try {
+        const raw = window.localStorage.getItem(QUIZ_HISTORY_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch { return {}; }
+    }
+
+    function saveQuizHistory(history) {
+      try { window.localStorage.setItem(QUIZ_HISTORY_KEY, JSON.stringify(history)); } catch { /* 忽略本地存储不可用 */ }
+    }
+
+    function QuizRunner(props) {
+      const quiz = props.quiz || {};
+      const questions = Array.isArray(quiz.questions) ? quiz.questions : [];
+      const chapters = Array.isArray(quiz.chapters) ? quiz.chapters : [];
+      const [chapter, setChapter] = react.useState("all");
+      const [onlyWrong, setOnlyWrong] = react.useState(false);
+      const [seed, setSeed] = react.useState(1);
+      const [index, setIndex] = react.useState(0);
+      const [picked, setPicked] = react.useState(null);
+      const [history, setHistory] = react.useState(loadQuizHistory);
+      const [session, setSession] = react.useState({ ok: 0, total: 0 });
+
+      const basePool = react.useMemo(() => (
+        chapter === "all" ? questions : questions.filter((item) => item.chapter === chapter)
+      ), [questions, chapter]);
+
+      const wrongCount = basePool.filter((item) => history[item.id] && history[item.id].ok === false).length;
+      const pool = react.useMemo(() => {
+        const filtered = onlyWrong ? basePool.filter((item) => history[item.id] && history[item.id].ok === false) : basePool;
+        return quizShuffle(filtered, seed + quizSeed(`c${chapter}-${onlyWrong ? 1 : 0}`));
+      }, [basePool, onlyWrong, history, seed, chapter]);
+
+      react.useEffect(() => {
+        setIndex(0);
+        setPicked(null);
+      }, [chapter, onlyWrong, seed]);
+
+      const current = pool.length ? pool[Math.min(index, pool.length - 1)] : null;
+      react.useEffect(() => {
+        setPicked(null);
+      }, [current && current.id]);
+      const prepared = react.useMemo(() => {
+        if (!current) return null;
+        const order = quizShuffle(current.options.map((_, i) => i), quizSeed(current.id) || 7);
+        return {
+          ...current,
+          display: order.map((orig) => current.options[orig]),
+          correctPos: order.indexOf(current.answerIndex),
+        };
+      }, [current]);
+
+      const answeredTotal = questions.filter((item) => history[item.id]).length;
+      const correctTotal = questions.filter((item) => history[item.id] && history[item.id].ok).length;
+      const accuracy = answeredTotal ? Math.round((correctTotal / answeredTotal) * 100) : 0;
+
+      const choose = (pos) => {
+        if (!prepared || picked !== null) return;
+        setPicked(pos);
+        const ok = pos === prepared.correctPos;
+        setHistory((prev) => {
+          const next = { ...prev, [prepared.id]: { ok, chosen: pos, ts: Date.now() } };
+          saveQuizHistory(next);
+          return next;
+        });
+        setSession((prev) => ({ ok: prev.ok + (ok ? 1 : 0), total: prev.total + 1 }));
+      };
+
+      const go = (step) => {
+        if (!pool.length) return;
+        setPicked(null);
+        setIndex((prev) => (prev + step + pool.length) % pool.length);
+      };
+
+      const randomOne = () => {
+        if (!pool.length) return;
+        setPicked(null);
+        setIndex(Math.floor(Math.random() * pool.length));
+      };
+
+      react.useEffect(() => {
+        const onKey = (event) => {
+          if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+          const target = event.target;
+          const tag = target && target.tagName ? target.tagName.toLowerCase() : "";
+          if (tag === "input" || tag === "textarea" || tag === "select" || (target && target.isContentEditable)) return;
+          if (!prepared || !pool.length) return;
+          const key = String(event.key || "");
+          if (picked === null) {
+            const pos = "ABCD".indexOf(key.length === 1 ? key.toUpperCase() : "");
+            const choice = pos >= 0 ? pos : (/^[1-4]$/.test(key) ? Number(key) - 1 : -1);
+            if (choice >= 0 && choice < prepared.display.length) {
+              event.preventDefault();
+              choose(choice);
+            }
+            return;
+          }
+          if (key === "Enter" || key === "ArrowRight") { event.preventDefault(); go(1); }
+          else if (key === "ArrowLeft") { event.preventDefault(); go(-1); }
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+      }, [prepared, picked, pool.length]);
+
+      const resetHistory = () => {
+        if (typeof window.confirm === "function" && !window.confirm("清空本机题库练习记录？（不影响错题本和台账）")) return;
+        setHistory({});
+        saveQuizHistory({});
+        setSession({ ok: 0, total: 0 });
+        setPicked(null);
+      };
+
+      if (!questions.length) return null;
+
+      return h("div", { className: "cwb-quiz-run", "data-layout-id": "quiz-run", "data-layout-label": "题库自测" },
+        h("div", { className: "cwb-quiz-head" },
+          h("div", null,
+            h("b", null, "题库自测"),
+            h("span", null, `本地练习记录 ${answeredTotal}/${questions.length} 题${answeredTotal ? ` · 正确率 ${accuracy}%` : ""} · 不写台账`),
+          ),
+          h("div", { className: "cwb-quiz-head-actions" },
+            h("button", {
+              className: "cwb-mini", type: "button",
+              onClick: () => setSeed((value) => ((value + 1) % 9973) || 1),
+              title: "打乱当前题池顺序",
+            }, "随机换序"),
+            h("button", { className: "cwb-mini", type: "button", onClick: randomOne, title: "从当前题池随机抽一题" }, "随机一题"),
+            h("button", { className: "cwb-mini", type: "button", onClick: resetHistory, disabled: !answeredTotal }, "清空记录"),
+          ),
+        ),
+        h("div", { className: "cwb-quiz-filters" },
+          h("button", {
+            type: "button", className: `cwb-quiz-chip ${chapter === "all" ? "is-on" : ""}`,
+            onClick: () => setChapter("all"),
+          }, `全部 ${questions.length}`),
+          chapters.map((item) => h("button", {
+            key: item.chapter, type: "button",
+            className: `cwb-quiz-chip ${chapter === item.chapter ? "is-on" : ""}`,
+            onClick: () => setChapter(item.chapter),
+            title: `第${item.chapter}章 ${item.title}`,
+          }, `第${item.chapter}章 · ${item.title}`)),
+        ),
+        h("div", { className: "cwb-quiz-bar" },
+          h("label", { className: "cwb-quiz-only" },
+            h("input", {
+              type: "checkbox", checked: onlyWrong, disabled: !wrongCount,
+              onChange: (event) => setOnlyWrong(event.target.checked),
+            }),
+            `只练答错的题（${wrongCount}）`,
+          ),
+          pool.length
+            ? h("span", { className: "cwb-quiz-count" }, `第 ${Math.min(index, pool.length - 1) + 1} / ${pool.length} 题 · 第${current.chapter}章 ${current.chapterTitle}`)
+            : null,
+          h("span", { className: "cwb-quiz-keys" }, "键盘：A–D / 1–4 作答 · ← → 切题"),
+        ),
+        !pool.length
+          ? h("div", { className: "cwb-quiz-empty" },
+            onlyWrong ? "这章还没有答错的题，先取消「只练答错的题」刷一轮。" : "没有可用的题库数据（检查 05-工具\\题库.tsv）。")
+          : prepared ? h("div", { className: "cwb-quiz-card" },
+            h("div", { className: "cwb-quiz-question" }, prepared.question),
+            h("div", { className: "cwb-quiz-options" },
+              prepared.display.map((opt, pos) => {
+                const isAnswer = picked !== null && pos === prepared.correctPos;
+                const isWrongPick = picked === pos && pos !== prepared.correctPos;
+                return h("button", {
+                  key: pos, type: "button", disabled: picked !== null,
+                  className: `cwb-quiz-option${isAnswer ? " is-answer" : ""}${isWrongPick ? " is-wrong" : ""}${picked === pos ? " is-picked" : ""}`,
+                  onClick: () => choose(pos),
+                }, h("b", null, "ABCD"[pos] || "?"), h("span", null, opt.text));
+              }),
+            ),
+            picked !== null ? h("div", { className: `cwb-quiz-explain ${picked === prepared.correctPos ? "is-ok" : "is-bad"}` },
+              h("div", { className: "cwb-quiz-verdict" },
+                picked === prepared.correctPos ? "答对了" : "没答对",
+                h("span", null, `答案 ${"ABCD"[prepared.correctPos]} · ${prepared.display[prepared.correctPos].text}`),
+              ),
+              prepared.explanation ? h("div", { className: "cwb-quiz-note" }, prepared.explanation) : null,
+            ) : null,
+            h("div", { className: "cwb-quiz-foot" },
+              h("div", { className: "cwb-quiz-nav" },
+                h("button", { className: "cwb-mini", type: "button", onClick: () => go(-1) }, "← 上一题"),
+                h("button", { className: "cwb-mini primary", type: "button", onClick: () => go(1) }, index + 1 >= pool.length ? "回到第 1 题 →" : "下一题 →"),
+              ),
+              session.total ? h("span", { className: "cwb-quiz-session" }, `本次 ${session.ok}/${session.total} 正确`) : null,
+            ),
+          ) : null,
       );
     }
 
@@ -5250,20 +9692,25 @@ window.__ModuleLoader__.load({
       const [preview, setPreview] = react.useState(null);
       const [previewList, setPreviewList] = react.useState([]);
       const [doc, setDoc] = react.useState(null);
-      const [view, setView] = react.useState("maps");
-      const [scope, setScope] = react.useState("all");
-      const [mode, setMode] = react.useState("grid");
+      const initialResourcePrefs = react.useRef(null);
+      if (!initialResourcePrefs.current) initialResourcePrefs.current = readResourcePrefs();
+      const [view, setView] = react.useState(initialResourcePrefs.current.view);
+      const [scope, setScope] = react.useState(initialResourcePrefs.current.scope);
+      const [mode, setMode] = react.useState(initialResourcePrefs.current.mode);
       const [query, setQuery] = react.useState("");
-      const [sort, setSort] = react.useState("recommended");
+      const [sort, setSort] = react.useState(initialResourcePrefs.current.sort);
       const [zoom, setZoom] = react.useState(1);
       const [detailTab, setDetailTab] = react.useState("map");
       const [focus, setFocus] = react.useState(false);
+      const [outlineQuery, setOutlineQuery] = react.useState("");
       const [sourceState, setSourceState] = react.useState(null);
       const [copied, setCopied] = react.useState("");
       const [meta, setMeta] = react.useState(readMapMeta);
       const canvasRef = react.useRef(null);
       const dragRef = react.useRef(null);
+      const resourceSearchRef = react.useRef(null);
       const layout = useLayoutMode();
+      const [typePrefs, setTypePrefs] = useTypePrefs();
 
       const load = react.useCallback(async () => {
         setState((prev) => ({ ...prev, status: prev.data ? "ready" : "loading", error: null }));
@@ -5279,6 +9726,30 @@ window.__ModuleLoader__.load({
       }, []);
 
       react.useEffect(() => { void load(); }, [load]);
+      react.useEffect(() => {
+        try {
+          window.localStorage.setItem(RESOURCE_PREF_KEY, JSON.stringify({ view, scope, mode, sort }));
+        } catch {
+          /* 本地存储不可用时只保留本次会话状态 */
+        }
+      }, [view, scope, mode, sort]);
+      react.useEffect(() => {
+        const onKey = (event) => {
+          if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+          if (preview) return;
+          const target = event.target;
+          const tag = target && target.tagName ? String(target.tagName).toLowerCase() : "";
+          if (target && (target.isContentEditable || tag === "input" || tag === "textarea" || tag === "select")) return;
+          const input = resourceSearchRef.current;
+          const root = input && typeof input.closest === "function" ? input.closest(".cwb-resource-board") : null;
+          if (!input || !root || typeof root.getClientRects !== "function" || root.getClientRects().length === 0) return;
+          event.preventDefault();
+          input.focus();
+          if (typeof input.select === "function") input.select();
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+      }, [preview]);
 
       const updateMeta = (fn) => {
         setMeta((prev) => {
@@ -5536,7 +10007,7 @@ window.__ModuleLoader__.load({
             else setPreview(null);
             return;
           }
-          if (typing) return;
+          if (typing || event.ctrlKey || event.metaKey || event.altKey) return;
           if (event.key === "ArrowLeft" && previewPrev) {
             event.preventDefault();
             goPreview(-1);
@@ -5550,6 +10021,16 @@ window.__ModuleLoader__.load({
           if (event.key.toLowerCase() === "f") {
             event.preventDefault();
             setFocus((value) => !value);
+            return;
+          }
+          if (event.key.toLowerCase() === "s") {
+            event.preventDefault();
+            toggleFavorite(preview);
+            return;
+          }
+          if (event.key.toLowerCase() === "m") {
+            event.preventDefault();
+            toggleMastered(preview);
             return;
           }
           if (event.key === "+" || event.key === "=") {
@@ -5761,6 +10242,13 @@ window.__ModuleLoader__.load({
         const entry = structureQuizProgress[item.id];
         return !entry || !entry.due || entry.due <= localDateKey();
       }).length;
+      const structureQuizMastered = structureQuizCards.filter((item) => {
+        const entry = structureQuizProgress[item.id];
+        return Boolean(entry) && entry.rating !== "again" && Number(entry.reps) >= 2 && Number(entry.interval) >= 3;
+      }).length;
+      const outlineNeedle = outlineQuery.trim().toLowerCase();
+      const outlineView = outlineRoot ? (outlineNeedle ? filterOutlineNode(outlineRoot, outlineNeedle) : outlineRoot) : null;
+      const outlineViewBranches = outlineView && Array.isArray(outlineView.children) ? outlineView.children : [];
 
       const previewTabContent = !preview ? null : activeDetailTab === "outline"
         ? h("div", { className: "cwb-rl-mm-scroll" },
@@ -5772,23 +10260,39 @@ window.__ModuleLoader__.load({
                   ),
                   h("div", { className: "cwb-rl-mm-quiz-summary" },
                     h("span", null, structureQuizCards.length
-                      ? `导图闪卡 ${structureQuizCards.length} 张 · 已测 ${structureQuizTested} · 到期 ${structureQuizDue}`
+                      ? `导图闪卡 ${structureQuizCards.length} 张 · 已测 ${structureQuizTested} · 掌握 ${structureQuizMastered} · 到期 ${structureQuizDue}`
                       : "这张导图暂时没有可自测的分支"),
                     structureQuizCards.length
                       ? h("button", { type: "button", className: "cwb-rl-pill", onClick: () => setDetailTab("quiz") }, "去自测 →")
                       : null,
                   ),
+                  h("div", { className: "cwb-rl-mm-outline-tools" },
+                    h("input", {
+                      className: "cwb-input cwb-rl-mm-search", type: "search",
+                      value: outlineQuery, placeholder: "搜索大纲节点，如：根轨迹、稳态误差",
+                      "aria-label": "搜索大纲节点",
+                      onChange: (event) => setOutlineQuery(event.target.value),
+                    }),
+                    outlineQuery.trim()
+                      ? h("button", { type: "button", className: "cwb-rl-pill", onClick: () => setOutlineQuery("") }, "清除")
+                      : null,
+                    h("button", {
+                      type: "button", className: "cwb-rl-pill",
+                      onClick: () => copyText(outlineToMarkdown(outlineView || outlineRoot), "outline"),
+                    }, copied === "outline" ? "✓ 已复制大纲" : outlineNeedle ? "复制匹配大纲" : "复制大纲"),
+                  ),
                   h("div", { className: "cwb-rl-mm-outline-tree" },
-                    outlineBranches.length
-                      ? outlineBranches.map((child, index) => h(MindmapOutlineNode, {
+                    outlineViewBranches.length
+                      ? outlineViewBranches.map((child, index) => h(MindmapOutlineNode, {
                           key: `${child.text}-${index}`,
                           node: child,
                           depth: 0,
                           accent: outlineColors[index % outlineColors.length],
                           path: [outlineRoot.text],
                           quizProgress: structureQuizProgress,
+                          forceOpen: Boolean(outlineNeedle),
                         }))
-                      : h("div", { className: "cwb-rl-mm-empty" }, "这张导图只有根节点。"),
+                      : h("div", { className: "cwb-rl-mm-empty" }, outlineNeedle ? `没有匹配「${outlineQuery.trim()}」的节点。` : "这张导图只有根节点。"),
                   ),
                 )
               : (preview && preview.topics && preview.topics.length
@@ -5876,6 +10380,7 @@ window.__ModuleLoader__.load({
       const previewModal = preview ? h("div", { className: `cwb-rl-detail ${focus ? "is-focus" : ""}` },
         h("div", { className: "cwb-rl-detail-bar" },
           h("button", { className: "cwb-rl-detail-back", type: "button", onClick: () => setPreview(null) }, "← 返回知识地图"),
+          h("span", { className: "cwb-rl-detail-hint" }, "← / → 切换 · F 沉浸 · + / − 缩放 · S 收藏 · M 掌握 · Esc 返回"),
           h("span", null, `${previewIndex + 1} / ${previewItems.length}`),
         ),
         h("div", { className: "cwb-rl-dialog", role: "region", "aria-label": preview.title },
@@ -6093,10 +10598,18 @@ window.__ModuleLoader__.load({
         h("label", { className: "cwb-rl-search" },
           h("span", { className: "cwb-rl-search-icon" }, "⌕"),
           h("input", {
+            ref: resourceSearchRef,
             type: "search",
             value: query,
-            placeholder: "搜索标题、章节、标签…",
+            placeholder: "搜索标题、章节、标签…（按 / 聚焦）",
+            "aria-keyshortcuts": "/",
             onChange: (event) => setQuery(event.target.value),
+            onKeyDown: (event) => {
+              if (event.key !== "Escape") return;
+              event.preventDefault();
+              if (query) setQuery("");
+              else if (event.currentTarget && typeof event.currentTarget.blur === "function") event.currentTarget.blur();
+            },
           }),
           query ? h("button", { className: "cwb-rl-clear", type: "button", onClick: () => setQuery(""), "aria-label": "清除搜索" }, "×") : null,
         ),
@@ -6123,7 +10636,27 @@ window.__ModuleLoader__.load({
       const resultLine = h("div", { className: "cwb-rl-result" },
         h("b", null, `${filteredMaps.length} 张`),
         h("span", null, scopeLabel),
-        query ? h("button", { className: "cwb-rl-clear-result", type: "button", onClick: () => setQuery("") }, "清除搜索") : null,
+        (query || scope !== "all") ? h("button", {
+          className: "cwb-rl-clear-result", type: "button",
+          title: "清空搜索并把范围恢复为全部资源",
+          onClick: () => { setQuery(""); setScope("all"); },
+        }, (query && scope !== "all") ? "重置筛选" : query ? "清除搜索" : "重置筛选") : null,
+        filteredMaps.length && view === "maps" ? h("button", {
+          className: `cwb-rl-listcopy${copied === "map-list" ? " is-done" : ""}`, type: "button",
+          title: "复制当前筛选结果的导图清单（Markdown 列表）",
+          onClick: () => { void copyText(filteredMaps.map((item) => `- ${item.title}${item.category ? `（${item.category}）` : ""}`).join("\n"), "map-list"); },
+        }, copied === "map-list" ? "已复制清单" : "复制清单") : null,
+        filteredMaps.length && view === "maps" ? h("button", {
+          className: "cwb-rl-random", type: "button",
+          title: "从当前筛选结果中随机打开一张导图",
+          onClick: () => {
+            const pool = filteredMaps.length ? filteredMaps : maps;
+            if (!pool.length) return;
+            const pick = pool[Math.floor(Math.random() * pool.length)];
+            openPreview(pick, pool);
+          },
+        }, "随机一张") : null,
+        h("span", { className: "cwb-rl-shortcut-hint" }, "按 / 快速聚焦搜索 · Esc 清空 · 已记住上次筛选"),
       );
 
       const graphWidth = Math.max(440, groupTree.length * 140);
@@ -6261,9 +10794,10 @@ window.__ModuleLoader__.load({
 
       const toolsView = h("div", { className: "cwb-rl-view" },
         h("div", { className: "cwb-rl-section-head" },
-          h("div", null, h("h4", null, "题库与工具"), h("span", null, "点「查看」在面板内读")),
+          h("div", null, h("h4", null, "题库与工具"), h("span", null, "题库可直接自测；文档点「查看」在面板内读")),
           h("span", { className: "cwb-rl-section-count" }, `${docs.length} 项`),
         ),
+        h(QuizRunner, { quiz: data.quiz || null }),
         docs.map((item) => h("div", { className: "cwb-rl-doc-row", key: item.id },
           h("div", { className: "cwb-rl-doc-icon" }, item.kind === "html" ? "▶" : item.kind === "formula" ? "fx" : "≡"),
           h("div", { className: "cwb-rl-doc-info" },
@@ -6362,7 +10896,7 @@ window.__ModuleLoader__.load({
         title: "学习资源",
         meta: `${mapCount} 导图 · ${categoryCount} 分类`,
         className: "cwb-page-dark",
-        actions: layoutActions(layout),
+        actions: [h(TypeMenu, { key: "typemenu" }), ...(layoutActions(layout) || [])],
       },
         h("div", { className: "cwb-rl" },
           h(LayoutHint, { editing: layout.editing }),
@@ -6388,7 +10922,7 @@ window.__ModuleLoader__.load({
         ),
       );
 
-      const board = (node) => h("div", { className: "cwb-board cwb-resource-board" }, node);
+      const board = (node) => h("div", { className: "cwb-board cwb-resource-board", ...typeRootAttrs(typePrefs) }, node);
 
       return preview
         ? board(h(Card, { title: "学习资源", meta: `${mapCount} 导图 · ${categoryCount} 分类`, className: "cwb-page-dark" },
@@ -6401,6 +10935,11 @@ window.__ModuleLoader__.load({
       const [query, setQuery] = react.useState("");
       const [category, setCategory] = react.useState("全部");
       const [sort, setSort] = react.useState("added");
+      const [statusFilter, setStatusFilter] = react.useState("all");
+      const [favoriteIds, setFavoriteIds] = react.useState(() => readVideoFavorites());
+      const [playlistOpen, setPlaylistOpen] = react.useState(false);
+      const [playlistQuery, setPlaylistQuery] = react.useState("");
+      const [playlistFavOnly, setPlaylistFavOnly] = react.useState(false);
       const [selectedId, setSelectedId] = react.useState("");
       const [editingNotes, setEditingNotes] = react.useState(false);
       const [noteDraft, setNoteDraft] = react.useState("");
@@ -6450,10 +10989,12 @@ window.__ModuleLoader__.load({
       const closingRef = react.useRef(false);
       const videoRef = react.useRef(null);
       const stageRef = react.useRef(null);
+      const videoSearchRef = react.useRef(null);
       const subtitleInputRef = react.useRef(null);
       const autoNextTimer = react.useRef(0);
       const autoNextPlay = react.useRef(false);
       const externalResume = react.useRef(null);
+      const [typePrefs, setTypePrefs] = useTypePrefs();
 
       const load = react.useCallback(async (force) => {
         try {
@@ -6478,6 +11019,24 @@ window.__ModuleLoader__.load({
         return () => clearInterval(timer);
       }, [load]);
 
+      react.useEffect(() => {
+        const onKey = (event) => {
+          if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+          const target = event.target;
+          const tag = target && target.tagName ? String(target.tagName).toLowerCase() : "";
+          if (target && (target.isContentEditable || tag === "input" || tag === "textarea" || tag === "select")) return;
+          const input = videoSearchRef.current;
+          const board = input && typeof input.closest === "function" ? input.closest(".cwb-video-board") : null;
+          if (!input || !board || typeof board.getClientRects !== "function" || board.getClientRects().length === 0) return;
+          if (board.querySelector(".cwb-video-modal")) return;
+          event.preventDefault();
+          input.focus();
+          if (typeof input.select === "function") input.select();
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+      }, []);
+
       const data = state.data || {};
       const videos = Array.isArray(data.videos) ? data.videos : [];
       const categories = Array.isArray(data.categories) ? data.categories : [];
@@ -6489,15 +11048,30 @@ window.__ModuleLoader__.load({
         }
         return result;
       }, [videos]);
+      const favoriteSet = react.useMemo(() => new Set(favoriteIds), [favoriteIds]);
       const filtered = react.useMemo(() => {
         const needle = query.trim().toLowerCase();
         const list = videos.filter((video) => {
           if (category !== "全部" && (video.category || "未分类") !== category) return false;
+          if (statusFilter === "learning" && !(videoPercent(video) > 0 && videoPercent(video) < 95)) return false;
+          if (statusFilter === "done" && videoPercent(video) < 95) return false;
+          if (statusFilter === "fresh" && videoPercent(video) > 0) return false;
+          if (statusFilter === "noted" && !String(video.notes || "").trim()) return false;
+          if (statusFilter === "starred" && !favoriteSet.has(video.id)) return false;
           if (!needle) return true;
           return `${video.title || ""} ${video.category || ""} ${video.notes || ""}`.toLowerCase().includes(needle);
         });
         return list.sort((a, b) => {
           if (sort === "title") return String(a.title || "").localeCompare(String(b.title || ""), "zh-CN");
+          if (sort === "progress") {
+            const rank = (video) => { const p = videoPercent(video); return p > 0 && p < 95 ? 0 : p <= 0 ? 1 : 2; };
+            const diff = rank(a) - rank(b);
+            if (diff !== 0) return diff;
+            if (rank(a) === 0) return videoPercent(b) - videoPercent(a);
+            const at = a.history && a.history.updated_at ? new Date(a.history.updated_at).getTime() : 0;
+            const bt = b.history && b.history.updated_at ? new Date(b.history.updated_at).getTime() : 0;
+            return bt - at;
+          }
           if (sort === "watched") {
             const at = a.history && a.history.updated_at ? new Date(a.history.updated_at).getTime() : 0;
             const bt = b.history && b.history.updated_at ? new Date(b.history.updated_at).getTime() : 0;
@@ -6507,7 +11081,7 @@ window.__ModuleLoader__.load({
           const bt = b.created_at ? new Date(b.created_at).getTime() : 0;
           return bt - at;
         });
-      }, [videos, query, category, sort]);
+      }, [videos, query, category, sort, statusFilter, favoriteSet]);
       const lastWatched = videos
         .filter((video) => video.history && Number(video.history.position) > 0)
         .sort((a, b) => {
@@ -6523,7 +11097,22 @@ window.__ModuleLoader__.load({
         : "";
       const selectedIsLocal = Boolean(selected && selected.source === "local");
       const selectedSubtitleUrl = selected ? String(selected.subtitle_url || "") : "";
+      const selectedNoteStamps = Array.from(new Set(String((selected && selected.notes) || "").match(/\[\d{1,2}:\d{2}(?::\d{2})?\]/g) || []));
       const watchedCount = videos.filter((video) => video.history && Number(video.history.position) > 0).length;
+      const statusCounts = react.useMemo(() => ({
+        all: videos.length,
+        learning: videos.filter((video) => { const p = videoPercent(video); return p > 0 && p < 95; }).length,
+        fresh: videos.filter((video) => videoPercent(video) <= 0).length,
+        done: videos.filter((video) => videoPercent(video) >= 95).length,
+        noted: videos.filter((video) => String(video.notes || "").trim().length > 0).length,
+        starred: videos.filter((video) => favoriteSet.has(video.id)).length,
+      }), [videos, favoriteSet]);
+      const toggleFavoriteVideo = (video) => {
+        if (!video || !video.id) return;
+        const has = favoriteIds.includes(video.id);
+        setFavoriteIds(has ? favoriteIds.filter((id) => id !== video.id) : [...favoriteIds, video.id]);
+        setNotice(has ? "已取消收藏" : "已收藏：之后点「收藏」筛选就能快速找到");
+      };
 
       react.useEffect(() => {
         let cancelled = false;
@@ -6592,6 +11181,7 @@ window.__ModuleLoader__.load({
       react.useEffect(() => { writeVideoPref(VIDEO_PREFS.loop, loop ? "1" : "0"); }, [loop]);
       react.useEffect(() => { writeVideoPref(VIDEO_PREFS.next, autoplayNext ? "1" : "0"); }, [autoplayNext]);
       react.useEffect(() => { writeVideoPref(VIDEO_PREFS.background, background ? "1" : "0"); }, [background]);
+      react.useEffect(() => { writeVideoPref(VIDEO_PREFS.fav, JSON.stringify(favoriteIds)); }, [favoriteIds]);
 
       react.useEffect(() => {
         let cancelled = false;
@@ -6698,6 +11288,9 @@ window.__ModuleLoader__.load({
         externalResume.current = null;
         setSelectedId(video.id);
         setMinimized(false);
+        setPlaylistOpen(false);
+        setPlaylistQuery("");
+        setPlaylistFavOnly(false);
         setSubtitleMenu(false);
         setCategoryOpen(false);
         setImportError(null);
@@ -6716,6 +11309,9 @@ window.__ModuleLoader__.load({
         }
         setSelectedId("");
         setMinimized(false);
+        setPlaylistOpen(false);
+        setPlaylistQuery("");
+        setPlaylistFavOnly(false);
         setSubtitleMenu(false);
         window.dispatchEvent(new CustomEvent(VIDEO_BG_STOP));
       };
@@ -6732,6 +11328,9 @@ window.__ModuleLoader__.load({
         }
         setBackground(true);
         setMinimized(true);
+        setPlaylistOpen(false);
+        setPlaylistQuery("");
+        setPlaylistFavOnly(false);
         setSubtitleMenu(false);
         setCategoryOpen(false);
         window.dispatchEvent(new CustomEvent(VIDEO_BG_START, {
@@ -6820,6 +11419,48 @@ window.__ModuleLoader__.load({
           void node.requestFullscreen().catch((error) => setNotice(`全屏失败：${error && error.message ? error.message : error}`));
         }
       };
+
+      react.useEffect(() => {
+        if (!selectedId || categoryOpen || importOpen) return undefined;
+        const onKey = (event) => {
+          if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+          const target = event.target;
+          const tag = target && target.tagName ? target.tagName.toLowerCase() : "";
+          if (tag === "input" || tag === "textarea" || tag === "select" || (target && target.isContentEditable)) return;
+          if (event.code === "Space" || event.key === " ") {
+            if (tag === "button" || tag === "a") return;
+            event.preventDefault();
+            togglePlay();
+            return;
+          }
+          const player = videoRef.current;
+          if (!player) return;
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            seekTo((Number(player.currentTime) || 0) - 5);
+          } else if (event.key === "ArrowRight") {
+            event.preventDefault();
+            seekTo((Number(player.currentTime) || 0) + 5);
+          } else if (event.key.toLowerCase() === "f") {
+            event.preventDefault();
+            toggleFullscreen();
+          } else if (event.key.toLowerCase() === "m") {
+            event.preventDefault();
+            toggleMute();
+          } else if (event.key === "[" || event.key === "]") {
+            event.preventDefault();
+            const curIdx = VIDEO_RATES.indexOf(rate);
+            const baseIdx = curIdx < 0 ? 2 : curIdx;
+            const nextIdx = Math.max(0, Math.min(VIDEO_RATES.length - 1, baseIdx + (event.key === "]" ? 1 : -1)));
+            if (nextIdx !== curIdx) {
+              changeRate(VIDEO_RATES[nextIdx]);
+              setNotice(`倍速 ${VIDEO_RATES[nextIdx]}x`);
+            }
+          }
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+      }, [selectedId, categoryOpen, importOpen, duration, rate]);
 
       const saveHistory = (video, position, duration, start) => {
         if (!video || !video.id) return;
@@ -7171,6 +11812,40 @@ window.__ModuleLoader__.load({
         }
       };
 
+      const copySelectedNotes = async () => {
+        if (!selected) return;
+        const text = String(selected.notes || "").trim();
+        if (!text) {
+          setNotice("还没有重点笔记可复制");
+          return;
+        }
+        const payload = [
+          `《${selected.title || "未命名网课"}》重点笔记`,
+          `分类：${selected.category || "未分类"} · ${videoSourceLabel(selected)}`,
+          "",
+          text,
+        ].join("\n");
+        const ok = await copyTextToClipboard(payload);
+        setNotice(ok ? "已复制本课重点笔记" : "复制失败，请检查剪贴板权限");
+      };
+
+      const resetVideoProgress = () => {
+        if (!selected) return;
+        if (typeof window.confirm === "function" && !window.confirm("清除这个视频的观看进度并从头开始？只重置观看进度，不影响重点笔记和节点。")) return;
+        const player = videoRef.current;
+        if (player) {
+          try { player.pause(); } catch { /* 播放器未就绪 */ }
+          try { player.currentTime = 0; } catch { /* 尚未加载完 */ }
+        }
+        setPlaying(false);
+        setCurrentTime(0);
+        resumeTarget.current = 0;
+        resumeDone.current = true;
+        startSent.current = false;
+        saveHistory(selected, 0, 0, false);
+        setNotice("已清除观看进度，回到开头");
+      };
+
       const askVideoAI = () => {
         const question = askText.trim();
         if (!selected || !question || asking) return;
@@ -7295,6 +11970,12 @@ window.__ModuleLoader__.load({
       const videoItem = (video) => {
         const percent = videoPercent(video);
         const duration = Number((video.history && video.history.duration) || video.duration) || 0;
+        const starred = favoriteSet.has(video.id);
+        const noteRaw = String(video.notes || "").trim();
+        const noteExcerpt = noteRaw
+          ? noteRaw.replace(/^#{1,6}\s*/gm, "").replace(/^\s*[-*+>]\s+/gm, "").replace(/\[\d{1,2}:\d{2}(?::\d{2})?\]/g, "").replace(/\s+/g, " ").trim()
+          : "";
+        const markerCount = Array.isArray(video.markers) ? video.markers.length : 0;
         return h("div", {
           key: video.id,
           className: "cwb-video-item",
@@ -7302,7 +11983,13 @@ window.__ModuleLoader__.load({
           tabIndex: 0,
           title: isBilibiliVideoUrl(video.url) ? "点击在浏览器打开 B 站课程" : "",
           onClick: () => openVideo(video),
-          onKeyDown: (event) => { if (event.key === "Enter" || event.key === " ") openVideo(video); },
+          onKeyDown: (event) => {
+            if (event.target !== event.currentTarget) return;
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              openVideo(video);
+            }
+          },
         },
           h("div", { className: `cwb-video-thumb${video.source === "url" ? " is-url" : ""}` },
             h("span", null, duration ? videoClock(duration) : "视频"),
@@ -7313,7 +12000,13 @@ window.__ModuleLoader__.load({
               h("span", { className: "cwb-video-tag" }, video.category || "未分类"),
               h("span", null, videoSourceLabel(video)),
               video.history ? h("span", null, `上次 ${fmtTime(video.history.updated_at)}`) : h("span", null, "还没看过"),
+              noteRaw ? h("span", { className: "cwb-video-badge is-note" }, "有笔记") : null,
+              markerCount > 0 ? h("span", { className: "cwb-video-badge" }, `节点 ${markerCount}`) : null,
             ),
+            noteExcerpt ? h("div", { className: "cwb-video-note-preview", title: noteExcerpt },
+              h("b", null, "笔记"),
+              noteExcerpt,
+            ) : null,
             isBilibiliVideoUrl(video.url) ? h("a", {
               className: "cwb-video-ext-link",
               href: video.url,
@@ -7325,6 +12018,14 @@ window.__ModuleLoader__.load({
             percent > 0 ? h("div", { className: "cwb-video-progress" }, h("i", { style: { width: `${percent}%` } })) : null,
           ),
           h("div", { className: "cwb-video-side" },
+            h("button", {
+              type: "button",
+              className: `cwb-video-star${starred ? " is-on" : ""}`,
+              "aria-pressed": starred,
+              "aria-label": starred ? "取消收藏" : "收藏",
+              title: starred ? "取消收藏" : "收藏（稍后再看）",
+              onClick: (event) => { event.stopPropagation(); toggleFavoriteVideo(video); },
+            }, starred ? "★" : "☆"),
             h("b", null, percent > 0 ? `${Math.round(percent)}%` : "未看"),
             h("button", {
               type: "button",
@@ -7485,6 +12186,22 @@ window.__ModuleLoader__.load({
 
       const progressPercent = duration > 0 ? Math.max(0, Math.min(100, currentTime / duration * 100)) : 0;
       const bufferedPercent = duration > 0 ? Math.max(0, Math.min(100, buffered / duration * 100)) : 0;
+      const playerList = filtered.length ? filtered : videos;
+      const selectedIndex = selected ? playerList.findIndex((video) => video.id === selected.id) : -1;
+      const prevVideo = selectedIndex > 0 ? playerList[selectedIndex - 1] : null;
+      const nextVideo = selectedIndex >= 0 ? playerList[selectedIndex + 1] : null;
+      const playlistNeedle = playlistQuery.trim().toLowerCase();
+      const queueRows = playerList.map((video, index) => ({ video, index })).filter(({ video }) => {
+        if (playlistFavOnly && !favoriteSet.has(video.id)) return false;
+        if (!playlistNeedle) return true;
+        return `${video.title || ""} ${video.category || ""} ${video.notes || ""}`.toLowerCase().includes(playlistNeedle);
+      });
+      const videoStatusLabels = { all: "全部", learning: "在看", fresh: "未开始", done: "已看完", noted: "有笔记", starred: "收藏" };
+      const activeFilterParts = [];
+      if (query.trim()) activeFilterParts.push(`搜索「${query.trim()}」`);
+      if (category !== "全部") activeFilterParts.push(`分类「${category}」`);
+      if (statusFilter !== "all") activeFilterParts.push(`状态「${videoStatusLabels[statusFilter] || statusFilter}」`);
+      const activeFilterSummary = activeFilterParts.join(" · ");
 
       const playerModal = selected ? h("div", {
         className: `cwb-video-modal${minimized ? " is-minimized" : ""}`,
@@ -7506,8 +12223,93 @@ window.__ModuleLoader__.load({
                 }, categories.map((name) => h("option", { key: name, value: name }, name))),
               ),
             ),
+            h("div", { className: "cwb-video-modal-nav" },
+              h("button", {
+                type: "button",
+                className: `cwb-video-mini cwb-video-listbtn${playlistOpen ? " is-on" : ""}`,
+                "aria-expanded": playlistOpen,
+                title: playlistOpen ? "收起播放列表" : `打开当前播放列表（${playerList.length} 节）`,
+                onClick: () => setPlaylistOpen((value) => !value),
+              }, "☰ 选集"),
+              h("button", {
+                type: "button",
+                className: `cwb-video-mini cwb-video-favbtn${favoriteSet.has(selected.id) ? " is-on" : ""}`,
+                "aria-pressed": favoriteSet.has(selected.id),
+                title: favoriteSet.has(selected.id) ? "取消收藏" : "收藏（稍后再看）",
+                onClick: () => toggleFavoriteVideo(selected),
+              }, favoriteSet.has(selected.id) ? "★ 已收藏" : "☆ 收藏"),
+              h("button", {
+                type: "button", className: "cwb-video-mini cwb-video-navbtn", disabled: !prevVideo,
+                title: prevVideo ? `上一节：${prevVideo.title || "未命名"}` : "已经是当前列表的第一节",
+                onClick: () => { if (prevVideo) openVideo(prevVideo, true); },
+              }, "‹ 上一节"),
+              h("button", {
+                type: "button", className: "cwb-video-mini cwb-video-navbtn", disabled: !nextVideo,
+                title: nextVideo ? `下一节：${nextVideo.title || "未命名"}` : "已经是当前列表的最后一节",
+                onClick: () => { if (nextVideo) openVideo(nextVideo, true); },
+              }, "下一节 ›"),
+            ),
             h("button", { type: "button", className: "cwb-video-modal-close", onClick: () => closeVideo(), "aria-label": "关闭" }, "×"),
           ),
+          playlistOpen ? h("div", { className: "cwb-vplayer-queue" },
+            h("div", { className: "cwb-vplayer-queue-head" },
+              h("b", null, "当前播放列表"),
+              h("span", null, `${queueRows.length} / ${playerList.length} 节 · ${filtered.length ? "按当前筛选" : "全部视频"}`),
+              h("button", { type: "button", className: "cwb-video-mini", onClick: () => setPlaylistOpen(false) }, "收起"),
+            ),
+            h("div", { className: "cwb-vplayer-queue-tools" },
+              h("label", { className: "cwb-vplayer-queue-search" },
+                h("span", null, "⌕"),
+                h("input", {
+                  value: playlistQuery,
+                  onChange: (event) => setPlaylistQuery(event.target.value),
+                  onKeyDown: (event) => {
+                    if (event.key !== "Escape") return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    if (playlistQuery) setPlaylistQuery("");
+                    else if (event.currentTarget && typeof event.currentTarget.blur === "function") event.currentTarget.blur();
+                  },
+                  placeholder: "在选集里搜标题 / 分类 / 笔记",
+                  "aria-label": "搜索播放列表课时",
+                }),
+                playlistQuery ? h("button", {
+                  type: "button", className: "cwb-vplayer-queue-clear", "aria-label": "清空选集搜索",
+                  onClick: () => setPlaylistQuery(""),
+                }, "×") : null,
+              ),
+              h("button", {
+                type: "button",
+                className: `cwb-vplayer-queue-favchip${playlistFavOnly ? " is-on" : ""}`,
+                "aria-pressed": playlistFavOnly ? "true" : "false",
+                title: "只显示收藏的课时",
+                onClick: () => setPlaylistFavOnly((value) => !value),
+              }, `★ 只看收藏${playlistFavOnly ? ` ${queueRows.length}` : ""}`),
+            ),
+            queueRows.length ? h("div", { className: "cwb-vplayer-queue-list", role: "group", "aria-label": "当前播放列表" },
+              queueRows.map(({ video, index: idx }) => {
+                const pct = videoPercent(video);
+                const active = video.id === selected.id;
+                return h("button", {
+                  key: video.id,
+                  type: "button",
+                  className: `cwb-vplayer-queue-item${active ? " is-on" : ""}`,
+                  "aria-current": active ? "true" : undefined,
+                  title: video.title || "未命名网课",
+                  onClick: () => { if (active) setPlaylistOpen(false); else openVideo(video, true); },
+                },
+                  h("span", { className: "cwb-vplayer-queue-idx" }, String(idx + 1).padStart(2, "0")),
+                  h("span", { className: "cwb-vplayer-queue-main" },
+                    h("b", null, video.title || "未命名网课"),
+                    h("em", null, `${video.category || "未分类"} · ${pct > 0 ? `${Math.round(pct)}%` : "未看"}${favoriteSet.has(video.id) ? " · ★ 收藏" : ""}`),
+                  ),
+                  active ? h("i", { className: "cwb-vplayer-queue-now" }, "播放中") : null,
+                );
+              }),
+            ) : h("div", { className: "cwb-vplayer-queue-empty" },
+              playlistFavOnly && !playlistNeedle ? "当前列表里还没有收藏课时；先点课时卡片右侧的 ☆。" : "没有匹配的课时，换个关键词或清空选集筛选。",
+            ),
+          ) : null,
           h("div", { className: "cwb-video-stage", ref: stageRef },
             playLoading
               ? h("div", { className: "cwb-video-loading" }, "正在载入视频…")
@@ -7627,10 +12429,11 @@ window.__ModuleLoader__.load({
                       h("button", { type: "button", className: "cwb-vplayer-btn", onClick: toggleFullscreen, title: "全屏" }, "⛶"),
                     ),
                     h("div", { className: "cwb-vplayer-settings" },
+                      h("button", { type: "button", className: "cwb-vplayer-toggle", onClick: resetVideoProgress, title: "清除本视频观看进度并回到开头（不影响笔记和节点）" }, "↺ 重看"),
                       h("button", { type: "button", className: `cwb-vplayer-toggle${loop ? " is-on" : ""}`, onClick: toggleLoop, title: "循环播放" }, "↻ 循环"),
                       h("button", { type: "button", className: `cwb-vplayer-toggle${autoplayNext ? " is-on" : ""}`, onClick: toggleAutoplayNext, title: "自动连播" }, "⏭ 连播"),
                       h("button", { type: "button", className: `cwb-vplayer-toggle cwb-vplayer-bg${background ? " is-on" : ""}`, onClick: minimizePlayer, title: "后台播放：收起为悬浮音频条，切换标签也会继续" }, "🎧 后台播放"),
-                      h("span", { className: "cwb-vplayer-settings-tip" }, `${rate}x · ${loop ? "循环" : autoplayNext ? "连播" : "单集"}`),
+                      h("span", { className: "cwb-vplayer-settings-tip" }, `${rate}x · ${loop ? "循环" : autoplayNext ? "连播" : "单集"} · 空格 播放/暂停 · ← → ±5s · [ ] 倍速 · F 全屏 · M 静音`),
                     ),
                     h("div", { className: "cwb-vplayer-markrow" },
                       h("span", { className: "cwb-vplayer-marklabel" }, "节点"),
@@ -7727,6 +12530,9 @@ window.__ModuleLoader__.load({
                   setEditingNotes(true);
                 },
               }, editingNotes ? "取消" : "编辑笔记"),
+              !editingNotes && String(selected.notes || "").trim()
+                ? h("button", { type: "button", className: "cwb-video-tool cwb-video-copynote", onClick: () => { void copySelectedNotes(); }, title: "复制标题、分类和重点笔记（Markdown 原文）" }, "复制笔记")
+                : null,
             ),
             editingNotes
               ? h("div", null,
@@ -7737,11 +12543,30 @@ window.__ModuleLoader__.load({
                   placeholder: "写本节重点、公式、没听懂的地方…",
                 }),
                 h("div", { className: "cwb-video-note-actions" },
+                  h("button", {
+                    type: "button", className: "cwb-video-tool",
+                    title: "在笔记末尾插入当前播放时间；保存后点时间戳可直接跳转",
+                    onClick: () => setNoteDraft((prev) => {
+                      const stamp = `[${videoClock(currentTime)}]`;
+                      const trimmed = String(prev || "").replace(/\s+$/, "");
+                      return `${trimmed}${trimmed ? "\n" : ""}- ${stamp} `;
+                    }),
+                  }, `＋ 时间戳 ${videoClock(currentTime)}`),
                   h("button", { type: "button", className: "cwb-btn primary", disabled: saveBusy, onClick: () => void saveNotes() }, saveBusy ? "保存中…" : "保存笔记"),
                 ),
               )
               : (String(selected.notes || "").trim()
-                ? h("div", { className: "cwb-video-notes-body cwb-md", dangerouslySetInnerHTML: { __html: markdownToHtml(selected.notes) } })
+                ? h(react.Fragment, null,
+                    selectedNoteStamps.length ? h("div", { className: "cwb-video-stamps" },
+                      h("span", null, "时间点"),
+                      selectedNoteStamps.map((stamp) => h("button", {
+                        key: stamp, type: "button", className: "cwb-video-stamp",
+                        title: `跳到 ${stamp}`,
+                        onClick: () => seekTo(videoStampSeconds(stamp)),
+                      }, stamp)),
+                    ) : null,
+                    h("div", { className: "cwb-video-notes-body cwb-md", dangerouslySetInnerHTML: { __html: markdownToHtml(selected.notes) } }),
+                  )
                 : h("div", { className: "cwb-video-note-empty" }, "还没有重点笔记。点右上角「编辑笔记」，按「本节重点 / 关键公式 / 没听懂」三段写，保存后会固定显示在视频下方。")),
           ),
           h("input", {
@@ -7754,7 +12579,7 @@ window.__ModuleLoader__.load({
         ),
       ) : null;
 
-      return h("div", { className: "cwb-board cwb-video-board" },
+      return h("div", { className: "cwb-board cwb-video-board", ...typeRootAttrs(typePrefs) },
         h("div", { className: "cwb-video-page" },
           h("section", { className: "cwb-card cwb-page-dark" },
             h("div", { className: "cwb-video-hero" },
@@ -7767,6 +12592,7 @@ window.__ModuleLoader__.load({
                 statNode(videos.length, "视频"),
                 statNode(watchedCount, "看过"),
                 statNode(data.stats ? data.stats.notes || 0 : 0, "有笔记"),
+                statNode(favoriteIds.length, "收藏"),
               ),
             ),
             lastWatched ? h("button", { type: "button", className: "cwb-video-resume", onClick: () => openVideo(lastWatched) },
@@ -7780,9 +12606,17 @@ window.__ModuleLoader__.load({
               h("label", { className: "cwb-video-search" },
                 h("span", null, "⌕"),
                 h("input", {
+                  ref: videoSearchRef,
                   value: query,
                   onChange: (event) => setQuery(event.target.value),
-                  placeholder: "搜标题 / 分类 / 笔记",
+                  onKeyDown: (event) => {
+                    if (event.key !== "Escape") return;
+                    event.preventDefault();
+                    if (query) setQuery("");
+                    else if (event.currentTarget && typeof event.currentTarget.blur === "function") event.currentTarget.blur();
+                  },
+                  placeholder: "搜标题 / 分类 / 笔记（按 / 聚焦）",
+                  "aria-keyshortcuts": "/",
                   "aria-label": "搜索网课",
                 }),
               ),
@@ -7793,11 +12627,29 @@ window.__ModuleLoader__.load({
                 "aria-label": "排序",
               },
                 h("option", { value: "added" }, "最近添加"),
+                h("option", { value: "progress" }, "进度优先"),
                 h("option", { value: "watched" }, "最近观看"),
                 h("option", { value: "title" }, "按标题"),
               ),
+              h(TypeMenu, { key: "typemenu" }),
               h("button", { type: "button", className: "cwb-video-tool", onClick: () => setCategoryOpen(true) }, "分类"),
               h("button", { type: "button", className: "cwb-video-tool", onClick: () => { setImportError(null); setImportOpen(true); } }, "＋ 导入"),
+            ),
+            h("div", { className: "cwb-video-statuschips", role: "group", "aria-label": "观看状态筛选" },
+              [
+                ["all", "全部"],
+                ["learning", "在看"],
+                ["fresh", "未开始"],
+                ["done", "已看完"],
+                ["noted", "有笔记"],
+                ["starred", "收藏"],
+              ].map(([id, label]) => h("button", {
+                key: id,
+                type: "button",
+                className: `cwb-video-statuschip${statusFilter === id ? " is-on" : ""}`,
+                "aria-pressed": statusFilter === id ? "true" : "false",
+                onClick: () => setStatusFilter(id),
+              }, label, h("em", null, statusCounts[id]))),
             ),
             h("div", { className: "cwb-video-cats" },
               h("button", {
@@ -7816,7 +12668,22 @@ window.__ModuleLoader__.load({
               ? h("div", { className: "cwb-video-list" }, filtered.map(videoItem))
               : h("div", { className: "cwb-video-empty" },
                 videos.length
-                  ? "这个筛选下没有视频，换个分类或清空搜索。"
+                  ? h(react.Fragment, null,
+                    activeFilterSummary ? h("span", { className: "cwb-video-empty-why" }, `当前筛选：${activeFilterSummary}`) : null,
+                    h("span", { className: "cwb-video-empty-msg" }, statusFilter === "starred" ? "收藏夹里还没有视频。点任意视频右侧的 ☆ 就能收藏到这里。" : "这个筛选下没有视频。"),
+                    h("div", { className: "cwb-video-empty-actions" },
+                      h("button", {
+                        type: "button",
+                        className: "cwb-video-tool",
+                        onClick: () => { setQuery(""); setCategory("全部"); setStatusFilter("all"); },
+                      }, "清空筛选"),
+                      statusFilter === "starred" ? h("button", {
+                        type: "button",
+                        className: "cwb-video-tool",
+                        onClick: () => setStatusFilter("all"),
+                      }, "看全部视频") : null,
+                    ),
+                  )
                   : "网课库还是空的。点右上角「＋ 导入」上传视频、添加链接，或把视频放进 06-笔记\\网课 后点「扫描目录」。",
               ),
           ),
@@ -7856,7 +12723,7 @@ window.__ModuleLoader__.load({
     function VibeVisual(props) {
       const visual = props.visual && typeof props.visual === "object" ? props.visual : {};
       const type = String(visual.type || "flow");
-      const accent = props.accent || "#8b7cff";
+      const accent = "#C96442";
       const uid = String(props.uid || "vibe").replace(/[^a-zA-Z0-9_-]/g, "");
       const caption = visual.caption ? h("div", { className: "cwb-vibe-visual-cap" }, visual.caption) : null;
       const note = visual.note ? h("div", { className: "cwb-vibe-note" }, visual.note) : null;
@@ -8011,10 +12878,14 @@ window.__ModuleLoader__.load({
       const [askText, setAskText] = react.useState("");
       const [askStatus, setAskStatus] = react.useState("idle");
       const [topic, setTopic] = react.useState("");
+      const [lessonQuery, setLessonQuery] = react.useState("");
+      const [lessonStatus, setLessonStatus] = react.useState("all");
       const [notice, setNotice] = react.useState("");
+      const lessonSearchRef = react.useRef(null);
       const bodyRef = react.useRef(null);
       const stageRef = react.useRef(null);
       const teachRef = react.useRef(null);
+      const [typePrefs, setTypePrefs] = useTypePrefs();
 
       const commitProgress = (next) => {
         setProgress(next);
@@ -8103,6 +12974,27 @@ window.__ModuleLoader__.load({
         setSelection(null);
         const positions = { ...(progress.positions || {}), [lesson.id]: value };
         commitProgress({ ...progress, last: lesson.id, positions });
+      };
+
+      const copyLessonPoints = async () => {
+        if (!lesson) return;
+        const points = Array.isArray(lesson.keyPoints) ? lesson.keyPoints : [];
+        const lines = [`《${lesson.title || "未命名课程"}》${lesson.subject ? ` · ${lesson.subject}` : ""}`];
+        if (lesson.goal) lines.push(`本课目标：${lesson.goal}`);
+        if (steps.length) {
+          lines.push("", "步骤：");
+          steps.forEach((step, index) => {
+            lines.push(`${index + 1}. ${step.title || `第 ${index + 1} 步`}${step.takeaway ? ` — ${step.takeaway}` : ""}`);
+          });
+        }
+        if (points.length) {
+          lines.push("", "关键点：");
+          points.forEach((point, index) => {
+            lines.push(`${index + 1}. ${point.label || ""}${point.hint ? `（${point.hint}）` : ""}`);
+          });
+        }
+        const ok = await copyTextToClipboard(lines.join("\n"));
+        setNotice(ok ? "已复制本课要点：步骤与关键点。" : "复制失败，请检查剪贴板权限。");
       };
 
       const handleSelect = () => {
@@ -8213,6 +13105,37 @@ window.__ModuleLoader__.load({
         setNotice("这一课已标记完成。");
       };
 
+      const resetLesson = () => {
+        if (!lesson) return;
+        if (typeof window.confirm === "function" && !window.confirm("重学这一课？只清空本机这节课的步骤进度、复述草稿和完成标记，不影响其他课。")) return;
+        const completed = { ...(progress.completed || {}) };
+        delete completed[lesson.id];
+        const positions = { ...(progress.positions || {}) };
+        delete positions[lesson.id];
+        const teach = { ...(progress.teach || {}) };
+        delete teach[lesson.id];
+        commitProgress({ ...progress, last: lesson.id, completed, positions, teach });
+        setTeachText("");
+        setTeachResult(null);
+        setStep(0);
+        setSelection(null);
+        setNotice("已重学这一课：步骤进度、复述草稿和完成标记已清空。");
+      };
+
+      const lessonCardInfo = (item) => {
+        const total = item.steps.length;
+        const doneFlag = Boolean(progress.completed && progress.completed[item.id]);
+        const rawPos = progress.positions && progress.positions[item.id];
+        const hasPos = rawPos !== undefined && rawPos !== null && Number.isFinite(Number(rawPos));
+        const stepNo = hasPos ? Math.max(0, Math.min(Number(rawPos), Math.max(0, total - 1))) : -1;
+        const pct = doneFlag ? 100 : (hasPos && total ? Math.round((stepNo + 1) / total * 100) : 0);
+        return {
+          done: doneFlag,
+          pct,
+          label: doneFlag ? "已完成 · 可重学" : pct > 0 ? `已学 ${stepNo + 1}/${total} 步 · ${pct}%` : `${item.steps.length} 步 · ${item.keyPoints.length} 个关键点`,
+        };
+      };
+
       const nextLesson = () => {
         if (!lesson) return;
         const index = state.lessons.findIndex((item) => item.id === lesson.id);
@@ -8230,7 +13153,7 @@ window.__ModuleLoader__.load({
           "请按 Vibe Learning 的「可视化微步骤」方式，为我备一节新的微课。",
           `主题：${subject}`,
           "先不要直接开讲；先用一句话确认我的基础和目标。",
-          "确认后，把课程写成 JSON 文件：$env:CONTROL_WORKBENCH_ROOT\\05-工具\\可视化课程\\<slug>.json",
+          "确认后，把课程写成 JSON 文件：D:\\学习工作台\\05-工具\\可视化课程\\<slug>.json",
           "结构：{ format:'control-workbench-vibe-lessons', version:1, lessons:[{ id, subject, title, subtitle, accent:'#8b7cff', goal, steps:[{ kicker, title, body, aside, takeaway, visual }], keyPoints:[{ label, words, hint }] }] }",
           "每步只讲一个概念，body 控制在 80-120 字；建议 4-6 步。",
           "visual 只能用这几种：flow（nodes）、formula（formula/sub）、compare（columns）、table（headers/rows）、curve（d/markers）、diagram（nodes/edges）、pole（points）。",
@@ -8248,8 +13171,70 @@ window.__ModuleLoader__.load({
 
       const totalPercent = steps.length ? Math.round((safeStep + 1) / steps.length * 100) : 0;
       const done = Boolean(progress.completed && lesson && progress.completed[lesson.id]);
+      const lessonNeedle = lessonQuery.trim().toLowerCase();
+      const lessonStatusCounts = { all: state.lessons.length, doing: 0, done: 0, fresh: 0 };
+      state.lessons.forEach((item) => {
+        const info = lessonCardInfo(item);
+        if (info.done) lessonStatusCounts.done += 1;
+        else if (info.pct > 0) lessonStatusCounts.doing += 1;
+        else lessonStatusCounts.fresh += 1;
+      });
+      const lessonRows = state.lessons
+        .map((item, index) => ({ item, index }))
+        .filter(({ item }) => {
+          const info = lessonCardInfo(item);
+          if (lessonStatus === "doing" && !(!info.done && info.pct > 0)) return false;
+          if (lessonStatus === "done" && !info.done) return false;
+          if (lessonStatus === "fresh" && (info.done || info.pct > 0)) return false;
+          if (!lessonNeedle) return true;
+          return [item.title, item.subject, item.subtitle].filter(Boolean).join(" ").toLowerCase().includes(lessonNeedle);
+        });
 
-      return h("div", { className: "cwb-vibe-page" },
+      const pickRandomLesson = () => {
+        const pool = lessonRows.length ? lessonRows.map(({ item }) => item) : state.lessons;
+        if (!pool.length) return;
+        const choices = pool.length > 1 ? pool.filter((item) => !lesson || item.id !== lesson.id) : pool;
+        const pick = choices[Math.floor(Math.random() * choices.length)] || pool[0];
+        goLesson(pick.id);
+        setNotice(`随机打开：《${pick.title || "未命名课程"}》`);
+      };
+
+      react.useEffect(() => {
+        const onKey = (event) => {
+          if (!lesson || !steps.length || ask) return;
+          if (event.ctrlKey || event.metaKey || event.altKey) return;
+          const target = event.target;
+          const tag = target && target.tagName ? String(target.tagName).toLowerCase() : "";
+          if (target && (target.isContentEditable || tag === "input" || tag === "textarea" || tag === "select")) return;
+          if (event.key === "/") {
+            const input = lessonSearchRef.current;
+            const root = input && typeof input.closest === "function" ? input.closest(".cwb-vibe-page") : null;
+            if (!input || !root || typeof root.getClientRects !== "function" || root.getClientRects().length === 0) return;
+            event.preventDefault();
+            input.focus();
+            if (typeof input.select === "function") input.select();
+            return;
+          }
+          if (event.key === "ArrowRight") {
+            if (safeStep >= steps.length - 1) return;
+            event.preventDefault();
+            goStep(safeStep + 1);
+          } else if (event.key === "ArrowLeft") {
+            if (safeStep <= 0) return;
+            event.preventDefault();
+            goStep(safeStep - 1);
+          } else if (/^[1-9]$/.test(event.key)) {
+            const next = Number(event.key) - 1;
+            if (next >= steps.length || next === safeStep) return;
+            event.preventDefault();
+            goStep(next);
+          }
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+      }, [lessonId, safeStep, steps.length, ask, progress, state.lessons.length]);
+
+      return h("div", { className: "cwb-vibe-page", ...typeRootAttrs(typePrefs) },
         h("div", { className: "cwb-vibe-inner" },
           h("div", { className: "cwb-vibe-hero" },
             h("div", null,
@@ -8267,19 +13252,72 @@ window.__ModuleLoader__.load({
               h("span", null, "LEARN"),
             ),
           ),
-          h("div", { className: "cwb-vibe-library" }, state.lessons.map((item, index) => h("button", {
-            key: item.id,
-            type: "button",
-            className: `cwb-vibe-lesson-card${lesson && lesson.id === item.id ? " is-on" : ""}`,
-            style: { "--vibe-accent": item.accent || "#8b7cff" },
-            onClick: () => goLesson(item.id),
-          },
-            h("span", { className: "num" }, String(index + 1).padStart(2, "0")),
-            h("span", { className: "subj" }, item.subject || "未分类"),
-            h("b", null, item.title),
-            h("em", null, `${item.steps.length} 步 · ${item.keyPoints.length} 个关键点`),
-            progress.completed && progress.completed[item.id] ? h("i", { className: "done", "aria-label": "已完成" }) : null,
-          ))),
+          state.lessons.length > 1 ? h("div", { className: "cwb-vibe-filter" },
+            h("input", {
+              ref: lessonSearchRef,
+              className: "cwb-input",
+              value: lessonQuery,
+              onChange: (event) => setLessonQuery(event.target.value),
+              onKeyDown: (event) => {
+                if (event.key !== "Escape") return;
+                event.preventDefault();
+                if (lessonQuery) setLessonQuery("");
+                else if (event.currentTarget && typeof event.currentTarget.blur === "function") event.currentTarget.blur();
+              },
+              placeholder: "筛选课程：标题 / 学科 / 状态（按 / 聚焦）",
+              "aria-keyshortcuts": "/",
+              "aria-label": "筛选课程",
+            }),
+            lessonQuery ? h("button", { type: "button", className: "cwb-vibe-mini", onClick: () => setLessonQuery("") }, "清除") : null,
+            h("span", { className: "cwb-vibe-filter-count" }, `${lessonRows.length}/${state.lessons.length} 节`),
+          ) : null,
+          state.lessons.length ? h("div", { className: "cwb-vibe-statuschips", role: "group", "aria-label": "课程状态筛选" },
+            [
+              ["all", "全部"],
+              ["doing", "进行中"],
+              ["fresh", "未开始"],
+              ["done", "已完成"],
+            ].map(([id, label]) => h("button", {
+              key: id,
+              type: "button",
+              className: `cwb-vibe-statuschip${lessonStatus === id ? " is-on" : ""}`,
+              "aria-pressed": lessonStatus === id ? "true" : "false",
+              onClick: () => setLessonStatus(id),
+            }, label, h("em", null, lessonStatusCounts[id]))),
+            state.lessons.length > 1 ? h("button", {
+              type: "button", className: "cwb-vibe-statuschip cwb-vibe-random",
+              title: "从当前筛选结果中随机打开一课",
+              onClick: pickRandomLesson,
+            }, "随机一课") : null,
+          ) : null,
+          h("div", { className: "cwb-vibe-library" }, lessonRows.map(({ item, index }) => {
+            const cardInfo = lessonCardInfo(item);
+            return h("button", {
+              key: item.id,
+              type: "button",
+              className: `cwb-vibe-lesson-card${lesson && lesson.id === item.id ? " is-on" : ""}`,
+              style: { "--vibe-accent": item.accent || "#8b7cff" },
+              onClick: () => goLesson(item.id),
+            },
+              h("span", { className: "num" }, String(index + 1).padStart(2, "0")),
+              h("span", { className: "subj" }, item.subject || "未分类"),
+              h("b", null, item.title),
+              h("em", null, cardInfo.label),
+              cardInfo.pct > 0 ? h("span", { className: "cwb-vibe-card-progress", "aria-hidden": "true" },
+                h("i", { style: { width: `${cardInfo.pct}%` } }),
+              ) : null,
+              cardInfo.done ? h("i", { className: "done", "aria-label": "已完成" }) : null,
+            );
+          })),
+          state.status === "ready" && state.lessons.length > 0 && !lessonRows.length
+            ? h("div", { className: "cwb-vibe-empty" },
+                "没有匹配的课程，换个关键词或状态。",
+                h("button", {
+                  type: "button", className: "cwb-vibe-mini",
+                  onClick: () => { setLessonQuery(""); setLessonStatus("all"); },
+                }, "清除筛选"),
+              )
+            : null,
           h("div", { className: "cwb-vibe-toolbar" },
             h("span", { className: "cwb-vibe-status" }, state.errors.length ? `课程库有 ${state.errors.length} 个文件提示` : "读到本地课程库 · 进度自动保存"),
             h("span", { className: "spacer" }),
@@ -8292,6 +13330,7 @@ window.__ModuleLoader__.load({
               }),
               h("button", { type: "button", className: "cwb-vibe-mini primary", onClick: createLesson }, "AI 备课"),
             ),
+            h(TypeMenu, { key: "typemenu" }),
             h("button", { type: "button", className: "cwb-vibe-mini", onClick: refresh }, "刷新课程库"),
           ),
           state.status === "loading" ? h("div", { className: "cwb-vibe-empty" }, "正在读取 05-工具\\可视化课程…") : null,
@@ -8302,15 +13341,25 @@ window.__ModuleLoader__.load({
               h("div", { className: "cwb-vibe-stage-meta" },
                 h("span", { className: "cwb-vibe-subject" }, lesson.subject || "未分类"),
                 h("span", { className: "cwb-vibe-status" }, lesson.subtitle || ""),
+                h("button", {
+                  type: "button", className: "cwb-vibe-mini cwb-vibe-copybtn",
+                  title: "复制本课目标、步骤与关键点（纯文本）",
+                  onClick: () => { void copyLessonPoints(); },
+                }, "复制本课要点"),
               ),
               h("h2", { className: "cwb-vibe-stage-title" }, lesson.title),
               lesson.goal ? h("p", { className: "cwb-vibe-goal" }, `本课目标：${lesson.goal}`) : null,
               h("div", { className: "cwb-vibe-progress" },
                 h("div", { className: "cwb-vibe-progress-bar" }, h("i", { style: { width: `${totalPercent}%` } })),
                 h("span", { className: "cwb-vibe-progress-label" }, `STEP ${String(safeStep + 1).padStart(2, "0")} / ${String(steps.length).padStart(2, "0")}`),
-                h("div", { className: "cwb-vibe-dots" }, steps.map((_, index) => h("i", {
+                h("div", { className: "cwb-vibe-dots" }, steps.map((_, index) => h("button", {
                   key: `dot-${index}`,
+                  type: "button",
+                  title: `第 ${index + 1} 步`,
+                  "aria-label": `跳到第 ${index + 1} 步`,
+                  "aria-current": index === safeStep ? "step" : undefined,
                   className: `cwb-vibe-dot${index < safeStep ? " is-done" : ""}${index === safeStep ? " is-now" : ""}`,
+                  onClick: () => goStep(index),
                 }))),
               ),
             ),
@@ -8334,6 +13383,7 @@ window.__ModuleLoader__.load({
             ),
             h("div", { className: "cwb-vibe-stage-foot" },
               h("button", { type: "button", className: "cwb-vibe-btn ghost", disabled: safeStep === 0, onClick: () => goStep(safeStep - 1) }, "← 上一步"),
+              h("span", { className: "cwb-vibe-keys", title: "键盘：← → 切换步骤，数字键 1–9 直达" }, "← → 切步骤 · 1–9 直达"),
               h("span", { className: "spacer" }),
               safeStep === steps.length - 1
                 ? h("button", { type: "button", className: "cwb-vibe-btn primary", onClick: () => { setNotice("下面就是第 3 关：换你讲一遍。"); if (teachRef.current) teachRef.current.scrollIntoView({ behavior: "smooth", block: "center" }); } }, "我学完了 · 换我讲")
@@ -8376,6 +13426,7 @@ window.__ModuleLoader__.load({
               h("b", null, done ? "✓ 这一课已完成" : "学完不等于讲得出来"),
               h("span", null, done ? "进度已保存在本机。" : "复述达标后，点右侧完成；也可以先标记，之后再回来重讲。"),
               h("span", { className: "spacer" }),
+              done ? h("button", { type: "button", className: "cwb-vibe-btn ghost", onClick: resetLesson, title: "清空本课步骤进度、复述草稿和完成标记" }, "重学本课") : null,
               done ? h("button", { type: "button", className: "cwb-vibe-btn", onClick: nextLesson }, "下一课 →") : h("button", { type: "button", className: "cwb-vibe-btn primary", onClick: markComplete }, "完成这一课"),
             ),
           ) : null,
@@ -8429,11 +13480,18 @@ window.__ModuleLoader__.load({
       const [error, setError] = react.useState(null);
       const [importing, setImporting] = react.useState(false);
       const [importMessage, setImportMessage] = react.useState(null);
+      const [dayCopy, setDayCopy] = react.useState(null);
+      const [weekCopy, setWeekCopy] = react.useState(null);
+      const [detailHeading, setDetailHeading] = react.useState(0);
       const fileInputRef = react.useRef(null);
       const monthSwipeRef = react.useRef(null);
       const calendarSuppressClickRef = react.useRef(false);
+      const calendarGridRef = react.useRef(null);
+      const detailBodyRef = react.useRef(null);
       const [monthCursor, setMonthCursor] = react.useState(() => localDateKey().slice(0, 7));
+      const [jumpDate, setJumpDate] = react.useState(() => localDateKey());
       const localLayout = useLayoutMode();
+      const [typePrefs, setTypePrefs] = useTypePrefs();
       const layoutEditing = embedded ? Boolean(props && props.layoutEditing) : localLayout.editing;
       const layoutResetSignal = embedded ? Number(props && props.layoutResetSignal) || 0 : localLayout.resetSignal;
 
@@ -8501,6 +13559,7 @@ window.__ModuleLoader__.load({
         const hay = `${n.title} ${n.excerpt} ${(n.tags || []).join(" ")}`.toLowerCase();
         return hay.includes(needle);
       });
+      const filterActive = Boolean(subject || type || needle);
 
       const dayMap = new Map();
       const ensureDay = (date) => {
@@ -8534,6 +13593,89 @@ window.__ModuleLoader__.load({
       const activeDate = /^\d{4}-\d{2}-\d{2}$/.test(String(openDate || ""))
         ? openDate
         : today;
+      react.useEffect(() => { setJumpDate(activeDate); }, [activeDate]);
+      const weekPad = (value) => String(value).padStart(2, "0");
+      const weekAnchor = new Date(`${today}T00:00:00`);
+      const weekStart = new Date(weekAnchor.getTime());
+      weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7));
+      const weekDays = Array.from({ length: 7 }, (_, index) => {
+        const dayDate = new Date(weekStart.getTime());
+        dayDate.setDate(weekStart.getDate() + index);
+        const key = `${dayDate.getFullYear()}-${weekPad(dayDate.getMonth() + 1)}-${weekPad(dayDate.getDate())}`;
+        const entry = dayMap.get(key);
+        return {
+          date: key,
+          weekday: "一二三四五六日"[index],
+          day: dayDate.getDate(),
+          minutes: entry ? Number(entry.minutes) || 0 : 0,
+          notes: entry ? entry.notes.length : 0,
+          rest: Boolean(entry && entry.rest),
+          active: key === activeDate,
+          today: key === today,
+        };
+      });
+      const weekEnd = weekDays[weekDays.length - 1].date;
+      const weekTotalMinutes = weekDays.reduce((sum, day) => sum + day.minutes, 0);
+      const weekTotalNotes = weekDays.reduce((sum, day) => sum + day.notes, 0);
+      const weekGoal = Number(checkin.goal) || 60;
+      const weekGoalDays = weekDays.filter((day) => !day.rest).length;
+      const weekHitDays = weekDays.filter((day) => !day.rest && day.minutes >= weekGoal).length;
+      const weekMaxMinutes = Math.max(1, weekGoal, ...weekDays.map((day) => day.minutes));
+      const copyWeekSummary = async () => {
+        const lines = [
+          `本周学习小结（${weekDays[0].date} ~ ${weekEnd}）`,
+          `学习 ${weekTotalMinutes} 分钟 · 笔记 ${weekTotalNotes} 篇 · 达标 ${weekHitDays}/${weekGoalDays} 天（目标 ${weekGoal} 分钟/天）`,
+          "",
+        ];
+        weekDays.forEach((day) => {
+          const entry = dayMap.get(day.date);
+          const noteList = entry ? entry.notes : [];
+          lines.push(`- 周${day.weekday} ${day.date.slice(5)}：${day.rest ? "休息日" : `${day.minutes} 分钟`} · ${noteList.length} 篇笔记`);
+          noteList.forEach((note) => {
+            lines.push(`  - ${note.title}${note.subject ? `（${note.subject}）` : ""}`);
+          });
+        });
+        if (filterActive) lines.push("", `（当前笔记筛选：${[subject, type, query.trim()].filter(Boolean).join(" / ")}；笔记清单按当前筛选统计）`);
+        const ok = await copyTextToClipboard(lines.join("\n"));
+        setWeekCopy(ok ? "ok" : "fail");
+        window.setTimeout(() => setWeekCopy(null), 1800);
+      };
+      const weekStrip = h("div", { className: "cwb-week-strip" },
+        h("div", { className: "cwb-week-head" },
+          h("div", { className: "cwb-week-title" },
+            h("b", null, "本周节奏"),
+            h("span", null, `${weekDays[0].date.slice(5)} ~ ${weekEnd.slice(5)}`),
+          ),
+          h("div", { className: "cwb-week-stats" },
+            h("span", null, `合计 ${weekTotalMinutes} 分钟`),
+            h("span", null, `${weekTotalNotes} 篇笔记`),
+            h("span", null, `达标 ${weekHitDays}/${weekGoalDays} 天`),
+          ),
+          h("button", {
+            type: "button", className: `cwb-week-copy${weekCopy === "ok" ? " is-done" : ""}`,
+            title: "复制本周学习分钟与笔记清单（Markdown，可直接贴进周复盘）",
+            onClick: () => { void copyWeekSummary(); },
+          }, weekCopy === "ok" ? "已复制本周" : weekCopy === "fail" ? "复制失败" : "复制本周小结"),
+        ),
+        h("div", { className: "cwb-week-days" }, weekDays.map((day) => h("button", {
+          key: day.date,
+          type: "button",
+          className: `cwb-week-day${day.active ? " is-on" : ""}${day.today ? " is-today" : ""}${day.rest ? " is-rest" : ""}`,
+          title: `${day.date} · ${day.rest ? "休息日" : `${day.minutes} 分钟`} · ${day.notes} 篇笔记`,
+          "aria-pressed": day.active ? "true" : "false",
+          onClick: () => pickDate(day.date),
+        },
+          h("span", { className: "cwb-week-wd" }, day.today ? "今" : day.weekday),
+          h("span", { className: "cwb-week-bar" },
+            h("i", { style: { height: `${day.minutes > 0 ? Math.max(8, Math.round(day.minutes / weekMaxMinutes * 100)) : 0}%` } })),
+          h("b", { className: "cwb-week-min" }, day.rest ? "休" : (day.minutes > 0 ? day.minutes : "—")),
+          h("em", { className: `cwb-week-dot${day.notes > 0 ? " has" : ""}`, title: `${day.notes} 篇笔记` }),
+        ))),
+        h("div", { className: "cwb-week-legend" },
+          h("span", null, `柱高 = 学习分钟（满格 ${weekMaxMinutes}）`),
+          h("span", null, "点某一天可在日历中定位"),
+        ),
+      );
 
       const monthKey = /^\d{4}-\d{2}$/.test(String(monthCursor || ""))
         ? monthCursor
@@ -8588,6 +13730,71 @@ window.__ModuleLoader__.load({
         if (String(date).slice(0, 7) !== monthKey) setMonthCursor(String(date).slice(0, 7));
       };
 
+      const focusCalendarDay = () => {
+        window.requestAnimationFrame(() => {
+          const grid = calendarGridRef.current;
+          const node = grid && typeof grid.querySelector === "function" ? grid.querySelector(".cwb-cal-day.is-on") : null;
+          if (node && typeof node.focus === "function") node.focus({ preventScroll: true });
+        });
+      };
+
+      const jumpToDate = (value) => {
+        const key = String(value || "").trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return false;
+        const parts = key.split("-").map(Number);
+        const parsed = new Date(parts[0], parts[1] - 1, parts[2]);
+        if (parsed.getFullYear() !== parts[0] || parsed.getMonth() !== parts[1] - 1 || parsed.getDate() !== parts[2]) return false;
+        pickDate(key);
+        focusCalendarDay();
+        return true;
+      };
+
+      const stepActiveDate = (days) => {
+        const base = /^\d{4}-\d{2}-\d{2}$/.test(activeDate) ? activeDate : today;
+        const parts = base.split("-").map(Number);
+        const next = new Date(parts[0], parts[1] - 1, parts[2] + days);
+        const key = `${next.getFullYear()}-${pad2(next.getMonth() + 1)}-${pad2(next.getDate())}`;
+        pickDate(key);
+        focusCalendarDay();
+      };
+
+      const stepActiveMonth = (deltaMonths) => {
+        const base = /^\d{4}-\d{2}-\d{2}$/.test(activeDate) ? activeDate : today;
+        const parts = base.split("-").map(Number);
+        const first = new Date(parts[0], parts[1] - 1 + deltaMonths, 1);
+        const maxDay = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+        const key = `${first.getFullYear()}-${pad2(first.getMonth() + 1)}-${pad2(Math.min(parts[2], maxDay))}`;
+        pickDate(key);
+        focusCalendarDay();
+      };
+
+      const onCalendarKeyDown = (event) => {
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          stepActiveDate(-1);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          stepActiveDate(1);
+        } else if (event.key === "ArrowUp") {
+          event.preventDefault();
+          stepActiveDate(-7);
+        } else if (event.key === "ArrowDown") {
+          event.preventDefault();
+          stepActiveDate(7);
+        } else if (event.key === "PageUp") {
+          event.preventDefault();
+          stepActiveMonth(-1);
+        } else if (event.key === "PageDown") {
+          event.preventDefault();
+          stepActiveMonth(1);
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          jumpToToday();
+          focusCalendarDay();
+        }
+      };
+
       const startMonthSwipe = (event) => {
         if (event.pointerType !== "touch" && event.button !== 0) return;
         monthSwipeRef.current = {
@@ -8636,6 +13843,7 @@ window.__ModuleLoader__.load({
       };
 
       const openNote = async (note) => {
+        setDetailHeading(0);
         setSelected({ note, status: "loading", content: "", error: null });
         try {
           const url = new URL(`${NOTE_CONTENT_URL}?id=${encodeURIComponent(note.id)}`, document.baseURI).href;
@@ -8712,6 +13920,7 @@ window.__ModuleLoader__.load({
           key: cell.date,
           title: `${cell.date} · ${noteCount} 篇 · ${minutes} 分钟${rest ? " · 休息" : ""}`,
           "aria-pressed": isOpen ? "true" : "false",
+          tabIndex: isOpen ? 0 : -1,
           onClick: () => pickDate(cell.date),
         },
           h("span", { className: "cwb-cal-daynum" }, String(cell.day)),
@@ -8729,11 +13938,36 @@ window.__ModuleLoader__.load({
         minutes: 0,
         rest: false,
       };
+      const copyDaySummary = async () => {
+        const lines = [
+          `${dateLabel(activeDay.date)} · ${weekdayLabel(activeDay.date)}`,
+          `学习 ${Number(activeDay.minutes) || 0} 分钟 · ${activeDay.notes.length} 篇笔记${activeDay.rest ? " · 休息日" : ""}`,
+        ];
+        if (activeDay.notes.length) {
+          lines.push("");
+          activeDay.notes.forEach((note) => {
+            lines.push(`- ${note.title}（${note.subject || "未分类"} · ${note.type || "笔记"} · ${note.words || 0} 字）`);
+          });
+        }
+        const ok = await copyTextToClipboard(lines.join("\n"));
+        setDayCopy(ok ? "ok" : "fail");
+        window.setTimeout(() => setDayCopy(null), 1800);
+      };
       const dayPanel = h("div", { className: "cwb-cal-panel" },
         h("div", { className: "cwb-cal-panel-head" },
           h("b", null, dateLabel(activeDay.date)),
           h("span", null, weekdayLabel(activeDay.date)),
           h("em", null, `${activeDay.notes.length} 篇 · ${activeDay.minutes} 分钟${activeDay.rest ? " · 休息" : ""}`),
+          h("button", {
+            className: "cwb-mini cwb-cal-copy", type: "button",
+            title: "复制这一天的学习分钟与笔记清单",
+            onClick: () => { void copyDaySummary(); },
+          }, dayCopy === "ok" ? "已复制" : dayCopy === "fail" ? "复制失败" : "复制当天"),
+          activeDate !== today ? h("button", {
+            className: "cwb-mini cwb-cal-back-today", type: "button",
+            title: "回到今天并查看今天的笔记",
+            onClick: jumpToToday,
+          }, "回到今天") : null,
         ),
         activeDay.notes.length
           ? h("div", { className: "cwb-cal-notes" },
@@ -8755,6 +13989,10 @@ window.__ModuleLoader__.load({
               : "这一天没有笔记。"),
       );
 
+      const monthDays = groups.filter((day) => String(day.date).startsWith(`${monthKey}-`));
+      const monthNoteCount = monthDays.reduce((sum, day) => sum + day.notes.length, 0);
+      const monthMinutes = monthDays.reduce((sum, day) => sum + (Number(day.minutes) || 0), 0);
+      const monthStudyDays = monthDays.filter((day) => day.notes.length > 0 || Number(day.minutes) > 0).length;
       const calendarNode = h("div", { className: "cwb-cal" },
         h("div", { className: "cwb-cal-head" },
           h("div", { className: "cwb-cal-month-title" },
@@ -8762,17 +14000,51 @@ window.__ModuleLoader__.load({
             h("span", null, weekNo ? `第${weekNo}周` : ""),
           ),
           h("div", { className: "cwb-cal-head-actions" },
+            h("div", { className: "cwb-cal-jump", title: "输入或选择日期，直接跳到那一天" },
+              h("input", {
+                type: "date", className: "cwb-cal-jump-input", value: jumpDate,
+                "aria-label": "选择要跳转的日期",
+                onChange: (event) => {
+                  const value = event.target.value;
+                  setJumpDate(value);
+                  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) jumpToDate(value);
+                },
+                onKeyDown: (event) => {
+                  if (event.key !== "Enter") return;
+                  event.preventDefault();
+                  if (!jumpToDate(jumpDate)) setJumpDate(activeDate);
+                },
+              }),
+              h("button", {
+                type: "button", className: "cwb-cal-jump-go",
+                title: "跳到所选日期",
+                disabled: !/^\d{4}-\d{2}-\d{2}$/.test(jumpDate),
+                onClick: () => { if (!jumpToDate(jumpDate)) setJumpDate(activeDate); },
+              }, "跳转"),
+            ),
             h("button", { className: "cwb-cal-today", type: "button", onClick: jumpToToday }, "今天"),
             h("button", { type: "button", title: "上个月", "aria-label": "上个月", onClick: () => shiftMonth(-1) }, "‹"),
             h("button", { type: "button", title: "下个月", "aria-label": "下个月", onClick: () => shiftMonth(1) }, "›"),
           ),
         ),
-        h("div", { className: "cwb-cal-hint" }, "左右滑动换月 · 点日期看当天笔记"),
+        h("div", { className: "cwb-cal-hint" },
+          h("span", { className: "cwb-cal-hint-keys" }, "方向键换日 · PgUp/PgDn 换月 · Home 回今天 · 日期框直达任意一天 · 左右滑动换月"),
+          filterActive ? h("span", { className: "cwb-cal-filter-hit" }, `筛选命中 ${filtered.length} 篇`) : null,
+          h("span", { className: "cwb-cal-month-stats" },
+            monthStudyDays || monthNoteCount || monthMinutes
+              ? `本月 ${monthStudyDays} 天有记录 · ${monthNoteCount} 篇笔记 · ${monthMinutes} 分钟`
+              : "本月暂无学习记录",
+          ),
+        ),
         h("div", { className: "cwb-cal-weekdays" },
           WEEKDAY_NAMES.map((name) => h("span", { key: name }, name)),
         ),
         h("div", {
           className: "cwb-cal-grid",
+          ref: calendarGridRef,
+          role: "group",
+          "aria-label": "学习月历：方向键切换日期，PageUp / PageDown 切换月份，Home 回到今天",
+          onKeyDown: onCalendarKeyDown,
           onPointerDown: startMonthSwipe,
           onPointerMove: moveMonthSwipe,
           onPointerUp: endMonthSwipe,
@@ -8781,6 +14053,47 @@ window.__ModuleLoader__.load({
         }, monthCells.map(monthCell)),
         dayPanel,
       );
+
+      const detailOutline = selected && selected.status === "ready" && selected.content
+        ? extractMarkdownOutline(selected.content)
+        : [];
+      const detailShowOutline = detailOutline.length >= 2;
+      const jumpToDetailHeading = (index) => {
+        setDetailHeading(index);
+        const wrap = detailBodyRef.current;
+        if (!wrap || typeof wrap.querySelectorAll !== "function") return;
+        const nodes = wrap.querySelectorAll(".cwb-md h1, .cwb-md h2, .cwb-md h3, .cwb-md h4");
+        const target = nodes[index];
+        if (target && typeof target.scrollIntoView === "function") {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      };
+      react.useEffect(() => {
+        if (!detailShowOutline) return undefined;
+        const wrap = detailBodyRef.current;
+        if (!wrap) return undefined;
+        const scroller = wrap.closest(".cwb-board") || wrap.closest(".cwb-daily-detail");
+        if (!scroller) return undefined;
+        let raf = 0;
+        const update = () => {
+          raf = 0;
+          const nodes = wrap.querySelectorAll(".cwb-md h1, .cwb-md h2, .cwb-md h3, .cwb-md h4");
+          if (!nodes.length) return;
+          const top = scroller.getBoundingClientRect().top;
+          let current = 0;
+          nodes.forEach((node, i) => {
+            if (node.getBoundingClientRect().top - top <= 130) current = i;
+          });
+          setDetailHeading(current);
+        };
+        const onScroll = () => { if (!raf) raf = window.requestAnimationFrame(update); };
+        scroller.addEventListener("scroll", onScroll, { passive: true });
+        update();
+        return () => {
+          scroller.removeEventListener("scroll", onScroll);
+          if (raf) window.cancelAnimationFrame(raf);
+        };
+      }, [detailShowOutline, selected?.note?.id, selected?.content]);
 
       const selectedAttachment = selected?.note?.attachment || "";
       const selectedAttachmentKind = selected?.note?.attachment_kind || "";
@@ -8830,9 +14143,22 @@ window.__ModuleLoader__.load({
                 : null,
             )
           : null,
+        selected.status === "ready" && selected.content ? h(ReadingTools, { text: selected.content }) : null,
+        detailShowOutline ? h("nav", { className: "cwb-readtoc cwb-daily-readtoc", "aria-label": "文内目录" },
+          h("span", { className: "cwb-readtoc-label" }, "目录"),
+          h("div", { className: "cwb-readtoc-list" },
+            detailOutline.map((item, index) => h("button", {
+              key: `daily-toc-${index}`, type: "button",
+              className: `cwb-readtoc-item is-l${item.level}${detailHeading === index ? " is-on" : ""}`,
+              title: item.text,
+              "aria-current": detailHeading === index ? "true" : undefined,
+              onClick: () => jumpToDetailHeading(index),
+            }, item.text)),
+          ),
+        ) : null,
         selected.status === "ready"
           ? (selected.content
-              ? h("div", { className: "cwb-md", dangerouslySetInnerHTML: { __html: markdownToHtml(selected.content) } })
+              ? h("div", { className: "cwb-md", ref: detailBodyRef, dangerouslySetInnerHTML: { __html: markdownToHtml(selected.content) } })
               : h("div", { className: "cwb-empty" }, "这篇笔记没有正文。"))
           : null,
         selected.status === "error" && selected.note.excerpt
@@ -8842,13 +14168,13 @@ window.__ModuleLoader__.load({
 
       const timelineNode = detail || (notesState.status === "loading" && !notes.length
         ? h("div", { className: "cwb-empty" }, "正在读取笔记与进度…")
-        : calendarNode);
+        : h("div", { className: "cwb-cal-stack" }, weekStrip, calendarNode));
 
       const card = h(Card, {
         title: "每日学习与进度",
         meta: `${notes.length} 篇 · ${groups.length} 个学习日`,
         className: embedded ? "" : "cwb-page-dark",
-        actions: embedded ? null : layoutActions(localLayout),
+        actions: embedded ? null : [h(TypeMenu, { key: "typemenu" }), ...(layoutActions(localLayout) || [])],
       },
         h(LayoutHint, { editing: embedded ? false : layoutEditing }),
         h(LayoutGroup, {
@@ -8928,6 +14254,10 @@ window.__ModuleLoader__.load({
               placeholder: "搜索标题 / 标签 / 摘要",
               onChange: (event) => setQuery(event.target.value),
             }),
+            filterActive ? h("button", {
+              className: "cwb-btn cwb-filter-clear", type: "button",
+              onClick: () => { setSubject(""); setType(""); setQuery(""); },
+            }, "清除筛选") : null,
             h("button", {
               className: "cwb-btn", type: "button", disabled: refreshing,
               onClick: () => { void load(true); },
@@ -8959,7 +14289,7 @@ window.__ModuleLoader__.load({
       );
       return embedded
         ? card
-        : h("div", { className: "cwb-board cwb-daily-board" }, card);
+        : h("div", { className: "cwb-board cwb-daily-board", ...typeRootAttrs(typePrefs) }, card);
     }
 
     function Heatmap(props) {
@@ -9036,7 +14366,7 @@ window.__ModuleLoader__.load({
           "把题目整理成规范 Markdown：## 题 N：标题；### 题干；### 选项（每个选项单独一行）；### 答案；### 解题步骤（1. 2. 3. 每步独立）；### 图示；### 易错；### 考点。",
           "公式用 LaTeX；有原题图就写 ![](相对路径) 或让我补图，没有图就由脚本自动生成解题路径图，不要伪造学科示意图。",
           "把 Markdown 写到 06-笔记/详解源/<简短英文或拼音 slug>.md；如果同名文件已存在，先读再决定追加或换名，不要覆盖旧文件。",
-          "然后运行：python \"$env:CONTROL_WORKBENCH_ROOT\\05-工具\\详解.py\" \"$env:CONTROL_WORKBENCH_ROOT\\06-笔记\\详解源\\<slug>.md\" --out \"$env:CONTROL_WORKBENCH_ROOT\\06-笔记\\详解\\<slug>-详解.html\" --title \"页面标题\" --subject \"科目\" --json",
+          "然后运行：python \"D:\\学习工作台\\05-工具\\详解.py\" \"D:\\学习工作台\\06-笔记\\详解源\\<slug>.md\" --out \"D:\\学习工作台\\06-笔记\\详解\\<slug>-详解.html\" --title \"页面标题\" --subject \"科目\" --json",
           "最后只报告：生成了几题、HTML 路径、有没有缺图/缺答案；不要粘贴整页 HTML。",
           "",
           "题目 / 现有解析：",
@@ -9045,7 +14375,7 @@ window.__ModuleLoader__.load({
       }
       if (mode === "quiz") {
         return [
-          "请使用 study-coach 技能，从 当前科目的题库 抽 5 道当前章节的题考我。",
+          "请使用 study-coach 技能，从 05-工具/题库.md 抽 5 道当前章节的题考我。",
           "一次只发题目，不发答案；等我作答后再逐题判分。",
           "判分给三样：正确答案、错在哪一步、下次识别特征；错题按 C/M/J/A/R/T 归类。",
           "如果正确率低于 60%，停止推新章，告诉我回补哪一节。",
@@ -9171,6 +14501,8 @@ window.__ModuleLoader__.load({
       { id: "ghibli-dusk", label: "风之丘", dynamic: true },
       { id: "seaside-town", label: "海街晴日", dynamic: true },
       { id: "water-train", label: "水镜列车", dynamic: true },
+      { id: "aurora-snow", label: "极光雪原", dynamic: true },
+      { id: "wheat-dusk", label: "麦浪黄昏", dynamic: true },
     ];
     const IMMERSIVE_DYNAMIC_IDS = IMMERSIVE_THEMES.filter((item) => item.dynamic).map((item) => item.id);
     const IMMERSIVE_AUTO_MS = 75000;
@@ -9318,13 +14650,32 @@ window.__ModuleLoader__.load({
 
       react.useEffect(() => {
         const onKey = (event) => {
+          const tag = event.target && event.target.tagName;
+          const typing = tag === "INPUT" || tag === "TEXTAREA" || !!(event.target && event.target.isContentEditable);
           if (event.key === "Escape") {
-            if (event.target && ["INPUT", "TEXTAREA"].includes(event.target.tagName)) return;
+            if (typing) return;
             event.preventDefault();
             onExitRef.current();
             return;
           }
-          if (event.key === " " && event.target && !["INPUT", "TEXTAREA", "BUTTON"].includes(event.target.tagName)) {
+          if (typing) return;
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            if (event.metaKey || event.ctrlKey || event.altKey) return;
+            event.preventDefault();
+            setAutoTheme(false);
+            setTheme((current) => {
+              const index = IMMERSIVE_THEMES.findIndex((item) => item.id === current);
+              const step = event.key === "ArrowRight" ? 1 : -1;
+              return IMMERSIVE_THEMES[(index + step + IMMERSIVE_THEMES.length) % IMMERSIVE_THEMES.length].id;
+            });
+            return;
+          }
+          if ((event.key === "t" || event.key === "T") && !event.metaKey && !event.ctrlKey && !event.altKey) {
+            event.preventDefault();
+            setAutoTheme((value) => !value);
+            return;
+          }
+          if (event.key === " " && tag !== "BUTTON") {
             event.preventDefault();
             setFocusDone(false);
             setFocusLeft((value) => (value <= 0 ? focusTotal : value));
@@ -9425,6 +14776,7 @@ window.__ModuleLoader__.load({
       const clock = `${padClock(now.getHours())}:${padClock(now.getMinutes())}`;
       const weekday = "日一二三四五六"[now.getDay()];
       const quote = IMMERSIVE_QUOTES[now.getDate() % IMMERSIVE_QUOTES.length];
+      const themeMeta = IMMERSIVE_THEMES.find((item) => item.id === theme) || IMMERSIVE_THEMES[0];
 
       return h("div", {
         className: `cwb-imm ${idle ? "is-idle" : ""} ${focusRunning ? "is-running" : ""}`,
@@ -9448,7 +14800,9 @@ window.__ModuleLoader__.load({
           h("i", { className: "cwb-imm-city" }),
           h("i", { className: "cwb-imm-sea" }),
           h("i", { className: "cwb-imm-town" }),
+          h("i", { className: "cwb-imm-town2" }),
           h("i", { className: "cwb-imm-train" }),
+          h("i", { className: "cwb-imm-train2" }),
           h("i", { className: "cwb-imm-bokeh" }),
           h("i", { className: "cwb-imm-foreground" }),
           h("i", { className: "cwb-imm-birds" },
@@ -9472,13 +14826,18 @@ window.__ModuleLoader__.load({
               h("i", null),
               focusRunning ? "专注中" : focusDone ? "已完成" : "准备开始",
             ),
+            h("span", { className: "cwb-imm-theme-now", title: "← / → 切换主题 · T 自动轮换" }, themeMeta.label),
             h("button", {
               type: "button",
               className: `cwb-imm-auto ${autoTheme ? "is-on" : ""}`,
-              title: autoTheme ? "动态主题自动轮换中，点击暂停" : "点击开启动态主题自动轮换",
+              title: autoTheme ? "动态主题自动轮换中，点击暂停（快捷键 T）" : "点击开启动态主题自动轮换（快捷键 T）",
               "aria-label": autoTheme ? "暂停自动轮换" : "开启自动轮换",
               "aria-pressed": autoTheme,
-              onClick: () => setAutoTheme((value) => !value),
+              onClick: () => {
+                const next = !autoTheme;
+                setAutoTheme(next);
+                if (next && !IMMERSIVE_DYNAMIC_IDS.includes(theme)) setTheme(IMMERSIVE_DYNAMIC_IDS[0]);
+              },
             },
               h("i", null),
               autoTheme ? "自动" : "手动",
@@ -9667,10 +15026,289 @@ window.__ModuleLoader__.load({
             ),
           ),
         ),
-        h("div", { className: "cwb-imm-hint" }, "空格 开始 / 暂停 · Esc 退出 · 自定义 1–180 分钟 · 鼠标移动唤出信息"),
+        h("div", { className: "cwb-imm-hint" }, "空格 开始 / 暂停 · ← / → 切换主题 · T 自动轮换 · Esc 退出 · 自定义 1–180 分钟 · 鼠标移动唤出信息"),
       );
     }
 
+
+    function NeonCharts(props) {
+      const d = (props && props.data) || {};
+      const [chartRange, setChartRange] = react.useState("7d");
+      const ck = d.checkin || {};
+      const rv = d.review || {};
+      const wr = d.wrong || {};
+      const ph = d.phase || {};
+      const longSubs = d.subjects && Array.isArray(d.subjects.long) ? d.subjects.long : [];
+      const sprintSubs = d.subjects && Array.isArray(d.subjects.sprint) ? d.subjects.sprint : [];
+      const num = (value) => { const n = Number(value); return Number.isFinite(n) ? n : 0; };
+      const clampPct = (value) => Math.max(0, Math.min(100, Math.round(num(value))));
+      const phasePct = clampPct(ph.pct);
+      const todayPct = clampPct(ck.day_pct);
+      const reviewPct = num(rv.total) > 0 ? clampPct(num(rv.mastered) / num(rv.total) * 100) : 0;
+      const wrongPct = num(wr.total) > 0 ? clampPct(num(wr.passed) / num(wr.total) * 100) : 0;
+      const ringToneColors = { violet: ["#8b5cf6", "#00e5ff"], cyan: ["#00e5ff", "#8b5cf6"], magenta: ["#ff2bd6", "#ffbe6b"], lime: ["#c8ff4d", "#00e5ff"] };
+      const ringR = 31;
+      const ringCirc = 2 * Math.PI * ringR;
+      const rings = [
+        { key: "phase", label: "阶段进度", en: "PHASE", tone: "violet", pct: phasePct, value: `${phasePct}%`, sub: ph.id ? `${ph.id} ${ph.name || ""} · ${num(ph.day)}/${num(ph.total)} 天` : "阶段未知", empty: false },
+        { key: "today", label: "今日目标", en: "TODAY", tone: "cyan", pct: todayPct, value: `${todayPct}%`, sub: `${num(ck.today_minutes)} / ${num(ck.goal) || 60} 分钟`, empty: false },
+        { key: "review", label: "复习掌握", en: "REVIEW", tone: "magenta", pct: reviewPct, value: num(rv.total) > 0 ? `${reviewPct}%` : "—", sub: num(rv.total) > 0 ? `${num(rv.mastered)} / ${num(rv.total)} 项` : "暂无复习项", empty: num(rv.total) <= 0 },
+        { key: "wrong", label: "错题过关", en: "ERRORS", tone: "lime", pct: wrongPct, value: num(wr.total) > 0 ? `${wrongPct}%` : "—", sub: num(wr.total) > 0 ? `${num(wr.passed)} / ${num(wr.total)} 道` : "暂无错题记录", empty: num(wr.total) <= 0 },
+      ];
+      const weekNames = ["日", "一", "二", "三", "四", "五", "六"];
+      const rawWeeks = Array.isArray(ck.weeks) ? ck.weeks.filter((w) => Array.isArray(w)) : [];
+      const rawLastWeek = rawWeeks.length ? rawWeeks[rawWeeks.length - 1] : [];
+      const week = Array.isArray(rawLastWeek) ? rawLastWeek.slice(0, 7) : [];
+      const flatDays = [];
+      rawWeeks.forEach((w) => w.forEach((item) => { if (item && item.date) flatDays.push(item); }));
+      const last7 = flatDays.slice(-7);
+      const last4Weeks = rawWeeks.slice(-4).map((w, idx) => {
+        const valid = w.filter((item) => item && item.date);
+        const total = valid.reduce((sum, item) => sum + num(item.minutes), 0);
+        const firstDate = valid.length ? String(valid[0].date) : "";
+        const lastDate = valid.length ? String(valid[valid.length - 1].date) : "";
+        let label = `第 ${rawWeeks.length - Math.min(4, rawWeeks.length) + idx + 1} 周`;
+        if (firstDate) {
+          const dt = new Date(`${firstDate}T00:00:00`);
+          if (!Number.isNaN(dt.getTime())) label = `${String(dt.getMonth() + 1).padStart(2, "0")}/${String(dt.getDate()).padStart(2, "0")} 周`;
+        }
+        return { date: firstDate || `week-${idx}`, label, minutes: total, rangeText: firstDate ? `${firstDate.slice(5)} ~ ${lastDate.slice(5)}` : "—" };
+      });
+      const dayLabel = (dateText) => {
+        if (!dateText) return "—";
+        const dt = new Date(`${dateText}T00:00:00`);
+        if (Number.isNaN(dt.getTime())) return String(dateText).slice(5);
+        return `周${weekNames[dt.getDay()]} ${String(dateText).slice(8, 10)}`;
+      };
+      const goal = Math.max(1, num(ck.goal) || 60);
+      const isFourWeek = chartRange === "4w";
+      const chartItems = isFourWeek
+        ? last4Weeks.map((w) => ({ key: w.date, label: w.label, minutes: w.minutes, title: `${w.rangeText} · 合计 ${w.minutes} 分钟` }))
+        : (last7.length ? last7 : week).map((item) => ({ key: item.date, label: dayLabel(item.date), minutes: num(item.minutes), title: `${item.date} · ${num(item.minutes)} 分钟` }));
+      const chartTotal = chartItems.reduce((sum, item) => sum + item.minutes, 0);
+      const chartPeak = chartItems.length ? Math.max(...chartItems.map((item) => item.minutes)) : 0;
+      const chartGoal = isFourWeek ? goal * 7 : goal;
+      const axisMax = Math.max(chartGoal, chartPeak, 1);
+      const goalLinePct = Math.max(0, Math.min(100, chartGoal / axisMax * 100));
+      const chartHit = chartItems.filter((item) => item.minutes >= chartGoal).length;
+      const chartEmpty = chartItems.length === 0;
+      const chartUnit = isFourWeek ? `分钟 / ${chartItems.length} 周` : `分钟 / ${chartItems.length} 天`;
+      const chartLead = isFourWeek ? `近 ${chartItems.length} 周` : "近 7 天";
+      const chartAria = isFourWeek ? `近 ${chartItems.length} 周每周学习分钟柱状图，合计 ${chartTotal} 分钟` : `近 ${chartItems.length} 天学习分钟柱状图，合计 ${chartTotal} 分钟`;
+      const chartPeakUnit = isFourWeek ? "单周峰值" : "单日峰值";
+      const donutColors = ["#00e5ff", "#ff2bd6", "#8b5cf6", "#c8ff4d", "#ffbe6b"];
+      const longTargetTotal = longSubs.reduce((sum, s) => sum + num(s && s.hours_per_week), 0);
+      let donutCursor = 0;
+      const donutSegments = longSubs.map((s, idx) => {
+        const hours = num(s.hours_per_week);
+        const frac = longTargetTotal > 0 ? hours / longTargetTotal : 0;
+        const startFrac = donutCursor;
+        donutCursor += frac;
+        return { name: s.name || "未命名科目", hours, pct: longTargetTotal > 0 ? Math.round(hours / longTargetTotal * 100) : 0, paused: Boolean(s.paused), color: donutColors[idx % donutColors.length], startFrac, frac };
+      });
+      const donutGap = donutSegments.length > 1 ? 0.9 : 0;
+      const totalHoursText = Number.isInteger(longTargetTotal) ? String(longTargetTotal) : longTargetTotal.toFixed(1);
+      const allLongPaused = longSubs.length > 0 && longSubs.every((s) => s.paused);
+      const targetMax = Math.max(1, ...longSubs.map((s) => num(s && s.hours_per_week)));
+      const longRows = longSubs.map((s) => {
+        const target = num(s.hours_per_week);
+        const actual = num(s.hours_week);
+        const targetPct = Math.max(0, Math.min(100, target / targetMax * 100));
+        const actualPct = Math.max(0, Math.min(100, actual / targetMax * 100));
+        return h("div", { className: `cwb-neon-hrow${s.paused ? " is-paused" : ""}`, key: `neon-long-${s.name}` },
+          h("div", { className: "cwb-neon-hrow-head" },
+            h("b", null, s.name || "未命名科目"),
+            h("span", { className: "cwb-neon-hrow-meta" }, `${s.paused ? "已暂停 · " : ""}目标 ${target}h · 本周 ${actual.toFixed(1)}h`),
+          ),
+          h("div", { className: "cwb-neon-track", title: `${s.name || "科目"}：本周 ${actual.toFixed(1)} 小时 / 目标 ${target} 小时` },
+            h("div", { className: "cwb-neon-track-target", style: { width: `${targetPct}%` } }),
+            h("div", { className: "cwb-neon-track-actual", style: { width: `${actualPct}%` } }),
+          ),
+        );
+      });
+      const sprintRows = sprintSubs.map((s) => {
+        const pct = clampPct(s.pct);
+        return h("div", { className: `cwb-neon-hrow cwb-neon-sprint${s.paused ? " is-paused" : ""}`, key: `neon-sprint-${s.name}` },
+          h("div", { className: "cwb-neon-hrow-head" },
+            h("b", null, s.name || "未命名冲刺"),
+            h("span", { className: "cwb-neon-hrow-meta" }, `${s.state || "未设置"} · ${num(s.done)}/${num(s.total)} ${s.unit || ""} · ${pct}%`),
+          ),
+          h("div", { className: "cwb-neon-track", title: `${s.name || "冲刺"}：${num(s.done)}/${num(s.total)} ${s.unit || ""}` },
+            h("div", { className: "cwb-neon-track-target is-full", style: { width: "100%" } }),
+            h("div", { className: "cwb-neon-track-actual", style: { width: `${pct}%` } }),
+          ),
+        );
+      });
+      const weekEmpty = week.length === 0;
+      return h("section", { className: "cwb-viz", "aria-label": "赛博数据舱：学习图表" },
+        h("div", { className: "cwb-viz-head" },
+          h("div", null,
+            h("div", { className: "cwb-viz-kicker" }, h("i", { className: "cwb-viz-dot", "aria-hidden": "true" }), "NEON STUDY PULSE // DATA DECK"),
+            h("h2", { className: "cwb-viz-title" }, "赛博数据舱"),
+            h("p", { className: "cwb-viz-sub" }, "把阶段、打卡、复习与科目进度做成一眼能看懂的霓虹图表；支持 7 天 / 4 周切换与科目目标配比，数字全部来自真实台账，没有记录就显示 0 / 暂无。"),
+          ),
+          h("div", { className: "cwb-viz-badge" }, h("span", null, "SNAPSHOT"), h("b", null, "只读快照")),
+        ),
+        h("div", { className: "cwb-neon-rings" },
+          rings.map((r) => {
+            const tone = ringToneColors[r.tone] || ringToneColors.cyan;
+            const gradId = `cwb-ring-grad-${r.key}`;
+            const pct = Math.max(0, Math.min(100, num(r.pct)));
+            const angle = (-90 + pct * 3.6) * Math.PI / 180;
+            const dotX = 42 + ringR * Math.cos(angle);
+            const dotY = 42 + ringR * Math.sin(angle);
+            return h("div", { className: `cwb-neon-ring-card${r.empty ? " is-empty" : ""}`, "data-tone": r.tone, key: r.key },
+              h("div", { className: "cwb-neon-ring", style: { "--pct": String(pct) }, role: "img", "aria-label": `${r.label} ${r.value}，${r.sub}` },
+                h("svg", { className: "cwb-neon-ring-svg", viewBox: "0 0 84 84", "aria-hidden": "true" },
+                  h("defs", null,
+                    h("linearGradient", { id: gradId, x1: "0%", y1: "0%", x2: "100%", y2: "100%" },
+                      h("stop", { offset: "0%", stopColor: tone[0] }),
+                      h("stop", { offset: "100%", stopColor: tone[1] }),
+                    ),
+                  ),
+                  h("circle", { className: "cwb-neon-ring-orbit", cx: 42, cy: 42, r: 37, fill: "none", strokeWidth: 1 }),
+                  h("circle", { className: "cwb-neon-ring-inner", cx: 42, cy: 42, r: 22, fill: "none", strokeWidth: 1 }),
+                  h("circle", { className: "cwb-neon-ring-track", cx: 42, cy: 42, r: ringR, fill: "none", strokeWidth: 6 }),
+                  pct > 0 ? h("circle", {
+                    className: "cwb-neon-ring-arc", cx: 42, cy: 42, r: ringR, fill: "none",
+                    stroke: `url(#${gradId})`, strokeWidth: 6, strokeLinecap: pct >= 100 ? "butt" : "round",
+                    strokeDasharray: `${ringCirc.toFixed(2)} ${ringCirc.toFixed(2)}`,
+                    strokeDashoffset: (ringCirc * (1 - pct / 100)).toFixed(2),
+                    transform: "rotate(-90 42 42)",
+                  }) : null,
+                  pct > 0 && pct < 100 ? h("circle", { className: "cwb-neon-ring-dot", cx: dotX.toFixed(2), cy: dotY.toFixed(2), r: 2.1, fill: "#ffffff" }) : null,
+                ),
+                h("div", { className: "cwb-neon-ring-center" }, h("b", null, r.value), h("small", null, r.en)),
+              ),
+              h("div", { className: "cwb-neon-ring-meta" }, h("b", null, r.label), h("span", null, r.sub)),
+            );
+          }),
+        ),
+        h("div", { className: "cwb-viz-grid" },
+          h("div", { className: "cwb-neon-card cwb-neon-bars-card" },
+            h("div", { className: "cwb-neon-card-head" },
+              h("div", null,
+                h("span", { className: "cwb-neon-eyebrow" }, "ACTIVITY PULSE // 学习分钟"),
+                h("h3", null, "学习时长柱状图"),
+              ),
+              h("div", { className: "cwb-neon-bars-head-right" },
+                h("div", { className: "cwb-neon-big" }, h("b", null, String(chartTotal)), h("small", null, chartUnit)),
+                h("div", { className: "cwb-neon-range", role: "group", "aria-label": "柱状图时间范围" },
+                  h("button", { type: "button", className: chartRange === "7d" ? "is-on" : "", "aria-pressed": chartRange === "7d", onClick: () => setChartRange("7d") }, "7 天"),
+                  h("button", { type: "button", className: chartRange === "4w" ? "is-on" : "", "aria-pressed": chartRange === "4w", onClick: () => setChartRange("4w") }, "4 周"),
+                ),
+              ),
+            ),
+            chartEmpty
+              ? h("div", { className: "cwb-neon-empty" }, "周表暂无日期数据；先运行一次看板数据脚本。")
+              : h("div", { className: "cwb-neon-plot" },
+                h("div", { className: "cwb-neon-plot-area" },
+                  h("div", { className: "cwb-neon-grid", "aria-hidden": "true" }),
+                  h("div", { className: "cwb-neon-goal", style: { bottom: `${goalLinePct}%` } }, h("span", null, `${isFourWeek ? "周目标" : "目标"} ${chartGoal}m`)),
+                  h("div", { className: "cwb-neon-bars", role: "img", "aria-label": chartAria },
+                    chartItems.map((item, idx) => {
+                      const heightPct = Math.max(0, Math.min(100, item.minutes / axisMax * 100));
+                      return h("div", { className: `cwb-neon-col${item.minutes <= 0 ? " is-zero" : ""}`, key: item.key || `col-${idx}`, title: item.title },
+                        h("div", { className: "cwb-neon-col-bar", style: { "--h": `${heightPct}%` } },
+                          h("span", { className: "cwb-neon-col-val" }, String(item.minutes)),
+                        ),
+                      );
+                    }),
+                  ),
+                ),
+                h("div", { className: "cwb-neon-axis", "aria-hidden": "true" },
+                  chartItems.map((item, idx) => h("span", { key: item.key || `axis-${idx}` }, item.label)),
+                ),
+              ),
+            chartTotal <= 0 && !chartEmpty
+              ? h("div", { className: "cwb-neon-note" }, `${chartLead}暂无学习分钟记录：柱体按 0 显示，打卡后自动更新。`)
+              : h("div", { className: "cwb-neon-legend" },
+                h("span", null, h("i", { className: "cwb-neon-swatch is-actual" }), "实际分钟"),
+                h("span", null, h("i", { className: "cwb-neon-swatch is-goal" }), `${isFourWeek ? "周目标" : "每日目标"} ${chartGoal} 分钟`),
+                h("span", null, `${chartPeakUnit} ${chartPeak} 分钟`),
+                h("span", null, `达标 ${chartHit} ${isFourWeek ? "周" : "天"}`),
+              ),
+          ),
+          h("div", { className: "cwb-neon-card cwb-neon-subjects-card" },
+            h("div", { className: "cwb-neon-card-head" },
+              h("div", null,
+                h("span", { className: "cwb-neon-eyebrow" }, "SUBJECT LOAD // 科目配比"),
+                h("h3", null, "科目周时长与冲刺进度"),
+              ),
+              h("span", { className: "cwb-neon-count" }, `${longSubs.length} 长期 · ${sprintSubs.length} 冲刺`),
+            ),
+            longRows.length || sprintRows.length
+              ? h("div", { className: "cwb-neon-hrows" },
+                longRows.length
+                  ? h("div", { className: "cwb-neon-group" }, h("div", { className: "cwb-neon-group-title" }, "长期科目 · 目标 vs 本周"), longRows)
+                  : null,
+                sprintRows.length
+                  ? h("div", { className: "cwb-neon-group" }, h("div", { className: "cwb-neon-group-title" }, "冲刺科目 · 完成进度"), sprintRows)
+                  : null,
+              )
+              : h("div", { className: "cwb-neon-empty" }, "还没有配置长期或冲刺科目。"),
+            longRows.length
+              ? h("div", { className: "cwb-neon-legend" },
+                h("span", null, h("i", { className: "cwb-neon-swatch is-target" }), "周目标时长"),
+                h("span", null, h("i", { className: "cwb-neon-swatch is-actual" }), "本周已完成"),
+              )
+              : null,
+          ),
+          h("div", { className: "cwb-neon-card cwb-neon-donut-card" },
+            h("div", { className: "cwb-neon-card-head" },
+              h("div", null,
+                h("span", { className: "cwb-neon-eyebrow" }, "SUBJECT MIX // 周目标配比"),
+                h("h3", null, "科目目标占比"),
+              ),
+              h("span", { className: "cwb-neon-count" }, `${longSubs.length} 门长期`),
+            ),
+            longTargetTotal > 0
+              ? h("div", { className: "cwb-neon-donut-body" },
+                h("div", { className: "cwb-neon-donut-wrap", role: "img", "aria-label": `长期科目周目标配比：${donutSegments.map((seg) => `${seg.name} ${seg.pct}%`).join("，")}` },
+                  h("svg", { className: "cwb-neon-donut-svg", viewBox: "0 0 164 164", "aria-hidden": "true" },
+                    h("circle", { className: "cwb-neon-donut-orbit", cx: 82, cy: 82, r: 75, fill: "none", strokeWidth: 1 }),
+                    h("circle", { className: "cwb-neon-donut-track", cx: 82, cy: 82, r: 58, fill: "none", strokeWidth: 18 }),
+                    h("g", { transform: "rotate(-90 82 82)" },
+                      donutSegments.map((seg) => {
+                        if (seg.frac <= 0) return null;
+                        const dash = Math.max(0.35, seg.frac * 100 - donutGap);
+                        return h("circle", {
+                          key: `donut-seg-${seg.name}`,
+                          className: `cwb-neon-donut-seg${seg.paused ? " is-paused" : ""}`,
+                          cx: 82, cy: 82, r: 58, fill: "none", stroke: seg.color, strokeWidth: 18,
+                          pathLength: 100,
+                          strokeDasharray: `${dash.toFixed(2)} ${(100 - dash).toFixed(2)}`,
+                          strokeDashoffset: (-seg.startFrac * 100).toFixed(2),
+                        });
+                      }),
+                    ),
+                  ),
+                  h("div", { className: "cwb-neon-donut-center" }, h("b", null, `${totalHoursText}h`), h("small", null, "周目标")),
+                ),
+                h("div", { className: "cwb-neon-donut-legend" },
+                  donutSegments.map((seg) => h("div", { className: `cwb-neon-donut-item${seg.paused ? " is-paused" : ""}`, key: `donut-${seg.name}`, title: `${seg.name}：周目标 ${seg.hours}h${seg.paused ? " · 已暂停" : ""}` },
+                    h("div", { className: "cwb-neon-donut-item-top" },
+                      h("span", { className: "cwb-neon-donut-dot", style: { "--seg": seg.color }, "aria-hidden": "true" }),
+                      h("b", null, seg.name),
+                      h("span", { className: "cwb-neon-donut-val" }, `${seg.hours}h · ${seg.pct}%`),
+                    ),
+                    h("div", { className: "cwb-neon-donut-item-bar", "aria-hidden": "true" },
+                      h("span", { className: "cwb-neon-donut-fill", style: { width: `${seg.pct}%`, "--seg": seg.color } }),
+                    ),
+                  )),
+                ),
+              )
+              : h("div", { className: "cwb-neon-empty" }, "尚未配置长期科目的周目标时长。"),
+            allLongPaused ? h("div", { className: "cwb-neon-note" }, "长期科目均已暂停：配比仅反映周目标配置，不代表实际投入。") : null,
+            h("div", { className: "cwb-neon-donut-foot" }, "按周目标时长拆分 · 实际投入见相邻条形图"),
+          ),
+        ),
+        h("div", { className: "cwb-viz-foot" },
+          h("span", null, `数据源：看板数据.json · 阶段 ${ph.id || "—"} · 累计学习日 ${num(ck.days_total)} 天 · 复习项 ${num(rv.total)} · 错题 ${num(wr.total)}`),
+          h("span", null, "只读展示，不改任何台账或计划"),
+        ),
+      );
+    }
 
     function Dashboard(props) {
       const [state, setState] = react.useState({ status: "loading", data: null, error: null });
@@ -9691,6 +15329,79 @@ window.__ModuleLoader__.load({
       const [modeBusy, setModeBusy] = react.useState(false);
       const [modeError, setModeError] = react.useState(null);
       const layout = useLayoutMode();
+      const [typePrefs, setTypePrefs] = useTypePrefs();
+      const [briefState, setBriefState] = react.useState(null);
+      const [paletteOpen, setPaletteOpen] = react.useState(false);
+      const [shortcutsOpen, setShortcutsOpen] = react.useState(false);
+      const quickNavRef = react.useRef(null);
+      const [quickNavActive, setQuickNavActive] = react.useState("hero");
+      const [quickScrollPct, setQuickScrollPct] = react.useState(0);
+      react.useEffect(() => {
+        const onKey = (event) => {
+          if ((event.ctrlKey || event.metaKey) && !event.altKey && String(event.key).toLowerCase() === "k") {
+            if (event.repeat) return;
+            const target = event.target;
+            const tag = target && target.tagName ? String(target.tagName).toLowerCase() : "";
+            const typing = Boolean(target && (target.isContentEditable || tag === "input" || tag === "textarea" || tag === "select"));
+            const insidePalette = Boolean(target && typeof target.closest === "function" && target.closest(".cwb-cmdk"));
+            if (typing && !insidePalette) return;
+            if (document.querySelector(".cwb-note-dialog-mask") || document.querySelector(".cwb-imm")) return;
+            event.preventDefault();
+            setPaletteOpen((value) => !value);
+          }
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+      }, []);
+      react.useEffect(() => {
+        const onKey = (event) => {
+          if (event.key !== "?" || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+          const target = event.target;
+          const tag = target && target.tagName ? String(target.tagName).toLowerCase() : "";
+          if (target && (target.isContentEditable || tag === "input" || tag === "textarea" || tag === "select")) return;
+          if (document.querySelector(".cwb-note-dialog-mask") || document.querySelector(".cwb-imm") || document.querySelector(".cwb-video-modal") || document.querySelector(".cwb-rl-detail") || document.querySelector(".cwb-cmdk")) return;
+          event.preventDefault();
+          setShortcutsOpen((value) => !value);
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+      }, []);
+      react.useEffect(() => {
+        if (layout.editing || state.status !== "ready") return undefined;
+        const nav = quickNavRef.current;
+        const board = nav && typeof nav.closest === "function" ? nav.closest(".cwb-board") : null;
+        if (!nav || !board) return undefined;
+        let raf = 0;
+        const measure = () => {
+          raf = 0;
+          const max = Math.max(1, board.scrollHeight - board.clientHeight);
+          setQuickScrollPct(Math.max(0, Math.min(100, Math.round(board.scrollTop / max * 100))));
+          const boardTop = board.getBoundingClientRect().top;
+          const probe = board.scrollTop + Math.min(120, board.clientHeight * 0.28);
+          const chips = nav.querySelectorAll(".cwb-quicknav-chip[data-target]");
+          let current = chips.length ? chips[0].getAttribute("data-target") || "hero" : "hero";
+          chips.forEach((chip) => {
+            const id = chip.getAttribute("data-target");
+            const node = board.querySelector(`[data-layout-id="${id}"]`);
+            if (!node) return;
+            const top = node.getBoundingClientRect().top - boardTop + board.scrollTop;
+            if (top <= probe) current = id;
+          });
+          if (board.scrollTop + board.clientHeight >= board.scrollHeight - 6 && chips.length) {
+            current = chips[chips.length - 1].getAttribute("data-target") || current;
+          }
+          setQuickNavActive(current);
+        };
+        const onScroll = () => { if (!raf) raf = window.requestAnimationFrame(measure); };
+        measure();
+        board.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+        return () => {
+          if (raf) window.cancelAnimationFrame(raf);
+          board.removeEventListener("scroll", onScroll);
+          window.removeEventListener("resize", onScroll);
+        };
+      }, [layout.editing, state.status, learnMode]);
       const exitImmersive = react.useCallback(() => {
         setImmersive(false);
         const leaveFullscreen = () => {
@@ -9946,7 +15657,7 @@ window.__ModuleLoader__.load({
               h("div", null, "看板数据读不到：", state.error || "未知错误"),
               h("div", { style: { marginTop: 8 } }, "先在 PowerShell 跑一次："),
               h("div", { style: { marginTop: 6 } },
-                h("code", null, "python \"$env:CONTROL_WORKBENCH_ROOT\\05-工具\\看板数据.py\" --out \"$env:CONTROL_WORKBENCH_ROOT\\05-工具\\看板数据.json\""),
+                h("code", null, "python \"D:\\学习工作台\\05-工具\\看板数据.py\" --out \"D:\\学习工作台\\05-工具\\看板数据.json\""),
               ),
               h("div", { style: { marginTop: 8 } }, "如果是插件刚更新：完全退出 DSH（窗口 + 托盘）再启动。"),
             ),
@@ -9967,6 +15678,12 @@ window.__ModuleLoader__.load({
       const startTutor = (mode, item) => {
         if (!props || typeof props.onStartTutor !== "function") return;
         props.onStartTutor({ mode, text: tutorText.trim(), item: item || null });
+      };
+
+      const copyBrief = async () => {
+        const ok = await copyTextToClipboard(buildDailyBrief(d, weakPoints));
+        setBriefState(ok ? "ok" : "fail");
+        window.setTimeout(() => setBriefState(null), 1800);
       };
 
       const startFreeLearning = (kind, topic) => {
@@ -9995,8 +15712,26 @@ window.__ModuleLoader__.load({
         }
       };
 
-      const kpi = (label, value, unit, sub) => h("div", { className: "cwb-kpi", key: label },
-        h("div", { className: "cwb-kpi-label" }, label),
+      const jumpToBlock = (id) => {
+        if (layout.editing) return;
+        const board = quickNavRef.current && typeof quickNavRef.current.closest === "function"
+          ? quickNavRef.current.closest(".cwb-board") : null;
+        const node = board && typeof board.querySelector === "function" ? board.querySelector(`[data-layout-id="${id}"]`) : null;
+        if (node && typeof node.scrollIntoView === "function") node.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+      const kpi = (label, value, unit, sub, target) => h("div", {
+        className: `cwb-kpi${target ? " cwb-kpi-link" : ""}`, key: label,
+        role: target ? "button" : undefined,
+        tabIndex: target ? 0 : undefined,
+        title: target ? `点击跳到「${label}」明细` : undefined,
+        onClick: target ? () => jumpToBlock(target) : undefined,
+        onKeyDown: target ? (event) => {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          jumpToBlock(target);
+        } : undefined,
+      },
+        h("div", { className: "cwb-kpi-label" }, label, target ? h("span", { className: "cwb-kpi-arrow", "aria-hidden": "true" }, "↓") : null),
         h("div", { className: "cwb-kpi-value" }, String(value), unit ? h("small", null, unit) : null),
         h("div", { className: "cwb-kpi-sub", title: sub }, sub),
       );
@@ -10130,7 +15865,39 @@ window.__ModuleLoader__.load({
         );
       });
 
-      return h("div", { className: "cwb-board" },
+      const quickNavItems = [
+        { id: "hero", label: "概览" },
+        { id: "viz", label: "图表" },
+        { id: "plans", label: learnMode === "free" ? "自由学习" : "计划" },
+        { id: "explain", label: "解析" },
+        { id: "tutor", label: "家教" },
+        { id: "resource", label: "资源" },
+        { id: "grid-ledger", label: "打卡复习" },
+        { id: "grid-subjects", label: "科目错题" },
+        { id: "daily-notes", label: "日历" },
+        { id: "notes-panel", label: "笔记" },
+      ];
+      const jumpToSection = (id) => {
+        setQuickNavActive(id);
+        const nav = quickNavRef.current;
+        const board = nav && typeof nav.closest === "function" ? nav.closest(".cwb-board") : null;
+        const node = board && typeof board.querySelector === "function" ? board.querySelector(`[data-layout-id="${id}"]`) : null;
+        if (node && typeof node.scrollIntoView === "function") node.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+      const paletteCommands = [
+        ...quickNavItems.map((item) => ({
+          id: `jump-${item.id}`, group: "跳转区块", label: `跳到「${item.label}」`, hint: `看板 · ${item.label}`,
+          keywords: `jump scroll section ${item.id} 区块 跳转`, key: "↵",
+          run: () => jumpToSection(item.id),
+        })),
+        { id: "copy-brief", group: "动作", label: "复制今日简报", hint: "阶段 / 打卡 / 到期 / 薄弱点", keywords: "brief summary copy 简报 复制 摘要", key: "↵", run: () => { void copyBrief(); } },
+        { id: "immersive", group: "动作", label: "进入沉浸学习", hint: "全屏时钟与专注主题", keywords: "immersive focus fullscreen 沉浸 全屏 专注", key: "↵", run: () => enterImmersive() },
+        { id: "refresh", group: "动作", label: "刷新看板数据", hint: "重跑看板脚本并重读台账", keywords: "refresh reload 刷新 数据", key: "↵", run: () => { void load(true); } },
+        { id: "mode", group: "动作", label: learnMode === "free" ? "切换到计划学习模式" : "切换到自由学习模式", hint: "不写台账，只切换学习模式", keywords: "mode plan free 计划 自由 模式 切换", key: "↵", run: () => { void switchMode(learnMode === "free" ? "plan" : "free"); } },
+        { id: "shortcuts", group: "动作", label: "快捷键速查", hint: "六个面板的键盘快捷键 · 也可按 ?", keywords: "shortcut keyboard help cheatsheet 快捷键 速查 帮助 ?", key: "?", run: () => setShortcutsOpen(true) },
+      ];
+
+      return h("div", { className: "cwb-board", ...typeRootAttrs(typePrefs) },
         h("div", { className: "cwb-board-inner" },
           h("div", { className: "cwb-board-head" },
             h("div", null,
@@ -10140,6 +15907,17 @@ window.__ModuleLoader__.load({
                 : "长期靠间隔重复，冲刺靠每日配额；数据直接来自 05-工具 台账。"),
             ),
             h("div", { className: "cwb-board-actions" },
+              h(TypeMenu, { key: "typemenu" }),
+              h("button", {
+                className: "cwb-mini cwb-cmdk-trigger", type: "button", key: "cmdk",
+                title: "打开快捷命令（Ctrl/⌘+K）",
+                onClick: () => setPaletteOpen(true),
+              }, "Ctrl K 快捷"),
+              h("button", {
+                className: "cwb-mini cwb-sc-trigger", type: "button", key: "shortcuts",
+                title: "快捷键速查（?）",
+                onClick: () => setShortcutsOpen(true),
+              }, "? 快捷键"),
               layoutActions(layout),
               h("button", {
                 className: "cwb-btn cwb-btn-immersive", type: "button", onClick: enterImmersive,
@@ -10170,6 +15948,35 @@ window.__ModuleLoader__.load({
           ),
           modeError ? h("div", { className: "cwb-warn" }, `学习模式切换失败：${modeError}`) : null,
 
+          layout.editing ? null : h("nav", { className: "cwb-quicknav", "aria-label": "页面快捷导航", ref: quickNavRef },
+            h("div", { className: "cwb-quicknav-track" },
+              quickNavItems.map((item) => h("button", {
+                key: item.id, type: "button",
+                className: `cwb-quicknav-chip${quickNavActive === item.id ? " is-active" : ""}`,
+                "data-target": item.id,
+                "aria-current": quickNavActive === item.id ? "true" : undefined,
+                title: `跳到「${item.label}」`,
+                onClick: (event) => {
+                  const board = event.currentTarget.closest(".cwb-board");
+                  const node = board ? board.querySelector(`[data-layout-id="${item.id}"]`) : null;
+                  setQuickNavActive(item.id);
+                  if (node && typeof node.scrollIntoView === "function") node.scrollIntoView({ behavior: "smooth", block: "start" });
+                },
+              }, item.label)),
+              h("button", {
+                type: "button", className: "cwb-quicknav-chip cwb-quicknav-top", title: "回到顶部",
+                onClick: (event) => {
+                  const board = event.currentTarget.closest(".cwb-board");
+                  setQuickNavActive("hero");
+                  if (board && typeof board.scrollTo === "function") board.scrollTo({ top: 0, behavior: "smooth" });
+                },
+              }, "↑ 顶部"),
+            ),
+            h("div", { className: "cwb-quicknav-progress", "aria-hidden": "true" },
+              h("i", { style: { width: `${quickScrollPct}%` } }),
+            ),
+          ),
+
           h(LayoutHint, { editing: layout.editing }),
           h(LayoutGroup, {
             className: "cwb-board-layout",
@@ -10192,6 +15999,12 @@ window.__ModuleLoader__.load({
               h("div", { className: "cwb-hero-exam" },
                 h("b", null, String((d.exam || {}).days ?? "—")),
                 h("span", null, `距考试 · 基准 ${(d.exam || {}).date || "未设置"}`),
+                h("button", {
+                  type: "button",
+                  className: `cwb-mini cwb-hero-copy${briefState === "ok" ? " is-done" : ""}`,
+                  title: "复制今日看板摘要（阶段 / 打卡 / 到期 / 薄弱点），只含真实数据",
+                  onClick: () => { void copyBrief(); },
+                }, briefState === "ok" ? "已复制简报" : briefState === "fail" ? "复制失败" : "复制今日简报"),
               ),
             ),
           ),
@@ -10208,13 +16021,19 @@ window.__ModuleLoader__.load({
               editing: layout.editing,
               resetSignal: layout.resetSignal,
               items: [
-                { id: "streak", label: "连续打卡", node: kpi("连续打卡", ck.streak || 0, "天", `最长 ${ck.best || 0} 天 · ${ck.is_rest ? "今天休息日" : ck.done_today ? "今天已打卡" : "今天还没打卡"}`) },
-                { id: "study", label: "今日学习", node: kpi("今日学习", ck.today_minutes || 0, "分钟", `目标 ${ck.goal || 60} 分钟 · 近 30 天达标 ${ck.hit30 || 0}/30`) },
-                { id: "review", label: "到期复习", node: kpi("到期复习", rv.due || 0, "项", rv.due ? `冲刺 ${rv.due_sprint || 0} · 长期 ${rv.due_long || 0}` : "今天没有到期复习") },
-                { id: "wrong", label: "到期错题", node: kpi("到期错题", wr.due || 0, "道", `已过关 ${wr.passed || 0} / 共 ${wr.total || 0}`) },
+                { id: "streak", label: "连续打卡", node: kpi("连续打卡", ck.streak || 0, "天", `最长 ${ck.best || 0} 天 · ${ck.is_rest ? "今天休息日" : ck.done_today ? "今天已打卡" : "今天还没打卡"}`, "checkin") },
+                { id: "study", label: "今日学习", node: kpi("今日学习", ck.today_minutes || 0, "分钟", `目标 ${ck.goal || 60} 分钟 · 近 30 天达标 ${ck.hit30 || 0}/30`, "checkin") },
+                { id: "review", label: "到期复习", node: kpi("到期复习", rv.due || 0, "项", rv.due ? `冲刺 ${rv.due_sprint || 0} · 长期 ${rv.due_long || 0}` : "今天没有到期复习", "review") },
+                { id: "wrong", label: "到期错题", node: kpi("到期错题", wr.due || 0, "道", `已过关 ${wr.passed || 0} / 共 ${wr.total || 0}`, "wrong") },
               ],
             }),
           ),
+
+          h("div", {
+            className: "cwb-viz-wrap",
+            "data-layout-id": "viz",
+            "data-layout-label": "赛博数据舱",
+          }, h(NeonCharts, { data: d })),
 
           learnMode === "free"
             ? h("div", { "data-layout-id": "plans", "data-layout-label": "自由学习" },
@@ -10284,7 +16103,7 @@ window.__ModuleLoader__.load({
           h("div", { className: "cwb-resource-banner", "data-layout-id": "resource", "data-layout-label": "学习资源入口" },
             h("div", { className: "cwb-resource-banner-copy" },
               h("b", null, "学习资源"),
-              h("span", null, "思维导图 · 仿真图 · 题库 · 计算题 · 公式卡"),
+              h("span", null, "思维导图 · 仿真图 · 题库 · 计算题 · 公式卡 · 驾驶舱"),
             ),
             h("button", {
               className: "cwb-btn", type: "button",
@@ -10471,6 +16290,12 @@ window.__ModuleLoader__.load({
         immersive
           ? reactDom.createPortal(h(ImmersiveStudy, { data: d, onExit: exitImmersive }), document.body)
           : null,
+        paletteOpen
+          ? reactDom.createPortal(h(CommandPalette, { open: true, commands: paletteCommands, onClose: () => setPaletteOpen(false) }), document.body)
+          : null,
+        shortcutsOpen
+          ? reactDom.createPortal(h(ShortcutSheet, { open: true, onClose: () => setShortcutsOpen(false) }), document.body)
+          : null,
       );
     }
 
@@ -10541,6 +16366,450 @@ window.__ModuleLoader__.load({
       );
     }
 
+    function WorkbenchIcon(props) {
+      const size = props && props.size ? props.size : 18;
+      return h("svg", {
+        width: size, height: size, viewBox: "0 0 24 24", fill: "none",
+        stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round",
+        "aria-hidden": "true",
+      },
+        h("rect", { x: 3.5, y: 3.5, width: 7, height: 7, rx: 1.8 }),
+        h("rect", { x: 13.5, y: 3.5, width: 7, height: 7, rx: 1.8 }),
+        h("rect", { x: 3.5, y: 13.5, width: 7, height: 7, rx: 1.8 }),
+        h("rect", { x: 13.5, y: 13.5, width: 7, height: 7, rx: 1.8 }),
+      );
+    }
+
+    // ── v0.39.0：统一学习工作台（五个分支收进一个入口，按需独立打开） ──
+    const WB_BRANCH_KEY = "dsh-control-workbench.workbench-branch.v1";
+    const WB_LAST_BRANCH_KEY = "dsh-control-workbench.last-branch.v1";
+    const WB_BRANCHES = [
+      {
+        id: "dashboard", label: "学习", kicker: "DASHBOARD", icon: BoardIcon,
+        desc: "今日看板、打卡与复习队列、错题本、科目配额、学习计划与赛博数据舱。",
+        tags: ["看板", "计划", "错题", "图表"],
+      },
+      {
+        id: "daily", label: "每日学习", kicker: "DAILY TIMELINE", icon: DailyIcon,
+        desc: "整月学习日历、本周节奏、按日期查看当天笔记正文、学习分钟与阶段进度。",
+        tags: ["月历", "笔记正文", "本周节奏", "导入"],
+      },
+      {
+        id: "resources", label: "学习资源", kicker: "KNOWLEDGE MAP", icon: ResourceIcon,
+        desc: "知识地图与导图沉浸预览、闪卡自测、题库在线作答、计算题、公式卡与驾驶舱。",
+        tags: ["导图", "闪卡", "题库", "公式卡"],
+      },
+      {
+        id: "videos", label: "网课", kicker: "VIDEO LIBRARY", icon: VideoIcon,
+        desc: "本地视频库与分类管理、选集队列、倍速与字幕、重点笔记时间戳、边看边问 AI。",
+        tags: ["本地视频", "选集", "笔记", "AI 提问"],
+      },
+      {
+        id: "vibe", label: "Vibe 学习", kicker: "VIBE LEARNING", icon: VibeIcon,
+        desc: "一次只讲一步的可视化微课、划词追问、复述关键词检查与本地学习进度。",
+        tags: ["微课", "可视化", "复述", "追问"],
+      },
+    ];
+
+    function readWorkbenchBranch() {
+      try {
+        const raw = window.localStorage.getItem(WB_BRANCH_KEY);
+        if (raw === "home" || WB_BRANCHES.some((item) => item.id === raw)) return raw;
+      } catch { /* 本机不可写时退回总览 */ }
+      return "home";
+    }
+
+    // ── v0.42.0：固定会话对话框（始终对应工作台当前打开的会话） ──
+    const WB_CHAT_DOCK_KEY = "dsh-control-workbench.chatdock-collapsed.v1";
+    const WB_CHAT_QUICK = [
+      { label: "总结当前进度", text: "请结合学习工作台当前数据，总结我的学习进度，并指出今天最值得推进的一件事。" },
+      { label: "出 3 道题", text: "请根据我当前学习的专业课进度，出 3 道由易到难的练习题，先不要给答案。" },
+      { label: "规划今日复习", text: "请结合我的学习计划、错题和复习队列，帮我安排今天的复习顺序与时间。" },
+    ];
+
+    function readChatSnapshot(chat) {
+      if (!chat || typeof chat.getSnapshot !== "function") {
+        return { sessionId: "", title: "", running: false, draft: "", phase: "plain" };
+      }
+      try { return chat.getSnapshot() || { sessionId: "", title: "", running: false, draft: "", phase: "plain" }; }
+      catch { return { sessionId: "", title: "", running: false, draft: "", phase: "plain" }; }
+    }
+
+    function WorkbenchChatDock(props) {
+      const chat = props && props.chat;
+      const [snap, setSnap] = react.useState(() => readChatSnapshot(chat));
+      const [text, setText] = react.useState("");
+      const [collapsed, setCollapsed] = react.useState(() => {
+        try { return window.localStorage.getItem(WB_CHAT_DOCK_KEY) === "1"; } catch { return false; }
+      });
+      const [notice, setNotice] = react.useState(null);
+      const areaRef = react.useRef(null);
+      const timerRef = react.useRef(null);
+
+      react.useEffect(() => {
+        if (!chat || typeof chat.subscribe !== "function") return undefined;
+        const sync = () => setSnap(readChatSnapshot(chat));
+        const off = chat.subscribe(sync);
+        sync();
+        return () => { if (typeof off === "function") off(); };
+      }, [chat]);
+      react.useEffect(() => () => { if (timerRef.current) window.clearTimeout(timerRef.current); }, []);
+      react.useEffect(() => {
+        try { window.localStorage.setItem(WB_CHAT_DOCK_KEY, collapsed ? "1" : "0"); } catch { /* 本机不可写时保持当前状态 */ }
+      }, [collapsed]);
+      react.useEffect(() => {
+        if (collapsed) return;
+        const el = areaRef.current;
+        if (!el) return;
+        el.style.height = "auto";
+        el.style.height = Math.min(116, Math.max(42, el.scrollHeight)) + "px";
+      }, [text, collapsed]);
+
+      const flash = (message, tone) => {
+        setNotice({ message, tone: tone || "info" });
+        if (timerRef.current) window.clearTimeout(timerRef.current);
+        timerRef.current = window.setTimeout(() => setNotice(null), 3200);
+      };
+      const send = () => {
+        const value = text.trim();
+        if (!value) { flash("先写点什么，再发送给当前会话。", "info"); return; }
+        if (!chat || typeof chat.send !== "function") { flash("当前环境无法发送消息。", "error"); return; }
+        const result = chat.send(value);
+        if (result && result.ok) {
+          setText("");
+          flash(`已发送到「${String(snap.title || "当前会话").slice(0, 22)}」`, "ok");
+        } else {
+          flash((result && result.reason) || "发送失败，请稍后再试。", "error");
+        }
+      };
+      const useQuick = (item) => {
+        setText(item.text);
+        setCollapsed(false);
+        window.setTimeout(() => { if (areaRef.current) areaRef.current.focus(); }, 0);
+      };
+      const bringHostDraft = () => {
+        const draft = String(snap.draft || "").trim();
+        if (!draft) { flash("当前会话输入框里没有草稿。", "info"); return; }
+        setText(draft);
+        window.setTimeout(() => { if (areaRef.current) areaRef.current.focus(); }, 0);
+      };
+
+      const title = snap.sessionId ? (snap.title || "当前会话") : "尚未打开会话";
+      const running = !!snap.running;
+      const busy = snap.phase === "sending" || snap.phase === "submitting" || snap.phase === "adjudicating";
+      const statusText = !snap.sessionId ? "未连接会话" : busy ? "发送中…" : running ? "会话进行中" : "已连接当前会话";
+      const hostDraft = String(snap.draft || "").trim();
+
+      return h("section", {
+        className: `cwb-chatdock${collapsed ? " is-collapsed" : ""}`,
+        "data-state": snap.sessionId ? "ready" : "idle",
+        "aria-label": "当前会话对话框",
+      },
+        h("div", { className: "cwb-chatdock-bar" },
+          h("div", { className: "cwb-chatdock-id" },
+            h("span", { className: `cwb-chatdock-dot${running ? " is-running" : ""}${!snap.sessionId ? " is-off" : ""}`, "aria-hidden": "true" }),
+            h("span", { className: "cwb-chatdock-label" }, "会话对话框"),
+            h("span", { className: "cwb-chatdock-session", title }, title),
+          ),
+          h("span", { className: "cwb-chatdock-status" }, statusText),
+          hostDraft && !collapsed
+            ? h("button", { type: "button", className: "cwb-chatdock-ghost", onClick: bringHostDraft, title: "把当前会话输入框里的草稿带入这里" }, "带入草稿")
+            : null,
+          h("button", {
+            type: "button", className: "cwb-chatdock-toggle", "aria-expanded": !collapsed,
+            title: collapsed ? "展开对话框" : "收起对话框",
+            onClick: () => setCollapsed((value) => !value),
+          }, collapsed ? "⌃ 展开" : "⌄ 收起"),
+        ),
+        !collapsed ? h("div", { className: "cwb-chatdock-body" },
+          h("div", { className: "cwb-chatdock-quick", role: "group", "aria-label": "快捷提问" },
+            WB_CHAT_QUICK.map((item) => h("button", {
+              key: item.label, type: "button", className: "cwb-chatdock-chip", title: item.text,
+              onClick: () => useQuick(item),
+            }, item.label)),
+          ),
+          h("div", { className: "cwb-chatdock-compose" },
+            h("textarea", {
+              ref: areaRef, className: "cwb-chatdock-input", rows: 1, value: text,
+              placeholder: snap.sessionId ? "给当前会话发消息…（Enter 发送，Shift+Enter 换行）" : "请先在主界面打开一个会话",
+              "aria-label": "发送到当前会话", spellCheck: false,
+              onChange: (event) => setText(event.target.value),
+              onKeyDown: (event) => {
+                if (event.key !== "Enter" || event.shiftKey) return;
+                if (event.nativeEvent && (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229)) return;
+                event.preventDefault();
+                send();
+              },
+            }),
+            h("button", {
+              type: "button", className: "cwb-chatdock-send",
+              disabled: !snap.sessionId || busy || !text.trim(), onClick: send,
+              title: busy ? "当前会话正在发送" : "发送到当前会话（Enter）",
+            }, busy ? "…" : "发送"),
+          ),
+          notice ? h("div", { className: `cwb-chatdock-notice is-${notice.tone || "info"}`, role: "status" }, notice.message) : null,
+        ) : null,
+      );
+    }
+
+    function WorkbenchShell(props) {
+      const onStartTutor = props && props.onStartTutor;
+      const onAskAI = props && props.onAskAI;
+      const chat = props && props.chat;
+      const [typePrefs, updateTypePrefs] = useTypePrefs();
+      const initialRef = react.useRef(null);
+      if (initialRef.current === null) initialRef.current = readWorkbenchBranch();
+      const [active, setActive] = react.useState(initialRef.current);
+      const [lastBranch, setLastBranch] = react.useState(() => {
+        try {
+          const saved = window.localStorage.getItem(WB_LAST_BRANCH_KEY);
+          if (saved && WB_BRANCHES.some((item) => item.id === saved)) return saved;
+        } catch { /* 忽略本机存储失败 */ }
+        return initialRef.current === "home" ? null : initialRef.current;
+      });
+      const [visited, setVisited] = react.useState(() => (initialRef.current === "home" ? [] : [initialRef.current]));
+      const [solo, setSolo] = react.useState(false);
+
+      const openBranch = (id, independent) => {
+        if (!WB_BRANCHES.some((item) => item.id === id)) return;
+        setActive(id);
+        setLastBranch(id);
+        setVisited((prev) => (prev.includes(id) ? prev : prev.concat(id)));
+        if (independent) setSolo(true);
+      };
+      const goHome = () => {
+        setActive("home");
+        setSolo(false);
+      };
+
+      react.useEffect(() => {
+        try { window.localStorage.setItem(WB_BRANCH_KEY, active); } catch { /* 忽略本机存储失败 */ }
+      }, [active]);
+      react.useEffect(() => {
+        if (!lastBranch) return;
+        try { window.localStorage.setItem(WB_LAST_BRANCH_KEY, lastBranch); } catch { /* 忽略本机存储失败 */ }
+      }, [lastBranch]);
+      react.useEffect(() => {
+        const onKey = (event) => {
+          if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
+          const target = event.target;
+          if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
+          if (event.key === "0") { event.preventDefault(); goHome(); return; }
+          const index = "12345".indexOf(event.key);
+          if (index >= 0) {
+            event.preventDefault();
+            openBranch(WB_BRANCHES[index].id, false);
+          }
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+      }, []);
+
+      const current = WB_BRANCHES.find((item) => item.id === active) || null;
+      const renderBranch = (id) => {
+        if (id === "dashboard") return h(Dashboard, { onOpenResources: () => openBranch("resources", false), onStartTutor });
+        if (id === "daily") return h(DailyTimeline, {});
+        if (id === "resources") return h(ResourcePanel, {});
+        if (id === "videos") return h(VideoPanel, { onAskAI });
+        if (id === "vibe") return h(VibeLearningPanel, { onAskAI });
+        return null;
+      };
+
+      const lastBranchInfo = lastBranch ? WB_BRANCHES.find((item) => item.id === lastBranch) : null;
+      const featureBranch = WB_BRANCHES[0];
+      const restBranches = WB_BRANCHES.slice(1);
+      const renderBranchCard = (branch, index) => h("div", {
+        key: branch.id,
+        className: `cwb-wb-branch is-${branch.id}`,
+        "data-branch": branch.id,
+        role: "button",
+        tabIndex: 0,
+        "aria-label": `打开${branch.label}`,
+        onClick: () => openBranch(branch.id, false),
+        onKeyDown: (event) => {
+          if (event.target !== event.currentTarget) return;
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openBranch(branch.id, false);
+          }
+        },
+      },
+        h("div", { className: "cwb-wb-branch-top" },
+          h("span", { className: "cwb-wb-branch-icon" }, h(branch.icon, { size: 19 })),
+          h("div", { className: "cwb-wb-branch-names" },
+            h("div", { className: "cwb-wb-branch-name" }, branch.label),
+            h("div", { className: "cwb-wb-branch-kicker" }, branch.kicker),
+          ),
+          h("span", { className: "cwb-wb-key" }, `Alt+${index + 2}`),
+        ),
+        h("p", { className: "cwb-wb-branch-desc" }, branch.desc),
+        h("div", { className: "cwb-wb-branch-meta" }, branch.tags.map((tag) => h("span", { key: tag, className: "cwb-wb-chip" }, tag))),
+        h("div", { className: "cwb-wb-branch-foot" },
+          h("span", { className: "cwb-wb-open" }, "打开分支 →"),
+          h("button", {
+            type: "button",
+            className: "cwb-wb-solo-btn",
+            title: `在独立窗口打开${branch.label}`,
+            onClick: (event) => { event.stopPropagation(); openBranch(branch.id, true); },
+          }, "⧉ 独立打开"),
+        ),
+      );
+
+      const homeNode = h("div", { className: "cwb-wb-home" },
+        h("div", { className: "cwb-wb-home-inner" },
+          h("div", { className: "cwb-wb-home-head" },
+            h("div", { className: "cwb-wb-home-copy" },
+              h("div", { className: "cwb-wb-home-kicker" }, "CONTROL STUDY WORKBENCH"),
+              h("h1", { className: "cwb-wb-home-title" }, "学习工作台"),
+              h("p", { className: "cwb-wb-home-sub" }, "学习看板、每日学习、学习资源、网课与 Vibe 学习收进同一个入口。按需打开任意分支，专注学完再回来；也可以把当前分支独立成窗口。"),
+            ),
+            h("div", { className: "cwb-wb-home-side" },
+              lastBranchInfo
+                ? h("button", {
+                  type: "button",
+                  className: "cwb-wb-resume",
+                  title: `继续上次打开的${lastBranchInfo.label}`,
+                  onClick: () => openBranch(lastBranchInfo.id, false),
+                }, h("span", { className: "cwb-wb-resume-arrow", "aria-hidden": "true" }, "↪"), `继续上次 · ${lastBranchInfo.label}`)
+                : null,
+              h("div", { className: "cwb-wb-home-badges" },
+                h("span", { className: "cwb-tag blue" }, "5 个分支"),
+                h("span", { className: "cwb-tag" }, "Alt + 1–5 切换"),
+                h("span", { className: "cwb-tag" }, "Alt + 0 总览"),
+              ),
+            ),
+          ),
+          h("div", {
+            className: `cwb-wb-branch is-feature is-${featureBranch.id}`,
+            "data-branch": featureBranch.id,
+            role: "button",
+            tabIndex: 0,
+            "aria-label": `打开${featureBranch.label}`,
+            onClick: () => openBranch(featureBranch.id, false),
+            onKeyDown: (event) => {
+              if (event.target !== event.currentTarget) return;
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openBranch(featureBranch.id, false);
+              }
+            },
+          },
+            h("div", { className: "cwb-wb-feature-icon" }, h(featureBranch.icon, { size: 25 })),
+            h("div", { className: "cwb-wb-feature-main" },
+              h("div", { className: "cwb-wb-branch-kicker" }, `${featureBranch.kicker} · 01 · 核心入口`),
+              h("div", { className: "cwb-wb-branch-name" }, featureBranch.label),
+              h("p", { className: "cwb-wb-branch-desc" }, featureBranch.desc),
+              h("div", { className: "cwb-wb-branch-meta" }, featureBranch.tags.map((tag) => h("span", { key: tag, className: "cwb-wb-chip" }, tag))),
+            ),
+            h("div", { className: "cwb-wb-feature-side" },
+              h("span", { className: "cwb-wb-key" }, "Alt+1"),
+              h("button", {
+                type: "button",
+                className: "cwb-wb-feature-open",
+                onClick: (event) => { event.stopPropagation(); openBranch(featureBranch.id, false); },
+              }, `打开${featureBranch.label} →`),
+              h("button", {
+                type: "button",
+                className: "cwb-wb-solo-btn",
+                title: `在独立窗口打开${featureBranch.label}`,
+                onClick: (event) => { event.stopPropagation(); openBranch(featureBranch.id, true); },
+              }, "⧉ 独立打开"),
+            ),
+          ),
+          h("div", { className: "cwb-wb-home-section" },
+            h("span", { className: "cwb-wb-home-section-title" }, "其他学习分支"),
+            h("span", { className: "cwb-wb-home-section-note" }, "按需打开 · 已打开的分支会保留状态"),
+          ),
+          h("div", { className: "cwb-wb-home-grid is-rest" },
+            restBranches.map((branch, index) => renderBranchCard(branch, index)),
+          ),
+          h("div", { className: "cwb-wb-home-foot" },
+            h("span", null, "已打开 ", h("b", null, `${visited.length}/5`), " 个分支 · 切换隐藏不卸载 · 右上角「⧉ 独立」可随时进入全屏独立窗口"),
+          ),
+        ),
+      );
+
+      const panes = WB_BRANCHES.map((branch) => (visited.includes(branch.id)
+        ? h("div", {
+          key: branch.id,
+          className: `cwb-wb-pane cwb-wb-pane-${branch.id}`,
+          role: "tabpanel",
+          id: `cwb-wb-panel-${branch.id}`,
+          "aria-labelledby": `cwb-wb-tab-${branch.id}`,
+          hidden: active !== branch.id,
+        }, renderBranch(branch.id))
+        : null));
+
+      return h("div", {
+        className: `cwb-board cwb-wb-shell${solo ? " is-solo" : ""}`,
+        ...typeRootAttrs(typePrefs),
+      },
+        h("div", { className: "cwb-wb-top" },
+          h("div", { className: "cwb-wb-brand", title: "学习工作台" },
+            h("span", { className: "cwb-wb-brand-mark" }, h(WorkbenchIcon, { size: 14 })),
+            h("span", { className: "cwb-wb-brand-label" }, "学习工作台"),
+          ),
+          h("nav", { className: "cwb-wb-tabs", role: "tablist", "aria-label": "工作台分支" },
+            h("button", {
+              type: "button",
+              className: `cwb-wb-tab cwb-wb-homebtn${active === "home" ? " is-active" : ""}`,
+              role: "tab",
+              "aria-selected": active === "home",
+              title: "工作台总览（Alt+0）",
+              onClick: goHome,
+            }, h("span", { className: "cwb-wb-tab-glyph", "aria-hidden": "true" }, "⌂"), "总览"),
+            WB_BRANCHES.map((branch) => h("button", {
+              key: branch.id,
+              id: `cwb-wb-tab-${branch.id}`,
+              type: "button",
+              className: `cwb-wb-tab${active === branch.id ? " is-active" : ""}`,
+              role: "tab",
+              "aria-selected": active === branch.id,
+              "aria-controls": `cwb-wb-panel-${branch.id}`,
+              title: `${branch.label}（Alt+${WB_BRANCHES.indexOf(branch) + 1}）`,
+              onClick: () => openBranch(branch.id, false),
+            }, h(branch.icon, { size: 14 }), h("span", null, branch.label))),
+          ),
+          h("div", { className: "cwb-wb-style", role: "group", "aria-label": "界面风格" },
+            TYPE_STYLE_OPTIONS.map(([id, text]) => h("button", {
+              key: id, type: "button",
+              className: `cwb-wb-style-btn${typePrefs.style === id ? " is-on" : ""}`,
+              "aria-pressed": typePrefs.style === id ? "true" : "false",
+              title: id === "claude"
+                ? "Claude 风格：暖纸底色、陶土强调、衬线标题"
+                : id === "chatgpt"
+                  ? "ChatGPT 风格：纯白极简、黑白灰、无衬线标题"
+                  : "DSH 风格：深海蓝白、科技蓝强调、清透层次",
+              onClick: () => updateTypePrefs({ style: id }),
+            }, text)),
+          ),
+          active !== "home" && !solo
+            ? h("button", {
+              type: "button",
+              className: "cwb-wb-solo-entry",
+              title: "在独立窗口打开当前分支",
+              onClick: () => setSolo(true),
+            }, "⧉ 独立")
+            : null,
+        ),
+        h("div", { className: "cwb-wb-solo-bar" },
+          h("span", { className: "cwb-wb-solo-title" },
+            h(WorkbenchIcon, { size: 14 }),
+            "独立窗口 · ", current ? current.label : "学习工作台",
+          ),
+          h("div", { className: "cwb-wb-solo-actions" },
+            h("button", { type: "button", className: "cwb-wb-solo-btn", onClick: goHome }, "⌂ 返回总览"),
+            h("button", { type: "button", className: "cwb-wb-solo-btn is-primary", onClick: () => setSolo(false) }, "退出独立窗口"),
+          ),
+        ),
+        h("div", { className: "cwb-wb-body" },
+          active === "home" ? homeNode : null,
+          panes,
+        ),
+        h(WorkbenchChatDock, { chat }),
+      );
+    }
+
     const inject = ["slots", "configForms", "sidebarRightTabs", "sidebarRight", "sessions", "conversation"];
 
     function apply(ctx) {
@@ -10566,16 +16835,8 @@ window.__ModuleLoader__.load({
         console.warn("[dsh-control-workbench] 设置分区注册失败：", error);
       }
 
-      // 右侧栏标签页：类型声明 + 正文 + 引导页入口。
-      // 打开右侧栏时自动打开看板、学习资源、网课、每日学习各一次；每日学习最后打开并保持激活。
-      // 用户关掉后不再抢焦点，可从引导页对应卡片重开。
-      const openResources = () => {
-        try {
-          ctx.sidebarRight.openTab(TAB_KIND_RESOURCES, { revealIfOpened: true });
-        } catch (error) {
-          console.warn("[dsh-control-workbench] 打开学习资源失败：", error);
-        }
-      };
+      // 右侧栏只注册一个「学习工作台」入口；五个分支在 WorkbenchShell 内部按需打开。
+      // 首次进入时打开工作台一次；用户关掉后不再抢焦点，可从引导页重开。
       const startTutor = (request) => {
         const prompt = buildTutorPrompt(request);
         const sessionId = ctx.sidebarRight && ctx.sidebarRight.mounted
@@ -10628,138 +16889,165 @@ window.__ModuleLoader__.load({
           return false;
         }
       };
-      const VideoPanelTab = () => h(VideoPanel, { onAskAI: askVideoAI });
-      const VibePanelTab = () => h(VibeLearningPanel, { onAskAI: askVideoAI });
-      const DashboardTab = () => h(Dashboard, { onOpenResources: openResources, onStartTutor: startTutor });
+      const resolveChatTarget = () => {
+        let sessionId = "";
+        try {
+          sessionId = ctx.sidebarRight && ctx.sidebarRight.mounted
+            ? ctx.sidebarRight.mounted.getSnapshot()
+            : "";
+        } catch { /* 当前无挂载会话 */ }
+        if (!sessionId) return null;
+        let binding;
+        try { binding = ctx.sessions && typeof ctx.sessions.binding === "function" ? ctx.sessions.binding(sessionId) : undefined; } catch { /* 会话可能尚未保留 */ }
+        let scope = binding && binding.ctx ? binding.ctx : undefined;
+        if (!scope && ctx.sessions && typeof ctx.sessions.scope === "function") {
+          try { scope = ctx.sessions.scope(sessionId); } catch { /* 无作用域 */ }
+        }
+        let target = null;
+        try {
+          const input = ctx.conversation && ctx.conversation.input;
+          if (input && typeof input.for === "function" && scope) target = input.for(scope);
+        } catch { /* 输入框尚未就绪 */ }
+        return { sessionId, binding, scope, target };
+      };
+      const workbenchChat = {
+        getSnapshot() {
+          let sessionId = "";
+          try {
+            sessionId = ctx.sidebarRight && ctx.sidebarRight.mounted
+              ? ctx.sidebarRight.mounted.getSnapshot()
+              : "";
+          } catch { /* 当前无挂载会话 */ }
+          if (!sessionId) return { sessionId: "", title: "", running: false, draft: "", phase: "plain" };
+          let title = "";
+          let running = false;
+          try {
+            const list = ctx.sessions && ctx.sessions.list && typeof ctx.sessions.list.getSnapshot === "function"
+              ? ctx.sessions.list.getSnapshot()
+              : null;
+            const row = list && list.byId ? list.byId[sessionId] : null;
+            if (row) {
+              title = row.displayTitle || row.title || "";
+              running = !!row.running;
+            }
+          } catch { /* 会话列表暂不可读 */ }
+          if (!title) title = "当前会话";
+          const resolved = resolveChatTarget();
+          let draft = "";
+          let phase = "plain";
+          try {
+            const target = resolved ? resolved.target : null;
+            const snap = target && target.state && typeof target.state.getSnapshot === "function"
+              ? target.state.getSnapshot()
+              : null;
+            if (snap) {
+              draft = snap.draft || "";
+              phase = snap.phase || "plain";
+            }
+          } catch { /* 输入状态暂不可读 */ }
+          return { sessionId, title, running, draft, phase };
+        },
+        subscribe(listener) {
+          const offs = [];
+          let attachedTarget = null;
+          let offState = null;
+          let stopped = false;
+          const attach = () => {
+            if (stopped) return;
+            let target = null;
+            try {
+              const resolved = resolveChatTarget();
+              target = resolved ? resolved.target : null;
+            } catch { /* 忽略输入目标解析失败 */ }
+            if (target === attachedTarget) return;
+            try { if (typeof offState === "function") offState(); } catch { /* 忽略旧订阅释放失败 */ }
+            offState = null;
+            attachedTarget = target;
+            try {
+              if (target && target.state && typeof target.state.subscribe === "function") {
+                offState = target.state.subscribe(() => { try { listener(); } catch { /* 忽略监听异常 */ } });
+              }
+            } catch { offState = null; }
+          };
+          const handler = () => {
+            attach();
+            try { listener(); } catch { /* 忽略监听异常 */ }
+          };
+          try {
+            if (ctx.sidebarRight && ctx.sidebarRight.mounted && typeof ctx.sidebarRight.mounted.subscribe === "function") {
+              offs.push(ctx.sidebarRight.mounted.subscribe(handler));
+            }
+          } catch { /* 忽略挂载会话订阅失败 */ }
+          try {
+            if (ctx.sessions && ctx.sessions.list && typeof ctx.sessions.list.subscribe === "function") {
+              offs.push(ctx.sessions.list.subscribe(handler));
+            }
+          } catch { /* 忽略会话列表订阅失败 */ }
+          attach();
+          return () => {
+            stopped = true;
+            try { if (typeof offState === "function") offState(); } catch { /* 忽略 */ }
+            offs.forEach((off) => { try { if (typeof off === "function") off(); } catch { /* 忽略 */ } });
+          };
+        },
+        send(text) {
+          const value = String(text || "").trim();
+          if (!value) return { ok: false, reason: "消息不能为空。" };
+          const resolved = resolveChatTarget();
+          if (!resolved || !resolved.sessionId) {
+            return { ok: false, reason: "还没有打开会话，请先打开或新建一个会话。" };
+          }
+          if (!resolved.scope || !resolved.target) {
+            return { ok: false, reason: "当前会话的输入框尚未就绪，请稍后再试。" };
+          }
+          let snapshot = null;
+          try {
+            snapshot = resolved.target.state && typeof resolved.target.state.getSnapshot === "function"
+              ? resolved.target.state.getSnapshot()
+              : null;
+          } catch { /* 发送前无法读取状态时不阻断 */ }
+          if (snapshot && (snapshot.phase === "adjudicating" || snapshot.phase === "submitting" || snapshot.phase === "sending")) {
+            return { ok: false, reason: "当前会话正在发送消息，请稍候。" };
+          }
+          try {
+            if (typeof resolved.target.setDraft !== "function" || typeof resolved.target.submit !== "function") {
+              return { ok: false, reason: "当前版本不支持工作台直接发送，请使用主输入框。" };
+            }
+            resolved.target.setDraft(value);
+            resolved.target.submit("queue", "click");
+            return { ok: true };
+          } catch (error) {
+            console.warn("[dsh-control-workbench] 工作台对话框发送失败：", error);
+            return { ok: false, reason: "发送失败，请重试或使用主输入框。" };
+          }
+        },
+      };
+      const WorkbenchTab = () => h(WorkbenchShell, { onStartTutor: startTutor, onAskAI: askVideoAI, chat: workbenchChat });
       try {
         ctx.effect(() => ctx.sidebarRightTabs.register({
           id: TAB_ID,
           kind: TAB_KIND,
           priority: "extension",
-          title: () => "学习",
+          title: () => "学习工作台",
           guide: [{
-            id: "dashboard",
+            id: "workbench",
             order: 20,
-            title: () => "学习",
-            description: () => "连续打卡 / 到期复习 / 科目配额 / 错题",
-            icon: BoardIcon,
+            title: () => "学习工作台",
+            description: () => "学习看板 / 每日学习 / 学习资源 / 网课 / Vibe 学习，一个入口按分支打开",
+            icon: WorkbenchIcon,
           }],
-        }), "control-workbench: dashboard tab type");
+        }), "control-workbench: unified workbench tab type");
       } catch (error) {
-        console.warn("[dsh-control-workbench] 看板标签类型注册失败：", error);
-      }
-      try {
-        ctx.effect(() => ctx.sidebarRightTabs.register({
-          id: TAB_ID_DAILY,
-          kind: TAB_KIND_DAILY,
-          priority: "extension",
-          title: () => "每日学习",
-          guide: [{
-            id: "daily",
-            order: 21,
-            title: () => "每日学习",
-            description: () => "按日期看每天笔记与正文、学习分钟和阶段进度",
-            icon: DailyIcon,
-          }],
-        }), "control-workbench: daily tab type");
-      } catch (error) {
-        console.warn("[dsh-control-workbench] 每日学习标签类型注册失败：", error);
-      }
-      try {
-        ctx.effect(() => ctx.sidebarRightTabs.register({
-          id: TAB_ID_RESOURCES,
-          kind: TAB_KIND_RESOURCES,
-          priority: "extension",
-          title: () => "学习资源",
-          guide: [{
-            id: "resources",
-            order: 22,
-            title: () => "学习资源",
-            description: () => "思维导图、仿真图、题库、计算题与公式卡",
-            icon: ResourceIcon,
-          }],
-        }), "control-workbench: resources tab type");
-      } catch (error) {
-        console.warn("[dsh-control-workbench] 学习资源标签类型注册失败：", error);
-      }
-      try {
-        ctx.effect(() => ctx.sidebarRightTabs.register({
-          id: TAB_ID_VIDEOS,
-          kind: TAB_KIND_VIDEOS,
-          priority: "extension",
-          title: () => "网课",
-          guide: [{
-            id: "videos",
-            order: 23,
-            title: () => "网课",
-            description: () => "分类视频库、导入、观看历史与视频下方重点笔记",
-            icon: VideoIcon,
-          }],
-        }), "control-workbench: videos tab type");
-      } catch (error) {
-        console.warn("[dsh-control-workbench] 网课标签类型注册失败：", error);
-      }
-      try {
-        ctx.effect(() => ctx.sidebarRightTabs.register({
-          id: TAB_ID_VIBE,
-          kind: TAB_KIND_VIBE,
-          priority: "extension",
-          title: () => "Vibe 学习",
-          guide: [{
-            id: "vibe",
-            order: 24,
-            title: () => "Vibe 学习",
-            description: () => "一次一步的可视化微课、划词追问与复述检查",
-            icon: VibeIcon,
-          }],
-        }), "control-workbench: vibe tab type");
-      } catch (error) {
-        console.warn("[dsh-control-workbench] Vibe 学习标签类型注册失败：", error);
-      }
-      try {
-        ctx.effect(() => ctx.slots.inject("sidebar.right.pane.tab", () => ctx.slots.register({
-          name: "sidebar.right.pane.tab",
-          key: TAB_ID_RESOURCES,
-          children: {},
-        }, ResourcePanel)), "control-workbench: resources tab body");
-      } catch (error) {
-        console.warn("[dsh-control-workbench] 学习资源标签正文注册失败：", error);
-      }
-      try {
-        ctx.effect(() => ctx.slots.inject("sidebar.right.pane.tab", () => ctx.slots.register({
-          name: "sidebar.right.pane.tab",
-          key: TAB_ID_VIDEOS,
-          children: {},
-        }, VideoPanelTab)), "control-workbench: videos tab body");
-      } catch (error) {
-        console.warn("[dsh-control-workbench] 网课标签正文注册失败：", error);
-      }
-      try {
-        ctx.effect(() => ctx.slots.inject("sidebar.right.pane.tab", () => ctx.slots.register({
-          name: "sidebar.right.pane.tab",
-          key: TAB_ID_VIBE,
-          children: {},
-        }, VibePanelTab)), "control-workbench: vibe tab body");
-      } catch (error) {
-        console.warn("[dsh-control-workbench] Vibe 学习标签正文注册失败：", error);
-      }
-      try {
-        ctx.effect(() => ctx.slots.inject("sidebar.right.pane.tab", () => ctx.slots.register({
-          name: "sidebar.right.pane.tab",
-          key: TAB_ID_DAILY,
-          children: {},
-        }, DailyTimeline)), "control-workbench: daily tab body");
-      } catch (error) {
-        console.warn("[dsh-control-workbench] 每日学习标签正文注册失败：", error);
+        console.warn("[dsh-control-workbench] 学习工作台标签类型注册失败：", error);
       }
       try {
         ctx.effect(() => ctx.slots.inject("sidebar.right.pane.tab", () => ctx.slots.register({
           name: "sidebar.right.pane.tab",
           key: TAB_ID,
           children: {},
-        }, DashboardTab)), "control-workbench: dashboard tab body");
+        }, WorkbenchTab)), "control-workbench: unified workbench tab body");
       } catch (error) {
-        console.warn("[dsh-control-workbench] 看板标签正文注册失败：", error);
+        console.warn("[dsh-control-workbench] 学习工作台标签正文注册失败：", error);
       }
 
       try {
@@ -10783,40 +17071,14 @@ window.__ModuleLoader__.load({
             const session = ctx.sidebarRight.mounted.getSnapshot();
             if (!session || openedSessions.has(session)) return;
             if (session !== lastSession) { lastSession = session; tries = 0; }
-            // 网课是后加的标签：即使右侧栏已展开，也主动开一次，避免被旧布局永久挡住。
-            try {
-              ctx.sidebarRight.openTab(TAB_KIND_VIDEOS, { revealIfOpened: true });
-            } catch (error) {
-              console.warn("[dsh-control-workbench] 打开网课失败：", error);
-            }
-            if (ctx.sidebarRight.isExpanded()) {
-              try {
-                ctx.sidebarRight.openTab(TAB_KIND_DAILY, { revealIfOpened: true });
-              } catch (error) {
-                console.warn("[dsh-control-workbench] 恢复每日学习标签失败：", error);
-              }
-              openedSessions.add(session);
-              return;
-            }
             try {
               ctx.sidebarRight.openTab(TAB_KIND, { revealIfOpened: true });
+              openedSessions.add(session);
             } catch (error) {
               tries += 1;
               if (tries < 5) timer = window.setTimeout(tryOpen, 300);
-              else console.warn("[dsh-control-workbench] 自动打开看板失败：", error);
-              return;
+              else console.warn("[dsh-control-workbench] 自动打开学习工作台失败：", error);
             }
-            try {
-              ctx.sidebarRight.openTab(TAB_KIND_RESOURCES, { revealIfOpened: true });
-            } catch (error) {
-              console.warn("[dsh-control-workbench] 自动打开学习资源失败：", error);
-            }
-            try {
-              ctx.sidebarRight.openTab(TAB_KIND_DAILY, { revealIfOpened: true });
-            } catch (error) {
-              console.warn("[dsh-control-workbench] 自动打开每日学习失败：", error);
-            }
-            openedSessions.add(session);
           };
           const schedule = () => {
             if (timer) window.clearTimeout(timer);
