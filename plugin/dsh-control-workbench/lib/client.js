@@ -6747,6 +6747,435 @@ window.__ModuleLoader__.load({
         .cwb-chatdock-body { padding: 0 9px 8px; }
         .cwb-chatdock-send { padding: 0 12px; height: 34px; }
       }
+      /* ══════════════════════════════════════════════════════════════
+         v0.43.0 悬浮会话浮窗 + 全模块质感升级
+         ══════════════════════════════════════════════════════════════ */
+      
+      .cwb-board.cwb-wb-shell { position: relative; }
+      .cwb-board.cwb-wb-shell.is-solo { position: fixed; inset: 0; }
+      
+      /* ── 收起态：右下角悬浮球 ── */
+      .cwb-chatfab {
+        position: absolute; right: 18px; bottom: 18px; z-index: 40;
+        display: inline-flex; align-items: center; gap: 9px; max-width: min(300px, calc(100% - 24px));
+        padding: 7px 12px 7px 8px; border-radius: 999px; border: 1px solid var(--cw-clay-line);
+        background: rgba(255, 252, 246, 0.96); color: var(--cw-ink); cursor: pointer; font: inherit; text-align: left;
+        box-shadow: 0 16px 36px -14px rgba(60, 38, 24, 0.36), 0 4px 12px -4px rgba(60, 38, 24, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(16px) saturate(1.12); -webkit-backdrop-filter: blur(16px) saturate(1.12);
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        animation: cwb-float-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      .cwb-chatfab:hover, .cwb-chatfab:focus-visible {
+        transform: translateY(-2px); border-color: var(--cw-clay); outline: none;
+        box-shadow: 0 22px 44px -16px rgba(60, 38, 24, 0.42), 0 6px 16px -6px rgba(60, 38, 24, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      }
+      .cwb-chatfab-mark {
+        width: 30px; height: 30px; border-radius: 11px; flex: none; display: grid; place-items: center;
+        background: var(--cw-clay); color: #FFFFFF; box-shadow: 0 6px 14px -4px rgba(192, 90, 54, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      }
+      .cwb-chatfab-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; line-height: 1.22; }
+      .cwb-chatfab-label { font-size: 8.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cw-muted); }
+      .cwb-chatfab-title { font-size: 11.5px; font-weight: 650; color: var(--cw-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 172px; }
+      .cwb-chatfab-dot {
+        width: 7px; height: 7px; border-radius: 50%; flex: none; margin-left: 2px;
+        background: #34A575; box-shadow: 0 0 0 3px rgba(52, 165, 117, 0.15);
+      }
+      .cwb-chatfab-dot.is-running { animation: cwb-chat-pulse 1.8s ease-in-out infinite; }
+      .cwb-chatfab-dot.is-off { background: #B7AA9C; box-shadow: 0 0 0 3px rgba(183, 170, 156, 0.14); }
+      
+      /* ── 展开态：悬浮会话浮窗 ── */
+      .cwb-chatfloat {
+        position: absolute; right: 18px; bottom: 18px; z-index: 41;
+        width: min(368px, calc(100% - 28px)); max-height: calc(100% - 24px);
+        display: flex; flex-direction: column; overflow: hidden;
+        border: 1px solid var(--cw-clay-line); border-radius: 18px;
+        background: rgba(255, 252, 247, 0.97); color: var(--cw-ink);
+        box-shadow: 0 30px 68px -22px rgba(54, 34, 22, 0.42), 0 10px 24px -10px rgba(54, 34, 22, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(18px) saturate(1.14); -webkit-backdrop-filter: blur(18px) saturate(1.14);
+        animation: cwb-float-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      .cwb-chatfloat.is-dragging {
+        animation: none; cursor: grabbing;
+        box-shadow: 0 36px 78px -20px rgba(54, 34, 22, 0.46), 0 14px 30px -10px rgba(54, 34, 22, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      }
+      .cwb-chatfloat *, .cwb-chatfab * { box-sizing: border-box; }
+      
+      .cwb-chatfloat-head {
+        flex: none; position: relative; display: flex; align-items: center; gap: 9px;
+        padding: 11px 9px 10px 12px; border-bottom: 1px solid var(--cw-line);
+        background: linear-gradient(135deg, rgba(192, 90, 54, 0.12), rgba(255, 255, 255, 0) 62%);
+        cursor: grab; user-select: none; touch-action: none;
+      }
+      .cwb-chatfloat-head:active { cursor: grabbing; }
+      .cwb-chatfloat-head::before {
+        content: ""; width: 8px; height: 14px; flex: none; opacity: 0.32; color: var(--cw-muted);
+        background-image: radial-gradient(currentColor 1px, transparent 1.3px); background-size: 4px 4px;
+      }
+      .cwb-chatfloat-mark {
+        width: 29px; height: 29px; border-radius: 10px; flex: none; display: grid; place-items: center;
+        background: var(--cw-clay); color: #FFFFFF;
+        box-shadow: 0 6px 14px -5px rgba(192, 90, 54, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      }
+      .cwb-chatfloat-headmain { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+      .cwb-chatfloat-eyebrow { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: nowrap; }
+      .cwb-chatfloat-title { flex: none; font-size: 12.5px; font-weight: 750; letter-spacing: 0.01em; color: var(--cw-ink); }
+      .cwb-chatfloat-state {
+        display: inline-flex; align-items: center; gap: 4px; min-width: 0;
+        font-size: 9.5px; font-weight: 550; line-height: 1.3; color: var(--cw-muted);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .cwb-chatfloat-dot { width: 5px; height: 5px; border-radius: 50%; flex: none; background: #34A575; box-shadow: 0 0 0 2.5px rgba(52, 165, 117, 0.14); }
+      .cwb-chatfloat-state.is-running .cwb-chatfloat-dot { animation: cwb-chat-pulse 1.8s ease-in-out infinite; }
+      .cwb-chatfloat-state.is-off .cwb-chatfloat-dot { background: #B7AA9C; box-shadow: 0 0 0 2.5px rgba(183, 170, 156, 0.14); }
+      .cwb-chatfloat-session { font-size: 10.5px; line-height: 1.4; color: var(--cw-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .cwb-chatfloat-headbtns { flex: none; display: flex; align-items: center; gap: 2px; }
+      .cwb-chatfloat-headbtn {
+        width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px;
+        border: 1px solid transparent; background: transparent; color: var(--cw-muted); cursor: pointer;
+        transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      }
+      .cwb-chatfloat-headbtn:hover, .cwb-chatfloat-headbtn:focus-visible {
+        background: var(--cw-surface-soft); border-color: var(--cw-line); color: var(--cw-ink); outline: none;
+      }
+      
+      .cwb-chatfloat-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+      .cwb-chatfloat-quickhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: -2px; }
+      .cwb-chatfloat-sectlabel { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cw-muted); }
+      .cwb-chatfloat-draft {
+        border: 0; background: transparent; color: var(--cw-clay-deep); font: inherit; font-size: 10px; font-weight: 650;
+        line-height: 1.4; padding: 2px 5px; border-radius: 6px; cursor: pointer;
+      }
+      .cwb-chatfloat-draft:hover { background: var(--cw-clay-soft); }
+      .cwb-chatfloat-quick {
+        display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden; padding: 1px 1px 4px; margin: 0 -1px;
+        scrollbar-width: none;
+      }
+      .cwb-chatfloat-quick::-webkit-scrollbar { display: none; }
+      .cwb-chatfloat-chip {
+        flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px;
+        border: 1px solid var(--cw-line); border-radius: 999px; background: var(--cw-surface-soft); color: var(--cw-ink);
+        font: inherit; font-size: 10.5px; line-height: 1.35; white-space: nowrap; cursor: pointer;
+        transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
+      }
+      .cwb-chatfloat-chip:hover, .cwb-chatfloat-chip:focus-visible {
+        background: var(--cw-clay-soft); border-color: var(--cw-clay-line); color: var(--cw-clay-deep); transform: translateY(-1px); outline: none;
+      }
+      .cwb-chatfloat-chipdot { width: 5px; height: 5px; border-radius: 50%; flex: none; background: var(--cw-clay); opacity: 0.72; }
+      
+      .cwb-chatfloat-compose {
+        border: 1px solid var(--cw-line); border-radius: 13px; padding: 8px 9px 7px 10px;
+        background: var(--cw-surface); box-shadow: inset 0 1px 2px rgba(42, 33, 27, 0.035);
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+      .cwb-chatfloat-compose:focus-within { border-color: var(--cw-clay); box-shadow: 0 0 0 3px rgba(192, 90, 54, 0.12), inset 0 1px 2px rgba(42, 33, 27, 0.03); }
+      .cwb-chatfloat-input {
+        display: block; width: 100%; min-height: 40px; max-height: 128px; padding: 0; margin: 0;
+        border: 0; outline: 0; resize: none; background: transparent; color: var(--cw-ink);
+        font: inherit; font-size: 12.5px; line-height: 1.55; overflow-y: auto;
+      }
+      .cwb-chatfloat-input::placeholder { color: var(--cw-muted); opacity: 0.72; }
+      .cwb-chatfloat-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+      .cwb-chatfloat-hint { min-width: 0; font-size: 9.5px; line-height: 1.35; color: var(--cw-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .cwb-chatfloat-toolbar-right { flex: none; display: flex; align-items: center; gap: 6px; margin-left: auto; }
+      .cwb-chatfloat-count { font-size: 9.5px; color: var(--cw-muted); font-variant-numeric: tabular-nums; }
+      .cwb-chatfloat-send {
+        display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px 5px 11px;
+        border: 1px solid var(--cw-clay); border-radius: 9px; background: var(--cw-clay); color: #FFFFFF;
+        font: inherit; font-size: 11.5px; font-weight: 650; line-height: 1.35; cursor: pointer;
+        box-shadow: 0 4px 11px -4px rgba(192, 90, 54, 0.5);
+        transition: filter 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+      }
+      .cwb-chatfloat-send:hover:not(:disabled) { filter: brightness(0.95); transform: translateY(-1px); }
+      .cwb-chatfloat-send:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
+      .cwb-chatfloat-send:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; transform: none; }
+      .cwb-chatfloat-notice {
+        display: flex; align-items: flex-start; gap: 6px; padding: 6px 9px; border-radius: 9px;
+        border: 1px solid var(--cw-line); background: var(--cw-surface-soft); color: var(--cw-muted);
+        font-size: 10.5px; line-height: 1.45;
+      }
+      .cwb-chatfloat-notice i { width: 5px; height: 5px; border-radius: 50%; flex: none; margin-top: 5px; background: currentColor; }
+      .cwb-chatfloat-notice.is-ok { border-color: rgba(52, 165, 117, 0.28); background: var(--cw-sage-soft); color: var(--cw-sage); }
+      .cwb-chatfloat-notice.is-error { border-color: rgba(173, 59, 40, 0.24); background: var(--cw-red-soft); color: var(--cw-red); }
+      
+      /* Claude：暖纸 + 陶土 + 衬线标题 */
+      .cwb-board[data-cw-style="claude"] .cwb-chatfloat {
+        background: rgba(255, 252, 246, 0.98); border-color: #E3C9B2;
+        box-shadow: 0 30px 68px -22px rgba(74, 49, 34, 0.42), 0 10px 24px -10px rgba(74, 49, 34, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      }
+      .cwb-board[data-cw-style="claude"] .cwb-chatfloat-head {
+        background: linear-gradient(135deg, rgba(192, 90, 54, 0.14), rgba(250, 242, 230, 0.35) 60%, rgba(255, 255, 255, 0) 100%);
+        border-bottom-color: #EAD8C4;
+      }
+      .cwb-board[data-cw-style="claude"] .cwb-chatfloat-title { font-family: var(--cw-serif); font-size: 14px; font-weight: 700; letter-spacing: 0.01em; }
+      .cwb-board[data-cw-style="claude"] .cwb-chatfloat-compose { background: #FFFEFA; border-color: #E6D4C1; }
+      .cwb-board[data-cw-style="claude"] .cwb-chatfloat-chip { background: #FAF2E7; border-color: #E7D5C1; }
+      .cwb-board[data-cw-style="claude"] .cwb-chatfloat-chip:hover { background: #F6E0D2; border-color: #E3BEA8; color: #9B4527; }
+      .cwb-board[data-cw-style="claude"] .cwb-chatfloat-send { background: #C05A36; border-color: #C05A36; box-shadow: 0 4px 11px -4px rgba(192, 90, 54, 0.5); }
+      .cwb-board[data-cw-style="claude"] .cwb-chatfab { background: rgba(255, 252, 246, 0.97); border-color: #E3C9B2; }
+      
+      /* ChatGPT：纯白极简 + 黑白灰 + 少量绿色状态点 */
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chatfloat {
+        background: #FFFFFF; border-color: #DCDCDC; border-radius: 14px;
+        box-shadow: 0 30px 64px -24px rgba(0, 0, 0, 0.32), 0 8px 20px -10px rgba(0, 0, 0, 0.12);
+      }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chatfloat-head {
+        background: #FFFFFF; border-bottom-color: #ECECEC; padding: 10px 8px 9px 11px;
+      }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chatfloat-mark { background: #0D0D0D; border-radius: 9px; box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chatfloat-compose { background: #FFFFFF; border-color: #DCDCDC; border-radius: 12px; box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chatfloat-compose:focus-within { border-color: #0D0D0D; box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chatfloat-chip { background: #FFFFFF; border-color: #E3E3E3; color: #2F2F2F; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chatfloat-chip:hover { background: #F4F4F4; border-color: #C9C9C9; color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chatfloat-chipdot { background: #10A37F; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chatfloat-send { background: #0D0D0D; border-color: #0D0D0D; border-radius: 10px; box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chatfloat-send:hover:not(:disabled) { filter: brightness(1.18); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chatfloat-dot { background: #10A37F; box-shadow: 0 0 0 2.5px rgba(16, 163, 127, 0.14); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chatfab { background: #FFFFFF; border-color: #DCDCDC; box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.28), 0 4px 12px -4px rgba(0, 0, 0, 0.1); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chatfab:hover { border-color: #0D0D0D; box-shadow: 0 20px 40px -14px rgba(0, 0, 0, 0.32), 0 6px 16px -6px rgba(0, 0, 0, 0.12); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chatfab-mark { background: #0D0D0D; border-radius: 9px; box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chatfab-dot { background: #10A37F; box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.14); }
+      
+      /* DSH：深海蓝白 + 科技蓝 + 清透玻璃层次 */
+      .cwb-board[data-cw-style="dsh"] .cwb-chatfloat {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(245, 249, 255, 0.98));
+        border-color: #C9DBF8; border-radius: 19px;
+        box-shadow: 0 30px 72px -22px rgba(25, 61, 133, 0.42), 0 10px 26px -12px rgba(77, 107, 254, 0.25), inset 0 1px 0 #FFFFFF;
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-chatfloat::before {
+        content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; z-index: 2;
+        background: linear-gradient(90deg, #4D6BFE, #7FA1FF 55%, #58C5FF); pointer-events: none;
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-chatfloat-head {
+        padding-top: 13px; border-bottom-color: #D9E6F9;
+        background: linear-gradient(135deg, rgba(77, 107, 254, 0.13), rgba(255, 255, 255, 0) 65%);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-chatfloat-mark {
+        background: linear-gradient(135deg, #5B7CFF, #3F5EF0);
+        box-shadow: 0 7px 16px -5px rgba(77, 107, 254, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-chatfloat-compose { background: #FBFDFF; border-color: #D2E1F8; box-shadow: inset 0 1px 2px rgba(32, 64, 130, 0.04); }
+      .cwb-board[data-cw-style="dsh"] .cwb-chatfloat-compose:focus-within { border-color: #4D6BFE; box-shadow: 0 0 0 3px rgba(77, 107, 254, 0.14); }
+      .cwb-board[data-cw-style="dsh"] .cwb-chatfloat-chip { background: #F1F5FE; border-color: #D9E5FB; color: #2C3E5C; }
+      .cwb-board[data-cw-style="dsh"] .cwb-chatfloat-chip:hover { background: #E6EEFF; border-color: #B8CEF9; color: #2F4FD8; }
+      .cwb-board[data-cw-style="dsh"] .cwb-chatfloat-chipdot { background: #4D6BFE; }
+      .cwb-board[data-cw-style="dsh"] .cwb-chatfloat-draft { color: #2F4FD8; }
+      .cwb-board[data-cw-style="dsh"] .cwb-chatfloat-draft:hover { background: #EBF0FF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-chatfloat-send {
+        background: linear-gradient(180deg, #5B78FF, #4562F2); border-color: #4D6BFE;
+        box-shadow: 0 5px 13px -4px rgba(77, 107, 254, 0.5);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-chatfloat-send:hover:not(:disabled) { filter: brightness(1.02) saturate(1.05); }
+      .cwb-board[data-cw-style="dsh"] .cwb-chatfloat-headbtn:hover { background: #EBF0FF; border-color: #C7D4FF; color: #2F4FD8; }
+      .cwb-board[data-cw-style="dsh"] .cwb-chatfab {
+        background: linear-gradient(180deg, #FFFFFF, #F2F6FF); border-color: #C6D8F8;
+        box-shadow: 0 18px 40px -14px rgba(25, 61, 133, 0.36), 0 5px 14px -5px rgba(77, 107, 254, 0.22), inset 0 1px 0 #FFFFFF;
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-chatfab:hover { border-color: #4D6BFE; box-shadow: 0 24px 46px -16px rgba(25, 61, 133, 0.42), 0 8px 18px -6px rgba(77, 107, 254, 0.28), inset 0 1px 0 #FFFFFF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-chatfab-mark {
+        background: linear-gradient(135deg, #5B7CFF, #3F5EF0);
+        box-shadow: 0 6px 14px -4px rgba(77, 107, 254, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      }
+      
+      @keyframes cwb-float-in {
+        from { opacity: 0; transform: translateY(8px) scale(0.985); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @keyframes cwb-chat-pulse {
+        0%, 100% { box-shadow: 0 0 0 2px rgba(52, 165, 117, 0.2); }
+        50% { box-shadow: 0 0 0 5px rgba(52, 165, 117, 0.04); }
+      }
+      
+      /* ── 各模块质感：统一阴影、边线、标题与交互反馈 ── */
+      .cwb-wb-top {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 2px 10px -8px rgba(42, 33, 27, 0.28);
+      }
+      .cwb-wb-tab { transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease; }
+      .cwb-wb-tab:hover { transform: translateY(-1px); }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-top { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 3px 12px -10px rgba(90, 54, 32, 0.38); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-top { box-shadow: 0 1px 0 #ECECEC; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-top { box-shadow: inset 0 1px 0 #FFFFFF, 0 3px 12px -10px rgba(32, 64, 130, 0.35); }
+      
+      .cwb-wb-home {
+        background-image:
+          radial-gradient(760px 260px at 8% 0%, rgba(192, 90, 54, 0.055), transparent 64%),
+          radial-gradient(560px 220px at 100% 0%, rgba(210, 164, 65, 0.045), transparent 62%);
+      }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-home { background-image: none; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-home {
+        background-image:
+          radial-gradient(760px 260px at 0% 0%, rgba(77, 107, 254, 0.075), transparent 65%),
+          radial-gradient(560px 220px at 100% 0%, rgba(56, 189, 248, 0.065), transparent 62%);
+      }
+      .cwb-wb-home-kicker { display: inline-flex; align-items: center; gap: 8px; }
+      .cwb-wb-home-kicker::before { content: ""; width: 18px; height: 1px; flex: none; background: var(--cw-clay); opacity: 0.72; }
+      .cwb-wb-home-title { letter-spacing: -0.012em; }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-home-title { letter-spacing: 0.008em; }
+      .cwb-wb-home-sub { line-height: 1.78; }
+      .cwb-wb-home-badges .cwb-tag { padding: 3px 9px; line-height: 1.45; }
+      
+      .cwb-wb-branch {
+        box-shadow: 0 1px 2px rgba(42, 33, 27, 0.04), 0 12px 30px -24px rgba(42, 33, 27, 0.4);
+        transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      }
+      .cwb-wb-branch:hover, .cwb-wb-branch:focus-visible {
+        transform: translateY(-3px); border-color: var(--cw-clay-line);
+        box-shadow: 0 2px 4px rgba(42, 33, 27, 0.05), 0 22px 42px -26px rgba(42, 33, 27, 0.42);
+      }
+      .cwb-wb-branch-icon {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 4px 10px -6px rgba(42, 33, 27, 0.22);
+      }
+      .cwb-wb-branch:hover .cwb-wb-branch-icon { transform: scale(1.06) rotate(-2deg); }
+      .cwb-wb-branch:not(.is-feature)::before {
+        content: ""; position: absolute; inset: 0 16px auto; height: 1px; pointer-events: none;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.92), transparent);
+      }
+      .cwb-wb-branch-name { letter-spacing: -0.005em; }
+      .cwb-wb-branch-desc { line-height: 1.7; }
+      .cwb-wb-chip { background: var(--cw-surface-soft); transition: border-color 0.15s ease, background 0.15s ease; }
+      .cwb-wb-branch:hover .cwb-wb-chip { border-color: var(--cw-clay-line); }
+      .cwb-wb-key {
+        font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        font-size: 9.5px; letter-spacing: -0.01em; border-bottom-width: 2px;
+      }
+      .cwb-wb-open { transition: transform 0.18s ease, color 0.18s ease; }
+      .cwb-wb-branch:hover .cwb-wb-open { transform: translateX(2px); }
+      
+      .cwb-wb-branch.is-feature {
+        box-shadow: 0 2px 4px rgba(83, 52, 32, 0.05), 0 20px 46px -28px rgba(83, 52, 32, 0.42);
+      }
+      .cwb-wb-branch.is-feature::before {
+        content: ""; position: absolute; inset: 0 24px auto; height: 1px; z-index: 2; pointer-events: none;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+      }
+      .cwb-wb-branch.is-feature:hover, .cwb-wb-branch.is-feature:focus-visible {
+        transform: translateY(-3px);
+        box-shadow: 0 3px 6px rgba(83, 52, 32, 0.06), 0 28px 54px -28px rgba(83, 52, 32, 0.48);
+      }
+      .cwb-wb-feature-icon {
+        box-shadow: 0 9px 22px -8px rgba(192, 90, 54, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .cwb-wb-branch.is-feature:hover .cwb-wb-feature-icon { transform: scale(1.05) rotate(-2deg); }
+      .cwb-wb-feature-open { box-shadow: 0 6px 16px -6px rgba(192, 90, 54, 0.45); }
+      .cwb-wb-resume { transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease; }
+      .cwb-wb-resume:hover { box-shadow: 0 8px 18px -12px rgba(83, 52, 32, 0.36); }
+      
+      .cwb-wb-home-section { margin: 22px 2px 12px; padding-bottom: 9px; border-bottom: 1px solid var(--cw-line); }
+      .cwb-wb-home-section-note {
+        padding: 3px 8px; border-radius: 999px; border: 1px solid var(--cw-line);
+        background: var(--cw-surface-soft); line-height: 1.4;
+      }
+      .cwb-wb-home-foot {
+        margin-top: 16px; padding: 10px 12px; border: 1px solid var(--cw-line); border-radius: 12px;
+        background: var(--cw-surface-soft); line-height: 1.6;
+      }
+      
+      /* 通用卡片与模块容器：更细腻的层次与悬停反馈 */
+      .cwb-card, .cwb-quiz-card, .cwb-cal-panel, .cwb-daily-kpi, .cwb-rl-stat, .cwb-video-item, .cwb-vibe-lesson-card {
+        transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, transform 0.18s ease;
+      }
+      .cwb-card {
+        padding: 18px 20px 19px;
+        box-shadow: 0 1px 2px rgba(42, 33, 27, 0.035), 0 12px 28px -24px rgba(42, 33, 27, 0.34);
+      }
+      .cwb-card:hover { border-color: var(--cw-line-strong); box-shadow: 0 2px 4px rgba(42, 33, 27, 0.04), 0 18px 34px -26px rgba(42, 33, 27, 0.36); }
+      .cwb-card-head { padding-bottom: 10px; border-bottom: 1px solid var(--cw-line); margin-bottom: 12px; }
+      .cwb-card-title { font-weight: 670; letter-spacing: -0.012em; }
+      .cwb-vibe-page .cwb-card-head { border-bottom-color: var(--cw-line); }
+      .cwb-quiz-card { padding: 14px 15px; border-radius: 14px; box-shadow: 0 1px 2px rgba(42, 33, 27, 0.035), 0 10px 24px -22px rgba(42, 33, 27, 0.3); }
+      .cwb-quiz-card:hover { border-color: var(--cw-clay-line); box-shadow: 0 12px 26px -20px rgba(42, 33, 27, 0.32); }
+      .cwb-cal-panel { border-radius: 14px; background: var(--cw-surface); box-shadow: 0 1px 2px rgba(42, 33, 27, 0.035), 0 10px 24px -22px rgba(42, 33, 27, 0.28); }
+      .cwb-daily-kpi { border-radius: 14px; box-shadow: 0 1px 2px rgba(42, 33, 27, 0.035), 0 10px 24px -22px rgba(42, 33, 27, 0.28); }
+      .cwb-daily-kpi:hover, .cwb-rl-stat:hover { transform: translateY(-1px); border-color: var(--cw-line-strong); }
+      .cwb-rl-stat { border-radius: 12px; box-shadow: 0 1px 2px rgba(42, 33, 27, 0.035), 0 10px 24px -22px rgba(42, 33, 27, 0.28); }
+      .cwb-hero, .cwb-video-hero, .cwb-vibe-hero, .cwb-rl-hero {
+        box-shadow: 0 2px 4px rgba(83, 52, 32, 0.045), 0 18px 42px -30px rgba(83, 52, 32, 0.42);
+      }
+      .cwb-video-item:hover { border-color: var(--cw-clay-line); transform: translateY(-2px); box-shadow: 0 14px 28px -20px rgba(42, 33, 27, 0.34); }
+      .cwb-video-thumb { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14); }
+      .cwb-vibe-lesson-card:hover { border-color: var(--cw-clay-line); transform: translateY(-1px); }
+      .cwb-vibe-stage { box-shadow: 0 2px 4px rgba(83, 52, 32, 0.045), 0 18px 42px -30px rgba(83, 52, 32, 0.4); }
+      .cwb-btn { transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease; }
+      .cwb-btn:active:not(:disabled), .cwb-mini:active:not(:disabled) { transform: translateY(1px); }
+      .cwb-empty { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent); }
+      .cwb-tag { letter-spacing: 0.005em; }
+      
+      /* 风格微调：保持三套风格各自鲜明 */
+      .cwb-board[data-cw-style="claude"] .cwb-wb-branch { border-color: #E2D1BC; background: linear-gradient(180deg, #FFFDF9 0%, #FFFBF4 100%); }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-branch:hover,
+      .cwb-board[data-cw-style="claude"] .cwb-wb-branch:focus-visible { border-color: #D2AE8E; box-shadow: 0 3px 6px rgba(90, 54, 32, 0.06), 0 24px 44px -26px rgba(90, 54, 32, 0.4); }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-branch.is-feature {
+        border-color: #E1BFA6;
+        background: radial-gradient(520px 210px at 100% 0%, #F6E0D2 0%, rgba(246, 224, 210, 0) 70%), linear-gradient(180deg, #FFFDF9, #FFF9F1);
+      }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-home-section-note,
+      .cwb-board[data-cw-style="claude"] .cwb-wb-home-foot { border-color: #E2D1BC; background: #FAF3E7; }
+      .cwb-board[data-cw-style="claude"] .cwb-card:hover { border-color: #CFAE90; }
+      
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-branch { border-radius: 12px; box-shadow: none; background: #FFFFFF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-branch:hover,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-branch:focus-visible { transform: translateY(-2px); border-color: #BDBDBD; box-shadow: 0 12px 28px -20px rgba(0, 0, 0, 0.24); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-branch.is-feature { border-color: #D4D4D4; box-shadow: none; background: radial-gradient(520px 210px at 100% 0%, #F3F3F4 0%, rgba(243, 243, 244, 0) 70%), #FFFFFF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-branch.is-feature:hover,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-branch.is-feature:focus-visible { border-color: #0D0D0D; box-shadow: 0 14px 30px -22px rgba(0, 0, 0, 0.24); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-branch-icon { box-shadow: none; background: #F4F4F4; border-color: #E5E5E5; color: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-feature-icon { box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-home-section-note,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-home-foot { border-color: #E7E7E7; background: #FAFAFA; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-home-section { border-bottom-color: #ECECEC; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-card { box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-card:hover { border-color: #C9C9C9; box-shadow: 0 8px 22px -18px rgba(0, 0, 0, 0.18); }
+      
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-branch {
+        border-color: #D7E3F6; border-radius: 15px; background: linear-gradient(180deg, #FFFFFF, #FBFDFF);
+        box-shadow: 0 1px 2px rgba(32, 64, 130, 0.04), 0 12px 30px -24px rgba(32, 64, 130, 0.36);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-branch:hover,
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-branch:focus-visible {
+        border-color: #9EB8F0; box-shadow: 0 2px 4px rgba(32, 64, 130, 0.05), 0 24px 44px -26px rgba(45, 89, 180, 0.42);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-branch.is-feature {
+        border-color: #C2D2FC; border-radius: 19px;
+        background: radial-gradient(520px 210px at 100% 0%, #E9EFFF 0%, rgba(233, 239, 255, 0) 70%), linear-gradient(180deg, #FFFFFF, #F7FAFF);
+        box-shadow: 0 2px 4px rgba(32, 64, 130, 0.04), 0 22px 48px -28px rgba(45, 89, 180, 0.42);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-home-section-note,
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-home-foot { border-color: #D7E3F6; background: #F4F8FF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-card {
+        border-color: #D7E3F6; box-shadow: 0 1px 2px rgba(32, 64, 130, 0.04), 0 12px 28px -24px rgba(45, 89, 180, 0.34);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-card:hover { border-color: #AFC3E6; box-shadow: 0 2px 4px rgba(32, 64, 130, 0.05), 0 18px 34px -26px rgba(45, 89, 180, 0.38); }
+      .cwb-board[data-cw-style="dsh"] .cwb-card-head { border-bottom-color: #E4ECF8; }
+      .cwb-board[data-cw-style="dsh"] .cwb-hero {
+        box-shadow: 0 2px 4px rgba(32, 64, 130, 0.04), 0 20px 44px -30px rgba(45, 89, 180, 0.42);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-home-kicker::before { background: linear-gradient(90deg, #4D6BFE, #58C5FF); }
+      
+      /* 响应式：窄容器浮窗更紧凑，窄屏铺满底部留白 */
+      @container (max-width: 520px) {
+        .cwb-chatfloat { right: 10px; bottom: 10px; width: min(340px, calc(100% - 20px)); border-radius: 16px; }
+        .cwb-chatfab { right: 12px; bottom: 12px; }
+      }
+      @container (max-width: 460px) {
+        .cwb-chatfloat { right: 8px; bottom: 8px; width: calc(100% - 16px); border-radius: 16px; }
+        .cwb-chatfloat-hint { display: none; }
+        .cwb-chatfab { right: 10px; bottom: 10px; padding: 6px 10px 6px 7px; max-width: calc(100% - 20px); }
+        .cwb-chatfab-title { max-width: 138px; }
+        .cwb-wb-home-foot { font-size: 10.5px; padding: 9px 10px; }
+        .cwb-wb-home-section { margin-top: 18px; padding-bottom: 8px; }
+      }
+      @media (max-width: 600px) {
+        .cwb-chatfloat { right: 8px; bottom: 8px; width: calc(100% - 16px); border-radius: 16px; }
+        .cwb-chatfloat-hint { display: none; }
+        .cwb-chatfab { right: 10px; bottom: 10px; padding: 6px 10px 6px 7px; max-width: calc(100% - 20px); }
+        .cwb-chatfab-title { max-width: 138px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cwb-chatfloat, .cwb-chatfab { animation: none; }
+        .cwb-chatfab-dot.is-running, .cwb-chatfloat-state.is-running .cwb-chatfloat-dot { animation: none; }
+        .cwb-wb-branch, .cwb-wb-branch-icon, .cwb-wb-feature-icon, .cwb-wb-open, .cwb-video-item, .cwb-vibe-lesson-card { transition: none; }
+      }
       
     `;
 
@@ -8135,7 +8564,7 @@ window.__ModuleLoader__.load({
                 h("option", { value: "sprint" }, "冲刺"),
               )
             : h("span", { className: "cwb-form-static" }, sprint ? "冲刺" : "长期")),
-          field("名称", textInput("name", "text", "例如 数学")),
+          field("名称", textInput("name", "text", "例如 数学一")),
           sprint ? null : field("每周目标（小时）", textInput("hours_week", "number", "4", "0.5")),
           sprint ? field("开始日期", textInput("from", "date")) : null,
           sprint ? field("结束日期", textInput("to", "date")) : null,
@@ -16419,12 +16848,15 @@ window.__ModuleLoader__.load({
       return "home";
     }
 
-    // ── v0.42.0：固定会话对话框（始终对应工作台当前打开的会话） ──
-    const WB_CHAT_DOCK_KEY = "dsh-control-workbench.chatdock-collapsed.v1";
+// ── v0.43.0：悬浮会话浮窗（可拖动 / 可收起为悬浮球 / 记忆位置与开合状态） ──
+    const WB_CHAT_OPEN_KEY = "dsh-control-workbench.chatfloat-open.v1";
+    const WB_CHAT_POS_KEY = "dsh-control-workbench.chatfloat-pos.v1";
+    const WB_CHAT_DOCK_LEGACY_KEY = "dsh-control-workbench.chatdock-collapsed.v1";
     const WB_CHAT_QUICK = [
       { label: "总结当前进度", text: "请结合学习工作台当前数据，总结我的学习进度，并指出今天最值得推进的一件事。" },
       { label: "出 3 道题", text: "请根据我当前学习的专业课进度，出 3 道由易到难的练习题，先不要给答案。" },
       { label: "规划今日复习", text: "请结合我的学习计划、错题和复习队列，帮我安排今天的复习顺序与时间。" },
+      { label: "复盘错题", text: "请结合我的错题本与最近复习记录，归纳最需要回看的 3 个薄弱点，并给出针对性练习。" },
     ];
 
     function readChatSnapshot(chat) {
@@ -16435,16 +16867,69 @@ window.__ModuleLoader__.load({
       catch { return { sessionId: "", title: "", running: false, draft: "", phase: "plain" }; }
     }
 
+    function readChatFloatOpen() {
+      try {
+        const current = window.localStorage.getItem(WB_CHAT_OPEN_KEY);
+        if (current !== null) return current !== "0";
+        const legacy = window.localStorage.getItem(WB_CHAT_DOCK_LEGACY_KEY);
+        if (legacy !== null) return legacy !== "1";
+      } catch { /* 本机不可读时默认展开 */ }
+      return true;
+    }
+
+    function readChatFloatPos() {
+      try {
+        const raw = window.localStorage.getItem(WB_CHAT_POS_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && Number.isFinite(parsed.x) && Number.isFinite(parsed.y) && parsed.x >= 0 && parsed.y >= 0) {
+          return { x: Math.round(parsed.x), y: Math.round(parsed.y) };
+        }
+      } catch { /* 忽略损坏的本地位置 */ }
+      return null;
+    }
+
+    function ChatFloatIcon(props) {
+      const name = props && props.name;
+      const size = props && props.size ? props.size : 16;
+      const common = {
+        width: size, height: size, viewBox: "0 0 24 24", fill: "none",
+        stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round",
+        "aria-hidden": "true",
+      };
+      if (name === "send") {
+        return h("svg", common,
+          h("path", { d: "M4.6 11.8 19.8 4.6l-4.2 14.2-3.7-5.5-7.3-1.5Z" }),
+          h("path", { d: "m11.9 13.3 3.5-3.6" })
+        );
+      }
+      if (name === "min") {
+        return h("svg", common, h("path", { d: "M6.5 12h11" }));
+      }
+      if (name === "reset") {
+        return h("svg", common,
+          h("path", { d: "M6 4v5h5" }),
+          h("path", { d: "M7.2 9.2a7 7 0 1 1-.8 6.1" })
+        );
+      }
+      return h("svg", common,
+        h("path", { d: "M5 6.2h14a1.7 1.7 0 0 1 1.7 1.7v7.6a1.7 1.7 0 0 1-1.7 1.7h-7.4L7 20.4v-3.2H5a1.7 1.7 0 0 1-1.7-1.7V7.9A1.7 1.7 0 0 1 5 6.2Z" }),
+        h("path", { d: "M8.2 10.3h7.6M8.2 13.5h4.8" })
+      );
+    }
+
     function WorkbenchChatDock(props) {
       const chat = props && props.chat;
       const [snap, setSnap] = react.useState(() => readChatSnapshot(chat));
       const [text, setText] = react.useState("");
-      const [collapsed, setCollapsed] = react.useState(() => {
-        try { return window.localStorage.getItem(WB_CHAT_DOCK_KEY) === "1"; } catch { return false; }
-      });
+      const [open, setOpen] = react.useState(readChatFloatOpen);
+      const [pos, setPos] = react.useState(readChatFloatPos);
+      const [dragging, setDragging] = react.useState(false);
       const [notice, setNotice] = react.useState(null);
+      const panelRef = react.useRef(null);
       const areaRef = react.useRef(null);
       const timerRef = react.useRef(null);
+      const dragRef = react.useRef(null);
 
       react.useEffect(() => {
         if (!chat || typeof chat.subscribe !== "function") return undefined;
@@ -16453,45 +16938,131 @@ window.__ModuleLoader__.load({
         sync();
         return () => { if (typeof off === "function") off(); };
       }, [chat]);
-      react.useEffect(() => () => { if (timerRef.current) window.clearTimeout(timerRef.current); }, []);
+      react.useEffect(() => () => {
+        if (timerRef.current) window.clearTimeout(timerRef.current);
+      }, []);
       react.useEffect(() => {
-        try { window.localStorage.setItem(WB_CHAT_DOCK_KEY, collapsed ? "1" : "0"); } catch { /* 本机不可写时保持当前状态 */ }
-      }, [collapsed]);
+        try { window.localStorage.setItem(WB_CHAT_OPEN_KEY, open ? "1" : "0"); } catch { /* 本机不可写时保持当前状态 */ }
+      }, [open]);
       react.useEffect(() => {
-        if (collapsed) return;
+        if (!pos) return;
+        try { window.localStorage.setItem(WB_CHAT_POS_KEY, JSON.stringify(pos)); } catch { /* 忽略本机存储失败 */ }
+      }, [pos]);
+      react.useEffect(() => {
+        if (!open) return;
         const el = areaRef.current;
         if (!el) return;
         el.style.height = "auto";
-        el.style.height = Math.min(116, Math.max(42, el.scrollHeight)) + "px";
-      }, [text, collapsed]);
+        el.style.height = Math.min(128, Math.max(40, el.scrollHeight)) + "px";
+      }, [text, open]);
+      react.useEffect(() => {
+        if (!open) return undefined;
+        const clamp = () => {
+          const panel = panelRef.current;
+          if (!panel) return;
+          const shell = panel.closest(".cwb-wb-shell");
+          if (!shell) return;
+          const sr = shell.getBoundingClientRect();
+          const pr = panel.getBoundingClientRect();
+          const maxX = Math.max(6, sr.width - pr.width - 6);
+          const maxY = Math.max(6, sr.height - pr.height - 6);
+          setPos((prev) => {
+            if (!prev) return prev;
+            const x = Math.min(Math.max(6, prev.x), maxX);
+            const y = Math.min(Math.max(6, prev.y), maxY);
+            return x === prev.x && y === prev.y ? prev : { x, y };
+          });
+        };
+        clamp();
+        window.addEventListener("resize", clamp);
+        let ro = null;
+        if (typeof ResizeObserver !== "undefined") {
+          ro = new ResizeObserver(clamp);
+          const panel = panelRef.current;
+          const shell = panel && panel.closest(".cwb-wb-shell");
+          if (shell) ro.observe(shell);
+          if (panel) ro.observe(panel);
+        }
+        return () => {
+          window.removeEventListener("resize", clamp);
+          if (ro) ro.disconnect();
+        };
+      }, [open]);
 
       const flash = (message, tone) => {
         setNotice({ message, tone: tone || "info" });
         if (timerRef.current) window.clearTimeout(timerRef.current);
         timerRef.current = window.setTimeout(() => setNotice(null), 3200);
       };
+      const focusInput = () => {
+        window.setTimeout(() => { if (areaRef.current) areaRef.current.focus(); }, 30);
+      };
       const send = () => {
         const value = text.trim();
         if (!value) { flash("先写点什么，再发送给当前会话。", "info"); return; }
+        if (!snap.sessionId) { flash("请先在主界面打开一个会话。", "info"); return; }
         if (!chat || typeof chat.send !== "function") { flash("当前环境无法发送消息。", "error"); return; }
         const result = chat.send(value);
         if (result && result.ok) {
           setText("");
           flash(`已发送到「${String(snap.title || "当前会话").slice(0, 22)}」`, "ok");
+          focusInput();
         } else {
           flash((result && result.reason) || "发送失败，请稍后再试。", "error");
         }
       };
       const useQuick = (item) => {
         setText(item.text);
-        setCollapsed(false);
-        window.setTimeout(() => { if (areaRef.current) areaRef.current.focus(); }, 0);
+        setOpen(true);
+        focusInput();
       };
       const bringHostDraft = () => {
         const draft = String(snap.draft || "").trim();
         if (!draft) { flash("当前会话输入框里没有草稿。", "info"); return; }
         setText(draft);
-        window.setTimeout(() => { if (areaRef.current) areaRef.current.focus(); }, 0);
+        focusInput();
+      };
+      const resetPos = () => {
+        setPos(null);
+        try { window.localStorage.removeItem(WB_CHAT_POS_KEY); } catch { /* 忽略 */ }
+      };
+      const startDrag = (event) => {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        if (event.target && event.target.closest && event.target.closest("button")) return;
+        const panel = panelRef.current;
+        if (!panel) return;
+        const shell = panel.closest(".cwb-wb-shell");
+        if (!shell) return;
+        const sr = shell.getBoundingClientRect();
+        const pr = panel.getBoundingClientRect();
+        const start = {
+          pointerX: event.clientX,
+          pointerY: event.clientY,
+          left: pr.left - sr.left,
+          top: pr.top - sr.top,
+          maxX: Math.max(6, sr.width - pr.width - 6),
+          maxY: Math.max(6, sr.height - pr.height - 6),
+        };
+        dragRef.current = start;
+        setDragging(true);
+        const onMove = (ev) => {
+          if (!dragRef.current) return;
+          const x = Math.min(Math.max(6, start.left + ev.clientX - start.pointerX), start.maxX);
+          const y = Math.min(Math.max(6, start.top + ev.clientY - start.pointerY), start.maxY);
+          setPos({ x: Math.round(x), y: Math.round(y) });
+        };
+        const onUp = () => {
+          dragRef.current = null;
+          setDragging(false);
+          window.removeEventListener("pointermove", onMove);
+          window.removeEventListener("pointerup", onUp);
+          window.removeEventListener("pointercancel", onUp);
+        };
+        window.addEventListener("pointermove", onMove);
+        window.addEventListener("pointerup", onUp);
+        window.addEventListener("pointercancel", onUp);
+        try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* 忽略指针捕获失败 */ }
+        event.preventDefault();
       };
 
       const title = snap.sessionId ? (snap.title || "当前会话") : "尚未打开会话";
@@ -16500,38 +17071,91 @@ window.__ModuleLoader__.load({
       const statusText = !snap.sessionId ? "未连接会话" : busy ? "发送中…" : running ? "会话进行中" : "已连接当前会话";
       const hostDraft = String(snap.draft || "").trim();
 
+      if (!open) {
+        return h("button", {
+          type: "button",
+          className: `cwb-chatfab${running ? " is-running" : ""}`,
+          "data-state": snap.sessionId ? "ready" : "idle",
+          title: `展开会话浮窗 · ${title}`,
+          "aria-label": `展开会话对话框：${title}`,
+          onClick: () => { setOpen(true); focusInput(); },
+        },
+          h("span", { className: "cwb-chatfab-mark", "aria-hidden": "true" }, h(ChatFloatIcon, { name: "chat", size: 16 })),
+          h("span", { className: "cwb-chatfab-copy" },
+            h("span", { className: "cwb-chatfab-label" }, "会话"),
+            h("span", { className: "cwb-chatfab-title" }, title),
+          ),
+          h("span", { className: `cwb-chatfab-dot${running ? " is-running" : ""}${!snap.sessionId ? " is-off" : ""}`, "aria-hidden": "true" }),
+        );
+      }
+
       return h("section", {
-        className: `cwb-chatdock${collapsed ? " is-collapsed" : ""}`,
+        ref: panelRef,
+        className: `cwb-chatfloat${dragging ? " is-dragging" : ""}`,
+        style: pos ? { left: pos.x + "px", top: pos.y + "px", right: "auto", bottom: "auto" } : undefined,
         "data-state": snap.sessionId ? "ready" : "idle",
-        "aria-label": "当前会话对话框",
+        role: "dialog",
+        "aria-label": "当前会话对话框浮窗",
+        "aria-modal": "false",
+        onKeyDown: (event) => {
+          if (event.key !== "Escape" || event.defaultPrevented) return;
+          if (event.nativeEvent && (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229)) return;
+          event.stopPropagation();
+          setOpen(false);
+        },
       },
-        h("div", { className: "cwb-chatdock-bar" },
-          h("div", { className: "cwb-chatdock-id" },
-            h("span", { className: `cwb-chatdock-dot${running ? " is-running" : ""}${!snap.sessionId ? " is-off" : ""}`, "aria-hidden": "true" }),
-            h("span", { className: "cwb-chatdock-label" }, "会话对话框"),
-            h("span", { className: "cwb-chatdock-session", title }, title),
+        h("header", {
+          className: "cwb-chatfloat-head",
+          title: "按住拖动调整位置 · 双击复位右下角",
+          onPointerDown: startDrag,
+          onDoubleClick: (event) => {
+            if (event.target && event.target.closest && event.target.closest("button")) return;
+            resetPos();
+          },
+        },
+          h("span", { className: "cwb-chatfloat-mark", "aria-hidden": "true" }, h(ChatFloatIcon, { name: "chat", size: 15 })),
+          h("div", { className: "cwb-chatfloat-headmain" },
+            h("div", { className: "cwb-chatfloat-eyebrow" },
+              h("span", { className: "cwb-chatfloat-title" }, "会话浮窗"),
+              h("span", { className: `cwb-chatfloat-state${running ? " is-running" : ""}${!snap.sessionId ? " is-off" : ""}` },
+                h("i", { className: "cwb-chatfloat-dot", "aria-hidden": "true" }),
+                statusText,
+              ),
+            ),
+            h("div", { className: "cwb-chatfloat-session", title }, title),
           ),
-          h("span", { className: "cwb-chatdock-status" }, statusText),
-          hostDraft && !collapsed
-            ? h("button", { type: "button", className: "cwb-chatdock-ghost", onClick: bringHostDraft, title: "把当前会话输入框里的草稿带入这里" }, "带入草稿")
-            : null,
-          h("button", {
-            type: "button", className: "cwb-chatdock-toggle", "aria-expanded": !collapsed,
-            title: collapsed ? "展开对话框" : "收起对话框",
-            onClick: () => setCollapsed((value) => !value),
-          }, collapsed ? "⌃ 展开" : "⌄ 收起"),
+          h("div", { className: "cwb-chatfloat-headbtns" },
+            pos ? h("button", {
+              type: "button", className: "cwb-chatfloat-headbtn", title: "复位到右下角", "aria-label": "复位浮窗到右下角",
+              onClick: resetPos,
+            }, h(ChatFloatIcon, { name: "reset", size: 14 })) : null,
+            h("button", {
+              type: "button", className: "cwb-chatfloat-headbtn", title: "收起为悬浮球（Esc）", "aria-label": "收起会话对话框",
+              onClick: () => setOpen(false),
+            }, h(ChatFloatIcon, { name: "min", size: 14 })),
+          ),
         ),
-        !collapsed ? h("div", { className: "cwb-chatdock-body" },
-          h("div", { className: "cwb-chatdock-quick", role: "group", "aria-label": "快捷提问" },
-            WB_CHAT_QUICK.map((item) => h("button", {
-              key: item.label, type: "button", className: "cwb-chatdock-chip", title: item.text,
-              onClick: () => useQuick(item),
-            }, item.label)),
+        h("div", { className: "cwb-chatfloat-body" },
+          h("div", { className: "cwb-chatfloat-quickhead" },
+            h("span", { className: "cwb-chatfloat-sectlabel" }, "快捷提问"),
+            hostDraft ? h("button", {
+              type: "button", className: "cwb-chatfloat-draft", onClick: bringHostDraft,
+              title: "把当前会话输入框里的草稿带入浮窗",
+            }, "带入草稿 ↓") : null,
           ),
-          h("div", { className: "cwb-chatdock-compose" },
+          h("div", { className: "cwb-chatfloat-quick", role: "group", "aria-label": "快捷提问" },
+            WB_CHAT_QUICK.map((item) => h("button", {
+              key: item.label, type: "button", className: "cwb-chatfloat-chip", title: item.text,
+              onClick: () => useQuick(item),
+            },
+              h("span", { className: "cwb-chatfloat-chipdot", "aria-hidden": "true" }),
+              item.label,
+            )),
+          ),
+          h("div", { className: "cwb-chatfloat-compose" },
             h("textarea", {
-              ref: areaRef, className: "cwb-chatdock-input", rows: 1, value: text,
-              placeholder: snap.sessionId ? "给当前会话发消息…（Enter 发送，Shift+Enter 换行）" : "请先在主界面打开一个会话",
+              ref: areaRef, className: "cwb-chatfloat-input", rows: 1, value: text,
+              placeholder: snap.sessionId ? "给当前会话发消息…" : "请先在主界面打开一个会话",
               "aria-label": "发送到当前会话", spellCheck: false,
               onChange: (event) => setText(event.target.value),
               onKeyDown: (event) => {
@@ -16541,14 +17165,28 @@ window.__ModuleLoader__.load({
                 send();
               },
             }),
-            h("button", {
-              type: "button", className: "cwb-chatdock-send",
-              disabled: !snap.sessionId || busy || !text.trim(), onClick: send,
-              title: busy ? "当前会话正在发送" : "发送到当前会话（Enter）",
-            }, busy ? "…" : "发送"),
+            h("div", { className: "cwb-chatfloat-toolbar" },
+              h("span", { className: "cwb-chatfloat-hint" },
+                snap.sessionId ? (busy ? "正在发送到当前会话…" : "Enter 发送 · Shift+Enter 换行") : "未连接会话"
+              ),
+              h("div", { className: "cwb-chatfloat-toolbar-right" },
+                text.trim() ? h("span", { className: "cwb-chatfloat-count", title: "已输入字数" }, `${text.trim().length}`) : null,
+                h("button", {
+                  type: "button", className: "cwb-chatfloat-send",
+                  disabled: !snap.sessionId || busy || !text.trim(), onClick: send,
+                  title: busy ? "当前会话正在发送" : "发送到当前会话（Enter）",
+                },
+                  h("span", null, busy ? "发送中" : "发送"),
+                  h(ChatFloatIcon, { name: "send", size: 14 }),
+                ),
+              ),
+            ),
           ),
-          notice ? h("div", { className: `cwb-chatdock-notice is-${notice.tone || "info"}`, role: "status" }, notice.message) : null,
-        ) : null,
+          notice ? h("div", { className: `cwb-chatfloat-notice is-${notice.tone || "info"}`, role: "status" },
+            h("i", { "aria-hidden": "true" }),
+            h("span", null, notice.message),
+          ) : null,
+        ),
       );
     }
 
