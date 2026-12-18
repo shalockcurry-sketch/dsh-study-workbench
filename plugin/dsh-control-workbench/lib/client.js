@@ -3642,7 +3642,7 @@ window.__ModuleLoader__.load({
       .cwb-board ::-webkit-scrollbar-thumb, .cwb-vibe-page ::-webkit-scrollbar-thumb { border-radius: 999px; background: #D8D0C4; }
       .cwb-board-inner { max-width: 1080px; padding: 22px 24px 48px; }
       .cwb-vibe-inner { max-width: 1050px; padding: 22px 24px 52px; }
-      
+
       /* ── 页头与通用控件 ── */
       .cwb-board-head { align-items: center; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--cw-line); }
       .cwb-board-title { font-family: var(--cw-serif); font-size: 25px; font-weight: 600; letter-spacing: -0.015em; color: var(--cw-ink); }
@@ -3682,7 +3682,7 @@ window.__ModuleLoader__.load({
       .cwb-tag.green { border-color: #C4E5DA; background: var(--cw-sage-soft); color: #1B7054; }
       .cwb-tag.amber { border-color: #ECD5B4; background: var(--cw-amber-soft); color: #955817; }
       .cwb-tag.purple, .cwb-tag.violet { border-color: #DCD3EA; background: #F3EFF9; color: #674C87; }
-      
+
       /* 输入框统一 */
       .cwb-input, .cwb-textarea, .cwb-topic input, .cwb-note-dialog input, .cwb-note-dialog textarea,
       .cwb-rl-search, .cwb-rl-edit input, .cwb-rl-mm-search, .cwb-video-search, .cwb-video-select,
@@ -3704,7 +3704,7 @@ window.__ModuleLoader__.load({
       .cwb-tutor-input:focus, .cwb-rl-edit input:focus {
         outline: 0; border-color: var(--cw-clay); box-shadow: 0 0 0 3px rgba(201,100,66,0.14);
       }
-      
+
       /* ── 卡片、空态与通用行 ── */
       .cwb-card {
         border: 1px solid var(--cw-line); border-radius: 16px; padding: 18px 20px;
@@ -3723,7 +3723,7 @@ window.__ModuleLoader__.load({
       .cwb-ledger-all { border-top-color: #E9E4DB; }
       .cwb-ledger-all > summary { color: var(--cw-muted); opacity: 1; }
       .cwb-ledger-all > summary:hover { color: var(--cw-clay-deep); opacity: 1; }
-      
+
       /* 可移动布局编辑态 */
       .cwb-layout-item.is-editing { outline-color: rgba(201,100,66,0.55); }
       .cwb-layout-item.is-drop-target { outline-color: var(--cw-clay); background: rgba(201,100,66,0.06); }
@@ -3731,7 +3731,7 @@ window.__ModuleLoader__.load({
       .cwb-layout-handle:hover { background: var(--cw-clay-soft); }
       .cwb-layout-hint { border-color: var(--cw-clay-line); background: #FBF4EF; color: var(--cw-muted); opacity: 1; }
       .cwb-layout-hint b { color: var(--cw-clay-deep); }
-      
+
       /* ── 看板：Hero / KPI / 进度条 / 热力图 / 科目 / 计划 / 家教 ── */
       .cwb-hero {
         border: 1px solid var(--cw-line); border-radius: 18px; padding: 20px 22px;
@@ -3855,7 +3855,7 @@ window.__ModuleLoader__.load({
       .cwb-resource-formula th { background: #FAF7F1; }
       .cwb-resource-note a { color: var(--cw-clay-deep); }
       .cwb-resource-note code { background: var(--cw-ink-soft); }
-      
+
       /* ── 笔记列表与弹窗 ── */
       .cwb-note-tools .cwb-note-search { background: var(--cw-surface); }
       .cwb-note { border-bottom-color: #EFEAE2; }
@@ -3882,7 +3882,7 @@ window.__ModuleLoader__.load({
       }
       .cwb-note-editor:focus { border-color: var(--cw-clay); box-shadow: 0 0 0 3px rgba(201,100,66,0.14); }
       .cwb-note-save { background: var(--cw-clay); border-color: var(--cw-clay); color: #FFFFFF; }
-      
+
       /* ── 每日学习：KPI / 整月日历 / 当日面板 / 详情 ── */
       .cwb-daily-kpi { border: 1px solid var(--cw-line); border-radius: 12px; background: var(--cw-surface); box-shadow: var(--cw-shadow-sm); }
       .cwb-daily-kpi b { color: var(--cw-ink); }
@@ -3920,7 +3920,7 @@ window.__ModuleLoader__.load({
       .cwb-daily-attachment-head a { color: var(--cw-clay-deep); }
       .cwb-daily-attachment-img { background: #F3EFE8; }
       .cwb-daily-attachment-hint { color: var(--cw-faint); opacity: 1; }
-      
+
       /* ── 学习资源（知识地图 / 模型卡 / 自测） ── */
       .cwb-rl {
         border: 0; border-radius: 0; background: transparent; backdrop-filter: none; gap: 10px; padding: 0;
@@ -4087,7 +4087,7 @@ window.__ModuleLoader__.load({
       .cwb-rl-edit input { border: 1px solid var(--cw-line-strong); border-radius: 7px; background: var(--cw-surface); }
       .cwb-rl-reset-cat { border: 1px solid var(--cw-line-strong); border-radius: 7px; color: var(--cw-muted); opacity: 1; }
       .cwb-rl-reset-cat:hover { opacity: 1; border-color: var(--cw-clay-line); color: var(--cw-clay-deep); }
-      
+
       /* 题库自测（资源面板） */
       .cwb-quiz-run {
         border: 1px solid var(--cw-line); border-radius: 16px;
@@ -4114,7 +4114,7 @@ window.__ModuleLoader__.load({
       .cwb-quiz-explain.is-bad { border: 1px solid #E7BEB3; background: var(--cw-red-soft); }
       .cwb-quiz-empty { border: 1px dashed var(--cw-line-strong); color: var(--cw-muted); opacity: 1; border-radius: 10px; }
       .cwb-quiz-session { color: var(--cw-muted); opacity: 1; }
-      
+
       /* Markdown 正文 */
       .cwb-md { color: var(--cw-ink); }
       .cwb-md blockquote { border-left: 3px solid var(--cw-clay-line); background: #FAF6F0; color: var(--cw-ink-2); opacity: 1; }
@@ -4125,7 +4125,7 @@ window.__ModuleLoader__.load({
       .cwb-md th { background: #FAF8F4; }
       .cwb-md tbody tr:nth-child(even) td { background: #FCFBF8; }
       .cwb-md hr { border-top-color: var(--cw-line); }
-      
+
       /* ── 自由学习 ── */
       .cwb-free {
         border: 1px solid var(--cw-line); border-radius: 18px;
@@ -4143,7 +4143,7 @@ window.__ModuleLoader__.load({
       .cwb-free-note { color: var(--cw-faint); opacity: 1; }
       .cwb-free-chip { border: 1px dashed var(--cw-line-strong); background: var(--cw-surface); color: var(--cw-muted); opacity: 1; }
       .cwb-free-chip:hover { border-color: var(--cw-clay-line); color: var(--cw-clay-deep); opacity: 1; }
-      
+
       /* ── 网课 ── */
       .cwb-video-page { gap: 12px; }
       .cwb-video-hero {
@@ -4217,7 +4217,7 @@ window.__ModuleLoader__.load({
       .cwb-video-field label { color: var(--cw-muted); opacity: 1; }
       .cwb-video-import-hint { color: var(--cw-muted); opacity: 1; }
       .cwb-video-import-error, .cwb-video-category-actions .cwb-video-mini.is-danger { color: var(--cw-red); }
-      
+
       /* 播放器保留深色影院感，只把强调色换成陶土 */
       .cwb-vplayer { color: #EDE9E2; }
       .cwb-vplayer-fill { background: linear-gradient(90deg, var(--cw-clay), #E0A45A); }
@@ -4249,7 +4249,7 @@ window.__ModuleLoader__.load({
       .cwb-bg-btn { border-color: #4C443C; }
       .cwb-bg-btn:hover { border-color: var(--cw-clay); }
       .cwb-bg-btn.is-primary { border-color: var(--cw-clay); color: #F2D2C5; }
-      
+
       /* ── Vibe 学习 ── */
       .cwb-vibe-page { background: var(--cw-paper); }
       .cwb-vibe-hero {
@@ -4374,7 +4374,7 @@ window.__ModuleLoader__.load({
       .cwb-vibe-modal-hint { color: var(--cw-faint); opacity: 1; }
       .cwb-vibe-modal-ok { border: 1px solid #B4DACA; border-radius: 9px; background: var(--cw-sage-soft); color: #1B7054; }
       .cwb-vibe-modal-err { color: var(--cw-red); }
-      
+
       /* Vibe 示意图 SVG：把原来面向深色底的硬编码颜色改写成浅纸底可读的暖色 */
       .cwb-vibe-visual svg text { fill: #6F6A62; }
       .cwb-vibe-visual svg text[fill="#eaf1ff"] { fill: #1F1E1D; }
@@ -4388,10 +4388,10 @@ window.__ModuleLoader__.load({
       .cwb-vibe-visual svg circle[fill="#0b1322"] { fill: #FFFFFF; }
       .cwb-vibe-visual svg circle[fill^="rgba(8,14,26"] { fill: #FFFFFF; stroke: #B7791F; }
       .cwb-vibe-visual svg g[stroke="#ff9a9d"] line { stroke: #B5412F; }
-      
+
       /* 设置页开关保持随宿主，只把强调色统一为陶土 */
       .cwb-settings .cwb-switch[aria-checked="true"] { background: var(--cw-clay, #C96442); border-color: var(--cw-clay, #C96442); }
-      
+
       /* ── 窄容器（右侧栏）适配 ── */
       @container (max-width: 600px) {
         .cwb-board-inner { padding: 14px 14px 32px; }
@@ -4417,7 +4417,7 @@ window.__ModuleLoader__.load({
         .cwb-vibe-teach { padding: 12px 13px; }
         .cwb-quicknav { margin: 0 -2px 12px; padding: 7px 2px 6px; }
       }
-      
+
       /* ══════════════════════════════════════════════════════════════
          排版与阅读增强（v0.26.0）
          字号 / 密度 / 阅读字体偏好 + Markdown 阅读排版 + 工具弹层
@@ -4437,7 +4437,7 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-read="serif"], .cwb-vibe-page[data-cw-read="serif"] { --cw-read-font: var(--cw-serif); }
       .cwb-board[data-cw-space="tight"], .cwb-vibe-page[data-cw-space="tight"] { --cw-density-pad-y: 14px; --cw-density-pad-x: 16px; --cw-density-gap: 10px; }
       .cwb-board[data-cw-space="loose"], .cwb-vibe-page[data-cw-space="loose"] { --cw-density-pad-y: 22px; --cw-density-pad-x: 26px; --cw-density-gap: 18px; }
-      
+
       /* 密度：三档统一卡片、页边与模块节奏 */
       .cwb-board[data-cw-space="tight"] .cwb-board-inner { padding: 16px 18px 36px; }
       .cwb-board[data-cw-space="loose"] .cwb-board-inner { padding: 26px 28px 56px; }
@@ -4468,7 +4468,7 @@ window.__ModuleLoader__.load({
       .cwb-vibe-page[data-cw-space="loose"] .cwb-vibe-hero { padding: 24px 24px 22px; }
       .cwb-vibe-page[data-cw-space] .cwb-vibe-stage-head { padding-left: var(--cw-density-pad-x); padding-right: var(--cw-density-pad-x); }
       .cwb-vibe-page[data-cw-space] .cwb-vibe-stage-foot { padding-left: var(--cw-density-pad-x); padding-right: var(--cw-density-pad-x); padding-bottom: var(--cw-density-pad-y); }
-      
+
       /* 标题与辅助文字节奏 */
       .cwb-card-title { line-height: 1.35; }
       .cwb-card-meta { font-size: 12px; line-height: 1.5; }
@@ -4480,7 +4480,7 @@ window.__ModuleLoader__.load({
       .cwb-video-list .cwb-video-title, .cwb-video-title { line-height: 1.45; }
       .cwb-vibe-goal { line-height: 1.7; }
       .cwb-vibe-copy h4 { line-height: 1.5; }
-      
+
       /* Markdown 阅读排版：字号 / 行高 / 行宽 / 标题层级 / 表格与代码 */
       .cwb-md {
         font-family: var(--cw-read-font);
@@ -4519,7 +4519,7 @@ window.__ModuleLoader__.load({
       .cwb-md img { max-width: 100%; border-radius: 10px; }
       .cwb-md hr { margin: 1.4em 0; }
       .cwb-vibe-text { font-family: var(--cw-read-font); font-size: var(--cw-read-size); line-height: var(--cw-read-leading); max-width: 68ch; }
-      
+
       /* 排版控制按钮与弹层 */
       .cwb-typemenu { position: relative; display: inline-flex; }
       .cwb-typemenu-btn { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
@@ -4544,7 +4544,7 @@ window.__ModuleLoader__.load({
       .cwb-typemenu-seg button.is-on { background: var(--cw-surface); color: var(--cw-ink); font-weight: 600; box-shadow: var(--cw-shadow-sm); }
       .cwb-typemenu-seg button:focus-visible { outline: 2px solid rgba(201,100,66,0.6); outline-offset: 1px; }
       .cwb-typemenu-hint { margin-top: 10px; padding-top: 9px; border-top: 1px solid #EFEAE2; font-size: 11px; line-height: 1.55; color: var(--cw-faint); }
-      
+
       /* 阅读工具条（笔记弹窗 / 每日详情） */
       .cwb-readtools {
         display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; flex-shrink: 0;
@@ -4555,17 +4555,17 @@ window.__ModuleLoader__.load({
       .cwb-readtools-level { min-width: 34px; text-align: center; font-size: 11.5px; color: var(--cw-muted); }
       .cwb-readtools .cwb-mini { padding: 4px 8px; font-size: 11.5px; }
       .cwb-readtools .cwb-mini.is-on { border-color: var(--cw-ink); background: var(--cw-ink); color: #FFFFFF; }
-      
+
       /* 首页简报按钮 */
       .cwb-hero-copy { margin-top: 6px; }
       .cwb-hero-copy.is-done { border-color: #C4E5DA; background: var(--cw-sage-soft); color: #1B7054; }
-      
+
       @media (max-width: 600px) {
         .cwb-typemenu-pop { right: auto; left: 0; transform-origin: top left; }
         .cwb-readtools { padding: 7px 10px; }
         .cwb-readtools-stat { flex-basis: 100%; }
       }
-      
+
       /* ══════════════════════════════════════════════════════════════
          快捷操作与深度阅读（v0.27.0）
          看板快捷命令面板 + 笔记文内目录 + Vibe 课程筛选与键盘导航
@@ -4573,7 +4573,7 @@ window.__ModuleLoader__.load({
       .cwb-board-actions { flex-wrap: wrap; justify-content: flex-end; row-gap: 6px; }
       .cwb-cmdk-trigger { white-space: nowrap; }
       .cwb-md h1, .cwb-md h2, .cwb-md h3, .cwb-md h4 { scroll-margin-top: 14px; }
-      
+
       /* 笔记文内目录条（位于工具条下方、正文滚动区之外） */
       .cwb-readtoc {
         display: flex; align-items: center; gap: 8px; flex-shrink: 0;
@@ -4599,7 +4599,7 @@ window.__ModuleLoader__.load({
       .cwb-readtoc-item.is-l3, .cwb-readtoc-item.is-l4 { font-size: 11px; }
       .cwb-readtoc-item.is-on { background: var(--cw-ink); color: #FFFFFF; font-weight: 600; }
       .cwb-readtoc-item:focus-visible { outline: 2px solid rgba(201,100,66,0.6); outline-offset: 1px; }
-      
+
       /* 看板快捷命令面板 */
       .cwb-cmdk-mask {
         position: fixed; inset: 0; z-index: 240;
@@ -4659,7 +4659,7 @@ window.__ModuleLoader__.load({
         padding: 8px 15px; border-top: 1px solid #ECE7DE; background: #FAF8F4;
         font-size: 11px; color: var(--cw-faint);
       }
-      
+
       /* Vibe 课程筛选与键盘提示 */
       .cwb-vibe-filter {
         display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
@@ -4706,7 +4706,7 @@ window.__ModuleLoader__.load({
       .cwb-cal-day.is-today:focus-visible { background: #FBF1EC; }
       .cwb-filter-clear { white-space: nowrap; color: var(--cw-clay-deep); border-color: var(--cw-clay-line); background: var(--cw-clay-soft); }
       .cwb-filter-clear:hover { background: #F2DCD1; border-color: #DDB7A3; }
-      
+
       .cwb-note-filterbar {
         display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px;
         margin: 0 0 9px; padding: 6px 10px;
@@ -4715,14 +4715,14 @@ window.__ModuleLoader__.load({
       }
       .cwb-note-filterbar-count { color: var(--cw-ink-2); font-weight: 600; }
       .cwb-note-filterbar-hint { color: var(--cw-faint); }
-      
+
       .cwb-daily-detail .cwb-readtoc.cwb-daily-readtoc {
         margin: 10px 0 6px; border: 1px solid var(--cw-line); border-radius: 12px;
         background: #FDFCFA; padding: 6px 10px;
       }
       .cwb-daily-readtoc .cwb-readtoc-list { max-width: 100%; }
       .cwb-daily-detail .cwb-md { margin-top: 10px; }
-      
+
       .cwb-rl-result .cwb-rl-shortcut-hint {
         margin-left: auto; flex: none; max-width: none;
         color: var(--cw-faint); font-size: 10px; white-space: nowrap;
@@ -4732,7 +4732,7 @@ window.__ModuleLoader__.load({
         .cwb-cal-hint-keys { flex-basis: 100%; }
         .cwb-daily-detail .cwb-readtoc.cwb-daily-readtoc { padding: 5px 8px; }
       }
-      
+
       /* ============================================================
          赛博朋克图表（v0.29.0）· 赛博数据舱
          保留暖纸主界面，只在图表区使用霓虹暗色仪表风格
@@ -4793,7 +4793,7 @@ window.__ModuleLoader__.load({
       .cwb-viz-badge { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; padding: 7px 11px; border: 1px solid rgba(0, 229, 255, .32); border-radius: 4px; background: rgba(0, 229, 255, .06); font-size: 9.5px; letter-spacing: .14em; color: #8fa3ba; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
       .cwb-viz-badge span { color: var(--neon-lime); font-weight: 700; }
       .cwb-viz-badge b { color: #dff7ff; font-weight: 600; font-size: 11px; letter-spacing: .04em; }
-      
+
       .cwb-neon-rings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
       .cwb-neon-ring-card {
         display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px;
@@ -4826,7 +4826,7 @@ window.__ModuleLoader__.load({
       .cwb-neon-ring-meta { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
       .cwb-neon-ring-meta b { font-size: 12px; color: #eaf6ff; letter-spacing: .02em; }
       .cwb-neon-ring-meta span { font-size: 10px; color: #8499b2; line-height: 1.45; overflow-wrap: anywhere; }
-      
+
       .cwb-viz-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 10px; }
       .cwb-neon-card {
         position: relative; min-width: 0; padding: 13px 14px 12px;
@@ -4843,7 +4843,7 @@ window.__ModuleLoader__.load({
       .cwb-neon-big b { display: block; font-size: 24px; font-weight: 800; color: #fff; text-shadow: 0 0 14px rgba(255, 43, 214, .55); font-variant-numeric: tabular-nums; }
       .cwb-neon-big small { font-size: 9px; color: #7f95ae; letter-spacing: .04em; }
       .cwb-neon-count { flex: none; padding: 3px 7px; font-size: 10px; color: #a9bdd4; white-space: nowrap; border: 1px solid rgba(139, 92, 246, .35); background: rgba(139, 92, 246, .12); border-radius: 3px; }
-      
+
       .cwb-neon-plot { padding-top: 4px; }
       .cwb-neon-plot-area { position: relative; height: 142px; margin: 6px 2px 0; }
       .cwb-neon-grid { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(to top, rgba(0, 229, 255, .16) 1px, transparent 1px); background-size: 100% 25%; border-bottom: 1px solid rgba(0, 229, 255, .22); }
@@ -4866,7 +4866,7 @@ window.__ModuleLoader__.load({
       .cwb-neon-swatch.is-goal { width: 12px; height: 0; border-top: 1px dashed #c8ff4d; border-radius: 0; vertical-align: 3px; }
       .cwb-neon-note { margin-top: 10px; padding: 6px 8px; border: 1px dashed rgba(255, 190, 107, .35); border-radius: 3px; background: rgba(255, 190, 107, .07); color: #ffcf94; font-size: 10px; line-height: 1.5; }
       .cwb-neon-empty { padding: 18px 10px; border: 1px dashed rgba(0, 229, 255, .2); color: #7f95ae; font-size: 11px; text-align: center; }
-      
+
       .cwb-neon-hrows { display: flex; flex-direction: column; gap: 11px; }
       .cwb-neon-group { display: flex; flex-direction: column; gap: 9px; }
       .cwb-neon-group + .cwb-neon-group { margin-top: 2px; padding-top: 11px; border-top: 1px solid rgba(0, 229, 255, .1); }
@@ -4883,9 +4883,9 @@ window.__ModuleLoader__.load({
       .cwb-neon-hrow.is-paused .cwb-neon-track-target { opacity: .45; }
       .cwb-neon-hrow.is-paused .cwb-neon-hrow-meta { color: #c79a66; }
       .cwb-neon-sprint .cwb-neon-track-actual { background: linear-gradient(90deg, #c8ff4d, #00e5ff); box-shadow: 0 0 10px rgba(200, 255, 77, .45); }
-      
+
       .cwb-viz-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(0, 229, 255, .12); font-size: 9.5px; color: #71869e; line-height: 1.5; }
-      
+
       @container (max-width: 820px) {
         .cwb-viz { padding: 14px; }
         .cwb-neon-rings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -4916,14 +4916,14 @@ window.__ModuleLoader__.load({
         .cwb-neon-axis span { font-size: 8.5px; }
         .cwb-viz-foot { flex-direction: column; align-items: flex-start; }
       }
-      
+
       /* v0.29 图表卡等高时让柱状图区填满可用高度 */
       .cwb-neon-card { display: flex; flex-direction: column; }
       .cwb-neon-bars-card .cwb-neon-plot { flex: 1 1 auto; display: flex; flex-direction: column; }
       .cwb-neon-bars-card .cwb-neon-plot-area { flex: 1 1 auto; height: auto; min-height: 142px; }
       .cwb-neon-bars-card .cwb-neon-legend,
       .cwb-neon-bars-card .cwb-neon-note { margin-top: auto; }
-      
+
       /* ============================================================
          赛博数据舱 2.0（v0.30.0）· 7天/4周切换 + 科目目标配比环形图
          ============================================================ */
@@ -4933,7 +4933,7 @@ window.__ModuleLoader__.load({
       .cwb-neon-range button:hover { color: #dff7ff; }
       .cwb-neon-range button.is-on { color: #f2ffff; background: linear-gradient(90deg, rgba(0, 229, 255, .26), rgba(255, 43, 214, .26)); box-shadow: inset 0 0 8px rgba(0, 229, 255, .22), 0 0 8px rgba(255, 43, 214, .18); text-shadow: 0 0 8px rgba(0, 229, 255, .55); }
       .cwb-neon-range button:focus-visible { outline: 1px solid #00e5ff; outline-offset: 1px; }
-      
+
       .cwb-viz-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, .84fr); }
       .cwb-neon-donut-card { min-width: 0; }
       .cwb-neon-donut-body { display: flex; flex-direction: column; align-items: stretch; min-width: 0; }
@@ -4958,10 +4958,10 @@ window.__ModuleLoader__.load({
       .cwb-neon-donut-item.is-paused span::after { content: " · 停"; color: #c79a66; }
       .cwb-neon-donut-foot { margin-top: auto; padding-top: 9px; border-top: 1px solid rgba(0, 229, 255, .1); font-size: 9px; line-height: 1.5; color: #71869e; }
       .cwb-neon-donut-card .cwb-neon-note { margin-top: 8px; }
-      
+
       .cwb-neon-col-bar { transition: height .45s cubic-bezier(.2, .8, .2, 1), filter .15s ease; }
       .cwb-neon-col:hover .cwb-neon-col-bar { filter: brightness(1.16) saturate(1.08); }
-      
+
       @container (max-width: 1040px) {
         .cwb-viz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .cwb-neon-donut-card { grid-column: 1 / -1; }
@@ -4996,7 +4996,7 @@ window.__ModuleLoader__.load({
         .cwb-viz-dot { animation: none; }
         .cwb-neon-col-bar, .cwb-neon-ring-dial, .cwb-neon-range button { transition: none; }
       }
-      
+
       /* ============================================================
          全板块联动优化（v0.31.0）
          本周节奏条 / 笔记排序与加载更多 / 资源随机与记忆 / 网课筛选 / Vibe 状态筛选
@@ -5008,7 +5008,7 @@ window.__ModuleLoader__.load({
         padding: 12px 2px 2px;
       }
       .cwb-note-more .cwb-btn { flex: none; }
-      
+
       /* 每日学习 · 本周节奏条 */
       .cwb-cal-stack { display: flex; flex-direction: column; gap: 10px; }
       .cwb-week-strip {
@@ -5055,7 +5055,7 @@ window.__ModuleLoader__.load({
         display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 10px;
         margin-top: 7px; font-size: 10px; color: var(--cw-faint);
       }
-      
+
       /* 学习资源 · 随机一张 */
       .cwb-rl-random {
         flex: none; border: 1px solid var(--cw-clay-line); border-radius: 999px;
@@ -5065,7 +5065,7 @@ window.__ModuleLoader__.load({
       }
       .cwb-rl-random:hover { background: #F5E3D9; border-color: #D7A58F; }
       .cwb-rl-random:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 1px; }
-      
+
       /* Vibe 学习 · 状态筛选 */
       .cwb-vibe-statuschips { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; }
       .cwb-vibe-statuschip {
@@ -5080,7 +5080,7 @@ window.__ModuleLoader__.load({
       .cwb-vibe-statuschip.is-on em { color: rgba(255,255,255,0.72); }
       .cwb-vibe-statuschip:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 1px; }
       .cwb-vibe-empty .cwb-vibe-mini { margin-left: 8px; }
-      
+
       @media (max-width: 600px) {
         .cwb-week-strip { padding: 9px 9px 7px; }
         .cwb-week-days { gap: 3px; }
@@ -5093,16 +5093,16 @@ window.__ModuleLoader__.load({
       @media (prefers-reduced-motion: reduce) {
         .cwb-week-day, .cwb-week-bar i, .cwb-rl-random, .cwb-vibe-statuschip { transition: none; }
       }
-      
+
       /* 全板块联动优化（v0.32.0） */
       .cwb-kpi-link { cursor: pointer; transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease; }
       .cwb-kpi-link:hover { border-color: var(--cw-clay-line); box-shadow: var(--cw-shadow); transform: translateY(-1px); }
       .cwb-kpi-link:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
       .cwb-kpi-arrow { margin-left: 5px; color: var(--cw-clay); font-size: 10.5px; opacity: 0.75; }
       .cwb-kpi-link:hover .cwb-kpi-arrow { opacity: 1; }
-      
+
       .cwb-cal-copy { flex: none; }
-      
+
       .cwb-rl-listcopy { flex: none; border: 1px solid var(--cw-line-strong); border-radius: 999px; background: var(--cw-surface); color: var(--cw-muted); padding: 3px 10px; font-size: 10.5px; font-weight: 600; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
       .cwb-rl-listcopy:hover { border-color: var(--cw-ink); color: var(--cw-ink); }
       .cwb-rl-listcopy.is-done { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
@@ -5110,7 +5110,7 @@ window.__ModuleLoader__.load({
       .cwb-rl-detail-bar { flex-wrap: wrap; row-gap: 5px; }
       .cwb-rl-detail-hint { flex: 1 1 100%; order: 3; text-align: center; font-size: 10.5px; color: var(--cw-faint); opacity: 1; letter-spacing: 0.01em; }
       .cwb-rl-detail.is-focus .cwb-rl-detail-hint { color: var(--cw-muted); }
-      
+
       .cwb-video-tool { flex: none; border: 1px solid var(--cw-clay-line); border-radius: 8px; background: var(--cw-clay-soft); color: var(--cw-clay-deep); padding: 5px 10px; font-size: 11px; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums; }
       .cwb-video-tool:hover { background: #F5E3D9; border-color: #D7A58F; }
       .cwb-video-tool:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 1px; }
@@ -5119,10 +5119,10 @@ window.__ModuleLoader__.load({
       .cwb-video-stamp { border: 1px solid var(--cw-line); border-radius: 999px; background: var(--cw-surface); color: var(--cw-clay-deep); padding: 2px 8px; font-size: 10.5px; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums; }
       .cwb-video-stamp:hover { border-color: var(--cw-clay); background: var(--cw-clay-soft); }
       .cwb-video-stamp:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 1px; }
-      
+
       .cwb-vibe-stage-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px; }
       .cwb-vibe-copybtn { margin-left: auto; }
-      
+
       @media (max-width: 600px) {
         .cwb-rl-detail-hint { font-size: 10px; }
         .cwb-rl-listcopy { padding: 3px 8px; }
@@ -5131,10 +5131,10 @@ window.__ModuleLoader__.load({
       @media (prefers-reduced-motion: reduce) {
         .cwb-kpi-link, .cwb-rl-listcopy, .cwb-video-tool, .cwb-video-stamp { transition: none; }
       }
-      
+
       /* 学习效率增强（v0.33.0） */
       .cwb-sc-trigger { flex: none; }
-      
+
       .cwb-sc-mask { position: fixed; inset: 0; z-index: 9998; display: flex; align-items: flex-start; justify-content: center; padding: 7vh 16px 24px; background: rgba(31,30,29,0.42); backdrop-filter: blur(3px); box-sizing: border-box; }
       .cwb-sc { width: min(780px, 100%); max-height: 84vh; overflow: auto; box-sizing: border-box; padding: 18px 20px 12px; border: 1px solid var(--cw-line); border-radius: 18px; background: var(--cw-surface); color: var(--cw-ink); box-shadow: 0 26px 80px rgba(31,30,29,0.30); animation: cwb-pop-in 0.16s ease-out; }
       .cwb-sc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
@@ -5150,19 +5150,19 @@ window.__ModuleLoader__.load({
       .cwb-sc-row:last-child { border-bottom: 0; }
       .cwb-sc-row kbd { flex: none; border: 1px solid var(--cw-line-strong); border-radius: 6px; background: var(--cw-surface); color: var(--cw-ink); padding: 1px 6px; font: 600 10.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
       .cwb-sc-foot { margin-top: 11px; text-align: center; font-size: 10.5px; color: var(--cw-faint); }
-      
+
       .cwb-week-copy { flex: none; border: 1px solid var(--cw-line-strong); border-radius: 999px; background: var(--cw-surface); color: var(--cw-muted); padding: 2px 9px; font-size: 10.5px; font-weight: 600; line-height: 1.5; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease; }
       .cwb-week-copy:hover { border-color: var(--cw-ink); color: var(--cw-ink); }
       .cwb-week-copy.is-done { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
       .cwb-week-copy:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 1px; }
-      
+
       .cwb-video-modal-nav { display: flex; align-items: center; gap: 4px; margin-left: auto; flex: none; }
       .cwb-video-navbtn { white-space: nowrap; }
       .cwb-video-navbtn:disabled { opacity: 0.42; cursor: default; }
-      
+
       .cwb-vibe-statuschips .cwb-vibe-random { margin-left: auto; border-style: dashed; }
       .cwb-vibe-statuschips .cwb-vibe-random:hover { border-color: var(--cw-clay); color: var(--cw-clay-deep); }
-      
+
       @media (max-width: 640px) {
         .cwb-sc-mask { padding: 4vh 10px 16px; }
         .cwb-sc { padding: 14px 12px 10px; border-radius: 14px; }
@@ -5174,7 +5174,7 @@ window.__ModuleLoader__.load({
         .cwb-sc { animation: none; }
         .cwb-week-copy { transition: none; }
       }
-      
+
       /* 网课学习体验升级（v0.34.0） */
       .cwb-video-badge {
         display: inline-flex; align-items: center; padding: 1px 6px; border: 1px solid var(--cw-line);
@@ -5189,7 +5189,7 @@ window.__ModuleLoader__.load({
         margin-top: 4px; font-size: 10.5px; line-height: 1.55; color: var(--cw-muted);
       }
       .cwb-video-note-preview b { margin-right: 4px; font-weight: 600; color: var(--cw-clay-deep); }
-      
+
       .cwb-video-star {
         display: inline-flex; align-items: center; justify-content: center;
         width: 24px; height: 24px; padding: 0; border: 1px solid var(--cw-line); border-radius: 8px;
@@ -5199,7 +5199,7 @@ window.__ModuleLoader__.load({
       .cwb-video-star:hover { border-color: #D7A58F; background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
       .cwb-video-star.is-on { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay); }
       .cwb-video-star:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 1px; }
-      
+
       .cwb-video-favbtn { white-space: nowrap; }
       .cwb-video-favbtn.is-on { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
       .cwb-video-favbtn.is-on:hover { border-color: var(--cw-clay); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
@@ -5207,7 +5207,7 @@ window.__ModuleLoader__.load({
       .cwb-video-copynote { white-space: nowrap; }
       .cwb-video-notes-head { justify-content: flex-start; flex-wrap: wrap; }
       .cwb-video-notes-head > span { margin-right: auto; }
-      
+
       @media (max-width: 640px) {
         .cwb-video-modal-nav { flex-wrap: wrap; justify-content: flex-end; }
         .cwb-video-note-preview { font-size: 10px; }
@@ -5215,12 +5215,12 @@ window.__ModuleLoader__.load({
       @media (prefers-reduced-motion: reduce) {
         .cwb-video-star { transition: none; }
       }
-      
+
       /* 网课选集与筛选完善（v0.35.0） */
       .cwb-video-listbtn { white-space: nowrap; }
       .cwb-video-listbtn.is-on { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
       .cwb-video-listbtn.is-on:hover { border-color: var(--cw-clay); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
-      
+
       .cwb-vplayer-queue {
         border-bottom: 1px solid #ECE7DE; background: #FAF8F4;
         padding: 10px 14px 12px; max-height: 268px; display: flex; flex-direction: column; min-height: 0;
@@ -5243,11 +5243,11 @@ window.__ModuleLoader__.load({
       .cwb-vplayer-queue-main b { display: block; font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .cwb-vplayer-queue-main em { display: block; margin-top: 1px; font-style: normal; font-size: 9.5px; color: var(--cw-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .cwb-vplayer-queue-now { flex: none; font-style: normal; font-size: 9px; font-weight: 700; color: var(--cw-clay-deep); }
-      
+
       .cwb-video-empty-why { display: block; margin-bottom: 5px; font-size: 10.5px; color: var(--cw-muted); overflow-wrap: anywhere; }
       .cwb-video-empty-msg { display: block; color: var(--cw-ink-2); }
       .cwb-video-empty-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
-      
+
       @media (max-width: 640px) {
         .cwb-vplayer-queue { padding: 9px 10px 10px; max-height: 240px; }
         .cwb-vplayer-queue-list { grid-template-columns: 1fr; }
@@ -5256,7 +5256,7 @@ window.__ModuleLoader__.load({
       @media (prefers-reduced-motion: reduce) {
         .cwb-vplayer-queue-item { transition: none; }
       }
-      
+
       /* 跨面板检索与导航打磨（v0.36.0） */
       .cwb-vplayer-queue-tools { display: flex; align-items: center; gap: 6px; flex: none; margin-bottom: 7px; }
       .cwb-vplayer-queue-search {
@@ -5285,7 +5285,7 @@ window.__ModuleLoader__.load({
         padding: 14px 10px; border: 1px dashed var(--cw-line); border-radius: 10px;
         background: var(--cw-surface); color: var(--cw-muted); font-size: 11px; line-height: 1.7; text-align: center;
       }
-      
+
       @media (max-width: 640px) {
         .cwb-vplayer-queue-tools { flex-wrap: wrap; }
         .cwb-vplayer-queue-search { flex: 1 1 100%; }
@@ -5293,7 +5293,7 @@ window.__ModuleLoader__.load({
       @media (prefers-reduced-motion: reduce) {
         .cwb-vplayer-queue-favchip { transition: none; }
       }
-      
+
       /* ══════════════════════════════════════════════════════════════
          风格分离 · Claude / ChatGPT 可切换 + 日历日期直达（v0.37.0）
          默认 Claude：暖纸、陶土、衬线标题；
@@ -5312,7 +5312,7 @@ window.__ModuleLoader__.load({
       .cwb-style-switch button:hover { color: var(--cw-ink); }
       .cwb-style-switch button.is-on { background: var(--cw-surface); color: var(--cw-ink); font-weight: 650; box-shadow: var(--cw-shadow-sm); }
       .cwb-style-switch button:focus-visible { outline: 2px solid rgba(201,100,66,0.6); outline-offset: 1px; }
-      
+
       /* 日历：日期输入 + 跳转按钮 */
       .cwb-cal-jump { display: inline-flex; align-items: center; gap: 3px; margin-right: 3px; }
       .cwb-cal-head-actions .cwb-cal-jump-input {
@@ -5330,7 +5330,7 @@ window.__ModuleLoader__.load({
         .cwb-cal-head-actions .cwb-cal-jump-go { height: 28px; }
       }
       @media (prefers-reduced-motion: reduce) { .cwb-style-switch button { transition: none; } }
-      
+
       /* ── ChatGPT 风格：纯白极简、黑白灰、无衬线、轻量化 ── */
       .cwb-board[data-cw-style="chatgpt"], .cwb-vibe-page[data-cw-style="chatgpt"] {
         --cw-paper: #FFFFFF;
@@ -5412,7 +5412,7 @@ window.__ModuleLoader__.load({
       .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-style-switch button.is-on { background: #FFFFFF; color: #0D0D0D; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
       .cwb-board[data-cw-style="chatgpt"] .cwb-style-switch button:focus-visible,
       .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-style-switch button:focus-visible { outline-color: rgba(13,13,13,0.5); }
-      
+
       /* 卡片 / 空态 / 弹窗：更轻的边框与阴影 */
       .cwb-board[data-cw-style="chatgpt"] .cwb-card,
       .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-card { border-color: #E5E5E5; border-radius: 14px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,0.025); }
@@ -5454,7 +5454,7 @@ window.__ModuleLoader__.load({
       .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-input:focus { border-color: #0D0D0D; box-shadow: 0 0 0 3px rgba(13,13,13,0.08); }
       .cwb-board[data-cw-style="chatgpt"] .cwb-input::placeholder,
       .cwb-board[data-cw-style="chatgpt"] .cwb-textarea::placeholder { color: #9B9B9B; }
-      
+
       /* 看板 Hero / KPI / 模式条 / 快捷导航 */
       .cwb-board[data-cw-style="chatgpt"] .cwb-hero { border-color: #E5E5E5; border-radius: 16px; background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 100%); box-shadow: none; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-hero-date { font-family: var(--cw-font); font-weight: 650; letter-spacing: -0.025em; }
@@ -5498,7 +5498,7 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-style="chatgpt"] .cwb-layout-hint { border-color: #D9D9D9; background: #FAFAFA; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-layout-hint b { color: #0D0D0D; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-layout-handle { border-color: #D4D4D4; color: #0D0D0D; }
-      
+
       /* AI 家教 / 详细解析 / 资源 / 自由学习 */
       .cwb-board[data-cw-style="chatgpt"] .cwb-tutor { border-color: #E5E5E5; border-radius: 16px; background: #FFFFFF; box-shadow: none; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-tutor-eyebrow,
@@ -5587,7 +5587,7 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-style="chatgpt"] .cwb-md th,
       .cwb-board[data-cw-style="chatgpt"] .cwb-md td { border-color: #E5E5E5; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-md tbody tr:nth-child(even) td { background: #FAFAFA; }
-      
+
       /* 笔记 / 每日学习 / 日历 */
       .cwb-board[data-cw-style="chatgpt"] .cwb-note-button:hover { background: #FAFAFA; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-daily-kpi { border-color: #E5E5E5; border-radius: 12px; background: #FFFFFF; box-shadow: none; }
@@ -5641,7 +5641,7 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-style="chatgpt"] .cwb-cmdk-input kbd,
       .cwb-board[data-cw-style="chatgpt"] .cwb-cmdk-item .key { border-color: #E5E5E5; background: #FAFAFA; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-cmdk-foot { border-top-color: #ECECEC; background: #FAFAFA; }
-      
+
       /* 网课：列表更干净，播放器保留深色影院感但改为 ChatGPT 绿强调 */
       .cwb-board[data-cw-style="chatgpt"] .cwb-video-item { border-color: #E5E5E5; background: #FFFFFF; box-shadow: none; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-video-item:hover { border-color: #BDBDBD; background: #FAFAFA; box-shadow: 0 6px 16px rgba(0,0,0,0.05); }
@@ -5673,7 +5673,7 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-style="chatgpt"] .cwb-vplayer-queue-item.is-on { border-color: #0D0D0D; background: #F1F1F1; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-vplayer-queue-favchip.is-on { border-color: #0D0D0D; background: #0D0D0D; color: #FFFFFF; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-video-head-cat select { border-color: #D4D4D4; background: #FFFFFF; color: #0D0D0D; }
-      
+
       /* Vibe 学习 */
       .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-hero-mark { border-color: #0D0D0D; border-radius: 16px; background: #0D0D0D; color: #FFFFFF; box-shadow: none; }
       .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-lesson-card { border-color: #E5E5E5; background: #FFFFFF; box-shadow: none; }
@@ -5710,7 +5710,7 @@ window.__ModuleLoader__.load({
       .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-table td { border-bottom-color: #ECECEC; }
       .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-meta-key { color: #6B6B6B; }
       .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-flow-arrow { color: #9B9B9B; }
-      
+
       /* 窄容器下头部控件与日历日期框 */
       @container (max-width: 600px) {
         .cwb-headprefs { gap: 4px; }
@@ -5721,12 +5721,12 @@ window.__ModuleLoader__.load({
         .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-inner { padding: 16px 15px 42px; }
         .cwb-board[data-cw-style="chatgpt"] .cwb-board-title { font-size: 22px; }
       }
-      
+
       /* ══════════════════════════════════════════════════════════════
          v0.37.1 双风格差异强化：Claude 更暖更编辑感，ChatGPT 更冷静更极简
          两套风格各自显式定义，切换时背景、卡片、主按钮、标题、强调色同时变化
          ══════════════════════════════════════════════════════════════ */
-      
+
       /* ── Claude：奶油羊皮纸 + 陶土橙 + 衬线标题 + 柔和暖投影 ── */
       .cwb-board[data-cw-style="claude"], .cwb-vibe-page[data-cw-style="claude"] {
         --cw-paper: #F3EBDD;
@@ -5842,7 +5842,7 @@ window.__ModuleLoader__.load({
       .cwb-vibe-page[data-cw-style="claude"] .cwb-vibe-btn.primary:hover { border-color: #A84B2C; background: #A84B2C; }
       .cwb-board[data-cw-style="claude"] .cwb-cal-day.is-today .cwb-cal-daynum { background: #C05A36; color: #FFFFFF; }
       .cwb-board[data-cw-style="claude"] .cwb-cal-day.is-on { border-color: #C05A36; background: #F8E6D8; }
-      
+
       /* ── ChatGPT：纯白画布 + 黑白灰极简 + 无衬线 + 绿色点缀 + 利落小圆角 ── */
       .cwb-board[data-cw-style="chatgpt"], .cwb-vibe-page[data-cw-style="chatgpt"] {
         background: #FFFFFF;
@@ -5891,7 +5891,7 @@ window.__ModuleLoader__.load({
       .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-btn.primary { border-color: #0D0D0D; background: #0D0D0D; color: #FFFFFF; }
       .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-progress-bar i,
       .cwb-vibe-page[data-cw-style="chatgpt"] .cwb-vibe-card-progress i { background: #10A37F; }
-      
+
       /* ══════════════════════════════════════════════════════════════
          v0.38.0 排版精修：网格化页头、留白节奏、Hero 分栏、容器自适应
          所有关键响应式布局都走 @container（按面板宽度而非窗口宽度）
@@ -5899,13 +5899,13 @@ window.__ModuleLoader__.load({
       .cwb-board, .cwb-vibe-page { line-height: 1.6; }
       .cwb-board[data-cw-style] .cwb-board-inner { max-width: 1120px; margin: 0 auto; padding: 26px 30px 64px; }
       .cwb-vibe-page[data-cw-style] .cwb-vibe-inner { max-width: 1080px; margin: 0 auto; padding: 26px 30px 64px; }
-      
+
       /* 标题与正文的换行、行高 */
       .cwb-board-title, .cwb-hero-date, .cwb-card-title, .cwb-tutor-title,
       .cwb-rl-hero h3, .cwb-video-hero h3, .cwb-vibe-hero h3, .cwb-vibe-stage-title,
       .cwb-cal-month-title b { text-wrap: balance; }
       .cwb-board-sub, .cwb-hero-topic, .cwb-tutor-sub, .cwb-row-sub, .cwb-empty { text-wrap: pretty; overflow-wrap: anywhere; }
-      
+
       /* 页头：标题 / 副标题在左，工具栏在右；窄容器自动叠放 */
       .cwb-board-head {
         display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end;
@@ -5921,7 +5921,7 @@ window.__ModuleLoader__.load({
       .cwb-board-actions > * { flex: none; }
       .cwb-board-actions .cwb-mini, .cwb-board-actions .cwb-btn { white-space: nowrap; padding-top: 5px; padding-bottom: 5px; }
       .cwb-headprefs { display: inline-flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
-      
+
       /* 模式条与吸顶导航 */
       .cwb-modebar {
         display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
@@ -5935,7 +5935,7 @@ window.__ModuleLoader__.load({
       .cwb-quicknav { margin: 2px -4px 14px; padding: 8px 4px 6px; }
       .cwb-quicknav-track { gap: 4px; padding: 2px 0 3px; }
       .cwb-quicknav-chip { padding: 5px 12px; line-height: 1.45; }
-      
+
       /* Hero：左侧日期与主题，右侧倒计时独立成列 */
       .cwb-hero { padding: 22px 24px; overflow: hidden; }
       .cwb-hero-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; }
@@ -5949,7 +5949,7 @@ window.__ModuleLoader__.load({
       .cwb-hero-exam b { font-size: 38px; line-height: 1; font-variant-numeric: tabular-nums; }
       .cwb-hero-exam span { display: block; margin-top: 0; font-size: 11.5px; line-height: 1.5; white-space: nowrap; }
       .cwb-hero-copy { margin-top: 9px; }
-      
+
       /* KPI：纵向信息层级清晰，小字允许两行而不被截断 */
       .cwb-kpis { gap: 12px; margin-top: 14px; }
       .cwb-kpi { display: flex; flex-direction: column; justify-content: flex-start; gap: 5px; min-width: 0; }
@@ -5959,7 +5959,7 @@ window.__ModuleLoader__.load({
         margin-top: 0; line-height: 1.5; white-space: normal; overflow: visible; text-overflow: clip;
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere;
       }
-      
+
       /* 卡片与长文本：不裁切中文，标题与元信息对齐更稳 */
       .cwb-grid { gap: 14px; margin-top: 14px; }
       .cwb-card { min-width: 0; }
@@ -5980,14 +5980,14 @@ window.__ModuleLoader__.load({
       .cwb-tutor-hint { line-height: 1.65; }
       .cwb-rl-result { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px; padding: 2px 1px; line-height: 1.5; }
       .cwb-rl-result > b { font-weight: 650; }
-      
+
       /* 日历与本周节奏：头部与控件对齐、换行更自然 */
       .cwb-cal-stack { gap: 12px; }
       .cwb-week-strip { padding: 12px 14px 10px; }
       .cwb-cal-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
       .cwb-cal-head-actions { margin-left: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
       .cwb-cal-hint { margin: 0 0 6px; line-height: 1.6; }
-      
+
       /* 按面板宽度自适应（而不是只按浏览器窗口） */
       @container (max-width: 900px) {
         .cwb-board-head { grid-template-columns: 1fr; align-items: start; gap: 12px; }
@@ -6035,7 +6035,7 @@ window.__ModuleLoader__.load({
         .cwb-quicknav { margin: 0 -2px 12px; padding: 7px 2px 5px; }
         .cwb-quicknav-chip { padding: 5px 11px; }
       }
-      
+
       /* ══════════════════════════════════════════════════════════════
          v0.39.0 统一学习工作台：一个入口 + 五分支按需独立打开
          ══════════════════════════════════════════════════════════════ */
@@ -6085,7 +6085,7 @@ window.__ModuleLoader__.load({
       .cwb-wb-pane > .cwb-board[data-cw-style], .cwb-wb-pane > .cwb-vibe-page[data-cw-style] {
         flex: 1 1 auto; min-height: 0; height: 100%; border-top: 0; background: transparent;
       }
-      
+
       /* 工作台总览：五张分支卡 */
       .cwb-wb-home { flex: 1 1 auto; min-height: 0; overflow: auto; }
       .cwb-wb-home-inner { max-width: 1120px; margin: 0 auto; padding: 28px 30px 64px; }
@@ -6127,7 +6127,7 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-style="chatgpt"] .cwb-wb-solo-btn.is-primary { background: #0D0D0D; border-color: #0D0D0D; color: #fff; }
       .cwb-wb-home-foot { margin-top: 16px; font-size: 11.5px; line-height: 1.6; color: var(--cw-muted); }
       .cwb-wb-home-foot b { color: var(--cw-ink); font-weight: 650; }
-      
+
       /* 独立窗口：当前分支铺满全屏，退出后回到原工作台 */
       .cwb-wb-shell.is-solo {
         position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 9998; border-top: 0;
@@ -6141,7 +6141,7 @@ window.__ModuleLoader__.load({
       }
       .cwb-wb-solo-title { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .cwb-wb-solo-actions { display: flex; align-items: center; gap: 6px; flex: none; }
-      
+
       @container (max-width: 820px) {
         .cwb-wb-home-inner { padding: 20px 18px 48px; }
         .cwb-wb-home-grid { grid-template-columns: 1fr; }
@@ -6158,11 +6158,11 @@ window.__ModuleLoader__.load({
         .cwb-wb-branch { padding: 15px 15px 13px; }
         .cwb-wb-solo-entry { padding: 4px 8px; }
       }
-      
+
       /* ══════════════════════════════════════════════════════════════
          v0.40.0 学习工作台排版与界面精修：主入口聚焦 + 结构层次 + 细节质感
          ══════════════════════════════════════════════════════════════ */
-      
+
       /* 顶部栏：更清晰的品牌锚点与胶囊层级 */
       .cwb-wb-top { min-height: 48px; padding: 8px 16px; gap: 10px; }
       .cwb-wb-brand { gap: 8px; }
@@ -6176,11 +6176,11 @@ window.__ModuleLoader__.load({
         color: var(--cw-clay-deep); font-weight: 650; transition: background .15s ease, border-color .15s ease;
       }
       .cwb-wb-solo-entry:hover { background: var(--cw-clay-soft); }
-      
+
       /* 分支视图：顶部工作台栏 + 内嵌看板之间收紧留白 */
       .cwb-wb-pane .cwb-board[data-cw-style] .cwb-board-inner { padding-top: 20px; }
       .cwb-wb-pane .cwb-vibe-page[data-cw-style] .cwb-vibe-inner { padding-top: 20px; }
-      
+
       /* 总览页头：左侧标题文案 + 右侧继续入口与快捷键提示 */
       .cwb-wb-home-inner { max-width: 1080px; padding: 30px 32px 64px; }
       .cwb-wb-home-head { align-items: flex-start; gap: 18px 26px; margin-bottom: 18px; }
@@ -6198,7 +6198,7 @@ window.__ModuleLoader__.load({
       .cwb-wb-resume:hover { background: var(--cw-clay-soft); transform: translateY(-1px); }
       .cwb-wb-resume-arrow { font-size: 13px; line-height: 1; }
       .cwb-board[data-cw-style="claude"] .cwb-wb-home-title { font-size: 34px; }
-      
+
       /* 核心入口：控制学习大卡，横向信息 + 右侧主操作 */
       .cwb-wb-branch.is-feature {
         width: 100%; display: flex; flex-direction: row; align-items: center; gap: 20px;
@@ -6250,7 +6250,7 @@ window.__ModuleLoader__.load({
       .cwb-wb-feature-open:hover { filter: brightness(.95); transform: translateY(-1px); }
       .cwb-wb-feature-open:focus-visible, .cwb-wb-solo-btn:focus-visible, .cwb-wb-resume:focus-visible, .cwb-wb-solo-entry:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
       .cwb-wb-feature-side .cwb-wb-solo-btn { padding: 5px 10px; text-align: center; font-size: 10.5px; }
-      
+
       /* 其他分支区：标题条 + 2×2 网格 */
       .cwb-wb-home-section { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 20px 2px 10px; }
       .cwb-wb-home-section-title { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--cw-ink); }
@@ -6260,13 +6260,13 @@ window.__ModuleLoader__.load({
       .cwb-wb-branch:not(.is-feature) { min-height: 180px; padding: 17px 18px 14px; gap: 9px; }
       .cwb-wb-branch:not(.is-feature) .cwb-wb-branch-desc { flex: 1 1 auto; }
       .cwb-wb-branch:not(.is-feature) .cwb-wb-branch-foot { margin-top: 1px; }
-      
+
       /* Claude 暖纸主题：其他分支用低饱和暖色区分图标，保持整体克制 */
       .cwb-board[data-cw-style="claude"] .cwb-wb-branch.is-daily .cwb-wb-branch-icon { background: #F8E8D0; border-color: #EBD4B1; color: #8E5410; }
       .cwb-board[data-cw-style="claude"] .cwb-wb-branch.is-resources .cwb-wb-branch-icon { background: #E8F1E9; border-color: #C7DDCD; color: #2F6A50; }
       .cwb-board[data-cw-style="claude"] .cwb-wb-branch.is-videos .cwb-wb-branch-icon { background: #E8EFF7; border-color: #C7D6E8; color: #365F8C; }
       .cwb-board[data-cw-style="claude"] .cwb-wb-branch.is-vibe .cwb-wb-branch-icon { background: #EFEAF7; border-color: #D8CDE9; color: #5F4A8A; }
-      
+
       /* 页脚状态：虚线分隔，形成完整收尾 */
       .cwb-wb-home-foot {
         display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -6274,11 +6274,11 @@ window.__ModuleLoader__.load({
         font-size: 11px; line-height: 1.6; color: var(--cw-muted);
       }
       .cwb-wb-home-foot b { color: var(--cw-ink); font-weight: 650; }
-      
+
       /* 独立窗口条：统一按钮尺寸 */
       .cwb-wb-shell.is-solo .cwb-wb-solo-bar { padding: 8px 14px; background: var(--cw-surface); box-shadow: var(--cw-shadow-sm); }
       .cwb-wb-solo-actions .cwb-wb-solo-btn { padding: 4px 11px; font-size: 11px; }
-      
+
       /* 响应式：总览在中窄容器保留两列，更窄才单列 */
       @container (max-width: 820px) {
         .cwb-wb-home-inner { padding: 22px 20px 52px; }
@@ -6319,11 +6319,11 @@ window.__ModuleLoader__.load({
         .cwb-wb-home-foot { font-size: 10.5px; margin-top: 13px; padding-top: 10px; }
         .cwb-wb-solo-entry { padding: 4px 9px; font-size: 10.5px; }
       }
-      
+
       /* ══════════════════════════════════════════════════════════════
          v0.41.0 环形图重绘：SVG 圆角进度环 + 分段环形图 + 图表两列重排
          ══════════════════════════════════════════════════════════════ */
-      
+
       /* 四项 KPI 进度环：SVG 圆角描边取代 conic-gradient + mask 的锯齿与硬边 */
       .cwb-neon-rings { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
       .cwb-neon-ring-card { padding: 12px 13px; gap: 13px; border-color: rgba(0,229,255,.16); }
@@ -6349,7 +6349,7 @@ window.__ModuleLoader__.load({
       .cwb-neon-ring-meta { gap: 5px; }
       .cwb-neon-ring-meta b { font-size: 12.5px; }
       .cwb-neon-ring-meta span { font-size: 10px; line-height: 1.5; }
-      
+
       /* 图表区两列重排：柱状图与科目进度并排，配比环形图整行展开 */
       .cwb-viz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .cwb-neon-card { padding: 14px 15px 13px; }
@@ -6394,7 +6394,7 @@ window.__ModuleLoader__.load({
       .cwb-neon-donut-item.is-paused .cwb-neon-donut-fill { opacity: .65; }
       .cwb-neon-donut-card .cwb-neon-note { margin-top: 10px; }
       .cwb-neon-donut-foot { margin-top: 10px; padding-top: 9px; }
-      
+
       /* 响应式：环形图 4→2→1，配比卡保持整行、窄屏环图与图例上下排 */
       @container (max-width: 900px) {
         .cwb-neon-rings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -6434,11 +6434,11 @@ window.__ModuleLoader__.load({
       @media (max-width: 460px) {
         .cwb-neon-rings { grid-template-columns: 1fr; }
       }
-      
+
       /* ══════════════════════════════════════════════════════════════
          v0.42.0 固定会话对话框 + 第三种风格 DSH（深海蓝白）+ 顶栏风格快切
          ══════════════════════════════════════════════════════════════ */
-      
+
       /* ── 顶栏风格快切：Claude / ChatGPT / DSH 随时可切 ── */
       .cwb-wb-style {
         flex: none; display: inline-flex; align-items: center; gap: 2px; padding: 2px;
@@ -6458,7 +6458,7 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-style="chatgpt"] .cwb-wb-style-btn.is-on { background: #FFFFFF; color: #0D0D0D; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
       .cwb-board[data-cw-style="dsh"] .cwb-wb-style { background: #E7EEFF; border-color: #C7D4FF; }
       .cwb-board[data-cw-style="dsh"] .cwb-wb-style-btn.is-on { background: #FFFFFF; color: #2F4FD8; box-shadow: 0 1px 3px rgba(47,79,216,.18); }
-      
+
       /* ── 固定会话对话框：停靠在工作台底部，不随分支内容滚走 ── */
       .cwb-chatdock {
         flex: none; position: relative; z-index: 6; border-top: 1px solid var(--cw-line);
@@ -6519,7 +6519,7 @@ window.__ModuleLoader__.load({
       .cwb-chatdock-notice.is-error { background: var(--cw-red-soft); color: var(--cw-red); }
       .cwb-chatdock.is-collapsed .cwb-chatdock-bar { padding-bottom: 6px; }
       .cwb-chatdock.is-collapsed .cwb-chatdock-session { max-width: 180px; }
-      
+
       /* 对话框随三套风格分别着色 */
       .cwb-board[data-cw-style="claude"] .cwb-chatdock { background: #FFFDF8; border-top-color: #E2D1BC; }
       .cwb-board[data-cw-style="claude"] .cwb-chatdock-send { background: #C05A36; border-color: #C05A36; box-shadow: 0 3px 10px rgba(192,90,54,.20); }
@@ -6528,8 +6528,8 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-style="chatgpt"] .cwb-chatdock-send { background: #0D0D0D; border-color: #0D0D0D; box-shadow: none; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-chatdock-input { border-color: #D4D4D4; border-radius: 10px; box-shadow: none; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-chatdock-toggle { border-radius: 8px; }
-      
-      /* ── DSH 风格：深海蓝白、科技蓝强调、清透层次、干净无衬线 ── */
+
+      /* ── DeepSeek 风格：深海蓝白、科技蓝强调、清透层次、干净无衬线 ── */
       .cwb-board[data-cw-style="dsh"], .cwb-vibe-page[data-cw-style="dsh"] {
         --cw-paper: #F4F7FC;
         --cw-paper-deep: #E8EEF9;
@@ -6621,7 +6621,7 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-style="dsh"] .cwb-btn:focus-visible,
       .cwb-board[data-cw-style="dsh"] .cwb-mini:focus-visible,
       .cwb-board[data-cw-style="dsh"] .cwb-chip:focus-visible { outline-color: rgba(77,107,254,.6); }
-      
+
       /* DSH 工作台专属 */
       .cwb-board[data-cw-style="dsh"] .cwb-wb-top { background: rgba(250,252,255,.92); border-bottom-color: #DDE7F6; }
       .cwb-board[data-cw-style="dsh"] .cwb-wb-brand-mark { background: linear-gradient(135deg, #5B7CFF, #3F5EF0); box-shadow: 0 4px 12px rgba(77,107,254,.28); }
@@ -6663,7 +6663,7 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-style="dsh"] .cwb-chatdock-input { border-color: #C6D6EF; background: #FBFDFF; }
       .cwb-board[data-cw-style="dsh"] .cwb-chatdock-session { border-color: #D3DFF7; background: #F4F8FF; color: #40557A; }
       .cwb-board[data-cw-style="dsh"] .cwb-chatdock-chip:hover { border-color: #C7D4FF; background: #EBF0FF; color: #2F4FD8; }
-      
+
       /* DSH 看板：把暖色遗留面统一收进蓝白体系 */
       .cwb-board[data-cw-style="dsh"] .cwb-hero {
         border-color: #C7D4FF;
@@ -6724,7 +6724,7 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-style="dsh"] .cwb-explain-last { border-color: #BDE6DC; background: #E6F7F2; }
       .cwb-board[data-cw-style="dsh"] .cwb-explain-list { border-top-color: #E7EEF9; }
       .cwb-board[data-cw-style="dsh"] .cwb-explain-item { border-bottom-color: #EDF2FB; }
-      
+
       /* 响应式：窄容器下压缩对话框与顶栏风格切换 */
       @container (max-width: 720px) {
         .cwb-wb-style-btn { padding: 4px 6px; font-size: 10px; }
@@ -6750,10 +6750,10 @@ window.__ModuleLoader__.load({
       /* ══════════════════════════════════════════════════════════════
          v0.43.0 悬浮会话浮窗 + 全模块质感升级
          ══════════════════════════════════════════════════════════════ */
-      
+
       .cwb-board.cwb-wb-shell { position: relative; }
       .cwb-board.cwb-wb-shell.is-solo { position: fixed; inset: 0; }
-      
+
       /* ── 收起态：右下角悬浮球 ── */
       .cwb-chatfab {
         position: absolute; right: 18px; bottom: 18px; z-index: 40;
@@ -6782,7 +6782,7 @@ window.__ModuleLoader__.load({
       }
       .cwb-chatfab-dot.is-running { animation: cwb-chat-pulse 1.8s ease-in-out infinite; }
       .cwb-chatfab-dot.is-off { background: #B7AA9C; box-shadow: 0 0 0 3px rgba(183, 170, 156, 0.14); }
-      
+
       /* ── 展开态：悬浮会话浮窗 ── */
       .cwb-chatfloat {
         position: absolute; right: 18px; bottom: 18px; z-index: 41;
@@ -6799,7 +6799,7 @@ window.__ModuleLoader__.load({
         box-shadow: 0 36px 78px -20px rgba(54, 34, 22, 0.46), 0 14px 30px -10px rgba(54, 34, 22, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.85);
       }
       .cwb-chatfloat *, .cwb-chatfab * { box-sizing: border-box; }
-      
+
       .cwb-chatfloat-head {
         flex: none; position: relative; display: flex; align-items: center; gap: 9px;
         padding: 11px 9px 10px 12px; border-bottom: 1px solid var(--cw-line);
@@ -6837,7 +6837,7 @@ window.__ModuleLoader__.load({
       .cwb-chatfloat-headbtn:hover, .cwb-chatfloat-headbtn:focus-visible {
         background: var(--cw-surface-soft); border-color: var(--cw-line); color: var(--cw-ink); outline: none;
       }
-      
+
       .cwb-chatfloat-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
       .cwb-chatfloat-quickhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: -2px; }
       .cwb-chatfloat-sectlabel { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cw-muted); }
@@ -6861,7 +6861,7 @@ window.__ModuleLoader__.load({
         background: var(--cw-clay-soft); border-color: var(--cw-clay-line); color: var(--cw-clay-deep); transform: translateY(-1px); outline: none;
       }
       .cwb-chatfloat-chipdot { width: 5px; height: 5px; border-radius: 50%; flex: none; background: var(--cw-clay); opacity: 0.72; }
-      
+
       .cwb-chatfloat-compose {
         border: 1px solid var(--cw-line); border-radius: 13px; padding: 8px 9px 7px 10px;
         background: var(--cw-surface); box-shadow: inset 0 1px 2px rgba(42, 33, 27, 0.035);
@@ -6896,7 +6896,7 @@ window.__ModuleLoader__.load({
       .cwb-chatfloat-notice i { width: 5px; height: 5px; border-radius: 50%; flex: none; margin-top: 5px; background: currentColor; }
       .cwb-chatfloat-notice.is-ok { border-color: rgba(52, 165, 117, 0.28); background: var(--cw-sage-soft); color: var(--cw-sage); }
       .cwb-chatfloat-notice.is-error { border-color: rgba(173, 59, 40, 0.24); background: var(--cw-red-soft); color: var(--cw-red); }
-      
+
       /* Claude：暖纸 + 陶土 + 衬线标题 */
       .cwb-board[data-cw-style="claude"] .cwb-chatfloat {
         background: rgba(255, 252, 246, 0.98); border-color: #E3C9B2;
@@ -6912,7 +6912,7 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-style="claude"] .cwb-chatfloat-chip:hover { background: #F6E0D2; border-color: #E3BEA8; color: #9B4527; }
       .cwb-board[data-cw-style="claude"] .cwb-chatfloat-send { background: #C05A36; border-color: #C05A36; box-shadow: 0 4px 11px -4px rgba(192, 90, 54, 0.5); }
       .cwb-board[data-cw-style="claude"] .cwb-chatfab { background: rgba(255, 252, 246, 0.97); border-color: #E3C9B2; }
-      
+
       /* ChatGPT：纯白极简 + 黑白灰 + 少量绿色状态点 */
       .cwb-board[data-cw-style="chatgpt"] .cwb-chatfloat {
         background: #FFFFFF; border-color: #DCDCDC; border-radius: 14px;
@@ -6934,7 +6934,7 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-style="chatgpt"] .cwb-chatfab:hover { border-color: #0D0D0D; box-shadow: 0 20px 40px -14px rgba(0, 0, 0, 0.32), 0 6px 16px -6px rgba(0, 0, 0, 0.12); }
       .cwb-board[data-cw-style="chatgpt"] .cwb-chatfab-mark { background: #0D0D0D; border-radius: 9px; box-shadow: none; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-chatfab-dot { background: #10A37F; box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.14); }
-      
+
       /* DSH：深海蓝白 + 科技蓝 + 清透玻璃层次 */
       .cwb-board[data-cw-style="dsh"] .cwb-chatfloat {
         background: linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(245, 249, 255, 0.98));
@@ -6975,7 +6975,7 @@ window.__ModuleLoader__.load({
         background: linear-gradient(135deg, #5B7CFF, #3F5EF0);
         box-shadow: 0 6px 14px -4px rgba(77, 107, 254, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
       }
-      
+
       @keyframes cwb-float-in {
         from { opacity: 0; transform: translateY(8px) scale(0.985); }
         to { opacity: 1; transform: translateY(0) scale(1); }
@@ -6984,7 +6984,7 @@ window.__ModuleLoader__.load({
         0%, 100% { box-shadow: 0 0 0 2px rgba(52, 165, 117, 0.2); }
         50% { box-shadow: 0 0 0 5px rgba(52, 165, 117, 0.04); }
       }
-      
+
       /* ── 各模块质感：统一阴影、边线、标题与交互反馈 ── */
       .cwb-wb-top {
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 2px 10px -8px rgba(42, 33, 27, 0.28);
@@ -6994,7 +6994,7 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-style="claude"] .cwb-wb-top { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 3px 12px -10px rgba(90, 54, 32, 0.38); }
       .cwb-board[data-cw-style="chatgpt"] .cwb-wb-top { box-shadow: 0 1px 0 #ECECEC; }
       .cwb-board[data-cw-style="dsh"] .cwb-wb-top { box-shadow: inset 0 1px 0 #FFFFFF, 0 3px 12px -10px rgba(32, 64, 130, 0.35); }
-      
+
       .cwb-wb-home {
         background-image:
           radial-gradient(760px 260px at 8% 0%, rgba(192, 90, 54, 0.055), transparent 64%),
@@ -7012,7 +7012,7 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-style="claude"] .cwb-wb-home-title { letter-spacing: 0.008em; }
       .cwb-wb-home-sub { line-height: 1.78; }
       .cwb-wb-home-badges .cwb-tag { padding: 3px 9px; line-height: 1.45; }
-      
+
       .cwb-wb-branch {
         box-shadow: 0 1px 2px rgba(42, 33, 27, 0.04), 0 12px 30px -24px rgba(42, 33, 27, 0.4);
         transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
@@ -7040,7 +7040,7 @@ window.__ModuleLoader__.load({
       }
       .cwb-wb-open { transition: transform 0.18s ease, color 0.18s ease; }
       .cwb-wb-branch:hover .cwb-wb-open { transform: translateX(2px); }
-      
+
       .cwb-wb-branch.is-feature {
         box-shadow: 0 2px 4px rgba(83, 52, 32, 0.05), 0 20px 46px -28px rgba(83, 52, 32, 0.42);
       }
@@ -7060,7 +7060,7 @@ window.__ModuleLoader__.load({
       .cwb-wb-feature-open { box-shadow: 0 6px 16px -6px rgba(192, 90, 54, 0.45); }
       .cwb-wb-resume { transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease; }
       .cwb-wb-resume:hover { box-shadow: 0 8px 18px -12px rgba(83, 52, 32, 0.36); }
-      
+
       .cwb-wb-home-section { margin: 22px 2px 12px; padding-bottom: 9px; border-bottom: 1px solid var(--cw-line); }
       .cwb-wb-home-section-note {
         padding: 3px 8px; border-radius: 999px; border: 1px solid var(--cw-line);
@@ -7070,7 +7070,7 @@ window.__ModuleLoader__.load({
         margin-top: 16px; padding: 10px 12px; border: 1px solid var(--cw-line); border-radius: 12px;
         background: var(--cw-surface-soft); line-height: 1.6;
       }
-      
+
       /* 通用卡片与模块容器：更细腻的层次与悬停反馈 */
       .cwb-card, .cwb-quiz-card, .cwb-cal-panel, .cwb-daily-kpi, .cwb-rl-stat, .cwb-video-item, .cwb-vibe-lesson-card {
         transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, transform 0.18s ease;
@@ -7100,7 +7100,7 @@ window.__ModuleLoader__.load({
       .cwb-btn:active:not(:disabled), .cwb-mini:active:not(:disabled) { transform: translateY(1px); }
       .cwb-empty { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent); }
       .cwb-tag { letter-spacing: 0.005em; }
-      
+
       /* 风格微调：保持三套风格各自鲜明 */
       .cwb-board[data-cw-style="claude"] .cwb-wb-branch { border-color: #E2D1BC; background: linear-gradient(180deg, #FFFDF9 0%, #FFFBF4 100%); }
       .cwb-board[data-cw-style="claude"] .cwb-wb-branch:hover,
@@ -7112,7 +7112,7 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-style="claude"] .cwb-wb-home-section-note,
       .cwb-board[data-cw-style="claude"] .cwb-wb-home-foot { border-color: #E2D1BC; background: #FAF3E7; }
       .cwb-board[data-cw-style="claude"] .cwb-card:hover { border-color: #CFAE90; }
-      
+
       .cwb-board[data-cw-style="chatgpt"] .cwb-wb-branch { border-radius: 12px; box-shadow: none; background: #FFFFFF; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-wb-branch:hover,
       .cwb-board[data-cw-style="chatgpt"] .cwb-wb-branch:focus-visible { transform: translateY(-2px); border-color: #BDBDBD; box-shadow: 0 12px 28px -20px rgba(0, 0, 0, 0.24); }
@@ -7126,7 +7126,7 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-style="chatgpt"] .cwb-wb-home-section { border-bottom-color: #ECECEC; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-card { box-shadow: none; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-card:hover { border-color: #C9C9C9; box-shadow: 0 8px 22px -18px rgba(0, 0, 0, 0.18); }
-      
+
       .cwb-board[data-cw-style="dsh"] .cwb-wb-branch {
         border-color: #D7E3F6; border-radius: 15px; background: linear-gradient(180deg, #FFFFFF, #FBFDFF);
         box-shadow: 0 1px 2px rgba(32, 64, 130, 0.04), 0 12px 30px -24px rgba(32, 64, 130, 0.36);
@@ -7151,7 +7151,7 @@ window.__ModuleLoader__.load({
         box-shadow: 0 2px 4px rgba(32, 64, 130, 0.04), 0 20px 44px -30px rgba(45, 89, 180, 0.42);
       }
       .cwb-board[data-cw-style="dsh"] .cwb-wb-home-kicker::before { background: linear-gradient(90deg, #4D6BFE, #58C5FF); }
-      
+
       /* 响应式：窄容器浮窗更紧凑，窄屏铺满底部留白 */
       @container (max-width: 520px) {
         .cwb-chatfloat { right: 10px; bottom: 10px; width: min(340px, calc(100% - 20px)); border-radius: 16px; }
@@ -7176,7 +7176,7 @@ window.__ModuleLoader__.load({
         .cwb-chatfab-dot.is-running, .cwb-chatfloat-state.is-running .cwb-chatfloat-dot { animation: none; }
         .cwb-wb-branch, .cwb-wb-branch-icon, .cwb-wb-feature-icon, .cwb-wb-open, .cwb-video-item, .cwb-vibe-lesson-card { transition: none; }
       }
-      
+
       /* ══════════════════════════════════════════════════════════════
          v0.44.0 三风格特征强化：二次元看板娘 + 专属元素
          Claude 暖纸手帐 / ChatGPT 极简终端 / DSH 深海赛博机舱
@@ -7184,7 +7184,7 @@ window.__ModuleLoader__.load({
       .cwb-wb-home { position: relative; isolation: isolate; overflow-x: hidden; }
       .cwb-wb-home > .cwb-wb-home-inner { position: relative; z-index: 1; }
       .cwb-wb-home-head { align-items: center; }
-      
+
       /* 顶栏风格标签 */
       .cwb-wb-brand-style {
         font-size: 9px; line-height: 1.4; font-weight: 700; letter-spacing: .06em;
@@ -7196,14 +7196,14 @@ window.__ModuleLoader__.load({
       .cwb-wb-style-btn[data-style="claude"]::before { background: #C05A36; border-radius: 2px; transform: rotate(45deg); }
       .cwb-wb-style-btn[data-style="chatgpt"]::before { background: #10A37F; }
       .cwb-wb-style-btn[data-style="dsh"]::before { background: #4D6BFE; box-shadow: 0 0 6px #58C5FF; }
-      
+
       /* 看板娘头像：顶栏品牌、浮窗、悬浮球统一角色 */
       .cwb-wb-brand-mark, .cwb-chatfloat-mark, .cwb-chatfab-mark {
         background-repeat: no-repeat !important; background-position: 50% 12% !important; background-size: cover !important;
         color: transparent !important; overflow: hidden;
       }
       .cwb-wb-brand-mark > svg, .cwb-chatfloat-mark > svg, .cwb-chatfab-mark > svg { display: none !important; }
-      
+
       /* 总览看板娘卡片 */
       .cwb-wb-mascot {
         position: relative; flex: 0 1 214px; min-width: 186px; max-width: 224px; align-self: center;
@@ -7226,8 +7226,8 @@ window.__ModuleLoader__.load({
         font-size: 8.5px; line-height: 1.35; padding: 1px 6px; border-radius: 999px;
         border: 1px solid var(--cw-line); background: var(--cw-surface-soft); color: var(--cw-muted); white-space: nowrap;
       }
-      
-      /* ── Claude：暖纸手帐 · 小页（猫耳文学少女）── */
+
+      /* ── Claude：暖纸手帐 · Claude（猫耳文学少女）── */
       .cwb-board[data-cw-style="claude"] .cwb-wb-brand-mark {
         background-image: url("data:image/webp;base64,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") !important;
         background-color: #F6E4D2 !important; box-shadow: 0 0 0 1px #E2C3A6, 0 4px 10px -4px rgba(120,70,40,.35) !important; border-radius: 50% !important;
@@ -7331,12 +7331,12 @@ window.__ModuleLoader__.load({
       }
       .cwb-board[data-cw-style="claude"] .cwb-chatfloat-head { background: linear-gradient(135deg, rgba(192,90,54,.15), rgba(255,255,255,0) 64%); border-bottom-color: #E4CDB5; }
       .cwb-board[data-cw-style="claude"] .cwb-chatfloat-title { font-family: var(--cw-serif); color: #5B331F; }
-      .cwb-board[data-cw-style="claude"] .cwb-chatfloat-title::after { content: " · 小页"; font-family: "KaiTi", "STKaiti", serif; font-weight: 500; font-size: 11px; color: #A55D3B; }
+      .cwb-board[data-cw-style="claude"] .cwb-chatfloat-title::after { content: " · Claude"; font-family: "KaiTi", "STKaiti", serif; font-weight: 500; font-size: 11px; color: #A55D3B; }
       .cwb-board[data-cw-style="claude"] .cwb-chatfloat-chip { background: #FAF1E3; border-color: #E2CEB6; }
       .cwb-board[data-cw-style="claude"] .cwb-chatfloat-compose { background: #FFFDF8; border-color: #DFC7AC; }
       .cwb-board[data-cw-style="claude"] .cwb-chatfab { background: #FFF9EE; border-color: #DFC2A5; box-shadow: 3px 4px 0 rgba(176,124,80,.15), 0 16px 34px -16px rgba(74,46,26,.4); }
-      
-      /* ── ChatGPT：极简终端 · 小简（黑白机械少女）── */
+
+      /* ── ChatGPT：极简终端 · ChatGPT（黑白机械少女）── */
       .cwb-board[data-cw-style="chatgpt"] .cwb-wb-brand-mark {
         background-image: url("data:image/webp;base64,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") !important;
         background-color: #F4F4F4 !important; box-shadow: 0 0 0 1.5px #111 !important; border-radius: 50% !important;
@@ -7477,7 +7477,7 @@ window.__ModuleLoader__.load({
       }
       .cwb-board[data-cw-style="chatgpt"] .cwb-chatfloat-head { background: #FFFFFF; border-bottom: 1.5px solid #111; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-chatfloat-title { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 750; }
-      .cwb-board[data-cw-style="chatgpt"] .cwb-chatfloat-title::after { content: " · 小简"; font-weight: 500; color: #555; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-chatfloat-title::after { content: " · ChatGPT"; font-weight: 500; color: #555; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-chatfloat-chip { border: 1px solid #111; border-radius: 4px; background: #FFF; color: #111; font-family: ui-monospace, Menlo, monospace; font-size: 9.5px; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-chatfloat-chip:hover { background: #111; color: #FFF; transform: none; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-chatfloat-compose { border: 1.5px solid #111; border-radius: 6px; background: #FFF; box-shadow: 2px 2px 0 rgba(0,0,0,.12); }
@@ -7486,8 +7486,8 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-style="chatgpt"] .cwb-chatfab { background: #FFF; border: 1.5px solid #111; box-shadow: 4px 4px 0 #111; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-chatfab-label { font-family: ui-monospace, Menlo, monospace; color: #555; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-chatfab-title { font-weight: 750; }
-      
-      /* ── DSH：深海赛博机舱 · 小汐（猫耳耳机科技少女）── */
+
+      /* ── DSH：深海赛博机舱 · DeepSeek（猫耳耳机科技少女）── */
       .cwb-board[data-cw-style="dsh"] .cwb-wb-brand-mark {
         background-image: url("data:image/webp;base64,UklGRq4nAABXRUJQVlA4WAoAAAAQAAAAnwAAnwAAQUxQSBMGAAABoEVtmyFJ+v6IqK7Z7Z21bdu2bdu2bdu2bdu2rbHZMxkR/3dRVVlVXZlxuRsRE4BeLMYCmGuL2x/MmPP56zeYBLBIQDEA5jn8jeFs/t1DZoE1pWcBt/J9PSQ1hFwxKPnnDoCUm7WonvI1SR+UzUdPPrQqTImJA3b/nVSvbHHM+C6MlJYFdn2ODJHtzPiosVJSDlOfQ8bI2hiDz2pD1Hz0fNRZKSMx2OwnxkBSg4/M7UPMw4zbw5aQERzqmZHRR5Ls9+87l1xwwQUXXvBWv2EkY8yhOnJOkdIxqN5LjQyB5NAX9l6/q4KGlRl2uPInMmgDeu4DVzYWU7/PoEHJv6/bekbUdZVa1E66/kdkbBD0s74i5WIx1SfMYiRf3r0bgHVWBA1FnAXc4SMZ6pGjZ4YpFYNZvqf35LObAXBW0LxYYJ6v6Ot53R6ugYhI4Qmm/IFZ5G+7AdYJWl3BdK8x1OMOdYyrCAA4Z02Rie3zGieQ13fDWLRUjKutYpovGfNYAwDd3d0WAIyTwrK4kD0csBtg0UrjDBoK5pigWmdHcQIsdNBVrw0dOvSb6y9deR4ATorJYOGejN/Pg4qgeXEAUF1wpx132nGnjSrALhrrbIVJZNlHlTknvrnXLIAtIpFJv1Re0wcWzYsFsODBj/TrYd2/9gc+YiQDj6yiz1DG4IOqRu+V5PBzpoctIItNyIcgBs1bYMZ9P2Ktr8txK233ZQ2V3z91Cz3zavDk4INRwA538Y9pjUHzFt3nDSYZgirrxhCYW9msevJsZwvobq4Di6bFYvPvSB/YpNcGMQS2UCMXsq5oBDPMA0Erb430ymaV7Y5xE0AsYEXEmWKoNWjeVO9hjOz9yse2WRoQh7pii0EM8hpnxUmXPZoT2anx9U2BrT799sMTlgRgiyC3FTQ8L2QdEgLJ585gbXxrdwcxBWIMsMJBN31xSt/57+wftUNIxkgyxuhJfrEDYAvDARu8oCT58gh2eAhKkhoC+dycsMUgBrM+TtKH6MmgnZU3Bg7fHkYKwAJ7/sYQlCSDskADebEY6TiLPk+SnoWsgQ+LSIdZLPYOs8iizvigs51lsdooehb4RJ4H10kGq42nZ5Grz1YR2zli+v7EwGLPeDoqneNwEz2LTs+xXUY6xGLNEFj0nqej1nSCVMwJ9IWn2m+3mWedAbC9zlgIjimB2iETxr+wIKSXGWDa7j3+iloCqiQ5+njjpDdZzH796L9YlqoayBvhelEFa48kSS2JWvU8C7bXOKw5jplGZal6ngLXSyzW7mFk6arnBrC9wmDecYws4RgHLwjTG2z1ZXqWsudbzkn7HA6jZ0lnPBKubWKqP2gsqxgHTynSLot1GVnanifCtati7lJfXlF/7RJpjwW+ZigvkpvDtMVgsSe9ssS9noNKOyy2ncByz3hKWwxmG8ms3DSuKqYt79Gz1FVHzoZK6yw2oWfJBz4wGaR19mOGsiP52wUQaY3DRgws/0heb1yL5EbNEoBxIk+EawnwI2MKUP3ohcS0QDDlv4lAz2thW2CxPKlpELXflCLNCbr/YUwDBu4M1xy6cBqzRPB6UysEy7yuIRGU/3aJNGOxKxMycmvYJozMOkZDSvxYNZLP4WR6JmTgznC5RLp/0ZgSUb+rmlwGizIxPXcVm6eCUzRLi6BvwuQx8iJDWjD0rArbSNA1iJoafNoYydMvOZQj+yJX/+Rg0PXgkibjjbkq/dIj8neDxg73MksNxonLwMI45wCLjRmTw/MwUzWoa7EUNUFeBrDIhXfcAZiujxmSQzlmm4MfG0cSDhsxMFW993B4QH2SaAhKUqT7Z8YkaWiwUFSmzWJMnYVi2gim+psxZWDxEkPKiJnyN8aUcdiFgSlr3cuaNlgoU02bfdQzaaf6hjFtFmXqHqgxcQZQEyd9NXVG83/Ph5A6ZEicKzd+iCFpgCvpkyX6qOK+YUyWWszeQ02UyHfP+XYAtmVgonpuia4+2I8+XfasWLh3GVIl8AU4WTIoU1U5cGqRaxiThZHbwA6hpovXa1Bhykb+MhU0ZRi5jmHSBj7u0kZ11Oxpw8grE4fK5NXk+Q/AAFZQOCB0IQAAUGwAnQEqoACgAD4xFIhCoiEhFur+qCADBKAMtgOY2/3H5Ve0NXn8N+QOWmrry9OdfOl/p/Vl+fPYL/XLpg+Yn9zvVe/Jn3f/3b1AP5H/w+td9B/y6fZm/dD91/aR//+czf1Xz8eG/3b8k/3O9afF/6O/df2b/uXtp5W+qD/V9D/5D9ufy/9r/bv8yvlz/e+Ifyp/u/UI/I/6F/jPy3/wP7le5//Ofkd4/Nn/+L6gvsf9W/0/93/c7/EekR/f/331Z/O/8J/rfuV+wD+Yf0b/Lfm7/ef//9X/5r/SePp+I/2X+t+3L7Av5h/Uf9X/nP3d/1P0y/0f/W/0/7z/7X27/nn+I/6f+N/0P/V/0H///Ab+Rfz7/O/3n/Lf9L/C////sfdn7JP279kj9cnMFlRRXMKaL15pIsBekeshLo2SXDwPaJeKA8u035T9GlZO5DQAZNudDENRIi3tT8DH+9ezCvMD7SJnXpqY7beJSXWnMbSRsIZE1TidVUQEuBRyaP4jJr4M8XPWy68h01rsk03/xPMEC/g/1rs0UqtigdoKOP3n/JzwnCzXe+weGpo/+7njXKlWXSdzfvOMrqmdGbDUbaNZrUkdzaz4vOZTjDz+aALekUzodDXqDLBrFZjUuNgtgVkXFRezbpPI02+xXdj8i1LdrBIOg6dwCCA4N+Jl5uMzul7i+ts8sN6EYWkH+ONL90l7HJ6QTa3eh9MJ4Ai18r2EE+DmWqLk04MvRf+1aL6hT0p/0lHzeAka6jD9zH0cZ9jG9MKd8+DsrhAgqwzdbhBFebC6UbSLkPNbQdnpseERFLDOIu1ygNCQcdMhNLmP7lw3q1yjNULytJsPt54xCCWcXDtUdsOaA7MwjWzdXA1bbAh73TLhSsrvBjT4ED29C68AIHKxmiZK4IOmkpnUQ5OFfuxq+6M66BnLKfI7mRR8C/i3Tn6UESi/muyQZlFcwf5tWBTa7EJE4ItnRifv9+e0gNTbeDNuAXe2ygR35zwFgLUxVDI/UhRkwlt5Zk5rv/AzGYS25kLY4ado+KadqoysMbjRkuQOG8J3rsPsBUPCS056aPx5XxTME85DM2/AgRYcxQE6sG1PbuWeIW/KZjQo8GgZx1ijvyre7YWitcF2CQ+xx0jb6ObGbr9EuctPcSGUzGllOMxYMgAA/v+Pvlf/4bgTp/sBndYeiamEPGKCMdclr9cJKc4cP8+LsNYi7wlneEAMnZaCjVUqE0nS/9ibcXyu4SF8wcH7lx8Q4MlOaARsODriw/gioRmMtpcNHbMlDVg33+wXJh8vG+SW2A2YIzcqRWw1znhl+my5YouxEHJdIcJG2BakfOngaiD6hlAX5F3yWQw2y8qkXbiC5FIVpm+rI56ukeGF5yMrDhPhkWeM+gZ2ka9VfsN9oK4klzUuI+MRRKgxkOhD7Ls1cGP/zVWq0MUF9lO0vwkMPMoh4SAVs7th+ISgmamSeWZ1fnnNhEDOwAypFtvccAhkx74kPs/egg3V6t35PMdxS7Eb7U2fkuWaXruIM226DGIesLT2SonhO74nwbIHJs3HVGUexkPXkTyCTMlt7TRmVqzPFoAZhPIF4sf/C4V1+IBkocsfEkNyJIjanlBE4qV5Bp9KUv2zxpKKDfMo6EOdgttIvWjNJ0IVXlCxjt7vxGMM3RLhRf+FBuNHbLhrQiwNoRrEldlzFpbePwOGB8FI9sIn8NRwuRp3pqnErw/YzrSwHc6PdZVK1LwVvTywafpWgP3k2Pfy07vFboDcOEO6epb4upsnVr+9NNJr0U9PUxi88aN4LGf/+qcg9mNS0Pv1jl30312RFwnIuPikZe36OuQeSpXLgcbGU92bZlCO/lQxE6/+aSo7oVJjQ/0aisfHwSIjYLNsb25s/8x3lyNfyYYwAAHj7DzVjkT7HIzAkFIcePlOwj12lo8yPuBxwuo0ZqjNe0mMxmKJ5SZmIosdhn6FLSMh5Dj0grjvPebwiqLRASt0QIvPasKAtybxLnh0aEokFapvIKYnNILfX2SsUU+qud3fK4j6+4HPul9//vo1Q/D55oxkq+euBa1BvW3R+hKry4YOi/p9bMMs86o9XjxVVGkxyOfKBzOlqMQqvAN0ZvMt83KuvKgJSfEOmoIIcMK3i8HvzylgaHOCz/4/708F+9w4buVYzHgokEVYwcxcsqUyrlm3FYFDH7rsK8ALBjf/lMbxlP48ex+hHFtow2IbrdBm+AVEq1+QaCk8XXahmLRv64LKj4hd5k5qOJd8VoT3gMqtnXV/X/9dY+rLrIyFiv7VRr1Z5HgRMXWQtk0YL/yuB4o4y7BA7PPfz9uCx3IoDnca/EWfe+krXH0CO2ajT2E0d7S2zfA6Wz813beitVSIuf7qvteWsenV4ug1zZBWFpPoL1HjJGazfEXa2weAmmBOB7pYP6DEYYUKVMUWg7EYHeRSIcCP21m05exX0FfQ9o/hu+sIgNixr7BmuSIXeagzFToQXIDisf9nMtr70FIfdTpN+SjICXnzQTDk1M/QwSFJHq39sfjGVtew0UxzsyEDbhYbw7a8c2xJSQL53c+BBcpYciW64KFY4u/Wr7/dJgY47nEsRwAPlDrWke7v1O0MD6dGHNARNzA7lVgQsVg2o7JsWyPUu1buc12TlVbTNaI7p8j75WyDW/i77Y7Fsc/JDg2qEQKB0bDtOCYYKzR71shKxbcty92J27CGUREffeSM3IMDaXrY4iFSPYayVAGuTnq/SjWozmCdJqkdDj6wIY4Hl3muCfiBaTn4lGoX67/BfdYGJ8HV22yY2aaCsh+zxZzZ+RVmPVvWURQ1lEUV7P20yDM9P+eOgCMQes8LJIujnKu9d2SVIO+EA8tn/7I25JxvQC30NspTx9cfK+cWy/kvBCrnxXcf/clJZ3Do1WUEHyDiE5loHb+Ezlmcvn+OQOW5BeW7i72a5IG3zLg7+aJRsLZsFAesj5/1PjZ3we1EULtUCCbwfZJDRn18yKoYpyI7fnoOA4h6ec1UhN8hmOjmxBZIshaLP6huEupROyOjRYRNCcyZ/UM7rhCTVwh7fW4XwDcFgG0Y97KNBgZ8ly66kjRD6e2Oli8axnF4cEglUAxCLn9OHfCi9TLj6Ajt7ewiWpQZQiTtT75Mv+tQ6CO4F/vKNjq1aGMIjkoCnpHE5TRDEjpduE3t/jJK9AvVKpKW1vsVIR75gkAoVTmpHQuI5Gq/vtukAT3CdlVFoqg+5oN/kN9FLuRReXonjY0OFPy/OQQc5yzmqNW8NmG2GaazxCkpoHLKNMlMfaJGKkEc8kqDPI0fz4zi+LQS/R3Q2bUtH3viVGTs7sQau8O1Az+eVVnC0FqhKM//a9fCgvgT97DyDhTamkpfrW4bleXYg7p3H5yc2nKQzX0MtwaLe53PoggvgD50P9O/wqI9OfjbjMWvNwWYzVg9Xq98dGARtj+Q8ITLoOhD6r22HHfdK6l/xpNnuwGM5azUFDlA1cWrn3AzPJN2gQFyKhDsXz79AJkuZB2KsHp/whWxc0cVAV5OzoGD0eaRxfLQCa4UAeFa/2Dlvh1Uc/iHxi8l5BT7scV47XLERmf36aorAKCsgAZ1wSKrIp/APzg0TwqfuVxDbU7Lohcun6BhNEWdUeIv79isjb2lYDMBdUqOdzyi8IAlZqVy90O1PN7vtwwISep6cBkHeDMl9ZaFT/3N2E3hWzuX+9vriNk0NshTy2Yi57BaftRl/d8nD8a6QD/Ci9aelYuehqWSwRzQuCroKHtf3uQVqEjxlPOOo6nJeu3cfc0PGE5MnIA+2SxXwlOH427nmEQDFebneyOWBOPDGS1nBb6Q4poZW2bCaVCmOU7c4coOfwz0IWQp4429KhPHJ1vWEFNVmhLUGYCPnLrZBR4qIq6YFuxhZ7vPuzG7rBHjWiQg9Dsf2DTmBlCSaJIKpnynR2pKLsb0bYiZRK0u22jxZ5ZJ6wy5Y/hyu6H7R/JzAd7zM7u5epFAsraNTtZKk3v8v3gKGavukU4GvtVz0cpD6cxuruf8ukq754Jx8KFlw317wrZOg2jtp0Oi/5Magf1Sa86nxZLby7/7T4nvHOCQ5LpzIsbzzNAICVe2TOaUyhxJ1dL/tfqD5ppiX3Ku9UxAbVZwUqbtd9pExz09eTOWo+EF3+D1u09Yd4d/bGnk8rWpFqCvfydhtZhHtxEgvcZ9sXT9Po1OVuPOyVSA+/XULmDTatY0N/Zu+EkfX9i5NFoAcjfTMiD1k13euMK2u4FxC+82crGyGcbwJVJebnGmlzwpVVj3CE5Jq3cpOANpRZLB3WGQsb8JzXgFfpjBNhZ7S/sJ1SyjRoHe+sv3DQsMNfy0SE5j1PHc7pmzH+Zgr3bs1LWMhIF7CgKYQvvutVYUSj5zhAWWF5+PwkrAHtml1Bv3l3hV6vKZfrzN203J52drYqYdHESyKyaKvSBwTbRf6I4eeaYvKJc2J020VQi2Jmq08jRiOesDu7MJ7fQ+IGC/odYJFS/4i8CjuIzMIPIBVZ+KBRGwALVCWrmSxMI/AwK7cq+WSKgv80ZWac+zqG4IfDVarjJ9aJC/7iGub+UHF0yyB5xiGhz4d26ucWNluQWxSZzeQ9EoeYvigOjXFDzJxwyiRHo1XWIVc/XGm857JTRWEmkNFUiJMmrZY9YbDm6ZDpeS4lBvfY2pvLnc8Hn6WF2h5v4izbU35aDlvb3l/L3mZOc2tiHLNny52qO67on0vF98agWFZOd2OzHJ91mFvTaB3sDXJuX83LticNsdXG+Hun7MEGW6sL4cMwUD/5EqYMFpuvDYGWtNM4ZOeVzLPVi4iCIlH5i7N851YvqjuH+FR+v6bQS/aaBcYdbpvmCAgc9QCVR6XcURMh5Di40s9ZfObDnNq5XkPG2HEUceR9JegB20t6lOJNLT5rxoj00YgfiKecaQyffLuEdUykrCscsJ2hiL/mEQmQCTztuWsMYwqUaUPBlIOEI+D5ZE9VB3w68XfJWeOXSC+MOMfKnCV2Z+WWm5xmO9Nv7UiBm9mns7iyxfQXeQwb6Jpsbe0ER0WxLgvKdUa7WE4fTpeIpNIqGd666xuCWoBRPhge6vbZinh5bMdlVLJ56CjH3IV8OKsX4e3yEOUuVJLYnchO/mucnVwuMAAHJ5ScokuFw9ODmXSYDMBUNFkNZOgWpY0BIsrsAKGf0cXOCE+g41871mxThZ6UMNA2q4MwZjrJRawGWO2k1jpSE+SrpTBr5vDDH6yxCJpJH2KnCF1vF0pRpKY9IuviAB4KUD+iyZc1HyjHk+arpJCh5QvHERz4JcpGiepebUfohBgpI7lTgiaUr+Nt2Jv3DILc1F3sYZCnVkrDgckaYsEHDhsARbEI9gdkMlpzoNxiV2rslBbE5pm/5MBJw7YkmS+p56MI54AJU9vqm3OxZqRDsXc4KP0ELPQKFInP2jfcXQfimnM8Y3iQP5OomZyhMfz4YM54/iZt/OQ5e5DhaR1GuXpdvNr7wyKeHmiPSLjF8gU5IFrsTfh/C9kN4t8uX6vQgrvlszgmagQMUakRWiKeewFYY4f7TYkFcqGnN/jSXGgnWTyV/RMshlId7HOf9VGozC0PIEsVBbWWTGH3VUakUScAOu9jvxEmHWJaSa28kPiQH9ezfZp8oiP0fmgeqbYDK7TZambY0QaHQbLBEzy3ZVbLMLJaak5MfV7Zh4w4/IWTou0jVnz1XKUXvtaqdBTlj21wP7qqyt45DrPW0Ly5Y2oaA0KMjHL3IJJwH8SjlAbB/VM8O+LOelIpgr1bnTQPjB1ugJ23uGQbeoU+dWZJdwcDuvfwqK2FJny84XwZg7pRSMsdKb4hF+lvEtps65ahLjMplZK0CwG2zevalKE14LD8dEr4M3tjcVxVMK1QXWDPgmlnIphPVNuI0CtjmetM4ZxrKFn/DrOz9xpFXgVhFFOAMdrBBJU2aJDHl/ICcnkKLqKWkPsW6OpmHGhMDWr8JyLYhOBGHuBJqL7SZoz09fwTnxsPbxcgvfnSiWPCi7u+/6VO+g5Eqa0hLM+jtZ05i/PIfQ5TWuUo1zccZ+P/w/9/weoxNB1fr9qYHbPhRnNrPR+9AheduaO684Z/jWUZsQRPr8Di//YYhtJyUaKDyvYSuBW084orzCZmUvy0ECiGSVkF0QCCwnSKlMiB8R2f2tKn9IVkimvTc3fL3E2Q3u9XB5h4T1/Ovc6/AtyBwreViP7oYQeXtL2cqB0Q3c47Nicf5Qbl50vsCK149+8zknq4VIb74uPojydK9Tb1DtWgmo4RSLb89ZnTNF05tZStB8dlWS/e3SrakGoCJF1oftGAiW3Kfs0PJ2YCGr/dqq9PHAyDn0aF+n99YSsGQjGtQgLotWV55BfM4WBt3xHH1DnBA2L3OcTr8U5ICda2zkL/+NfDlsFK9gmZ97UPsrHpRvHCbWYFYVQlwwoGM8YerWAXBJpJho85UYeLNrRWt8IPAbLYowA1gIigIe9nQDMNc6hVNH3WiR5WbCNNanvC+P1VPQojfuwG2ZpV1CuALT0Fdtgt+aqZSH5XTnfJX+1jQVe/V1Hmp0yJoKjGr2tqfc9NbbY/4veLHh/Bcc0aOAwVFTSOtiRD/Dx1o5uRkJtoaKpv+NeSYWUziodfT1vxbOiaE1AJaYQrNZ0kxyKwfdVxTzB/NXJ+uqSeXXodJiB7L7vy8T3yO7hIzVFss4qpVxMzQVjxKJg/mFUd6E4uO1QZY3ghwwL6Fl30Ve/Oomp2UXIvnloqzTSqIwajEaqwKu6HMusut6hUH8FK2Fk0XuZDy2yDZ+ow7vtlGC5yxCD4Y0eSP9KZMT4Ic0sJIQbqRA5PIz6NbuQkvi3uBpaywQ/RFHglsNJODdq3ceAO6irjyq2XVTzNXu34ipwV08W0/SsA/+x40KWyhdfEVKWom5fcAdiiiV1U46b56yWO2/BHnxHZPEPCq8bGg9CDzuiS7aeO05NWwarfjygrxjNf6yFesBASocf6220vu59VwuRVX+MExyu6/W92zk4w0vfvDqZMmltwLr+rSbFicL6uGTErht6bgV7Z5s+tq4iJ/52nUPJU/3bM9kcWIZf6lpmk83LkmdYrco8m51IfLQiZ/pVYf42YbjwK3Ny2rkvpUINReAT4a3gGjCxojFOA+cQaxyucH0TnSfjk6Uvdoc93O2glrYRA5/bsaSYom3r7HmcjygEZ5RQ7kkrm9/WpMQZ7YE/2zlNXA9Lx9wC7RR+VIWu2pKNSskqc5G7KKrvZKpQv3+RavF2zCoI7GPt6gjcXjcGRwz+ZfRcxeKJmP2UIGEAH56zcQgsVW6DzYHU77opjtuoQ7/k9z8B70jS4XfB5jFkW0vt4q+Vg8qG22hsZOZVqQs+PitKuMVASbobZHlMqqsU+nr2LI0UmAKeLQIEWfNwjC/mHj4qBJHASRWYaeKV9gQv0Xh+lvZusxRl9Zm1dnj+CRgo8mf/Kt7O8aVlqe4LCjSlrEYfm7B4oAtG48JNc7C/x7DRGv5fNfVp6ZgwJPM/GUGEDd0wBQlhzu8yByesF+6uSFGO2MKFtf2M39j2WeHdtAC0cxaYNwFBDBUAJhnU/O3EN+vgvvCTuwZr9BxAa1eZKGO9DUaZHkqbaAORfUrKuhMTZif/AWW6j4sqtvMEkThKbri/9sSv92XBK76ixiIGP2wb+Sma5AByIwAOZDjbOOtFIDrTzbTGpqmQwSmRf3SxqN+QKKdYVk2n3QsQ249Gj3XgTuF6BA4jA0nwvZerPRv6Zl7X1OXcyMgyqrrI9fjdp8F31KKlIK3pqplKP98U0kotu0VKExF4plzD6S1Z3FFQX4EPbXCy/z8UWztCr9yPYDD5to+FKphFZhJkVGAvMPJyP+vIJ4km9KKPUxtmsZnUZblMcZm/XhH3qUAizUqRSPoLcVFtUtybi+MMNJ9Id3wbN3AcTaQ8L1ciynMdXta6A9TszoqrE2LRlnvUFyViRxSKenC1RdOgUsipervD/tVHIanBlfk8A7tPCUmmTbGenn6bKCCzfzq184Wd3kiTBGOdorka8sIyrLfR8GU5wVB+f0EKcEoxRtnwzffVfxnujwOwoi90ZO1sREKTboNqYlq1ZFtooFjn7QtmyOolKH2SkaO+ClYHk01g9Z4oadCwCmKlRTdrK5XGJVpUkPOAVRJ3ofyhbpT9UdoBMjDvc3yxQnXAwoEPM/gN9F7n7WbLc5iT+KExvO/6IprazkF5jN/OgxpvBgYtaSfzCk/gWKu8cYHTv//LvgAahrsxPU2jWPERqmffgljG3sK4L5u6aITVlrMKqDEcze6XfdA54UsQVPFW/Aj8gwpuemXpqvkOu8QUVzatsBrP8tjNkXBScw4Aqyt8bNG6ofIF7rX0K5S8ajHVu2N8fXAza3hm0LWK0nFmdheQKbDS1c8+yyJLJAfHJwQsQ7UYzQBKpR7bLI8PYKjQXRglb4E8BvmYmCsETuAxl+YKRlevCdk2fbTtMA/mXj4d2kHE6qEW0bae0EoDqtsyWgywfAdpzQxyjjDFjcl062vz6cND7kTR8dQ5Fvau0LdkKOSjpqGVpKdpVvw7Xkb/9XG/tC2xY3jBQDHvScfWpqgZcWAgSJ7Vvzr2dXPmEwFfOMqCiZLNcBUF6H28tv0PCkYEBxDSuH1x5mMU0qAktQKmTPN6MD6KUbYwgpa9WLE0HTtG6OqtRvRIifzg/TW6/xpm10p+pczTG8qG7ZzM5ybBl8eFaqSa0klyTbECTNUl/U7CleCvdz/Vexm62GLDzynhXKYIutFKdvMvU5MSpMB9zkfa1PO+iv7b82XYNPHcZy04alUoqjIGtnQthTo/HrJwRr+FhO0uneuidiIVx6yqm8lxjoDAKLC3zxtIKlMX06lM1j16BL6wFKaq08ixn+b9wosvuiEv9svp0JkQRvQ+AOLulDcwmXtu047xqrvkT+nULfCtHPnomuX5f1Ell8CnF8j+94vOw1agiarD6hQkB6bZt8mpUH4EeprH3ORsOD6UHuFysIiQqTcIgQVYnqHIZr/z7ZbWWxjPrGv4LWl2b5h3gKjN0OJpg3DtANFIulPGkJKWZRkFFYN+bmUA8OLyYmLJ1dMqIacjA6xbu95QayahC27RZopEwRcGQKOg7/ZtF22khMnU4V1TYzU+sTrpiVLgpKMFepAf7r48QJRjmiF0X9SYvfKCR4VSwqTYYJzrjEFfM/rzY1WrqAOg9L50TJ4q8zijzCYU01gkt4w81NXOQUMcZNc3fLwnPn/2AbOql3bTrKsuwFlTbOyVJalGkaJrIdJeE5cOzjmOSJV8wcQ5I4MLQEa0zXgjXptBc5SuG49twrjHEhNbB/O89qlzmWtvH8k+679YtUqxOYptxoOsamx4yMsfEnwkbt43UjH26Vlh5sdo+xiX0WB77OsK8BWyltXMbGQh7aB+f7o0qJvFsPaIVndG7fjEY2WUHCYHlbw0/atbTq9eTbXvDsypo7huQLdHbTZWhJF2S2VrCgAGT0JSQ9QEVDoD//wSrUvtODO3CDJkVidvHD4YBFzNFb4yqvbsUERGRNjKs2hxz4PxlMVFRe5xsAtT4JhOEKKbFCjZRA0B0f72taZRJn//HRj4x2V7j38hbDN0a6hj1ut+42bpIgyCh86rAHiQr/aryAvrPZujajVuAUl1BlW9gkUtntGlb1mRqjod/bj+aY8tEOygfN5s78pOst0ohTTDFN5Jo4dVOnD0sPHWalTZOajLUnBtb5h4Ds09iegsUgcE/mPtAM0FNgu5DxUfYNgrz93WcorKsmqTkbmF8TpNt+3nYRtkFlptp1Xg3tDJ4GRYS/0XqZbk+Vu9UzohtasDgRmj/EFSIRRtFXX/SrA/NSTbYnZ3mLFSc9xJsZwckz42/TOl4wnTdTaVS1oKIJq+ZyI/MlzlsqCO+PseAX8152XTntdDj+BFCATC6HjiPTIaHg4Qlt650aWBsJAHCBBnW2tSEpJLTVURZYt2esU8isckcWbgZTHSbulmRcc3g4l/w+GiKGm4ao6b6mFSxRy7XkQLOlNGRgw7HrZ3vD/bLrIj4RUhsHsOKrrzKspMRV/L87jTAiIv4zCt35vTG/WpwosGdm/N1RDlmOrqHT0oVHCTpsbrAnVvbdPCSvdQn2qTRbmxUE2FKxI6GX1NXO1kKQwMsqaxT3f0DP9valpdk1WOsUJ6ExmDlpj4oLS/XmZXAjDuTq7bNGTgitUNca66O3jK9nIv80clLGldQnQWAwvCw3RfrUbcNsScwzVLmHrioltf7GBi5lATGTghn1at5tZhG8LNZUvOxx9nd49UglNl4YKGMU0DvU+PQg2kZO/3d3d+XCEu+KBGrUk3bFJrnmUVRt7EcDtCUF7n6ugqbeousxAk0l2HbcdRRtYbhsIQhc71MW9bokYlQJRiOLZVMgvMXOpj8QCxl6ZLRztPpfRhMSciyzTC389sUwKvCxyS/chOnPBsFPlgl1bFTSMXda+wU1VxfLzF9TxrBLPy+hVE+37I/9ijAvhINju58yVCtkz/dQKMlvEAh2KPnQY9Ik7DPSex+jAma7rUManY2gABILZu+Rx8goArc+mJxox+4RzK55kGSfECMHD1wH1EJFiJKgTwH1tHkderJQw4x4O57mesdjlP2GlVgKiL1EY/zJjj/AzOzu8YeZWJ9u6kljpCBD62D4UKJI3C4uq1TktWIxuagbzDrEdMF4DsfKsOcooXF+vPk7KwR8px14aBbAdh2NpBqQrTtjnXKivJj10ltzyDSOioo9jje2xHcFeacEocMT5QHQB2Ld3hzFkSiSk9olE8WWr0xvh6JBzFxL7bI2B2BvaWIfk0MSCeuciIWLJjdOD4sn0WAbiYGAuD4Xq/m6xCJh4waPiNTTWPoO+oajSGC4oBzWB+KFXTaDAv8+C19AlsSRuxtDfxHoFSiW3lm+KrLSYxR8YD2/3n30krTN80Lu8VUmQME5Tc1gAMfN4kHV6Rmqn6GjJveiPJYsR+39DmM0N8zTG5ahsLx543unGJZWzCIYKlNi4SkwiN8ARyMbXu1wWviDZdnIaCqBwB0FG4AwyNwfxmSQ/QY6bSAp7wdiKwOb9BhXyj1jZv5XZKe27/nMblIRIVQ5kVoLtIejyJkMotY2PkcjbML6TTkxvuNlXGHAwa7ETh6/jPWtnWZlJwjMDQV+ENOUZAV2LvGVOxw6khnCeQ8GteFgXXy6pL2CpqdDo5wvc8Yl5n6981gkmhUj+ut8cITZTo5+oHW2EV/sIB5qSjDl8A32VTvMj1qgwOldWlmF8E9s6rBV9lHnoVK/Hw20LMJZDUoeUMYgn0No0GfMhnK1fMf/HIBDwtD5+bvmV2T2E4tX7ou1luaVrImE5Livv4+QovOqOYfGt2Ervc3jsjkxZ0xSxr9rfbaVVJQasfxHUmJGXsRP9BQYAAAA=") !important;
         background-color: #0E1B45 !important; box-shadow: 0 0 0 1.5px rgba(88,197,255,.75), 0 0 12px rgba(56,189,248,.55) !important; border-radius: 50% !important;
@@ -7514,7 +7514,7 @@ window.__ModuleLoader__.load({
           linear-gradient(180deg, rgba(255,255,255,0), rgba(77,107,254,.04) 50%, rgba(255,255,255,0));
       }
       .cwb-board[data-cw-style="dsh"] .cwb-wb-home::after {
-        content: "DSH // DEEP SEA LINK · NODE 04"; position: absolute; right: 18px; bottom: 18px; z-index: 0; pointer-events: none;
+        content: "DEEPSEEK // DEEP SEA LINK · NODE 04"; position: absolute; right: 18px; bottom: 18px; z-index: 0; pointer-events: none;
         font: 9px/1.4 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: .2em; color: rgba(41,74,180,.34);
       }
       .cwb-board[data-cw-style="dsh"] .cwb-wb-top {
@@ -7672,7 +7672,7 @@ window.__ModuleLoader__.load({
         background: linear-gradient(118deg, #08142F, #102358 58%, #173677); border-bottom: 1px solid rgba(88,197,255,.55);
       }
       .cwb-board[data-cw-style="dsh"] .cwb-chatfloat-title { color: #FFFFFF; }
-      .cwb-board[data-cw-style="dsh"] .cwb-chatfloat-title::after { content: " · 小汐"; font-weight: 500; color: #8FE2FF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-chatfloat-title::after { content: " · DeepSeek"; font-weight: 500; color: #8FE2FF; }
       .cwb-board[data-cw-style="dsh"] .cwb-chatfloat-session { color: #B4CDFF; }
       .cwb-board[data-cw-style="dsh"] .cwb-chatfloat-state { color: #A9E8FF; }
       .cwb-board[data-cw-style="dsh"] .cwb-chatfloat-headbtn { color: #B7D4FF; }
@@ -7690,9 +7690,9 @@ window.__ModuleLoader__.load({
       }
       .cwb-board[data-cw-style="dsh"] .cwb-chatfab-label { color: #8FE2FF; }
       .cwb-board[data-cw-style="dsh"] .cwb-chatfab-title { color: #FFFFFF; }
-      
+
       @keyframes cwb-holo-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-      
+
       /* 三风格共用的排版微调与响应式 */
       @media (max-width: 980px) {
         .cwb-wb-home-head { align-items: flex-start; }
@@ -7751,7 +7751,7 @@ window.__ModuleLoader__.load({
          v0.45.0 统一设置中心 + 详细版 / 简洁版显示模式
          ══════════════════════════════════════════════════════════════ */
       .cwb-board.cwb-wb-shell { position: relative; }
-      
+
       /* 顶栏设置按钮 */
       .cwb-wb-settings-btn {
         flex: none; display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--cw-line);
@@ -7768,12 +7768,12 @@ window.__ModuleLoader__.load({
         background: var(--cw-surface-soft); color: var(--cw-muted); border: 1px solid var(--cw-line);
       }
       .cwb-wb-settings-btn.is-open { border-color: var(--cw-clay); }
-      
+
       .cwb-board[data-cw-style="claude"] .cwb-wb-settings-btn { background: #FFF7EB; border-color: #DCC3A7; color: #8D3D20; }
       .cwb-board[data-cw-style="claude"] .cwb-wb-settings-btn:hover { background: #FFF2E2; border-color: #C99872; }
       .cwb-board[data-cw-style="claude"] .cwb-wb-settings-icon { color: #B65A35; }
       .cwb-board[data-cw-style="claude"] .cwb-wb-settings-mode { background: #F2DFCB; border-color: #E2C7AB; color: #9B4527; }
-      
+
       .cwb-board[data-cw-style="chatgpt"] .cwb-wb-settings-btn {
         background: #FFF; border: 1.5px solid #111; border-radius: 6px; color: #111;
         box-shadow: 2px 2px 0 #111; padding: 3px 8px;
@@ -7783,7 +7783,7 @@ window.__ModuleLoader__.load({
         background: #111; color: #FFF; border-color: #111; border-radius: 3px;
         font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
       }
-      
+
       .cwb-board[data-cw-style="dsh"] .cwb-wb-settings-btn {
         background: rgba(7, 18, 46, .72); border-color: rgba(88, 197, 255, .55); color: #DFF4FF;
         box-shadow: 0 0 12px rgba(56, 189, 248, .28), inset 0 1px 0 rgba(255,255,255,.14);
@@ -7794,10 +7794,10 @@ window.__ModuleLoader__.load({
         background: linear-gradient(135deg, #4D6BFE, #2BA7E8); border-color: transparent; color: #FFF;
         box-shadow: 0 0 8px rgba(56,189,248,.35);
       }
-      
+
       /* 分支头部设置入口 */
       .cwb-settings-entry { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
-      
+
       /* 设置弹层 */
       .cwb-wb-settings-layer {
         position: absolute; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center;
@@ -7841,7 +7841,7 @@ window.__ModuleLoader__.load({
       .cwb-wb-settings-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
       .cwb-wb-settings-title b { font-size: 13px; font-weight: 750; color: var(--cw-ink); }
       .cwb-wb-settings-title span { font-size: 10px; color: var(--cw-muted); }
-      
+
       /* 风格选择卡 */
       .cwb-wb-stylecards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
       .cwb-wb-stylecard {
@@ -7872,7 +7872,7 @@ window.__ModuleLoader__.load({
         background: var(--cw-clay); color: #FFF; opacity: 0; transform: scale(.7); transition: opacity .15s ease, transform .15s ease;
       }
       .cwb-wb-stylecard.is-on .cwb-wb-stylecard-check { opacity: 1; transform: scale(1); }
-      
+
       /* 详细版 / 简洁版 */
       .cwb-wb-detailcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .cwb-wb-detailcard {
@@ -7887,7 +7887,7 @@ window.__ModuleLoader__.load({
       .cwb-wb-detailcard small { font-size: 10px; line-height: 1.55; color: var(--cw-muted); }
       .cwb-wb-detailcard-mark { position: absolute; right: 10px; top: 9px; font-size: 16px; line-height: 1; color: var(--cw-muted); opacity: .55; }
       .cwb-wb-detailcard.is-on .cwb-wb-detailcard-mark { color: var(--cw-clay); opacity: 1; }
-      
+
       /* 分段选项 */
       .cwb-wb-setrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 0; }
       .cwb-wb-setrow + .cwb-wb-setrow { border-top: 1px dashed var(--cw-line); }
@@ -7897,7 +7897,7 @@ window.__ModuleLoader__.load({
       .cwb-wb-setseg button:hover { color: var(--cw-ink); }
       .cwb-wb-setseg button.is-on { background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-weight: 650; }
       .cwb-wb-setseg button:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 1px; }
-      
+
       /* 开关项 */
       .cwb-wb-settoggle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
       .cwb-wb-settoggle + .cwb-wb-settoggle { border-top: 1px dashed var(--cw-line); }
@@ -7909,7 +7909,7 @@ window.__ModuleLoader__.load({
       .cwb-wb-settoggle.is-on .cwb-wb-settoggle-switch { background: var(--cw-clay); border-color: var(--cw-clay); }
       .cwb-wb-settoggle.is-on .cwb-wb-settoggle-switch i { transform: translateX(16px); background: #FFF; }
       .cwb-wb-settoggle:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; border-radius: 8px; }
-      
+
       /* 底部按钮 */
       .cwb-wb-settings-foot { flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 10px 22px 12px; border-top: 1px solid var(--cw-line); background: var(--cw-surface-soft); }
       .cwb-wb-settings-reset, .cwb-wb-settings-done { border-radius: 9px; padding: 6px 14px; font: inherit; font-size: 11.5px; line-height: 1.5; cursor: pointer; }
@@ -7917,7 +7917,7 @@ window.__ModuleLoader__.load({
       .cwb-wb-settings-reset:hover { color: var(--cw-ink); border-color: var(--cw-clay-line); background: var(--cw-surface); }
       .cwb-wb-settings-done { border: 1px solid var(--cw-clay); background: var(--cw-clay); color: #FFF; font-weight: 650; }
       .cwb-wb-settings-done:hover { filter: brightness(1.05); }
-      
+
       /* 三风格设置弹层外观 */
       .cwb-board[data-cw-style="claude"] .cwb-wb-settings { background: #FFFBF4; border-color: #DCC2A4; border-radius: 20px 20px 24px 16px; }
       .cwb-board[data-cw-style="claude"] .cwb-wb-settings-head { background: linear-gradient(135deg, #FBF1E2, #FFF9EF); border-bottom-color: #E6D3BC; }
@@ -7930,7 +7930,7 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-style="claude"] .cwb-wb-settoggle.is-on .cwb-wb-settoggle-switch { background: #C05A36; border-color: #C05A36; }
       .cwb-board[data-cw-style="claude"] .cwb-wb-settings-done { background: #C05A36; border-color: #C05A36; }
       .cwb-board[data-cw-style="claude"] .cwb-wb-settings-reset { border-color: #DEC4A6; color: #8E5A3D; }
-      
+
       .cwb-board[data-cw-style="chatgpt"] .cwb-wb-settings { background: #FFF; border: 1.5px solid #111; border-radius: 10px; box-shadow: 8px 8px 0 #111; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-wb-settings-head { background: #FFF; border-bottom: 1.5px solid #111; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-wb-settings-kicker { font-family: ui-monospace, Menlo, Consolas, monospace; color: #555; }
@@ -7948,7 +7948,7 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-style="chatgpt"] .cwb-wb-settings-done { background: #111; border: 1.5px solid #111; border-radius: 6px; color: #FFF; box-shadow: 2px 2px 0 #10A37F; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-wb-settings-reset { border: 1.5px solid #111; border-radius: 6px; color: #111; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-wb-settings-foot { border-top: 1.5px solid #111; background: #FFF; }
-      
+
       .cwb-board[data-cw-style="dsh"] .cwb-wb-settings {
         background: linear-gradient(160deg, #F8FBFF, #EAF1FF); border-color: rgba(77,107,254,.55);
         border-radius: 8px 22px 8px 22px;
@@ -7971,7 +7971,7 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-style="dsh"] .cwb-wb-settings-done { background: linear-gradient(135deg, #4D6BFE, #1F9BE6); border-color: transparent; border-radius: 5px 12px 5px 12px; box-shadow: 0 0 16px rgba(56,189,248,.35); }
       .cwb-board[data-cw-style="dsh"] .cwb-wb-settings-reset { border-color: rgba(77,107,254,.35); color: #3653A8; background: rgba(255,255,255,.7); }
       .cwb-board[data-cw-style="dsh"] .cwb-wb-settings-foot { border-top: 1px solid rgba(77,107,254,.25); background: rgba(255,255,255,.6); }
-      
+
       /* ── 简洁版：隐藏水印/胶带/装饰与看板娘，简化背景、边框、阴影 ── */
       .cwb-board[data-cw-detail="simple"] .cwb-wb-home { background-image: none !important; }
       .cwb-board[data-cw-detail="simple"][data-cw-style="claude"] .cwb-wb-home { background-color: #F7F2E9 !important; }
@@ -7991,13 +7991,13 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-detail="simple"] .cwb-wb-branch:focus-visible { transform: translateY(-1px); }
       .cwb-board[data-cw-detail="simple"] .cwb-wb-home-section-note,
       .cwb-board[data-cw-detail="simple"] .cwb-wb-home-foot { box-shadow: none; }
-      
+
       .cwb-board[data-cw-detail="simple"][data-cw-style="claude"] .cwb-wb-top { box-shadow: none; background: #FBF6EC; }
       .cwb-board[data-cw-detail="simple"][data-cw-style="claude"] .cwb-wb-branch { background: #FFFDF8; border: 1px solid #E4D5C1; box-shadow: 0 1px 3px rgba(90,54,32,.07); }
       .cwb-board[data-cw-detail="simple"][data-cw-style="claude"] .cwb-wb-branch.is-feature { background: #FFFDF8; border: 1px solid #DCC5A9; box-shadow: 0 2px 8px rgba(90,54,32,.08); }
       .cwb-board[data-cw-detail="simple"][data-cw-style="claude"] .cwb-wb-branch:hover { border-color: #C99872; box-shadow: 0 3px 10px rgba(90,54,32,.1); }
       .cwb-board[data-cw-detail="simple"][data-cw-style="claude"] .cwb-wb-home-foot { background: #FBF4E9; border-style: solid; border-color: #E4D2BB; }
-      
+
       .cwb-board[data-cw-detail="simple"][data-cw-style="chatgpt"] .cwb-wb-top { box-shadow: inset 0 3px 0 #10A37F; border-bottom: 1px solid #111; }
       .cwb-board[data-cw-detail="simple"][data-cw-style="chatgpt"] .cwb-wb-branch { border: 1px solid #D9D9D9; box-shadow: none; background: #FFF; }
       .cwb-board[data-cw-detail="simple"][data-cw-style="chatgpt"] .cwb-wb-branch.is-feature { border: 1.5px solid #111; box-shadow: none; background: #FFF; }
@@ -8006,7 +8006,7 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-detail="simple"][data-cw-style="chatgpt"] .cwb-wb-home-foot { box-shadow: none; border-width: 1px; }
       .cwb-board[data-cw-detail="simple"][data-cw-style="chatgpt"] .cwb-wb-stylecard.is-on,
       .cwb-board[data-cw-detail="simple"][data-cw-style="chatgpt"] .cwb-wb-detailcard.is-on { box-shadow: none; }
-      
+
       .cwb-board[data-cw-detail="simple"][data-cw-style="dsh"] .cwb-wb-top { box-shadow: none; }
       .cwb-board[data-cw-detail="simple"][data-cw-style="dsh"] .cwb-wb-top::after { display: none; }
       .cwb-board[data-cw-detail="simple"][data-cw-style="dsh"] .cwb-wb-branch { background: #FFF; border: 1px solid #D5E1FA; box-shadow: 0 1px 4px rgba(32,64,160,.06); }
@@ -8024,7 +8024,7 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-detail="simple"][data-cw-style="dsh"] .cwb-wb-home-foot b { color: #2F5FE8; }
       .cwb-board[data-cw-detail="simple"][data-cw-style="dsh"] .cwb-wb-settings,
       .cwb-board[data-cw-detail="simple"][data-cw-style="chatgpt"] .cwb-wb-settings { box-shadow: 0 24px 60px -24px rgba(0,0,0,.35); }
-      
+
       /* 单独关闭看板娘 / 背景装饰 / 动效 */
       .cwb-board[data-cw-mascot="off"] .cwb-wb-mascot { display: none !important; }
       .cwb-board[data-cw-decor="off"] .cwb-wb-home { background-image: none !important; }
@@ -8040,7 +8040,7 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-motion="off"] *,
       .cwb-board[data-cw-motion="off"] *::before,
       .cwb-board[data-cw-motion="off"] *::after { animation: none !important; transition: none !important; }
-      
+
       /* 响应式 */
       @media (max-width: 760px) {
         .cwb-wb-settings-label { display: none; }
@@ -8083,12 +8083,12 @@ window.__ModuleLoader__.load({
       @media (prefers-reduced-motion: reduce) {
         .cwb-wb-settings-backdrop, .cwb-wb-settings { animation: none; }
       }
-      
+
       /* ══════════════════════════════════════════════════════════════
          v0.46.0 参考图角色重设计 + 看板娘卡排版与三风格适配
          Claude 向日葵少女 / ChatGPT 霜白龙翼少女 / DSH 深海鲸尾女仆
          ══════════════════════════════════════════════════════════════ */
-      
+
       /* 总览看板娘卡：适配 Q 版三头身比例，放大立绘并微调台词气泡 */
       .cwb-wb-mascot {
         flex: 0 1 240px; min-width: 206px; max-width: 248px; gap: 5px; padding: 10px 10px 9px;
@@ -8106,7 +8106,7 @@ window.__ModuleLoader__.load({
       .cwb-wb-mascot-name b { font-size: 14.5px; }
       .cwb-wb-mascot-name span { font-size: 9px; }
       .cwb-wb-mascot-tags { gap: 4px; }
-      
+
       /* 头像底色微调：适配全新发色与服饰 */
       .cwb-board[data-cw-style="claude"] .cwb-wb-brand-mark,
       .cwb-board[data-cw-style="claude"] .cwb-chatfloat-mark,
@@ -8114,8 +8114,8 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-style="chatgpt"] .cwb-wb-brand-mark,
       .cwb-board[data-cw-style="chatgpt"] .cwb-chatfloat-mark,
       .cwb-board[data-cw-style="chatgpt"] .cwb-chatfab-mark { background-color: #F1F0F8 !important; }
-      
-      /* ── Claude：暖阳向日葵 · 小页 ── */
+
+      /* ── Claude：暖阳向日葵 · Claude ── */
       .cwb-board[data-cw-style="claude"] .cwb-wb-home::after { content: "sunflower notes · vol.04"; }
       .cwb-board[data-cw-style="claude"] .cwb-wb-mascot {
         background:
@@ -8134,8 +8134,8 @@ window.__ModuleLoader__.load({
       }
       .cwb-board[data-cw-style="claude"] .cwb-wb-mascot-art { filter: drop-shadow(0 6px 10px rgba(150,72,22,.24)); }
       .cwb-board[data-cw-style="claude"] .cwb-wb-mascot-bubble { left: -1px; top: -1px; }
-      
-      /* ── ChatGPT：霜白龙翼 · 小简 ── */
+
+      /* ── ChatGPT：霜白龙翼 · ChatGPT ── */
       .cwb-board[data-cw-style="chatgpt"] .cwb-wb-mascot {
         background: #FFFFFF; border: 1.5px solid #111; border-radius: 12px;
         box-shadow: 6px 6px 0 #111; padding-top: 10px;
@@ -8150,8 +8150,8 @@ window.__ModuleLoader__.load({
       }
       .cwb-board[data-cw-style="chatgpt"] .cwb-wb-mascot-art { filter: drop-shadow(3px 4px 0 rgba(17,17,17,.20)); }
       .cwb-board[data-cw-style="chatgpt"] .cwb-wb-mascot-bubble { left: 2px; top: 4px; }
-      
-      /* ── DSH：深海鲸尾女仆 · 小汐 ── */
+
+      /* ── DSH：深海鲸尾女仆 · DeepSeek ── */
       .cwb-board[data-cw-style="dsh"] .cwb-wb-mascot {
         background:
           radial-gradient(130px 100px at 50% 36%, rgba(92,164,255,.34), transparent 72%),
@@ -8166,14 +8166,14 @@ window.__ModuleLoader__.load({
       }
       .cwb-board[data-cw-style="dsh"] .cwb-wb-mascot-art { filter: drop-shadow(0 10px 16px rgba(0,8,30,.55)); }
       .cwb-board[data-cw-style="dsh"] .cwb-wb-mascot-bubble { left: 0; top: 0; }
-      
+
       /* 设置中心的风格头像卡：放大圆形头像、更新底色 */
       .cwb-wb-stylecard { padding: 10px; gap: 10px; }
       .cwb-wb-stylecard-avatar { width: 48px; height: 48px; }
       .cwb-wb-stylecard-avatar[data-style="claude"] { background-color: #FFE8D0; border-color: #E2B98F; }
       .cwb-wb-stylecard-avatar[data-style="chatgpt"] { background-color: #F1F0F8; border-color: #111; }
       .cwb-wb-stylecard-avatar[data-style="dsh"] { background-color: #0B1B3F; }
-      
+
       /* 响应式：重新声明看板娘卡在窄容器下的排布（覆盖 v0.44 媒体规则） */
       @media (max-width: 980px) {
         .cwb-wb-mascot {
@@ -8229,7 +8229,4214 @@ window.__ModuleLoader__.load({
       @container (max-width: 640px) {
         .cwb-wb-stylecard-avatar { width: 42px; height: 42px; }
       }
-      
+
+      /* ═══════════════════════════════════════════════════════════════════════
+      v0.47.0 模块布局规划 + 界面边缘灯光 */
+      /* ── 0) 边缘灯光变量：三风格自适应 ── */
+      .cwb-board.cwb-wb-shell {
+        --cw-edge-a: rgba(201, 100, 66, .72);
+        --cw-edge-b: rgba(246, 199, 120, .62);
+        --cw-edge-soft-a: rgba(214, 130, 78, .17);
+        --cw-edge-soft-b: rgba(246, 200, 132, .15);
+        --cw-edge-line: rgba(196, 110, 66, .22);
+        position: relative;
+        isolation: isolate;
+      }
+      .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] {
+        --cw-edge-a: rgba(16, 163, 127, .70);
+        --cw-edge-b: rgba(94, 224, 186, .52);
+        --cw-edge-soft-a: rgba(16, 163, 127, .10);
+        --cw-edge-soft-b: rgba(17, 17, 17, .055);
+        --cw-edge-line: rgba(17, 17, 17, .13);
+      }
+      .cwb-board.cwb-wb-shell[data-cw-style="dsh"] {
+        --cw-edge-a: rgba(77, 120, 255, .90);
+        --cw-edge-b: rgba(88, 197, 255, .82);
+        --cw-edge-soft-a: rgba(77, 107, 254, .22);
+        --cw-edge-soft-b: rgba(56, 189, 248, .19);
+        --cw-edge-line: rgba(88, 197, 255, .30);
+      }
+
+      /* 顶部流光灯带 */
+      .cwb-board.cwb-wb-shell::before {
+        content: "";
+        position: absolute; top: 0; left: 0; right: 0; height: 2px;
+        z-index: 24; pointer-events: none;
+        background: linear-gradient(90deg, transparent 0%, var(--cw-edge-a) 16%, var(--cw-edge-b) 50%, var(--cw-edge-a) 84%, transparent 100%);
+        background-size: 200% 100%;
+        box-shadow: 0 0 10px var(--cw-edge-a), 0 2px 22px var(--cw-edge-soft-a);
+        opacity: .86;
+        animation: cwbEdgeFlow 11s ease-in-out infinite;
+      }
+      /* 四周氛围灯 + 内缘柔光 */
+      .cwb-board.cwb-wb-shell::after {
+        content: "";
+        position: absolute; inset: 0;
+        z-index: 4; pointer-events: none;
+        border-radius: inherit;
+        background:
+          radial-gradient(440px 230px at -2% 102%, var(--cw-edge-soft-a), transparent 68%),
+          radial-gradient(480px 250px at 102% -3%, var(--cw-edge-soft-b), transparent 68%),
+          linear-gradient(90deg, var(--cw-edge-line), transparent 9px calc(100% - 9px), var(--cw-edge-line));
+        box-shadow:
+          inset 0 0 44px -30px var(--cw-edge-a),
+          inset 0 0 52px -34px var(--cw-edge-b),
+          inset 0 -1px 0 var(--cw-edge-line);
+        opacity: .9;
+        animation: cwbEdgeBreathe 7.5s ease-in-out infinite;
+      }
+      @keyframes cwbEdgeFlow {
+        0%, 100% { background-position: 0% 50%; opacity: .68; }
+        50% { background-position: 100% 50%; opacity: 1; }
+      }
+      @keyframes cwbEdgeBreathe {
+        0%, 100% { opacity: .66; }
+        50% { opacity: .96; }
+      }
+      /* 简洁模式：灯效收敛为静态柔光；关闭装饰则完全隐藏 */
+      .cwb-board.cwb-wb-shell[data-cw-detail="simple"]::before {
+        animation: none; opacity: .32; height: 1px; box-shadow: 0 0 8px var(--cw-edge-soft-a);
+      }
+      .cwb-board.cwb-wb-shell[data-cw-detail="simple"]::after {
+        animation: none; opacity: .34;
+        background:
+          radial-gradient(320px 160px at 0% 100%, var(--cw-edge-soft-a), transparent 70%),
+          radial-gradient(340px 170px at 100% 0%, var(--cw-edge-soft-b), transparent 70%);
+        box-shadow: inset 0 0 28px -22px var(--cw-edge-a);
+      }
+      .cwb-board.cwb-wb-shell[data-cw-decor="off"]::before,
+      .cwb-board.cwb-wb-shell[data-cw-decor="off"]::after { display: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .cwb-board.cwb-wb-shell::before,
+        .cwb-board.cwb-wb-shell::after { animation: none !important; }
+      }
+
+      /* ── 1) 总览页：两栏 Hero + 留白节奏 ── */
+      .cwb-board.cwb-wb-shell .cwb-wb-home .cwb-wb-home-inner {
+        max-width: 1160px;
+        padding: 36px 40px 78px;
+      }
+      /* 左侧文案与继续按钮成组，右侧看板娘独立一栏，视线更稳 */
+      .cwb-board.cwb-wb-shell .cwb-wb-home-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto minmax(0, 1fr);
+        grid-template-areas:
+          "copy mascot"
+          "side mascot";
+        align-items: start;
+        align-content: start;
+        gap: 18px 30px;
+        margin-bottom: 28px;
+      }
+      .cwb-board.cwb-wb-shell .cwb-wb-home-copy { grid-area: copy; min-width: 0; }
+      .cwb-board.cwb-wb-shell .cwb-wb-home-side {
+        grid-area: side;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 9px 10px;
+        padding-top: 0;
+      }
+      .cwb-board.cwb-wb-shell .cwb-wb-home-side .cwb-wb-home-badges { gap: 6px; }
+      .cwb-board.cwb-wb-shell .cwb-wb-home-copy .cwb-wb-home-title {
+        margin: 8px 0 10px;
+        line-height: 1.18;
+      }
+      .cwb-board.cwb-wb-shell .cwb-wb-home-sub { max-width: 58ch; line-height: 1.8; }
+      .cwb-board.cwb-wb-shell .cwb-wb-mascot {
+        grid-area: mascot;
+        justify-self: end;
+        align-self: center;
+        width: 240px;
+        margin: 0;
+      }
+
+      /* 继续上次 / 快捷键胶囊更舒展 */
+      .cwb-board.cwb-wb-shell .cwb-wb-resume {
+        padding: 8px 16px 8px 13px;
+        font-size: 12px;
+        transition: transform .16s ease, box-shadow .2s ease, border-color .16s ease, background .16s ease, filter .2s ease;
+      }
+      .cwb-board.cwb-wb-shell .cwb-wb-resume:hover,
+      .cwb-board.cwb-wb-shell .cwb-wb-resume:focus-visible {
+        transform: translateY(-1px);
+        filter: drop-shadow(0 0 9px var(--cw-edge-soft-a));
+      }
+      .cwb-board.cwb-wb-shell .cwb-wb-home-side .cwb-tag,
+      .cwb-board.cwb-wb-shell .cwb-wb-home-badges .cwb-tag { padding: 5px 9px; }
+
+      /* 主入口大卡 */
+      .cwb-board.cwb-wb-shell .cwb-wb-branch.is-feature {
+        padding: 27px 28px 25px;
+        gap: 22px;
+        min-height: 184px;
+        margin-bottom: 2px;
+      }
+      .cwb-board.cwb-wb-shell .cwb-wb-branch.is-feature .cwb-wb-branch-desc { line-height: 1.68; }
+      /* 分支区标题与子卡片 */
+      .cwb-board.cwb-wb-shell .cwb-wb-home-section {
+        margin: 28px 2px 14px;
+        padding-bottom: 11px;
+      }
+      .cwb-board.cwb-wb-shell .cwb-wb-home-grid.is-rest {
+        gap: 16px;
+      }
+      .cwb-board.cwb-wb-shell .cwb-wb-branch:not(.is-feature) {
+        min-height: 194px;
+        padding: 20px 21px 17px;
+        gap: 10px;
+      }
+      .cwb-board.cwb-wb-shell .cwb-wb-branch-desc { line-height: 1.68; }
+      /* 卡片悬浮边缘光 */
+      .cwb-board.cwb-wb-shell .cwb-wb-branch {
+        transition: transform .2s ease, filter .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease;
+      }
+      .cwb-board.cwb-wb-shell .cwb-wb-branch:hover,
+      .cwb-board.cwb-wb-shell .cwb-wb-branch:focus-visible {
+        filter: drop-shadow(0 0 11px var(--cw-edge-soft-a));
+      }
+      .cwb-board.cwb-wb-shell .cwb-wb-home-foot {
+        margin-top: 24px;
+        padding: 11px 14px;
+      }
+
+      /* ── 2) 其他分支页：版心与留白对齐总览 ── */
+      .cwb-board.cwb-wb-shell .cwb-wb-pane .cwb-board-inner {
+        max-width: 1160px;
+        padding: 32px 38px 66px;
+      }
+      .cwb-board.cwb-wb-shell .cwb-wb-pane .cwb-board-head {
+        padding-bottom: 15px;
+        margin-bottom: 18px;
+      }
+      .cwb-board.cwb-wb-shell .cwb-wb-pane .cwb-card {
+        padding: 20px 22px;
+      }
+      .cwb-board.cwb-wb-shell .cwb-wb-pane .cwb-card:hover {
+        filter: drop-shadow(0 0 9px var(--cw-edge-soft-a));
+      }
+
+      /* ── 3) 响应式：窄屏收紧，避免拥挤 ── */
+      @media (max-width: 980px) {
+        .cwb-board.cwb-wb-shell .cwb-wb-home .cwb-wb-home-inner { padding: 28px 26px 66px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-home-head {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: auto;
+          grid-template-areas: "copy" "side" "mascot";
+          gap: 14px;
+          margin-bottom: 22px;
+        }
+        .cwb-board.cwb-wb-shell .cwb-wb-home-side { width: auto; }
+        .cwb-board.cwb-wb-shell .cwb-wb-mascot {
+          width: 100%; max-width: none; min-width: 0;
+          justify-self: stretch; align-self: stretch;
+        }
+        .cwb-board.cwb-wb-shell .cwb-wb-branch.is-feature { padding: 23px 22px 21px; gap: 18px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-home-grid.is-rest { gap: 14px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-branch:not(.is-feature) { min-height: 184px; padding: 18px 18px 15px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-pane .cwb-board-inner { padding: 24px 22px 56px; }
+      }
+      @container (max-width: 980px) {
+        .cwb-board.cwb-wb-shell .cwb-wb-home .cwb-wb-home-inner { padding: 28px 26px 66px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-home-head {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: auto;
+          grid-template-areas: "copy" "side" "mascot";
+          gap: 14px;
+          margin-bottom: 22px;
+        }
+        .cwb-board.cwb-wb-shell .cwb-wb-home-side { width: auto; }
+        .cwb-board.cwb-wb-shell .cwb-wb-mascot {
+          width: 100%; max-width: none; min-width: 0;
+          justify-self: stretch; align-self: stretch;
+        }
+        .cwb-board.cwb-wb-shell .cwb-wb-branch.is-feature { padding: 23px 22px 21px; gap: 18px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-home-grid.is-rest { gap: 14px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-branch:not(.is-feature) { min-height: 184px; padding: 18px 18px 15px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-pane .cwb-board-inner { padding: 24px 22px 56px; }
+      }
+      @media (max-width: 760px) {
+        .cwb-board.cwb-wb-shell .cwb-wb-home-grid.is-rest { gap: 13px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-home-section { margin: 24px 2px 12px; }
+      }
+      @container (max-width: 760px) {
+        .cwb-board.cwb-wb-shell .cwb-wb-home-grid.is-rest { gap: 13px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-home-section { margin: 24px 2px 12px; }
+      }
+      @media (max-width: 640px) {
+        .cwb-board.cwb-wb-shell .cwb-wb-home .cwb-wb-home-inner { padding: 20px 15px 54px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-home-head { gap: 12px; margin-bottom: 18px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-home-title { font-size: 26px; margin: 6px 0 8px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-home-side { gap: 7px 8px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-branch.is-feature { padding: 19px 17px 18px; gap: 14px; min-height: 0; }
+        .cwb-board.cwb-wb-shell .cwb-wb-branch:not(.is-feature) { padding: 16px 16px 14px; min-height: 0; }
+        .cwb-board.cwb-wb-shell .cwb-wb-home-section { margin: 22px 2px 11px; padding-bottom: 9px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-home-foot { margin-top: 18px; padding: 10px 11px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-pane .cwb-board-inner { padding: 18px 14px 46px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-pane .cwb-card { padding: 16px 15px; }
+      }
+      @container (max-width: 640px) {
+        .cwb-board.cwb-wb-shell .cwb-wb-home .cwb-wb-home-inner { padding: 20px 15px 54px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-home-head { gap: 12px; margin-bottom: 18px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-home-title { font-size: 26px; margin: 6px 0 8px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-home-side { gap: 7px 8px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-branch.is-feature { padding: 19px 17px 18px; gap: 14px; min-height: 0; }
+        .cwb-board.cwb-wb-shell .cwb-wb-branch:not(.is-feature) { padding: 16px 16px 14px; min-height: 0; }
+        .cwb-board.cwb-wb-shell .cwb-wb-home-section { margin: 22px 2px 11px; padding-bottom: 9px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-home-foot { margin-top: 18px; padding: 10px 11px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-pane .cwb-board-inner { padding: 18px 14px 46px; }
+        .cwb-board.cwb-wb-shell .cwb-wb-pane .cwb-card { padding: 16px 15px; }
+      }
+      /* 简洁模式不加载卡片外发光，保持轻量 */
+      .cwb-board.cwb-wb-shell[data-cw-detail="simple"] .cwb-wb-branch:hover,
+      .cwb-board.cwb-wb-shell[data-cw-detail="simple"] .cwb-wb-branch:focus-visible,
+      .cwb-board.cwb-wb-shell[data-cw-detail="simple"] .cwb-wb-pane .cwb-card:hover,
+      .cwb-board.cwb-wb-shell[data-cw-detail="simple"] .cwb-wb-resume:hover { filter: none; }
+      /* ═══════════════════════════════════════════════════════════════════════
+      v0.48.0 设置中心分类 + 灯光亮度 + 模块布局控制 */
+      /* ── 0) 布局变量：版心宽度 / 界面密度 / 看板娘位置 ── */
+      .cwb-board[data-cw-width="standard"] { --cw-page-max: 1040px; }
+      .cwb-board[data-cw-width="wide"] { --cw-page-max: 1160px; }
+      .cwb-board[data-cw-width="fluid"] { --cw-page-max: 1680px; }
+      .cwb-board .cwb-board-inner,
+      .cwb-board.cwb-wb-shell .cwb-wb-pane .cwb-board-inner { max-width: var(--cw-page-max, 1160px); }
+      .cwb-vibe-page .cwb-vibe-inner { max-width: var(--cw-page-max, 1160px); }
+      .cwb-board.cwb-wb-shell .cwb-wb-home .cwb-wb-home-inner { max-width: var(--cw-page-max, 1160px); }
+
+      /* 界面密度同步作用于总览模块间距 */
+      .cwb-board.cwb-wb-shell[data-cw-space="tight"] .cwb-wb-home .cwb-wb-home-inner { padding: 26px 30px 60px; }
+      .cwb-board.cwb-wb-shell[data-cw-space="loose"] .cwb-wb-home .cwb-wb-home-inner { padding: 42px 46px 88px; }
+      .cwb-board.cwb-wb-shell[data-cw-space="tight"] .cwb-wb-home-head { gap: 13px 26px; margin-bottom: 20px; }
+      .cwb-board.cwb-wb-shell[data-cw-space="loose"] .cwb-wb-home-head { gap: 22px 34px; margin-bottom: 34px; }
+      .cwb-board.cwb-wb-shell[data-cw-space="tight"] .cwb-wb-branch.is-feature { padding: 22px 24px 20px; min-height: 164px; gap: 18px; }
+      .cwb-board.cwb-wb-shell[data-cw-space="loose"] .cwb-wb-branch.is-feature { padding: 31px 32px 29px; min-height: 200px; gap: 26px; }
+      .cwb-board.cwb-wb-shell[data-cw-space="tight"] .cwb-wb-home-section { margin: 20px 2px 11px; }
+      .cwb-board.cwb-wb-shell[data-cw-space="loose"] .cwb-wb-home-section { margin: 34px 2px 17px; }
+      .cwb-board.cwb-wb-shell[data-cw-space="tight"] .cwb-wb-home-grid.is-rest { gap: 12px; }
+      .cwb-board.cwb-wb-shell[data-cw-space="loose"] .cwb-wb-home-grid.is-rest { gap: 20px; }
+      .cwb-board.cwb-wb-shell[data-cw-space="tight"] .cwb-wb-branch:not(.is-feature) { padding: 16px 17px 14px; min-height: 172px; gap: 8px; }
+      .cwb-board.cwb-wb-shell[data-cw-space="loose"] .cwb-wb-branch:not(.is-feature) { padding: 24px 24px 20px; min-height: 208px; gap: 12px; }
+      .cwb-board.cwb-wb-shell[data-cw-space="tight"] .cwb-wb-home-foot { margin-top: 18px; }
+      .cwb-board.cwb-wb-shell[data-cw-space="loose"] .cwb-wb-home-foot { margin-top: 28px; padding: 13px 16px; }
+      .cwb-board.cwb-wb-shell[data-cw-space="tight"] .cwb-wb-pane .cwb-board-inner { padding: 22px 24px 52px; }
+      .cwb-board.cwb-wb-shell[data-cw-space="loose"] .cwb-wb-pane .cwb-board-inner { padding: 40px 44px 80px; }
+      .cwb-board.cwb-wb-shell[data-cw-space="tight"] .cwb-wb-pane .cwb-card { padding: 15px 17px; }
+      .cwb-board.cwb-wb-shell[data-cw-space="loose"] .cwb-wb-pane .cwb-card { padding: 25px 27px; }
+
+      /* 看板娘位置：宽屏双栏时支持左右切换 */
+      @media (min-width: 981px) {
+        .cwb-board.cwb-wb-shell[data-cw-mascotpos="left"] .cwb-wb-home-head {
+          grid-template-columns: auto minmax(0, 1fr);
+          grid-template-areas: "mascot copy" "mascot side";
+        }
+        .cwb-board.cwb-wb-shell[data-cw-mascotpos="left"] .cwb-wb-mascot { justify-self: start; }
+      }
+      @container (min-width: 981px) {
+        .cwb-board.cwb-wb-shell[data-cw-mascotpos="left"] .cwb-wb-home-head {
+          grid-template-columns: auto minmax(0, 1fr);
+          grid-template-areas: "mascot copy" "mascot side";
+        }
+        .cwb-board.cwb-wb-shell[data-cw-mascotpos="left"] .cwb-wb-mascot { justify-self: start; }
+      }
+
+      /* ── 1) 灯光亮度 / 动态模式 / 开关 ── */
+      .cwb-board.cwb-wb-shell {
+        --cw-light-k: 1;
+        --cw-light-opacity: .86;
+        --cw-light-simple-opacity: .34;
+        --cw-light-brightness: 1.06;
+        --cw-light-blur: 10px;
+        --cw-light-blur2: 22px;
+        --cw-light-inset: 44px;
+        --cw-light-inset2: 52px;
+        --cw-light-hover: 11px;
+      }
+      /* 背景装饰与边缘灯光解耦：关闭装饰时仍可单独保留边缘灯光 */
+      .cwb-board.cwb-wb-shell[data-cw-decor="off"][data-cw-light="on"]::before,
+      .cwb-board.cwb-wb-shell[data-cw-decor="off"][data-cw-light="on"]::after { display: block; }
+      .cwb-board.cwb-wb-shell::before {
+        display: block;
+        opacity: var(--cw-light-opacity, .86);
+        filter: brightness(var(--cw-light-brightness, 1.06));
+        box-shadow: 0 0 var(--cw-light-blur, 10px) var(--cw-edge-a), 0 2px var(--cw-light-blur2, 22px) var(--cw-edge-soft-a);
+      }
+      .cwb-board.cwb-wb-shell::after {
+        display: block;
+        opacity: var(--cw-light-opacity, .86);
+        box-shadow:
+          inset 0 0 var(--cw-light-inset, 44px) -30px var(--cw-edge-a),
+          inset 0 0 var(--cw-light-inset2, 52px) -34px var(--cw-edge-b),
+          inset 0 -1px 0 var(--cw-edge-line);
+      }
+      .cwb-board.cwb-wb-shell[data-cw-detail="simple"]::before { opacity: var(--cw-light-opacity, .86); }
+      .cwb-board.cwb-wb-shell[data-cw-detail="simple"]::after { opacity: var(--cw-light-simple-opacity, .34); }
+      /* 灯光动态 */
+      .cwb-board.cwb-wb-shell[data-cw-lightmode="flow"]::before { animation: cwbEdgeFlow 11s ease-in-out infinite; }
+      .cwb-board.cwb-wb-shell[data-cw-lightmode="flow"]::after { animation: cwbEdgeBreathe 7.5s ease-in-out infinite; }
+      .cwb-board.cwb-wb-shell[data-cw-lightmode="breathe"]::before {
+        animation: cwbEdgeBreathe 6.2s ease-in-out infinite;
+      }
+      .cwb-board.cwb-wb-shell[data-cw-lightmode="breathe"]::after { animation: cwbEdgeBreathe 6.2s ease-in-out infinite; }
+      .cwb-board.cwb-wb-shell[data-cw-lightmode="steady"]::before,
+      .cwb-board.cwb-wb-shell[data-cw-lightmode="steady"]::after { animation: none !important; }
+      .cwb-board.cwb-wb-shell[data-cw-detail="simple"][data-cw-lightmode]::before,
+      .cwb-board.cwb-wb-shell[data-cw-detail="simple"][data-cw-lightmode]::after { animation: none !important; }
+      /* 边缘灯光总开关 */
+      .cwb-board.cwb-wb-shell[data-cw-light="off"]::before,
+      .cwb-board.cwb-wb-shell[data-cw-light="off"]::after { display: none !important; }
+      .cwb-board.cwb-wb-shell[data-cw-light="off"] .cwb-wb-branch:hover,
+      .cwb-board.cwb-wb-shell[data-cw-light="off"] .cwb-wb-branch:focus-visible,
+      .cwb-board.cwb-wb-shell[data-cw-light="off"] .cwb-wb-pane .cwb-card:hover,
+      .cwb-board.cwb-wb-shell[data-cw-light="off"] .cwb-wb-resume:hover,
+      .cwb-board.cwb-wb-shell[data-cw-light="off"] .cwb-wb-resume:focus-visible { filter: none !important; }
+      /* 卡片悬浮光独立开关 + 亮度联动 */
+      .cwb-board.cwb-wb-shell .cwb-wb-branch:hover,
+      .cwb-board.cwb-wb-shell .cwb-wb-branch:focus-visible { filter: drop-shadow(0 0 var(--cw-light-hover, 11px) var(--cw-edge-soft-a)); }
+      .cwb-board.cwb-wb-shell .cwb-wb-pane .cwb-card:hover { filter: drop-shadow(0 0 var(--cw-light-hover, 11px) var(--cw-edge-soft-a)); }
+      .cwb-board.cwb-wb-shell .cwb-wb-resume:hover,
+      .cwb-board.cwb-wb-shell .cwb-wb-resume:focus-visible { filter: drop-shadow(0 0 var(--cw-light-hover, 10px) var(--cw-edge-soft-a)); }
+      .cwb-board.cwb-wb-shell[data-cw-cardglow="off"] .cwb-wb-branch:hover,
+      .cwb-board.cwb-wb-shell[data-cw-cardglow="off"] .cwb-wb-branch:focus-visible,
+      .cwb-board.cwb-wb-shell[data-cw-cardglow="off"] .cwb-wb-pane .cwb-card:hover,
+      .cwb-board.cwb-wb-shell[data-cw-cardglow="off"] .cwb-wb-resume:hover,
+      .cwb-board.cwb-wb-shell[data-cw-cardglow="off"] .cwb-wb-resume:focus-visible { filter: none !important; }
+
+      /* ── 2) 设置中心：分类侧栏 + 分类内容 ── */
+      .cwb-wb-settings { width: min(860px, 100%); }
+      .cwb-wb-settings-main { flex: 1 1 auto; min-height: 0; display: flex; }
+      .cwb-wb-settings-nav {
+        flex: none; width: 176px; padding: 14px 10px 12px;
+        border-right: 1px solid var(--cw-line); background: var(--cw-surface-soft);
+        display: flex; flex-direction: column; gap: 4px; overflow-y: auto;
+      }
+      .cwb-wb-settings-tab {
+        display: flex; align-items: center; gap: 9px; width: 100%; padding: 8px 9px;
+        border: 1px solid transparent; border-radius: 10px; background: transparent;
+        color: var(--cw-muted); font: inherit; text-align: left; cursor: pointer;
+        transition: background .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+      }
+      .cwb-wb-settings-tab:hover { background: var(--cw-surface); color: var(--cw-ink); }
+      .cwb-wb-settings-tab.is-on {
+        background: var(--cw-surface); border-color: var(--cw-clay-line); color: var(--cw-ink);
+        box-shadow: var(--cw-shadow-sm);
+      }
+      .cwb-wb-settings-tab-icon {
+        flex: none; width: 25px; height: 25px; border-radius: 8px;
+        display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 750; line-height: 1;
+        background: var(--cw-clay-soft); color: var(--cw-clay-deep);
+      }
+      .cwb-wb-settings-tab.is-on .cwb-wb-settings-tab-icon { background: var(--cw-clay); color: #FFF; }
+      .cwb-wb-settings-tab-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+      .cwb-wb-settings-tab-copy b { font-size: 11.5px; font-weight: 650; line-height: 1.35; }
+      .cwb-wb-settings-tab-copy small {
+        font-size: 9px; line-height: 1.35; color: var(--cw-muted);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .cwb-wb-settings-tab:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 1px; }
+      .cwb-wb-settings-body { padding: 14px 20px 16px; gap: 12px; }
+      .cwb-wb-settings-group { padding: 12px 14px 10px; }
+      .cwb-wb-settings-note {
+        margin: 0; padding: 9px 12px; border: 1px dashed var(--cw-line); border-radius: 10px;
+        background: var(--cw-surface-soft); color: var(--cw-muted); font-size: 10px; line-height: 1.6;
+      }
+
+      /* 设置项：标签 + 说明 + 分段/滑块 */
+      .cwb-wb-setrow { align-items: center; gap: 14px; padding: 7px 0; }
+      .cwb-wb-setlabel-wrap { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+      .cwb-wb-setlabel { font-size: 11.5px; font-weight: 600; color: var(--cw-ink-2); white-space: nowrap; }
+      .cwb-wb-sethint { font-size: 9.5px; line-height: 1.45; color: var(--cw-muted); }
+      .cwb-wb-setseg { flex: none; }
+      .cwb-wb-setseg button { padding: 5px 11px; }
+      .cwb-wb-setrow.is-disabled,
+      .cwb-wb-settoggle.is-disabled,
+      .cwb-wb-lightbox.is-disabled { opacity: .5; }
+      .cwb-wb-setseg button:disabled,
+      .cwb-wb-settoggle:disabled { cursor: not-allowed; }
+
+      /* 灯光亮度滑块 */
+      .cwb-wb-lightbox {
+        display: flex; flex-direction: column; gap: 8px; margin: 6px 0 4px; padding: 11px 12px 10px;
+        border: 1px solid var(--cw-line); border-radius: 12px; background: var(--cw-surface);
+        transition: opacity .15s ease, border-color .15s ease;
+      }
+      .cwb-wb-lightbox-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+      .cwb-wb-lightbox-head .cwb-wb-setlabel { font-size: 12px; color: var(--cw-ink); }
+      .cwb-wb-lightval { flex: none; font-size: 11px; font-weight: 700; color: var(--cw-clay-deep); white-space: nowrap; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-lightval { color: #0B7F63; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-lightval { color: #2F5FE8; }
+      .cwb-wb-range {
+        -webkit-appearance: none; appearance: none; width: 100%; height: 4px; margin: 4px 0 2px;
+        border-radius: 999px; outline: none; cursor: pointer;
+        background: linear-gradient(90deg, var(--cw-edge-a, var(--cw-clay)) 0 var(--cw-range-pct, 80%), var(--cw-line) var(--cw-range-pct, 80%) 100%);
+      }
+      .cwb-wb-range::-webkit-slider-thumb {
+        -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
+        background: var(--cw-surface); border: 2px solid var(--cw-edge-a, var(--cw-clay));
+        box-shadow: 0 0 0 3px var(--cw-edge-soft-a, var(--cw-clay-soft)), 0 2px 6px rgba(0,0,0,.16);
+        cursor: pointer;
+      }
+      .cwb-wb-range::-moz-range-thumb {
+        width: 14px; height: 14px; border-radius: 50%;
+        background: var(--cw-surface); border: 2px solid var(--cw-edge-a, var(--cw-clay));
+        box-shadow: 0 0 0 3px var(--cw-edge-soft-a, var(--cw-clay-soft)), 0 2px 6px rgba(0,0,0,.16);
+        cursor: pointer;
+      }
+      .cwb-wb-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--cw-edge-soft-a), 0 0 0 5px var(--cw-edge-a); }
+      .cwb-wb-range:disabled { cursor: not-allowed; }
+      .cwb-wb-light-scale { display: flex; justify-content: space-between; padding: 0 1px; font-size: 9px; color: var(--cw-muted); }
+      .cwb-wb-light-preview {
+        position: relative; height: 32px; margin-top: 2px; overflow: hidden;
+        border: 1px solid var(--cw-line); border-radius: 9px; background: var(--cw-surface-soft);
+      }
+      .cwb-wb-light-preview::before {
+        content: ""; position: absolute; left: 12%; right: 12%; top: 0; height: 2px; border-radius: 0 0 4px 4px;
+        background: linear-gradient(90deg, transparent, var(--cw-edge-a) 20%, var(--cw-edge-b) 50%, var(--cw-edge-a) 80%, transparent);
+        opacity: var(--cw-preview-opacity, .8); box-shadow: 0 0 12px var(--cw-edge-a);
+      }
+      .cwb-wb-light-preview span {
+        position: absolute; inset: 5px 8px 4px; border-radius: 7px; border: 1px solid var(--cw-edge-line, var(--cw-line));
+        background:
+          radial-gradient(120px 52px at 0% 100%, var(--cw-edge-soft-a), transparent 70%),
+          radial-gradient(130px 56px at 100% 0%, var(--cw-edge-soft-b), transparent 70%);
+        opacity: var(--cw-preview-opacity, .8); box-shadow: inset 0 0 18px -10px var(--cw-edge-a);
+      }
+
+      /* 三风格设置中心外观：分类导航 / 灯光卡片 / 提示条 */
+      .cwb-board[data-cw-style="claude"] .cwb-wb-settings-tab.is-on { border-color: #DCC2A4; background: #FFFDF8; }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-settings-tab.is-on .cwb-wb-settings-tab-icon { background: #C05A36; color: #FFF; }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-settings-note { background: #FFF6EA; border-color: #E6D3BC; color: #7D5A42; }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-lightbox { background: #FFF9F0; border-color: #E6D3BC; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-settings-nav { background: #FAFAFA; border-right-color: #111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-settings-tab { border-radius: 6px; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-settings-tab.is-on { border: 1.5px solid #111; background: #FFF; box-shadow: 2px 2px 0 #111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-settings-tab.is-on .cwb-wb-settings-tab-icon { background: #111; color: #FFF; box-shadow: 1px 1px 0 #10A37F; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-settings-note { background: #FAFAFA; border: 1px solid #111; border-radius: 4px; color: #444; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-lightbox { background: #FAFAFA; border: 1px solid #111; border-radius: 6px; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-settings-nav { background: rgba(255,255,255,.58); border-right-color: rgba(77,107,254,.25); }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-settings-tab { border-radius: 6px 12px 6px 12px; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-settings-tab.is-on {
+        border-color: rgba(88,197,255,.55); color: #10265C;
+        background: linear-gradient(120deg, rgba(77,107,254,.15), rgba(43,167,232,.08));
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-settings-tab.is-on .cwb-wb-settings-tab-icon {
+        background: linear-gradient(135deg, #4D6BFE, #2BA7E8); color: #FFF; box-shadow: 0 0 10px rgba(56,189,248,.4);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-settings-note {
+        background: rgba(77,107,254,.07); border-color: rgba(77,107,254,.28); color: #3D5385; border-radius: 4px 10px 4px 10px;
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-lightbox {
+        background: linear-gradient(135deg, rgba(77,107,254,.08), rgba(88,197,255,.05));
+        border-color: rgba(77,107,254,.28); border-radius: 4px 12px 4px 12px;
+      }
+
+      /* ── 3) 响应式 ── */
+      @media (max-width: 980px) {
+        .cwb-board.cwb-wb-shell[data-cw-space="tight"] .cwb-wb-home .cwb-wb-home-inner { padding: 24px 22px 58px; }
+        .cwb-board.cwb-wb-shell[data-cw-space="loose"] .cwb-wb-home .cwb-wb-home-inner { padding: 32px 32px 74px; }
+        .cwb-board.cwb-wb-shell[data-cw-space="tight"] .cwb-wb-branch.is-feature { padding: 20px 20px 18px; }
+        .cwb-board.cwb-wb-shell[data-cw-space="loose"] .cwb-wb-branch.is-feature { padding: 27px 26px 25px; }
+        .cwb-board.cwb-wb-shell[data-cw-space="tight"] .cwb-wb-branch:not(.is-feature) { padding: 15px 16px 13px; }
+        .cwb-board.cwb-wb-shell[data-cw-space="loose"] .cwb-wb-branch:not(.is-feature) { padding: 22px 22px 18px; }
+        .cwb-board.cwb-wb-shell[data-cw-space="tight"] .cwb-wb-pane .cwb-board-inner { padding: 20px 18px 48px; }
+        .cwb-board.cwb-wb-shell[data-cw-space="loose"] .cwb-wb-pane .cwb-board-inner { padding: 30px 28px 64px; }
+      }
+      @container (max-width: 980px) {
+        .cwb-board.cwb-wb-shell[data-cw-space="tight"] .cwb-wb-home .cwb-wb-home-inner { padding: 24px 22px 58px; }
+        .cwb-board.cwb-wb-shell[data-cw-space="loose"] .cwb-wb-home .cwb-wb-home-inner { padding: 32px 32px 74px; }
+        .cwb-board.cwb-wb-shell[data-cw-space="tight"] .cwb-wb-branch.is-feature { padding: 20px 20px 18px; }
+        .cwb-board.cwb-wb-shell[data-cw-space="loose"] .cwb-wb-branch.is-feature { padding: 27px 26px 25px; }
+        .cwb-board.cwb-wb-shell[data-cw-space="tight"] .cwb-wb-branch:not(.is-feature) { padding: 15px 16px 13px; }
+        .cwb-board.cwb-wb-shell[data-cw-space="loose"] .cwb-wb-branch:not(.is-feature) { padding: 22px 22px 18px; }
+        .cwb-board.cwb-wb-shell[data-cw-space="tight"] .cwb-wb-pane .cwb-board-inner { padding: 20px 18px 48px; }
+        .cwb-board.cwb-wb-shell[data-cw-space="loose"] .cwb-wb-pane .cwb-board-inner { padding: 30px 28px 64px; }
+      }
+      @media (max-width: 700px) {
+        .cwb-wb-settings { width: min(720px, 100%); }
+        .cwb-wb-settings-main { flex-direction: column; }
+        .cwb-wb-settings-nav {
+          width: 100%; flex-direction: row; align-items: stretch; gap: 6px;
+          padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--cw-line);
+          overflow-x: auto; overflow-y: hidden;
+        }
+        .cwb-wb-settings-tab {
+          flex: 0 0 auto; width: auto; padding: 5px 9px; gap: 6px; border-radius: 999px; white-space: nowrap;
+        }
+        .cwb-wb-settings-tab-copy small { display: none; }
+        .cwb-wb-settings-tab-icon { width: 20px; height: 20px; border-radius: 6px; font-size: 10px; }
+        .cwb-wb-settings-tab.is-on { box-shadow: none; }
+        .cwb-wb-settings-body { padding: 12px 14px 14px; gap: 11px; }
+        .cwb-wb-settings-group { padding: 11px 12px 9px; }
+      }
+      @container (max-width: 700px) {
+        .cwb-wb-settings { width: min(720px, 100%); }
+        .cwb-wb-settings-main { flex-direction: column; }
+        .cwb-wb-settings-nav {
+          width: 100%; flex-direction: row; align-items: stretch; gap: 6px;
+          padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--cw-line);
+          overflow-x: auto; overflow-y: hidden;
+        }
+        .cwb-wb-settings-tab {
+          flex: 0 0 auto; width: auto; padding: 5px 9px; gap: 6px; border-radius: 999px; white-space: nowrap;
+        }
+        .cwb-wb-settings-tab-copy small { display: none; }
+        .cwb-wb-settings-tab-icon { width: 20px; height: 20px; border-radius: 6px; font-size: 10px; }
+        .cwb-wb-settings-tab.is-on { box-shadow: none; }
+        .cwb-wb-settings-body { padding: 12px 14px 14px; gap: 11px; }
+        .cwb-wb-settings-group { padding: 11px 12px 9px; }
+      }
+      @media (max-width: 640px) {
+        .cwb-wb-setrow { flex-wrap: wrap; gap: 6px 10px; }
+        .cwb-wb-setrow .cwb-wb-setlabel-wrap { flex: 1 1 170px; }
+        .cwb-wb-setseg { flex: 0 0 auto; }
+        .cwb-wb-lightbox { padding: 10px; }
+        .cwb-wb-settings-tab-copy b { font-size: 11px; }
+        .cwb-board.cwb-wb-shell[data-cw-space] .cwb-wb-home .cwb-wb-home-inner { padding: 20px 15px 54px; }
+        .cwb-board.cwb-wb-shell[data-cw-space] .cwb-wb-home-head { gap: 12px; margin-bottom: 18px; }
+        .cwb-board.cwb-wb-shell[data-cw-space] .cwb-wb-branch.is-feature { padding: 19px 17px 18px; min-height: 0; gap: 14px; }
+        .cwb-board.cwb-wb-shell[data-cw-space] .cwb-wb-branch:not(.is-feature) { padding: 16px 16px 14px; min-height: 0; }
+        .cwb-board.cwb-wb-shell[data-cw-space] .cwb-wb-home-grid.is-rest { gap: 12px; }
+        .cwb-board.cwb-wb-shell[data-cw-space] .cwb-wb-home-section { margin: 22px 2px 11px; }
+        .cwb-board.cwb-wb-shell[data-cw-space] .cwb-wb-home-foot { margin-top: 18px; padding: 10px 11px; }
+        .cwb-board.cwb-wb-shell[data-cw-space] .cwb-wb-pane .cwb-board-inner { padding: 18px 14px 46px; }
+        .cwb-board.cwb-wb-shell[data-cw-space] .cwb-wb-pane .cwb-card { padding: 16px 15px; }
+      }
+      @container (max-width: 640px) {
+        .cwb-wb-setrow { flex-wrap: wrap; gap: 6px 10px; }
+        .cwb-wb-setrow .cwb-wb-setlabel-wrap { flex: 1 1 170px; }
+        .cwb-wb-setseg { flex: 0 0 auto; }
+        .cwb-wb-lightbox { padding: 10px; }
+        .cwb-wb-settings-tab-copy b { font-size: 11px; }
+        .cwb-board.cwb-wb-shell[data-cw-space] .cwb-wb-home .cwb-wb-home-inner { padding: 20px 15px 54px; }
+        .cwb-board.cwb-wb-shell[data-cw-space] .cwb-wb-home-head { gap: 12px; margin-bottom: 18px; }
+        .cwb-board.cwb-wb-shell[data-cw-space] .cwb-wb-branch.is-feature { padding: 19px 17px 18px; min-height: 0; gap: 14px; }
+        .cwb-board.cwb-wb-shell[data-cw-space] .cwb-wb-branch:not(.is-feature) { padding: 16px 16px 14px; min-height: 0; }
+        .cwb-board.cwb-wb-shell[data-cw-space] .cwb-wb-home-grid.is-rest { gap: 12px; }
+        .cwb-board.cwb-wb-shell[data-cw-space] .cwb-wb-home-section { margin: 22px 2px 11px; }
+        .cwb-board.cwb-wb-shell[data-cw-space] .cwb-wb-home-foot { margin-top: 18px; padding: 10px 11px; }
+        .cwb-board.cwb-wb-shell[data-cw-space] .cwb-wb-pane .cwb-board-inner { padding: 18px 14px 46px; }
+        .cwb-board.cwb-wb-shell[data-cw-space] .cwb-wb-pane .cwb-card { padding: 16px 15px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cwb-wb-settings-tab { transition: none; }
+        .cwb-wb-lightbox { transition: none; }
+      }
+
+      /* ═══════════════════════════════════════════════════════════════════════
+      v0.49.0 边缘呼吸灯 + 动态看板娘 + 三风格 AI 专属元素 */
+      /* ── 1) 灯光：改为全边缘呼吸，四边框灯 + 内缘氛围同步明暗 ── */
+      .cwb-board.cwb-wb-shell::before {
+        content: "";
+        position: absolute; inset: 0; height: auto;
+        z-index: 43; pointer-events: none; border-radius: inherit;
+        background:
+          linear-gradient(90deg, transparent 0%, var(--cw-edge-b) 18%, var(--cw-edge-a) 50%, var(--cw-edge-b) 82%, transparent 100%) top / 100% 2px no-repeat,
+          linear-gradient(90deg, transparent 0%, var(--cw-edge-b) 18%, var(--cw-edge-a) 50%, var(--cw-edge-b) 82%, transparent 100%) bottom / 100% 2px no-repeat,
+          linear-gradient(180deg, transparent 0%, var(--cw-edge-b) 12%, var(--cw-edge-a) 50%, var(--cw-edge-b) 88%, transparent 100%) left / 2px 100% no-repeat,
+          linear-gradient(180deg, transparent 0%, var(--cw-edge-b) 12%, var(--cw-edge-a) 50%, var(--cw-edge-b) 88%, transparent 100%) right / 2px 100% no-repeat;
+        background-position: 50% 0, 50% 100%, 0 50%, 100% 50%;
+        box-shadow: none;
+        opacity: var(--cw-light-opacity, .86);
+        filter: drop-shadow(0 0 var(--cw-light-blur, 10px) var(--cw-edge-a)) drop-shadow(0 0 var(--cw-light-blur2, 22px) var(--cw-edge-soft-a));
+        animation: cwbEdgeBreath 4.4s ease-in-out infinite;
+      }
+      .cwb-board.cwb-wb-shell::after {
+        content: "";
+        position: absolute; inset: 0;
+        z-index: 40; pointer-events: none; border-radius: inherit;
+        background:
+          radial-gradient(520px 300px at -2% 102%, var(--cw-edge-soft-a), transparent 66%),
+          radial-gradient(520px 300px at 102% -2%, var(--cw-edge-soft-b), transparent 66%),
+          linear-gradient(90deg, var(--cw-edge-soft-a), transparent 14%, transparent 86%, var(--cw-edge-soft-b)),
+          linear-gradient(180deg, var(--cw-edge-soft-a), transparent 14%, transparent 86%, var(--cw-edge-soft-b));
+        box-shadow:
+          inset 0 0 64px -20px var(--cw-edge-a),
+          inset 0 0 0 1px var(--cw-edge-line);
+        opacity: var(--cw-light-opacity, .86);
+        animation: cwbEdgeAura 5.6s ease-in-out infinite;
+      }
+      @keyframes cwbEdgeBreath {
+        0%, 100% {
+          opacity: var(--cw-edge-lo, .36);
+          filter: drop-shadow(0 0 3px var(--cw-edge-soft-a)) drop-shadow(0 0 8px transparent);
+        }
+        50% {
+          opacity: var(--cw-light-opacity, .86);
+          filter: drop-shadow(0 0 var(--cw-light-blur, 10px) var(--cw-edge-a)) drop-shadow(0 0 var(--cw-light-blur2, 22px) var(--cw-edge-soft-a));
+        }
+      }
+      @keyframes cwbEdgeAura {
+        0%, 100% { opacity: var(--cw-edge-lo, .36); }
+        50% { opacity: var(--cw-light-opacity, .86); }
+      }
+      @keyframes cwbEdgeRingFlow {
+        0%, 100% {
+          opacity: var(--cw-edge-lo, .36);
+          background-position: 0% 0, 100% 0, 0 0, 0 0;
+        }
+        50% {
+          opacity: var(--cw-light-opacity, .86);
+          background-position: 100% 0, 0% 0, 0 0, 0 0;
+        }
+      }
+      .cwb-board.cwb-wb-shell[data-cw-lightmode="breathe"]::before { animation: cwbEdgeBreath 4.4s ease-in-out infinite; background-position: 50% 0, 50% 100%, 0 50%, 100% 50%; }
+      .cwb-board.cwb-wb-shell[data-cw-lightmode="breathe"]::after { animation: cwbEdgeAura 5.6s ease-in-out infinite; }
+      .cwb-board.cwb-wb-shell[data-cw-lightmode="flow"]::before {
+        background-size: 220% 100%, 220% 100%, 100% 100%, 100% 100%;
+        animation: cwbEdgeRingFlow 7.2s ease-in-out infinite;
+      }
+      .cwb-board.cwb-wb-shell[data-cw-lightmode="flow"]::after { animation: cwbEdgeAura 5.6s ease-in-out infinite; }
+      .cwb-board.cwb-wb-shell[data-cw-lightmode="steady"]::before,
+      .cwb-board.cwb-wb-shell[data-cw-lightmode="steady"]::after {
+        animation: none !important;
+        opacity: var(--cw-light-opacity, .86);
+      }
+      .cwb-board.cwb-wb-shell[data-cw-detail="simple"]::before {
+        inset: 0; height: auto; animation: none !important;
+        opacity: var(--cw-light-simple-opacity, .34);
+        box-shadow: none;
+        filter: none;
+        background-size: 100% 1px, 100% 1px, 1px 100%, 1px 100%;
+      }
+      .cwb-board.cwb-wb-shell[data-cw-detail="simple"]::after {
+        animation: none !important;
+        opacity: var(--cw-light-simple-opacity, .34);
+      }
+      .cwb-board.cwb-wb-shell[data-cw-detail="simple"][data-cw-lightmode]::before,
+      .cwb-board.cwb-wb-shell[data-cw-detail="simple"][data-cw-lightmode]::after { animation: none !important; }
+      .cwb-board.cwb-wb-shell[data-cw-light="off"]::before,
+      .cwb-board.cwb-wb-shell[data-cw-light="off"]::after { display: none !important; }
+
+      /* ── 2) 看板娘动态：悬浮、轻摆、地面投影与台词气泡呼吸 ── */
+      .cwb-board.cwb-wb-shell { --cw-mascot-shadow: rgba(46, 28, 14, .24); }
+      .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] { --cw-mascot-shadow: rgba(17, 17, 17, .22); }
+      .cwb-board.cwb-wb-shell[data-cw-style="dsh"] { --cw-mascot-shadow: rgba(0, 8, 30, .55); }
+      .cwb-board.cwb-wb-shell .cwb-wb-mascot-stage { position: relative; }
+      .cwb-board.cwb-wb-shell .cwb-wb-mascot-stage::before {
+        content: "";
+        position: absolute; left: 50%; bottom: 4px; width: 94px; height: 14px; margin-left: -47px;
+        z-index: 1; border-radius: 50%; pointer-events: none;
+        background: radial-gradient(ellipse at center, var(--cw-mascot-shadow), transparent 68%);
+        filter: blur(1px);
+        animation: cwbMascotShadow 4.8s ease-in-out infinite;
+      }
+      .cwb-board.cwb-wb-shell .cwb-wb-mascot-art {
+        transform-origin: 50% 92%;
+        animation: cwbMascotFloat 4.8s ease-in-out infinite;
+        will-change: translate, rotate, scale;
+      }
+      .cwb-board.cwb-wb-shell .cwb-wb-mascot-bubble {
+        transform-origin: left bottom;
+        animation: cwbMascotBubble 5.6s ease-in-out infinite;
+      }
+      .cwb-board.cwb-wb-shell .cwb-wb-mascot-stage::after {
+        content: "";
+        position: absolute; right: 4px; top: 6px; width: 26px; height: 26px; z-index: 1;
+        border-radius: 50%; pointer-events: none;
+        background: radial-gradient(circle, var(--cw-edge-soft-b), transparent 70%);
+        animation: cwbMascotHalo 5.2s ease-in-out infinite;
+      }
+      .cwb-board.cwb-wb-shell[data-cw-style="claude"] .cwb-wb-mascot-glyph {
+        animation: cwbClaudeRing 28s linear infinite, cwbMascotAura 5.2s ease-in-out infinite;
+      }
+      .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-mascot-glyph {
+        animation: cwbMascotAura 4.2s steps(4, end) infinite;
+      }
+      .cwb-board.cwb-wb-shell[data-cw-style="dsh"] .cwb-wb-mascot-glyph {
+        animation: cwb-holo-spin 16s linear infinite, cwbMascotAura 5.2s ease-in-out infinite;
+      }
+      .cwb-board.cwb-wb-shell .cwb-chatfloat-mark,
+      .cwb-board.cwb-wb-shell .cwb-chatfab-mark {
+        transform-origin: center;
+        animation: cwbAvatarBreath 4.6s ease-in-out infinite;
+      }
+      @keyframes cwbMascotFloat {
+        0%, 100% { translate: 0 0; rotate: -0.6deg; scale: 1; }
+        25% { translate: 1.5px -4px; rotate: 0.7deg; scale: 1.008; }
+        50% { translate: 0 -6px; rotate: 1deg; scale: 1.012; }
+        75% { translate: -1.5px -3px; rotate: -0.5deg; scale: 1.005; }
+      }
+      @keyframes cwbMascotBubble {
+        0%, 100% { transform: translateY(0) rotate(-1deg); }
+        50% { transform: translateY(-3px) rotate(1.2deg); }
+      }
+      @keyframes cwbMascotShadow {
+        0%, 100% { opacity: .78; transform: scaleX(1); }
+        50% { opacity: .42; transform: scaleX(.84); }
+      }
+      @keyframes cwbMascotHalo {
+        0%, 100% { opacity: .35; transform: scale(.88); }
+        50% { opacity: .9; transform: scale(1.12); }
+      }
+      @keyframes cwbMascotAura {
+        0%, 100% { filter: brightness(.96); }
+        50% { filter: brightness(1.14); }
+      }
+      @keyframes cwbClaudeRing { to { transform: rotate(360deg); } }
+      @keyframes cwbAvatarBreath {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-1px) scale(1.035); }
+      }
+
+      /* 设置中心灯光预览：四边呼吸灯框 */
+      .cwb-board.cwb-wb-shell .cwb-wb-light-preview { height: 38px; }
+      .cwb-board.cwb-wb-shell .cwb-wb-light-preview::before {
+        content: ""; position: absolute; inset: 0; left: 0; right: 0; top: 0; height: auto;
+        border-radius: 8px; box-shadow: none;
+        background:
+          linear-gradient(90deg, transparent 0%, var(--cw-edge-a) 30%, var(--cw-edge-b) 50%, var(--cw-edge-a) 70%, transparent 100%) top / 100% 2px no-repeat,
+          linear-gradient(90deg, transparent 0%, var(--cw-edge-a) 30%, var(--cw-edge-b) 50%, var(--cw-edge-a) 70%, transparent 100%) bottom / 100% 2px no-repeat,
+          linear-gradient(180deg, transparent 0%, var(--cw-edge-a) 30%, var(--cw-edge-b) 50%, var(--cw-edge-a) 70%, transparent 100%) left / 2px 100% no-repeat,
+          linear-gradient(180deg, transparent 0%, var(--cw-edge-a) 30%, var(--cw-edge-b) 50%, var(--cw-edge-a) 70%, transparent 100%) right / 2px 100% no-repeat;
+        background-position: 50% 0, 50% 100%, 0 50%, 100% 50%;
+        opacity: var(--cw-preview-opacity, .8);
+        filter: drop-shadow(0 0 6px var(--cw-edge-a));
+        animation: cwbPreviewBreath 4.4s ease-in-out infinite;
+      }
+      .cwb-board.cwb-wb-shell .cwb-wb-light-preview span {
+        inset: 4px; border-radius: 6px;
+        box-shadow: inset 0 0 20px -8px var(--cw-edge-a);
+      }
+      @keyframes cwbPreviewBreath {
+        0%, 100% { filter: drop-shadow(0 0 2px var(--cw-edge-soft-a)); }
+        50% { filter: drop-shadow(0 0 9px var(--cw-edge-a)) drop-shadow(0 0 15px var(--cw-edge-soft-b)); }
+      }
+
+      /* 减少动效与关闭界面动效 */
+      .cwb-board.cwb-wb-shell[data-cw-motion="off"] .cwb-wb-mascot-stage::before,
+      .cwb-board.cwb-wb-shell[data-cw-motion="off"] .cwb-wb-mascot-stage::after,
+      .cwb-board.cwb-wb-shell[data-cw-motion="off"] .cwb-wb-mascot-art,
+      .cwb-board.cwb-wb-shell[data-cw-motion="off"] .cwb-wb-mascot-bubble,
+      .cwb-board.cwb-wb-shell[data-cw-motion="off"] .cwb-wb-mascot-glyph,
+
+
+      .cwb-board.cwb-wb-shell[data-cw-motion="off"] .cwb-wb-light-preview::before,
+
+
+      .cwb-board[data-cw-motion="off"] .cwb-chatfloat-mark,
+      .cwb-board[data-cw-motion="off"] .cwb-chatfab-mark { animation: none !important; }
+      @media (prefers-reduced-motion: reduce) {
+        .cwb-board.cwb-wb-shell::before,
+        .cwb-board.cwb-wb-shell::after,
+        .cwb-board.cwb-wb-shell .cwb-wb-mascot-stage::before,
+        .cwb-board.cwb-wb-shell .cwb-wb-mascot-stage::after,
+        .cwb-board.cwb-wb-shell .cwb-wb-mascot-art,
+        .cwb-board.cwb-wb-shell .cwb-wb-mascot-bubble,
+        .cwb-board.cwb-wb-shell .cwb-wb-light-preview::before,
+        .cwb-board.cwb-wb-shell .cwb-wb-mascot-glyph,
+
+
+
+
+        .cwb-board.cwb-wb-shell .cwb-chatfloat-mark,
+        .cwb-board.cwb-wb-shell .cwb-chatfab-mark { animation: none !important; }
+      }
+      /* ═══════════════════════════════════════════════════════════════════════
+      v0.50.0 季节天气氛围 + 资源页六分类 + 回滚后的排版优化 */
+      /* ── 1) 三风格季节 / 天气氛围：低干扰背景层，按月份自动切换 ── */
+      .cwb-board.cwb-wb-shell .cwb-wb-home-head { position: relative; isolation: isolate; }
+      .cwb-board.cwb-wb-shell .cwb-wb-home-head > .cwb-wb-home-copy,
+      .cwb-board.cwb-wb-shell .cwb-wb-home-head > .cwb-wb-home-side,
+      .cwb-board.cwb-wb-shell .cwb-wb-home-head > .cwb-wb-mascot { position: relative; z-index: 1; }
+
+      .cwb-wb-season {
+        --cw-season-ink: #C05A36;
+        --cw-season-sky: #D98A57;
+        --cw-season-cloud: #B88A63;
+        --cw-season-glow: rgba(244, 177, 104, .22);
+        --cw-season-op: .38;
+        position: absolute; inset: -16px 0 auto 0; height: calc(100% + 16px); min-height: 200px;
+        overflow: hidden; pointer-events: none; z-index: 0; border-radius: 18px;
+      }
+      .cwb-board.cwb-wb-shell .cwb-wb-home-head { position: relative; }
+      .cwb-wb-season.season-spring { --cw-season-ink: #D97B9C; --cw-season-sky: #E4A0B6; }
+      .cwb-wb-season.season-summer { --cw-season-ink: #D9A43C; --cw-season-sky: #EDB748; }
+      .cwb-wb-season.season-autumn { --cw-season-ink: #C46531; --cw-season-sky: #D98A54; }
+      .cwb-wb-season.season-winter { --cw-season-ink: #7FA9CE; --cw-season-sky: #93BDDF; }
+      .cwb-wb-season.is-chatgpt { --cw-season-ink: #3E3E3E; --cw-season-sky: #111111; --cw-season-cloud: #8A8A8A; --cw-season-op: .25; }
+      .cwb-wb-season.is-dsh { --cw-season-ink: #63CCFF; --cw-season-sky: #4DBEFF; --cw-season-cloud: #7E95FF; --cw-season-glow: rgba(56, 189, 248, .26); --cw-season-op: .42; }
+
+      .cwb-wb-season::before {
+        content: ""; position: absolute; right: 36px; top: -12px; width: 380px; height: 230px; pointer-events: none;
+        background: radial-gradient(closest-side at 62% 36%, var(--cw-season-glow), transparent 72%);
+      }
+      .cwb-wb-season.is-chatgpt::before {
+        width: 330px; right: 88px; top: -10px; height: 210px;
+        background: radial-gradient(rgba(17, 17, 17, .11) 1px, transparent 1.2px) 0 0 / 15px 15px;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 36%, #000 76%, transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0%, #000 36%, #000 76%, transparent 100%);
+      }
+      .cwb-wb-season.is-dsh::before {
+        background:
+          radial-gradient(closest-side at 60% 34%, rgba(56, 189, 248, .25), transparent 70%),
+          radial-gradient(closest-side at 82% 62%, rgba(126, 116, 255, .17), transparent 70%);
+      }
+
+      .cwb-wb-season-sky {
+        position: absolute; right: 232px; top: -10px; width: 106px; height: 106px;
+        opacity: .14; color: var(--cw-season-sky);
+        animation: cwbSeasonFloat 8.4s ease-in-out infinite;
+        transform-origin: 50% 55%;
+      }
+      .cwb-wb-season-sky .cwb-weather-svg { width: 100%; height: 100%; display: block; }
+      .cwb-wb-season.is-chatgpt .cwb-wb-season-sky { right: 226px; top: -2px; opacity: .09; }
+      .cwb-wb-season.is-dsh .cwb-wb-season-sky { right: 230px; top: -14px; opacity: .17; filter: drop-shadow(0 0 14px rgba(77, 190, 255, .38)); }
+
+      .cwb-wb-season-cloud { position: absolute; color: var(--cw-season-cloud); pointer-events: none; }
+      .cwb-wb-season-cloud .cwb-weather-svg { width: 100%; height: 100%; display: block; }
+      .cwb-wb-season-cloud.is-a { right: 322px; top: 32px; width: 56px; height: 56px; opacity: .13; animation: cwbSeasonCloud 17s ease-in-out infinite; }
+      .cwb-wb-season-cloud.is-b { right: 158px; top: 0; width: 42px; height: 42px; opacity: .10; animation: cwbSeasonCloud 21s ease-in-out -6s infinite reverse; }
+      .cwb-wb-season.is-chatgpt .cwb-wb-season-cloud.is-a { opacity: .13; }
+      .cwb-wb-season.is-chatgpt .cwb-wb-season-cloud.is-b { opacity: .09; }
+      .cwb-wb-season.is-dsh .cwb-wb-season-cloud.is-a { right: 324px; top: 28px; opacity: .16; filter: drop-shadow(0 0 8px rgba(77, 190, 255, .25)); }
+      .cwb-wb-season.is-dsh .cwb-wb-season-cloud.is-b { opacity: .12; }
+
+      .cwb-wb-season-wind {
+        position: absolute; right: 296px; top: 90px; width: 88px; height: 42px;
+        color: var(--cw-season-cloud); opacity: .14;
+        animation: cwbSeasonWind 11s ease-in-out infinite;
+      }
+      .cwb-wb-season-wind .cwb-weather-svg { width: 100%; height: 100%; display: block; }
+
+      .cwb-wb-weather-particle {
+        position: absolute; top: -14%; width: 16px; height: 16px; display: block;
+        opacity: 0; color: var(--cw-season-ink);
+        animation: cwbWeatherFall var(--cw-dur, 11s) linear infinite;
+        animation-delay: var(--cw-delay, 0s);
+        will-change: transform, opacity;
+      }
+      .cwb-wb-weather-particle .cwb-weather-svg { width: 100%; height: 100%; display: block; }
+      .cwb-wb-season.season-summer .cwb-wb-weather-particle { animation-name: cwbWeatherDrift; animation-timing-function: ease-in-out; }
+      .cwb-wb-season.season-spring .cwb-wb-weather-particle { animation-duration: var(--cw-dur, 12s); }
+      .cwb-wb-weather-particle.is-1 { left: 47%; top: 6%; width: 13px; height: 13px; --cw-dur: 10.5s; --cw-delay: -1.4s; --dx: 18px; --cw-op: .42; }
+      .cwb-wb-weather-particle.is-2 { left: 55%; top: -12%; width: 17px; height: 17px; --cw-dur: 12.8s; --cw-delay: -5.6s; --dx: -14px; --cw-op: .38; }
+      .cwb-wb-weather-particle.is-3 { left: 63%; top: -4%; width: 12px; height: 12px; --cw-dur: 9.6s; --cw-delay: -2.8s; --dx: 22px; --cw-op: .44; }
+      .cwb-wb-weather-particle.is-4 { left: 69%; top: 18%; width: 15px; height: 15px; --cw-dur: 13.4s; --cw-delay: -7.2s; --dx: -18px; --cw-op: .34; }
+      .cwb-wb-weather-particle.is-5 { left: 78%; top: 4%; width: 14px; height: 14px; --cw-dur: 11.2s; --cw-delay: -3.4s; --dx: 16px; --cw-op: .40; }
+      .cwb-wb-weather-particle.is-6 { left: 52%; top: 28%; width: 11px; height: 11px; --cw-dur: 14.2s; --cw-delay: -8.6s; --dx: -12px; --cw-op: .32; }
+
+      @keyframes cwbWeatherFall {
+        0% { opacity: 0; transform: translate3d(0, -18px, 0) rotate(0deg); }
+        14% { opacity: var(--cw-op, .38); }
+        58% { transform: translate3d(var(--dx, 16px), 96px, 0) rotate(150deg); opacity: var(--cw-op, .38); }
+        100% { transform: translate3d(calc(var(--dx, 16px) * -0.5), 214px, 0) rotate(320deg); opacity: 0; }
+      }
+      @keyframes cwbWeatherDrift {
+        0% { opacity: 0; transform: translate3d(0, 26px, 0) scale(.8); }
+        28% { opacity: var(--cw-op, .42); }
+        68% { opacity: calc(var(--cw-op, .42) * .7); }
+        100% { opacity: 0; transform: translate3d(var(--dx, 20px), -42px, 0) scale(1.2); }
+      }
+      @keyframes cwbSeasonFloat {
+        0%, 100% { transform: translateY(0) rotate(-2deg); }
+        50% { transform: translateY(-6px) rotate(2.5deg); }
+      }
+      @keyframes cwbSeasonCloud {
+        0%, 100% { transform: translate3d(0, 0, 0); }
+        50% { transform: translate3d(12px, -4px, 0); }
+      }
+      @keyframes cwbSeasonWind {
+        0%, 100% { transform: translateX(-8px); opacity: .10; }
+        50% { transform: translateX(8px); opacity: .18; }
+      }
+
+      /* 季节标签：放在 kicker 旁，简洁克制 */
+      .cwb-board.cwb-wb-shell .cwb-wb-home-kicker-row { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 10px; }
+      .cwb-wb-season-chip {
+        display: inline-flex; align-items: center; gap: 5px;
+        padding: 2px 8px 2px 6px; border-radius: 999px;
+        font-size: 10px; line-height: 1.5; letter-spacing: .04em; font-weight: 650;
+        border: 1px solid rgba(192, 90, 54, .28); background: rgba(255, 243, 226, .82); color: #9C4A28;
+        white-space: nowrap;
+      }
+      .cwb-wb-season-chip-icon { width: 12px; height: 12px; display: inline-flex; color: #C05A36; }
+      .cwb-wb-season-chip-icon .cwb-weather-svg { width: 100%; height: 100%; display: block; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-season-chip {
+        border-radius: 4px; border-color: #111; background: #fff; color: #111;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        letter-spacing: .02em; box-shadow: 2px 2px 0 rgba(16, 163, 127, .55);
+      }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-season-chip-icon { color: #0B7F63; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-season-chip {
+        border-color: rgba(99, 204, 255, .55); background: rgba(11, 37, 84, .58); color: #C5EEFF;
+        box-shadow: 0 0 12px rgba(56, 189, 248, .28), inset 0 0 8px rgba(56, 189, 248, .12);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-season-chip-icon { color: #63CCFF; filter: drop-shadow(0 0 4px rgba(56, 189, 248, .65)); }
+
+      /* 简洁模式 / 关闭装饰：隐藏天气背景层，保留季节标签 */
+      .cwb-board.cwb-wb-shell[data-cw-detail="simple"] .cwb-wb-season,
+      .cwb-board.cwb-wb-shell[data-cw-decor="off"] .cwb-wb-season { display: none; }
+
+      @media (max-width: 1120px) {
+        .cwb-wb-season-sky { right: 214px; width: 94px; height: 94px; }
+        .cwb-wb-season-cloud.is-a { right: 296px; }
+        .cwb-wb-season-cloud.is-b { right: 146px; }
+        .cwb-wb-season-wind { right: 274px; }
+      }
+      @media (max-width: 980px) {
+        .cwb-wb-season { inset: -8px 0 auto 0; height: 100%; min-height: 0; }
+        .cwb-wb-season-sky { right: 18px; top: 4px; width: 82px; height: 82px; opacity: .10; }
+        .cwb-wb-season.is-dsh .cwb-wb-season-sky { right: 18px; top: 0; opacity: .13; }
+        .cwb-wb-season.is-chatgpt .cwb-wb-season-sky { right: 18px; top: 6px; opacity: .08; }
+        .cwb-wb-season-cloud, .cwb-wb-season-wind { display: none; }
+      }
+      @container (max-width: 980px) {
+        .cwb-wb-season { inset: -8px 0 auto 0; height: 100%; min-height: 0; }
+        .cwb-wb-season-sky { right: 18px; top: 4px; width: 82px; height: 82px; opacity: .10; }
+        .cwb-wb-season.is-dsh .cwb-wb-season-sky { right: 18px; top: 0; opacity: .13; }
+        .cwb-wb-season.is-chatgpt .cwb-wb-season-sky { right: 18px; top: 6px; opacity: .08; }
+        .cwb-wb-season-cloud, .cwb-wb-season-wind { display: none; }
+      }
+      @media (max-width: 640px) {
+        .cwb-wb-season-sky { width: 62px; height: 62px; right: 4px; opacity: .07; }
+        .cwb-wb-season.is-dsh .cwb-wb-season-sky { opacity: .10; }
+        .cwb-wb-weather-particle.is-4, .cwb-wb-weather-particle.is-6 { display: none; }
+        .cwb-wb-season-chip { font-size: 9.5px; padding: 1px 7px 1px 5px; }
+      }
+      @container (max-width: 640px) {
+        .cwb-wb-season-sky { width: 62px; height: 62px; right: 4px; opacity: .07; }
+        .cwb-wb-season.is-dsh .cwb-wb-season-sky { opacity: .10; }
+        .cwb-wb-weather-particle.is-4, .cwb-wb-weather-particle.is-6 { display: none; }
+        .cwb-wb-season-chip { font-size: 9.5px; padding: 1px 7px 1px 5px; }
+      }
+
+      /* ── 2) 回滚 AI 图标后的排版呼吸感 ── */
+      .cwb-board.cwb-wb-shell .cwb-wb-home-kicker-row + .cwb-wb-home-title { margin-top: 10px; }
+      .cwb-board.cwb-wb-shell .cwb-wb-home-copy .cwb-wb-home-title { margin: 10px 0 11px; }
+      .cwb-board.cwb-wb-shell .cwb-wb-home-sub { max-width: 60ch; }
+      .cwb-board.cwb-wb-shell .cwb-wb-home-side { padding-top: 4px; }
+
+      /* ── 3) 学习资源六分类标签 + 公式卡片预览 ── */
+      .cwb-rl-tabs { flex-wrap: wrap; }
+      .cwb-rl-tabs > .cwb-layout-item { flex: 1 1 104px; min-width: 0; }
+      .cwb-rl-tabs > .cwb-layout-item > .cwb-rl-tab { width: 100%; padding: 7px 8px; font-size: 11px; white-space: nowrap; }
+      .cwb-rl-tab em { flex: none; }
+      .cwb-rl-formula-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0 4px; }
+      .cwb-rl-formula-card {
+        display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 12px 14px;
+        border: 1px solid var(--cw-line, rgba(127, 127, 127, .22)); border-radius: 11px;
+        background: var(--cw-surface, #fff); color: var(--cw-ink, #222); box-shadow: var(--cw-shadow-sm, 0 1px 2px rgba(0, 0, 0, .04));
+      }
+      .cwb-rl-formula-card b { font-size: 11.5px; font-weight: 650; line-height: 1.5; }
+      .cwb-rl-formula-card span { font-size: 11px; line-height: 1.62; color: var(--cw-muted, #666); word-break: break-word; }
+      .cwb-rl-formula-card em {
+        align-self: flex-start; margin-top: 2px; font-style: normal; font-size: 9.5px; line-height: 1.4;
+        padding: 1px 7px; border-radius: 999px; background: var(--cw-clay-soft, rgba(192, 90, 54, .1)); color: var(--cw-clay-deep, #9C4A28);
+      }
+      .cwb-rl-formula-more {
+        align-self: flex-start; margin-top: 10px; padding: 6px 12px;
+        border: 1px solid var(--cw-line, rgba(127, 127, 127, .22)); border-radius: 999px;
+        background: var(--cw-surface, #fff); color: var(--cw-clay-deep, #9C4A28);
+        font: inherit; font-size: 11px; font-weight: 650; cursor: pointer;
+      }
+      .cwb-rl-formula-more:hover { border-color: var(--cw-clay-line, rgba(192, 90, 54, .35)); background: var(--cw-clay-soft, rgba(192, 90, 54, .08)); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-formula-card { border-color: #E5E5E5; border-radius: 10px; box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-formula-card em { border-radius: 4px; background: #F0F0F0; color: #333; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-rl-formula-more { border-radius: 6px; border-color: #111; color: #111; }
+      .cwb-board[data-cw-style="dsh"] .cwb-rl-formula-card { border-color: #DCE7F7; border-radius: 10px; background: #FBFDFF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-rl-formula-card em { background: #E9F3FF; color: #2B6CB0; }
+      .cwb-board[data-cw-style="dsh"] .cwb-rl-formula-more { border-color: #C9DCF5; color: #2B6CB0; }
+      @media (max-width: 720px) {
+        .cwb-rl-tabs > .cwb-layout-item { flex: 1 1 calc(33.333% - 4px); }
+        .cwb-rl-formula-grid { grid-template-columns: 1fr; }
+      }
+      @container (max-width: 720px) {
+        .cwb-rl-tabs > .cwb-layout-item { flex: 1 1 calc(33.333% - 4px); }
+        .cwb-rl-formula-grid { grid-template-columns: 1fr; }
+      }
+
+      /* ── 4) 关闭动效 / 减少动效：停止天气动画但保留静态天气元素 ── */
+      .cwb-board.cwb-wb-shell[data-cw-motion="off"] .cwb-wb-season-sky,
+      .cwb-board.cwb-wb-shell[data-cw-motion="off"] .cwb-wb-season-cloud,
+      .cwb-board.cwb-wb-shell[data-cw-motion="off"] .cwb-wb-season-wind,
+      .cwb-board.cwb-wb-shell[data-cw-motion="off"] .cwb-wb-weather-particle { animation: none !important; }
+      .cwb-board.cwb-wb-shell[data-cw-motion="off"] .cwb-wb-weather-particle { opacity: var(--cw-op, .36); transform: translate3d(0, 18px, 0) rotate(-8deg); }
+      @media (prefers-reduced-motion: reduce) {
+        .cwb-board.cwb-wb-shell .cwb-wb-season-sky,
+        .cwb-board.cwb-wb-shell .cwb-wb-season-cloud,
+        .cwb-board.cwb-wb-shell .cwb-wb-season-wind,
+        .cwb-board.cwb-wb-shell .cwb-wb-weather-particle { animation: none !important; }
+        .cwb-board.cwb-wb-shell .cwb-wb-weather-particle { opacity: var(--cw-op, .36); transform: translate3d(0, 18px, 0) rotate(-8deg); }
+      }
+
+      /* ═══════════════════════════════════════════════════════════════════════
+      v0.51.0 设置中心排版优化：宽弹窗、侧栏说明、分组留白与窄屏适配 */
+      /* 1) 弹窗整体：加宽、稳定最小工作区、优化页头与底部 */
+      .cwb-wb-settings {
+        width: min(940px, 100%);
+        max-height: calc(100% - 8px);
+        border-radius: 20px;
+      }
+      .cwb-wb-settings-head {
+        align-items: center; gap: 20px;
+        padding: 22px 28px 18px;
+      }
+      .cwb-wb-settings-head > div:first-child { flex: 1 1 auto; min-width: 0; }
+      .cwb-wb-settings-kicker { font-size: 10px; letter-spacing: .2em; }
+      .cwb-wb-settings-head h2 {
+        margin: 5px 0 6px; font-size: 24px; line-height: 1.2; font-weight: 780; letter-spacing: -.015em;
+      }
+      .cwb-wb-settings-head p { max-width: none; font-size: 12px; line-height: 1.65; text-wrap: pretty; }
+      .cwb-wb-settings-close {
+        width: 32px; height: 32px; font-size: 19px; transition: background .15s ease, border-color .15s ease, color .15s ease;
+      }
+      .cwb-wb-settings-main { flex: 1 1 auto; min-height: 372px; display: flex; }
+
+      /* 2) 左侧分类导航：更舒展的图标与留白，底部补一条本机保存提示 */
+      .cwb-wb-settings-nav {
+        width: 204px; padding: 18px 12px 16px; gap: 6px;
+      }
+      .cwb-wb-settings-nav::after {
+        content: "按 Esc 可关闭设置";
+        flex: none; margin-top: auto; padding: 12px 9px 2px;
+        border-top: 1px dashed var(--cw-line);
+        font-size: 9.5px; line-height: 1.55; color: var(--cw-muted); letter-spacing: .02em;
+      }
+      .cwb-wb-settings-tab {
+        gap: 10px; padding: 10px 10px; border-radius: 12px;
+      }
+      .cwb-wb-settings-tab-icon {
+        width: 28px; height: 28px; border-radius: 9px; font-size: 13px;
+      }
+      .cwb-wb-settings-tab-copy { gap: 2px; }
+      .cwb-wb-settings-tab-copy b { font-size: 12.5px; font-weight: 680; line-height: 1.4; }
+      .cwb-wb-settings-tab-copy small { font-size: 9.5px; line-height: 1.4; }
+
+      /* 3) 右侧内容区：加大外边距与分组呼吸感，标题配细分隔线 */
+      .cwb-wb-settings-body { padding: 20px 24px 22px; gap: 14px; }
+      .cwb-wb-settings-group { padding: 15px 17px 14px; }
+      .cwb-wb-settings-title {
+        align-items: center; gap: 8px 14px; flex-wrap: wrap;
+        margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px dashed var(--cw-line);
+      }
+      .cwb-wb-settings-title b { font-size: 13.5px; line-height: 1.4; letter-spacing: .01em; }
+      .cwb-wb-settings-title span { font-size: 10.5px; line-height: 1.5; }
+      .cwb-wb-settings-note {
+        padding: 10px 13px; border-radius: 10px; font-size: 10.5px; line-height: 1.7;
+      }
+
+      /* 4) 外观风格：三张风格卡与两张模式卡统一下拉尺寸和文字密度 */
+      .cwb-wb-stylecards { gap: 10px; }
+      .cwb-wb-stylecard { gap: 11px; padding: 12px 12px 11px; border-radius: 13px; }
+      .cwb-wb-stylecard-avatar { width: 50px; height: 50px; }
+      .cwb-wb-stylecard-copy { gap: 3px; }
+      .cwb-wb-stylecard-copy b { font-size: 12.5px; gap: 6px; }
+      .cwb-wb-stylecard-copy b em { font-size: 8.5px; padding: 1px 6px; }
+      .cwb-wb-stylecard-copy small { font-size: 10px; }
+      .cwb-wb-stylecard-tags { gap: 4px; margin-top: 2px; }
+      .cwb-wb-stylecard-tags i { font-size: 8.5px; padding: 1px 5px; }
+      .cwb-wb-stylecard-check { top: 8px; right: 8px; width: 17px; height: 17px; font-size: 9px; }
+      .cwb-wb-detailcards { gap: 10px; }
+      .cwb-wb-detailcard {
+        gap: 4px; padding: 13px 34px 13px 14px; border-radius: 13px;
+      }
+      .cwb-wb-detailcard b { font-size: 13px; }
+      .cwb-wb-detailcard small { font-size: 10.5px; line-height: 1.6; }
+      .cwb-wb-detailcard-mark { right: 12px; top: 11px; font-size: 17px; }
+
+      /* 5) 设置行、开关、分段控件与灯光卡片：统一行高、间距与操作区宽度 */
+      .cwb-wb-setrow { align-items: center; gap: 18px; padding: 11px 0; }
+      .cwb-wb-setlabel-wrap { flex: 1 1 auto; gap: 2px; }
+      .cwb-wb-setlabel { font-size: 12px; line-height: 1.45; }
+      .cwb-wb-sethint { font-size: 10px; line-height: 1.55; }
+      .cwb-wb-setseg { padding: 3px; gap: 3px; }
+      .cwb-wb-setseg button { padding: 6px 13px; font-size: 11.5px; }
+      .cwb-wb-settoggle { gap: 18px; padding: 11px 0; }
+      .cwb-wb-settoggle-copy { gap: 2px; }
+      .cwb-wb-settoggle-copy b { font-size: 12.5px; line-height: 1.45; }
+      .cwb-wb-settoggle-copy small { font-size: 10px; line-height: 1.55; max-width: 62ch; }
+      .cwb-wb-lightbox { gap: 10px; margin: 8px 0 6px; padding: 14px 15px 13px; border-radius: 12px; }
+      .cwb-wb-lightbox-head { gap: 14px; }
+      .cwb-wb-lightbox-head .cwb-wb-setlabel { font-size: 12.5px; }
+      .cwb-wb-lightval { font-size: 11.5px; }
+      .cwb-wb-range { height: 5px; margin: 5px 0 3px; }
+      .cwb-wb-light-scale { font-size: 9.5px; }
+      .cwb-wb-light-preview { height: 36px; border-radius: 10px; }
+
+      /* 6) 底部操作栏：左侧说明 + 右侧按钮，按钮更易点按 */
+      .cwb-wb-settings-foot { gap: 10px; padding: 14px 28px 16px; }
+      .cwb-wb-settings-foot::before {
+        content: "更改即时生效"; margin-right: auto;
+        font-size: 10px; line-height: 1.5; color: var(--cw-muted); letter-spacing: .02em;
+      }
+      .cwb-wb-settings-reset, .cwb-wb-settings-done {
+        padding: 8px 18px; font-size: 12px; border-radius: 10px;
+        transition: background .15s ease, border-color .15s ease, color .15s ease, filter .15s ease;
+      }
+      .cwb-wb-settings-reset:hover { background: var(--cw-surface); }
+
+      /* 7) 响应式：中窄窗口切为顶部横向分类，手机端单列风格卡并收紧留白 */
+      @media (max-width: 780px) {
+        .cwb-wb-settings { width: min(700px, 100%); }
+        .cwb-wb-settings-main { flex-direction: column; min-height: 0; }
+        .cwb-wb-settings-nav {
+          width: 100%; flex-direction: row; align-items: center; gap: 7px;
+          padding: 10px 14px; border-right: 0; border-bottom: 1px solid var(--cw-line);
+          overflow-x: auto; overflow-y: hidden;
+        }
+        .cwb-wb-settings-nav::after { display: none; }
+        .cwb-wb-settings-tab {
+          flex: 0 0 auto; width: auto; padding: 6px 11px; gap: 7px; border-radius: 999px; white-space: nowrap;
+        }
+        .cwb-wb-settings-tab-copy small { display: none; }
+        .cwb-wb-settings-tab-copy b { font-size: 11.5px; }
+        .cwb-wb-settings-tab-icon { width: 21px; height: 21px; border-radius: 6px; font-size: 10.5px; }
+        .cwb-wb-settings-tab.is-on { box-shadow: none; }
+        .cwb-wb-settings-head { padding: 18px 22px 15px; gap: 14px; }
+        .cwb-wb-settings-head h2 { font-size: 21px; }
+        .cwb-wb-settings-head p { font-size: 11.5px; }
+        .cwb-wb-settings-body { padding: 14px 16px 16px; gap: 12px; }
+        .cwb-wb-settings-group { padding: 13px 14px 12px; }
+        .cwb-wb-settings-foot { padding: 12px 22px 14px; }
+      }
+      @media (max-width: 640px) {
+        .cwb-wb-settings-head { padding: 16px 16px 14px; }
+        .cwb-wb-settings-head h2 { font-size: 20px; }
+        .cwb-wb-settings-head p { font-size: 11px; }
+        .cwb-wb-settings-close { width: 30px; height: 30px; }
+        .cwb-wb-stylecards { grid-template-columns: 1fr; }
+        .cwb-wb-stylecard { padding: 11px 12px; }
+        .cwb-wb-stylecard-avatar { width: 46px; height: 46px; }
+        .cwb-wb-settings-body { padding: 12px 13px 14px; }
+        .cwb-wb-settings-group { padding: 12px 12px 11px; }
+        .cwb-wb-settings-title { margin-bottom: 10px; padding-bottom: 8px; }
+        .cwb-wb-setrow { padding: 10px 0; gap: 8px 12px; }
+        .cwb-wb-settoggle { padding: 10px 0; gap: 14px; }
+        .cwb-wb-lightbox { padding: 12px 12px 11px; }
+        .cwb-wb-settings-foot { padding: 12px 16px 14px; }
+        .cwb-wb-settings-reset, .cwb-wb-settings-done { padding: 7px 15px; }
+      }
+      @media (max-width: 440px) {
+        .cwb-wb-settings-layer { padding: 6px; }
+        .cwb-wb-settings-head { padding: 14px 14px 12px; }
+        .cwb-wb-settings-head h2 { font-size: 19px; }
+        .cwb-wb-settings-head p { font-size: 10.8px; }
+        .cwb-wb-settings-nav { padding: 8px 10px; gap: 6px; }
+        .cwb-wb-settings-tab { padding: 6px 9px; gap: 6px; }
+        .cwb-wb-settings-body { padding: 11px 11px 12px; gap: 10px; }
+        .cwb-wb-detailcards { grid-template-columns: 1fr; }
+        .cwb-wb-settings-foot::before { display: none; }
+        .cwb-wb-settings-foot { justify-content: flex-end; padding: 10px 14px 12px; }
+      }
+      @media (max-height: 640px) {
+        .cwb-wb-settings-main { min-height: 0; }
+        .cwb-wb-settings-head { padding: 14px 22px 12px; }
+        .cwb-wb-settings-head h2 { font-size: 20px; margin: 3px 0 4px; }
+        .cwb-wb-settings-body { padding: 14px 20px 16px; }
+        .cwb-wb-settings-foot { padding: 10px 22px 12px; }
+      }
+
+      /* ═══════════════════════════════════════════════════════════════════════
+      v0.52.0 模块精修：首页今日快照、分支实时状态与全模块交互打磨 */
+      /* 1) 今日快照：紧凑横排（四格指标 + 下一步建议），三套风格各自配色 */
+      .cwb-wb-today {
+        position: relative;
+        margin: 0 0 14px;
+        padding: 11px 14px;
+        border: 1px solid var(--cw-line);
+        border-radius: 16px;
+        background: var(--cw-surface);
+        box-shadow: var(--cw-shadow-sm);
+        overflow: hidden;
+        isolation: isolate;
+      }
+      .cwb-wb-today::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 2px;
+        background: linear-gradient(90deg, var(--cw-clay) 0%, var(--cw-amber) 42%, transparent 86%);
+        opacity: .72;
+        pointer-events: none;
+      }
+      .cwb-wb-today-head {
+        display: flex;
+        align-items: center;
+        gap: 6px 12px;
+        flex-wrap: wrap;
+        margin-bottom: 9px;
+      }
+      .cwb-wb-today-title {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 7px;
+        flex-wrap: wrap;
+        min-width: 0;
+        flex: 1 1 170px;
+      }
+      .cwb-wb-today-kicker {
+        font-family: var(--ds-font-family-code, ui-monospace, "Cascadia Code", Consolas, monospace);
+        font-size: 8.5px;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--cw-faint);
+      }
+      .cwb-wb-today-title b {
+        font-size: 13.5px;
+        font-weight: 720;
+        letter-spacing: .01em;
+        color: var(--cw-ink);
+      }
+      .cwb-wb-today-date { font-size: 10.8px; color: var(--cw-muted); }
+      .cwb-wb-today-phase {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        flex-wrap: wrap;
+        min-width: 0;
+        font-size: 10.2px;
+        color: var(--cw-muted);
+      }
+      .cwb-wb-today-phase-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 7px;
+        border: 1px solid var(--cw-clay-line);
+        border-radius: 999px;
+        background: var(--cw-clay-soft);
+        color: var(--cw-clay-deep);
+        font-size: 9.5px;
+        font-weight: 680;
+        line-height: 1.45;
+        white-space: nowrap;
+      }
+      .cwb-wb-today-phase-day { white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .cwb-wb-today-progress {
+        display: inline-block;
+        flex: none;
+        width: 74px;
+        height: 4px;
+        border-radius: 999px;
+        background: var(--cw-line);
+        overflow: hidden;
+      }
+      .cwb-wb-today-progress > i {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--cw-clay), var(--cw-amber));
+        transition: width .35s ease;
+      }
+      .cwb-wb-today-exam { white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .cwb-wb-today-refresh {
+        flex: none;
+        padding: 3px 9px;
+        border: 1px solid var(--cw-line);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--cw-muted);
+        font: inherit;
+        font-size: 10px;
+        line-height: 1.45;
+        cursor: pointer;
+        transition: border-color .16s ease, color .16s ease, background .16s ease;
+      }
+      .cwb-wb-today-refresh:hover:not(:disabled) {
+        border-color: var(--cw-clay-line);
+        background: var(--cw-clay-soft);
+        color: var(--cw-clay-deep);
+      }
+      .cwb-wb-today-refresh:disabled { cursor: default; opacity: .62; }
+      .cwb-wb-today-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1.72fr) minmax(224px, 1fr);
+        gap: 9px;
+        align-items: stretch;
+      }
+      .cwb-wb-today-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 7px;
+        min-width: 0;
+      }
+      .cwb-wb-today-metric {
+        appearance: none;
+        -webkit-appearance: none;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+        padding: 8px 10px 7px;
+        border: 1px solid var(--cw-line);
+        border-radius: 11px;
+        background: var(--cw-surface-soft);
+        color: var(--cw-ink);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: border-color .16s ease, background .16s ease, box-shadow .16s ease, transform .16s ease;
+      }
+      .cwb-wb-today-metric:hover {
+        border-color: var(--cw-clay-line);
+        background: var(--cw-surface);
+        box-shadow: 0 4px 12px -8px rgba(31, 30, 29, .28);
+        transform: translateY(-1px);
+      }
+      .cwb-wb-today-metric:active { transform: translateY(0); }
+      .cwb-wb-today-metric-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        font-size: 10.2px;
+        line-height: 1.4;
+        color: var(--cw-muted);
+      }
+      .cwb-wb-today-metric-dot {
+        flex: none;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--cw-line-strong);
+      }
+      .cwb-wb-today-metric.is-focus .cwb-wb-today-metric-dot { background: var(--cw-clay); }
+      .cwb-wb-today-metric.is-streak .cwb-wb-today-metric-dot { background: var(--cw-sage); }
+      .cwb-wb-today-metric.is-review .cwb-wb-today-metric-dot { background: var(--cw-amber); }
+      .cwb-wb-today-metric.is-wrong .cwb-wb-today-metric-dot { background: var(--cw-red); }
+      .cwb-wb-today-metric-val {
+        display: flex;
+        align-items: baseline;
+        gap: 3px;
+        min-width: 0;
+      }
+      .cwb-wb-today-metric-val b {
+        font-size: 21px;
+        line-height: 1.15;
+        font-weight: 740;
+        letter-spacing: -.01em;
+        color: var(--cw-ink);
+        font-variant-numeric: tabular-nums;
+      }
+      .cwb-wb-today-metric-val small {
+        font-size: 9.5px;
+        color: var(--cw-muted);
+        white-space: nowrap;
+      }
+      .cwb-wb-today-metric-sub {
+        font-size: 10px;
+        line-height: 1.4;
+        color: var(--cw-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .cwb-wb-today-advice {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        padding: 8px 10px;
+        border: 1px solid var(--cw-line);
+        border-radius: 11px;
+        background: linear-gradient(135deg, var(--cw-clay-soft) 0%, var(--cw-surface-soft) 70%);
+      }
+      .cwb-wb-today-advice-main {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .cwb-wb-today-advice-kicker {
+        align-self: flex-start;
+        font-size: 8.5px;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--cw-clay-deep);
+      }
+      .cwb-wb-today-advice-main b {
+        font-size: 12px;
+        line-height: 1.35;
+        font-weight: 700;
+        color: var(--cw-ink);
+      }
+      .cwb-wb-today-advice-text {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: 10px;
+        line-height: 1.45;
+        color: var(--cw-muted);
+      }
+      .cwb-wb-today-action {
+        flex: none;
+        padding: 5px 10px;
+        border: 1px solid var(--cw-clay);
+        border-radius: 999px;
+        background: var(--cw-clay);
+        color: #fff;
+        font: inherit;
+        font-size: 10.5px;
+        font-weight: 680;
+        line-height: 1.4;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: filter .16s ease, transform .16s ease, box-shadow .16s ease;
+      }
+      .cwb-wb-today-action:hover {
+        filter: brightness(1.05);
+        box-shadow: 0 5px 12px -6px rgba(31, 30, 29, .45);
+        transform: translateY(-1px);
+      }
+      .cwb-wb-today-action:active { transform: translateY(0); }
+      .cwb-wb-today.is-loading .cwb-wb-today-metric-val b,
+      .cwb-wb-today.is-loading .cwb-wb-today-metric-sub { opacity: .55; }
+
+      /* Claude：暖纸手帐 */
+      .cwb-board[data-cw-style="claude"] .cwb-wb-today {
+        border-color: #E2D1BC;
+        background: linear-gradient(180deg, #FFFDF9 0%, #FFFBF4 100%);
+        box-shadow: 0 2px 4px rgba(90, 54, 32, .04), 0 18px 34px -28px rgba(90, 54, 32, .32);
+      }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-today::before {
+        background: linear-gradient(90deg, #C96442 0%, #E2B25C 48%, rgba(226, 178, 92, 0) 88%);
+      }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-today-metric {
+        border-color: #E6D8C7;
+        background: rgba(255, 253, 249, .72);
+      }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-today-metric:hover {
+        border-color: #D2AE8E;
+        background: #FFFDF9;
+      }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-today-advice {
+        border-color: #E9D6C4;
+        background: linear-gradient(135deg, #F8E8DC 0%, #FCF7EF 76%);
+      }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-today-action { border-color: #C96442; background: #C96442; }
+
+      /* ChatGPT：纯白极简 */
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-today {
+        border-color: #E2E2E2;
+        border-radius: 13px;
+        background: #FFFFFF;
+        box-shadow: 3px 3px 0 rgba(13, 13, 13, .055);
+      }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-today::before {
+        height: 2px;
+        background: #0D0D0D;
+        opacity: 1;
+      }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-today-kicker { letter-spacing: .14em; color: #7A7A7A; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-today-phase-tag {
+        border-color: #D9D9D9;
+        background: #F4F4F5;
+        color: #0D0D0D;
+      }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-today-progress > i { background: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-today-metric {
+        border-color: #E7E7E7;
+        border-radius: 9px;
+        background: #FAFAFA;
+      }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-today-metric:hover {
+        border-color: #BDBDBD;
+        background: #FFFFFF;
+        box-shadow: 2px 2px 0 rgba(13, 13, 13, .08);
+      }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-today-advice {
+        border-color: #E3E3E3;
+        border-radius: 9px;
+        background: #F7F7F8;
+      }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-today-action {
+        border-color: #0D0D0D;
+        border-radius: 9px;
+        background: #0D0D0D;
+      }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-today-refresh { border-radius: 8px; }
+
+      /* DeepSeek：深海蓝白 */
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-today {
+        border-color: #D3E0F7;
+        background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFF 100%);
+        box-shadow: 0 2px 4px rgba(32, 64, 130, .04), 0 18px 34px -26px rgba(45, 89, 180, .32);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-today::before {
+        background: linear-gradient(90deg, #4D6BFE 0%, #57C7FF 48%, rgba(87, 199, 255, 0) 88%);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-today-progress > i {
+        background: linear-gradient(90deg, #4D6BFE, #57C7FF);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-today-metric {
+        border-color: #DEE8F8;
+        background: #F6F9FF;
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-today-metric:hover {
+        border-color: #AFC3E6;
+        background: #FFFFFF;
+        box-shadow: 0 6px 16px -10px rgba(45, 89, 180, .35);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-today-advice {
+        border-color: #D2DFFF;
+        background: linear-gradient(135deg, #EBF1FF 0%, #F7FAFF 76%);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-today-action {
+        border-color: #4D6BFE;
+        background: #4D6BFE;
+        box-shadow: 0 4px 12px -6px rgba(77, 107, 254, .55);
+      }
+
+      /* 2) 首页分支卡实时状态 */
+      .cwb-wb-branch-foot-left {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+      .cwb-wb-branch-live {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 7px;
+        border: 1px solid var(--cw-line);
+        border-radius: 999px;
+        background: var(--cw-surface-soft);
+        color: var(--cw-muted);
+        font-size: 10px;
+        line-height: 1.4;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      .cwb-wb-branch-live::before {
+        content: "";
+        flex: none;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--cw-sage);
+      }
+      .cwb-wb-branch-live[data-tone="warn"]::before { background: var(--cw-amber); }
+      .cwb-wb-branch-live[data-tone="idle"]::before { background: var(--cw-line-strong); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-branch-live { border-radius: 6px; background: #FAFAFA; }
+      .cwb-wb-feature-main .cwb-wb-branch-meta .cwb-wb-branch-live { margin-left: 1px; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-feature-main .cwb-wb-branch-live {
+        border-color: rgba(255, 255, 255, .26);
+        background: rgba(255, 255, 255, .12);
+        color: #E6EEFF;
+      }
+
+      /* 3) 全模块交互打磨：低特异性焦点环、空状态与按钮点按反馈 */
+      :where(.cwb-wb-pane, .cwb-wb-home, .cwb-wb-top) :where(button, a, input, select, textarea):focus-visible {
+        outline: 2px solid var(--cw-clay);
+        outline-offset: 2px;
+      }
+      .cwb-wb-pane :where(input, select, textarea)::placeholder { color: var(--cw-faint); }
+      .cwb-wb-pane .cwb-empty {
+        padding: 20px 18px;
+        border-color: var(--cw-line-strong);
+        border-radius: 14px;
+        background: var(--cw-surface-soft);
+        color: var(--cw-muted);
+        text-align: center;
+        line-height: 1.75;
+        opacity: 1;
+      }
+      .cwb-wb-pane :where(.cwb-btn, .cwb-mini) {
+        transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, transform .15s ease;
+      }
+      .cwb-wb-pane :where(.cwb-btn, .cwb-mini):active { transform: translateY(1px); }
+
+      /* 简单模式与减少动效 */
+      .cwb-board[data-cw-detail="simple"] .cwb-wb-today {
+        background: var(--cw-surface);
+        box-shadow: none;
+      }
+      .cwb-board[data-cw-detail="simple"] .cwb-wb-today::before { display: none; }
+      .cwb-board[data-cw-detail="simple"] .cwb-wb-today-advice { background: var(--cw-surface-soft); }
+      .cwb-board[data-cw-motion="off"] .cwb-wb-today *,
+      .cwb-board[data-cw-motion="off"] .cwb-wb-today-progress > i,
+      .cwb-board[data-cw-motion="off"] .cwb-wb-branch-live { transition: none !important; }
+      .cwb-board[data-cw-motion="off"] .cwb-wb-today-metric:hover,
+      .cwb-board[data-cw-motion="off"] .cwb-wb-today-action:hover { transform: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .cwb-wb-today *,
+        .cwb-wb-today-progress > i { transition: none !important; }
+        .cwb-wb-today-metric:hover,
+        .cwb-wb-today-action:hover { transform: none; }
+      }
+
+      /* 响应式：中屏上下排布，窄屏指标两列 */
+      @media (max-width: 920px) {
+        .cwb-wb-today-body { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 640px) {
+        .cwb-wb-today { padding: 10px 11px; border-radius: 14px; }
+        .cwb-wb-today-title { flex: 1 1 100%; }
+        .cwb-wb-today-phase { flex: 1 1 auto; }
+        .cwb-wb-today-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .cwb-wb-today-advice { flex-direction: column; align-items: stretch; }
+        .cwb-wb-today-action { align-self: flex-start; }
+        .cwb-wb-today-metric-val b { font-size: 19px; }
+      }
+      @media (max-width: 440px) {
+        .cwb-wb-today-progress { width: 54px; }
+        .cwb-wb-today-metric-sub { font-size: 9.4px; }
+      }
+
+      /* ═══════════════════════════════════════════════════════════════════════
+      v0.53.0 胶囊小卡片合集：首页高频入口与模块直达 */
+      .cwb-wb-capsules-section { position: relative; }
+      .cwb-wb-capsules-head { flex-wrap: wrap; row-gap: 4px; }
+      .cwb-wb-capsules {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .cwb-wb-capsule {
+        --cap: var(--cw-clay);
+        --cap-soft: var(--cw-clay-soft);
+        --cap-line: var(--cw-clay-line);
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        max-width: 100%;
+        min-height: 38px;
+        padding: 6px 10px 6px 6px;
+        border: 1px solid var(--cw-line);
+        border-radius: 999px;
+        background: var(--cw-surface);
+        color: var(--cw-ink);
+        font: inherit;
+        line-height: 1.2;
+        cursor: pointer;
+        box-shadow: var(--cw-shadow-sm);
+        transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease, background-color .16s ease;
+      }
+      .cwb-wb-capsule.is-clay { --cap: var(--cw-clay); --cap-soft: var(--cw-clay-soft); --cap-line: var(--cw-clay-line); }
+      .cwb-wb-capsule.is-sage { --cap: var(--cw-sage); --cap-soft: var(--cw-sage-soft); --cap-line: rgba(47, 125, 98, .26); }
+      .cwb-wb-capsule.is-amber { --cap: var(--cw-amber); --cap-soft: var(--cw-amber-soft); --cap-line: rgba(183, 121, 31, .28); }
+      .cwb-wb-capsule.is-red { --cap: var(--cw-red); --cap-soft: var(--cw-red-soft); --cap-line: rgba(181, 65, 47, .26); }
+      .cwb-wb-capsule.is-blue { --cap: #5B6FB5; --cap-soft: #EEF1F8; --cap-line: #CFD7EC; }
+      .cwb-wb-capsule-icon {
+        flex: none;
+        width: 25px;
+        height: 25px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--cap-line);
+        border-radius: 50%;
+        background: var(--cap-soft);
+        color: var(--cap);
+        transition: transform .18s ease, background-color .18s ease, color .18s ease;
+      }
+      .cwb-wb-capsule-icon svg { display: block; }
+      .cwb-wb-capsule-glyph {
+        font-family: var(--cw-font);
+        font-size: 13px;
+        font-weight: 760;
+        line-height: 1;
+        transform: translateY(-.5px);
+      }
+      .cwb-wb-capsule-label {
+        font-size: 11.5px;
+        font-weight: 670;
+        letter-spacing: .005em;
+        color: var(--cw-ink);
+        white-space: nowrap;
+      }
+      .cwb-wb-capsule-meta {
+        display: inline-flex;
+        align-items: center;
+        padding: 1.5px 5px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        background: var(--cw-surface-soft);
+        color: var(--cw-muted);
+        font-size: 9.2px;
+        line-height: 1.35;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      .cwb-wb-capsule.is-live .cwb-wb-capsule-meta {
+        border-color: var(--cap-line);
+        background: var(--cap-soft);
+        color: var(--cap);
+        font-weight: 680;
+      }
+      .cwb-wb-capsule-go {
+        margin-left: -2px;
+        font-size: 10px;
+        line-height: 1;
+        color: var(--cw-faint);
+        opacity: .55;
+        transition: transform .16s ease, opacity .16s ease, color .16s ease;
+      }
+      .cwb-wb-capsule:hover {
+        border-color: var(--cap-line);
+        background: linear-gradient(180deg, var(--cw-surface) 35%, var(--cap-soft) 160%);
+        box-shadow: 0 7px 16px -10px rgba(31, 30, 29, .34);
+        transform: translateY(-1px);
+      }
+      .cwb-wb-capsule:hover .cwb-wb-capsule-icon {
+        border-color: var(--cap);
+        background: var(--cap);
+        color: #fff;
+        transform: rotate(-4deg) scale(1.04);
+      }
+      .cwb-wb-capsule:hover .cwb-wb-capsule-go {
+        color: var(--cap);
+        opacity: 1;
+        transform: translateX(2px);
+      }
+      .cwb-wb-capsule:active { transform: translateY(0) scale(.985); }
+
+      /* Claude：暖纸手帐 */
+      .cwb-board[data-cw-style="claude"] .cwb-wb-capsule {
+        border-color: #E3D4C2;
+        background: linear-gradient(180deg, #FFFDF9 0%, #FFFBF4 100%);
+        box-shadow: 0 1px 2px rgba(90, 54, 32, .04);
+      }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-capsule:hover {
+        box-shadow: 0 8px 18px -12px rgba(90, 54, 32, .35);
+      }
+
+      /* ChatGPT：极简黑白胶囊 */
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-capsule {
+        --cap: #0D0D0D;
+        --cap-soft: #F4F4F5;
+        --cap-line: #D4D4D4;
+        border-color: #DEDEDE;
+        background: #FFFFFF;
+        box-shadow: none;
+      }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-capsule:hover {
+        border-color: #0D0D0D;
+        background: #FFFFFF;
+        box-shadow: 2px 2px 0 rgba(13, 13, 13, .1);
+      }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-capsule.is-live .cwb-wb-capsule-meta {
+        border-color: #0D0D0D;
+        background: #0D0D0D;
+        color: #FFFFFF;
+      }
+
+      /* DeepSeek：深海蓝白 */
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-capsule {
+        border-color: #D2DFF7;
+        background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%);
+        box-shadow: 0 1px 2px rgba(32, 64, 130, .04);
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-capsule.is-blue {
+        --cap: #4D6BFE;
+        --cap-soft: #EBF0FF;
+        --cap-line: #C7D4FF;
+      }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-capsule:hover {
+        box-shadow: 0 8px 18px -12px rgba(45, 89, 180, .35);
+      }
+
+      /* 简洁模式与减少动效 */
+      .cwb-board[data-cw-detail="simple"] .cwb-wb-capsule {
+        background: var(--cw-surface);
+        box-shadow: none;
+      }
+      .cwb-board[data-cw-motion="off"] .cwb-wb-capsule,
+      .cwb-board[data-cw-motion="off"] .cwb-wb-capsule * { transition: none !important; }
+      .cwb-board[data-cw-motion="off"] .cwb-wb-capsule:hover,
+      .cwb-board[data-cw-motion="off"] .cwb-wb-capsule:active,
+      .cwb-board[data-cw-motion="off"] .cwb-wb-capsule:hover .cwb-wb-capsule-icon,
+      .cwb-board[data-cw-motion="off"] .cwb-wb-capsule:hover .cwb-wb-capsule-go { transform: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .cwb-wb-capsule,
+        .cwb-wb-capsule * { transition: none !important; }
+        .cwb-wb-capsule:hover,
+        .cwb-wb-capsule:active,
+        .cwb-wb-capsule:hover .cwb-wb-capsule-icon,
+        .cwb-wb-capsule:hover .cwb-wb-capsule-go { transform: none; }
+      }
+
+      /* 响应式 */
+      @media (max-width: 980px) {
+        .cwb-wb-capsules { gap: 7px; }
+      }
+      @media (max-width: 640px) {
+        .cwb-wb-capsule {
+          gap: 6px;
+          min-height: 35px;
+          padding: 5px 9px 5px 5px;
+        }
+        .cwb-wb-capsule-icon { width: 22px; height: 22px; }
+        .cwb-wb-capsule-label { font-size: 11px; }
+        .cwb-wb-capsule-meta { font-size: 8.8px; padding: 1px 4.5px; }
+        .cwb-wb-capsules-head .cwb-wb-home-section-note { flex-basis: 100%; }
+      }
+      @media (max-width: 440px) {
+        .cwb-wb-capsule { padding-right: 8px; }
+        .cwb-wb-capsule-go { display: none; }
+      }
+      /* ═══════════════════════════════════════════════════════════════════════
+      v0.54.0 细节打磨：键盘可达性、定位反馈、快照刷新时间与微动效 */
+
+      /* 1) 胶囊合集：焦点环、错峰入场与实时值轻弹 */
+      .cwb-wb-capsule:focus-visible { outline: 2px solid var(--cap); outline-offset: 2px; }
+      @keyframes cwbCapIn {
+        from { opacity: 0; transform: translateY(4px) scale(.985); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes cwbCapTick {
+        0% { transform: scale(.92); }
+        55% { transform: scale(1.06); }
+        100% { transform: scale(1); }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .cwb-board:not([data-cw-motion="off"]) .cwb-wb-capsule {
+          animation: cwbCapIn .32s cubic-bezier(.2, .8, .2, 1) backwards;
+          animation-delay: var(--cap-delay, 0ms);
+        }
+        .cwb-board:not([data-cw-motion="off"]) .cwb-wb-capsule-meta.is-tick {
+          animation: cwbCapTick .3s ease-out;
+        }
+      }
+      .cwb-board[data-cw-motion="off"] .cwb-wb-capsule,
+      .cwb-board[data-cw-motion="off"] .cwb-wb-capsule-meta.is-tick { animation: none !important; }
+
+      /* 2) 深链定位：看板目标区块短暂呼吸描边 */
+      @keyframes cwbDashFlash {
+        0% { box-shadow: 0 0 0 0 var(--cw-clay-line, rgba(201, 100, 66, .42)); }
+        22% { box-shadow: 0 0 0 3px var(--cw-clay-line, rgba(201, 100, 66, .42)), 0 0 22px 2px var(--cw-clay-soft, rgba(201, 100, 66, .16)); }
+        100% { box-shadow: 0 0 0 0 transparent; }
+      }
+      .cwb-board [data-cwb-flash="1"] { animation: cwbDashFlash 1.7s ease-out; }
+      .cwb-board[data-cw-motion="off"] [data-cwb-flash="1"] {
+        animation: none !important;
+        outline: 2px solid var(--cw-clay-line, #E7C7B7);
+        outline-offset: 2px;
+      }
+
+      /* 3) 资源页：胶囊直达后的定位提示 */
+      @keyframes cwbToastIn {
+        from { opacity: 0; transform: translate(-50%, 6px); }
+        to { opacity: 1; transform: translate(-50%, 0); }
+      }
+      .cwb-rl-intent-toast {
+        position: fixed;
+        left: 50%;
+        bottom: 28px;
+        z-index: 80;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        max-width: calc(100vw - 32px);
+        padding: 8px 14px 8px 12px;
+        border: 1px solid var(--cw-clay-line, #E7C7B7);
+        border-radius: 999px;
+        background: var(--cw-surface, #FFFDF9);
+        color: var(--cw-ink, #2B2926);
+        box-shadow: 0 14px 32px -16px rgba(31, 30, 29, .45);
+        font-size: 11.5px;
+        font-weight: 640;
+        letter-spacing: .01em;
+        line-height: 1.4;
+        pointer-events: none;
+        transform: translateX(-50%);
+        animation: cwbToastIn .24s ease-out both;
+      }
+      .cwb-rl-intent-dot {
+        flex: none;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--cw-clay, #C96442);
+      }
+      .cwb-board[data-cw-motion="off"] .cwb-rl-intent-toast { animation: none !important; }
+
+      /* 4) 今日快照：更新时间与等宽数字 */
+      .cwb-wb-today-updated {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 9.6px;
+        line-height: 1.4;
+        color: var(--cw-faint);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .cwb-wb-today-updated::before {
+        content: "";
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--cw-sage);
+        opacity: .8;
+      }
+      .cwb-wb-today-updated.is-stale { color: var(--cw-amber); }
+      .cwb-wb-today-updated.is-stale::before { background: var(--cw-amber); }
+      .cwb-wb-today-metric-val b,
+      .cwb-wb-branch-live { font-variant-numeric: tabular-nums; }
+
+      /* 5) 减少动效与窄屏 */
+      @media (prefers-reduced-motion: reduce) {
+        .cwb-wb-capsule,
+        .cwb-wb-capsule-meta.is-tick { animation: none !important; }
+        .cwb-board [data-cwb-flash="1"] {
+          animation: none !important;
+          outline: 2px solid var(--cw-clay-line, #E7C7B7);
+          outline-offset: 2px;
+        }
+        .cwb-rl-intent-toast { animation: none !important; }
+      }
+      @media (max-width: 640px) {
+        .cwb-rl-intent-toast {
+          bottom: 18px;
+          padding: 7px 12px 7px 10px;
+          font-size: 11px;
+        }
+      }/* ── v0.55.0 堆叠小看板：今日简报 / 日程倒数 / 本周节奏 ── */
+            .cwb-board.cwb-wb-shell .cwb-wb-home-head {
+              grid-template-areas:
+                "copy mascot"
+                "side mascot"
+                "stack mascot";
+            }
+            @media (min-width: 981px) {
+              .cwb-board.cwb-wb-shell[data-cw-mascotpos="left"] .cwb-wb-home-head {
+                grid-template-areas:
+                  "mascot copy"
+                  "mascot side"
+                  "mascot stack";
+              }
+            }
+            @container (min-width: 981px) {
+              .cwb-board.cwb-wb-shell[data-cw-mascotpos="left"] .cwb-wb-home-head {
+                grid-template-areas:
+                  "mascot copy"
+                  "mascot side"
+                  "mascot stack";
+              }
+            }
+            @media (max-width: 980px) {
+              .cwb-board.cwb-wb-shell .cwb-wb-home-head {
+                grid-template-areas: "copy" "side" "stack" "mascot";
+              }
+            }
+            @container (max-width: 980px) {
+              .cwb-board.cwb-wb-shell .cwb-wb-home-head {
+                grid-template-areas: "copy" "side" "stack" "mascot";
+              }
+            }
+
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-wrap {
+              --cwb-stack-radius: 24px;
+              --cwb-stack-bg: linear-gradient(155deg, #FFFDF8 0%, #FBF4E7 62%, #F7EBD8 100%);
+              --cwb-stack-ink: #2B2118;
+              --cwb-stack-muted: #806D5C;
+              --cwb-stack-line: rgba(122, 94, 68, .16);
+              --cwb-stack-soft: rgba(188, 143, 105, .14);
+              --cwb-stack-accent: #C96442;
+              --cwb-stack-icon-bg: rgba(201, 100, 66, .13);
+              --cwb-stack-fire-bg: rgba(224, 143, 82, .17);
+              --cwb-stack-fire-ink: #B86636;
+              --cwb-stack-lead-grad: linear-gradient(100deg, #C96442 0%, #DE7D63 48%, #DC85A4 100%);
+              --cwb-stack-warm-bg: #F4DDBE;
+              --cwb-stack-warm-ink: #854A26;
+              --cwb-stack-cool-bg: #EFE7DA;
+              --cwb-stack-cool-ink: #5D5247;
+              --cwb-stack-layer-1: #F2E4CF;
+              --cwb-stack-layer-2: #E8D5B8;
+              --cwb-stack-border: rgba(151, 112, 80, .27);
+              --cwb-stack-shadow: 0 14px 28px -20px rgba(97, 63, 34, .42), 0 3px 8px rgba(97, 63, 34, .06);
+              --cwb-stack-shadow-hover: 0 18px 34px -20px rgba(97, 63, 34, .48), 0 5px 12px rgba(97, 63, 34, .08);
+              --cwb-stack-dot: rgba(116, 91, 68, .28);
+              --cwb-stack-dot-on: #C96442;
+              --cwb-stack-bar-track: rgba(168, 131, 98, .16);
+              --cwb-stack-bar: rgba(201, 100, 66, .46);
+              --cwb-stack-bar-on: #C96442;
+              --cwb-stack-focus: #C96442;
+              grid-area: stack;
+              min-width: 0;
+              position: relative;
+              z-index: 0;
+              padding-bottom: 12px;
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-stack-wrap {
+              --cwb-stack-radius: 20px;
+              --cwb-stack-bg: #FFFFFF;
+              --cwb-stack-ink: #111111;
+              --cwb-stack-muted: #676767;
+              --cwb-stack-line: rgba(17, 17, 17, .14);
+              --cwb-stack-soft: #F4F4F4;
+              --cwb-stack-accent: #111111;
+              --cwb-stack-icon-bg: #111111;
+              --cwb-stack-fire-bg: #EFEFEF;
+              --cwb-stack-fire-ink: #111111;
+              --cwb-stack-lead-grad: linear-gradient(100deg, #101010 0%, #4C4C4C 100%);
+              --cwb-stack-warm-bg: #111111;
+              --cwb-stack-warm-ink: #FFFFFF;
+              --cwb-stack-cool-bg: #F1F1F1;
+              --cwb-stack-cool-ink: #262626;
+              --cwb-stack-layer-1: #F7F7F7;
+              --cwb-stack-layer-2: #ECECEC;
+              --cwb-stack-border: #171717;
+              --cwb-stack-shadow: 4px 4px 0 rgba(17, 17, 17, .14);
+              --cwb-stack-shadow-hover: 6px 6px 0 rgba(17, 17, 17, .18);
+              --cwb-stack-dot: rgba(17, 17, 17, .28);
+              --cwb-stack-dot-on: #111111;
+              --cwb-stack-bar-track: #EAEAEA;
+              --cwb-stack-bar: #9C9C9C;
+              --cwb-stack-bar-on: #111111;
+              --cwb-stack-focus: #111111;
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-stack-stat-icon.is-cal { color: #FFFFFF; }
+            .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-stack-card { border-width: 1.5px; }
+            .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-stack-kicker,
+            .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-stack-jump,
+            .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-stack-meta {
+              font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+              letter-spacing: .04em;
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="dsh"] .cwb-wb-stack-wrap {
+              --cwb-stack-radius: 24px;
+              --cwb-stack-bg: linear-gradient(155deg, #113C68 0%, #0C2D50 56%, #08213D 100%);
+              --cwb-stack-ink: #EAF6FF;
+              --cwb-stack-muted: rgba(185, 221, 250, .68);
+              --cwb-stack-line: rgba(156, 215, 255, .18);
+              --cwb-stack-soft: rgba(127, 201, 255, .11);
+              --cwb-stack-accent: #7CD8FF;
+              --cwb-stack-icon-bg: rgba(112, 203, 255, .16);
+              --cwb-stack-fire-bg: rgba(124, 216, 255, .13);
+              --cwb-stack-fire-ink: #9BE3FF;
+              --cwb-stack-lead-grad: linear-gradient(100deg, #8FE4FF 0%, #63BDFF 55%, #95A8FF 100%);
+              --cwb-stack-warm-bg: rgba(255, 205, 133, .16);
+              --cwb-stack-warm-ink: #FFD79B;
+              --cwb-stack-cool-bg: rgba(133, 208, 255, .14);
+              --cwb-stack-cool-ink: #C4E8FF;
+              --cwb-stack-layer-1: #0C3359;
+              --cwb-stack-layer-2: #0A2948;
+              --cwb-stack-border: rgba(125, 208, 255, .34);
+              --cwb-stack-shadow: 0 18px 36px -20px rgba(0, 14, 34, .82), 0 0 0 1px rgba(122, 210, 255, .06) inset;
+              --cwb-stack-shadow-hover: 0 22px 40px -20px rgba(0, 14, 34, .86), 0 0 18px -8px rgba(96, 196, 255, .45);
+              --cwb-stack-dot: rgba(195, 228, 255, .28);
+              --cwb-stack-dot-on: #7CD8FF;
+              --cwb-stack-bar-track: rgba(127, 201, 255, .14);
+              --cwb-stack-bar: rgba(108, 196, 255, .56);
+              --cwb-stack-bar-on: #7CD8FF;
+              --cwb-stack-focus: #7CD8FF;
+            }
+
+            .cwb-board.cwb-wb-shell .cwb-wb-stack {
+              position: relative;
+              min-width: 0;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-layer {
+              position: absolute;
+              z-index: 0;
+              border: 1px solid var(--cwb-stack-border);
+              border-top: 0;
+              border-radius: 0 0 var(--cwb-stack-radius) var(--cwb-stack-radius);
+              pointer-events: none;
+              box-sizing: border-box;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-layer.is-1 {
+              left: 16px;
+              right: 16px;
+              bottom: -5px;
+              height: 28px;
+              background: var(--cwb-stack-layer-1);
+              opacity: .96;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-layer.is-2 {
+              left: 32px;
+              right: 32px;
+              bottom: -10px;
+              height: 28px;
+              background: var(--cwb-stack-layer-2);
+              opacity: .8;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-card {
+              position: relative;
+              z-index: 1;
+              display: flex;
+              flex-direction: column;
+              min-height: 136px;
+              padding: 14px 30px 13px 18px;
+              border: 1px solid var(--cwb-stack-border);
+              border-radius: var(--cwb-stack-radius);
+              background: var(--cwb-stack-bg);
+              color: var(--cwb-stack-ink);
+              box-shadow: var(--cwb-stack-shadow);
+              cursor: pointer;
+              user-select: none;
+              overflow: hidden;
+              isolation: isolate;
+              outline: none;
+              transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+              animation: cwbStackCardIn .34s cubic-bezier(.22, .8, .3, 1);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-card > * {
+              position: relative;
+              z-index: 1;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-card::before {
+              content: "";
+              position: absolute;
+              z-index: 0;
+              pointer-events: none;
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="claude"] .cwb-wb-stack-card::before,
+            .cwb-board.cwb-wb-shell:not([data-cw-style]) .cwb-wb-stack-card::before {
+              right: -36px;
+              top: -58px;
+              width: 170px;
+              height: 170px;
+              border-radius: 50%;
+              background: radial-gradient(circle at 50% 55%, rgba(236, 166, 112, .24), rgba(236, 166, 112, 0) 70%);
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-stack-card::before {
+              right: 34px;
+              top: 10px;
+              width: 72px;
+              height: 44px;
+              background-image: radial-gradient(rgba(17, 17, 17, .26) 1px, transparent 1.3px);
+              background-size: 6px 6px;
+              opacity: .55;
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="dsh"] .cwb-wb-stack-card::before {
+              right: -42px;
+              top: -64px;
+              width: 190px;
+              height: 190px;
+              border-radius: 50%;
+              background: radial-gradient(circle at 50% 55%, rgba(100, 200, 255, .28), rgba(100, 200, 255, 0) 70%);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-card:hover {
+              transform: translateY(-2px);
+              box-shadow: var(--cwb-stack-shadow-hover);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-card:focus-visible {
+              outline: 2px solid var(--cwb-stack-focus);
+              outline-offset: 3px;
+            }
+            .cwb-board.cwb-wb-shell[data-cw-cardglow="off"] .cwb-wb-stack-card:hover {
+              box-shadow: var(--cwb-stack-shadow);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-card-inner {
+              flex: 1;
+              min-height: 0;
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+              gap: 8px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-top {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 10px;
+              min-height: 17px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-kicker {
+              font-size: 10.5px;
+              line-height: 1.2;
+              font-weight: 700;
+              letter-spacing: .12em;
+              color: var(--cwb-stack-muted);
+              white-space: nowrap;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-meta,
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-jump {
+              display: inline-flex;
+              align-items: center;
+              gap: 5px;
+              font-size: 11px;
+              line-height: 1.2;
+              color: var(--cwb-stack-muted);
+              white-space: nowrap;
+              min-width: 0;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-meta .cwb-weather-svg {
+              width: 14px;
+              height: 14px;
+              flex: none;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-arrow {
+              font-style: normal;
+              display: inline-block;
+              opacity: .62;
+              transition: transform .2s ease, opacity .2s ease;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-card:hover .cwb-wb-stack-arrow {
+              transform: translate(2px, -2px);
+              opacity: .95;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-lead {
+              display: flex;
+              flex-wrap: wrap;
+              align-items: baseline;
+              font-size: clamp(19px, 1.72vw, 24px);
+              font-weight: 800;
+              line-height: 1.18;
+              letter-spacing: .005em;
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="claude"] .cwb-wb-stack-lead,
+            .cwb-board.cwb-wb-shell:not([data-cw-style]) .cwb-wb-stack-lead {
+              font-family: var(--cw-serif);
+              font-weight: 700;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-accent {
+              background: var(--cwb-stack-lead-grad);
+              -webkit-background-clip: text;
+              background-clip: text;
+              color: transparent;
+              -webkit-text-fill-color: transparent;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-stats {
+              display: grid;
+              grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+              align-items: stretch;
+              padding: 6px 9px;
+              border-radius: 15px;
+              background: var(--cwb-stack-soft);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-stat {
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              min-width: 0;
+              padding: 1px 3px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-stat + .cwb-wb-stack-stat {
+              border-left: 1px solid var(--cwb-stack-line);
+              padding-left: 10px;
+              margin-left: 4px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-stat-icon {
+              flex: none;
+              width: 25px;
+              height: 25px;
+              border-radius: 9px;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              background: var(--cwb-stack-icon-bg);
+              color: var(--cwb-stack-accent);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-stat-icon.is-fire {
+              background: var(--cwb-stack-fire-bg);
+              color: var(--cwb-stack-fire-ink);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-stat-icon svg {
+              display: block;
+              width: 15px;
+              height: 15px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-stat-copy {
+              display: flex;
+              flex-direction: column;
+              gap: 1px;
+              min-width: 0;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-stat-copy b {
+              font-size: 12.5px;
+              line-height: 1.24;
+              font-weight: 700;
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-stat-copy em {
+              font-style: normal;
+              font-size: 10.5px;
+              line-height: 1.28;
+              color: var(--cwb-stack-muted);
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+            }
+
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-agenda-wrap {
+              flex: 1;
+              display: grid;
+              grid-template-columns: auto minmax(0, 1fr);
+              align-items: center;
+              gap: 16px;
+              min-width: 0;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-day {
+              display: flex;
+              flex-direction: column;
+              align-items: flex-start;
+              justify-content: center;
+              align-self: stretch;
+              min-width: 84px;
+              padding-right: 15px;
+              border-right: 1px dashed var(--cwb-stack-line);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-day b {
+              font-size: 40px;
+              line-height: .92;
+              font-weight: 800;
+              letter-spacing: -.02em;
+              font-variant-numeric: tabular-nums;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-day span {
+              margin-top: 5px;
+              font-size: 11.5px;
+              line-height: 1.2;
+              color: var(--cwb-stack-muted);
+              white-space: nowrap;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-agenda {
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              gap: 5px;
+              min-width: 0;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-agenda-item {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 10px;
+              min-width: 0;
+              padding: 6px 11px;
+              border-radius: 12px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-agenda-item b {
+              font-size: 12.5px;
+              line-height: 1.25;
+              font-weight: 700;
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-agenda-item span {
+              flex: none;
+              font-size: 11px;
+              line-height: 1.25;
+              white-space: nowrap;
+              opacity: .84;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-agenda-item.is-warm {
+              background: var(--cwb-stack-warm-bg);
+              color: var(--cwb-stack-warm-ink);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-agenda-item.is-cool {
+              background: var(--cwb-stack-cool-bg);
+              color: var(--cwb-stack-cool-ink);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-agenda-foot {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 10px;
+              min-width: 0;
+              padding: 0 3px;
+              font-size: 10.5px;
+              line-height: 1.3;
+              color: var(--cwb-stack-muted);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-agenda-foot b {
+              color: var(--cwb-stack-ink);
+              font-weight: 600;
+              opacity: .78;
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+            }
+
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-week {
+              flex: 1;
+              display: grid;
+              grid-template-columns: auto minmax(0, 1fr);
+              align-items: center;
+              gap: 20px;
+              min-width: 0;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-week-summary {
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              min-width: 122px;
+              padding-right: 16px;
+              border-right: 1px dashed var(--cwb-stack-line);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-week-summary b {
+              font-size: 31px;
+              line-height: .95;
+              font-weight: 800;
+              letter-spacing: -.02em;
+              font-variant-numeric: tabular-nums;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-week-summary b i {
+              font-style: normal;
+              font-size: 16px;
+              font-weight: 600;
+              opacity: .45;
+              margin-left: 1px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-week-summary span {
+              margin-top: 4px;
+              font-size: 11.5px;
+              line-height: 1.2;
+              color: var(--cwb-stack-muted);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-week-summary em {
+              margin-top: 2px;
+              font-style: normal;
+              font-size: 10.5px;
+              line-height: 1.25;
+              color: var(--cwb-stack-muted);
+              opacity: .85;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-week-bars {
+              display: grid;
+              grid-template-columns: repeat(7, minmax(0, 1fr));
+              align-items: end;
+              gap: 6px;
+              min-width: 0;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-bar-col {
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              gap: 4px;
+              min-width: 0;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-bar {
+              width: 100%;
+              max-width: 54px;
+              height: 46px;
+              display: flex;
+              align-items: flex-end;
+              padding: 3px;
+              box-sizing: border-box;
+              border-radius: 12px;
+              background: var(--cwb-stack-bar-track);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-bar i {
+              display: block;
+              width: 100%;
+              border-radius: 7px;
+              background: var(--cwb-stack-bar);
+              transition: height .35s ease;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-bar-col.is-today .cwb-wb-stack-bar {
+              box-shadow: inset 0 0 0 1px var(--cwb-stack-dot-on);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-bar-col.is-today .cwb-wb-stack-bar i {
+              background: var(--cwb-stack-bar-on);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-bar-col.is-future .cwb-wb-stack-bar i {
+              background: var(--cwb-stack-line);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-bar-col em {
+              font-style: normal;
+              font-size: 10px;
+              line-height: 1;
+              color: var(--cwb-stack-muted);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-bar-col.is-today em {
+              color: var(--cwb-stack-ink);
+              font-weight: 700;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-bar-col.is-future {
+              opacity: .58;
+            }
+
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-dots {
+              position: absolute;
+              right: 7px;
+              top: 50%;
+              transform: translateY(-50%);
+              z-index: 3;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              gap: 1px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-dot {
+              appearance: none;
+              -webkit-appearance: none;
+              border: 0;
+              background: transparent;
+              padding: 4px 6px;
+              margin: 0;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              border-radius: 999px;
+              cursor: pointer;
+              line-height: 0;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-dot span {
+              display: block;
+              width: 5px;
+              height: 5px;
+              border-radius: 999px;
+              background: var(--cwb-stack-dot);
+              transition: height .22s ease, background .22s ease, transform .22s ease;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-dot:hover span {
+              background: var(--cwb-stack-dot-on);
+              transform: scale(1.25);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-dot.is-active span {
+              height: 15px;
+              background: var(--cwb-stack-dot-on);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-dot:focus-visible {
+              outline: 2px solid var(--cwb-stack-dot-on);
+              outline-offset: 0;
+            }
+
+            @keyframes cwbStackCardIn {
+              from { opacity: 0; transform: translateX(9px) scale(.985); }
+              to { opacity: 1; transform: translateX(0) scale(1); }
+            }
+            .cwb-board.cwb-wb-shell[data-cw-motion="off"] .cwb-wb-stack-card {
+              animation: none !important;
+              transition: none !important;
+            }
+            .cwb-board.cwb-wb-shell[data-cw-motion="off"] .cwb-wb-stack-bar i,
+            .cwb-board.cwb-wb-shell[data-cw-motion="off"] .cwb-wb-stack-arrow,
+            .cwb-board.cwb-wb-shell[data-cw-motion="off"] .cwb-wb-stack-dot span {
+              transition: none !important;
+            }
+            @media (prefers-reduced-motion: reduce) {
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-card {
+                animation: none !important;
+                transition: none !important;
+              }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-bar i,
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-arrow,
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-dot span {
+                transition: none !important;
+              }
+            }
+
+            @media (max-width: 640px) {
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-wrap { padding-bottom: 10px; }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-card {
+                min-height: 0;
+                padding: 13px 27px 12px 14px;
+                gap: 9px;
+              }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-layer {
+                border-radius: 0 0 21px 21px;
+              }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-layer.is-1 { left: 11px; right: 11px; bottom: -4px; }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-layer.is-2 { left: 22px; right: 22px; bottom: -8px; }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-lead { font-size: 19px; }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-day b { font-size: 34px; }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-week { gap: 12px; }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-week-summary { min-width: 96px; padding-right: 12px; }
+            }
+            @media (max-width: 480px) {
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-stats {
+                grid-template-columns: 1fr;
+                gap: 4px;
+              }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-stat + .cwb-wb-stack-stat {
+                border-left: 0;
+                border-top: 1px solid var(--cwb-stack-line);
+                padding-left: 3px;
+                margin-left: 0;
+                padding-top: 5px;
+              }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-agenda-wrap { gap: 10px; }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-day { min-width: 62px; padding-right: 10px; }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-agenda-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1px;
+                padding: 6px 9px;
+              }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-agenda-foot {
+                flex-wrap: wrap;
+                gap: 2px 8px;
+              }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-week {
+                grid-template-columns: 1fr;
+                gap: 8px;
+              }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-week-summary {
+                min-width: 0;
+                padding: 0 0 7px;
+                border-right: 0;
+                border-bottom: 1px dashed var(--cwb-stack-line);
+              }
+            }
+
+      /* ── v0.56.0 堆叠小看板 4 卡 + 便签速记 / 便签墙 ── */
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-wrap {
+              --cwb-stack-btn-ink: #FFFFFF;
+              --cwb-stack-danger: #B54D3B;
+              --cwb-stack-danger-soft: rgba(181, 77, 59, .12);
+              --cwb-stack-input-bg: rgba(255, 255, 255, .58);
+              --cwb-stack-input-focus-bg: #FFFDF8;
+              --cwb-stack-row-hover: rgba(201, 100, 66, .07);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-card {
+              min-height: 152px;
+              padding: 14px 30px 13px 18px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-card.is-notes {
+              cursor: default;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-card.is-notes:hover {
+              transform: translateY(-1px);
+            }
+            .cwb-board.cwb-wb-shell[data-cw-cardglow="off"] .cwb-wb-stack-card.is-notes:hover {
+              transform: none;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-card-inner {
+              gap: 8px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-card-notes {
+              justify-content: flex-start;
+              gap: 7px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-card.is-compass .cwb-wb-stack-card-inner {
+              gap: 9px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-kicker {
+              display: inline-flex;
+              align-items: center;
+              gap: 5px;
+            }
+
+            /* 今日简报 · 专注进度 */
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-progress {
+              flex: none;
+              height: 4px;
+              margin-top: 1px;
+              border-radius: 999px;
+              background: var(--cwb-stack-soft);
+              overflow: hidden;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-progress i {
+              display: block;
+              height: 100%;
+              min-width: 0;
+              border-radius: inherit;
+              background: var(--cwb-stack-lead-grad);
+              transition: width .45s cubic-bezier(.22, .8, .3, 1);
+            }
+
+            /* 便签速记卡 */
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-open {
+              appearance: none;
+              -webkit-appearance: none;
+              margin: -2px -4px -2px 0;
+              padding: 4px 6px;
+              border: 1px solid transparent;
+              border-radius: 8px;
+              background: transparent;
+              color: var(--cwb-stack-muted);
+              font: inherit;
+              font-size: 10.5px;
+              font-weight: 600;
+              line-height: 1;
+              display: inline-flex;
+              align-items: center;
+              gap: 3px;
+              white-space: nowrap;
+              cursor: pointer;
+              transition: color .18s ease, background .18s ease, border-color .18s ease;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-open:hover {
+              color: var(--cwb-stack-accent);
+              background: var(--cwb-stack-soft);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-open:focus-visible {
+              outline: 2px solid var(--cwb-stack-focus);
+              outline-offset: 1px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-form {
+              display: flex;
+              align-items: center;
+              gap: 6px;
+              min-width: 0;
+              margin: 0;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-input {
+              flex: 1;
+              min-width: 0;
+              height: 30px;
+              box-sizing: border-box;
+              padding: 0 10px;
+              border: 1px solid var(--cwb-stack-line);
+              border-radius: 10px;
+              background: var(--cwb-stack-input-bg);
+              color: var(--cwb-stack-ink);
+              font: inherit;
+              font-size: 11.5px;
+              line-height: 1.2;
+              outline: none;
+              box-shadow: inset 0 1px 2px rgba(60, 40, 20, .04);
+              transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-input::placeholder {
+              color: var(--cwb-stack-muted);
+              opacity: .78;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-input:hover {
+              border-color: var(--cwb-stack-border);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-input:focus {
+              border-color: var(--cwb-stack-accent);
+              background: var(--cwb-stack-input-focus-bg);
+              box-shadow: 0 0 0 3px var(--cwb-stack-soft);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-add {
+              appearance: none;
+              -webkit-appearance: none;
+              flex: none;
+              width: 30px;
+              height: 30px;
+              padding: 0;
+              border: 0;
+              border-radius: 10px;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              background: var(--cwb-stack-accent);
+              color: var(--cwb-stack-btn-ink);
+              cursor: pointer;
+              box-shadow: 0 4px 10px -6px rgba(70, 42, 22, .45);
+              transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease, filter .18s ease;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-add:hover:not(:disabled) {
+              transform: translateY(-1px);
+              filter: brightness(1.04);
+              box-shadow: 0 6px 14px -6px rgba(70, 42, 22, .5);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-add:active:not(:disabled) {
+              transform: translateY(0);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-add:focus-visible {
+              outline: 2px solid var(--cwb-stack-focus);
+              outline-offset: 2px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-add:disabled {
+              opacity: .34;
+              cursor: not-allowed;
+              box-shadow: none;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-list {
+              flex: 1;
+              min-width: 0;
+              min-height: 0;
+              display: flex;
+              flex-direction: column;
+              gap: 3px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-row {
+              display: flex;
+              align-items: center;
+              gap: 6px;
+              min-width: 0;
+              min-height: 19px;
+              padding: 1px 3px;
+              border-radius: 7px;
+              color: var(--cwb-stack-ink);
+              font-size: 11.5px;
+              line-height: 1.3;
+              transition: background .16s ease;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-row:hover {
+              background: var(--cwb-stack-row-hover);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-check {
+              appearance: none;
+              -webkit-appearance: none;
+              flex: none;
+              width: 15px;
+              height: 15px;
+              padding: 0;
+              border: 1.2px solid var(--cwb-stack-muted);
+              border-radius: 50%;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              background: transparent;
+              color: var(--cwb-stack-btn-ink);
+              cursor: pointer;
+              opacity: .68;
+              transition: background .16s ease, border-color .16s ease, opacity .16s ease, transform .16s ease;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-check:hover:not(:disabled) {
+              opacity: 1;
+              transform: scale(1.08);
+              border-color: var(--cwb-stack-accent);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-check:focus-visible {
+              outline: 2px solid var(--cwb-stack-focus);
+              outline-offset: 1px;
+              opacity: 1;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-check:disabled {
+              cursor: wait;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-row.is-done .cwb-wb-stack-note-check {
+              background: var(--cwb-stack-accent);
+              border-color: var(--cwb-stack-accent);
+              opacity: 1;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-dot {
+              flex: none;
+              width: 5px;
+              height: 5px;
+              border-radius: 50%;
+              background: #D9A441;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-dot[data-color="clay"] { background: #C97A5B; }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-dot[data-color="sage"] { background: #7D9B63; }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-dot[data-color="blue"] { background: #5B8FAE; }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-dot[data-color="rose"] { background: #C67B8E; }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-text {
+              min-width: 0;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-row.is-done {
+              opacity: .56;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-row.is-done .cwb-wb-stack-note-text {
+              text-decoration: line-through;
+              text-decoration-thickness: 1px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-pin {
+              flex: none;
+              margin-left: auto;
+              display: inline-flex;
+              align-items: center;
+              color: var(--cwb-stack-accent);
+              opacity: .72;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-empty {
+              padding: 5px 2px;
+              font-size: 11px;
+              line-height: 1.4;
+              color: var(--cwb-stack-muted);
+              opacity: .88;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-retry {
+              appearance: none;
+              -webkit-appearance: none;
+              align-self: flex-start;
+              padding: 5px 10px;
+              border: 1px dashed var(--cwb-stack-border);
+              border-radius: 9px;
+              background: transparent;
+              color: var(--cwb-stack-accent);
+              font: inherit;
+              font-size: 10.5px;
+              line-height: 1.25;
+              cursor: pointer;
+              transition: background .18s ease, border-color .18s ease;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-retry:hover {
+              background: var(--cwb-stack-soft);
+              border-color: var(--cwb-stack-accent);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-retry:focus-visible {
+              outline: 2px solid var(--cwb-stack-focus);
+              outline-offset: 2px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-more {
+              padding-top: 1px;
+              font-size: 10px;
+              line-height: 1.25;
+              color: var(--cwb-stack-muted);
+              opacity: .78;
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-note-error {
+              font-size: 10px;
+              line-height: 1.25;
+              color: var(--cwb-stack-danger);
+            }
+
+            /* 阶段罗盘卡 */
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-compass {
+              flex: 1;
+              min-width: 0;
+              display: flex;
+              align-items: center;
+              gap: 14px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-ring {
+              position: relative;
+              flex: none;
+              width: 76px;
+              height: 76px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-ring-svg {
+              display: block;
+              width: 100%;
+              height: 100%;
+              overflow: visible;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-ring-track {
+              fill: none;
+              stroke: var(--cwb-stack-line);
+              stroke-width: 5.5;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-ring-arc {
+              fill: none;
+              stroke: var(--cwb-stack-accent);
+              stroke-width: 5.5;
+              stroke-linecap: round;
+              transition: stroke-dasharray .5s cubic-bezier(.22, .8, .3, 1);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-ring-copy {
+              position: absolute;
+              inset: 0;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              gap: 1px;
+              pointer-events: none;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-ring-copy b {
+              color: var(--cwb-stack-ink);
+              font-size: 20px;
+              line-height: 1;
+              font-weight: 800;
+              letter-spacing: -.03em;
+              font-variant-numeric: tabular-nums;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-ring-copy b i {
+              margin-left: 1px;
+              font-style: normal;
+              font-size: 9px;
+              font-weight: 700;
+              opacity: .55;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-ring-copy span {
+              font-size: 8.5px;
+              line-height: 1.1;
+              letter-spacing: .06em;
+              color: var(--cwb-stack-muted);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-compass-info {
+              flex: 1;
+              min-width: 0;
+              display: flex;
+              flex-direction: column;
+              gap: 5px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-compass-line {
+              display: flex;
+              align-items: baseline;
+              min-width: 0;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-compass-line.is-phase {
+              justify-content: space-between;
+              gap: 8px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-compass-line.is-phase b {
+              min-width: 0;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+              font-size: 13px;
+              font-weight: 800;
+              line-height: 1.2;
+              letter-spacing: .005em;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-compass-line.is-phase span {
+              flex: none;
+              font-size: 10px;
+              line-height: 1.2;
+              color: var(--cwb-stack-muted);
+              white-space: nowrap;
+              font-variant-numeric: tabular-nums;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-compass-line.is-exam {
+              gap: 5px;
+              align-items: baseline;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-compass-line.is-exam > span:first-child {
+              font-size: 10.5px;
+              color: var(--cwb-stack-muted);
+              white-space: nowrap;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-compass-line.is-exam b {
+              color: var(--cwb-stack-accent);
+              font-size: 16px;
+              font-weight: 800;
+              line-height: 1.1;
+              letter-spacing: -.01em;
+              font-variant-numeric: tabular-nums;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-compass-line.is-exam b i {
+              margin-left: 2px;
+              font-style: normal;
+              font-size: 9.5px;
+              font-weight: 600;
+              opacity: .75;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-compass-line.is-exam em {
+              margin-left: auto;
+              font-style: normal;
+              font-size: 9.5px;
+              line-height: 1.2;
+              color: var(--cwb-stack-muted);
+              opacity: .75;
+              white-space: nowrap;
+              font-variant-numeric: tabular-nums;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-compass-line.is-next {
+              align-items: center;
+              gap: 5px;
+              font-size: 10px;
+              line-height: 1.25;
+              color: var(--cwb-stack-muted);
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-compass-line.is-next > span:last-child {
+              min-width: 0;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-compass-next-dot {
+              flex: none;
+              width: 5px;
+              height: 5px;
+              border-radius: 50%;
+              background: var(--cwb-stack-accent);
+              box-shadow: 0 0 0 2px var(--cwb-stack-soft);
+            }
+
+            /* 本周节奏卡 · 数值标签与紧凑柱形 */
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-week {
+              gap: 18px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-week-summary {
+              min-width: 112px;
+              padding-right: 14px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-week-bars {
+              gap: 6px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-bar-col {
+              gap: 3px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-bar-num {
+              display: block;
+              min-height: 9px;
+              font-size: 8.5px;
+              line-height: 1;
+              font-weight: 700;
+              color: var(--cwb-stack-muted);
+              opacity: 0;
+              font-variant-numeric: tabular-nums;
+              transition: opacity .2s ease, color .2s ease;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-bar-col.has-data .cwb-wb-stack-bar-num {
+              opacity: .62;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-bar-col.is-today .cwb-wb-stack-bar-num {
+              color: var(--cwb-stack-ink);
+              opacity: .92;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-bar-col.is-future .cwb-wb-stack-bar-num {
+              opacity: 0;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-bar {
+              height: 40px;
+              padding: 3px;
+              border-radius: 10px;
+            }
+            .cwb-board.cwb-wb-shell .cwb-wb-stack-bar i {
+              border-radius: 6px;
+            }
+
+            /* ChatGPT：终端描边与硬阴影 */
+            .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-stack-wrap {
+              --cwb-stack-btn-ink: #FFFFFF;
+              --cwb-stack-danger: #111111;
+              --cwb-stack-danger-soft: rgba(17, 17, 17, .08);
+              --cwb-stack-input-bg: #F7F7F7;
+              --cwb-stack-input-focus-bg: #FFFFFF;
+              --cwb-stack-row-hover: #F2F2F2;
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-stack-note-input {
+              height: 30px;
+              border-radius: 8px;
+              border-color: rgba(17, 17, 17, .28);
+              font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+              font-size: 10.5px;
+              letter-spacing: -.01em;
+              box-shadow: none;
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-stack-note-input:focus {
+              border-color: #111111;
+              box-shadow: 2px 2px 0 rgba(17, 17, 17, .16);
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-stack-note-add {
+              border-radius: 8px;
+              border: 1px solid #111111;
+              box-shadow: 2px 2px 0 rgba(17, 17, 17, .18);
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-stack-note-add:hover:not(:disabled) {
+              transform: translate(-1px, -1px);
+              box-shadow: 3px 3px 0 rgba(17, 17, 17, .2);
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-stack-note-open,
+            .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-stack-compass-line.is-phase span,
+            .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-stack-compass-line.is-exam em,
+            .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-stack-note-more {
+              font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-stack-note-open:hover {
+              color: #111111;
+              background: #F1F1F1;
+              border-color: rgba(17, 17, 17, .14);
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-stack-note-row.is-done .cwb-wb-stack-note-check {
+              color: #FFFFFF;
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-stack-note-pin {
+              color: #111111;
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-stack-ring-arc {
+              filter: none;
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-stack-compass-next-dot {
+              border-radius: 1px;
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="chatgpt"] .cwb-wb-stack-note-input::placeholder {
+              color: #777777;
+              opacity: .8;
+            }
+
+            /* Claude：暖纸质感与柔和光斑 */
+            .cwb-board.cwb-wb-shell[data-cw-style="claude"] .cwb-wb-stack-compass-line.is-phase b,
+            .cwb-board.cwb-wb-shell:not([data-cw-style]) .cwb-wb-stack-compass-line.is-phase b {
+              font-family: var(--cw-serif);
+              font-size: 14px;
+              letter-spacing: .01em;
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="claude"] .cwb-wb-stack-note-add,
+            .cwb-board.cwb-wb-shell:not([data-cw-style]) .cwb-wb-stack-note-add {
+              background: linear-gradient(145deg, #D27250 0%, #BD5A3B 100%);
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="claude"] .cwb-wb-stack-ring-arc,
+            .cwb-board.cwb-wb-shell:not([data-cw-style]) .cwb-wb-stack-ring-arc {
+              filter: drop-shadow(0 0 4px rgba(201, 100, 66, .28));
+            }
+
+            /* DeepSeek：深海蓝青荧光 */
+            .cwb-board.cwb-wb-shell[data-cw-style="dsh"] .cwb-wb-stack-wrap {
+              --cwb-stack-btn-ink: #06213C;
+              --cwb-stack-danger: #FFB4A2;
+              --cwb-stack-danger-soft: rgba(255, 140, 120, .14);
+              --cwb-stack-input-bg: rgba(4, 24, 46, .52);
+              --cwb-stack-input-focus-bg: rgba(5, 27, 52, .82);
+              --cwb-stack-row-hover: rgba(127, 201, 255, .1);
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="dsh"] .cwb-wb-stack-note-input {
+              border-color: var(--cwb-stack-border);
+              box-shadow: inset 0 1px 2px rgba(0, 8, 22, .3);
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="dsh"] .cwb-wb-stack-note-input:focus {
+              border-color: #7CD8FF;
+              box-shadow: 0 0 0 3px rgba(124, 216, 255, .13), 0 0 16px -6px rgba(124, 216, 255, .65);
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="dsh"] .cwb-wb-stack-note-add {
+              background: linear-gradient(145deg, #9BE3FF 0%, #63BDFF 100%);
+              box-shadow: 0 0 14px -5px rgba(124, 216, 255, .78);
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="dsh"] .cwb-wb-stack-note-add:hover:not(:disabled) {
+              filter: brightness(1.08);
+              box-shadow: 0 0 18px -4px rgba(124, 216, 255, .85);
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="dsh"] .cwb-wb-stack-ring-arc {
+              filter: drop-shadow(0 0 4px rgba(124, 216, 255, .62));
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="dsh"] .cwb-wb-stack-note-open:hover {
+              color: #7CD8FF;
+              background: rgba(127, 201, 255, .14);
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="dsh"] .cwb-wb-stack-progress {
+              background: rgba(127, 201, 255, .14);
+              box-shadow: inset 0 0 0 1px rgba(124, 216, 255, .08);
+            }
+            .cwb-board.cwb-wb-shell[data-cw-style="dsh"] .cwb-wb-stack-progress i {
+              background: linear-gradient(90deg, #63BDFF 0%, #8FE4FF 60%, #A5B4FF 100%);
+              box-shadow: 0 0 10px rgba(124, 216, 255, .65);
+            }
+
+            /* 关闭动效时保持稳定 */
+            .cwb-board.cwb-wb-shell[data-cw-motion="off"] .cwb-wb-stack-progress i,
+            .cwb-board.cwb-wb-shell[data-cw-motion="off"] .cwb-wb-stack-ring-arc,
+            .cwb-board.cwb-wb-shell[data-cw-motion="off"] .cwb-wb-stack-note-add,
+            .cwb-board.cwb-wb-shell[data-cw-motion="off"] .cwb-wb-stack-note-input,
+            .cwb-board.cwb-wb-shell[data-cw-motion="off"] .cwb-wb-stack-bar-num,
+            .cwb-board.cwb-wb-shell[data-cw-motion="off"] .cwb-wb-stack-note-row {
+              transition: none !important;
+            }
+
+            /* 便签墙：独立挂载到 body，不依赖 .cwb-board 的作用域 */
+            .cwb-sticky-wall-layer {
+              --cwb-wall-panel-bg: linear-gradient(155deg, #FFFDF8 0%, #FBF4E7 100%);
+              --cwb-wall-ink: #2B2118;
+              --cwb-wall-muted: #806D5C;
+              --cwb-wall-line: rgba(122, 94, 68, .18);
+              --cwb-wall-border: rgba(151, 112, 80, .28);
+              --cwb-wall-soft: rgba(188, 143, 105, .14);
+              --cwb-wall-accent: #C96442;
+              --cwb-wall-accent-ink: #FFFDF8;
+              --cwb-wall-input-bg: #FBF4E8;
+              --cwb-wall-focus: rgba(201, 100, 66, .24);
+              --cwb-wall-chip-bg: #F3E8D7;
+              --cwb-wall-chip-on: #FFFDF8;
+              --cwb-wall-danger: #AF4A37;
+              --cwb-wall-danger-soft: rgba(175, 74, 55, .12);
+              --cwb-wall-backdrop: rgba(38, 25, 14, .48);
+              --cwb-wall-shadow: 0 34px 90px -32px rgba(62, 38, 17, .55), 0 14px 34px -20px rgba(62, 38, 17, .35);
+              --cwb-wall-radius: 26px;
+              --cwb-wall-serif: "Noto Serif SC", "Songti SC", STSong, Georgia, serif;
+              --cwb-wall-sans: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+              --cwb-wall-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+              --cwb-wall-note-shadow: 0 14px 24px -18px rgba(50, 30, 12, .55), 0 2px 5px rgba(50, 30, 12, .08);
+              position: fixed;
+              inset: 0;
+              z-index: 2147483000;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              padding: 28px;
+              color: var(--cwb-wall-ink);
+              font-family: var(--cwb-wall-sans);
+              line-height: 1.45;
+              -webkit-font-smoothing: antialiased;
+            }
+            .cwb-sticky-wall-layer,
+            .cwb-sticky-wall-layer * {
+              box-sizing: border-box;
+            }
+            .cwb-sticky-wall-backdrop {
+              position: absolute;
+              inset: 0;
+              background: var(--cwb-wall-backdrop);
+              -webkit-backdrop-filter: blur(8px) saturate(.9);
+              backdrop-filter: blur(8px) saturate(.9);
+              animation: cwbStickyBackdropIn .22s ease both;
+            }
+            .cwb-sticky-wall {
+              position: relative;
+              z-index: 1;
+              width: min(980px, 100%);
+              max-height: min(780px, calc(100vh - 56px));
+              display: flex;
+              flex-direction: column;
+              overflow: hidden;
+              border: 1px solid var(--cwb-wall-border);
+              border-radius: var(--cwb-wall-radius);
+              background: var(--cwb-wall-panel-bg);
+              color: var(--cwb-wall-ink);
+              box-shadow: var(--cwb-wall-shadow);
+              animation: cwbStickyWallIn .32s cubic-bezier(.22, .8, .3, 1) both;
+            }
+            .cwb-sticky-wall-head {
+              flex: none;
+              display: flex;
+              align-items: flex-start;
+              justify-content: space-between;
+              gap: 16px;
+              padding: 22px 26px 16px;
+              border-bottom: 1px dashed var(--cwb-wall-line);
+              background: radial-gradient(circle at 92% -24%, var(--cwb-wall-soft), transparent 58%);
+            }
+            .cwb-sticky-wall-heading {
+              min-width: 0;
+            }
+            .cwb-sticky-wall-kicker {
+              display: block;
+              color: var(--cwb-wall-accent);
+              font-size: 10px;
+              font-weight: 800;
+              letter-spacing: .18em;
+              line-height: 1.2;
+            }
+            .cwb-sticky-wall-heading h2 {
+              margin: 5px 0 3px;
+              font-size: 25px;
+              font-weight: 800;
+              line-height: 1.12;
+              letter-spacing: -.01em;
+            }
+            .cwb-sticky-wall-heading p {
+              margin: 0;
+              color: var(--cwb-wall-muted);
+              font-size: 12px;
+              line-height: 1.45;
+            }
+            .cwb-sticky-wall-close {
+              appearance: none;
+              -webkit-appearance: none;
+              flex: none;
+              width: 34px;
+              height: 34px;
+              padding: 0;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              border: 1px solid var(--cwb-wall-line);
+              border-radius: 50%;
+              background: var(--cwb-wall-soft);
+              color: var(--cwb-wall-muted);
+              font: inherit;
+              font-size: 21px;
+              line-height: 1;
+              cursor: pointer;
+              transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease;
+            }
+            .cwb-sticky-wall-close:hover {
+              color: var(--cwb-wall-ink);
+              border-color: var(--cwb-wall-border);
+              background: var(--cwb-wall-chip-bg);
+              transform: rotate(4deg);
+            }
+            .cwb-sticky-wall-composer {
+              flex: none;
+              display: flex;
+              flex-direction: column;
+              gap: 10px;
+              padding: 16px 26px 12px;
+            }
+            .cwb-sticky-wall-input {
+              display: block;
+              width: 100%;
+              min-height: 64px;
+              max-height: 150px;
+              padding: 11px 13px;
+              resize: vertical;
+              border: 1px solid var(--cwb-wall-line);
+              border-radius: 14px;
+              background: var(--cwb-wall-input-bg);
+              color: var(--cwb-wall-ink);
+              font: inherit;
+              font-size: 13.5px;
+              line-height: 1.55;
+              outline: none;
+              transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+            }
+            .cwb-sticky-wall-input::placeholder {
+              color: var(--cwb-wall-muted);
+              opacity: .75;
+            }
+            .cwb-sticky-wall-input:focus {
+              border-color: var(--cwb-wall-accent);
+              box-shadow: 0 0 0 3px var(--cwb-wall-focus);
+            }
+            .cwb-sticky-wall-composer-bar {
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              min-width: 0;
+            }
+            .cwb-sticky-wall-colors {
+              display: flex;
+              align-items: center;
+              gap: 5px;
+              flex-wrap: wrap;
+            }
+            .cwb-sticky-wall-color {
+              appearance: none;
+              -webkit-appearance: none;
+              width: 25px;
+              height: 25px;
+              padding: 0;
+              border: 1.5px solid transparent;
+              border-radius: 50%;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              background: transparent;
+              cursor: pointer;
+              transition: border-color .18s ease, transform .18s ease, background .18s ease;
+            }
+            .cwb-sticky-wall-color span {
+              display: block;
+              width: 15px;
+              height: 15px;
+              border-radius: 50%;
+              box-shadow: inset 0 0 0 1px rgba(60, 40, 20, .14);
+            }
+            .cwb-sticky-wall-color[data-note-color="amber"] span { background: #EFC973; }
+            .cwb-sticky-wall-color[data-note-color="clay"] span { background: #E4A184; }
+            .cwb-sticky-wall-color[data-note-color="sage"] span { background: #A9C18F; }
+            .cwb-sticky-wall-color[data-note-color="blue"] span { background: #93BBD4; }
+            .cwb-sticky-wall-color[data-note-color="rose"] span { background: #DCA3AF; }
+            .cwb-sticky-wall-color:hover {
+              transform: scale(1.08);
+            }
+            .cwb-sticky-wall-color.is-on {
+              border-color: var(--cwb-wall-ink);
+              background: var(--cwb-wall-soft);
+            }
+            .cwb-sticky-wall-count {
+              margin-left: auto;
+              color: var(--cwb-wall-muted);
+              font-size: 10.5px;
+              line-height: 1;
+              white-space: nowrap;
+              font-variant-numeric: tabular-nums;
+              opacity: .8;
+            }
+            .cwb-sticky-wall-add {
+              appearance: none;
+              -webkit-appearance: none;
+              flex: none;
+              height: 34px;
+              padding: 0 16px;
+              border: 1px solid transparent;
+              border-radius: 999px;
+              background: var(--cwb-wall-accent);
+              color: var(--cwb-wall-accent-ink);
+              font: inherit;
+              font-size: 12px;
+              font-weight: 700;
+              letter-spacing: .01em;
+              cursor: pointer;
+              box-shadow: 0 6px 14px -8px rgba(60, 36, 18, .5);
+              transition: transform .18s ease, box-shadow .18s ease, filter .18s ease, opacity .18s ease;
+            }
+            .cwb-sticky-wall-add:hover:not(:disabled) {
+              transform: translateY(-1px);
+              filter: brightness(1.04);
+              box-shadow: 0 8px 18px -8px rgba(60, 36, 18, .55);
+            }
+            .cwb-sticky-wall-add:active:not(:disabled) {
+              transform: translateY(0);
+            }
+            .cwb-sticky-wall-add:disabled {
+              opacity: .4;
+              cursor: not-allowed;
+              box-shadow: none;
+            }
+            .cwb-sticky-wall-tools {
+              flex: none;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 10px 12px;
+              flex-wrap: wrap;
+              padding: 2px 26px 12px;
+            }
+            .cwb-sticky-wall-filters {
+              display: inline-flex;
+              align-items: center;
+              gap: 2px;
+              padding: 3px;
+              border-radius: 999px;
+              background: var(--cwb-wall-soft);
+            }
+            .cwb-sticky-wall-filter {
+              appearance: none;
+              -webkit-appearance: none;
+              border: 0;
+              border-radius: 999px;
+              padding: 6px 12px;
+              background: transparent;
+              color: var(--cwb-wall-muted);
+              font: inherit;
+              font-size: 11px;
+              font-weight: 600;
+              line-height: 1;
+              white-space: nowrap;
+              cursor: pointer;
+              transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+            }
+            .cwb-sticky-wall-filter:hover {
+              color: var(--cwb-wall-ink);
+            }
+            .cwb-sticky-wall-filter.is-on {
+              background: var(--cwb-wall-chip-on);
+              color: var(--cwb-wall-ink);
+              box-shadow: 0 1px 5px rgba(50, 30, 12, .14);
+            }
+            .cwb-sticky-wall-clear {
+              appearance: none;
+              -webkit-appearance: none;
+              border: 1px solid transparent;
+              border-radius: 999px;
+              padding: 6px 11px;
+              background: transparent;
+              color: var(--cwb-wall-muted);
+              font: inherit;
+              font-size: 11px;
+              line-height: 1;
+              white-space: nowrap;
+              cursor: pointer;
+              transition: color .18s ease, background .18s ease, border-color .18s ease;
+            }
+            .cwb-sticky-wall-clear:hover:not(:disabled) {
+              color: var(--cwb-wall-danger);
+              background: var(--cwb-wall-danger-soft);
+            }
+            .cwb-sticky-wall-clear.is-armed {
+              color: var(--cwb-wall-danger);
+              background: var(--cwb-wall-danger-soft);
+              border-color: var(--cwb-wall-danger);
+              font-weight: 700;
+            }
+            .cwb-sticky-wall-clear:disabled {
+              opacity: .5;
+              cursor: wait;
+            }
+            .cwb-sticky-wall-error {
+              flex: none;
+              margin: 0 26px 10px;
+              padding: 8px 12px;
+              border-radius: 10px;
+              background: var(--cwb-wall-danger-soft);
+              color: var(--cwb-wall-danger);
+              font-size: 11.5px;
+              line-height: 1.4;
+            }
+            .cwb-sticky-wall-grid {
+              flex: 1;
+              min-height: 0;
+              overflow-y: auto;
+              overscroll-behavior: contain;
+              display: grid;
+              grid-template-columns: repeat(auto-fill, minmax(206px, 1fr));
+              align-content: start;
+              gap: 16px;
+              padding: 8px 26px 26px;
+            }
+            .cwb-sticky-wall-grid::-webkit-scrollbar {
+              width: 8px;
+            }
+            .cwb-sticky-wall-grid::-webkit-scrollbar-track {
+              background: transparent;
+            }
+            .cwb-sticky-wall-grid::-webkit-scrollbar-thumb {
+              border: 2px solid transparent;
+              border-radius: 999px;
+              background: var(--cwb-wall-line);
+              background-clip: padding-box;
+            }
+            .cwb-sticky-wall-empty {
+              grid-column: 1 / -1;
+              min-height: 190px;
+              padding: 34px 18px;
+              border: 1px dashed var(--cwb-wall-line);
+              border-radius: 18px;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              gap: 6px;
+              text-align: center;
+              color: var(--cwb-wall-muted);
+            }
+            .cwb-sticky-wall-empty-icon {
+              width: 48px;
+              height: 48px;
+              margin-bottom: 4px;
+              border-radius: 15px;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              background: var(--cwb-wall-soft);
+              color: var(--cwb-wall-accent);
+            }
+            .cwb-sticky-wall-empty b {
+              color: var(--cwb-wall-ink);
+              font-size: 13.5px;
+              font-weight: 700;
+            }
+            .cwb-sticky-wall-empty > span:last-child {
+              font-size: 11.5px;
+              line-height: 1.5;
+              opacity: .85;
+            }
+
+            /* 便签纸 */
+            .cwb-sticky-note {
+              position: relative;
+              display: flex;
+              flex-direction: column;
+              gap: 9px;
+              min-height: 150px;
+              padding: 20px 13px 11px;
+              border: 1px solid var(--note-edge);
+              border-radius: 5px 5px 11px 5px;
+              background: linear-gradient(158deg, var(--note-bg) 0%, var(--note-bg-2) 100%);
+              color: var(--note-ink);
+              box-shadow: var(--cwb-wall-note-shadow);
+              transform: rotate(var(--cwb-note-tilt, 0deg));
+              transition: transform .22s ease, box-shadow .22s ease, opacity .22s ease;
+              animation: cwbStickyNoteIn .26s ease;
+            }
+            .cwb-sticky-note::after {
+              content: "";
+              position: absolute;
+              right: 0;
+              bottom: 0;
+              width: 18px;
+              height: 18px;
+              border-bottom-right-radius: 10px;
+              background: linear-gradient(135deg, rgba(60, 35, 15, 0) 0%, rgba(60, 35, 15, .09) 58%, rgba(60, 35, 15, .16) 100%);
+              pointer-events: none;
+            }
+            .cwb-sticky-note:hover {
+              transform: rotate(0deg) translateY(-3px);
+              box-shadow: 0 20px 30px -18px rgba(45, 26, 10, .58), 0 3px 8px rgba(45, 26, 10, .1);
+            }
+            .cwb-sticky-note.is-amber {
+              --note-bg: #FFF0C2;
+              --note-bg-2: #FBE4A8;
+              --note-ink: #533E15;
+              --note-edge: #E7C87E;
+              --note-edge-strong: #C9A24D;
+              --note-tape: rgba(226, 184, 92, .55);
+              --note-accent: #B88424;
+            }
+            .cwb-sticky-note.is-clay {
+              --note-bg: #F9DFD0;
+              --note-bg-2: #F3CDB9;
+              --note-ink: #5B3324;
+              --note-edge: #E3B29B;
+              --note-edge-strong: #C88A6F;
+              --note-tape: rgba(206, 142, 114, .5);
+              --note-accent: #B86748;
+            }
+            .cwb-sticky-note.is-sage {
+              --note-bg: #E7F0DC;
+              --note-bg-2: #D8E7C8;
+              --note-ink: #39502D;
+              --note-edge: #B9D1A4;
+              --note-edge-strong: #8FAE77;
+              --note-tape: rgba(145, 180, 118, .5);
+              --note-accent: #64874B;
+            }
+            .cwb-sticky-note.is-blue {
+              --note-bg: #DFEDF6;
+              --note-bg-2: #CDE2F0;
+              --note-ink: #2A475B;
+              --note-edge: #ABC9DD;
+              --note-edge-strong: #7CA6C1;
+              --note-tape: rgba(124, 166, 193, .48);
+              --note-accent: #4A7F9F;
+            }
+            .cwb-sticky-note.is-rose {
+              --note-bg: #F8E0E5;
+              --note-bg-2: #F2CCD4;
+              --note-ink: #5A3039;
+              --note-edge: #DFB0BA;
+              --note-edge-strong: #C28391;
+              --note-tape: rgba(194, 131, 145, .48);
+              --note-accent: #B06478;
+            }
+            .cwb-sticky-note-tape {
+              position: absolute;
+              top: -7px;
+              left: 50%;
+              width: 48px;
+              height: 14px;
+              transform: translateX(-50%) rotate(-2deg);
+              border-radius: 2px;
+              background: var(--note-tape);
+              box-shadow: 0 1px 2px rgba(60, 35, 15, .1);
+              clip-path: polygon(3% 0, 100% 4%, 97% 100%, 0 94%);
+              opacity: .9;
+              pointer-events: none;
+            }
+            .cwb-sticky-note.is-pinned {
+              box-shadow: 0 0 0 1.5px var(--note-edge-strong), var(--cwb-wall-note-shadow);
+            }
+            .cwb-sticky-note.is-done {
+              opacity: .78;
+            }
+            .cwb-sticky-note-top {
+              display: flex;
+              align-items: center;
+              gap: 7px;
+              min-width: 0;
+            }
+            .cwb-sticky-note-check {
+              appearance: none;
+              -webkit-appearance: none;
+              flex: none;
+              width: 18px;
+              height: 18px;
+              padding: 0;
+              border: 1.5px solid var(--note-edge-strong);
+              border-radius: 50%;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              background: rgba(255, 255, 255, .3);
+              color: var(--note-bg);
+              cursor: pointer;
+              opacity: .78;
+              transition: background .16s ease, color .16s ease, opacity .16s ease, transform .16s ease;
+            }
+            .cwb-sticky-note-check:hover:not(:disabled) {
+              opacity: 1;
+              transform: scale(1.08);
+              background: rgba(255, 255, 255, .58);
+            }
+            .cwb-sticky-note.is-done .cwb-sticky-note-check {
+              background: var(--note-ink);
+              border-color: var(--note-ink);
+              color: var(--note-bg);
+              opacity: 1;
+            }
+            .cwb-sticky-note-tag {
+              display: inline-flex;
+              align-items: center;
+              gap: 4px;
+              min-width: 0;
+              margin-right: auto;
+              font-size: 10px;
+              font-weight: 700;
+              line-height: 1.2;
+              letter-spacing: .02em;
+              opacity: .74;
+              white-space: nowrap;
+            }
+            .cwb-sticky-note-tag i {
+              width: 5px;
+              height: 5px;
+              border-radius: 50%;
+              background: var(--note-accent);
+              flex: none;
+            }
+            .cwb-sticky-note-actions {
+              display: flex;
+              align-items: center;
+              gap: 1px;
+              flex: none;
+              opacity: .62;
+              transition: opacity .18s ease;
+            }
+            .cwb-sticky-note:hover .cwb-sticky-note-actions,
+            .cwb-sticky-note:focus-within .cwb-sticky-note-actions {
+              opacity: 1;
+            }
+            .cwb-sticky-note-act {
+              appearance: none;
+              -webkit-appearance: none;
+              width: 24px;
+              height: 24px;
+              padding: 0;
+              border: 0;
+              border-radius: 7px;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              background: transparent;
+              color: var(--note-ink);
+              cursor: pointer;
+              opacity: .78;
+              transition: background .16s ease, color .16s ease, opacity .16s ease;
+            }
+            .cwb-sticky-note-act:hover:not(:disabled) {
+              opacity: 1;
+              background: rgba(255, 255, 255, .4);
+            }
+            .cwb-sticky-note-act.is-pin.is-on {
+              color: var(--note-accent);
+              opacity: 1;
+              background: rgba(255, 255, 255, .36);
+            }
+            .cwb-sticky-note-act.is-del:hover:not(:disabled),
+            .cwb-sticky-note-act.is-del.is-armed {
+              color: #8E2F1F;
+              background: rgba(180, 66, 46, .16);
+              opacity: 1;
+            }
+            .cwb-sticky-note-act:disabled {
+              opacity: .32;
+              cursor: wait;
+            }
+            .cwb-sticky-note-text {
+              flex: 1;
+              margin: 0;
+              min-width: 0;
+              font-size: 13px;
+              line-height: 1.58;
+              white-space: pre-wrap;
+              overflow-wrap: anywhere;
+            }
+            .cwb-sticky-note.is-done .cwb-sticky-note-text {
+              text-decoration: line-through;
+              text-decoration-thickness: 1px;
+              opacity: .58;
+            }
+            .cwb-sticky-note-edit {
+              flex: 1;
+              display: flex;
+              flex-direction: column;
+              gap: 7px;
+              min-width: 0;
+            }
+            .cwb-sticky-note-edit-input {
+              display: block;
+              width: 100%;
+              min-height: 84px;
+              padding: 8px 9px;
+              resize: vertical;
+              border: 1px solid var(--note-edge-strong);
+              border-radius: 8px;
+              background: rgba(255, 255, 255, .5);
+              color: var(--note-ink);
+              font: inherit;
+              font-size: 12.5px;
+              line-height: 1.5;
+              outline: none;
+            }
+            .cwb-sticky-note-edit-input:focus {
+              box-shadow: 0 0 0 2px var(--note-edge-strong);
+              background: rgba(255, 255, 255, .66);
+            }
+            .cwb-sticky-note-edit-bar {
+              display: flex;
+              align-items: center;
+              gap: 6px;
+            }
+            .cwb-sticky-note-edit-bar > span {
+              margin-right: auto;
+              font-size: 10px;
+              opacity: .62;
+              font-variant-numeric: tabular-nums;
+            }
+            .cwb-sticky-note-edit-cancel,
+            .cwb-sticky-note-edit-save {
+              appearance: none;
+              -webkit-appearance: none;
+              padding: 4px 10px;
+              border: 1px solid var(--note-edge-strong);
+              border-radius: 7px;
+              background: transparent;
+              color: var(--note-ink);
+              font: inherit;
+              font-size: 11px;
+              font-weight: 600;
+              line-height: 1.25;
+              cursor: pointer;
+              transition: background .16s ease, opacity .16s ease;
+            }
+            .cwb-sticky-note-edit-cancel:hover {
+              background: rgba(255, 255, 255, .36);
+            }
+            .cwb-sticky-note-edit-save {
+              border-color: transparent;
+              background: var(--note-ink);
+              color: var(--note-bg);
+            }
+            .cwb-sticky-note-edit-save:hover:not(:disabled) {
+              opacity: .88;
+            }
+            .cwb-sticky-note-edit-save:disabled {
+              opacity: .4;
+              cursor: not-allowed;
+            }
+            .cwb-sticky-note-foot {
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              min-height: 16px;
+              font-size: 10px;
+              line-height: 1.2;
+              opacity: .62;
+              font-variant-numeric: tabular-nums;
+            }
+            .cwb-sticky-note-foot em {
+              margin-left: auto;
+              padding: 2px 6px;
+              border: 1px solid var(--note-edge);
+              border-radius: 999px;
+              background: rgba(255, 255, 255, .34);
+              font-style: normal;
+              font-size: 9.5px;
+              line-height: 1.1;
+              white-space: nowrap;
+            }
+
+            /* 便签墙 · ChatGPT：黑白硬朗 */
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] {
+              --cwb-wall-panel-bg: #FFFFFF;
+              --cwb-wall-ink: #111111;
+              --cwb-wall-muted: #676767;
+              --cwb-wall-line: rgba(17, 17, 17, .14);
+              --cwb-wall-border: #171717;
+              --cwb-wall-soft: #F4F4F4;
+              --cwb-wall-accent: #111111;
+              --cwb-wall-accent-ink: #FFFFFF;
+              --cwb-wall-input-bg: #FAFAFA;
+              --cwb-wall-focus: rgba(17, 17, 17, .14);
+              --cwb-wall-chip-bg: #F1F1F1;
+              --cwb-wall-chip-on: #FFFFFF;
+              --cwb-wall-danger: #111111;
+              --cwb-wall-danger-soft: rgba(17, 17, 17, .08);
+              --cwb-wall-backdrop: rgba(18, 18, 18, .42);
+              --cwb-wall-shadow: 8px 8px 0 rgba(17, 17, 17, .16), 0 30px 70px -34px rgba(0, 0, 0, .4);
+              --cwb-wall-radius: 20px;
+              --cwb-wall-note-shadow: 4px 4px 0 rgba(17, 17, 17, .16);
+            }
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] .cwb-sticky-wall {
+              border-width: 1.5px;
+            }
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] .cwb-sticky-wall-head {
+              border-bottom: 1.5px solid #171717;
+              background: #FFFFFF;
+            }
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] .cwb-sticky-wall-kicker {
+              font-family: var(--cwb-wall-mono);
+              letter-spacing: .12em;
+            }
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] .cwb-sticky-wall-heading h2 {
+              font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, "Microsoft YaHei", monospace;
+              letter-spacing: -.02em;
+            }
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] .cwb-sticky-wall-close:hover {
+              transform: none;
+              background: #111111;
+              color: #FFFFFF;
+              border-color: #111111;
+            }
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] .cwb-sticky-wall-input {
+              border-radius: 10px;
+              border-color: rgba(17, 17, 17, .3);
+              font-family: var(--cwb-wall-mono);
+              font-size: 12px;
+            }
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] .cwb-sticky-wall-input:focus {
+              border-color: #111111;
+              box-shadow: 3px 3px 0 rgba(17, 17, 17, .14);
+            }
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] .cwb-sticky-wall-color.is-on {
+              border-color: #111111;
+            }
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] .cwb-sticky-wall-add {
+              border-radius: 10px;
+              border: 1px solid #111111;
+              box-shadow: 3px 3px 0 rgba(17, 17, 17, .18);
+            }
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] .cwb-sticky-wall-add:hover:not(:disabled) {
+              transform: translate(-1px, -1px);
+              box-shadow: 4px 4px 0 rgba(17, 17, 17, .2);
+              filter: none;
+            }
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] .cwb-sticky-wall-filters {
+              border-radius: 8px;
+              border: 1px solid rgba(17, 17, 17, .18);
+            }
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] .cwb-sticky-wall-filter {
+              border-radius: 6px;
+              font-family: var(--cwb-wall-mono);
+            }
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] .cwb-sticky-wall-filter.is-on {
+              background: #111111;
+              color: #FFFFFF;
+              box-shadow: none;
+            }
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] .cwb-sticky-wall-clear.is-armed {
+              color: #FFFFFF;
+              background: #111111;
+              border-color: #111111;
+            }
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] .cwb-sticky-note {
+              border: 1.5px solid #111111;
+              border-radius: 12px;
+              transform: none;
+              box-shadow: 4px 4px 0 rgba(17, 17, 17, .16);
+            }
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] .cwb-sticky-note:hover {
+              transform: translateY(-2px);
+              box-shadow: 6px 6px 0 rgba(17, 17, 17, .2);
+            }
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] .cwb-sticky-note::after {
+              display: none;
+            }
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] .cwb-sticky-note-tape {
+              top: -5px;
+              width: 38px;
+              height: 8px;
+              border-radius: 3px;
+              background: #111111;
+              opacity: .2;
+              clip-path: none;
+              transform: translateX(-50%);
+            }
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] .cwb-sticky-note.is-pinned {
+              box-shadow: 4px 4px 0 var(--note-edge-strong), 4px 4px 0 1.5px #111111;
+            }
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] .cwb-sticky-note-tag {
+              font-family: var(--cwb-wall-mono);
+            }
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] .cwb-sticky-note-act.is-del:hover:not(:disabled),
+            .cwb-sticky-wall-layer[data-cw-style="chatgpt"] .cwb-sticky-note-act.is-del.is-armed {
+              color: #111111;
+              background: rgba(17, 17, 17, .12);
+            }
+
+            /* 便签墙 · DeepSeek：深海蓝与青色荧光 */
+            .cwb-sticky-wall-layer[data-cw-style="dsh"] {
+              --cwb-wall-panel-bg: linear-gradient(155deg, #123F6C 0%, #0C2D50 55%, #081F3A 100%);
+              --cwb-wall-ink: #EAF6FF;
+              --cwb-wall-muted: rgba(185, 221, 250, .68);
+              --cwb-wall-line: rgba(156, 215, 255, .18);
+              --cwb-wall-border: rgba(125, 208, 255, .34);
+              --cwb-wall-soft: rgba(127, 201, 255, .12);
+              --cwb-wall-accent: #7CD8FF;
+              --cwb-wall-accent-ink: #06213C;
+              --cwb-wall-input-bg: rgba(4, 24, 46, .55);
+              --cwb-wall-focus: rgba(124, 216, 255, .18);
+              --cwb-wall-chip-bg: rgba(127, 201, 255, .12);
+              --cwb-wall-chip-on: rgba(124, 216, 255, .2);
+              --cwb-wall-danger: #FFB4A2;
+              --cwb-wall-danger-soft: rgba(255, 140, 120, .14);
+              --cwb-wall-backdrop: rgba(3, 12, 24, .64);
+              --cwb-wall-shadow: 0 38px 96px -26px rgba(0, 8, 24, .92), 0 0 56px -22px rgba(96, 196, 255, .6), inset 0 0 0 1px rgba(124, 216, 255, .06);
+              --cwb-wall-radius: 24px;
+              --cwb-wall-note-shadow: 0 18px 26px -18px rgba(0, 8, 22, .78), 0 0 0 1px rgba(255, 255, 255, .26) inset;
+            }
+            .cwb-sticky-wall-layer[data-cw-style="dsh"] .cwb-sticky-wall-head {
+              background: radial-gradient(circle at 90% -30%, rgba(124, 216, 255, .2), transparent 58%);
+            }
+            .cwb-sticky-wall-layer[data-cw-style="dsh"] .cwb-sticky-wall-input {
+              box-shadow: inset 0 1px 2px rgba(0, 8, 22, .35);
+            }
+            .cwb-sticky-wall-layer[data-cw-style="dsh"] .cwb-sticky-wall-input:focus {
+              border-color: #7CD8FF;
+              box-shadow: 0 0 0 3px rgba(124, 216, 255, .13), 0 0 22px -8px rgba(124, 216, 255, .7);
+            }
+            .cwb-sticky-wall-layer[data-cw-style="dsh"] .cwb-sticky-wall-add {
+              background: linear-gradient(145deg, #9BE3FF 0%, #63BDFF 100%);
+              box-shadow: 0 0 18px -6px rgba(124, 216, 255, .78);
+            }
+            .cwb-sticky-wall-layer[data-cw-style="dsh"] .cwb-sticky-wall-add:hover:not(:disabled) {
+              filter: brightness(1.08);
+              box-shadow: 0 0 22px -5px rgba(124, 216, 255, .85);
+            }
+            .cwb-sticky-wall-layer[data-cw-style="dsh"] .cwb-sticky-wall-color {
+              border-color: transparent;
+            }
+            .cwb-sticky-wall-layer[data-cw-style="dsh"] .cwb-sticky-wall-color.is-on {
+              border-color: #7CD8FF;
+              background: rgba(124, 216, 255, .16);
+              box-shadow: 0 0 10px -2px rgba(124, 216, 255, .55);
+            }
+            .cwb-sticky-wall-layer[data-cw-style="dsh"] .cwb-sticky-wall-filter.is-on {
+              background: rgba(124, 216, 255, .2);
+              color: #EAF6FF;
+              box-shadow: 0 0 0 1px rgba(124, 216, 255, .28), 0 0 12px -6px rgba(124, 216, 255, .6);
+            }
+            .cwb-sticky-wall-layer[data-cw-style="dsh"] .cwb-sticky-wall-clear.is-armed {
+              background: var(--cwb-wall-danger-soft);
+              border-color: var(--cwb-wall-danger);
+            }
+            .cwb-sticky-wall-layer[data-cw-style="dsh"] .cwb-sticky-wall-grid::-webkit-scrollbar-thumb {
+              background: rgba(124, 216, 255, .26);
+              background-clip: padding-box;
+            }
+            .cwb-sticky-wall-layer[data-cw-style="dsh"] .cwb-sticky-note:hover {
+              box-shadow: 0 20px 30px -18px rgba(0, 8, 22, .85), 0 0 22px -8px rgba(124, 216, 255, .55), 0 0 0 1px rgba(255, 255, 255, .32) inset;
+            }
+
+            .cwb-sticky-wall-layer button:focus-visible,
+            .cwb-sticky-wall-layer textarea:focus-visible {
+              outline: 2px solid var(--cwb-wall-accent);
+              outline-offset: 2px;
+            }
+            .cwb-sticky-wall-layer .cwb-sticky-note button:focus-visible {
+              outline: 2px solid var(--note-ink);
+              outline-offset: 1px;
+            }
+            @keyframes cwbStickyBackdropIn {
+              from { opacity: 0; }
+              to { opacity: 1; }
+            }
+            @keyframes cwbStickyWallIn {
+              from { opacity: 0; transform: translateY(14px) scale(.98); }
+              to { opacity: 1; transform: translateY(0) scale(1); }
+            }
+            @keyframes cwbStickyNoteIn {
+              from { opacity: 0; transform: translateY(8px) rotate(var(--cwb-note-tilt, 0deg)); }
+              to { opacity: 1; transform: rotate(var(--cwb-note-tilt, 0deg)); }
+            }
+
+            @media (max-width: 760px) {
+              .cwb-sticky-wall-layer { padding: 12px; }
+              .cwb-sticky-wall { max-height: calc(100vh - 24px); }
+              .cwb-sticky-wall-head { padding: 17px 18px 12px; }
+              .cwb-sticky-wall-heading h2 { font-size: 22px; }
+              .cwb-sticky-wall-composer { padding: 12px 18px 10px; }
+              .cwb-sticky-wall-tools { padding: 1px 18px 10px; }
+              .cwb-sticky-wall-error { margin: 0 18px 8px; }
+              .cwb-sticky-wall-grid { padding: 6px 18px 20px; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
+            }
+            @media (max-width: 640px) {
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-wrap { padding-bottom: 10px; }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-card {
+                min-height: 148px;
+                padding: 13px 27px 12px 14px;
+                gap: 9px;
+              }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-week { gap: 12px; }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-week-summary { min-width: 96px; padding-right: 12px; }
+            }
+            @media (max-width: 520px) {
+              .cwb-sticky-wall-composer-bar { flex-wrap: wrap; gap: 8px 10px; }
+              .cwb-sticky-wall-count { margin-left: auto; }
+              .cwb-sticky-wall-add { width: 100%; }
+              .cwb-sticky-wall-filters { max-width: 100%; overflow-x: auto; }
+              .cwb-sticky-wall-grid { grid-template-columns: 1fr; }
+              .cwb-sticky-note { min-height: 132px; }
+              .cwb-sticky-note-actions { opacity: 1; }
+            }
+            @media (max-width: 480px) {
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-card {
+                min-height: 142px;
+              }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-week {
+                grid-template-columns: 1fr;
+                gap: 8px;
+              }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-week-summary {
+                min-width: 0;
+                padding: 0 0 7px;
+                border-right: 0;
+                border-bottom: 1px dashed var(--cwb-stack-line);
+              }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-compass { gap: 10px; }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-ring { width: 66px; height: 66px; }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-ring-copy b { font-size: 17px; }
+              .cwb-board.cwb-wb-shell .cwb-wb-stack-compass-line.is-exam em { display: none; }
+            }
+            @media (prefers-reduced-motion: reduce) {
+              .cwb-sticky-wall-backdrop,
+              .cwb-sticky-wall,
+              .cwb-sticky-note {
+                animation: none !important;
+              }
+              .cwb-sticky-note,
+              .cwb-wb-stack-note-add,
+              .cwb-wb-stack-progress i,
+              .cwb-wb-stack-ring-arc,
+              .cwb-sticky-wall-add,
+              .cwb-sticky-wall-close {
+                transition: none !important;
+              }
+            }
+            @media (hover: none) {
+              .cwb-sticky-note-actions { opacity: 1; }
+              .cwb-sticky-note:hover { transform: rotate(var(--cwb-note-tilt, 0deg)); }
+            }
+
     `;
 
     function useSnapshot(form) {
@@ -8362,6 +12569,7 @@ window.__ModuleLoader__.load({
     const VIDEO_IMPORT_URL = "api/control-workbench/video-import";
     const VIDEO_SUBTITLE_URL = "api/control-workbench/video-subtitle";
     const VIBE_URL = "api/control-workbench/vibe-lessons";
+    const STICKY_URL = "api/control-workbench/sticky-notes";
     const VIBE_PROGRESS_KEY = "dsh-control-workbench.vibe.v1";
     const TAB_ID = "dsh-control-workbench/dashboard";
     const TAB_KIND = "control-dashboard";
@@ -8903,23 +13111,30 @@ window.__ModuleLoader__.load({
 
     // ── v0.26.0：阅读排版偏好（字号 / 密度 / 阅读字体）与本机工具 ──
     const TYPE_PREF_KEY = "dsh-control-workbench.type-prefs.v1";
+    const TYPE_PREF_VERSION = 2;
     const TYPE_PREF_EVENT = "cwb:type-prefs";
     const TYPE_FONT_OPTIONS = [["sm", "小"], ["md", "标准"], ["lg", "大"]];
     const TYPE_SPACE_OPTIONS = [["tight", "紧凑"], ["normal", "标准"], ["loose", "宽松"]];
     const TYPE_READ_OPTIONS = [["sans", "无衬线"], ["serif", "衬线"]];
-    const TYPE_STYLE_OPTIONS = [["claude", "Claude"], ["chatgpt", "ChatGPT"], ["dsh", "DSH"]];
+    const TYPE_STYLE_OPTIONS = [["claude", "Claude"], ["chatgpt", "ChatGPT"], ["dsh", "DeepSeek"]];
     // v0.45.0：详细版 / 简洁版显示模式与统一设置中心
     const TYPE_DETAIL_OPTIONS = [["detail", "详细版"], ["simple", "简洁版"]];
+    // v0.48.0：设置中心分类、灯光亮度与模块布局
+    const TYPE_LIGHT_OPTIONS = [["breathe", "呼吸"], ["flow", "流光"], ["steady", "静态"]];
+    const TYPE_WIDTH_OPTIONS = [["standard", "标准"], ["wide", "宽屏"], ["fluid", "铺满"]];
+    const TYPE_MASCOT_POS_OPTIONS = [["right", "右侧"], ["left", "左侧"]];
     const TYPE_DEFAULT_PREFS = {
       fontSize: "md", density: "normal", reading: "sans", style: "claude",
       detail: "detail", mascot: true, decor: true, motion: true, chatFloat: true,
+      edgeLight: true, lightLevel: 80, lightMode: "breathe", cardGlow: true,
+      contentWidth: "wide", mascotSide: "right", quickBar: true, stackBoard: true,
     };
     // v0.44.0：三套界面风格各自的看板娘、特征文案与装饰设定（v0.46.0 参考图角色重设计）
     const WB_STYLE_PROFILE = {
       claude: {
         short: "纸页手帐",
         badge: "Claude · 纸页手帐",
-        mascot: "小页",
+        mascot: "Claude",
         role: "暖阳向日葵看板娘",
         line: "慢慢来，把知识写成一页暖光。",
         tags: ["向日葵", "暖纸", "衬线"],
@@ -8928,7 +13143,7 @@ window.__ModuleLoader__.load({
       chatgpt: {
         short: "极简终端",
         badge: "ChatGPT · 极简终端",
-        mascot: "小简",
+        mascot: "ChatGPT",
         role: "霜白龙翼少女",
         line: "删掉多余，只留答案。",
         tags: ["白龙", "霜白", "终端"],
@@ -8936,12 +13151,12 @@ window.__ModuleLoader__.load({
       },
       dsh: {
         short: "深海机舱",
-        badge: "DSH · 深海机舱",
-        mascot: "小汐",
+        badge: "DeepSeek · 深海机舱",
+        mascot: "DeepSeek",
         role: "深海鲸尾女仆",
         line: "链路已接通，潜入知识深海。",
         tags: ["鲸尾", "女仆", "深海"],
-        title: "DSH 风格：深海鲸尾女仆、全息光环、霓虹科技边框",
+        title: "DeepSeek 风格：深海鲸尾女仆、全息光环、霓虹科技边框",
       },
     };
 
@@ -8956,14 +13171,38 @@ window.__ModuleLoader__.load({
       const decor = source.decor !== false;
       const motion = source.motion !== false;
       const chatFloat = source.chatFloat !== false;
-      return { fontSize, density, reading, style, detail, mascot, decor, motion, chatFloat };
+      const edgeLight = source.edgeLight !== false;
+      const rawLevel = Number(source.lightLevel);
+      const lightLevel = Number.isFinite(rawLevel) ? Math.max(0, Math.min(100, Math.round(rawLevel / 5) * 5)) : 80;
+      const lightMode = TYPE_LIGHT_OPTIONS.some(([id]) => id === source.lightMode) ? source.lightMode : "breathe";
+      const cardGlow = source.cardGlow !== false;
+      const contentWidth = TYPE_WIDTH_OPTIONS.some(([id]) => id === source.contentWidth) ? source.contentWidth : "wide";
+      const mascotSide = TYPE_MASCOT_POS_OPTIONS.some(([id]) => id === source.mascotSide) ? source.mascotSide : "right";
+      const quickBar = source.quickBar !== false;
+      const stackBoard = source.stackBoard !== false;
+      return {
+        prefsVersion: TYPE_PREF_VERSION,
+        fontSize, density, reading, style, detail, mascot, decor, motion, chatFloat,
+        edgeLight, lightLevel, lightMode, cardGlow, contentWidth, mascotSide, quickBar, stackBoard,
+      };
     }
 
     function readTypePrefs() {
       try {
         const raw = window.localStorage.getItem(TYPE_PREF_KEY);
         if (!raw) return normalizeTypePrefs(null);
-        return normalizeTypePrefs(JSON.parse(raw));
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return normalizeTypePrefs(null);
+        // v0.49.0 迁移：旧版默认「流光」且未记录版本的用户，一次性切到新的四边呼吸灯；
+        // 之后用户主动选择流光会写入 prefsVersion=2，不再被迁移覆盖。
+        const legacy = parsed.prefsVersion !== TYPE_PREF_VERSION;
+        const source = { ...parsed };
+        if (legacy && source.lightMode === "flow") source.lightMode = "breathe";
+        const next = normalizeTypePrefs(source);
+        if (legacy) {
+          try { window.localStorage.setItem(TYPE_PREF_KEY, JSON.stringify(next)); } catch { /* 本机存储不可用时忽略 */ }
+        }
+        return next;
       } catch {
         return normalizeTypePrefs(null);
       }
@@ -8992,16 +13231,59 @@ window.__ModuleLoader__.load({
       return [prefs, update];
     }
 
+    function lightStyle(prefs) {
+      const raw = Number(prefs && prefs.lightLevel);
+      const level = Number.isFinite(raw) ? Math.max(0, Math.min(100, Math.round(raw / 5) * 5)) : 80;
+      const active = !(prefs && prefs.edgeLight === false) ? level : 0;
+      const k = active / 80;
+      const round2 = (value) => String(Math.round(value * 100) / 100);
+      return {
+        "--cw-light-k": round2(k),
+        "--cw-light-opacity": round2(Math.min(1, 0.86 * k)),
+        "--cw-light-simple-opacity": round2(Math.min(1, 0.34 * k)),
+        "--cw-light-brightness": round2(0.82 + 0.24 * k),
+        "--cw-light-blur": `${Math.round(10 * k)}px`,
+        "--cw-light-blur2": `${Math.round(22 * k)}px`,
+        "--cw-light-inset": `${Math.round(44 * k)}px`,
+        "--cw-light-inset2": `${Math.round(52 * k)}px`,
+        "--cw-light-hover": `${Math.round(11 * k)}px`,
+        "--cw-edge-lo": round2(Math.min(1, Math.max(0.08, 0.86 * k * 0.42))),
+      };
+    }
+
+    // v0.50.0：三套风格共用的季节 / 天气氛围元素（按月份自动切换）
+    const WB_SEASONS = {
+      spring: { id: "spring", label: "春 · 花信", title: "春季氛围 · 花信微风", glyph: "petal", particle: "petal" },
+      summer: { id: "summer", label: "夏 · 晴光", title: "夏季氛围 · 晴光云影", glyph: "sun", particle: "mote" },
+      autumn: { id: "autumn", label: "秋 · 金风", title: "秋季氛围 · 金风落叶", glyph: "leaf", particle: "leaf" },
+      winter: { id: "winter", label: "冬 · 细雪", title: "冬季氛围 · 冬日细雪", glyph: "snow", particle: "snow" },
+    };
+
+    function currentSeasonInfo() {
+      const month = new Date().getMonth() + 1;
+      if (month >= 3 && month <= 5) return WB_SEASONS.spring;
+      if (month >= 6 && month <= 8) return WB_SEASONS.summer;
+      if (month >= 9 && month <= 11) return WB_SEASONS.autumn;
+      return WB_SEASONS.winter;
+    }
+
     function typeRootAttrs(prefs) {
       return {
         "data-cw-font": prefs.fontSize,
         "data-cw-space": prefs.density,
         "data-cw-read": prefs.reading,
         "data-cw-style": prefs.style || "claude",
+        "data-cw-season": currentSeasonInfo().id,
         "data-cw-detail": prefs.detail || "detail",
         "data-cw-mascot": prefs.mascot === false ? "off" : "on",
         "data-cw-decor": prefs.decor === false ? "off" : "on",
         "data-cw-motion": prefs.motion === false ? "off" : "on",
+        "data-cw-light": prefs.edgeLight === false ? "off" : "on",
+        "data-cw-lightmode": prefs.lightMode || "breathe",
+        "data-cw-cardglow": prefs.cardGlow === false ? "off" : "on",
+        "data-cw-width": prefs.contentWidth || "wide",
+        "data-cw-mascotpos": prefs.mascotSide || "right",
+        style: lightStyle(prefs),
       };
     }
 
@@ -9042,41 +13324,162 @@ window.__ModuleLoader__.load({
       return h("div", { className: "cwb-headprefs" },
         h("button", {
           type: "button", className: "cwb-mini cwb-settings-entry",
-          title: "打开工作台设置：风格、显示模式、排版与浮窗",
+          title: "打开工作台设置：风格、布局、灯光、阅读与组件",
           "aria-haspopup": "dialog",
           onClick: openSettings,
         }, "⚙ 设置"),
       );
     }
 
-    // v0.45.0：统一设置中心——风格 / 详细与简洁模式 / 排版 / 看板娘 / 装饰 / 动效 / 浮窗
+    // v0.48.0：设置中心分类——外观 / 布局 / 灯光 / 阅读 / 组件
+    const WB_SETTINGS_TABS = [
+      { id: "style", icon: "✦", label: "外观风格", hint: "风格与显示模式" },
+      { id: "layout", icon: "▦", label: "布局模块", hint: "版心、密度与位置" },
+      { id: "light", icon: "✧", label: "灯光特效", hint: "亮度、动态与悬浮光" },
+      { id: "reading", icon: "A", label: "阅读文字", hint: "字号与阅读字体" },
+      { id: "widgets", icon: "◈", label: "组件浮窗", hint: "看板娘、装饰与浮窗" },
+    ];
+
     function WorkbenchSettingsDialog(props) {
       const prefs = props.prefs;
       const updatePrefs = props.updatePrefs;
       const onClose = props.onClose;
+      const [tab, setTab] = react.useState("style");
       react.useEffect(() => {
         const onKey = (event) => { if (event.key === "Escape") onClose(); };
         window.addEventListener("keydown", onKey);
         return () => window.removeEventListener("keydown", onKey);
       }, [onClose]);
-      const seg = (label, options, key) => h("div", { className: "cwb-wb-setrow", key },
-        h("div", { className: "cwb-wb-setlabel" }, label),
-        h("div", { className: "cwb-wb-setseg", role: "group", "aria-label": label },
+      const seg = (label, options, key, hint, disabled) => h("div", { className: `cwb-wb-setrow${disabled ? " is-disabled" : ""}`, key },
+        h("div", { className: "cwb-wb-setlabel-wrap" },
+          h("div", { className: "cwb-wb-setlabel" }, label),
+          hint ? h("small", { className: "cwb-wb-sethint" }, hint) : null,
+        ),
+        h("div", { className: "cwb-wb-setseg", role: "group", "aria-label": label, "aria-disabled": disabled ? "true" : "false" },
           options.map(([id, text]) => h("button", {
             key: id, type: "button", className: prefs[key] === id ? "is-on" : "",
+            disabled: Boolean(disabled),
             "aria-pressed": prefs[key] === id ? "true" : "false",
-            onClick: () => updatePrefs({ [key]: id }),
+            onClick: () => { if (!disabled) updatePrefs({ [key]: id }); },
           }, text)),
         ),
       );
-      const toggle = (label, hint, key) => h("button", {
-        key, type: "button", className: `cwb-wb-settoggle${prefs[key] ? " is-on" : ""}`,
+      const toggle = (label, hint, key, disabled) => h("button", {
+        key, type: "button", className: `cwb-wb-settoggle${prefs[key] ? " is-on" : ""}${disabled ? " is-disabled" : ""}`,
         role: "switch", "aria-checked": prefs[key] ? "true" : "false",
-        onClick: () => updatePrefs({ [key]: !prefs[key] }),
+        "aria-disabled": disabled ? "true" : "false",
+        disabled: Boolean(disabled),
+        onClick: () => { if (!disabled) updatePrefs({ [key]: !prefs[key] }); },
       },
         h("span", { className: "cwb-wb-settoggle-copy" }, h("b", null, label), h("small", null, hint)),
         h("span", { className: "cwb-wb-settoggle-switch", "aria-hidden": "true" }, h("i", null)),
       );
+      const lightOff = prefs.edgeLight === false;
+      const rawLight = Number(prefs.lightLevel);
+      const lightValue = lightOff ? 0 : (Number.isFinite(rawLight) ? Math.max(0, Math.min(100, Math.round(rawLight / 5) * 5)) : 80);
+      const lightWord = lightValue >= 85 ? "明亮" : lightValue >= 60 ? "标准" : lightValue >= 35 ? "柔和" : lightValue > 0 ? "微光" : "已关闭";
+      const styleSection = h("section", { className: "cwb-wb-settings-group", key: "style" },
+        h("div", { className: "cwb-wb-settings-title" }, h("b", null, "界面风格"), h("span", null, "三套风格各有看板娘、季节天气与专属视觉元素")),
+        h("div", { className: "cwb-wb-stylecards", role: "group", "aria-label": "界面风格" },
+          TYPE_STYLE_OPTIONS.map(([id, text]) => {
+            const profile = WB_STYLE_PROFILE[id] || WB_STYLE_PROFILE.claude;
+            return h("button", {
+              key: id, type: "button",
+              className: `cwb-wb-stylecard${prefs.style === id ? " is-on" : ""}`,
+              "data-style": id,
+              "aria-pressed": prefs.style === id ? "true" : "false",
+              onClick: () => updatePrefs({ style: id }),
+            },
+              h("span", { className: "cwb-wb-stylecard-avatar", "data-style": id, "aria-hidden": "true" }),
+              h("span", { className: "cwb-wb-stylecard-copy" },
+                h("b", null, text, h("em", null, profile.short)),
+                h("small", null, profile.mascot === text ? profile.role : profile.mascot + " · " + profile.role),
+                h("span", { className: "cwb-wb-stylecard-tags" }, profile.tags.map((tag) => h("i", { key: tag }, tag))),
+              ),
+              h("span", { className: "cwb-wb-stylecard-check", "aria-hidden": "true" }, "✓"),
+            );
+          }),
+        ),
+      );
+      const detailSection = h("section", { className: "cwb-wb-settings-group", key: "detail" },
+        h("div", { className: "cwb-wb-settings-title" }, h("b", null, "显示模式"), h("span", null, "详细版展示完整装饰，简洁版更清爽")),
+        h("div", { className: "cwb-wb-detailcards", role: "group", "aria-label": "显示模式" },
+          [["detail", "详细版", "保留看板娘卡片、季节天气、背景纹样、胶带、网点与光环，风格更有辨识度。"], ["simple", "简洁版", "隐藏背景天气与装饰、收起看板娘，简化阴影与边框，专注内容。"]].map(([id, title, desc]) => h("button", {
+            key: id, type: "button",
+            className: `cwb-wb-detailcard${prefs.detail === id ? " is-on" : ""}`,
+            "data-detail": id,
+            "aria-pressed": prefs.detail === id ? "true" : "false",
+            onClick: () => updatePrefs({ detail: id }),
+          },
+            h("b", null, title),
+            h("small", null, desc),
+            h("span", { className: "cwb-wb-detailcard-mark", "aria-hidden": "true" }, id === "detail" ? "✦" : "☰"),
+          )),
+        ),
+      );
+      const layoutPanel = [
+        h("section", { className: "cwb-wb-settings-group", key: "layout" },
+          h("div", { className: "cwb-wb-settings-title" }, h("b", null, "模块布局"), h("span", null, "版心、疏密与看板娘位置")),
+          seg("版心宽度", TYPE_WIDTH_OPTIONS, "contentWidth", "标准 1040 · 宽屏 1160 · 铺满窗口"),
+          seg("界面密度", TYPE_SPACE_OPTIONS, "density", "统一调整页边、卡片内边距与总览模块间距"),
+          seg("看板娘位置", TYPE_MASCOT_POS_OPTIONS, "mascotSide", "宽屏双栏时置于右侧或左侧；窄屏自动置底"),
+        ),
+        h("div", { className: "cwb-wb-settings-note", key: "layout-note" }, "布局调整实时生效：总览页与分支页会同步采用所选版心宽度与界面密度。"),
+      ];
+      const lightPanel = [
+        h("section", { className: "cwb-wb-settings-group", key: "light" },
+          h("div", { className: "cwb-wb-settings-title" }, h("b", null, "边缘灯光"), h("span", null, "四边呼吸灯带 · 内缘氛围光 · 随亮度联动")),
+          toggle("启用边缘灯光", "四边呼吸灯带与内缘氛围光总开关", "edgeLight"),
+          h("div", { className: `cwb-wb-lightbox${lightOff ? " is-disabled" : ""}` },
+            h("div", { className: "cwb-wb-lightbox-head" },
+              h("div", { className: "cwb-wb-setlabel-wrap" },
+                h("div", { className: "cwb-wb-setlabel" }, "灯光亮度"),
+                h("small", { className: "cwb-wb-sethint" }, "实时调节四边灯带与内缘光晕的明暗、范围"),
+              ),
+              h("b", { className: "cwb-wb-lightval" }, lightOff ? "已关闭" : `${lightValue}% · ${lightWord}`),
+            ),
+            h("input", {
+              type: "range", className: "cwb-wb-range", min: 0, max: 100, step: 5,
+              value: lightValue, disabled: lightOff,
+              "aria-label": "边缘灯光亮度",
+              style: { "--cw-range-pct": `${lightValue}%` },
+              onChange: (event) => { if (!lightOff) updatePrefs({ lightLevel: Number(event.target.value) }); },
+            }),
+            h("div", { className: "cwb-wb-light-scale", "aria-hidden": "true" },
+              h("span", null, "微光"), h("span", null, "柔和"), h("span", null, "标准"), h("span", null, "明亮"),
+            ),
+            h("div", {
+              className: "cwb-wb-light-preview", "aria-hidden": "true",
+              style: { "--cw-preview-opacity": String(lightOff || !lightValue ? 0 : Math.max(0.12, lightValue / 100)) },
+            }, h("span", null)),
+          ),
+          seg("灯光动态", TYPE_LIGHT_OPTIONS, "lightMode", "呼吸：边缘明暗起伏 · 流光：光带沿边游走 · 静态：常亮", lightOff),
+          toggle("卡片悬浮光效", "分支卡片、内容卡片与继续按钮悬浮时的边缘柔光", "cardGlow", lightOff),
+        ),
+        h("div", { className: "cwb-wb-settings-note", key: "light-note" }, "亮度实时作用于三套风格的四边呼吸灯带；关闭「界面动效」后灯光自动静止，简洁模式下默认低亮静态显示。"),
+      ];
+      const readingPanel = [
+        h("section", { className: "cwb-wb-settings-group", key: "reading" },
+          h("div", { className: "cwb-wb-settings-title" }, h("b", null, "阅读与文字"), h("span", null, "影响正文阅读体验")),
+          seg("阅读字号", TYPE_FONT_OPTIONS, "fontSize"),
+          seg("阅读字体", TYPE_READ_OPTIONS, "reading"),
+        ),
+        h("div", { className: "cwb-wb-settings-note", key: "reading-note" }, "阅读字号与字体影响正文、笔记与解析内容的排版；界面密度已移至「布局模块」。"),
+      ];
+      const widgetsPanel = [
+        h("section", { className: "cwb-wb-settings-group", key: "widgets" },
+          h("div", { className: "cwb-wb-settings-title" }, h("b", null, "组件与浮窗"), h("span", null, "按需开关界面模块")),
+          toggle("看板娘卡片", "详细版总览页显示看板娘与台词；简洁版自动收起", "mascot"),
+          toggle("快捷操作栏", "总览页「继续上次」按钮与快捷键提示条", "quickBar"),
+          toggle("堆叠小看板", "总览页顶部 4 张自动轮播小卡片：今日简报 / 便签速记 / 阶段罗盘 / 本周节奏，点击便签可打开便签墙", "stackBoard"),
+          toggle("背景装饰", "季节天气、胶带、网点、扫描线与全息光环；不影响边缘灯光", "decor"),
+          toggle("界面动效", "全息环旋转、悬浮球呼吸、灯光流动与过渡动画", "motion"),
+          toggle("会话浮窗", "右下角悬浮会话对话框与收起后的悬浮球", "chatFloat"),
+        ),
+        h("div", { className: "cwb-wb-settings-note", key: "widgets-note" }, "所有开关只保存在本机浏览器，不写入学习台账；随时可在左下角「恢复默认」还原。"),
+      ];
+      const panels = { style: [styleSection, detailSection], layout: layoutPanel, light: lightPanel, reading: readingPanel, widgets: widgetsPanel };
+      const activeTab = WB_SETTINGS_TABS.find((item) => item.id === tab) || WB_SETTINGS_TABS[0];
       return h("div", { className: "cwb-wb-settings-layer", role: "presentation" },
         h("div", { className: "cwb-wb-settings-backdrop", onClick: onClose }),
         h("section", { className: "cwb-wb-settings", role: "dialog", "aria-modal": "true", "aria-label": "工作台设置" },
@@ -9084,62 +13487,24 @@ window.__ModuleLoader__.load({
             h("div", null,
               h("div", { className: "cwb-wb-settings-kicker" }, "WORKBENCH SETTINGS"),
               h("h2", null, "工作台设置"),
-              h("p", null, "风格、显示模式、排版与浮窗统一在这里调整；偏好只保存在本机浏览器，不写台账。"),
+              h("p", null, "风格、布局模块、灯光特效、阅读与组件开关分类管理；偏好只保存在本机浏览器，不写台账。"),
             ),
             h("button", { type: "button", className: "cwb-wb-settings-close", title: "关闭设置（Esc）", "aria-label": "关闭设置", onClick: onClose }, "×"),
           ),
-          h("div", { className: "cwb-wb-settings-body" },
-            h("section", { className: "cwb-wb-settings-group" },
-              h("div", { className: "cwb-wb-settings-title" }, h("b", null, "界面风格"), h("span", null, "三套风格各有看板娘与专属视觉元素")),
-              h("div", { className: "cwb-wb-stylecards", role: "group", "aria-label": "界面风格" },
-                TYPE_STYLE_OPTIONS.map(([id, text]) => {
-                  const profile = WB_STYLE_PROFILE[id] || WB_STYLE_PROFILE.claude;
-                  return h("button", {
-                    key: id, type: "button",
-                    className: `cwb-wb-stylecard${prefs.style === id ? " is-on" : ""}`,
-                    "data-style": id,
-                    "aria-pressed": prefs.style === id ? "true" : "false",
-                    onClick: () => updatePrefs({ style: id }),
-                  },
-                    h("span", { className: "cwb-wb-stylecard-avatar", "data-style": id, "aria-hidden": "true" }),
-                    h("span", { className: "cwb-wb-stylecard-copy" },
-                      h("b", null, text, h("em", null, profile.short)),
-                      h("small", null, profile.mascot, " · ", profile.role),
-                      h("span", { className: "cwb-wb-stylecard-tags" }, profile.tags.map((tag) => h("i", { key: tag }, tag))),
-                    ),
-                    h("span", { className: "cwb-wb-stylecard-check", "aria-hidden": "true" }, "✓"),
-                  );
-                }),
-              ),
+          h("div", { className: "cwb-wb-settings-main" },
+            h("nav", { className: "cwb-wb-settings-nav", role: "tablist", "aria-label": "设置分类", "aria-orientation": "vertical" },
+              WB_SETTINGS_TABS.map((item) => h("button", {
+                key: item.id, type: "button", role: "tab",
+                className: `cwb-wb-settings-tab${tab === item.id ? " is-on" : ""}`,
+                "aria-selected": tab === item.id ? "true" : "false",
+                onClick: () => setTab(item.id),
+              },
+                h("i", { className: "cwb-wb-settings-tab-icon", "aria-hidden": "true" }, item.icon),
+                h("span", { className: "cwb-wb-settings-tab-copy" }, h("b", null, item.label), h("small", null, item.hint)),
+              )),
             ),
-            h("section", { className: "cwb-wb-settings-group" },
-              h("div", { className: "cwb-wb-settings-title" }, h("b", null, "显示模式"), h("span", null, "详细版展示完整装饰，简洁版更清爽")),
-              h("div", { className: "cwb-wb-detailcards", role: "group", "aria-label": "显示模式" },
-                [["detail", "详细版", "保留看板娘卡片、背景纹样、胶带、网点与光环，风格更有辨识度。"], ["simple", "简洁版", "隐藏背景水印与装饰、收起看板娘，简化阴影与边框，专注内容。"]].map(([id, title, desc]) => h("button", {
-                  key: id, type: "button",
-                  className: `cwb-wb-detailcard${prefs.detail === id ? " is-on" : ""}`,
-                  "data-detail": id,
-                  "aria-pressed": prefs.detail === id ? "true" : "false",
-                  onClick: () => updatePrefs({ detail: id }),
-                },
-                  h("b", null, title),
-                  h("small", null, desc),
-                  h("span", { className: "cwb-wb-detailcard-mark", "aria-hidden": "true" }, id === "detail" ? "✦" : "☰"),
-                )),
-              ),
-            ),
-            h("section", { className: "cwb-wb-settings-group" },
-              h("div", { className: "cwb-wb-settings-title" }, h("b", null, "阅读与排版"), h("span", null, "影响正文阅读与界面密度")),
-              seg("阅读字号", TYPE_FONT_OPTIONS, "fontSize"),
-              seg("界面密度", TYPE_SPACE_OPTIONS, "density"),
-              seg("阅读字体", TYPE_READ_OPTIONS, "reading"),
-            ),
-            h("section", { className: "cwb-wb-settings-group" },
-              h("div", { className: "cwb-wb-settings-title" }, h("b", null, "显示与效果"), h("span", null, "按需开关装饰与浮窗")),
-              toggle("看板娘卡片", "详细版总览页显示看板娘与台词；简洁版自动收起", "mascot"),
-              toggle("背景装饰", "水印、胶带、网点、扫描线与全息光环", "decor"),
-              toggle("界面动效", "全息环旋转、悬浮球呼吸与过渡动画", "motion"),
-              toggle("会话浮窗", "右下角悬浮会话对话框与收起后的悬浮球", "chatFloat"),
+            h("div", { className: "cwb-wb-settings-body", role: "tabpanel", "aria-label": activeTab.label },
+              panels[tab] || panels.style,
             ),
           ),
           h("footer", { className: "cwb-wb-settings-foot" },
@@ -9149,7 +13514,6 @@ window.__ModuleLoader__.load({
         ),
       );
     }
-
     function readingStats(text) {
       const value = String(text || "");
       const chars = value.replace(/\s+/g, "").length;
@@ -10643,7 +15007,7 @@ window.__ModuleLoader__.load({
         if (typeof window === "undefined") return fallback;
         const parsed = JSON.parse(window.localStorage.getItem(RESOURCE_PREF_KEY) || "null");
         if (!parsed || typeof parsed !== "object") return fallback;
-        const view = ["maps", "sims", "tools"].includes(parsed.view) ? parsed.view : fallback.view;
+        const view = ["maps", "sims", "quiz", "calc", "formula", "tools"].includes(parsed.view) ? parsed.view : fallback.view;
         const mode = ["grid", "list", "graph"].includes(parsed.mode) ? parsed.mode : fallback.mode;
         const sort = ["recommended", "recent", "title"].includes(parsed.sort) ? parsed.sort : fallback.sort;
         const scope = typeof parsed.scope === "string" && (["all", "recent", "fav", "mastered"].includes(parsed.scope) || /^(group|category):.+/.test(parsed.scope))
@@ -11273,7 +15637,7 @@ window.__ModuleLoader__.load({
       );
     }
 
-    function ResourcePanel() {
+    function ResourcePanel(props) {
       const [state, setState] = react.useState({ status: "loading", data: null, error: null });
       const [preview, setPreview] = react.useState(null);
       const [previewList, setPreviewList] = react.useState([]);
@@ -11291,12 +15655,28 @@ window.__ModuleLoader__.load({
       const [outlineQuery, setOutlineQuery] = react.useState("");
       const [sourceState, setSourceState] = react.useState(null);
       const [copied, setCopied] = react.useState("");
+      const [intentNotice, setIntentNotice] = react.useState(null);
       const [meta, setMeta] = react.useState(readMapMeta);
       const canvasRef = react.useRef(null);
       const dragRef = react.useRef(null);
       const resourceSearchRef = react.useRef(null);
       const layout = useLayoutMode();
       const [typePrefs, setTypePrefs] = useTypePrefs();
+      const resourceIntent = props && props.intent ? props.intent : null;
+      const resourceIntentId = resourceIntent && resourceIntent.id ? resourceIntent.id : null;
+      react.useEffect(() => {
+        if (!resourceIntent || !resourceIntent.id || !resourceIntent.view) return undefined;
+        setView(resourceIntent.view);
+        if (resourceIntent.resetFilters) {
+          setScope("all");
+          setQuery("");
+          setDoc(null);
+        }
+        const labelMap = { maps: "知识地图", sims: "仿真实验", quiz: "题库自测", calc: "计算题", formula: "公式卡片", tools: "学习工具" };
+        setIntentNotice({ id: resourceIntent.id, text: `已定位到「${labelMap[resourceIntent.view] || resourceIntent.view}」` });
+        const timer = window.setTimeout(() => setIntentNotice(null), 2600);
+        return () => window.clearTimeout(timer);
+      }, [resourceIntentId]);
 
       const load = react.useCallback(async () => {
         setState((prev) => ({ ...prev, status: prev.data ? "ready" : "loading", error: null }));
@@ -11382,6 +15762,7 @@ window.__ModuleLoader__.load({
       const groupOrder = ["全流程"];
       const groupColor = {};
       const GROUP_PALETTE = ["#5b8cff", "#2ec4a6", "#a78bfa", "#f59e0b", "#ef4444", "#06b6d4", "#84cc16"];
+      groupNames.forEach((name, index) => { groupColor[name] = GROUP_PALETTE[index % GROUP_PALETTE.length]; });
       const groupNames = Array.from(new Set(maps.map((item) => item.group || "未分类"))).sort((a, b) => {
         const ai = groupOrder.indexOf(a);
         const bi = groupOrder.indexOf(b);
@@ -11390,7 +15771,6 @@ window.__ModuleLoader__.load({
         if (bi < 0) return -1;
         return ai - bi;
       });
-      groupNames.forEach((name, index) => { groupColor[name] = GROUP_PALETTE[index % GROUP_PALETTE.length]; });
       const groupTree = groupNames.map((group) => {
         const items = maps.filter((item) => (item.group || "未分类") === group);
         const categoryMap = new Map();
@@ -12099,17 +16479,24 @@ window.__ModuleLoader__.load({
           : null,
       ) : null;
 
+      const tabQuizCount = Number((data.stats || {}).quiz) || 0;
+      const tabCalcCount = Number((data.stats || {}).calculations) || 0;
+      const tabFormulaCount = Number((data.stats || {}).formulas) || (Array.isArray(data.formulaRows) ? data.formulaRows.length : 0);
+      const tabToolCount = docs.filter((item) => !["quiz", "calc", "formula"].includes(item.id)).length;
       const tabs = [
         { id: "maps", label: "知识地图", count: mapCount },
         { id: "sims", label: "仿真实验", count: simCount },
-        { id: "tools", label: "题库与工具", count: docs.length },
+        { id: "quiz", label: "题库自测", count: tabQuizCount },
+        { id: "calc", label: "计算题", count: tabCalcCount },
+        { id: "formula", label: "公式卡片", count: tabFormulaCount },
+        { id: "tools", label: "学习工具", count: tabToolCount },
       ];
 
       const hero = h("div", { className: "cwb-rl-hero", "data-layout-id": "hero", "data-layout-label": "资源页标题" },
         h("div", { className: "cwb-rl-hero-copy" },
-          h("span", { className: "cwb-rl-kicker" }, "KNOWLEDGE MAP · 学习资源库"),
-          h("h3", null, "知识地图"),
-          h("p", null, `${mapCount} 张导图 · ${categoryCount} 个分类 · ${groupTree.length} 个科目；先建框架，再按分类复习。`),
+          h("span", { className: "cwb-rl-kicker" }, "RESOURCE HUB · 学习资源库"),
+          h("h3", null, "学习资源"),
+          h("p", null, `${mapCount} 张导图 · ${simCount} 张仿真图 · ${Number(stats.quiz) || 0} 题题库 · ${Number(stats.formulas) || 0} 张公式卡；按分类进入，逐项学习。`),
         ),
         h("div", { className: "cwb-rl-progress" },
           h("div", { className: "cwb-rl-progress-num" },
@@ -12378,26 +16765,79 @@ window.__ModuleLoader__.load({
           : h("div", { className: "cwb-rl-empty" }, h("b", null, "还没有仿真结果图"), h("span", null, "运行 02-仿真实验 里的脚本后会出现在这里。")),
       );
 
-      const toolsView = h("div", { className: "cwb-rl-view" },
-        h("div", { className: "cwb-rl-section-head" },
-          h("div", null, h("h4", null, "题库与工具"), h("span", null, "题库可直接自测；文档点「查看」在面板内读")),
-          h("span", { className: "cwb-rl-section-count" }, `${docs.length} 项`),
+      const quizDocs = docs.filter((item) => item.id === "quiz");
+      const calcDocs = docs.filter((item) => item.id === "calc");
+      const formulaDocs = docs.filter((item) => item.id === "formula");
+      const toolDocs = docs.filter((item) => !["quiz", "calc", "formula"].includes(item.id));
+      const formulaRows = Array.isArray(data.formulaRows) ? data.formulaRows : [];
+      const quizCount = Number(stats.quiz) || 0;
+      const calcCount = Number(stats.calculations) || 0;
+      const formulaCount = Number(stats.formulas) || formulaRows.length;
+      const formulaPreview = formulaRows.slice(0, 8);
+
+      const renderDocRow = (item) => h("div", { className: "cwb-rl-doc-row", key: item.id },
+        h("div", { className: "cwb-rl-doc-icon" }, item.kind === "html" ? "▶" : item.kind === "formula" ? "fx" : item.kind === "note" ? "✎" : "≡"),
+        h("div", { className: "cwb-rl-doc-info" },
+          h("b", null, item.title),
+          h("span", null, item.meta || ""),
+          item.hint ? h("em", null, item.hint) : null,
         ),
-        h(QuizRunner, { quiz: data.quiz || null }),
-        docs.map((item) => h("div", { className: "cwb-rl-doc-row", key: item.id },
-          h("div", { className: "cwb-rl-doc-icon" }, item.kind === "html" ? "▶" : item.kind === "formula" ? "fx" : "≡"),
-          h("div", { className: "cwb-rl-doc-info" },
-            h("b", null, item.title),
-            h("span", null, item.meta || ""),
-            item.hint ? h("em", null, item.hint) : null,
-          ),
-          item.kind === "html"
-            ? h("a", { className: "cwb-mini", href: resourceUrl(item.path), target: "_blank", rel: "noopener noreferrer" }, "打开")
-            : h("button", { className: "cwb-mini", type: "button", onClick: () => { void openDoc(item); } }, item.kind === "note" ? "说明" : "查看"),
-        )),
+        item.kind === "html"
+          ? h("a", { className: "cwb-mini", href: resourceUrl(item.path), target: "_blank", rel: "noopener noreferrer" }, "打开")
+          : h("button", { className: "cwb-mini", type: "button", onClick: () => { void openDoc(item); } }, item.kind === "note" ? "说明" : "查看"),
       );
 
-      const workspaceNode = doc ? docView : (view === "maps" ? mapWorkspace : view === "sims" ? simView : toolsView);
+      const quizView = h("div", { className: "cwb-rl-view" },
+        h("div", { className: "cwb-rl-section-head" },
+          h("div", null, h("h4", null, "题库自测"), h("span", null, "按章抽题，直接作答；也可以查看完整题库文档")),
+          h("span", { className: "cwb-rl-section-count" }, `${quizCount} 题`),
+        ),
+        h(QuizRunner, { quiz: data.quiz || null }),
+        quizDocs.map(renderDocRow),
+      );
+
+      const calcView = h("div", { className: "cwb-rl-view" },
+        h("div", { className: "cwb-rl-section-head" },
+          h("div", null, h("h4", null, "计算题"), h("span", null, "先手写步骤，再展开答案；点「查看」在面板内读完整详解")),
+          h("span", { className: "cwb-rl-section-count" }, `${calcCount} 道`),
+        ),
+        calcDocs.length ? calcDocs.map(renderDocRow) : h("div", { className: "cwb-empty" }, "暂无计算题文档。"),
+      );
+
+      const formulaView = h("div", { className: "cwb-rl-view" },
+        h("div", { className: "cwb-rl-section-head" },
+          h("div", null, h("h4", null, "公式卡片"), h("span", null, "Anki 式正反面公式卡，碎片时间随手背")),
+          h("span", { className: "cwb-rl-section-count" }, `${formulaCount} 张`),
+        ),
+        formulaDocs.map(renderDocRow),
+        formulaPreview.length
+          ? h("div", { className: "cwb-rl-formula-grid" },
+              formulaPreview.map((row, index) => h("div", { className: "cwb-rl-formula-card", key: index },
+                h("b", null, row.front),
+                h("span", null, row.back),
+                row.tag ? h("em", null, row.tag) : null,
+              )),
+            )
+          : h("div", { className: "cwb-empty" }, "公式卡片为空。"),
+        formulaRows.length > formulaPreview.length
+          ? h("button", {
+              className: "cwb-rl-formula-more",
+              type: "button",
+              onClick: () => { if (formulaDocs[0]) void openDoc(formulaDocs[0]); },
+            }, `查看全部 ${formulaRows.length} 张公式卡 →`)
+          : null,
+      );
+
+      const toolsView = h("div", { className: "cwb-rl-view" },
+        h("div", { className: "cwb-rl-section-head" },
+          h("div", null, h("h4", null, "学习工具"), h("span", null, "学习驾驶舱与诊断脚本等辅助入口")),
+          h("span", { className: "cwb-rl-section-count" }, `${toolDocs.length} 项`),
+        ),
+        toolDocs.length ? toolDocs.map(renderDocRow) : h("div", { className: "cwb-empty" }, "暂无学习工具。"),
+      );
+
+      const viewMap = { maps: mapWorkspace, sims: simView, quiz: quizView, calc: calcView, formula: formulaView, tools: toolsView };
+      const workspaceNode = doc ? docView : (viewMap[view] || mapWorkspace);
 
       const statsWrap = h("div", {
         className: "cwb-rl-stats-wrap",
@@ -12454,7 +16894,7 @@ window.__ModuleLoader__.load({
       const tabGroup = h("div", {
         className: "cwb-rl-tabs-wrap",
         "data-layout-id": "tabs",
-        "data-layout-label": "三个标签",
+        "data-layout-label": "资源分类标签",
       },
         h(LayoutGroup, {
           className: "cwb-rl-tabs",
@@ -12472,7 +16912,7 @@ window.__ModuleLoader__.load({
               role: "tab",
               "aria-selected": view === tab.id,
               className: `cwb-rl-tab ${view === tab.id ? "is-on" : ""}`,
-              onClick: () => setView(tab.id),
+              onClick: () => { setIntentNotice(null); setView(tab.id); },
             }, h("span", null, tab.label), h("em", null, tab.count)),
           })),
         }),
@@ -12504,6 +16944,15 @@ window.__ModuleLoader__.load({
               "data-layout-label": "资源工作区",
             }, workspaceNode),
           ),
+          intentNotice ? h("div", {
+            key: intentNotice.id,
+            className: "cwb-rl-intent-toast",
+            role: "status",
+            "aria-live": "polite",
+          },
+            h("span", { className: "cwb-rl-intent-dot", "aria-hidden": "true" }),
+            intentNotice.text,
+          ) : null,
           state.error ? h("div", { className: "cwb-warn" }, state.error) : null,
         ),
       );
@@ -17218,6 +21667,31 @@ window.__ModuleLoader__.load({
         return () => window.clearInterval(timer);
       }, [load]);
 
+      const dashIntent = props && props.intent ? props.intent : null;
+      const dashIntentId = dashIntent && dashIntent.id ? dashIntent.id : null;
+      react.useEffect(() => {
+        if (!dashIntent || !dashIntent.target || state.status !== "ready") return undefined;
+        let node = null;
+        let clearFlash = 0;
+        const timer = window.setTimeout(() => {
+          setQuickNavActive(dashIntent.target);
+          const nav = quickNavRef.current;
+          const board = nav && typeof nav.closest === "function" ? nav.closest(".cwb-board") : null;
+          node = board && typeof board.querySelector === "function" ? board.querySelector(`[data-layout-id="${dashIntent.target}"]`) : null;
+          if (!node) return;
+          if (typeof node.scrollIntoView === "function") node.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (typeof node.setAttribute === "function") node.setAttribute("data-cwb-flash", "1");
+          clearFlash = window.setTimeout(() => {
+            if (node && typeof node.removeAttribute === "function") node.removeAttribute("data-cwb-flash");
+          }, 1800);
+        }, 180);
+        return () => {
+          window.clearTimeout(timer);
+          if (clearFlash) window.clearTimeout(clearFlash);
+          if (node && typeof node.removeAttribute === "function") node.removeAttribute("data-cwb-flash");
+        };
+      }, [dashIntentId, state.status]);
+
       if (state.status === "loading") {
         return h("div", { className: "cwb-board" },
           h("div", { className: "cwb-board-inner" },
@@ -18347,6 +22821,1329 @@ window.__ModuleLoader__.load({
       );
     }
 
+    function WbWeatherGlyph(props) {
+      const type = props && props.type ? props.type : "snow";
+      const className = props && props.className ? props.className : "cwb-weather-svg";
+      const common = {
+        className,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 1.6,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        "aria-hidden": "true",
+        focusable: "false",
+      };
+      if (type === "sun") {
+        return h("svg", common,
+          h("circle", { cx: 12, cy: 12, r: 4 }),
+          h("path", { d: "M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" }),
+        );
+      }
+      if (type === "petal") {
+        return h("svg", common, h("path", { d: "M12 3c2.6 2.8 3.7 5.6 3.7 8.4 0 4.2-1.7 7.3-3.7 9.6-2-2.3-3.7-5.4-3.7-9.6C8.3 8.6 9.4 5.8 12 3Zm0 2.5v15" }));
+      }
+      if (type === "leaf") {
+        return h("svg", common, h("path", { d: "M5 19C4 11 9 5 19 4c1 10-4 15-12 15Zm0 0 10-10M9.5 14H14M12 11.5V7.6" }));
+      }
+      if (type === "cloud") {
+        return h("svg", common, h("path", { d: "M7 18h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 9.5 4.3 4.3 0 0 0 7 18Z" }));
+      }
+      if (type === "wind") {
+        return h("svg", common, h("path", { d: "M3 8h10a2.5 2.5 0 1 0-2.5-2.5M3 12h15a2.5 2.5 0 1 1-2.5 2.5M3 16h7" }));
+      }
+      if (type === "mote") {
+        return h("svg", { ...common, fill: "currentColor", stroke: "none" },
+          h("circle", { cx: 12, cy: 12, r: 2.1 }),
+          h("path", { d: "M12 4.5l1 4.2 4.2 1-4.2 1-1 4.2-1-4.2-4.2-1 4.2-1Z", opacity: ".55" }),
+        );
+      }
+      return h("svg", common,
+        h("path", { d: "M12 2v20M3.34 7l17.32 10M20.66 7 3.34 17" }),
+        h("path", { d: "M12 5.2 10.2 3.4M12 5.2l1.8-1.8M12 18.8l-1.8 1.8M12 18.8l1.8 1.8M5.7 9.6l-2.3-.6M7.4 14.1l-1.9 1.5M18.3 9.6l2.3-.6M16.6 14.1l1.9 1.5" }),
+      );
+    }
+
+    function WbSeasonWeather(props) {
+      const style = props && props.style === "chatgpt" ? "chatgpt" : props && props.style === "dsh" ? "dsh" : "claude";
+      const season = props && props.season ? props.season : currentSeasonInfo();
+      const count = season.id === "summer" ? 5 : 6;
+      const particles = [];
+      for (let index = 1; index <= count; index += 1) {
+        particles.push(h("span", { className: `cwb-wb-weather-particle is-${index}`, key: `weather-${index}` },
+          h(WbWeatherGlyph, { type: season.particle || season.glyph }),
+        ));
+      }
+      return h("div", { className: `cwb-wb-season is-${style} season-${season.id}`, "data-season": season.id, "aria-hidden": "true" },
+        h("span", { className: "cwb-wb-season-sky" }, h(WbWeatherGlyph, { type: season.glyph })),
+        h("span", { className: "cwb-wb-season-cloud is-a" }, h(WbWeatherGlyph, { type: "cloud" })),
+        h("span", { className: "cwb-wb-season-cloud is-b" }, h(WbWeatherGlyph, { type: "cloud" })),
+        season.id === "spring" || season.id === "autumn"
+          ? h("span", { className: "cwb-wb-season-wind" }, h(WbWeatherGlyph, { type: "wind" }))
+          : null,
+        ...particles,
+      );
+    }
+
+/* ── v0.52.0 今日快照：首页实时学习概览 ── */
+    function readTodayMetrics(data) {
+      const d = data && typeof data === "object" ? data : null;
+      const checkin = (d && d.checkin) || {};
+      const review = (d && d.review) || {};
+      const wrong = (d && d.wrong) || {};
+      const phase = (d && d.phase) || {};
+      const exam = (d && d.exam) || {};
+      const weakTop = d && d.weak_points && Array.isArray(d.weak_points.top) ? d.weak_points.top : [];
+      const mins = Math.max(0, Number(checkin.today_minutes) || 0);
+      const goal = Math.max(1, Number(checkin.goal) || 60);
+      const streak = Math.max(0, Number(checkin.streak) || 0);
+      const best = Math.max(streak, Number(checkin.best) || 0);
+      const reviewDue = Math.max(0, Number(review.due) || 0);
+      const wrongDue = Math.max(0, Number(wrong.due) || 0);
+      const phasePct = Math.max(0, Math.min(100, Math.round(Number(phase.pct) || 0)));
+      const phaseDay = Math.max(0, Number(phase.day) || 0);
+      const phaseTotal = Math.max(0, Number(phase.total) || 0);
+      const rawExamDays = exam.days;
+      const examDays = rawExamDays === null || rawExamDays === undefined || rawExamDays === "" || !Number.isFinite(Number(rawExamDays))
+        ? null : Math.max(0, Math.round(Number(rawExamDays)));
+      return {
+        ready: !!d,
+        mins, goal, focusPct: Math.round((mins / goal) * 100), focusLeft: Math.max(0, goal - mins),
+        streak, best, reviewDue, wrongDue, weakTop, weakCount: weakTop.length,
+        weakName: weakTop[0] ? (weakTop[0].name || weakTop[0].chapter || "薄弱章节") : "",
+        phaseId: phase.id || "", phaseName: phase.name || "", phaseDay, phaseTotal, phasePct,
+        examDays, isRest: !!checkin.is_rest,
+      };
+    }
+
+    function todayAdvice(data, status) {
+      const m = readTodayMetrics(data);
+      if (status !== "ready" || !m.ready) {
+        if (status === "error") {
+          return { label: "数据暂不可用", text: "不影响进入各分支，稍后点刷新重试即可。", branch: "daily", action: "打开每日学习" };
+        }
+        return { label: "正在同步", text: "正在读取今日看板，也可以直接进入任一分支。", branch: "daily", action: "打开每日学习" };
+      }
+      if (m.wrongDue > 0) {
+        return { label: "先清错题", text: `有 ${m.wrongDue} 道错题到期，先重做再刷新题更划算。`, branch: "dashboard", action: "去学习" };
+      }
+      if (m.reviewDue > 0) {
+        return { label: "先清复习", text: `有 ${m.reviewDue} 项复习到期，先巩固再推进新内容。`, branch: "dashboard", action: "去学习" };
+      }
+      if (m.isRest) {
+        return { label: "休息日轻学", text: "今天是休息日，保持轻量回顾即可，不必冲时长。", branch: "daily", action: "查看今日安排" };
+      }
+      if (m.mins < m.goal) {
+        const text = m.mins > 0
+          ? `今日已学 ${m.mins} 分钟，再专注 ${m.focusLeft} 分钟即可达标。`
+          : `今日还没开始专注，先学 ${m.goal} 分钟就能完成打卡。`;
+        return { label: "补足今日专注", text, branch: "daily", action: "去每日学习" };
+      }
+      if (m.weakName) {
+        return { label: "推进薄弱章节", text: `今日已达标，适合把时间留给「${m.weakName}」。`, branch: "resources", action: "打开学习资源" };
+      }
+      return { label: "保持节奏", text: "今日已达标，可以去学习资源里挑一个薄弱点继续巩固。", branch: "resources", action: "打开学习资源" };
+    }
+
+    function todayBranchInfo(id, data) {
+      if (!data) return null;
+      const m = readTodayMetrics(data);
+      if (!m.ready) return null;
+      if (id === "dashboard") {
+        return { text: `复习 ${m.reviewDue} · 错题 ${m.wrongDue}`, tone: m.reviewDue + m.wrongDue > 0 ? "warn" : "ok" };
+      }
+      if (id === "daily") {
+        return { text: `今日 ${m.mins}/${m.goal} 分钟`, tone: m.mins >= m.goal ? "ok" : (m.mins > 0 ? "warn" : "idle") };
+      }
+      if (id === "resources") {
+        return m.weakCount > 0 ? { text: `薄弱 ${m.weakCount} 项`, tone: "warn" } : null;
+      }
+      return null;
+    }
+
+    function WbTodaySnapshot(props) {
+      const state = props && props.state ? props.state : { status: "loading", data: null };
+      const refreshing = !!(props && props.refreshing);
+      const onOpenBranch = props && props.onOpenBranch;
+      const onRefresh = props && props.onRefresh;
+      const status = state.status || "loading";
+      const data = state.data || null;
+      const metrics = readTodayMetrics(data);
+      const ready = status === "ready" && metrics.ready;
+      const dateText = ready && data && data.date
+        ? `${dateLabel(data.date)} · ${weekdayLabel(data.date)}`
+        : (status === "error" ? "暂时离线" : "等待数据");
+      const phaseText = ready && metrics.phaseId
+        ? `${metrics.phaseId}${metrics.phaseName ? ` · ${metrics.phaseName}` : ""}`
+        : "";
+      const advice = todayAdvice(data, status);
+      const loading = status === "loading" || refreshing;
+      const updatedAt = Number(state.updatedAt) || 0;
+      const updatedDate = updatedAt ? new Date(updatedAt) : null;
+      const updatedTime = updatedDate && !isNaN(updatedDate.getTime())
+        ? `${String(updatedDate.getHours()).padStart(2, "0")}:${String(updatedDate.getMinutes()).padStart(2, "0")}`
+        : "";
+      const stale = ready && Boolean(state.error);
+      const valueOrDash = (value) => (ready ? String(value) : "—");
+      const metric = (key, label, value, unit, sub, branch) => h("button", {
+        type: "button",
+        className: `cwb-wb-today-metric is-${key}`,
+        "data-metric": key,
+        title: `打开${(WB_BRANCHES.find((item) => item.id === branch) || {}).label || "学习分支"}`,
+        onClick: () => { if (onOpenBranch) onOpenBranch(branch); },
+      },
+        h("span", { className: "cwb-wb-today-metric-top" },
+          h("span", null, label),
+          h("i", { className: "cwb-wb-today-metric-dot", "aria-hidden": "true" }),
+        ),
+        h("span", { className: "cwb-wb-today-metric-val" },
+          h("b", null, valueOrDash(value)),
+          h("small", null, unit),
+        ),
+        h("span", { className: "cwb-wb-today-metric-sub" }, ready ? sub : (status === "error" ? "稍后刷新重试" : "正在读取…")),
+      );
+      return h("section", {
+        className: `cwb-wb-today${loading ? " is-loading" : ""}${ready ? "" : " is-idle"}`,
+        "aria-label": "今日学习快照",
+        "data-status": status,
+      },
+        h("div", { className: "cwb-wb-today-head" },
+          h("div", { className: "cwb-wb-today-title" },
+            h("span", { className: "cwb-wb-today-kicker" }, "TODAY SNAPSHOT"),
+            h("b", null, "今日快照"),
+            h("span", { className: "cwb-wb-today-date" }, dateText),
+            updatedTime ? h("span", {
+              className: `cwb-wb-today-updated${stale ? " is-stale" : ""}`,
+              title: stale ? `最近一次刷新失败：${state.error}；当前显示上次成功的数据` : "最近一次成功刷新时间",
+            }, stale ? `离线 · 上次 ${updatedTime}` : `更新于 ${updatedTime}`) : null,
+          ),
+          ready ? h("div", { className: "cwb-wb-today-phase" },
+            phaseText ? h("span", { className: "cwb-wb-today-phase-tag" }, phaseText) : null,
+            metrics.phaseTotal ? h("span", { className: "cwb-wb-today-phase-day" }, `第 ${metrics.phaseDay}/${metrics.phaseTotal} 天`) : null,
+            metrics.phaseTotal ? h("span", {
+              className: "cwb-wb-today-progress",
+              role: "img",
+              "aria-label": `阶段进度 ${metrics.phasePct}%`,
+              title: `阶段进度 ${metrics.phasePct}%`,
+            }, h("i", { style: { width: `${metrics.phasePct}%` } })) : null,
+            metrics.examDays !== null ? h("span", { className: "cwb-wb-today-exam" }, `距考试 ${metrics.examDays} 天`) : null,
+          ) : null,
+          h("button", {
+            type: "button",
+            className: `cwb-wb-today-refresh${refreshing ? " is-spinning" : ""}`,
+            title: "刷新今日数据",
+            "aria-label": "刷新今日数据",
+            disabled: loading,
+            onClick: () => { if (onRefresh) onRefresh(); },
+          }, refreshing ? "刷新中…" : (status === "loading" ? "读取中…" : "↻ 刷新")),
+        ),
+        h("div", { className: "cwb-wb-today-body" },
+          h("div", { className: "cwb-wb-today-grid" },
+            metric("focus", "今日专注", metrics.mins, "分钟", `目标 ${metrics.goal} 分钟 · ${metrics.focusPct}%`, "daily"),
+            metric("streak", "连续打卡", metrics.streak, "天", metrics.best > 0 ? `最佳 ${metrics.best} 天` : "从今天开始", "daily"),
+            metric("review", "到期复习", metrics.reviewDue, "项", metrics.reviewDue > 0 ? "建议先清复习队列" : "复习队列已清空", "dashboard"),
+            metric("wrong", "到期错题", metrics.wrongDue, "道", metrics.wrongDue > 0 ? "建议先重做到期错题" : "错题重做已清空", "dashboard"),
+          ),
+          h("div", { className: "cwb-wb-today-advice" },
+            h("div", { className: "cwb-wb-today-advice-main" },
+              h("span", { className: "cwb-wb-today-advice-kicker" }, "下一步"),
+              h("b", null, advice.label),
+              h("span", { className: "cwb-wb-today-advice-text" }, advice.text),
+            ),
+            h("button", {
+              type: "button",
+              className: "cwb-wb-today-action",
+              onClick: () => { if (onOpenBranch) onOpenBranch(advice.branch); },
+            }, `${advice.action} →`),
+          ),
+        ),
+      );
+    }
+
+/* ── v0.56.0 堆叠小看板：今日简报 / 便签速记 / 阶段罗盘 / 本周节奏 ── */
+    const WB_STACK_COUNT = 4;
+    const WB_STACK_BRIEF_TAILS = {
+      "先清错题": "，再刷新题",
+      "先清复习": "，巩固为先",
+      "补足今日专注": "，完成打卡",
+      "休息日轻学": "，保持手感",
+      "推进薄弱章节": "，补齐短板",
+      "保持节奏": "，稳步推进",
+      "数据暂不可用": "，稍后再试",
+      "正在同步": "…",
+    };
+    const STICKY_COLOR_OPTIONS = [
+      { id: "amber", label: "暖黄" },
+      { id: "clay", label: "陶土" },
+      { id: "sage", label: "鼠尾草" },
+      { id: "blue", label: "雾蓝" },
+      { id: "rose", label: "绯粉" },
+    ];
+    const STICKY_COLOR_IDS = STICKY_COLOR_OPTIONS.map((item) => item.id);
+    const STICKY_TEXT_MAX = 500;
+    const STICKY_WALL_FILTERS = [["all", "全部"], ["todo", "待办"], ["done", "已完成"]];
+    const STICKY_WALL_TILTS = ["-0.7deg", "0.55deg", "-0.35deg", "0.8deg", "-0.5deg", "0.45deg"];
+
+    function readStackDate(dateText) {
+      const text = String(dateText || "");
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+      let iso = text;
+      let monthNum = 0;
+      let dayNum = 0;
+      if (match) {
+        monthNum = Number(match[2]);
+        dayNum = Number(match[3]);
+      } else {
+        const now = new Date();
+        monthNum = now.getMonth() + 1;
+        dayNum = now.getDate();
+        iso = `${now.getFullYear()}-${String(monthNum).padStart(2, "0")}-${String(dayNum).padStart(2, "0")}`;
+      }
+      return {
+        iso,
+        day: String(dayNum),
+        month: monthNum,
+        weekday: weekdayLabel(iso),
+        label: dateLabel(iso),
+      };
+    }
+
+    function readStackWeek(data, todayIso) {
+      const weeks = data && data.checkin && Array.isArray(data.checkin.weeks) ? data.checkin.weeks : [];
+      let week = null;
+      if (todayIso && weeks.length) {
+        for (let i = 0; i < weeks.length; i += 1) {
+          const row = weeks[i];
+          if (Array.isArray(row) && row.some((item) => item && item.date === todayIso)) {
+            week = row;
+            break;
+          }
+        }
+      }
+      if (!week && weeks.length) {
+        const tail = weeks[weeks.length - 1];
+        week = Array.isArray(tail) ? tail : null;
+      }
+      if (!week || !week.length) {
+        return Array.from({ length: 7 }, () => ({ date: "", minutes: 0, empty: true }));
+      }
+      return week.slice(0, 7).map((item) => {
+        const row = item && typeof item === "object" ? item : {};
+        return {
+          date: row.date || "",
+          minutes: Math.max(0, Number(row.minutes) || 0),
+          level: Number.isFinite(Number(row.level)) ? Number(row.level) : 0,
+          empty: false,
+        };
+      });
+    }
+
+    function readStackCompass(data) {
+      const d = data && typeof data === "object" ? data : null;
+      const phase = (d && d.phase) || {};
+      const exam = (d && d.exam) || {};
+      const rawNext = phase && phase.next && typeof phase.next === "object" ? phase.next : null;
+      const rawExamDays = exam.days;
+      const examDays = rawExamDays === null || rawExamDays === undefined || rawExamDays === "" || !Number.isFinite(Number(rawExamDays))
+        ? null : Math.max(0, Math.round(Number(rawExamDays)));
+      return {
+        id: phase.id || "",
+        name: phase.name || "",
+        topic: phase.topic || "",
+        pct: Math.max(0, Math.min(100, Math.round(Number(phase.pct) || 0))),
+        day: Math.max(0, Number(phase.day) || 0),
+        total: Math.max(0, Number(phase.total) || 0),
+        examDays,
+        examDate: exam.date || "",
+        next: rawNext ? {
+          id: rawNext.id || "",
+          name: rawNext.name || "",
+          from: rawNext.from || "",
+          inDays: rawNext.in_days === null || rawNext.in_days === undefined || !Number.isFinite(Number(rawNext.in_days))
+            ? null : Math.max(0, Math.round(Number(rawNext.in_days))),
+        } : null,
+      };
+    }
+
+    function stickyDateMs(iso) {
+      const value = Date.parse(String(iso || ""));
+      return Number.isFinite(value) ? value : 0;
+    }
+
+    function normalizeStickyNote(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      const id = String(raw.id || "").trim();
+      const text = String(raw.text || "").trim();
+      if (!id || !text) return null;
+      const now = new Date().toISOString();
+      const created = typeof raw.created_at === "string" && raw.created_at ? raw.created_at : now;
+      return {
+        id,
+        text: text.slice(0, STICKY_TEXT_MAX),
+        color: STICKY_COLOR_IDS.includes(raw.color) ? raw.color : "amber",
+        pinned: raw.pinned === true,
+        done: raw.done === true,
+        created_at: created,
+        updated_at: typeof raw.updated_at === "string" && raw.updated_at ? raw.updated_at : created,
+      };
+    }
+
+    function normalizeStickyNotesPayload(payload) {
+      const list = payload && Array.isArray(payload.notes) ? payload.notes : [];
+      const notes = list.map(normalizeStickyNote).filter(Boolean);
+      notes.sort((a, b) => (Number(b.pinned) - Number(a.pinned))
+        || (Number(a.done) - Number(b.done))
+        || (stickyDateMs(b.updated_at) - stickyDateMs(a.updated_at)));
+      return {
+        notes,
+        updatedAt: payload && typeof payload.updated_at === "string" ? payload.updated_at : "",
+      };
+    }
+
+    function stickySummary(notes) {
+      const list = Array.isArray(notes) ? notes : [];
+      const done = list.filter((note) => note && note.done).length;
+      return { total: list.length, done, pending: list.length - done, pinned: list.filter((note) => note && note.pinned).length };
+    }
+
+    function stickyTimeLabel(iso) {
+      const d = new Date(String(iso || ""));
+      if (Number.isNaN(d.getTime())) return "";
+      const now = new Date();
+      const pad = (x) => String(x).padStart(2, "0");
+      const hm = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      const sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+      if (sameDay) return `今天 ${hm}`;
+      const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+      if (d.getFullYear() === yesterday.getFullYear() && d.getMonth() === yesterday.getMonth() && d.getDate() === yesterday.getDate()) {
+        return `昨天 ${hm}`;
+      }
+      return `${d.getMonth() + 1}月${d.getDate()}日 ${hm}`;
+    }
+
+    function WbStackIcon(props) {
+      const type = props && props.type;
+      const size = props && props.size ? props.size : 15;
+      const common = {
+        viewBox: "0 0 24 24",
+        width: size,
+        height: size,
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 1.8,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        "aria-hidden": "true",
+        focusable: "false",
+      };
+      if (type === "calendar") {
+        return h("svg", common,
+          h("rect", { x: 3.5, y: 5, width: 17, height: 15.5, rx: 3.5 }),
+          h("path", { d: "M8 3.2v3.6M16 3.2v3.6M3.5 10h17" }),
+          h("path", { d: "M8 14.2h2.2M13.8 14.2H16" }),
+        );
+      }
+      if (type === "fire") {
+        return h("svg", common,
+          h("path", { d: "M12 3.5c2.6 3.1 4.6 5.3 4.6 8.8a4.6 4.6 0 0 1-9.2 0c0-1.8.8-3.1 2.1-4.3.2 1.5.9 2.3 1.8 2.7-.3-2.1.1-4.3.7-7.2Z" }),
+          h("path", { d: "M12 17.2c-1.4 0-2.5-1-2.5-2.4 0-1.1.8-1.9 1.6-2.6.4.9 1.2 1.3 1.8 2.1.3.5.5 1 .5 1.5 0 1-.6 1.4-1.4 1.4Z" }),
+        );
+      }
+      if (type === "compass") {
+        return h("svg", common,
+          h("circle", { cx: 12, cy: 12, r: 8.4 }),
+          h("path", { d: "m15.5 8.5-2 5-5 2 2-5 5-2Z" }),
+        );
+      }
+      if (type === "note") {
+        return h("svg", common,
+          h("path", { d: "M6.5 3.8h8l3.5 3.6v12.8h-11.5Z" }),
+          h("path", { d: "M14.2 3.8v4h3.8M9 12h6M9 15.4h4.2" }),
+        );
+      }
+      if (type === "pin") {
+        return h("svg", common,
+          h("path", { d: "M9.2 4h5.6l-.8 4.8 2.8 3.1H7.2l2.8-3.1L9.2 4Z" }),
+          h("path", { d: "M12 11.9v8.2" }),
+        );
+      }
+      if (type === "check") {
+        return h("svg", { ...common, strokeWidth: 2.2 }, h("path", { d: "m5 12.6 4.4 4.4L19 6.8" }));
+      }
+      if (type === "plus") {
+        return h("svg", { ...common, strokeWidth: 2.1 }, h("path", { d: "M12 5v14M5 12h14" }));
+      }
+      if (type === "edit") {
+        return h("svg", common,
+          h("path", { d: "M4 20h4l10.4-10.4-4-4L4 16v4Z" }),
+          h("path", { d: "m13.4 6.6 4 4" }),
+        );
+      }
+      if (type === "trash") {
+        return h("svg", common,
+          h("path", { d: "M5 7h14M9.2 7V4.5h5.6V7M7 7l.8 12.2h8.4L17 7" }),
+          h("path", { d: "M10.2 10.8v5M13.8 10.8v5" }),
+        );
+      }
+      return null;
+    }
+
+    function WbStackBoard(props) {
+      const state = props && props.state ? props.state : { status: "loading", data: null };
+      const season = props && props.season ? props.season : currentSeasonInfo();
+      const styleName = props && props.style ? props.style : "claude";
+      const onOpen = props && props.onOpen;
+      const status = state.status || "loading";
+      const data = state.data || null;
+      const metrics = readTodayMetrics(data);
+      const ready = status === "ready" && metrics.ready;
+      const advice = todayAdvice(data, status);
+      const dateParts = readStackDate(ready && data ? data.date : "");
+      const todayIso = ready && data && data.date ? data.date : "";
+      const weekDays = readStackWeek(ready ? data : null, todayIso);
+      const compass = readStackCompass(ready ? data : null);
+      const pending = metrics.reviewDue + metrics.wrongDue;
+      const tail = WB_STACK_BRIEF_TAILS[advice.label] || "";
+      const weekTotal = weekDays.reduce((sum, item) => sum + (item.empty ? 0 : item.minutes), 0);
+      const weekActiveDays = weekDays.filter((item) => !item.empty && item.minutes > 0).length;
+      const weekGoalDays = weekDays.filter((item) => !item.empty && item.minutes >= metrics.goal).length;
+      const weekMax = weekDays.reduce((max, item) => Math.max(max, item.empty ? 0 : item.minutes), metrics.goal);
+      const weekScale = Math.max(weekMax, metrics.goal, 1);
+
+      const [active, setActive] = react.useState(0);
+      const [paused, setPaused] = react.useState(false);
+      const holdRef = react.useRef({ hover: false, focus: false, touch: false });
+      const touchRef = react.useRef(null);
+      const manualAtRef = react.useRef(0);
+      const suppressClickRef = react.useRef(false);
+      const [stickyState, setStickyState] = react.useState({ status: "loading", notes: [], updatedAt: "", error: null });
+      const [stickyBusy, setStickyBusy] = react.useState(false);
+      const stickyBusyRef = react.useRef(false);
+      const [quickText, setQuickText] = react.useState("");
+      const [wallOpen, setWallOpen] = react.useState(false);
+      const [wallText, setWallText] = react.useState("");
+      const [wallColor, setWallColor] = react.useState("amber");
+      const [wallFilter, setWallFilter] = react.useState("all");
+      const [editingId, setEditingId] = react.useState(null);
+      const [editText, setEditText] = react.useState("");
+      const [confirmDeleteId, setConfirmDeleteId] = react.useState(null);
+      const [clearArmed, setClearArmed] = react.useState(false);
+
+      const allowAuto = props && props.auto === false
+        ? false
+        : !(typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      const timerPaused = paused || wallOpen;
+
+      const syncPause = () => {
+        const hold = holdRef.current;
+        setPaused(Boolean(hold.hover || hold.focus || hold.touch));
+      };
+
+      const stickyRequest = async (method, body) => {
+        const init = { method, credentials: "include", cache: "no-store" };
+        if (body !== undefined) {
+          init.headers = { "content-type": "application/json" };
+          init.body = JSON.stringify(body);
+        }
+        const res = await fetch(new URL(STICKY_URL, document.baseURI).href, init);
+        let payload = null;
+        try { payload = await res.json(); } catch { payload = null; }
+        if (!res.ok || !payload || payload.ok === false) {
+          throw new Error(payload && payload.error ? payload.error : `便签服务返回 ${res.status}`);
+        }
+        return payload;
+      };
+
+      const applyStickyPayload = (payload) => {
+        const next = normalizeStickyNotesPayload(payload);
+        setStickyState({ status: "ready", notes: next.notes, updatedAt: next.updatedAt, error: null });
+      };
+
+      const reloadSticky = async () => {
+        if (typeof fetch !== "function" || typeof document === "undefined") {
+          setStickyState({ status: "ready", notes: [], updatedAt: "", error: null });
+          return;
+        }
+        setStickyState((prev) => ({ status: prev.notes.length ? prev.status : "loading", notes: prev.notes, updatedAt: prev.updatedAt, error: null }));
+        try {
+          applyStickyPayload(await stickyRequest("GET"));
+        } catch (error) {
+          const message = String(error && error.message ? error.message : error);
+          setStickyState((prev) => ({ status: prev.notes.length ? prev.status : "error", notes: prev.notes, updatedAt: prev.updatedAt, error: message }));
+        }
+      };
+
+      const mutateSticky = async (body) => {
+        if (typeof fetch !== "function" || typeof document === "undefined") return false;
+        if (stickyBusyRef.current) return false;
+        stickyBusyRef.current = true;
+        setStickyBusy(true);
+        try {
+          applyStickyPayload(await stickyRequest("POST", body));
+          return true;
+        } catch (error) {
+          const message = String(error && error.message ? error.message : error);
+          setStickyState((prev) => ({ status: prev.notes.length ? prev.status : "error", notes: prev.notes, updatedAt: prev.updatedAt, error: message }));
+          return false;
+        } finally {
+          stickyBusyRef.current = false;
+          setStickyBusy(false);
+        }
+      };
+
+      react.useEffect(() => {
+        let alive = true;
+        const load = async () => {
+          if (typeof fetch !== "function" || typeof document === "undefined") {
+            setStickyState({ status: "ready", notes: [], updatedAt: "", error: null });
+            return;
+          }
+          try {
+            const payload = await stickyRequest("GET");
+            if (!alive) return;
+            applyStickyPayload(payload);
+          } catch (error) {
+            if (!alive) return;
+            setStickyState({ status: "error", notes: [], updatedAt: "", error: String(error && error.message ? error.message : error) });
+          }
+        };
+        void load();
+        return () => { alive = false; };
+      }, []);
+
+      react.useEffect(() => {
+        if (!allowAuto || timerPaused) return undefined;
+        const timer = window.setInterval(() => {
+          if (typeof document !== "undefined" && document.hidden) return;
+          if (Date.now() - manualAtRef.current < 4600) return;
+          setActive((prev) => (prev + 1) % WB_STACK_COUNT);
+        }, 4800);
+        return () => window.clearInterval(timer);
+      }, [allowAuto, timerPaused]);
+
+      react.useEffect(() => {
+        if (!wallOpen) return undefined;
+        const onKeyDown = (event) => {
+          if (event && event.key === "Escape") {
+            setWallOpen(false);
+            setEditingId(null);
+            setConfirmDeleteId(null);
+            setClearArmed(false);
+          }
+        };
+        const body = typeof document !== "undefined" ? document.body : null;
+        const previous = body ? body.style.overflow : "";
+        if (body) body.style.overflow = "hidden";
+        window.addEventListener("keydown", onKeyDown);
+        return () => {
+          window.removeEventListener("keydown", onKeyDown);
+          if (body) body.style.overflow = previous;
+        };
+      }, [wallOpen]);
+
+      const step = (delta) => {
+        manualAtRef.current = Date.now();
+        setActive((prev) => (prev + delta + WB_STACK_COUNT) % WB_STACK_COUNT);
+      };
+      const jump = (index) => {
+        manualAtRef.current = Date.now();
+        setActive(((index % WB_STACK_COUNT) + WB_STACK_COUNT) % WB_STACK_COUNT);
+      };
+      const onMouseEnter = () => { holdRef.current.hover = true; syncPause(); };
+      const onMouseLeave = () => { holdRef.current.hover = false; syncPause(); };
+      const onFocus = (event) => {
+        const target = event && event.target;
+        const tag = target && target.tagName ? String(target.tagName).toUpperCase() : "";
+        const editing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || !!(target && target.isContentEditable);
+        let keyboard = editing;
+        if (!keyboard) {
+          try {
+            keyboard = target && typeof target.matches === "function" ? target.matches(":focus-visible") : true;
+          } catch { keyboard = true; }
+        }
+        if (!keyboard) return;
+        holdRef.current.focus = true;
+        syncPause();
+      };
+      const onBlur = (event) => {
+        const next = event && event.relatedTarget;
+        if (next && event.currentTarget && typeof event.currentTarget.contains === "function" && event.currentTarget.contains(next)) return;
+        if (!holdRef.current.focus) return;
+        holdRef.current.focus = false;
+        syncPause();
+      };
+      const onTouchStart = (event) => {
+        holdRef.current.touch = true;
+        syncPause();
+        const target = event && event.target;
+        const tag = target && target.tagName ? String(target.tagName).toUpperCase() : "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") { touchRef.current = null; return; }
+        const t = event && event.touches && event.touches[0];
+        touchRef.current = t ? { x: t.clientX, y: t.clientY } : null;
+      };
+      const endTouch = (event) => {
+        holdRef.current.touch = false;
+        syncPause();
+        const start = touchRef.current;
+        touchRef.current = null;
+        if (!start || !event || !event.changedTouches || !event.changedTouches[0]) return;
+        const t = event.changedTouches[0];
+        const dx = t.clientX - start.x;
+        const dy = t.clientY - start.y;
+        if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy)) {
+          suppressClickRef.current = true;
+          step(dx < 0 ? 1 : -1);
+          if (typeof window !== "undefined" && typeof window.setTimeout === "function") {
+            window.setTimeout(() => { suppressClickRef.current = false; }, 320);
+          }
+        }
+      };
+      const onTouchCancel = () => {
+        holdRef.current.touch = false;
+        touchRef.current = null;
+        syncPause();
+      };
+
+      const openWall = () => {
+        setConfirmDeleteId(null);
+        setClearArmed(false);
+        setEditingId(null);
+        setEditText("");
+        if (quickText.trim()) {
+          setWallText((prev) => (prev.trim() ? prev : quickText));
+          setQuickText("");
+        }
+        setWallOpen(true);
+      };
+      const closeWall = () => {
+        setWallOpen(false);
+        setEditingId(null);
+        setEditText("");
+        setConfirmDeleteId(null);
+        setClearArmed(false);
+      };
+
+      const addQuickNote = async () => {
+        const text = quickText.trim();
+        if (!text || stickyBusy) return;
+        const color = STICKY_COLOR_IDS[stickyState.notes.length % STICKY_COLOR_IDS.length] || "amber";
+        const ok = await mutateSticky({ action: "create", text, color, pinned: false });
+        if (ok) setQuickText((current) => (current === quickText ? "" : current));
+      };
+      const addWallNote = async () => {
+        const text = wallText.trim();
+        if (!text || stickyBusy) return;
+        const ok = await mutateSticky({ action: "create", text, color: wallColor, pinned: false });
+        if (ok) setWallText("");
+      };
+      const toggleStickyDone = async (note) => {
+        if (!note || stickyBusy) return;
+        await mutateSticky({ action: "update", id: note.id, done: !note.done });
+      };
+      const toggleStickyPin = async (note) => {
+        if (!note || stickyBusy) return;
+        await mutateSticky({ action: "update", id: note.id, pinned: !note.pinned });
+      };
+      const startEdit = (note) => {
+        if (!note) return;
+        setEditingId(note.id);
+        setEditText(note.text);
+        setConfirmDeleteId(null);
+      };
+      const saveStickyEdit = async (note) => {
+        const text = editText.trim();
+        if (!note || !text || stickyBusy) return;
+        const ok = await mutateSticky({ action: "update", id: note.id, text });
+        if (ok) {
+          setEditingId(null);
+          setEditText("");
+        }
+      };
+      const deleteSticky = async (note) => {
+        if (!note || stickyBusy) return;
+        if (confirmDeleteId !== note.id) {
+          setConfirmDeleteId(note.id);
+          return;
+        }
+        const ok = await mutateSticky({ action: "delete", id: note.id });
+        if (ok) {
+          if (editingId === note.id) { setEditingId(null); setEditText(""); }
+          setConfirmDeleteId(null);
+        }
+      };
+      const clearDoneNotes = async () => {
+        const doneNotes = stickyState.notes.filter((note) => note.done);
+        if (!doneNotes.length || stickyBusy) return;
+        if (!clearArmed) { setClearArmed(true); return; }
+        const ok = await mutateSticky({ action: "clear_done" });
+        if (ok) {
+          setClearArmed(false);
+          if (editingId && doneNotes.some((note) => note.id === editingId)) { setEditingId(null); setEditText(""); }
+        }
+      };
+
+      const focusSub = ready
+        ? (metrics.mins >= metrics.goal ? `今日已达标 · 连续 ${metrics.streak} 天` : `完成 ${metrics.focusPct}% · 连续 ${metrics.streak} 天`)
+        : (status === "error" ? "等待刷新" : "正在读取…");
+
+      const briefCard = {
+        id: "brief",
+        label: "今日简报",
+        branch: advice.branch,
+        action: advice.action,
+        body: h("div", { className: "cwb-wb-stack-card-inner" },
+          h("div", { className: "cwb-wb-stack-top" },
+            h("span", { className: "cwb-wb-stack-kicker" }, h(WbStackIcon, { type: "calendar", size: 12 }), "今日简报"),
+            h("span", { className: "cwb-wb-stack-meta", title: season.title || season.label || "季节天气" },
+              h(WbWeatherGlyph, { type: season.glyph }),
+              h("span", null, season.label || "今日天气"),
+              h("i", { className: "cwb-wb-stack-arrow", "aria-hidden": "true" }, "↗"),
+            ),
+          ),
+          h("div", { className: "cwb-wb-stack-lead" },
+            h("b", { className: "cwb-wb-stack-accent" }, advice.label),
+            tail ? h("span", null, tail) : null,
+          ),
+          h("div", { className: "cwb-wb-stack-stats" },
+            h("div", { className: "cwb-wb-stack-stat is-due" },
+              h("span", { className: "cwb-wb-stack-stat-icon is-cal" }, h(WbStackIcon, { type: "calendar" })),
+              h("span", { className: "cwb-wb-stack-stat-copy" },
+                h("b", null, !ready ? "今日待清" : (pending > 0 ? `待清 ${pending} 项` : "待清已清空")),
+                h("em", null, !ready
+                  ? (status === "error" ? "稍后再试" : "正在读取…")
+                  : (pending > 0 ? `复习 ${metrics.reviewDue} 项 · 错题 ${metrics.wrongDue} 道` : "复习与错题均已清空")),
+              ),
+            ),
+            h("div", { className: "cwb-wb-stack-stat is-focus" },
+              h("span", { className: "cwb-wb-stack-stat-icon is-fire" }, h(WbStackIcon, { type: "fire" })),
+              h("span", { className: "cwb-wb-stack-stat-copy" },
+                h("b", null, ready ? `${metrics.mins} / ${metrics.goal} 分钟` : "专注进度"),
+                h("em", null, focusSub),
+              ),
+            ),
+          ),
+          h("div", {
+            className: "cwb-wb-stack-progress",
+            role: "img",
+            "aria-label": ready ? `今日专注进度 ${Math.min(100, metrics.focusPct)}%` : "今日专注进度等待数据",
+          }, h("i", { style: { width: `${ready ? Math.min(100, metrics.focusPct) : 0}%` } })),
+        ),
+      };
+
+      const stickyNotes = stickyState.notes;
+      const stickyStats = stickySummary(stickyNotes);
+      const stickyPreview = stickyNotes.slice(0, 2);
+      const quickForm = h("form", {
+        className: "cwb-wb-stack-note-form",
+        onSubmit: (event) => { event.preventDefault(); void addQuickNote(); },
+      },
+        h("input", {
+          type: "text",
+          className: "cwb-wb-stack-note-input",
+          value: quickText,
+          maxLength: STICKY_TEXT_MAX,
+          placeholder: stickyState.status === "error" && !stickyNotes.length ? "便签服务未连接，点击下方重试" : "记一条待办或想法，回车保存…",
+          "aria-label": "快速添加便签",
+          onChange: (event) => setQuickText(event.target.value),
+          onKeyDown: (event) => {
+            if (event.key === "Enter" && (event.isComposing || (event.nativeEvent && event.nativeEvent.isComposing))) event.preventDefault();
+          },
+          onClick: (event) => event.stopPropagation(),
+        }),
+        h("button", {
+          type: "submit",
+          className: "cwb-wb-stack-note-add",
+          disabled: stickyBusy || !quickText.trim(),
+          title: "添加便签（Enter）",
+          "aria-label": "添加便签",
+          onClick: (event) => event.stopPropagation(),
+        }, h(WbStackIcon, { type: "plus", size: 14 })),
+      );
+      const stickyPreviewRows = stickyPreview.map((note) => h("div", {
+        key: note.id,
+        className: `cwb-wb-stack-note-row${note.done ? " is-done" : ""}`,
+      },
+        h("button", {
+          type: "button",
+          className: "cwb-wb-stack-note-check",
+          "aria-label": note.done ? "标记为未完成" : "标记为已完成",
+          "aria-pressed": note.done ? "true" : "false",
+          title: note.done ? "取消完成" : "标记完成",
+          disabled: stickyBusy,
+          onClick: (event) => { event.stopPropagation(); void toggleStickyDone(note); },
+        }, note.done ? h(WbStackIcon, { type: "check", size: 10 }) : null),
+        h("span", { className: "cwb-wb-stack-note-dot", "data-color": note.color, "aria-hidden": "true" }),
+        h("span", { className: "cwb-wb-stack-note-text" }, note.text),
+        note.pinned ? h("span", { className: "cwb-wb-stack-note-pin", title: "已置顶", "aria-label": "已置顶" }, h(WbStackIcon, { type: "pin", size: 11 })) : null,
+      ));
+      const notesCard = {
+        id: "notes",
+        label: "便签速记",
+        interactive: true,
+        branch: null,
+        action: "打开便签墙",
+        body: h("div", { className: "cwb-wb-stack-card-inner cwb-wb-stack-card-notes" },
+          h("div", { className: "cwb-wb-stack-top" },
+            h("span", { className: "cwb-wb-stack-kicker" }, h(WbStackIcon, { type: "note", size: 12 }), "便签速记"),
+            h("button", {
+              type: "button",
+              className: "cwb-wb-stack-note-open",
+              title: "打开便签墙",
+              onClick: (event) => { event.stopPropagation(); openWall(); },
+            }, `便签墙${stickyStats.total ? ` · ${stickyStats.total}` : ""} `, h("i", { className: "cwb-wb-stack-arrow", "aria-hidden": "true" }, "↗")),
+          ),
+          quickForm,
+          h("div", { className: "cwb-wb-stack-note-list" },
+            stickyState.status === "loading" && !stickyNotes.length
+              ? h("div", { className: "cwb-wb-stack-note-empty" }, "正在读取便签…")
+              : (stickyState.status === "error" && !stickyNotes.length
+                ? h("button", { type: "button", className: "cwb-wb-stack-note-retry", onClick: () => { void reloadSticky(); } }, "便签服务未连接 · 点击重试")
+                : (stickyPreviewRows.length
+                  ? stickyPreviewRows
+                  : h("div", { className: "cwb-wb-stack-note-empty" }, "还没有便签，写下今天要记住的第一件事。"))),
+            stickyNotes.length > 2 ? h("div", { className: "cwb-wb-stack-note-more" }, `另有 ${stickyNotes.length - 2} 条 · 打开便签墙查看全部`) : null,
+            stickyState.error && stickyNotes.length ? h("div", { className: "cwb-wb-stack-note-error", role: "status" }, "上次保存未成功，请重试") : null,
+          ),
+        ),
+      };
+
+      const compassArc = (2 * Math.PI * 33) * (compass.pct / 100);
+      const compassCirc = 2 * Math.PI * 33;
+      const compassNextText = compass.next && (compass.next.id || compass.next.name)
+        ? `下一阶段 ${compass.next.id}${compass.next.name ? ` · ${compass.next.name}` : ""}${compass.next.inDays !== null ? ` · ${compass.next.inDays} 天后` : ""}`
+        : (ready ? "按当前节奏推进下一阶段" : "等待阶段数据");
+      const compassCard = {
+        id: "compass",
+        label: "阶段罗盘",
+        branch: "dashboard",
+        action: "打开学习",
+        body: h("div", { className: "cwb-wb-stack-card-inner" },
+          h("div", { className: "cwb-wb-stack-top" },
+            h("span", { className: "cwb-wb-stack-kicker" }, h(WbStackIcon, { type: "compass", size: 12 }), "阶段罗盘"),
+            h("span", { className: "cwb-wb-stack-jump" }, "学习 ", h("i", { className: "cwb-wb-stack-arrow", "aria-hidden": "true" }, "↗")),
+          ),
+          h("div", { className: "cwb-wb-stack-compass" },
+            h("div", { className: "cwb-wb-stack-ring" },
+              h("svg", { className: "cwb-wb-stack-ring-svg", viewBox: "0 0 84 84", "aria-hidden": "true", focusable: "false" },
+                h("circle", { cx: 42, cy: 42, r: 33, className: "cwb-wb-stack-ring-track" }),
+                h("circle", {
+                  cx: 42, cy: 42, r: 33,
+                  className: "cwb-wb-stack-ring-arc",
+                  strokeDasharray: `${compassArc.toFixed(2)} ${compassCirc.toFixed(2)}`,
+                  strokeLinecap: "round",
+                  transform: "rotate(-90 42 42)",
+                }),
+              ),
+              h("div", { className: "cwb-wb-stack-ring-copy" },
+                h("b", null, ready ? String(compass.pct) : "—", ready ? h("i", null, "%") : null),
+                h("span", null, "阶段进度"),
+              ),
+            ),
+            h("div", { className: "cwb-wb-stack-compass-info" },
+              h("div", { className: "cwb-wb-stack-compass-line is-phase" },
+                h("b", null, ready && compass.id ? `${compass.id}${compass.name ? ` ${compass.name}` : ""}` : "阶段目标"),
+                h("span", null, ready && compass.total > 0 ? `第 ${compass.day} / ${compass.total} 天` : "等待阶段进度"),
+              ),
+              h("div", { className: "cwb-wb-stack-compass-line is-exam" },
+                h("span", null, "距考试"),
+                h("b", null, ready && compass.examDays !== null ? String(compass.examDays) : "—", h("i", null, "天")),
+                compass.examDate ? h("em", null, compass.examDate) : null,
+              ),
+              h("div", { className: "cwb-wb-stack-compass-line is-next" },
+                h("span", { className: "cwb-wb-stack-compass-next-dot", "aria-hidden": "true" }),
+                h("span", null, compassNextText),
+              ),
+            ),
+          ),
+        ),
+      };
+
+      const weekLabelMap = ["一", "二", "三", "四", "五", "六", "日"];
+      const weekBars = weekDays.map((item, index) => {
+        const minutes = item.empty ? 0 : item.minutes;
+        const future = Boolean(todayIso && item.date && item.date > todayIso);
+        const isToday = Boolean(todayIso && item.date === todayIso);
+        let dayChar = weekLabelMap[index] || "";
+        if (item.date) {
+          const dayDate = new Date(`${item.date}T00:00:00`);
+          if (!Number.isNaN(dayDate.getTime())) dayChar = WEEKDAY_NAMES[dayDate.getDay()];
+        }
+        const barHeight = item.empty || future ? 4 : Math.max(4, Math.min(42, Math.round((minutes / weekScale) * 42)));
+        return h("div", {
+          key: item.date || `empty-${index}`,
+          className: `cwb-wb-stack-bar-col${isToday ? " is-today" : ""}${future || item.empty ? " is-future" : ""}${minutes > 0 ? " has-data" : ""}`,
+          title: item.date ? `周${dayChar} · ${minutes} 分钟` : `周${dayChar} · 暂无记录`,
+        },
+          h("small", { className: "cwb-wb-stack-bar-num" }, future || item.empty || minutes <= 0 ? "" : String(minutes)),
+          h("span", { className: "cwb-wb-stack-bar" }, h("i", { style: { height: `${barHeight}px` } })),
+          h("em", null, dayChar),
+        );
+      });
+      const weekAria = ready
+        ? `本周打卡 ${weekActiveDays} 天，累计 ${weekTotal} 分钟，达标 ${weekGoalDays} 天`
+        : "本周节奏等待数据";
+      const weekCard = {
+        id: "week",
+        label: "本周节奏",
+        branch: "daily",
+        action: "查看每日学习",
+        body: h("div", { className: "cwb-wb-stack-card-inner" },
+          h("div", { className: "cwb-wb-stack-top" },
+            h("span", { className: "cwb-wb-stack-kicker" }, "本周节奏"),
+            h("span", { className: "cwb-wb-stack-jump" }, "每日学习 ", h("i", { className: "cwb-wb-stack-arrow", "aria-hidden": "true" }, "↗")),
+          ),
+          h("div", { className: "cwb-wb-stack-week" },
+            h("div", { className: "cwb-wb-stack-week-summary" },
+              h("b", null, String(weekActiveDays), h("i", null, "/7")),
+              h("span", null, "本周打卡天数"),
+              h("em", null, ready
+                ? `累计 ${weekTotal} 分钟 · 达标 ${weekGoalDays} 天`
+                : (status === "error" ? "稍后再试" : "正在读取本周数据…")),
+            ),
+            h("div", { className: "cwb-wb-stack-week-bars", role: "img", "aria-label": weekAria }, weekBars),
+          ),
+        ),
+      };
+
+      const cards = [briefCard, notesCard, compassCard, weekCard];
+      const currentCard = cards[active] || cards[0];
+
+      const onWrapKeyDown = (event) => {
+        const target = event && event.target;
+        const tag = target && target.tagName ? String(target.tagName).toUpperCase() : "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || !!(target && target.isContentEditable)) return;
+        const key = event.key;
+        if (key === "ArrowRight") { event.preventDefault(); step(1); }
+        else if (key === "ArrowLeft") { event.preventDefault(); step(-1); }
+        else if (key === "Home") { event.preventDefault(); jump(0); }
+        else if (key === "End") { event.preventDefault(); jump(cards.length - 1); }
+      };
+      const onCardKeyDown = (event) => {
+        if (event.target !== event.currentTarget) return;
+        if (event.key !== "Enter" && event.key !== " ") return;
+        if (currentCard.interactive) return;
+        event.preventDefault();
+        if (onOpen && currentCard.branch) onOpen(currentCard.branch);
+      };
+
+      const wallSummary = stickySummary(stickyNotes);
+      const wallFiltered = stickyNotes.filter((note) => {
+        if (wallFilter === "todo") return !note.done;
+        if (wallFilter === "done") return note.done;
+        return true;
+      });
+      const renderStickyCard = (note, index) => {
+        const colorMeta = STICKY_COLOR_OPTIONS.find((item) => item.id === note.color) || STICKY_COLOR_OPTIONS[0];
+        const editing = editingId === note.id;
+        const armed = confirmDeleteId === note.id;
+        const tilt = STICKY_WALL_TILTS[index % STICKY_WALL_TILTS.length];
+        return h("article", {
+          key: note.id,
+          className: `cwb-sticky-note is-${note.color}${note.pinned ? " is-pinned" : ""}${note.done ? " is-done" : ""}${editing ? " is-editing" : ""}`,
+          "data-note-id": note.id,
+          "data-note-color": note.color,
+          role: "listitem",
+          style: { "--cwb-note-tilt": tilt },
+        },
+          h("span", { className: "cwb-sticky-note-tape", "aria-hidden": "true" }),
+          h("div", { className: "cwb-sticky-note-top" },
+            h("button", {
+              type: "button",
+              className: "cwb-sticky-note-check",
+              title: note.done ? "标记为未完成" : "标记为已完成",
+              "aria-label": note.done ? "标记为未完成" : "标记为已完成",
+              "aria-pressed": note.done ? "true" : "false",
+              disabled: stickyBusy,
+              onClick: (event) => { event.stopPropagation(); void toggleStickyDone(note); },
+            }, note.done ? h(WbStackIcon, { type: "check", size: 11 }) : null),
+            h("span", { className: "cwb-sticky-note-tag" },
+              h("i", { "aria-hidden": "true" }),
+              note.pinned ? "置顶" : colorMeta.label,
+            ),
+            h("div", { className: "cwb-sticky-note-actions" },
+              h("button", {
+                type: "button",
+                className: `cwb-sticky-note-act is-pin${note.pinned ? " is-on" : ""}`,
+                title: note.pinned ? "取消置顶" : "置顶便签",
+                "aria-label": note.pinned ? "取消置顶" : "置顶便签",
+                "aria-pressed": note.pinned ? "true" : "false",
+                disabled: stickyBusy,
+                onClick: () => { void toggleStickyPin(note); },
+              }, h(WbStackIcon, { type: "pin", size: 12 })),
+              h("button", {
+                type: "button",
+                className: "cwb-sticky-note-act",
+                title: "编辑便签",
+                "aria-label": "编辑便签",
+                disabled: stickyBusy || editing,
+                onClick: () => startEdit(note),
+              }, h(WbStackIcon, { type: "edit", size: 12 })),
+              h("button", {
+                type: "button",
+                className: `cwb-sticky-note-act is-del${armed ? " is-armed" : ""}`,
+                title: armed ? "再点一次确认删除" : "删除便签",
+                "aria-label": armed ? "再点一次确认删除" : "删除便签",
+                disabled: stickyBusy,
+                onClick: () => { void deleteSticky(note); },
+                onMouseLeave: () => { if (confirmDeleteId === note.id) setConfirmDeleteId(null); },
+              }, h(WbStackIcon, { type: "trash", size: 12 })),
+            ),
+          ),
+          editing
+            ? h("div", { className: "cwb-sticky-note-edit" },
+              h("textarea", {
+                className: "cwb-sticky-note-edit-input",
+                rows: 3,
+                maxLength: STICKY_TEXT_MAX,
+                value: editText,
+                "aria-label": "编辑便签内容",
+                onChange: (event) => setEditText(event.target.value),
+                autoFocus: true,
+              }),
+              h("div", { className: "cwb-sticky-note-edit-bar" },
+                h("span", null, `${editText.trim().length}/${STICKY_TEXT_MAX}`),
+                h("button", {
+                  type: "button",
+                  className: "cwb-sticky-note-edit-cancel",
+                  onClick: () => { setEditingId(null); setEditText(""); },
+                }, "取消"),
+                h("button", {
+                  type: "button",
+                  className: "cwb-sticky-note-edit-save",
+                  disabled: stickyBusy || !editText.trim(),
+                  onClick: () => { void saveStickyEdit(note); },
+                }, "保存"),
+              ),
+            )
+            : h("p", { className: "cwb-sticky-note-text" }, note.text),
+          h("footer", { className: "cwb-sticky-note-foot" },
+            h("span", null, stickyTimeLabel(note.updated_at || note.created_at)),
+            note.done ? h("em", null, "已完成") : null,
+          ),
+        );
+      };
+
+      const wallNode = wallOpen ? h("div", {
+        className: "cwb-sticky-wall-layer",
+        "data-cw-style": styleName,
+        role: "presentation",
+      },
+        h("div", { className: "cwb-sticky-wall-backdrop", onClick: closeWall }),
+        h("section", { className: "cwb-sticky-wall", role: "dialog", "aria-modal": "true", "aria-label": "学习便签墙" },
+          h("header", { className: "cwb-sticky-wall-head" },
+            h("div", { className: "cwb-sticky-wall-heading" },
+              h("span", { className: "cwb-sticky-wall-kicker" }, "STICKY WALL · 学习便签"),
+              h("h2", null, "便签墙"),
+              h("p", null, wallSummary.total ? `共 ${wallSummary.total} 条 · 待办 ${wallSummary.pending} · 已完成 ${wallSummary.done}` : "把待办、灵感和易错点贴在这里"),
+            ),
+            h("button", { type: "button", className: "cwb-sticky-wall-close", title: "关闭（Esc）", "aria-label": "关闭便签墙", onClick: closeWall }, "×"),
+          ),
+          h("div", { className: "cwb-sticky-wall-composer" },
+            h("textarea", {
+              className: "cwb-sticky-wall-input",
+              rows: 2,
+              maxLength: STICKY_TEXT_MAX,
+              placeholder: "写一条便签：待办、灵感、易错点…（Ctrl / ⌘ + Enter 贴上）",
+              "aria-label": "新便签内容",
+              value: wallText,
+              onChange: (event) => setWallText(event.target.value),
+              onKeyDown: (event) => {
+                if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+                  event.preventDefault();
+                  void addWallNote();
+                }
+              },
+              autoFocus: true,
+            }),
+            h("div", { className: "cwb-sticky-wall-composer-bar" },
+              h("div", { className: "cwb-sticky-wall-colors", role: "group", "aria-label": "便签颜色" },
+                STICKY_COLOR_OPTIONS.map((color) => h("button", {
+                  key: color.id,
+                  type: "button",
+                  className: `cwb-sticky-wall-color${wallColor === color.id ? " is-on" : ""}`,
+                  "data-note-color": color.id,
+                  title: `${color.label}色`,
+                  "aria-label": `${color.label}色`,
+                  "aria-pressed": wallColor === color.id ? "true" : "false",
+                  onClick: () => setWallColor(color.id),
+                }, h("span", { "aria-hidden": "true" }))),
+              ),
+              h("span", { className: "cwb-sticky-wall-count" }, `${wallText.trim().length} / ${STICKY_TEXT_MAX}`),
+              h("button", {
+                type: "button",
+                className: "cwb-sticky-wall-add",
+                disabled: stickyBusy || !wallText.trim(),
+                onClick: () => { void addWallNote(); },
+              }, stickyBusy ? "保存中…" : "＋ 贴上便签"),
+            ),
+          ),
+          h("div", { className: "cwb-sticky-wall-tools" },
+            h("div", { className: "cwb-sticky-wall-filters", role: "group", "aria-label": "筛选便签" },
+              STICKY_WALL_FILTERS.map(([id, label]) => h("button", {
+                key: id,
+                type: "button",
+                className: `cwb-sticky-wall-filter${wallFilter === id ? " is-on" : ""}`,
+                "aria-pressed": wallFilter === id ? "true" : "false",
+                onClick: () => setWallFilter(id),
+              }, `${label} ${id === "all" ? wallSummary.total : id === "todo" ? wallSummary.pending : wallSummary.done}`)),
+            ),
+            wallSummary.done > 0 ? h("button", {
+              type: "button",
+              className: `cwb-sticky-wall-clear${clearArmed ? " is-armed" : ""}`,
+              disabled: stickyBusy,
+              onClick: () => { void clearDoneNotes(); },
+            }, clearArmed ? "再点一次确认清除" : `清除已完成 (${wallSummary.done})`) : null,
+          ),
+          stickyState.error ? h("div", { className: "cwb-sticky-wall-error", role: "alert" }, `便签同步失败：${stickyState.error}`) : null,
+          h("div", { className: "cwb-sticky-wall-grid", role: "list", "aria-label": "便签列表" },
+            wallFiltered.length
+              ? wallFiltered.map((note, index) => renderStickyCard(note, index))
+              : h("div", { className: "cwb-sticky-wall-empty" },
+                h("span", { className: "cwb-sticky-wall-empty-icon", "aria-hidden": "true" }, h(WbStackIcon, { type: "note", size: 24 })),
+                h("b", null, wallFilter === "done" ? "还没有完成的便签" : (wallFilter === "todo" ? "待办已经清空" : "便签墙还是空的")),
+                h("span", null, wallFilter === "done" ? "完成一条便签后会自动归到这里。" : "在上方写一条，点击「贴上便签」即可保存。"),
+              ),
+          ),
+        ),
+      ) : null;
+      const wallPortal = wallNode && typeof document !== "undefined" && document.body && reactDom && typeof reactDom.createPortal === "function"
+        ? reactDom.createPortal(wallNode, document.body)
+        : wallNode;
+
+      return h("div", {
+        className: "cwb-wb-stack-wrap",
+        "data-stack-active": currentCard.id,
+        "data-stack-paused": timerPaused ? "true" : "false",
+        "aria-label": "堆叠小看板",
+        onMouseEnter,
+        onMouseLeave,
+        onFocus,
+        onBlur,
+        onTouchStart,
+        onTouchEnd: endTouch,
+        onTouchCancel,
+        onKeyDown: onWrapKeyDown,
+      },
+        h("div", { className: "cwb-wb-stack" },
+          h("span", { className: "cwb-wb-stack-layer is-2", "aria-hidden": "true" }),
+          h("span", { className: "cwb-wb-stack-layer is-1", "aria-hidden": "true" }),
+          h("div", {
+            key: currentCard.id,
+            className: `cwb-wb-stack-card is-${currentCard.id}`,
+            role: currentCard.interactive ? "group" : "button",
+            tabIndex: currentCard.interactive ? undefined : 0,
+            "aria-label": currentCard.interactive ? currentCard.label : `${currentCard.label}，点击${currentCard.action}`,
+            title: currentCard.interactive ? undefined : `${currentCard.label} · 点击${currentCard.action}`,
+            onClick: currentCard.interactive ? undefined : () => {
+              if (suppressClickRef.current) { suppressClickRef.current = false; return; }
+              if (onOpen && currentCard.branch) onOpen(currentCard.branch);
+            },
+            onKeyDown: currentCard.interactive ? undefined : onCardKeyDown,
+          }, currentCard.body),
+          h("div", { className: "cwb-wb-stack-dots", role: "group", "aria-label": "切换堆叠看板卡片" },
+            cards.map((card, index) => h("button", {
+              key: card.id,
+              type: "button",
+              className: `cwb-wb-stack-dot${index === active ? " is-active" : ""}`,
+              "data-stack-dot": card.id,
+              "aria-label": `切换到${card.label}`,
+              "aria-pressed": index === active ? "true" : "false",
+              title: card.label,
+              onClick: () => jump(index),
+            }, h("span", { "aria-hidden": "true" }))),
+          ),
+        ),
+        wallPortal,
+      );
+    }
+
+/* ── v0.53.0 胶囊小卡片合集：首页高频入口 ── */
+    const WB_CAPSULES = [
+      { id: "dashboard", label: "今日看板", hint: "概览", tone: "clay", icon: BoardIcon, branch: "dashboard" },
+      { id: "daily", label: "每日学习", hint: "月历", tone: "amber", icon: DailyIcon, branch: "daily" },
+      { id: "videos", label: "网课视频", hint: "选集", tone: "blue", icon: VideoIcon, branch: "videos" },
+      { id: "vibe", label: "Vibe 微课", hint: "可视化", tone: "sage", icon: VibeIcon, branch: "vibe" },
+      { id: "plans", label: "学习计划", hint: "周配额", tone: "sage", glyph: "☰", branch: "dashboard", intent: { target: "plans" } },
+      { id: "review", label: "复习队列", hint: "到期", tone: "amber", glyph: "↻", branch: "dashboard", intent: { target: "grid-ledger" }, live: "review" },
+      { id: "wrong", label: "错题重做", hint: "到期", tone: "red", glyph: "✓", branch: "dashboard", intent: { target: "grid-subjects" }, live: "wrong" },
+      { id: "tutor", label: "AI 家教", hint: "拍题追问", tone: "clay", glyph: "✎", branch: "dashboard", intent: { target: "tutor" } },
+      { id: "viz", label: "赛博数据舱", hint: "图表", tone: "blue", glyph: "◔", branch: "dashboard", intent: { target: "viz" } },
+      { id: "maps", label: "知识地图", hint: "导图", tone: "sage", glyph: "◈", branch: "resources", intent: { view: "maps", resetFilters: true } },
+      { id: "quiz", label: "题库自测", hint: "刷题", tone: "amber", glyph: "?", branch: "resources", intent: { view: "quiz", resetFilters: true } },
+      { id: "formula", label: "公式卡片", hint: "速查", tone: "clay", glyph: "∑", branch: "resources", intent: { view: "formula", resetFilters: true } },
+    ];
+
+    function WbCapsuleCollection(props) {
+      const onOpen = props && props.onOpen;
+      const state = props && props.state ? props.state : null;
+      const data = state && state.status === "ready" ? state.data : null;
+      const metrics = readTodayMetrics(data);
+      const ready = Boolean(data && metrics.ready);
+      const listRef = react.useRef(null);
+      const [focusIdx, setFocusIdx] = react.useState(0);
+      const items = WB_CAPSULES.map((item) => {
+        let hint = item.hint;
+        let live = false;
+        if (ready) {
+          if (item.id === "daily") { hint = `${metrics.mins}/${metrics.goal} 分`; live = true; }
+          else if (item.id === "review") { hint = `${metrics.reviewDue} 项`; live = true; }
+          else if (item.id === "wrong") { hint = `${metrics.wrongDue} 道`; live = true; }
+        }
+        return { ...item, hint, live };
+      });
+      const onCapsuleKeyDown = (event) => {
+        const key = event.key;
+        if (key !== "ArrowRight" && key !== "ArrowLeft" && key !== "Home" && key !== "End") return;
+        const host = listRef.current;
+        if (!host || typeof host.querySelectorAll !== "function") return;
+        const nodes = Array.prototype.slice.call(host.querySelectorAll(".cwb-wb-capsule"));
+        if (nodes.length < 2) return;
+        const current = nodes.indexOf(event.currentTarget);
+        if (current < 0) return;
+        let next = current;
+        if (key === "ArrowRight") next = (current + 1) % nodes.length;
+        else if (key === "ArrowLeft") next = (current - 1 + nodes.length) % nodes.length;
+        else if (key === "Home") next = 0;
+        else if (key === "End") next = nodes.length - 1;
+        if (next === current) return;
+        event.preventDefault();
+        setFocusIdx(next);
+        if (typeof nodes[next].focus === "function") nodes[next].focus();
+      };
+      return h("section", { className: "cwb-wb-capsules-section", "aria-label": "胶囊小卡片合集" },
+        h("div", { className: "cwb-wb-home-section cwb-wb-capsules-head" },
+          h("span", { className: "cwb-wb-home-section-title" }, "胶囊小卡片合集"),
+          h("span", { className: "cwb-wb-home-section-note" }, `${items.length} 个高频入口 · 点击直达，← → 键选择，Enter 打开`),
+        ),
+        h("div", { className: "cwb-wb-capsules", ref: listRef, role: "group", "aria-label": "快捷入口" },
+          items.map((item, index) => h("button", {
+            key: item.id,
+            type: "button",
+            className: `cwb-wb-capsule is-${item.tone}${item.live ? " is-live" : ""}`,
+            style: { "--cap-i": String(index), "--cap-delay": `${index * 22}ms` },
+            "data-capsule": item.id,
+            tabIndex: index === focusIdx ? 0 : -1,
+            title: `${item.label} · ${item.hint}`,
+            "aria-label": `打开${item.label}：${item.hint}`,
+            onFocus: () => { if (focusIdx !== index) setFocusIdx(index); },
+            onKeyDown: onCapsuleKeyDown,
+            onClick: () => { if (onOpen) onOpen(item); },
+          },
+            h("span", { className: "cwb-wb-capsule-icon", "aria-hidden": "true" },
+              item.icon ? h(item.icon, { size: 13 }) : h("span", { className: "cwb-wb-capsule-glyph" }, item.glyph),
+            ),
+            h("b", { className: "cwb-wb-capsule-label" }, item.label),
+            h("span", {
+              key: item.live ? `${item.id}:${item.hint}` : undefined,
+              className: `cwb-wb-capsule-meta${item.live ? " is-tick" : ""}`,
+            }, item.hint),
+            h("span", { className: "cwb-wb-capsule-go", "aria-hidden": "true" }, "→"),
+          )),
+        ),
+      );
+    }
+
     function WorkbenchShell(props) {
       const onStartTutor = props && props.onStartTutor;
       const onAskAI = props && props.onAskAI;
@@ -18366,6 +24163,9 @@ window.__ModuleLoader__.load({
       const [visited, setVisited] = react.useState(() => (initialRef.current === "home" ? [] : [initialRef.current]));
       const [solo, setSolo] = react.useState(false);
       const [settingsOpen, setSettingsOpen] = react.useState(false);
+      const [todayState, setTodayState] = react.useState({ status: "loading", data: null, error: null, updatedAt: 0 });
+      const [todayRefreshing, setTodayRefreshing] = react.useState(false);
+      const [branchIntents, setBranchIntents] = react.useState({});
       const closeSettings = react.useCallback(() => setSettingsOpen(false), []);
       react.useEffect(() => {
         const openSettings = () => setSettingsOpen(true);
@@ -18373,12 +24173,58 @@ window.__ModuleLoader__.load({
         return () => window.removeEventListener(WB_SETTINGS_OPEN_EVENT, openSettings);
       }, []);
 
-      const openBranch = (id, independent) => {
+      const loadToday = react.useCallback(async (force) => {
+        if (force) setTodayRefreshing(true);
+        try {
+          const res = await fetch(new URL(DASH_URL + (force ? "?refresh=1" : ""), document.baseURI).href, {
+            credentials: "include",
+            cache: "no-store",
+          });
+          const json = await res.json().catch(() => null);
+          if (!json || !res.ok || json.ok === false) throw new Error((json && json.error) || `HTTP ${res.status}`);
+          setTodayState({ status: "ready", data: json, error: null, updatedAt: Date.now() });
+        } catch (error) {
+          setTodayState((prev) => ({
+            status: prev.data ? "ready" : "error",
+            data: prev.data,
+            error: error && error.message ? error.message : String(error),
+            updatedAt: prev.updatedAt || 0,
+          }));
+        } finally {
+          if (force) setTodayRefreshing(false);
+        }
+      }, []);
+      react.useEffect(() => {
+        void loadToday(false);
+        const timer = window.setInterval(() => {
+          if (typeof document !== "undefined" && document.hidden) return;
+          void loadToday(false);
+        }, 60000);
+        const onFocus = () => { void loadToday(false); };
+        window.addEventListener("focus", onFocus);
+        return () => {
+          window.clearInterval(timer);
+          window.removeEventListener("focus", onFocus);
+        };
+      }, [loadToday]);
+
+      const openBranch = (id, independent, keepIntent) => {
         if (!WB_BRANCHES.some((item) => item.id === id)) return;
+        if (!keepIntent) setBranchIntents((prev) => (prev[id] ? { ...prev, [id]: null } : prev));
         setActive(id);
         setLastBranch(id);
         setVisited((prev) => (prev.includes(id) ? prev : prev.concat(id)));
         if (independent) setSolo(true);
+      };
+      const openCapsule = (item) => {
+        if (!item || !item.branch) return;
+        if (item.intent) {
+          setBranchIntents((prev) => ({
+            ...prev,
+            [item.branch]: { ...item.intent, id: ((prev[item.branch] && prev[item.branch].id) || 0) + 1 },
+          }));
+        }
+        openBranch(item.branch, false, Boolean(item.intent));
       };
       const goHome = () => {
         setActive("home");
@@ -18410,9 +24256,9 @@ window.__ModuleLoader__.load({
 
       const current = WB_BRANCHES.find((item) => item.id === active) || null;
       const renderBranch = (id) => {
-        if (id === "dashboard") return h(Dashboard, { onOpenResources: () => openBranch("resources", false), onStartTutor });
+        if (id === "dashboard") return h(Dashboard, { onOpenResources: () => openBranch("resources", false), onStartTutor, intent: branchIntents.dashboard || null });
         if (id === "daily") return h(DailyTimeline, {});
-        if (id === "resources") return h(ResourcePanel, {});
+        if (id === "resources") return h(ResourcePanel, { intent: branchIntents.resources || null });
         if (id === "videos") return h(VideoPanel, { onAskAI });
         if (id === "vibe") return h(VibeLearningPanel, { onAskAI });
         return null;
@@ -18421,7 +24267,11 @@ window.__ModuleLoader__.load({
       const lastBranchInfo = lastBranch ? WB_BRANCHES.find((item) => item.id === lastBranch) : null;
       const featureBranch = WB_BRANCHES[0];
       const restBranches = WB_BRANCHES.slice(1);
-      const renderBranchCard = (branch, index) => h("div", {
+      const branchLive = (id) => (todayState.status === "ready" ? todayBranchInfo(id, todayState.data) : null);
+      const featureLive = branchLive(featureBranch.id);
+      const renderBranchCard = (branch, index) => {
+        const live = branchLive(branch.id);
+        return h("div", {
         key: branch.id,
         className: `cwb-wb-branch is-${branch.id}`,
         "data-branch": branch.id,
@@ -18449,7 +24299,10 @@ window.__ModuleLoader__.load({
         h("p", { className: "cwb-wb-branch-desc" }, branch.desc),
         h("div", { className: "cwb-wb-branch-meta" }, branch.tags.map((tag) => h("span", { key: tag, className: "cwb-wb-chip" }, tag))),
         h("div", { className: "cwb-wb-branch-foot" },
-          h("span", { className: "cwb-wb-open" }, "打开分支 →"),
+          h("div", { className: "cwb-wb-branch-foot-left" },
+            h("span", { className: "cwb-wb-open" }, "打开分支 →"),
+            live ? h("span", { className: "cwb-wb-branch-live", "data-tone": live.tone }, live.text) : null,
+          ),
           h("button", {
             type: "button",
             className: "cwb-wb-solo-btn",
@@ -18459,16 +24312,26 @@ window.__ModuleLoader__.load({
         ),
         h("span", { className: "cwb-wb-style-mark", "aria-hidden": "true" }),
       );
+      };
 
+      const seasonInfo = currentSeasonInfo();
       const homeNode = h("div", { className: "cwb-wb-home" },
         h("div", { className: "cwb-wb-home-inner" },
           h("div", { className: "cwb-wb-home-head" },
+            h(WbSeasonWeather, { style: typePrefs.style, season: seasonInfo }),
             h("div", { className: "cwb-wb-home-copy" },
-              h("div", { className: "cwb-wb-home-kicker" }, "CONTROL STUDY WORKBENCH"),
+              h("div", { className: "cwb-wb-home-kicker-row" },
+                h("div", { className: "cwb-wb-home-kicker" }, "CONTROL STUDY WORKBENCH"),
+                h("span", { className: "cwb-wb-season-chip", title: seasonInfo.title },
+                  h("span", { className: "cwb-wb-season-chip-icon", "aria-hidden": "true" }, h(WbWeatherGlyph, { type: seasonInfo.glyph })),
+                  h("span", null, seasonInfo.label),
+                ),
+              ),
+
               h("h1", { className: "cwb-wb-home-title" }, "学习工作台"),
               h("p", { className: "cwb-wb-home-sub" }, "学习看板、每日学习、学习资源、网课与 Vibe 学习收进同一个入口。按需打开任意分支，专注学完再回来；也可以把当前分支独立成窗口。"),
             ),
-            h("div", { className: "cwb-wb-home-side" },
+            typePrefs.quickBar === false ? null : h("div", { className: "cwb-wb-home-side" },
               lastBranchInfo
                 ? h("button", {
                   type: "button",
@@ -18483,6 +24346,13 @@ window.__ModuleLoader__.load({
                 h("span", { className: "cwb-tag" }, "Alt + 0 总览"),
               ),
             ),
+            typePrefs.stackBoard === false ? null : h(WbStackBoard, {
+              state: todayState,
+              season: seasonInfo,
+              auto: typePrefs.motion !== false,
+              style: typePrefs.style,
+              onOpen: (id) => openBranch(id, false),
+            }),
             h("div", { className: "cwb-wb-mascot", "data-mascot": typePrefs.style },
               h("div", { className: "cwb-wb-mascot-stage" },
                 h("span", { className: "cwb-wb-mascot-glyph", "aria-hidden": "true" }),
@@ -18504,6 +24374,12 @@ window.__ModuleLoader__.load({
               ),
             ),
           ),
+          h(WbTodaySnapshot, {
+            state: todayState,
+            refreshing: todayRefreshing,
+            onRefresh: () => { void loadToday(true); },
+            onOpenBranch: (id) => openBranch(id, false),
+          }),
           h("div", {
             className: `cwb-wb-branch is-feature is-${featureBranch.id}`,
             "data-branch": featureBranch.id,
@@ -18525,7 +24401,10 @@ window.__ModuleLoader__.load({
               h("div", { className: "cwb-wb-branch-kicker" }, `${featureBranch.kicker} · 01 · 核心入口`),
               h("div", { className: "cwb-wb-branch-name" }, featureBranch.label),
               h("p", { className: "cwb-wb-branch-desc" }, featureBranch.desc),
-              h("div", { className: "cwb-wb-branch-meta" }, featureBranch.tags.map((tag) => h("span", { key: tag, className: "cwb-wb-chip" }, tag))),
+              h("div", { className: "cwb-wb-branch-meta" },
+                featureBranch.tags.map((tag) => h("span", { key: tag, className: "cwb-wb-chip" }, tag)),
+                featureLive ? h("span", { className: "cwb-wb-branch-live", "data-tone": featureLive.tone }, featureLive.text) : null,
+              ),
             ),
             h("div", { className: "cwb-wb-feature-side" },
               h("span", { className: "cwb-wb-key" }, "Alt+1"),
@@ -18543,6 +24422,10 @@ window.__ModuleLoader__.load({
             ),
             h("span", { className: "cwb-wb-feature-pin", "aria-hidden": "true" }),
           ),
+          h(WbCapsuleCollection, {
+            state: todayState,
+            onOpen: openCapsule,
+          }),
           h("div", { className: "cwb-wb-home-section" },
             h("span", { className: "cwb-wb-home-section-title" }, "其他学习分支"),
             h("span", { className: "cwb-wb-home-section-note" }, "按需打开 · 已打开的分支会保留状态"),
@@ -18601,7 +24484,7 @@ window.__ModuleLoader__.load({
           h("button", {
             type: "button",
             className: `cwb-wb-settings-btn${settingsOpen ? " is-open" : ""}`,
-            title: "打开工作台设置：风格、显示模式、排版、看板娘与浮窗",
+            title: "打开工作台设置：风格、布局、灯光、阅读与组件",
             "aria-haspopup": "dialog",
             "aria-expanded": settingsOpen ? "true" : "false",
             onClick: () => setSettingsOpen(true),
@@ -18929,4 +24812,3 @@ window.__ModuleLoader__.load({
     return module.exports;
   },
 });
-

@@ -158,6 +158,11 @@ const VIDEO_SUBTITLE_ROUTE = '/api/control-workbench/video-subtitle'
 const VIDEO_SUBTITLE_DIR = path.join(VIDEO_DIR, '字幕')
 const VIBE_DIR = path.join(TOOLS_DIR, '可视化课程')
 const VIBE_ROUTE = '/api/control-workbench/vibe-lessons'
+const STICKY_NOTES_FILE = path.join(TOOLS_DIR, '工作台便签.json')
+const STICKY_NOTES_ROUTE = '/api/control-workbench/sticky-notes'
+const STICKY_COLORS = new Set(['amber', 'clay', 'sage', 'blue', 'rose'])
+const STICKY_TEXT_MAX = 500
+const STICKY_MAX_NOTES = 100
 const VIDEO_EXTENSIONS = new Set(['.mp4', '.webm', '.ogg', '.ogv', '.m4v', '.mov'])
 const VIDEO_SUBTITLE_EXTENSIONS = new Set(['.vtt', '.srt'])
 const VIDEO_MAX_UPLOAD = 300 * 1024 * 1024
@@ -1179,6 +1184,148 @@ function readVideoHistory() {
   }
   const items = raw && typeof raw.items === 'object' && raw.items ? raw.items : {}
   return { version: 1, updated_at: raw.updated_at || null, items }
+}
+
+function normalizeStickyNote(raw) {
+  if (!raw || typeof raw !== 'object') return null
+  const id = String(raw.id || '').trim()
+  const text = String(raw.text || '').trim().slice(0, STICKY_TEXT_MAX)
+  if (!id || !text) return null
+  const now = new Date().toISOString()
+  const created = typeof raw.created_at === 'string' && raw.created_at ? raw.created_at : now
+  return {
+    id,
+    text,
+    color: STICKY_COLORS.has(raw.color) ? raw.color : 'amber',
+    pinned: raw.pinned === true,
+    done: raw.done === true,
+    created_at: created,
+    updated_at: typeof raw.updated_at === 'string' && raw.updated_at ? raw.updated_at : created,
+  }
+}
+
+function readStickyNotesFile() {
+  let raw
+  try {
+    raw = fs.readFileSync(STICKY_NOTES_FILE, 'utf8')
+  } catch (error) {
+    if (error && error.code === 'ENOENT') {
+      return { ok: true, format: 'control-workbench-sticky-notes', version: 1, updated_at: null, notes: [] }
+    }
+    return { ok: false, error: `读取便签失败：${error && error.message ? error.message : error}` }
+  }
+  let parsed
+  try {
+    parsed = JSON.parse(raw)
+  } catch (error) {
+    return { ok: false, error: `便签文件不是合法 JSON：${error && error.message ? error.message : error}` }
+  }
+  if (!parsed || !Array.isArray(parsed.notes)) {
+    return { ok: false, error: '便签文件结构异常：缺少 notes 数组' }
+  }
+  return {
+    ok: true,
+    format: 'control-workbench-sticky-notes',
+    version: 1,
+    updated_at: typeof parsed.updated_at === 'string' ? parsed.updated_at : null,
+    notes: parsed.notes.map(normalizeStickyNote).filter(Boolean),
+  }
+}
+
+function saveStickyNotes(notes) {
+  const next = {
+    format: 'control-workbench-sticky-notes',
+    version: 1,
+    updated_at: new Date().toISOString(),
+    notes,
+  }
+  writeJsonAtomic(STICKY_NOTES_FILE, next)
+  return { ok: true, ...next }
+}
+
+async function handleStickyNotesRequest(request) {
+  const current = readStickyNotesFile()
+  if (!current.ok) return jsonResponse({ ok: false, error: current.error }, 500)
+  if (request.method === 'GET') return jsonResponse({ ok: true, format: current.format, version: 1, updated_at: current.updated_at, notes: current.notes })
+
+  let body
+  try {
+    body = await request.json()
+  } catch {
+    return jsonResponse({ ok: false, error: '请求体不是 JSON' }, 400)
+  }
+  if (!body || typeof body !== 'object') return jsonResponse({ ok: false, error: '请求体格式不正确' }, 400)
+  const action = String(body.action || '').trim()
+  const now = new Date().toISOString()
+  const notes = current.notes.map((note) => ({ ...note }))
+
+  if (action === 'create') {
+    const text = String(body.text || '').trim().slice(0, STICKY_TEXT_MAX)
+    if (!text) return jsonResponse({ ok: false, error: '便签内容不能为空' }, 400)
+    if (notes.length >= STICKY_MAX_NOTES) return jsonResponse({ ok: false, error: `最多保存 ${STICKY_MAX_NOTES} 条便签` }, 400)
+    let id = ''
+    do {
+      id = `n_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`
+    } while (notes.some((note) => note.id === id))
+    const note = normalizeStickyNote({
+      id,
+      text,
+      color: STICKY_COLORS.has(body.color) ? body.color : 'amber',
+      pinned: body.pinned === true,
+      done: body.done === true,
+      created_at: now,
+      updated_at: now,
+    })
+    notes.unshift(note)
+    try {
+      return jsonResponse(saveStickyNotes(notes))
+    } catch (error) {
+      return jsonResponse({ ok: false, error: error?.message || String(error) }, 500)
+    }
+  }
+
+  if (action === 'update') {
+    const id = String(body.id || '').trim()
+    const index = notes.findIndex((note) => note.id === id)
+    if (index < 0) return jsonResponse({ ok: false, error: '便签不存在' }, 404)
+    const note = { ...notes[index] }
+    if (body.text !== undefined) {
+      const text = String(body.text || '').trim().slice(0, STICKY_TEXT_MAX)
+      if (!text) return jsonResponse({ ok: false, error: '便签内容不能为空' }, 400)
+      note.text = text
+    }
+    if (body.color !== undefined && STICKY_COLORS.has(body.color)) note.color = body.color
+    if (typeof body.pinned === 'boolean') note.pinned = body.pinned
+    if (typeof body.done === 'boolean') note.done = body.done
+    note.updated_at = now
+    notes[index] = note
+    try {
+      return jsonResponse(saveStickyNotes(notes))
+    } catch (error) {
+      return jsonResponse({ ok: false, error: error?.message || String(error) }, 500)
+    }
+  }
+
+  if (action === 'delete') {
+    const id = String(body.id || '').trim()
+    const next = notes.filter((note) => note.id !== id)
+    if (next.length === notes.length) return jsonResponse({ ok: false, error: '便签不存在' }, 404)
+    try {
+      return jsonResponse(saveStickyNotes(next))
+    } catch (error) {
+      return jsonResponse({ ok: false, error: error?.message || String(error) }, 500)
+    }
+  }
+
+  if (action === 'clear_done') {
+    try {
+      return jsonResponse(saveStickyNotes(notes.filter((note) => !note.done)))
+    } catch (error) {
+      return jsonResponse({ ok: false, error: error?.message || String(error) }, 500)
+    }
+  }
+
+  return jsonResponse({ ok: false, error: `不支持的便签操作：${action || '(空)'}` }, 400)
 }
 
 function writeJsonAtomic(file, data) {
@@ -2584,6 +2731,19 @@ export function apply(_ctx, config) {
           }, 'control-workbench: video subtitle route')
         } catch (error) {
           console.warn('[control-workbench] 网课字幕路由注册失败：', error)
+        }
+        try {
+          ctx.effect(() => {
+            const dispose = ctx.connection.fetch.register({
+              path: STICKY_NOTES_ROUTE,
+              methods: ['GET', 'POST'],
+              requestBody: 'buffered',
+              fetch: (request) => handleStickyNotesRequest(request),
+            })
+            return () => { void dispose() }
+          }, 'control-workbench: sticky notes route')
+        } catch (error) {
+          console.warn('[control-workbench] 便签路由注册失败：', error)
         }
         try {
           ctx.effect(() => {
