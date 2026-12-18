@@ -35,6 +35,7 @@ The plugin package name `dsh-control-workbench` and the `/api/control-workbench/
 - **Resources**: mind maps discovered from `subjects[].mindmap_dirs`; question banks, formula cards, and cockpit shown only if present.
 - **Video library**: local videos/links, categories, progress, markers, speed, loop, autoplay, subtitles, background audio.
 - **Vibe lessons**: step-by-step micro-lessons from `05-工具/可视化课程/*.json`.
+- **Immersive Study (v1.8)**: 16 CSS-only themes (3 static + 13 animated) with refined scenery layers, safer placement around cards and controls, focus timer with completion toast, dialog focus trap, keyboard and ARIA support, mobile theme strip and true reduced-motion handling.
 - **15 switches**: skill switches are hard (directory moves), behavior switches are soft (persona obeys).
 - **Local-first**: Markdown / CSV / JSON ledgers; no upload of study data.
 

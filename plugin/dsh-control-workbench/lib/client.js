@@ -1754,6 +1754,326 @@ window.__ModuleLoader__.load({
         animation: cwb-imm-wind calc(var(--d) * 1.25) linear var(--delay) infinite;
       }
 
+/* ── v0.58 主题精修：补齐静态主题层次，修正遮挡与构图细节 ── */
+      .cwb-imm-scene { animation: cwb-imm-in 0.55s ease both; }
+      .cwb-imm-scene > i.cwb-imm-aurora { opacity: 0; }
+
+      /* 夜航书桌：静月、星屑与暖灯薄雾 */
+      .cwb-imm[data-theme="dusk"] .cwb-imm-moon {
+        opacity: 0.62; right: 23%; top: 10%; width: 62px; height: 62px;
+        filter: drop-shadow(0 0 16px rgba(255,240,190,0.22)) drop-shadow(0 0 38px rgba(130,170,255,0.10));
+      }
+      .cwb-imm[data-theme="dusk"] .cwb-imm-particles i {
+        opacity: 0.56; border-radius: 50%; background: #d8e9ff;
+        box-shadow: 0 0 6px rgba(160,205,255,0.72);
+        animation: cwb-imm-twinkle var(--d) ease-in-out var(--delay) infinite;
+      }
+      .cwb-imm[data-theme="dusk"] .cwb-imm-particles i:nth-child(5n) {
+        background: #ffe0a8; box-shadow: 0 0 7px rgba(255,206,140,0.75);
+      }
+      .cwb-imm[data-theme="dusk"] .cwb-imm-shine {
+        opacity: 0.68; left: auto; right: 15%; top: 2%; bottom: auto; width: 34%; height: 38%;
+        background: radial-gradient(ellipse at 76% 28%, rgba(240,182,111,0.20), transparent 68%);
+        filter: blur(20px); transform: none; border-radius: 50%;
+      }
+      .cwb-imm[data-theme="dusk"] .cwb-imm-haze {
+        opacity: 0.30; bottom: 8%; height: 26%;
+        background: linear-gradient(180deg, transparent, rgba(240,182,111,0.10) 58%, rgba(10,30,44,0.30));
+      }
+
+      /* 奶油纸感：暖光、纸边与漂浮微尘 */
+      .cwb-imm[data-theme="paper"] .cwb-imm-sun {
+        opacity: 0.55; right: 24%; top: 6%; width: 170px; height: 170px;
+        background: radial-gradient(circle at 45% 45%, rgba(255,246,224,0.96) 0 9%, rgba(255,224,176,0.55) 34%, rgba(255,206,150,0.20) 58%, transparent 72%);
+        filter: blur(5px); box-shadow: 0 0 100px rgba(255,210,150,0.22);
+      }
+      .cwb-imm[data-theme="paper"] .cwb-imm-foreground {
+        opacity: 0.85; height: 12%; bottom: -4%;
+        background: linear-gradient(180deg, rgba(255,252,244,0) 0%, rgba(221,197,162,0.42) 58%, rgba(190,161,122,0.52) 100%);
+        clip-path: polygon(0 42%, 4% 34%, 9% 40%, 15% 28%, 21% 36%, 27% 24%, 34% 34%, 41% 26%, 48% 38%, 55% 30%, 63% 40%, 70% 30%, 78% 38%, 86% 28%, 93% 36%, 100% 30%, 100% 100%, 0 100%);
+        filter: drop-shadow(0 -6px 10px rgba(120,90,60,0.08));
+      }
+      .cwb-imm[data-theme="paper"] .cwb-imm-haze {
+        opacity: 0.32; bottom: 12%; height: 20%;
+        background: linear-gradient(180deg, transparent, rgba(255,250,238,0.38) 60%, transparent);
+      }
+      .cwb-imm[data-theme="paper"] .cwb-imm-particles i { opacity: 0; }
+      .cwb-imm[data-theme="paper"] .cwb-imm-particles i:nth-child(3n+1) {
+        opacity: 0.36; border-radius: 50%; background: rgba(184,111,74,0.62);
+        box-shadow: 0 0 6px rgba(184,111,74,0.20);
+        animation: cwb-imm-drift calc(var(--d) * 1.8) ease-in-out var(--delay) infinite;
+      }
+
+      /* 雾蓝清晨：层叠远山、晨光与薄雾 */
+      .cwb-imm[data-theme="mist"] .cwb-imm-sun {
+        opacity: 0.44; right: 27%; top: 7%; width: 150px; height: 150px;
+        background: radial-gradient(circle at 45% 45%, rgba(255,255,248,0.95) 0 10%, rgba(255,239,209,0.50) 34%, rgba(255,230,196,0.16) 58%, transparent 72%);
+        filter: blur(8px); box-shadow: 0 0 100px rgba(255,245,225,0.26);
+      }
+      .cwb-imm[data-theme="mist"] .cwb-imm-cloud.c1 {
+        opacity: 0.32; top: 13%; left: 8%; background: rgba(255,255,255,0.72);
+        animation: cwb-imm-cloud 86s ease-in-out infinite alternate;
+      }
+      .cwb-imm[data-theme="mist"] .cwb-imm-cloud.c2 {
+        opacity: 0.24; top: 22%; right: 15%; width: 190px; background: rgba(255,255,255,0.58);
+        animation: cwb-imm-cloud 104s ease-in-out -22s infinite alternate-reverse;
+      }
+      .cwb-imm[data-theme="mist"] .cwb-imm-hill.h1 {
+        opacity: 0.34; height: 22%; bottom: 4%;
+        clip-path: polygon(0 100%, 0 66%, 14% 48%, 30% 62%, 46% 38%, 62% 56%, 78% 44%, 92% 58%, 100% 50%, 100% 100%);
+        background: linear-gradient(180deg, rgba(150,182,194,0.45), rgba(104,144,160,0.55));
+        filter: blur(1px);
+      }
+      .cwb-imm[data-theme="mist"] .cwb-imm-hill.h2 {
+        opacity: 0.42; height: 15%; bottom: -4%;
+        clip-path: polygon(0 100%, 0 72%, 20% 54%, 38% 68%, 56% 48%, 74% 66%, 90% 54%, 100% 70%, 100% 100%);
+        background: linear-gradient(180deg, rgba(112,150,165,0.55), rgba(72,114,130,0.64));
+      }
+      .cwb-imm[data-theme="mist"] .cwb-imm-haze {
+        opacity: 0.72; bottom: 8%; height: 28%;
+        background: linear-gradient(180deg, transparent, rgba(255,255,255,0.68) 46%, rgba(210,229,236,0.34));
+      }
+      .cwb-imm[data-theme="mist"] .cwb-imm-particles i {
+        opacity: 0.38; border-radius: 50%; background: rgba(255,255,255,0.9);
+        box-shadow: 0 0 7px rgba(255,255,255,0.8);
+        animation: cwb-imm-drift calc(var(--d) * 1.9) ease-in-out var(--delay) infinite;
+      }
+
+      /* 晨雾森林：林间晨雾、光束与飞鸟 */
+      .cwb-imm[data-theme="forest"] .cwb-imm-sun {
+        opacity: 0.64; right: 27%; top: 9%; width: 112px; height: 112px;
+        filter: blur(4px); box-shadow: 0 0 100px rgba(255,232,180,0.28);
+      }
+      .cwb-imm[data-theme="forest"] .cwb-imm-haze {
+        opacity: 0.55; bottom: 10%; height: 24%;
+        background: linear-gradient(180deg, transparent, rgba(240,250,236,0.42) 55%, rgba(196,224,194,0.10));
+      }
+      .cwb-imm[data-theme="forest"] .cwb-imm-shine {
+        opacity: 0.35; right: 24%; top: -8%; bottom: auto; width: 22%; height: 64%;
+        background: linear-gradient(180deg, rgba(255,248,214,0.42), transparent 76%);
+        filter: blur(20px); transform: skewX(-12deg); border-radius: 50%;
+      }
+      .cwb-imm[data-theme="forest"] .cwb-imm-birds {
+        opacity: 0.35; color: rgba(32,68,50,0.66); left: 22%; top: 17%; transform: scale(0.72);
+        animation: cwb-imm-birds 28s ease-in-out infinite alternate;
+      }
+      .cwb-imm[data-theme="forest"] .cwb-imm-birds i { opacity: 0.55; }
+
+      /* 樱花晴空：粉白花雾、暖光束、云与飞鸟 */
+      .cwb-imm[data-theme="sakura"] .cwb-imm-haze {
+        opacity: 0.48; bottom: 11%; height: 20%;
+        background: linear-gradient(180deg, transparent, rgba(255,235,240,0.55) 58%, rgba(245,205,220,0.10));
+      }
+      .cwb-imm[data-theme="sakura"] .cwb-imm-shine {
+        opacity: 0.38; right: 23%; top: -6%; bottom: auto; width: 22%; height: 62%;
+        background: linear-gradient(180deg, rgba(255,244,220,0.48), transparent 78%);
+        filter: blur(18px); transform: skewX(-12deg); border-radius: 50%;
+      }
+      .cwb-imm[data-theme="sakura"] .cwb-imm-cloud.c3 {
+        opacity: 0.30; top: 8%; left: 48%; width: 210px; background: rgba(255,240,244,0.55);
+        animation: cwb-imm-cloud 116s ease-in-out -44s infinite alternate;
+      }
+      .cwb-imm[data-theme="sakura"] .cwb-imm-birds {
+        opacity: 0.34; color: rgba(96,68,82,0.62); left: 24%; top: 16%; transform: scale(0.72);
+        animation: cwb-imm-birds 27s ease-in-out infinite alternate;
+      }
+      .cwb-imm[data-theme="sakura"] .cwb-imm-birds i { opacity: 0.56; }
+
+      /* 动漫晚霞：落日错位与云隙光 */
+      .cwb-imm[data-theme="anime"] .cwb-imm-sun {
+        opacity: 0.74; right: 22%; top: 43%; width: 228px; height: 228px;
+        filter: blur(1px); box-shadow: 0 0 130px rgba(255,150,100,0.24);
+      }
+      .cwb-imm[data-theme="anime"] .cwb-imm-haze {
+        opacity: 0.56; bottom: 6%; height: 28%;
+        background: linear-gradient(180deg, transparent, rgba(255,150,120,0.24) 52%, rgba(92,74,150,0.16));
+      }
+      .cwb-imm[data-theme="anime"] .cwb-imm-shine {
+        opacity: 0.30; left: 12%; right: auto; top: 6%; bottom: auto; width: 26%; height: 28%;
+        background: linear-gradient(118deg, transparent 34%, rgba(255,240,230,0.30) 48%, rgba(255,220,210,0.10) 54%, transparent 62%);
+        filter: blur(3px); transform: rotate(-6deg); border-radius: 0;
+      }
+      .cwb-imm[data-theme="anime"] .cwb-imm-birds {
+        opacity: 0.46; color: rgba(22,18,46,0.80); left: 25%; top: 22%; transform: scale(0.74);
+        animation: cwb-imm-birds 26s ease-in-out infinite alternate;
+      }
+      .cwb-imm[data-theme="anime"] .cwb-imm-birds i { opacity: 0.62; }
+
+      /* 海边黄昏：落日贴近海平线，远岛与归鸟 */
+      .cwb-imm[data-theme="ocean"] .cwb-imm-sun {
+        opacity: 0.84; right: 26%; top: 53%; width: 168px; height: 168px;
+      }
+      .cwb-imm[data-theme="ocean"] .cwb-imm-haze {
+        opacity: 0.55; bottom: 27%; height: 13%;
+        background: linear-gradient(180deg, transparent, rgba(255,222,180,0.36) 58%, rgba(255,190,140,0.06));
+      }
+      .cwb-imm[data-theme="ocean"] .cwb-imm-hill.h1 {
+        opacity: 0.24; height: 9%; bottom: 29%;
+        clip-path: polygon(0 100%, 0 62%, 12% 46%, 24% 58%, 38% 34%, 52% 52%, 66% 42%, 82% 58%, 100% 48%, 100% 100%);
+        background: linear-gradient(180deg, rgba(84,126,146,0.72), rgba(70,112,134,0.86));
+      }
+      .cwb-imm[data-theme="ocean"] .cwb-imm-hill.h2 { opacity: 0; }
+      .cwb-imm[data-theme="ocean"] .cwb-imm-birds {
+        opacity: 0.44; color: rgba(34,58,72,0.68); left: 24%; top: 24%; transform: scale(0.72);
+        animation: cwb-imm-birds 25s ease-in-out infinite alternate;
+      }
+      .cwb-imm[data-theme="ocean"] .cwb-imm-birds i { opacity: 0.58; }
+
+      /* 星河夜航：星云、流星与地平线薄雾 */
+      .cwb-imm[data-theme="starry"] .cwb-imm-bokeh {
+        opacity: 0.55; bottom: 18%; height: 42%;
+        background:
+          radial-gradient(ellipse 42% 16% at 30% 42%, rgba(120,150,255,0.20), transparent 70%),
+          radial-gradient(ellipse 34% 14% at 68% 36%, rgba(190,150,255,0.16), transparent 72%);
+        filter: blur(24px); animation: cwb-imm-bokeh 18s ease-in-out infinite alternate;
+      }
+      .cwb-imm[data-theme="starry"] .cwb-imm-shine {
+        opacity: 0.5; left: 18%; right: auto; top: 8%; bottom: auto; width: 22%; height: 2px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, transparent, rgba(235,242,255,0.78), transparent);
+        filter: blur(0.4px); transform: rotate(-24deg);
+        box-shadow: 0 0 10px rgba(200,220,255,0.45);
+        animation: cwb-imm-shooting 9s ease-in-out infinite;
+      }
+      .cwb-imm[data-theme="starry"] .cwb-imm-haze {
+        opacity: 0.34; bottom: 8%; height: 22%;
+        background: linear-gradient(180deg, transparent, rgba(78,112,190,0.18) 55%, rgba(10,20,42,0.28));
+      }
+
+      /* 晴空列车：太阳避开卡片、远行小列车与飞鸟 */
+      .cwb-imm[data-theme="shinkai-sky"] .cwb-imm-sun { opacity: 0.58; right: 29%; top: 7%; width: 118px; height: 118px; }
+      .cwb-imm[data-theme="shinkai-sky"] .cwb-imm-birds { left: 25%; top: 15%; }
+      .cwb-imm[data-theme="shinkai-sky"] .cwb-imm-train {
+        opacity: 0.92; left: 8%; bottom: 18%; width: 19%; height: 4.8%; z-index: 5;
+        border-radius: 2px 5px 2px 2px;
+        background: linear-gradient(180deg, transparent 0 15%, rgba(255,255,255,0.94) 15% 56%, rgba(88,160,208,0.92) 56% 90%, rgba(60,126,176,0.96) 90% 100%);
+        box-shadow: 0 3px 0 rgba(48,108,150,0.42), 0 7px 12px rgba(30,86,120,0.18);
+      }
+      .cwb-imm[data-theme="shinkai-sky"] .cwb-imm-train::before {
+        content: ""; position: absolute; left: 7%; right: 7%; top: 25%; height: 21%; border-radius: 1px;
+        background: repeating-linear-gradient(90deg, rgba(40,84,118,0.82) 0 8px, transparent 8px 17px);
+      }
+      .cwb-imm[data-theme="shinkai-sky"] .cwb-imm-train2 { opacity: 0; }
+
+      /* 雨夜霓虹：收敛粉色光斑，补充湿路霓虹倒影 */
+      .cwb-imm[data-theme="shinkai-rain"] .cwb-imm-sun {
+        opacity: 0.34; right: 27%; top: 20%; width: 310px; height: 310px;
+        background: radial-gradient(circle at 50% 50%, rgba(255,150,190,0.42) 0 12%, rgba(120,120,255,0.20) 42%, transparent 72%);
+        filter: blur(30px); box-shadow: none;
+      }
+      .cwb-imm[data-theme="shinkai-rain"] .cwb-imm-haze {
+        opacity: 0.46; bottom: 0; height: 28%;
+        background: linear-gradient(180deg, transparent, rgba(255,96,160,0.14) 42%, rgba(18,32,72,0.52));
+      }
+      .cwb-imm[data-theme="shinkai-rain"] .cwb-imm-weather { opacity: 0.44; }
+      .cwb-imm[data-theme="shinkai-rain"] .cwb-imm-foreground { opacity: 0.70; height: 18%; }
+      .cwb-imm[data-theme="shinkai-rain"] .cwb-imm-foreground::after {
+        content: ""; position: absolute; left: 42%; right: 24%; top: 32%; height: 68%; opacity: 0.9;
+        background: linear-gradient(90deg, transparent 6%, rgba(255,120,180,0.18) 12%, transparent 18%, transparent 46%, rgba(90,220,255,0.14) 52%, transparent 58%, transparent 82%, rgba(255,190,120,0.12) 88%, transparent 94%);
+        filter: blur(5px);
+      }
+
+      /* 夏云原野：飞鸟移出卡片遮挡、太阳移入空域、草甸野花 */
+      .cwb-imm[data-theme="ghibli-meadow"] .cwb-imm-sun { right: 25%; top: 6%; width: 126px; height: 126px; }
+      .cwb-imm[data-theme="ghibli-meadow"] .cwb-imm-shine { right: 20%; width: 22%; height: 66%; }
+      .cwb-imm[data-theme="ghibli-meadow"] .cwb-imm-birds { left: 31%; top: 15%; }
+      .cwb-imm[data-theme="ghibli-meadow"] .cwb-imm-foreground::after {
+        content: ""; position: absolute; inset: 0; opacity: 0.75;
+        background:
+          radial-gradient(circle at 9% 58%, #fff6c8 0 2.4px, transparent 3.2px),
+          radial-gradient(circle at 17% 72%, #ffd978 0 2px, transparent 2.8px),
+          radial-gradient(circle at 28% 62%, #fffdf2 0 2.2px, transparent 3px),
+          radial-gradient(circle at 39% 78%, #ffe38a 0 2px, transparent 2.8px),
+          radial-gradient(circle at 52% 66%, #fff6c8 0 2.4px, transparent 3.2px),
+          radial-gradient(circle at 64% 80%, #ffd978 0 2px, transparent 2.8px),
+          radial-gradient(circle at 76% 68%, #fffdf2 0 2.2px, transparent 3px),
+          radial-gradient(circle at 88% 76%, #ffe38a 0 2px, transparent 2.8px);
+      }
+
+      /* 风之丘：归鸟与暖色草籽 */
+      .cwb-imm[data-theme="ghibli-dusk"] .cwb-imm-birds { left: 31%; top: 14%; }
+      .cwb-imm[data-theme="ghibli-dusk"] .cwb-imm-foreground::after {
+        content: ""; position: absolute; inset: 0; opacity: 0.62;
+        background:
+          radial-gradient(circle at 11% 52%, rgba(255,228,168,0.86) 0 2px, transparent 2.8px),
+          radial-gradient(circle at 24% 64%, rgba(255,212,144,0.78) 0 1.8px, transparent 2.6px),
+          radial-gradient(circle at 38% 54%, rgba(255,236,186,0.82) 0 2px, transparent 2.8px),
+          radial-gradient(circle at 56% 66%, rgba(255,214,150,0.76) 0 1.8px, transparent 2.6px),
+          radial-gradient(circle at 72% 56%, rgba(255,232,176,0.80) 0 2px, transparent 2.8px),
+          radial-gradient(circle at 88% 64%, rgba(255,216,152,0.74) 0 1.8px, transparent 2.6px);
+      }
+
+      /* 海街晴日：太阳移到空域，街屋移到左下形成海街前景 */
+      .cwb-imm[data-theme="seaside-town"] .cwb-imm-sun { right: 30%; top: 6%; width: 112px; height: 112px; }
+      .cwb-imm[data-theme="seaside-town"] .cwb-imm-weather {
+        opacity: 0.28;
+        background: repeating-conic-gradient(from 202deg at 67% 11%, transparent 0deg 8deg, rgba(255,250,224,0.16) 8deg 10deg, transparent 10deg 18deg);
+      }
+      .cwb-imm[data-theme="seaside-town"] .cwb-imm-town {
+        right: auto; left: 3.5%; bottom: 16%; width: 13.5%; height: 23.5%; z-index: 5;
+        box-shadow: -6px 12px 22px rgba(40,80,95,0.16);
+      }
+      .cwb-imm[data-theme="seaside-town"] .cwb-imm-town2 {
+        right: auto; left: 16%; bottom: 16%; width: 12%; height: 18%; z-index: 4;
+      }
+      .cwb-imm[data-theme="seaside-town"] .cwb-imm-foreground::before {
+        right: auto; left: 0; width: 58%; opacity: 0.42; top: 22%; height: 28%;
+      }
+      .cwb-imm[data-theme="seaside-town"] .cwb-imm-foreground::after {
+        left: auto; right: 4%; width: 30%;
+      }
+
+      /* 水镜列车：两节编组左移避让播放控件，树影收敛 */
+      .cwb-imm[data-theme="water-train"] .cwb-imm-sun { right: 30%; top: 7%; width: 112px; height: 112px; }
+      .cwb-imm[data-theme="water-train"] .cwb-imm-train {
+        left: 15%; bottom: 20.5%; width: 20.5%; height: 11.5%; z-index: 5;
+      }
+      .cwb-imm[data-theme="water-train"] .cwb-imm-train2 {
+        left: 0.5%; bottom: 20.5%; width: 15%; height: 11.5%; z-index: 5;
+      }
+      .cwb-imm[data-theme="water-train"] .cwb-imm-town {
+        opacity: 0.62; right: 3%; bottom: 17%; width: 16%; height: 32%;
+        filter: blur(1.1px) saturate(0.86) contrast(1.02);
+      }
+      .cwb-imm[data-theme="water-train"] .cwb-imm-particles i {
+        opacity: 0.5; border-radius: 50%; background: rgba(255,247,224,0.85);
+        box-shadow: 0 0 6px rgba(255,240,200,0.45);
+        animation: cwb-imm-drift calc(var(--d) * 1.8) ease-in-out var(--delay) infinite;
+      }
+
+      /* 极光雪原：月亮移出卡片遮挡，叠加流动极光帘幕 */
+      .cwb-imm[data-theme="aurora-snow"] .cwb-imm-moon { opacity: 0.9; right: 27%; top: 9%; width: 68px; height: 68px; }
+      .cwb-imm[data-theme="aurora-snow"] .cwb-imm-aurora {
+        opacity: 0.78; left: -6%; right: -6%; top: -2%; height: 56%; z-index: 1;
+        filter: blur(18px); mix-blend-mode: screen;
+        background:
+          linear-gradient(98deg, transparent 4%, rgba(94,234,212,0.34) 14%, transparent 24%, rgba(125,211,252,0.28) 36%, transparent 47%, rgba(167,139,250,0.26) 60%, transparent 72%, rgba(94,234,212,0.20) 84%, transparent 96%);
+        -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 58%, transparent 96%);
+        mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 58%, transparent 96%);
+        transform: rotate(-7deg); transform-origin: 50% 0;
+        animation: cwb-imm-aurora-sway 22s ease-in-out infinite alternate;
+      }
+      .cwb-imm[data-theme="aurora-snow"] .cwb-imm-aurora::before {
+        content: ""; position: absolute; inset: 10% -8% 0;
+        background: linear-gradient(112deg, transparent 8%, rgba(140,240,220,0.20) 22%, transparent 34%, rgba(160,190,255,0.18) 50%, transparent 62%, rgba(190,160,250,0.16) 78%, transparent 92%);
+        filter: blur(12px);
+        animation: cwb-imm-aurora-ripple 14s ease-in-out infinite alternate;
+      }
+      .cwb-imm[data-theme="aurora-snow"] .cwb-imm-particles i { opacity: 0.5; }
+
+      /* 麦浪黄昏：太阳与归鸟避开卡片，暖色浮尘 */
+      .cwb-imm[data-theme="wheat-dusk"] .cwb-imm-sun { right: 23%; top: 38%; width: 220px; height: 220px; }
+      .cwb-imm[data-theme="wheat-dusk"] .cwb-imm-birds { left: 30%; top: 15%; }
+      .cwb-imm[data-theme="wheat-dusk"] .cwb-imm-bokeh {
+        opacity: 0.35;
+        background:
+          radial-gradient(circle at 16% 34%, rgba(255,236,180,0.42) 0 2px, transparent 3px),
+          radial-gradient(circle at 38% 58%, rgba(255,226,150,0.36) 0 2.4px, transparent 3.4px),
+          radial-gradient(circle at 58% 30%, rgba(255,244,208,0.32) 0 1.8px, transparent 2.8px),
+          radial-gradient(circle at 82% 48%, rgba(255,228,160,0.34) 0 2.2px, transparent 3.2px);
+        background-size: 210px 150px, 260px 190px, 180px 140px, 240px 170px;
+        animation: cwb-imm-bokeh 13s ease-in-out infinite alternate;
+      }
       .cwb-imm-top {
         position: absolute; z-index: 4; top: 22px; left: 50%; transform: translateX(-50%);
         width: min(1320px, calc(100% - 56px)); display: flex; align-items: center;
@@ -2072,6 +2392,75 @@ window.__ModuleLoader__.load({
         transition: opacity 0.45s ease, transform 0.45s ease;
       }
 
+/* ── v0.58 沉浸学习界面精修：可读性、键盘焦点、主题提示与完成反馈 ── */
+      .cwb-imm:focus { outline: none; }
+      .cwb-imm-brand b { font-size: 10.5px; }
+      .cwb-imm-brand span { font-size: 8.5px; }
+      .cwb-imm-live { font-size: 9px; }
+      .cwb-imm-theme-now { max-width: 112px; font-size: 9px; padding: 6px 10px; }
+      .cwb-imm-auto { font-size: 9px; padding: 6px 10px; }
+      .cwb-imm-exit { font-size: 9.5px; padding: 7px 12px; }
+      .cwb-imm-theme { width: 13px; height: 13px; }
+      .cwb-imm-theme.is-on { transform: scale(1.12); }
+      .cwb-imm-theme.is-on:hover { transform: scale(1.2); }
+      .cwb-imm-theme::before {
+        content: attr(data-label); position: absolute; left: 50%; top: calc(100% + 14px);
+        transform: translate(-50%, -4px); z-index: 8; opacity: 0; pointer-events: none;
+        padding: 5px 8px; border-radius: 999px; border: 1px solid var(--imm-line);
+        background: var(--imm-card-strong); color: var(--imm-ink);
+        font-size: 9px; line-height: 1; letter-spacing: 0.04em; white-space: nowrap;
+        box-shadow: var(--imm-shadow); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        transition: opacity 0.18s ease, transform 0.18s ease;
+      }
+      .cwb-imm-theme:hover::before, .cwb-imm-theme:focus-visible::before { opacity: 1; transform: translate(-50%, 0); }
+      .cwb-imm-card-label { font-size: 8.5px; color: var(--imm-muted); opacity: 0.86; }
+      .cwb-imm-datebig b { font-size: 64px; }
+      .cwb-imm-datebig span { font-size: 12px; }
+      .cwb-imm-year { font-size: 8.5px; color: var(--imm-muted); opacity: 0.68; }
+      .cwb-imm-streak { font-size: 10px; }
+      .cwb-imm-calendar-foot { font-size: 8px; color: var(--imm-muted); opacity: 0.62; }
+      .cwb-imm-phase-meta { font-size: 8.5px; }
+      .cwb-imm-phase-topic { font-size: 10.5px; }
+      .cwb-imm-phase-dates { font-size: 8px; color: var(--imm-muted); opacity: 0.66; }
+      .cwb-imm-nextphase { font-size: 9px; }
+      .cwb-imm-today-num span { font-size: 10.5px; }
+      .cwb-imm-today-foot { font-size: 9px; }
+      .cwb-imm-weektotal { font-size: 8.5px; }
+      .cwb-imm-bar-col span { font-size: 7.5px; }
+      .cwb-imm-exam-big span { font-size: 8.5px; }
+      .cwb-imm-exam-date { font-size: 9px; }
+      .cwb-imm-next-title { font-size: 14.5px; }
+      .cwb-imm-next-action { font-size: 9.5px; }
+      .cwb-imm-kicker { font-size: 8.5px; }
+      .cwb-imm-date { font-size: 10.5px; }
+      .cwb-imm-ring-label { font-size: 8px; }
+      .cwb-imm-ring-sub { font-size: 9px; }
+      .cwb-imm-preset, .cwb-imm-ghost { font-size: 9.5px; padding: 6px 10px; }
+      .cwb-imm-primary { font-size: 10px; padding: 9px 18px; }
+      .cwb-imm-quote { font-size: 10px; color: var(--imm-muted); opacity: 0.82; }
+      .cwb-imm-hint { font-size: 8px; color: var(--imm-muted); opacity: 0.66; }
+      .cwb-imm-custom-input { font-size: 9.5px; }
+      .cwb-imm-custom-unit { font-size: 8.5px; }
+      .cwb-imm-custom-ok, .cwb-imm-custom-cancel { font-size: 9px; }
+      .cwb-imm-custom-error { font-size: 8.5px; }
+      .cwb-imm-theme:focus-visible, .cwb-imm-auto:focus-visible, .cwb-imm-exit:focus-visible,
+      .cwb-imm-preset:focus-visible, .cwb-imm-primary:focus-visible, .cwb-imm-ghost:focus-visible,
+      .cwb-imm-custom-input:focus-visible, .cwb-imm-custom-ok:focus-visible, .cwb-imm-custom-cancel:focus-visible {
+        outline: 2px solid var(--imm-accent); outline-offset: 2px;
+      }
+      .cwb-imm-primary:active { transform: translateY(0) scale(0.98); }
+      .cwb-imm-preset.is-on { box-shadow: inset 0 0 0 1px var(--imm-accent-soft); }
+      .cwb-imm.is-done .cwb-imm-ring { filter: drop-shadow(0 0 28px var(--imm-accent-soft)); }
+      .cwb-imm.is-done .cwb-imm-ring-label { animation: cwb-imm-pulse 1.8s ease-in-out infinite; }
+      .cwb-imm.is-done .cwb-imm-ring-fill { transition: stroke-dashoffset 0.45s ease; }
+      .cwb-imm-toast {
+        position: absolute; z-index: 6; left: 50%; bottom: 52px; transform: translateX(-50%);
+        padding: 9px 16px; border-radius: 999px; border: 1px solid var(--imm-accent-soft);
+        background: var(--imm-card-strong); color: var(--imm-ink);
+        font-size: 10px; line-height: 1; letter-spacing: 0.08em; white-space: nowrap;
+        box-shadow: var(--imm-shadow); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+        animation: cwb-imm-toast-in 0.45s ease both;
+      }
       @keyframes cwb-imm-in { from { opacity: 0; } to { opacity: 1; } }
       @keyframes cwb-imm-scroll { from { background-position: 50% 0%; } to { background-position: 50% 100%; } }
       @keyframes cwb-imm-breathe { from { transform: scale(1); } to { transform: scale(1.055); } }
@@ -2147,6 +2536,23 @@ window.__ModuleLoader__.load({
         50% { opacity: 0.82; transform: translate3d(4px, -6px, 0) scale(1.02); }
       }
 
+@keyframes cwb-imm-aurora-sway {
+        from { transform: rotate(-7deg) translate3d(-1.5%, 0, 0) scaleY(1); }
+        to { transform: rotate(-5deg) translate3d(1.5%, 1%, 0) scaleY(1.06); }
+      }
+      @keyframes cwb-imm-aurora-ripple {
+        from { opacity: 0.45; transform: translate3d(-2%, 0, 0); }
+        to { opacity: 0.85; transform: translate3d(2%, 1%, 0); }
+      }
+      @keyframes cwb-imm-shooting {
+        0%, 84%, 100% { opacity: 0; transform: translate3d(-12px, 8px, 0) rotate(-24deg) scaleX(0.6); }
+        88% { opacity: 0.75; transform: translate3d(4px, -2px, 0) rotate(-24deg) scaleX(1); }
+        96% { opacity: 0; transform: translate3d(44px, -20px, 0) rotate(-24deg) scaleX(1); }
+      }
+      @keyframes cwb-imm-toast-in {
+        from { opacity: 0; transform: translate(-50%, 8px); }
+        to { opacity: 1; transform: translate(-50%, 0); }
+      }
       @media (max-width: 1180px) {
         .cwb-imm-layout { width: calc(100% - 36px); grid-template-columns: 208px minmax(0, 1fr) 212px; gap: 14px; }
         .cwb-imm-card { padding: 14px 14px 13px; border-radius: 18px; }
@@ -2232,6 +2638,65 @@ window.__ModuleLoader__.load({
         .cwb-imm, .cwb-imm-wall, .cwb-imm-wall::before, .cwb-imm-wall::after,
         .cwb-imm-live i, .cwb-imm-auto i, .cwb-imm-scene, .cwb-imm-scene *,
         .cwb-imm-sea::before, .cwb-imm-sea::after { animation: none; }
+      }
+/* ── v0.58 沉浸学习响应式与减弱动效修正 ── */
+      @media (max-width: 860px) {
+        .cwb-imm-theme::before { display: none; }
+        .cwb-imm-top { gap: 8px; }
+        .cwb-imm-topmeta { gap: 6px; }
+        .cwb-imm-themes { max-width: 42vw; }
+        .cwb-imm-toast { bottom: 18px; font-size: 9.5px; padding: 8px 13px; }
+      }
+      @media (max-width: 560px) {
+        .cwb-imm-brand { display: none; }
+        .cwb-imm-top { width: calc(100% - 16px); }
+        .cwb-imm-topmeta { flex: 1; min-width: 0; gap: 5px; }
+        .cwb-imm-theme-now {
+          display: inline-flex; align-items: center; max-width: 66px; padding: 5px 8px;
+          font-size: 8.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        }
+        .cwb-imm-themes { flex: 1 1 auto; min-width: 0; max-width: none; }
+        .cwb-imm-auto { padding: 6px 8px; }
+        .cwb-imm-exit { padding: 6px 8px; font-size: 9px; }
+        .cwb-imm-datebig b { font-size: 46px; }
+        .cwb-imm-clock { font-size: clamp(58px, 17vw, 76px); }
+      }
+      @media (max-width: 360px) {
+        .cwb-imm-theme-now { max-width: 56px; padding: 5px 6px; font-size: 8px; }
+        .cwb-imm-auto { padding: 6px 6px; font-size: 8.5px; }
+        .cwb-imm-exit { padding: 6px 6px; font-size: 8.5px; }
+      }
+      @media (max-width: 860px) and (orientation: portrait) {
+        .cwb-imm[data-theme="seaside-town"] .cwb-imm-sun { right: 5%; top: 5%; width: 78px; height: 78px; }
+        .cwb-imm[data-theme="seaside-town"] .cwb-imm-town { left: auto; right: 15%; bottom: 18%; width: 22%; height: 26%; }
+        .cwb-imm[data-theme="seaside-town"] .cwb-imm-town2 { left: auto; right: 2%; bottom: 18%; width: 15%; height: 19%; }
+        .cwb-imm[data-theme="seaside-town"] .cwb-imm-foreground::before { opacity: 0.32; }
+        .cwb-imm[data-theme="water-train"] .cwb-imm-sun { right: 6%; top: 6%; width: 78px; height: 78px; }
+        .cwb-imm[data-theme="water-train"] .cwb-imm-town { right: 2%; bottom: 16%; width: 27%; height: 29%; opacity: 0.55; }
+        .cwb-imm[data-theme="water-train"] .cwb-imm-train { left: 31%; bottom: 24%; width: 36%; height: 9.5%; }
+        .cwb-imm[data-theme="water-train"] .cwb-imm-train2 { left: 1.5%; bottom: 24%; width: 29%; height: 9.5%; }
+        .cwb-imm[data-theme="shinkai-sky"] .cwb-imm-train { opacity: 0; }
+        .cwb-imm[data-theme="shinkai-sky"] .cwb-imm-sun { right: 8%; top: 5%; width: 88px; height: 88px; }
+        .cwb-imm[data-theme="anime"] .cwb-imm-sun { right: 2%; top: 39%; width: 160px; height: 160px; }
+        .cwb-imm[data-theme="ocean"] .cwb-imm-sun { right: 1%; top: 49%; width: 120px; height: 120px; }
+        .cwb-imm[data-theme="wheat-dusk"] .cwb-imm-sun { right: 2%; top: 42%; width: 160px; height: 160px; }
+        .cwb-imm[data-theme="aurora-snow"] .cwb-imm-moon { right: 9%; top: 8%; width: 56px; height: 56px; }
+        .cwb-imm[data-theme="starry"] .cwb-imm-moon { right: 10%; top: 8%; width: 60px; height: 60px; }
+        .cwb-imm[data-theme="dusk"] .cwb-imm-moon { right: 12%; top: 9%; width: 54px; height: 54px; }
+        .cwb-imm[data-theme="paper"] .cwb-imm-sun { right: 4%; top: 7%; width: 128px; height: 128px; }
+        .cwb-imm[data-theme="mist"] .cwb-imm-sun { right: 5%; top: 7%; width: 118px; height: 118px; }
+        .cwb-imm[data-theme="forest"] .cwb-imm-sun { right: 6%; top: 8%; width: 96px; height: 96px; }
+        .cwb-imm[data-theme="sakura"] .cwb-imm-sun { right: 6%; top: 7%; width: 100px; height: 100px; }
+        .cwb-imm[data-theme="ghibli-meadow"] .cwb-imm-sun { right: 5%; top: 5%; width: 104px; height: 104px; }
+        .cwb-imm[data-theme="ghibli-dusk"] .cwb-imm-sun { right: 4%; top: 44%; width: 160px; height: 160px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cwb-imm, .cwb-imm *, .cwb-imm *::before, .cwb-imm *::after { transition-duration: 0.01ms !important; }
+        .cwb-imm, .cwb-imm-wall, .cwb-imm-wall::before, .cwb-imm-wall::after,
+        .cwb-imm-live i, .cwb-imm-auto i, .cwb-imm-scene, .cwb-imm-scene *,
+        .cwb-imm-scene *::before, .cwb-imm-scene *::after,
+        .cwb-imm-sea::before, .cwb-imm-sea::after,
+        .cwb-imm.is-done .cwb-imm-ring-label, .cwb-imm-toast { animation: none !important; }
       }
       @container (max-width: 600px) {
         .cwb-board-inner { padding: 12px 12px 28px; }
@@ -16588,9 +17053,6 @@ window.__ModuleLoader__.load({
       });
 
       const groupOrder = ["全流程"];
-      const groupColor = {};
-      const GROUP_PALETTE = ["#5b8cff", "#2ec4a6", "#a78bfa", "#f59e0b", "#ef4444", "#06b6d4", "#84cc16"];
-      groupNames.forEach((name, index) => { groupColor[name] = GROUP_PALETTE[index % GROUP_PALETTE.length]; });
       const groupNames = Array.from(new Set(maps.map((item) => item.group || "未分类"))).sort((a, b) => {
         const ai = groupOrder.indexOf(a);
         const bi = groupOrder.indexOf(b);
@@ -16599,6 +17061,9 @@ window.__ModuleLoader__.load({
         if (bi < 0) return -1;
         return ai - bi;
       });
+      const groupColor = {};
+      const GROUP_PALETTE = ["#5b8cff", "#2ec4a6", "#a78bfa", "#f59e0b", "#ef4444", "#06b6d4", "#84cc16"];
+      groupNames.forEach((name, index) => { groupColor[name] = GROUP_PALETTE[index % GROUP_PALETTE.length]; });
       const groupTree = groupNames.map((group) => {
         const items = maps.filter((item) => (item.group || "未分类") === group);
         const categoryMap = new Map();
@@ -17940,9 +18405,9 @@ window.__ModuleLoader__.load({
             const bt = b.history && b.history.updated_at ? new Date(b.history.updated_at).getTime() : 0;
             return bt - at;
           }
-          const at = a.created_at ? new Date(a.created_at).getTime() : 0;
-          const bt = b.created_at ? new Date(b.created_at).getTime() : 0;
-          return bt - at;
+          const aCreated = a.created_at ? new Date(a.created_at).getTime() : 0;
+          const bCreated = b.created_at ? new Date(b.created_at).getTime() : 0;
+          return bCreated - aCreated;
         });
       }, [videos, query, category, sort, statusFilter, favoriteSet]);
       const lastWatched = videos
@@ -21426,20 +21891,46 @@ window.__ModuleLoader__.load({
       }
     }
 
+    function nextAutoImmersiveTheme(themeId) {
+      const index = IMMERSIVE_DYNAMIC_IDS.indexOf(themeId);
+      return IMMERSIVE_DYNAMIC_IDS[(index + 1 + IMMERSIVE_DYNAMIC_IDS.length) % IMMERSIVE_DYNAMIC_IDS.length];
+    }
+
+    function resolveImmersiveExamDays(exam, now) {
+      const source = exam || {};
+      const raw = source.days;
+      const hasDays = raw !== null && raw !== undefined && typeof raw !== "boolean" && !(typeof raw === "string" && raw.trim() === "");
+      if (hasDays) {
+        const parsed = Number(raw);
+        if (Number.isFinite(parsed)) return Math.max(0, Math.round(parsed));
+      }
+      if (typeof source.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(source.date)) {
+        const target = new Date(`${source.date}T00:00:00`);
+        if (!Number.isNaN(target.getTime())) {
+          const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          return Math.max(0, Math.round((target.getTime() - today.getTime()) / 86400000));
+        }
+      }
+      return null;
+    }
+
     function ImmersiveStudy({ data, onExit }) {
       const [now, setNow] = react.useState(() => new Date());
       const [idle, setIdle] = react.useState(false);
-      const [theme, setTheme] = react.useState(readImmersiveTheme);
       const [autoTheme, setAutoTheme] = react.useState(readImmersiveAuto);
+      const [theme, setTheme] = react.useState(readImmersiveTheme);
       const [focusTotal, setFocusTotal] = react.useState(() => readImmersiveFocus() * 60);
       const [focusLeft, setFocusLeft] = react.useState(focusTotal);
       const [focusRunning, setFocusRunning] = react.useState(false);
       const [focusDone, setFocusDone] = react.useState(false);
+      const [celebrate, setCelebrate] = react.useState(false);
       const [customOpen, setCustomOpen] = react.useState(false);
       const [customDraft, setCustomDraft] = react.useState(() => String(Math.round(focusTotal / 60)));
       const [customError, setCustomError] = react.useState("");
       const onExitRef = react.useRef(onExit);
       onExitRef.current = onExit;
+      const immRef = react.useRef(null);
+      const hadFullscreenRef = react.useRef(typeof document !== "undefined" && !!document.fullscreenElement);
 
       react.useEffect(() => {
         const timer = window.setInterval(() => setNow(new Date()), 1000);
@@ -21463,12 +21954,20 @@ window.__ModuleLoader__.load({
       }, [autoTheme]);
 
       react.useEffect(() => {
+        const root = immRef.current;
+        if (!root) return;
+        const themesEl = root.querySelector(".cwb-imm-themes");
+        const activeEl = themesEl && themesEl.querySelector(".cwb-imm-theme.is-on");
+        if (!themesEl || !activeEl || themesEl.scrollWidth <= themesEl.clientWidth + 1) return;
+        const left = activeEl.getBoundingClientRect().left - themesEl.getBoundingClientRect().left + themesEl.scrollLeft;
+        const target = Math.max(0, left - (themesEl.clientWidth - activeEl.offsetWidth) / 2);
+        themesEl.scrollTo({ left: target, behavior: "smooth" });
+      }, [theme]);
+
+      react.useEffect(() => {
         if (!autoTheme) return undefined;
         const timer = window.setTimeout(() => {
-          setTheme((current) => {
-            const index = IMMERSIVE_DYNAMIC_IDS.indexOf(current);
-            return IMMERSIVE_DYNAMIC_IDS[(index + 1) % IMMERSIVE_DYNAMIC_IDS.length];
-          });
+          setTheme((current) => nextAutoImmersiveTheme(current));
         }, IMMERSIVE_AUTO_MS);
         return () => window.clearTimeout(timer);
       }, [autoTheme, theme]);
@@ -21478,12 +21977,50 @@ window.__ModuleLoader__.load({
         setAutoTheme(false);
       };
 
+      const toggleAutoTheme = () => {
+        if (autoTheme) {
+          setAutoTheme(false);
+          return;
+        }
+        setAutoTheme(true);
+        if (!IMMERSIVE_DYNAMIC_IDS.includes(theme)) setTheme(IMMERSIVE_DYNAMIC_IDS[0]);
+      };
+
+      const releasePointerFocus = (event) => {
+        if (event && event.detail > 0 && event.currentTarget && typeof event.currentTarget.blur === "function") {
+          event.currentTarget.blur();
+        }
+      };
+
+      react.useEffect(() => {
+        const previous = document.activeElement;
+        const node = immRef.current;
+        if (node) node.focus({ preventScroll: true });
+        return () => {
+          if (previous && typeof previous.focus === "function" && document.contains(previous)) {
+            try { previous.focus({ preventScroll: true }); } catch { previous.focus(); }
+          }
+        };
+      }, []);
+
       react.useEffect(() => {
         let idleTimer = 0;
+        const schedule = () => {
+          window.clearTimeout(idleTimer);
+          idleTimer = window.setTimeout(() => {
+            const active = document.activeElement;
+            const focusedControl = !!(immRef.current && active && active !== immRef.current && immRef.current.contains(active) && /^(BUTTON|INPUT|TEXTAREA|SELECT)$/.test(active.tagName));
+            const hoveringControls = !!document.querySelector(".cwb-imm-top:hover, .cwb-imm-controls:hover, .cwb-imm-side:hover");
+            if (focusedControl || hoveringControls) {
+              schedule();
+              return;
+            }
+            setIdle(true);
+          }, 4200);
+        };
         const wake = () => {
           setIdle(false);
-          window.clearTimeout(idleTimer);
-          idleTimer = window.setTimeout(() => setIdle(true), 4200);
+          schedule();
         };
         wake();
         window.addEventListener("mousemove", wake);
@@ -21505,7 +22042,14 @@ window.__ModuleLoader__.load({
 
       react.useEffect(() => {
         const onChange = () => {
-          if (!document.fullscreenElement) onExitRef.current();
+          if (document.fullscreenElement) {
+            hadFullscreenRef.current = true;
+            return;
+          }
+          if (hadFullscreenRef.current) {
+            hadFullscreenRef.current = false;
+            onExitRef.current();
+          }
         };
         document.addEventListener("fullscreenchange", onChange);
         return () => document.removeEventListener("fullscreenchange", onChange);
@@ -21513,8 +22057,9 @@ window.__ModuleLoader__.load({
 
       react.useEffect(() => {
         const onKey = (event) => {
-          const tag = event.target && event.target.tagName;
-          const typing = tag === "INPUT" || tag === "TEXTAREA" || !!(event.target && event.target.isContentEditable);
+          const target = event.target;
+          const tag = target && target.tagName;
+          const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || !!(target && target.isContentEditable);
           if (event.key === "Escape") {
             if (typing) return;
             event.preventDefault();
@@ -21522,8 +22067,31 @@ window.__ModuleLoader__.load({
             return;
           }
           if (typing) return;
+          const root = immRef.current;
+          if (event.key === "Tab" && root) {
+            const focusables = Array.from(root.querySelectorAll('button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+              .filter((el) => el.getClientRects().length > 0);
+            if (!focusables.length) {
+              event.preventDefault();
+              root.focus({ preventScroll: true });
+              return;
+            }
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            const active = document.activeElement;
+            if (event.shiftKey) {
+              if (active === root || active === first || !root.contains(active)) {
+                event.preventDefault();
+                last.focus();
+              }
+            } else if (active === root || active === last || !root.contains(active)) {
+              event.preventDefault();
+              first.focus();
+            }
+            return;
+          }
+          if (event.metaKey || event.ctrlKey || event.altKey) return;
           if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-            if (event.metaKey || event.ctrlKey || event.altKey) return;
             event.preventDefault();
             setAutoTheme(false);
             setTheme((current) => {
@@ -21533,42 +22101,64 @@ window.__ModuleLoader__.load({
             });
             return;
           }
-          if ((event.key === "t" || event.key === "T") && !event.metaKey && !event.ctrlKey && !event.altKey) {
+          if (event.key === "t" || event.key === "T") {
+            if (event.repeat) return;
             event.preventDefault();
-            setAutoTheme((value) => !value);
+            toggleAutoTheme();
             return;
           }
-          if (event.key === " " && tag !== "BUTTON") {
+          if (event.key === " " && tag !== "BUTTON" && tag !== "A" && tag !== "SUMMARY") {
+            if (event.repeat) return;
             event.preventDefault();
             setFocusDone(false);
+            setCelebrate(false);
             setFocusLeft((value) => (value <= 0 ? focusTotal : value));
             setFocusRunning((value) => !value);
           }
         };
         window.addEventListener("keydown", onKey);
         return () => window.removeEventListener("keydown", onKey);
-      }, [focusTotal]);
+      }, [focusTotal, autoTheme, theme]);
 
       react.useEffect(() => {
         if (!focusRunning) return undefined;
         const startedAt = Date.now();
         const startLeft = focusLeft;
-        const timer = window.setInterval(() => {
+        let finished = false;
+        const tick = () => {
+          if (finished) return;
           const remain = Math.max(0, startLeft - Math.floor((Date.now() - startedAt) / 1000));
           setFocusLeft(remain);
           if (remain <= 0) {
+            finished = true;
             setFocusRunning(false);
             setFocusDone(true);
+            setCelebrate(true);
           }
-        }, 250);
-        return () => window.clearInterval(timer);
+        };
+        const onVisible = () => {
+          if (document.visibilityState === "visible") tick();
+        };
+        const timer = window.setInterval(tick, 500);
+        document.addEventListener("visibilitychange", onVisible);
+        return () => {
+          window.clearInterval(timer);
+          document.removeEventListener("visibilitychange", onVisible);
+        };
       }, [focusRunning]);
+
+      react.useEffect(() => {
+        if (!celebrate) return undefined;
+        const timer = window.setTimeout(() => setCelebrate(false), 5200);
+        return () => window.clearTimeout(timer);
+      }, [celebrate]);
 
       const chooseFocus = (minutes) => {
         setFocusTotal(minutes * 60);
         setFocusLeft(minutes * 60);
         setFocusRunning(false);
         setFocusDone(false);
+        setCelebrate(false);
         setCustomOpen(false);
         setCustomError("");
         saveImmersiveFocus(minutes);
@@ -21604,6 +22194,7 @@ window.__ModuleLoader__.load({
 
       const toggleFocus = () => {
         setFocusDone(false);
+        setCelebrate(false);
         setFocusLeft((value) => (value <= 0 ? focusTotal : value));
         setFocusRunning((value) => !value);
       };
@@ -21612,6 +22203,7 @@ window.__ModuleLoader__.load({
         setFocusRunning(false);
         setFocusLeft(focusTotal);
         setFocusDone(false);
+        setCelebrate(false);
       };
 
       const d = data || {};
@@ -21622,13 +22214,12 @@ window.__ModuleLoader__.load({
       const wrong = d.wrong || {};
       const weak = d.weak_points && Array.isArray(d.weak_points.top) ? d.weak_points.top[0] : null;
       const recentDays = immersiveRecentDays(ck.weeks, now);
-      const goal = Number(ck.goal) || 60;
-      const todayMinutes = Number(ck.today_minutes) || 0;
+      const rawGoal = Number(ck.goal);
+      const goal = Number.isFinite(rawGoal) && rawGoal > 0 ? rawGoal : 60;
+      const todayMinutes = Math.max(0, Number(ck.today_minutes) || 0);
       const maxWeekMinutes = Math.max(goal, ...recentDays.map((day) => Number(day.minutes) || 0), 1);
       const weekMinutes = recentDays.reduce((sum, day) => sum + (Number(day.minutes) || 0), 0);
-      const examDays = Number.isFinite(Number(exam.days))
-        ? Number(exam.days)
-        : (exam.date ? Math.max(0, Math.ceil((new Date(`${exam.date}T00:00:00`) - now) / 86400000)) : null);
+      const examDays = resolveImmersiveExamDays(exam, now);
       const focusPct = focusTotal ? Math.min(100, Math.max(0, (1 - focusLeft / focusTotal) * 100)) : 0;
       const focusMinutes = Math.round(focusTotal / 60);
       const isCustomFocus = ![25, 45, 60].includes(focusMinutes);
@@ -21636,46 +22227,58 @@ window.__ModuleLoader__.load({
       const ringOffset = ringCircumference * (1 - focusPct / 100);
       const phasePct = Math.max(0, Math.min(100, Number(phase.pct) || 0));
       const todayPct = Math.max(0, Math.min(100, Math.round((todayMinutes / goal) * 100)));
+      const nextInRaw = phase.next ? Number(phase.next.in_days) : NaN;
+      const nextInDays = Number.isFinite(nextInRaw) ? Math.max(0, Math.round(nextInRaw)) : null;
       const clock = `${padClock(now.getHours())}:${padClock(now.getMinutes())}`;
       const weekday = "日一二三四五六"[now.getDay()];
       const quote = IMMERSIVE_QUOTES[now.getDate() % IMMERSIVE_QUOTES.length];
       const themeMeta = IMMERSIVE_THEMES.find((item) => item.id === theme) || IMMERSIVE_THEMES[0];
+      const todayKey = immersiveDateKey(now);
+
+      const sceneNode = react.useMemo(() => h("div", {
+        key: theme,
+        className: "cwb-imm-scene",
+        "aria-hidden": "true",
+      },
+        h("i", { className: "cwb-imm-sun" }),
+        h("i", { className: "cwb-imm-moon" }),
+        h("i", { className: "cwb-imm-cloud c1" }),
+        h("i", { className: "cwb-imm-cloud c2" }),
+        h("i", { className: "cwb-imm-cloud c3" }),
+        h("i", { className: "cwb-imm-aurora" }),
+        h("i", { className: "cwb-imm-haze" }),
+        h("i", { className: "cwb-imm-weather" }),
+        h("i", { className: "cwb-imm-hill h1" }),
+        h("i", { className: "cwb-imm-hill h2" }),
+        h("i", { className: "cwb-imm-hill h3" }),
+        h("i", { className: "cwb-imm-city" }),
+        h("i", { className: "cwb-imm-sea" }),
+        h("i", { className: "cwb-imm-town" }),
+        h("i", { className: "cwb-imm-town2" }),
+        h("i", { className: "cwb-imm-train" }),
+        h("i", { className: "cwb-imm-train2" }),
+        h("i", { className: "cwb-imm-bokeh" }),
+        h("i", { className: "cwb-imm-foreground" }),
+        h("i", { className: "cwb-imm-birds" },
+          h("i"), h("i"), h("i"), h("i"),
+        ),
+        h("i", { className: "cwb-imm-shine" }),
+        h("div", { className: "cwb-imm-particles" },
+          IMMERSIVE_PARTICLES.map((style, index) => h("i", { key: index, style })),
+        ),
+      ), [theme]);
 
       return h("div", {
-        className: `cwb-imm ${idle ? "is-idle" : ""} ${focusRunning ? "is-running" : ""}`,
+        ref: immRef,
+        tabIndex: -1,
+        className: `cwb-imm ${idle ? "is-idle" : ""} ${focusRunning ? "is-running" : ""} ${focusDone ? "is-done" : ""}`.replace(/\s+/g, " ").trim(),
         "data-theme": theme,
         role: "dialog",
         "aria-modal": "true",
         "aria-label": "沉浸学习",
       },
         h("div", { className: "cwb-imm-wall", "aria-hidden": "true" }),
-        h("div", { className: "cwb-imm-scene", "aria-hidden": "true" },
-          h("i", { className: "cwb-imm-sun" }),
-          h("i", { className: "cwb-imm-moon" }),
-          h("i", { className: "cwb-imm-cloud c1" }),
-          h("i", { className: "cwb-imm-cloud c2" }),
-          h("i", { className: "cwb-imm-cloud c3" }),
-          h("i", { className: "cwb-imm-haze" }),
-          h("i", { className: "cwb-imm-weather" }),
-          h("i", { className: "cwb-imm-hill h1" }),
-          h("i", { className: "cwb-imm-hill h2" }),
-          h("i", { className: "cwb-imm-hill h3" }),
-          h("i", { className: "cwb-imm-city" }),
-          h("i", { className: "cwb-imm-sea" }),
-          h("i", { className: "cwb-imm-town" }),
-          h("i", { className: "cwb-imm-town2" }),
-          h("i", { className: "cwb-imm-train" }),
-          h("i", { className: "cwb-imm-train2" }),
-          h("i", { className: "cwb-imm-bokeh" }),
-          h("i", { className: "cwb-imm-foreground" }),
-          h("i", { className: "cwb-imm-birds" },
-            h("i"), h("i"), h("i"), h("i"),
-          ),
-          h("i", { className: "cwb-imm-shine" }),
-          h("div", { className: "cwb-imm-particles" },
-            IMMERSIVE_PARTICLES.map((style, index) => h("i", { key: index, style })),
-          ),
-        ),
+        sceneNode,
         h("div", { className: "cwb-imm-top" },
           h("div", { className: "cwb-imm-brand" },
             h("i", { className: "cwb-imm-mark", "aria-hidden": "true" }),
@@ -21685,7 +22288,7 @@ window.__ModuleLoader__.load({
             ),
           ),
           h("div", { className: "cwb-imm-topmeta" },
-            h("span", { className: "cwb-imm-live" },
+            h("span", { className: "cwb-imm-live", role: "status", "aria-live": "polite" },
               h("i", null),
               focusRunning ? "专注中" : focusDone ? "已完成" : "准备开始",
             ),
@@ -21696,11 +22299,7 @@ window.__ModuleLoader__.load({
               title: autoTheme ? "动态主题自动轮换中，点击暂停（快捷键 T）" : "点击开启动态主题自动轮换（快捷键 T）",
               "aria-label": autoTheme ? "暂停自动轮换" : "开启自动轮换",
               "aria-pressed": autoTheme,
-              onClick: () => {
-                const next = !autoTheme;
-                setAutoTheme(next);
-                if (next && !IMMERSIVE_DYNAMIC_IDS.includes(theme)) setTheme(IMMERSIVE_DYNAMIC_IDS[0]);
-              },
+              onClick: (event) => { toggleAutoTheme(); releasePointerFocus(event); },
             },
               h("i", null),
               autoTheme ? "自动" : "手动",
@@ -21710,10 +22309,12 @@ window.__ModuleLoader__.load({
                 key: item.id,
                 type: "button",
                 title: item.label,
-                "aria-label": `主题：${item.label}`,
+                "data-label": item.dynamic ? `${item.label} · 动态` : item.label,
+                "aria-label": `主题：${item.label}${item.dynamic ? "（动态）" : ""}`,
+                "aria-pressed": theme === item.id,
                 className: `cwb-imm-theme ${theme === item.id ? "is-on" : ""} ${item.dynamic ? "is-dynamic" : ""}`,
                 "data-theme": item.id,
-                onClick: () => chooseTheme(item.id),
+                onClick: (event) => { chooseTheme(item.id); releasePointerFocus(event); },
               })),
             ),
             h("button", { type: "button", className: "cwb-imm-exit", onClick: () => onExitRef.current() }, "退出沉浸 · Esc"),
@@ -21750,7 +22351,7 @@ window.__ModuleLoader__.load({
               h("div", { className: "cwb-imm-nextphase" },
                 h("span", null, "下一阶段"),
                 h("b", null, phase.next ? `${phase.next.id || ""} ${phase.next.name || ""}`.trim() : "—"),
-                h("span", null, phase.next && Number.isFinite(Number(phase.next.in_days)) ? `${phase.next.in_days} 天后` : ""),
+                h("span", null, nextInDays !== null ? `${nextInDays} 天后` : ""),
               ),
             ),
           ),
@@ -21796,15 +22397,16 @@ window.__ModuleLoader__.load({
                   [25, 45, 60].map((minutes) => h("button", {
                     key: minutes,
                     type: "button",
+                    "aria-pressed": focusTotal === minutes * 60,
                     className: `cwb-imm-preset ${focusTotal === minutes * 60 ? "is-on" : ""}`,
-                    onClick: () => chooseFocus(minutes),
+                    onClick: (event) => { chooseFocus(minutes); releasePointerFocus(event); },
                   }, `${minutes}m`)),
                   h("button", {
                     type: "button",
                     className: `cwb-imm-preset ${isCustomFocus ? "is-on" : ""}`,
                     title: `自定义专注时长（${IMMERSIVE_FOCUS_MIN}–${IMMERSIVE_FOCUS_MAX} 分钟）`,
                     "aria-expanded": customOpen,
-                    onClick: toggleCustomFocus,
+                    onClick: (event) => { toggleCustomFocus(); releasePointerFocus(event); },
                   }, "自定义"),
                 ),
                 customOpen ? h("div", { className: "cwb-imm-custom" },
@@ -21813,7 +22415,7 @@ window.__ModuleLoader__.load({
                     type: "number",
                     min: IMMERSIVE_FOCUS_MIN,
                     max: IMMERSIVE_FOCUS_MAX,
-                    step: 5,
+                    step: 1,
                     inputMode: "numeric",
                     value: customDraft,
                     autoFocus: true,
@@ -21831,12 +22433,12 @@ window.__ModuleLoader__.load({
                     className: "cwb-imm-custom-cancel",
                     onClick: () => { setCustomOpen(false); setCustomError(""); },
                   }, "取消"),
-                  customError ? h("span", { className: "cwb-imm-custom-error" }, customError) : null,
+                  customError ? h("span", { className: "cwb-imm-custom-error", role: "alert" }, customError) : null,
                 ) : null,
                 h("button", { type: "button", className: "cwb-imm-primary", onClick: toggleFocus },
                   focusRunning ? "暂停" : focusLeft <= 0 ? "再来一轮" : "开始专注",
                 ),
-                h("button", { type: "button", className: "cwb-imm-ghost", onClick: resetFocus }, "重置"),
+                h("button", { type: "button", className: "cwb-imm-ghost", onClick: (event) => { resetFocus(); releasePointerFocus(event); } }, "重置"),
               ),
             ),
             h("div", { className: "cwb-imm-quote" }, quote),
@@ -21863,7 +22465,7 @@ window.__ModuleLoader__.load({
                   const height = minutes > 0 ? Math.max(12, Math.round((minutes / maxWeekMinutes) * 100)) : 4;
                   return h("div", {
                     key: day.date,
-                    className: `cwb-imm-bar-col ${minutes > 0 ? "has-data" : ""} ${day.date === d.date ? "is-today" : ""}`,
+                    className: `cwb-imm-bar-col ${minutes > 0 ? "has-data" : ""} ${day.date === todayKey ? "is-today" : ""}`,
                     title: `${day.date} · ${minutes} 分钟`,
                   },
                     h("i", { style: { height: `${height}%` } }),
@@ -21889,6 +22491,7 @@ window.__ModuleLoader__.load({
             ),
           ),
         ),
+        celebrate ? h("div", { className: "cwb-imm-toast", "aria-hidden": "true" }, "这一轮完成了 · 起来活动一下") : null,
         h("div", { className: "cwb-imm-hint" }, "空格 开始 / 暂停 · ← / → 切换主题 · T 自动轮换 · Esc 退出 · 自定义 1–180 分钟 · 鼠标移动唤出信息"),
       );
     }
