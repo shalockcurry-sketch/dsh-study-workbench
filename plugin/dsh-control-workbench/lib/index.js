@@ -1350,6 +1350,26 @@ function validScheduleDate(value) {
   return text
 }
 
+function scheduleWeekSpan(startValue, endValue) {
+  const start = validScheduleDate(startValue)
+  if (!start) return 1
+  const endRaw = validScheduleDate(endValue)
+  const end = endRaw && endRaw >= start ? endRaw : start
+  const [sy, sm, sd] = start.split('-').map(Number)
+  const monday = new Date(sy, sm - 1, sd)
+  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7))
+  const [ey, em, ed] = end.split('-').map(Number)
+  const startUtc = Date.UTC(monday.getFullYear(), monday.getMonth(), monday.getDate())
+  const endUtc = Date.UTC(ey, em - 1, ed)
+  return Math.max(1, Math.ceil(((endUtc - startUtc) / 86400000 + 1) / 7))
+}
+
+function scheduleCourseParityFitsRange(weekStart, weekEnd, parity) {
+  if (parity === 'odd') return weekStart % 2 === 1 || weekStart < weekEnd
+  if (parity === 'even') return weekStart % 2 === 0 || weekStart < weekEnd
+  return true
+}
+
 function normalizeScheduleSemester(raw) {
   const src = raw && typeof raw === 'object' ? raw : {}
   const fallback = defaultScheduleSemester()
@@ -1406,7 +1426,7 @@ function normalizeScheduleEvent(raw) {
     time,
     type,
     note: String(raw.note || '').trim().slice(0, 500),
-    done: raw.done === true,
+    done: type === 'todo' && raw.done === true,
     demo: raw.demo === true,
     created_at: created,
     updated_at: typeof raw.updated_at === 'string' && raw.updated_at ? raw.updated_at : created,
@@ -1521,6 +1541,9 @@ function parseScheduleCourseInput(body, base) {
   }
   const parity = String(src.week_parity || 'all')
   if (!SCHEDULE_PARITIES.has(parity)) return { error: '单双周参数不正确' }
+  if (!scheduleCourseParityFitsRange(weekStart, weekEnd, parity)) {
+    return { error: '单双周与周次范围不匹配：该课程不会出现在任何一周' }
+  }
   const location = String(src.location || '').trim().slice(0, 60)
   const teacher = String(src.teacher || '').trim().slice(0, 30)
   const note = String(src.note || '').trim().slice(0, 200)
@@ -1539,7 +1562,7 @@ function parseScheduleEventInput(body, base) {
   const rawTime = String(src.time || '').trim()
   if (rawTime && !SCHEDULE_TIME_RE.test(rawTime)) return { error: '时间必须是 HH:MM' }
   const note = String(src.note || '').trim().slice(0, 500)
-  return { value: { title, date, time: rawTime, type, note, done: src.done === true } }
+  return { value: { title, date, time: rawTime, type, note, done: type === 'todo' && src.done === true } }
 }
 
 async function handleScheduleCalendarRequest(request) {
@@ -1557,6 +1580,7 @@ async function handleScheduleCalendarRequest(request) {
       events: current.events,
     })
   }
+  if (request.method !== 'POST') return jsonResponse({ ok: false, error: '只支持 GET 或 POST 请求' }, 405)
 
   let body
   try {
@@ -1582,12 +1606,16 @@ async function handleScheduleCalendarRequest(request) {
 
   if (action === 'update_semester') {
     const raw = body.semester && typeof body.semester === 'object' ? body.semester : body
-    const name = String(raw.name === undefined ? working.semester.name : raw.name).trim().slice(0, 40)
+    const name = String(raw.name === undefined ? working.semester.name : raw.name).trim()
     if (!name) return jsonResponse({ ok: false, error: '学期名称不能为空' }, 400)
+    if (name.length > 40) return jsonResponse({ ok: false, error: '学期名称不能超过 40 个字符' }, 400)
     const start = String(raw.start === undefined ? working.semester.start : raw.start).trim()
     const end = String(raw.end === undefined ? working.semester.end : raw.end).trim()
     if (!validScheduleDate(start) || !validScheduleDate(end)) return jsonResponse({ ok: false, error: '开学日期和结束日期必须是合法的 YYYY-MM-DD' }, 400)
     if (end < start) return jsonResponse({ ok: false, error: '学期结束日期不能早于开学日期' }, 400)
+    if (scheduleWeekSpan(start, end) > SCHEDULE_WEEK_MAX) {
+      return jsonResponse({ ok: false, error: `学期跨度不能超过 ${SCHEDULE_WEEK_MAX} 周` }, 400)
+    }
     working.semester = { name, start, end }
     return saveWorking()
   }
@@ -1667,15 +1695,13 @@ async function handleScheduleCalendarRequest(request) {
 
   if (action === 'load_demo') {
     const demo = defaultScheduleCalendar()
-    if (working.courses.length + demo.courses.length > SCHEDULE_COURSE_MAX || working.events.length + demo.events.length > SCHEDULE_EVENT_MAX) {
+    const coursesToAdd = demo.courses.filter((course) => !working.courses.some((item) => item.id === course.id))
+    const eventsToAdd = demo.events.filter((event) => !working.events.some((item) => item.id === event.id))
+    if (working.courses.length + coursesToAdd.length > SCHEDULE_COURSE_MAX || working.events.length + eventsToAdd.length > SCHEDULE_EVENT_MAX) {
       return jsonResponse({ ok: false, error: '加入示例数据后会超过数量上限' }, 400)
     }
-    demo.courses.forEach((course) => {
-      if (!working.courses.some((item) => item.id === course.id)) working.courses.push({ ...course })
-    })
-    demo.events.forEach((event) => {
-      if (!working.events.some((item) => item.id === event.id)) working.events.push({ ...event })
-    })
+    coursesToAdd.forEach((course) => working.courses.push({ ...course }))
+    eventsToAdd.forEach((event) => working.events.push({ ...event }))
     return saveWorking()
   }
 
@@ -1685,8 +1711,13 @@ async function handleScheduleCalendarRequest(request) {
 function writeJsonAtomic(file, data) {
   fs.mkdirSync(path.dirname(file), { recursive: true })
   const tmp = `${file}.tmp-${process.pid}-${Math.random().toString(16).slice(2, 8)}`
-  fs.writeFileSync(tmp, `${JSON.stringify(data, null, 2)}\n`, 'utf8')
-  fs.renameSync(tmp, file)
+  try {
+    fs.writeFileSync(tmp, `${JSON.stringify(data, null, 2)}\n`, 'utf8')
+    fs.renameSync(tmp, file)
+  } catch (error) {
+    try { fs.rmSync(tmp, { force: true }) } catch { /* ignore */ }
+    throw error
+  }
 }
 
 function saveVideoLibrary(lib) {

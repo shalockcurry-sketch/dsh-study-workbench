@@ -24961,17 +24961,26 @@ window.__ModuleLoader__.load({
       return d.getDay() === 0 ? 7 : d.getDay();
     }
 
+    function wbWeekSpan(startIso, endIso) {
+      const start = wbParseIso(startIso) ? startIso : wbTodayIso();
+      const endRaw = wbParseIso(endIso) ? endIso : wbAddDaysIso(start, 140);
+      const end = endRaw < start ? start : endRaw;
+      const monday = wbMondayOf(start);
+      return Math.max(1, Math.ceil(((wbDaysBetween(monday, end) || 0) + 1) / 7));
+    }
+
     function wbWeekInfo(semester, dateIso) {
       const start = wbParseIso(semester && semester.start) ? semester.start : wbTodayIso();
       const endRaw = wbParseIso(semester && semester.end) ? semester.end : wbAddDaysIso(start, 140);
       const end = endRaw < start ? start : endRaw;
-      const totalDays = Math.max(1, (wbDaysBetween(start, end) || 0) + 1);
-      const totalWeeks = Math.max(1, Math.min(30, Math.ceil(totalDays / 7)));
-      const diff = wbDaysBetween(start, dateIso) || 0;
-      const rawWeek = Math.floor(diff / 7) + 1;
-      const inRange = diff >= 0 && dateIso <= end;
+      const totalWeeks = Math.min(30, Math.max(1, wbWeekSpan(start, end)));
+      const monday = wbMondayOf(start);
+      const diff = wbDaysBetween(monday, dateIso);
+      const rawWeek = diff === null ? 1 : Math.floor(diff / 7) + 1;
+      const valid = Boolean(wbParseIso(dateIso));
+      const inRange = valid && dateIso >= start && dateIso <= end;
       const week = Math.max(1, Math.min(totalWeeks, rawWeek));
-      const label = inRange ? `第 ${week} 周` : (rawWeek < 1 ? "未开学" : "学期已结束");
+      const label = inRange ? `第 ${week} 周` : (valid && dateIso < start ? "未开学" : "学期已结束");
       return { week, totalWeeks, inRange, label };
     }
 
@@ -24990,6 +24999,22 @@ window.__ModuleLoader__.load({
       if (course.week_parity === "odd") return w % 2 === 1;
       if (course.week_parity === "even") return w % 2 === 0;
       return true;
+    }
+
+    function wbCourseParityFitsRange(weekStart, weekEnd, parity) {
+      const ws = Math.max(1, Math.round(Number(weekStart) || 1));
+      const we = Math.max(ws, Math.round(Number(weekEnd) || ws));
+      if (parity === "odd") return ws % 2 === 1 || ws < we;
+      if (parity === "even") return ws % 2 === 0 || ws < we;
+      return true;
+    }
+
+    function wbFirstCourseWeek(course) {
+      const ws = Math.max(1, Math.round(Number(course && course.week_start) || 1));
+      const we = Math.max(ws, Math.round(Number(course && course.week_end) || ws));
+      const parity = course && course.week_parity;
+      if ((parity === "odd" && ws % 2 === 0) || (parity === "even" && ws % 2 === 1)) return ws + 1 <= we ? ws + 1 : ws;
+      return ws;
     }
 
     function wbCourseTime(course, term) {
@@ -25064,7 +25089,7 @@ window.__ModuleLoader__.load({
       return {
         id, title, date: raw.date, time, type,
         note: String(raw.note || "").trim().slice(0, 500),
-        done: raw.done === true,
+        done: type === "todo" && raw.done === true,
         demo: raw.demo === true,
         created_at: created,
         updated_at: typeof raw.updated_at === "string" && raw.updated_at ? raw.updated_at : created,
@@ -25125,7 +25150,7 @@ window.__ModuleLoader__.load({
       const [location, setLocation] = useState(item ? item.location : "");
       const [teacher, setTeacher] = useState(item ? item.teacher : "");
       const [weekStart, setWeekStart] = useState(item ? item.week_start : 1);
-      const [weekEnd, setWeekEnd] = useState(item ? item.week_end : Math.min(16, totalWeeks));
+      const [weekEnd, setWeekEnd] = useState(item ? item.week_end : Math.max(1, totalWeeks));
       const [parity, setParity] = useState(item ? item.week_parity : "all");
       const [courseNote, setCourseNote] = useState(item ? item.note : "");
 
@@ -25148,13 +25173,13 @@ window.__ModuleLoader__.load({
 
       react.useEffect(() => {
         const onKey = (event) => {
-          if (event.key === "Escape") {
-            event.stopPropagation();
-            if (onClose) onClose();
-          }
+          if (event.key !== "Escape" || event.defaultPrevented) return;
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          if (onClose) onClose();
         };
-        window.addEventListener("keydown", onKey);
-        return () => window.removeEventListener("keydown", onKey);
+        window.addEventListener("keydown", onKey, true);
+        return () => window.removeEventListener("keydown", onKey, true);
       }, [onClose]);
 
       const submit = async (event) => {
@@ -25164,14 +25189,18 @@ window.__ModuleLoader__.load({
         let draft;
         if (kind === "course") {
           if (!name.trim()) { setError("请填写课程名称"); return; }
+          const wd = Number(weekday);
           const s = Number(startPeriod);
           const e = Number(endPeriod);
+          if (!Number.isInteger(wd) || wd < 1 || wd > 7) { setError("星期必须是周一至周日"); return; }
+          if (!Number.isInteger(s) || !Number.isInteger(e) || s < 1 || e > 12) { setError("节次必须是 1–12"); return; }
           if (e < s) { setError("结束节次不能早于开始节次"); return; }
           const ws = Number(weekStart);
           const we = Number(weekEnd);
           if (!Number.isInteger(ws) || !Number.isInteger(we) || ws < 1 || we < ws || we > 30) { setError("周次范围不正确：起始周需不大于结束周（1–30）"); return; }
+          if (!wbCourseParityFitsRange(ws, we, parity)) { setError("单双周与周次范围不匹配：该课程不会出现在任何一周"); return; }
           draft = {
-            name: name.trim(), weekday: Number(weekday), start_period: s, end_period: e,
+            name: name.trim(), weekday: wd, start_period: s, end_period: e,
             location: location.trim(), teacher: teacher.trim(),
             week_start: ws, week_end: we, week_parity: parity, note: courseNote.trim(),
           };
@@ -25184,6 +25213,7 @@ window.__ModuleLoader__.load({
           if (!semName.trim()) { setError("请填写学期名称"); return; }
           if (!wbParseIso(semStart) || !wbParseIso(semEnd)) { setError("请选择合法的开学与结束日期"); return; }
           if (semEnd < semStart) { setError("学期结束日期不能早于开学日期"); return; }
+          if (wbWeekSpan(semStart, semEnd) > 30) { setError("学期跨度不能超过 30 周"); return; }
           draft = { name: semName.trim(), start: semStart, end: semEnd };
         }
         try {
@@ -25222,6 +25252,8 @@ window.__ModuleLoader__.load({
             const p = i + 1;
             return h("option", { key: p, value: String(p) }, `第 ${p} 节 · ${slots[i][0]}`);
           }));
+        const startSlotIdx = Math.max(0, Math.min(11, Math.floor(Number(startPeriod) || 1) - 1));
+        const endSlotIdx = Math.max(0, Math.min(11, Math.floor(Number(endPeriod) || 1) - 1));
         body = h(react.Fragment, null,
           field("课程名称", h("input", { type: "text", value: name, maxLength: 60, autoFocus: true, placeholder: "例如：高等数学", onChange: (event) => setName(event.target.value) }), true),
           h("div", { className: "cwb-sch-form-row is-three" },
@@ -25241,7 +25273,7 @@ window.__ModuleLoader__.load({
               h("option", { value: "all" }, "每周"), h("option", { value: "odd" }, "单周"), h("option", { value: "even" }, "双周"))),
           ),
           field("备注（选填）", h("textarea", { rows: 2, value: courseNote, maxLength: 200, placeholder: "章节、要带的东西或提醒…", onChange: (event) => setCourseNote(event.target.value) }), true),
-          h("p", { className: "cwb-sch-form-hint" }, `当前为${term === "winter" ? "冬季" : "夏季"}作息：${slots[startPeriod - 1][0]}–${slots[Math.max(0, endPeriod - 1)][1]}；可在课表右上角切换作息。`),
+          h("p", { className: "cwb-sch-form-hint" }, `当前为${term === "winter" ? "冬季" : "夏季"}作息：${slots[startSlotIdx][0]}–${slots[endSlotIdx][1]}；可在课表右上角切换作息。`),
         );
       } else if (kind === "event") {
         body = h(react.Fragment, null,
@@ -25363,10 +25395,17 @@ window.__ModuleLoader__.load({
         return () => window.clearTimeout(timer);
       }, [notice]);
 
+      react.useEffect(() => {
+        if (!demoArmed) return undefined;
+        const timer = window.setTimeout(() => setDemoArmed(false), 4000);
+        return () => window.clearTimeout(timer);
+      }, [demoArmed]);
+
       const runAction = react.useCallback(async (body, okMessage) => {
         if (busyRef.current) return { ok: false, error: "正在保存，请稍候" };
         busyRef.current = true;
         setBusy(true);
+        setDemoArmed(false);
         setNotice(null);
         try {
           const res = await fetch(new URL(SCHEDULE_URL, document.baseURI).href, {
@@ -25446,9 +25485,9 @@ window.__ModuleLoader__.load({
         setViewWeek(todayInfo.week);
       };
       const stepWeek = (delta) => setViewWeek(Math.max(1, Math.min(todayInfo.totalWeeks, activeWeek + delta)));
-      const openCourseModal = (item, preset) => setModal({ kind: "course", item: item || null, preset: preset || null, key: `course_${Date.now()}_${Math.random()}` });
-      const openEventModal = (item, preset) => setModal({ kind: "event", item: item || null, preset: preset || null, key: `event_${Date.now()}_${Math.random()}` });
-      const openSemesterModal = () => setModal({ kind: "semester", item: null, preset: null, key: `sem_${Date.now()}_${Math.random()}` });
+      const openCourseModal = (item, preset) => { if (busyRef.current) return; setModal({ kind: "course", item: item || null, preset: preset || null, key: `course_${Date.now()}_${Math.random()}` }); };
+      const openEventModal = (item, preset) => { if (busyRef.current) return; setModal({ kind: "event", item: item || null, preset: preset || null, key: `event_${Date.now()}_${Math.random()}` }); };
+      const openSemesterModal = () => { if (busyRef.current) return; setModal({ kind: "semester", item: null, preset: null, key: `sem_${Date.now()}_${Math.random()}` }); };
       const closeModal = react.useCallback(() => setModal(null), []);
 
       const submitCourse = async (draft) => {
@@ -25457,7 +25496,7 @@ window.__ModuleLoader__.load({
         const result = await runAction(payload, editing ? "课程已更新" : "课程已添加");
         if (result.ok) {
           setModal(null);
-          if (!editing && (activeWeek < draft.week_start || activeWeek > draft.week_end)) setViewWeek(draft.week_start);
+          if (!editing && !wbCourseOccursInWeek(draft, activeWeek)) setViewWeek(wbFirstCourseWeek(draft));
         }
         return result;
       };
@@ -25715,7 +25754,7 @@ window.__ModuleLoader__.load({
         demoCount > 0
           ? h("div", { className: "cwb-wb-sch-demo-note" },
             h("span", null, `当前含 ${demoCount} 条示例课程 / 日程，可直接点击编辑并替换成自己的安排。`),
-            h("button", { type: "button", className: `cwb-wb-sch-demobtn${demoArmed ? " is-armed" : ""}`, disabled: busy, onClick: clearDemo }, demoArmed ? "再点一次确认清空" : "清空示例数据"),
+            h("button", { type: "button", className: `cwb-wb-sch-demobtn${demoArmed ? " is-armed" : ""}`, disabled: busy, onClick: clearDemo, onBlur: () => setDemoArmed(false) }, demoArmed ? "再点一次确认清空" : "清空示例数据"),
           )
           : (courses.length === 0 && events.length === 0
             ? h("div", { className: "cwb-wb-sch-demo-note is-empty" },
@@ -25771,7 +25810,7 @@ window.__ModuleLoader__.load({
               h("div", { className: "cwb-wb-sch-cal-weekdays", "aria-hidden": "true" }, WB_SCHEDULE_WEEKDAYS.map((w) => h("span", { key: w }, w))),
               h("div", { className: "cwb-wb-sch-cal-grid", role: "grid", "aria-label": `${viewMonth.year} 年 ${viewMonth.month + 1} 月日历` },
                 cells.map((cell) => {
-                  const dayEvents = cell.inMonth ? (eventsByDate[cell.iso] || []) : [];
+                  const dayEvents = eventsByDate[cell.iso] || [];
                   const isSelected = cell.iso === selectedDate;
                   const isTodayCell = cell.iso === today;
                   return h("button", {
@@ -26028,6 +26067,8 @@ window.__ModuleLoader__.load({
           if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
           const target = event.target;
           if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
+          if (target && target.closest && target.closest("[role=\"dialog\"]")) return;
+          if (document.querySelector(".cwb-sch-modal-layer")) return;
           if (event.key === "0") { event.preventDefault(); goHome(); return; }
           const index = "12345".indexOf(event.key);
           if (index >= 0) {
