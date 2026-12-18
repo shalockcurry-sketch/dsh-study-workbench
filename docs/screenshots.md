@@ -5,6 +5,9 @@
 | 文件 | 内容 | 说明 |
 |---|---|---|
 | `assets/banner.svg` | 仓库横幅 | 通用版：DSH 学习工作台 |
+| `assets/screenshots/v1.9-quicksetup-{claude,chatgpt,deepseek}.png` | v1.9 一键配置六步向导 | 静态预览：真实组件 + 真 CSS 渲染，示意数据 |
+| `assets/screenshots/v1.9-quicksetup-done.png` | v1.9 一键配置写入回执 | 静态预览，示意数据 |
+| `assets/screenshots/v1.9-quicksetup-mobile.png` | v1.9 一键配置 390px 移动端 | 静态预览，示意数据 |
 | `assets/screenshots/v1.8-theme-contact-sheet.png` | v1.8 16 套沉浸主题联系表 | 静态预览：3 套静态 + 13 套动态 |
 | `assets/screenshots/v1.8-immersive-{seaside-town,water-train,aurora-snow,shinkai-rain}.png` | v1.8 沉浸学习重点主题 | 静态预览，示意数据 |
 | `assets/screenshots/v1.8-immersive-water-train-mobile.png` | v1.8 沉浸学习 390px 移动端 | 静态预览，示意数据 |
@@ -17,7 +20,7 @@
 
 ## 使用方式
 
-README 顶部用 banner；正文依次展示 v1.8 16 套沉浸主题联系表与重点主题 / 移动端预览、v1.7 三风格语录与课表日历、v1.6 总览与便签墙，以及早期面板图。静态预览来自控制版工作台，用来展示面板布局与风格；通用模板的布局相同，内容由 `工作台配置.json` 决定。
+README 顶部用 banner；正文依次展示 v1.9 一键配置向导、v1.8 16 套沉浸主题联系表与重点主题 / 移动端预览、v1.7 三风格语录与课表日历、v1.6 总览与便签墙，以及早期面板图。静态预览来自控制版工作台，用来展示面板布局与风格；通用模板的布局相同，内容由 `工作台配置.json` 决定。
 
 ## 关于主题
 

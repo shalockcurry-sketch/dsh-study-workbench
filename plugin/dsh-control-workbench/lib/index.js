@@ -1195,6 +1195,578 @@ function readVideoHistory() {
   return { version: 1, updated_at: raw.updated_at || null, items }
 }
 
+// ── v0.59.0：一键配置（引导式问答 → 一次写入各模块） ──
+const SUBJECT_CONFIG_FILE = path.join(TOOLS_DIR, '科目配置.json')
+const PLAN_CONFIG_FILE = path.join(TOOLS_DIR, '规划配置.json')
+const QUICK_SETUP_ROUTE = '/api/control-workbench/quick-setup'
+const QUICK_SETUP_MAX_SUBJECTS = 12
+const QUICK_SETUP_GOALS = ['kaoyan', 'final', 'cert', 'self']
+const QUICK_SETUP_GOAL_LABELS = { kaoyan: '考研', final: '期末', cert: '证书', self: '自学' }
+const QUICK_SETUP_REST_DAYS = ['sunday', 'saturday-sunday', 'none']
+const QUICK_SETUP_MODULES = [
+  { id: 'dashboard', label: '学习看板', hint: '考试倒数、阶段进度与今日目标' },
+  { id: 'daily', label: '每日学习', hint: '每日目标分钟、每周容量与学习模式' },
+  { id: 'schedule', label: '课表日历', hint: '学期起止、考试日与阶段切换待办' },
+  { id: 'resources', label: '学习资源', hint: '科目清单与每周时长分配' },
+  { id: 'sticky', label: '便签墙', hint: '生成 3 张起步便签' },
+  { id: 'immersive', label: '沉浸学习', hint: '默认专注时长与自动轮换' },
+]
+const QUICK_SETUP_SEGMENTS = [2, 3, 4]
+const QUICK_SETUP_SUBJECT_PRESETS = [
+  '数学一', '英语一', '政治', '专业课', '自动控制原理', '测控基础',
+  '信号与系统', '工程力学', '模拟电子技术', '数字电子技术', '大学物理', '线性代数',
+  '概率论与数理统计', '数据结构', '计算机网络', '操作系统',
+]
+const QUICK_SETUP_DAILY_PRESETS = [60, 90, 120, 180, 240, 300]
+const QUICK_SETUP_PHASE_NAMES = {
+  kaoyan: ['基础', '强化', '冲刺', '模考'],
+  final: ['打基础', '强化刷题', '考前冲刺', '模拟'],
+  cert: ['入门', '系统学习', '专题突破', '冲刺模考'],
+  self: ['入门', '主线', '巩固', '拓展'],
+}
+const QUICK_SETUP_ID = 'quick-setup'
+
+function quickSetupText(value, max) {
+  const text = String(value === undefined || value === null ? '' : value).replace(/\s+/g, ' ').trim()
+  return text.slice(0, max)
+}
+
+function quickSetupIsoDate(value) {
+  return validScheduleDate(value)
+}
+
+function quickSetupTodayIso() {
+  const now = new Date()
+  const pad = (n) => String(n).padStart(2, '0')
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
+}
+
+function quickSetupAddDays(iso, days) {
+  const base = quickSetupIsoDate(iso)
+  if (!base) return ''
+  const [y, m, d] = base.split('-').map(Number)
+  const dt = new Date(y, m - 1, d)
+  dt.setDate(dt.getDate() + Math.round(Number(days) || 0))
+  const pad = (n) => String(n).padStart(2, '0')
+  return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`
+}
+
+function quickSetupDaysBetween(fromIso, toIso) {
+  const from = quickSetupIsoDate(fromIso)
+  const to = quickSetupIsoDate(toIso)
+  if (!from || !to) return 0
+  const [fy, fm, fd] = from.split('-').map(Number)
+  const [ty, tm, td] = to.split('-').map(Number)
+  return Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(fy, fm - 1, fd)) / 86400000)
+}
+
+function quickSetupRestDays(restDay) {
+  if (restDay === 'saturday-sunday') return 2
+  if (restDay === 'none') return 0
+  return 1
+}
+
+/** 从考试日倒推阶段窗口；没有考试日时按 segments × 4 周排。纯函数，客户端预览使用同一算法。 */
+function quickSetupPhases(options) {
+  const opts = options && typeof options === 'object' ? options : {}
+  const goal = QUICK_SETUP_GOALS.includes(opts.goal) ? opts.goal : 'kaoyan'
+  const today = quickSetupIsoDate(opts.today) || quickSetupTodayIso()
+  const exam = quickSetupIsoDate(opts.examDate)
+  const segments = QUICK_SETUP_SEGMENTS.includes(Number(opts.segments)) ? Number(opts.segments) : 3
+  const names = QUICK_SETUP_PHASE_NAMES[goal] || QUICK_SETUP_PHASE_NAMES.kaoyan
+  const spanDays = exam ? quickSetupDaysBetween(today, exam) : segments * 28
+  const totalWeeks = Math.max(segments, Math.ceil(Math.max(1, spanDays) / 7))
+  const baseWeeks = Math.floor(totalWeeks / segments)
+  const extra = totalWeeks - baseWeeks * segments
+  const out = []
+  let cursor = today
+  for (let i = 0; i < segments; i += 1) {
+    const weeks = baseWeeks + (i >= segments - extra ? 1 : 0)
+    const start = cursor
+    const end = quickSetupAddDays(start, weeks * 7 - 1)
+    out.push({ id: `p${i + 1}`, name: names[i] || `阶段 ${i + 1}`, weeks, start, end })
+    cursor = quickSetupAddDays(end, 1)
+  }
+  if (exam && out.length) {
+    const last = out[out.length - 1]
+    if (last.start > exam) {
+      // 考试日比分段数还近：按天均分，末段正好收在考试日
+      const totalDays = Math.max(segments, quickSetupDaysBetween(today, exam))
+      const perDay = Math.floor(totalDays / segments)
+      const remDays = totalDays - perDay * segments
+      let dayCursor = today
+      for (let i = 0; i < segments; i += 1) {
+        const days = perDay + (i >= segments - remDays ? 1 : 0)
+        const start = dayCursor
+        const end = quickSetupAddDays(start, days - 1)
+        out[i] = { ...out[i], weeks: Math.max(1, Math.round(days / 7)), start, end }
+        dayCursor = quickSetupAddDays(end, 1)
+      }
+      out[out.length - 1].end = exam
+    } else if (last.end > exam) {
+      last.end = exam
+    }
+  }
+  return out
+}
+
+function quickSetupNormalizeSubject(raw, index, fallbackHours) {
+  const src = raw && typeof raw === 'object' ? raw : { name: raw }
+  const name = quickSetupText(src.name, 20)
+  if (!name) return { error: `第 ${index + 1} 门科目名称不能为空` }
+  const rawHours = Number(src.hours)
+  const hours = Number.isFinite(rawHours)
+    ? Math.max(0, Math.min(40, Math.round(rawHours * 2) / 2))
+    : fallbackHours
+  return { value: { name, hours_per_week: hours } }
+}
+
+function quickSetupSlug(name, used) {
+  const base = Buffer.from(String(name), 'utf8').toString('hex').slice(0, 8)
+  let id = `s-${base}`
+  let n = 2
+  while (used.has(id)) {
+    id = `s-${base}-${n}`
+    n += 1
+  }
+  used.add(id)
+  return id
+}
+
+/** 归一化向导结果；返回 { error } 或 { value }。 */
+function normalizeQuickSetupProfile(raw) {
+  const src = raw && typeof raw === 'object' ? raw : {}
+  const goal = QUICK_SETUP_GOALS.includes(String(src.goal)) ? String(src.goal) : 'kaoyan'
+  const goalLabel = QUICK_SETUP_GOAL_LABELS[goal]
+  const goalName = quickSetupText(src.goalName, 24) || `${goalLabel}计划`
+  const examDate = quickSetupIsoDate(src.examDate)
+  const today = quickSetupTodayIso()
+  if (src.examDate && !examDate) return { error: '考试日期必须是合法的 YYYY-MM-DD' }
+  if (examDate && examDate < today) return { error: '考试日期不能早于今天' }
+
+  const rawDaily = Number(src.dailyMinutes)
+  const dailyMinutes = Number.isFinite(rawDaily) ? Math.max(15, Math.min(720, Math.round(rawDaily / 5) * 5)) : 180
+  const restDay = QUICK_SETUP_REST_DAYS.includes(String(src.restDay)) ? String(src.restDay) : 'sunday'
+  const segments = QUICK_SETUP_SEGMENTS.includes(Number(src.segments)) ? Number(src.segments) : 3
+  const studyDays = 7 - quickSetupRestDays(restDay)
+  const weeklyHours = Math.max(1, Math.round((dailyMinutes * studyDays) / 60 * 2) / 2)
+
+  const rawSubjects = Array.isArray(src.subjects) ? src.subjects : []
+  if (!rawSubjects.length) return { error: '至少选择或添加 1 门科目' }
+  if (rawSubjects.length > QUICK_SETUP_MAX_SUBJECTS) return { error: `科目最多 ${QUICK_SETUP_MAX_SUBJECTS} 门` }
+  const fallbackHours = Math.max(1, Math.round((weeklyHours / rawSubjects.length) * 2) / 2)
+  const seen = new Set()
+  const usedIds = new Set()
+  const subjects = []
+  for (let i = 0; i < rawSubjects.length; i += 1) {
+    const item = quickSetupNormalizeSubject(rawSubjects[i], i, fallbackHours)
+    if (item.error) return { error: item.error }
+    const key = item.value.name.toLowerCase()
+    if (seen.has(key)) return { error: `科目「${item.value.name}」重复了` }
+    seen.add(key)
+    subjects.push({ id: quickSetupSlug(item.value.name, usedIds), name: item.value.name, hours_per_week: item.value.hours_per_week })
+  }
+
+  const primaryRaw = quickSetupText(src.primarySubject, 20)
+  const primarySubject = subjects.some((s) => s.name === primaryRaw) ? primaryRaw : subjects[0].name
+
+  const semesterSrc = src.semester && typeof src.semester === 'object' ? src.semester : {}
+  const semesterStart = quickSetupIsoDate(semesterSrc.start)
+  const semesterEnd = quickSetupIsoDate(semesterSrc.end)
+  if (semesterSrc.start && !semesterStart) return { error: '学期开学日必须是合法的 YYYY-MM-DD' }
+  if (semesterSrc.end && !semesterEnd) return { error: '学期结束日必须是合法的 YYYY-MM-DD' }
+  if (semesterStart && semesterEnd && semesterEnd < semesterStart) return { error: '学期结束日不能早于开学日' }
+  const semester = {
+    name: quickSetupText(semesterSrc.name, 40) || defaultScheduleSemester().name,
+    start: semesterStart || defaultScheduleSemester().start,
+    end: semesterEnd || defaultScheduleSemester().end,
+  }
+
+  const modulesRaw = Array.isArray(src.modules) ? src.modules : QUICK_SETUP_MODULES.map((m) => m.id)
+  const moduleIds = QUICK_SETUP_MODULES.map((m) => m.id)
+  const modules = []
+  for (const id of modulesRaw) {
+    const key = String(id || '').trim()
+    if (moduleIds.includes(key) && !modules.includes(key)) modules.push(key)
+  }
+  if (!modules.length) return { error: '至少启用 1 个模块' }
+
+  const mode = src.mode === 'free' ? 'free' : 'plan'
+  const autoPlan = src.autoPlan === true
+  const focusMinutes = [15, 20, 25, 30, 45, 50, 60, 90].includes(Number(src.focusMinutes)) ? Number(src.focusMinutes) : 45
+  const phases = quickSetupPhases({ goal, today, examDate, segments })
+
+  return {
+    value: {
+      goal,
+      goalName,
+      examDate,
+      today,
+      dailyMinutes,
+      restDay,
+      segments,
+      studyDays,
+      weeklyHours,
+      subjects,
+      primarySubject,
+      semester,
+      modules,
+      mode,
+      autoPlan,
+      focusMinutes,
+      phases,
+    },
+  }
+}
+
+function readJsonFileStrict(file, label) {
+  let raw
+  try {
+    raw = fs.readFileSync(file, 'utf8')
+  } catch (error) {
+    if (error && error.code === 'ENOENT') return { ok: true, exists: false, value: null, raw: null }
+    return { ok: false, error: `读取${label}失败：${error && error.message ? error.message : error}` }
+  }
+  try {
+    const value = JSON.parse(raw)
+    if (!value || typeof value !== 'object' || Array.isArray(value)) {
+      return { ok: false, error: `${label}结构异常：顶层必须是对象` }
+    }
+    return { ok: true, exists: true, value, raw }
+  } catch (error) {
+    return { ok: false, error: `${label}不是合法 JSON：${error && error.message ? error.message : error}` }
+  }
+}
+
+function quickSetupSnapshot() {
+  const subjectFile = readJsonFileStrict(SUBJECT_CONFIG_FILE, '科目配置')
+  if (!subjectFile.ok) return { ok: false, error: subjectFile.error }
+  const planFile = readJsonFileStrict(PLAN_CONFIG_FILE, '规划配置')
+  if (!planFile.ok) return { ok: false, error: planFile.error }
+  const schedule = readScheduleCalendarFile()
+  if (!schedule.ok) return { ok: false, error: schedule.error }
+  const stickyNotes = readStickyNotesFile()
+  if (!stickyNotes.ok) return { ok: false, error: stickyNotes.error }
+  const mode = readLearnMode()
+
+  const longList = Array.isArray(subjectFile.value?.long) ? subjectFile.value.long : []
+  const subjects = longList
+    .map((item) => ({ name: quickSetupText(item && item.name, 20), hours: Number(item && item.hours_per_week) || 0 }))
+    .filter((item) => item.name)
+  const plans = Array.isArray(planFile.value?.plans) ? planFile.value.plans : []
+  const quickPlan = plans.find((item) => item && String(item.id || '').startsWith(`${QUICK_SETUP_ID}-`))
+    || plans.find((item) => item && item.state === 'active')
+    || null
+  const goal = QUICK_SETUP_GOALS.includes(String(quickPlan && quickPlan.kind)) ? String(quickPlan.kind) : ''
+  const weeklyCapacity = Number(planFile.value?.settings?.weekly_capacity_hours)
+  const dailyMinutes = Number.isFinite(weeklyCapacity) && weeklyCapacity > 0
+    ? Math.max(15, Math.min(720, Math.round((weeklyCapacity * 60) / 6 / 5) * 5))
+    : 180
+  return {
+    ok: true,
+    configured: Boolean(quickPlan && goal),
+    exists: {
+      subject: subjectFile.exists,
+      plan: planFile.exists,
+      schedule: schedule.exists,
+      notes: stickyNotes.ok && Array.isArray(stickyNotes.notes) && stickyNotes.notes.length > 0,
+    },
+    current: {
+      goal: goal || 'kaoyan',
+      goalName: quickSetupText(quickPlan && quickPlan.name, 24) || '',
+      examDate: quickSetupIsoDate(quickPlan && quickPlan.exam) || '',
+      dailyMinutes,
+      restDay: planFile.value?.settings?.weekly_rhythm?.light_day === 'saturday' ? 'saturday-sunday' : 'sunday',
+      segments: 3,
+      subjects,
+      primarySubject: subjects[0] ? subjects[0].name : '',
+      semester: schedule.semester,
+      mode: mode.mode,
+      autoPlan: planFile.value?.auto_plan === true,
+      modules: QUICK_SETUP_MODULES.map((m) => m.id),
+    },
+    options: {
+      goals: QUICK_SETUP_GOALS.map((id) => ({ id, label: QUICK_SETUP_GOAL_LABELS[id] })),
+      modules: QUICK_SETUP_MODULES,
+      subjectPresets: QUICK_SETUP_SUBJECT_PRESETS,
+      segments: QUICK_SETUP_SEGMENTS,
+      restDays: [
+        { id: 'sunday', label: '周日休息', hint: '每周 6 天学习' },
+        { id: 'saturday-sunday', label: '周末双休', hint: '每周 5 天学习' },
+        { id: 'none', label: '不设休息日', hint: '每天都可以安排' },
+      ],
+      dailyPresets: QUICK_SETUP_DAILY_PRESETS,
+    },
+  }
+}
+
+function quickSetupPlanNote(profile) {
+  const parts = [`由一键配置生成（${profile.today}）`]
+  parts.push(`每天 ${Math.round(profile.dailyMinutes / 60 * 10) / 10} 小时 × 每周 ${profile.studyDays} 天`)
+  if (profile.examDate) parts.push(`考试 ${profile.examDate}`)
+  return parts.join(' · ')
+}
+
+function buildQuickSetupSubjectConfig(existing, profile) {
+  const base = existing && typeof existing === 'object' ? existing : {}
+  const sprint = Array.isArray(base.sprint) ? base.sprint : []
+  const long = profile.subjects.map((item) => ({
+    id: item.id,
+    name: item.name,
+    hours_per_week: item.hours_per_week,
+    note: item.name === profile.primarySubject ? '主科目 · 知识地图与错题本主线' : '一键配置生成',
+    paused: false,
+  }))
+  return {
+    version: 1,
+    note: `一键配置生成于 ${profile.today}：长期科目 ${long.length} 门，每周合计 ${profile.weeklyHours} 小时；冲刺计划沿用原配置。`,
+    long,
+    sprint,
+  }
+}
+
+function buildQuickSetupPlanConfig(existing, profile) {
+  const base = existing && typeof existing === 'object' ? existing : {}
+  const settings = base.settings && typeof base.settings === 'object' ? base.settings : {}
+  const rhythm = settings.weekly_rhythm && typeof settings.weekly_rhythm === 'object' ? settings.weekly_rhythm : {}
+  const maxWeekday = Math.min(8, Math.max(1, Math.round((profile.dailyMinutes / 60) * 12) / 10))
+  const maxWeekend = Math.min(10, Math.max(1, Math.round((profile.dailyMinutes / 60) * 15) / 10))
+  const lightDay = profile.restDay === 'none' ? 'none' : profile.restDay === 'saturday-sunday' ? 'saturday' : 'sunday'
+  const lightMax = Math.max(0.5, Math.round((profile.dailyMinutes * 0.6) / 60 * 2) / 2)
+  const plans = Array.isArray(base.plans) ? base.plans.filter((item) => item && String(item.id) !== `${QUICK_SETUP_ID}-${profile.goal}`) : []
+  const plan = {
+    id: `${QUICK_SETUP_ID}-${profile.goal}`,
+    name: profile.goalName,
+    kind: profile.goal,
+    state: 'active',
+    start: profile.today,
+    end: profile.examDate || (profile.phases.length ? profile.phases[profile.phases.length - 1].end : quickSetupAddDays(profile.today, 84)),
+    exam: profile.examDate,
+    weekly_hours: profile.weeklyHours,
+    priority: 1,
+    subjects: profile.subjects.map((item) => item.name),
+    note: quickSetupPlanNote(profile),
+    started_at: profile.today,
+  }
+  return {
+    version: 1,
+    note: base.note || '自动规划只读取 state=active 且时间窗与本周重叠的计划；暂停/结束互不影响。',
+    settings: {
+      ...settings,
+      weekly_capacity_hours: profile.weeklyHours,
+      round_to: 0.5,
+      weekly_rhythm: {
+        ...rhythm,
+        coursework_reserve_hours: Number(rhythm.coursework_reserve_hours) || 4,
+        weekend_rest_hours: Number(rhythm.weekend_rest_hours) || 4,
+        light_day: lightDay,
+        light_day_max_hours: lightMax,
+        holiday_factor: Number(rhythm.holiday_factor) || 0.5,
+        max_weekday_hours: maxWeekday,
+        max_weekend_hours: maxWeekend,
+        min_sleep_hours: Number(rhythm.min_sleep_hours) || 7,
+      },
+    },
+    plans: [plan, ...plans],
+    updated_at: new Date().toISOString(),
+    auto_plan: profile.autoPlan === true,
+  }
+}
+
+function buildQuickSetupSchedule(existing, profile) {
+  const base = existing && typeof existing === 'object' ? existing : {}
+  const courses = Array.isArray(base.courses) ? base.courses : []
+  const events = (Array.isArray(base.events) ? base.events : []).filter((item) => item && !String(item.id || '').startsWith('qs_'))
+  const tasks = []
+  if (profile.examDate) {
+    tasks.push({
+      id: `qs_exam_${profile.goal}`,
+      title: `${profile.goalName} · 考试`,
+      date: profile.examDate,
+      time: '08:30',
+      type: 'exam',
+      note: `一键配置生成：每天 ${Math.round(profile.dailyMinutes / 60 * 10) / 10} 小时 × 每周 ${profile.studyDays} 天。`,
+      done: false,
+    })
+  }
+  profile.phases.forEach((phase, index) => {
+    tasks.push({
+      id: `qs_phase_${index + 1}`,
+      title: index === 0 ? `阶段目标：${phase.name}` : `阶段切换：${phase.name}`,
+      date: phase.start,
+      time: '',
+      type: 'todo',
+      note: `${phase.weeks} 周 · ${phase.start} → ${phase.end} · 每周 ${profile.weeklyHours} 小时`,
+      done: false,
+    })
+  })
+  return {
+    semester: profile.semester,
+    courses,
+    events: events.concat(tasks).sort((a, b) => (String(a.date) === String(b.date) ? String(a.id).localeCompare(String(b.id)) : String(a.date).localeCompare(String(b.date)))),
+  }
+}
+
+function buildQuickSetupNotes(existing, profile) {
+  const base = existing && Array.isArray(existing.notes) ? existing.notes : []
+  const kept = base.filter((note) => note && !String(note.id || '').startsWith('qs_'))
+  const now = new Date().toISOString()
+  const created = [
+    {
+      text: `本阶段目标：${profile.goalName}${profile.examDate ? `（${profile.examDate} 考试）` : ''}。每天 ${Math.round(profile.dailyMinutes / 60 * 10) / 10} 小时，先完成计划里的第一件事。`,
+      color: 'amber', pinned: true,
+    },
+    {
+      text: `每日节奏：${profile.subjects.slice(0, 3).map((s) => `${s.name} ${s.hours_per_week}h/周`).join(' · ')}${profile.subjects.length > 3 ? ' 等' : ''}。`,
+      color: 'sage', pinned: false,
+    },
+    {
+      text: `每周复盘：周日看一下错题与薄弱点，把下周的容量按 ${profile.weeklyHours} 小时重新分配。`,
+      color: 'blue', pinned: false,
+    },
+  ].map((item, index) => ({
+    id: `qs_note_${index + 1}`,
+    text: item.text.slice(0, STICKY_TEXT_MAX),
+    color: item.color,
+    pinned: item.pinned,
+    done: false,
+    created_at: now,
+    updated_at: now,
+  }))
+  return { notes: created.concat(kept).slice(0, STICKY_MAX_NOTES) }
+}
+
+function applyQuickSetup(profile, options) {
+  const opts = options && typeof options === 'object' ? options : {}
+  const dryRun = opts.dryRun === true
+  const wantsResource = profile.modules.includes('resources')
+  const wantsPlan = profile.modules.includes('dashboard') || profile.modules.includes('daily')
+  const wantsSchedule = profile.modules.includes('schedule')
+  const wantsSticky = profile.modules.includes('sticky')
+  // 只读取本次真的要写的文件：某个模块未选中时，它对应的文件即使损坏也不影响一键配置。
+  let subjectFile = { ok: true, exists: false, value: null }
+  if (wantsResource) {
+    subjectFile = readJsonFileStrict(SUBJECT_CONFIG_FILE, '科目配置')
+    if (!subjectFile.ok) return { ok: false, status: 500, error: subjectFile.error }
+  }
+  let planFile = { ok: true, exists: false, value: null }
+  if (wantsPlan) {
+    planFile = readJsonFileStrict(PLAN_CONFIG_FILE, '规划配置')
+    if (!planFile.ok) return { ok: false, status: 500, error: planFile.error }
+  }
+  let scheduleFile = { ok: true, exists: false, semester: defaultScheduleSemester(), courses: [], events: [] }
+  if (wantsSchedule) {
+    scheduleFile = readScheduleCalendarFile()
+    if (!scheduleFile.ok) return { ok: false, status: 500, error: scheduleFile.error }
+  }
+  let notesFile = { ok: true, notes: [] }
+  if (wantsSticky) {
+    notesFile = readStickyNotesFile()
+    if (!notesFile.ok) return { ok: false, status: 500, error: notesFile.error }
+  }
+
+  const subjectConfig = wantsResource ? buildQuickSetupSubjectConfig(subjectFile.value, profile) : null
+  const planConfig = wantsPlan ? buildQuickSetupPlanConfig(planFile.value, profile) : null
+  const schedule = wantsSchedule ? buildQuickSetupSchedule(scheduleFile.exists ? scheduleFile : { courses: [], events: [] }, profile) : null
+  const sticky = wantsSticky ? buildQuickSetupNotes(notesFile, profile) : null
+  const mode = profile.mode
+
+  const preview = {
+    subjectConfig,
+    planConfig,
+    schedule,
+    sticky,
+    mode,
+  }
+
+  const files = []
+  if (wantsResource) files.push({ key: 'subject', file: SUBJECT_CONFIG_FILE, label: '科目配置.json', data: subjectConfig, raw: subjectFile.raw })
+  if (wantsPlan) files.push({ key: 'plan', file: PLAN_CONFIG_FILE, label: '规划配置.json', data: planConfig, raw: planFile.raw })
+  if (wantsSticky) files.push({
+    key: 'notes',
+    file: STICKY_NOTES_FILE,
+    label: '工作台便签.json',
+    data: { format: 'control-workbench-sticky-notes', version: 1, updated_at: new Date().toISOString(), notes: sticky.notes },
+  })
+  if (wantsSchedule) files.push({
+    key: 'schedule',
+    file: SCHEDULE_CALENDAR_FILE,
+    label: '课表日历.json',
+    data: { format: 'control-workbench-schedule-calendar', version: 1, updated_at: new Date().toISOString(), ...schedule },
+  })
+  if (profile.modules.includes('daily')) files.push({
+    key: 'mode',
+    file: MODE_FILE,
+    label: '学习模式.json',
+    data: { format: 'control-workbench-mode', version: 1, mode, updated_at: new Date().toISOString() },
+  })
+
+  const summary = {
+    goal: profile.goal,
+    goalName: profile.goalName,
+    examDate: profile.examDate,
+    daysLeft: profile.examDate ? Math.max(0, quickSetupDaysBetween(profile.today, profile.examDate)) : null,
+    subjects: profile.subjects.length,
+    weeklyHours: profile.weeklyHours,
+    dailyMinutes: profile.dailyMinutes,
+    studyDays: profile.studyDays,
+    phases: profile.phases.length,
+    tasks: wantsSchedule ? profile.phases.length + (profile.examDate ? 1 : 0) : 0,
+    notes: wantsSticky ? 3 : 0,
+    modules: profile.modules,
+  }
+
+  if (dryRun) {
+    return { ok: true, dryRun: true, summary, files: files.map((item) => ({ file: item.label, key: item.key })), preview }
+  }
+
+  const backups = []
+  try {
+    for (const item of files) {
+      const existed = fs.existsSync(item.file)
+      const previous = existed ? fs.readFileSync(item.file, 'utf8') : null
+      backups.push({ file: item.file, existed, previous })
+      writeJsonAtomic(item.file, item.data)
+    }
+  } catch (error) {
+    for (const item of backups.reverse()) {
+      try {
+        if (item.existed) fs.writeFileSync(item.file, item.previous, 'utf8')
+        else fs.rmSync(item.file, { force: true })
+      } catch { /* 回滚失败时保留原错误 */ }
+    }
+    return { ok: false, status: 500, error: `写入失败，已回滚：${error && error.message ? error.message : error}` }
+  }
+
+  return {
+    ok: true,
+    dryRun: false,
+    appliedAt: new Date().toISOString(),
+    summary,
+    files: files.map((item) => ({ file: item.label, key: item.key })),
+    preview,
+  }
+}
+
+async function handleQuickSetupRequest(request) {
+  if (request.method === 'GET') {
+    const snapshot = quickSetupSnapshot()
+    return jsonResponse(snapshot, snapshot.ok ? 200 : 500)
+  }
+  if (request.method !== 'POST') return jsonResponse({ ok: false, error: '只支持 GET 或 POST 请求' }, 405)
+  let body
+  try {
+    body = await request.json()
+  } catch {
+    return jsonResponse({ ok: false, error: '请求体不是 JSON' }, 400)
+  }
+  const rawProfile = body && typeof body === 'object' && body.profile && typeof body.profile === 'object' ? body.profile : body
+  const normalized = normalizeQuickSetupProfile(rawProfile)
+  if (normalized.error) return jsonResponse({ ok: false, error: normalized.error }, 400)
+  const result = applyQuickSetup(normalized.value, { dryRun: body && body.dryRun === true })
+  return jsonResponse(result, result.ok ? 200 : result.status || 500)
+}
+
 function normalizeStickyNote(raw) {
   if (!raw || typeof raw !== 'object') return null
   const id = String(raw.id || '').trim()
@@ -3142,6 +3714,19 @@ export function apply(_ctx, config) {
           }, 'control-workbench: schedule calendar route')
         } catch (error) {
           console.warn('[control-workbench] 课表日历路由注册失败：', error)
+        }
+        try {
+          ctx.effect(() => {
+            const dispose = ctx.connection.fetch.register({
+              path: QUICK_SETUP_ROUTE,
+              methods: ['GET', 'POST'],
+              requestBody: 'buffered',
+              fetch: (request) => handleQuickSetupRequest(request),
+            })
+            return () => { void dispose() }
+          }, 'control-workbench: quick setup route')
+        } catch (error) {
+          console.warn('[control-workbench] 一键配置路由注册失败：', error)
         }
         try {
           ctx.effect(() => {

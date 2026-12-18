@@ -13630,6 +13630,338 @@ window.__ModuleLoader__.load({
       @container (max-width: 520px) {
         .cwb-wb-sch-exam-grid { grid-template-columns: minmax(0, 1fr); }
       }
+
+      /* ── v0.59.0：一键配置向导 ── */
+      .cwb-qs-layer {
+        position: fixed; inset: 0; z-index: 74;
+        display: flex; align-items: center; justify-content: center;
+        padding: 18px; background: rgba(24, 22, 20, 0.42);
+        backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+        animation: cwb-qs-fade 0.18s ease both;
+      }
+      .cwb-qs {
+        --qs-bg: #fffdf8;
+        --qs-panel: #ffffff;
+        --qs-ink: #2a2521;
+        --qs-muted: #7b7168;
+        --qs-line: rgba(120, 100, 80, 0.2);
+        --qs-soft: rgba(180, 120, 70, 0.08);
+        --qs-accent: #b4552d;
+        --qs-accent-soft: rgba(180, 85, 45, 0.12);
+        --qs-radius: 22px;
+        position: relative; width: min(920px, 100%); max-height: min(88vh, 820px);
+        display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto;
+        background: var(--qs-bg); color: var(--qs-ink);
+        border: 1px solid var(--qs-line); border-radius: var(--qs-radius);
+        box-shadow: 0 30px 80px rgba(30, 20, 10, 0.28);
+        overflow: hidden; animation: cwb-qs-pop 0.24s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+        font-size: 13px; line-height: 1.6;
+      }
+      .cwb-qs, .cwb-qs *, .cwb-qs *::before, .cwb-qs *::after { box-sizing: border-box; }
+      .cwb-qs[data-style="chatgpt"] {
+        --qs-bg: #ffffff; --qs-panel: #ffffff; --qs-ink: #0f0f0f; --qs-muted: #6b6b6b;
+        --qs-line: rgba(0, 0, 0, 0.16); --qs-soft: rgba(0, 0, 0, 0.035);
+        --qs-accent: #0f9d58; --qs-accent-soft: rgba(15, 157, 88, 0.12); --qs-radius: 14px;
+      }
+      .cwb-qs[data-style="dsh"] {
+        --qs-bg: linear-gradient(160deg, #0b1526 0%, #101f37 55%, #0a1120 100%);
+        --qs-panel: rgba(255, 255, 255, 0.055); --qs-ink: #e8f1ff; --qs-muted: #93a8c6;
+        --qs-line: rgba(120, 180, 255, 0.22); --qs-soft: rgba(80, 160, 255, 0.1);
+        --qs-accent: #4cc9ff; --qs-accent-soft: rgba(76, 201, 255, 0.16); --qs-radius: 18px;
+      }
+      .cwb-qs-head {
+        display: flex; align-items: flex-start; gap: 14px;
+        padding: 20px 22px 14px; border-bottom: 1px solid var(--qs-line);
+      }
+      .cwb-qs-head-main { min-width: 0; flex: 1 1 auto; }
+      .cwb-qs-kicker {
+        font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase;
+        color: var(--qs-accent); font-weight: 700;
+      }
+      .cwb-qs-title { margin: 3px 0 4px; font-size: 21px; line-height: 1.25; font-weight: 700; }
+      .cwb-qs[data-style="claude"] .cwb-qs-title { font-family: Georgia, "Songti SC", "Noto Serif SC", serif; }
+      .cwb-qs-sub { margin: 0; color: var(--qs-muted); font-size: 12.5px; }
+      .cwb-qs-close {
+        flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%;
+        border: 1px solid var(--qs-line); background: transparent; color: var(--qs-muted);
+        font-size: 17px; line-height: 1; cursor: pointer; transition: all 0.16s ease;
+      }
+      .cwb-qs-close:hover { color: var(--qs-ink); border-color: var(--qs-accent); }
+      .cwb-qs-close:focus-visible { outline: 2px solid var(--qs-accent); outline-offset: 2px; }
+      .cwb-qs-progress {
+        display: flex; gap: 4px; padding: 12px 18px 10px; overflow-x: auto;
+        border-bottom: 1px solid var(--qs-line); background: var(--qs-soft);
+        scrollbar-width: none;
+      }
+      .cwb-qs-progress::-webkit-scrollbar { display: none; }
+      .cwb-qs-step {
+        flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px;
+        padding: 6px 11px 6px 7px; border-radius: 999px; cursor: pointer;
+        border: 1px solid transparent; background: transparent; color: var(--qs-muted);
+        font-size: 12px; font-weight: 600; transition: all 0.16s ease; white-space: nowrap;
+      }
+      .cwb-qs-step i {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 19px; height: 19px; border-radius: 50%; font-style: normal; font-size: 10.5px;
+        background: var(--qs-accent-soft); color: var(--qs-accent); font-weight: 700;
+      }
+      .cwb-qs-step.is-on { color: var(--qs-ink); background: var(--qs-panel); border-color: var(--qs-line); }
+      .cwb-qs-step.is-done i { background: var(--qs-accent); color: #fff; }
+      .cwb-qs-step:hover { color: var(--qs-ink); }
+      .cwb-qs-step:focus-visible { outline: 2px solid var(--qs-accent); outline-offset: 2px; }
+      .cwb-qs-body { overflow-y: auto; padding: 16px 22px 18px; }
+      .cwb-qs-panel { display: grid; gap: 14px; }
+      .cwb-qs-lede { margin: 0; color: var(--qs-muted); font-size: 12.5px; }
+      .cwb-qs-goals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .cwb-qs-goal {
+        display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: start;
+        padding: 13px 14px; border-radius: 14px; text-align: left; cursor: pointer;
+        border: 1px solid var(--qs-line); background: var(--qs-panel); color: inherit;
+        transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+      }
+      .cwb-qs-goal:hover { border-color: var(--qs-accent); transform: translateY(-1px); }
+      .cwb-qs-goal.is-on { border-color: var(--qs-accent); box-shadow: 0 0 0 3px var(--qs-accent-soft); }
+      .cwb-qs-goal:focus-visible { outline: 2px solid var(--qs-accent); outline-offset: 2px; }
+      .cwb-qs-goal-icon {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 30px; height: 30px; border-radius: 9px; background: var(--qs-accent-soft);
+        color: var(--qs-accent); font-size: 14px; font-weight: 700;
+      }
+      .cwb-qs-goal b { display: block; font-size: 13.5px; }
+      .cwb-qs-goal small { display: block; color: var(--qs-muted); font-size: 11.5px; line-height: 1.5; }
+      .cwb-qs-field { display: grid; gap: 6px; }
+      .cwb-qs-field > label, .cwb-qs-field-label { font-size: 12px; font-weight: 700; color: var(--qs-ink); }
+      .cwb-qs-field > small { color: var(--qs-muted); font-size: 11.5px; }
+      .cwb-qs-field-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+      .cwb-qs-link {
+        padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: 11.5px;
+        color: var(--qs-accent); text-decoration: underline; text-decoration-style: dotted;
+        text-underline-offset: 3px;
+      }
+      .cwb-qs-link:hover { text-decoration-style: solid; }
+      .cwb-qs-link:focus-visible { outline: 2px solid var(--qs-accent); outline-offset: 2px; border-radius: 4px; }
+      .cwb-qs-input, .cwb-qs-select {
+        width: 100%; padding: 9px 11px; border-radius: 10px; font: inherit; font-size: 12.5px;
+        border: 1px solid var(--qs-line); background: var(--qs-panel); color: var(--qs-ink);
+      }
+      .cwb-qs-input:focus-visible, .cwb-qs-select:focus-visible { outline: 2px solid var(--qs-accent); outline-offset: 1px; }
+      .cwb-qs-input::placeholder { color: var(--qs-muted); }
+      .cwb-qs-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; }
+      .cwb-qs-row > * { min-width: 0; }
+      .cwb-qs-row .cwb-qs-input { width: 100%; max-width: 100%; }
+      .cwb-qs-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+      .cwb-qs-chip {
+        padding: 6px 11px; border-radius: 999px; cursor: pointer; font-size: 12px; font-weight: 600;
+        border: 1px dashed var(--qs-line); background: transparent; color: var(--qs-muted);
+        transition: all 0.16s ease;
+      }
+      .cwb-qs-chip:hover { color: var(--qs-ink); border-color: var(--qs-accent); }
+      .cwb-qs-chip.is-on { border-style: solid; border-color: var(--qs-accent); background: var(--qs-accent-soft); color: var(--qs-accent); }
+      .cwb-qs-chip:focus-visible { outline: 2px solid var(--qs-accent); outline-offset: 2px; }
+      .cwb-qs-add { display: flex; gap: 8px; align-items: stretch; }
+      .cwb-qs-add .cwb-qs-input { flex: 1 1 auto; min-width: 0; }
+      .cwb-qs-add .cwb-qs-btn { flex: 0 0 auto; white-space: nowrap; }
+      .cwb-qs-field > .cwb-qs-seg { justify-self: start; }
+      .cwb-qs-picked { display: grid; gap: 7px; }
+      .cwb-qs-picked-row {
+        display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center;
+        padding: 8px 10px; border-radius: 11px; border: 1px solid var(--qs-line); background: var(--qs-panel);
+      }
+      .cwb-qs-picked-name { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 12.5px; font-weight: 600; }
+      .cwb-qs-picked-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .cwb-qs-star {
+        flex: 0 0 auto; width: 22px; height: 22px; border-radius: 6px; cursor: pointer;
+        border: 1px solid transparent; background: transparent; color: var(--qs-muted);
+        font-size: 13px; line-height: 1; padding: 0;
+      }
+      .cwb-qs-star:hover { color: var(--qs-accent); border-color: var(--qs-line); }
+      .cwb-qs-star.is-on { color: var(--qs-accent); background: var(--qs-accent-soft); }
+      .cwb-qs-star:focus-visible { outline: 2px solid var(--qs-accent); outline-offset: 1px; }
+      .cwb-qs-primary-tag {
+        padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 0.04em;
+        background: var(--qs-accent); color: #fff;
+      }
+      .cwb-qs-mini-btn {
+        padding: 4px 9px; border-radius: 8px; cursor: pointer; font-size: 11px; font-weight: 600;
+        border: 1px solid var(--qs-line); background: transparent; color: var(--qs-muted);
+      }
+      .cwb-qs-mini-btn:hover { color: var(--qs-ink); border-color: var(--qs-accent); }
+      .cwb-qs-mini-btn:focus-visible { outline: 2px solid var(--qs-accent); outline-offset: 2px; }
+      .cwb-qs-mini-btn.is-primary { border-color: var(--qs-accent); color: var(--qs-accent); }
+      .cwb-qs-stepper { display: inline-flex; align-items: center; gap: 5px; }
+      .cwb-qs-stepper button {
+        width: 23px; height: 23px; border-radius: 7px; cursor: pointer; font-size: 13px; line-height: 1;
+        border: 1px solid var(--qs-line); background: transparent; color: var(--qs-ink);
+      }
+      .cwb-qs-stepper button:hover { border-color: var(--qs-accent); color: var(--qs-accent); }
+      .cwb-qs-stepper b { min-width: 34px; text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; }
+      .cwb-qs-stepper b em { font-style: normal; color: var(--qs-muted); font-size: 10px; font-weight: 500; }
+      .cwb-qs-seg { display: inline-flex; padding: 3px; gap: 3px; border-radius: 999px; background: var(--qs-soft); border: 1px solid var(--qs-line); }
+      .cwb-qs-seg button {
+        padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 12px; font-weight: 600;
+        border: 0; background: transparent; color: var(--qs-muted);
+      }
+      .cwb-qs-seg button.is-on { background: var(--qs-panel); color: var(--qs-ink); box-shadow: 0 1px 4px rgba(20, 20, 20, 0.1); }
+      .cwb-qs-seg button:focus-visible { outline: 2px solid var(--qs-accent); outline-offset: 1px; }
+      .cwb-qs-range { width: 100%; accent-color: var(--qs-accent); }
+      .cwb-qs-range-row { display: flex; align-items: center; gap: 12px; }
+      .cwb-qs-range-val {
+        flex: 0 0 auto; min-width: 92px; text-align: right; font-size: 12px; font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .cwb-qs-phases { display: grid; gap: 7px; }
+      .cwb-qs-phase {
+        display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: center;
+        padding: 9px 11px; border-radius: 11px; border: 1px solid var(--qs-line); background: var(--qs-panel);
+      }
+      .cwb-qs-phase i {
+        display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px;
+        border-radius: 8px; background: var(--qs-accent-soft); color: var(--qs-accent);
+        font-style: normal; font-size: 11px; font-weight: 700;
+      }
+      .cwb-qs-phase b { font-size: 12.5px; display: block; }
+      .cwb-qs-phase small { color: var(--qs-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+      .cwb-qs-phase em {
+        font-style: normal; font-size: 11px; font-weight: 700; color: var(--qs-accent);
+        background: var(--qs-accent-soft); padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+      }
+      .cwb-qs-modules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .cwb-qs-module {
+        display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center;
+        padding: 11px 12px; border-radius: 12px; cursor: pointer; text-align: left;
+        border: 1px solid var(--qs-line); background: var(--qs-panel); color: inherit;
+        transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      }
+      .cwb-qs-module.is-on { border-color: var(--qs-accent); box-shadow: 0 0 0 3px var(--qs-accent-soft); }
+      .cwb-qs-module:focus-visible { outline: 2px solid var(--qs-accent); outline-offset: 2px; }
+      .cwb-qs-module b { display: block; font-size: 12.5px; }
+      .cwb-qs-module small { display: block; color: var(--qs-muted); font-size: 11px; line-height: 1.45; }
+      .cwb-qs-switch {
+        width: 34px; height: 19px; border-radius: 999px; background: var(--qs-line); position: relative;
+        transition: background 0.16s ease; flex: 0 0 auto;
+      }
+      .cwb-qs-switch i {
+        position: absolute; top: 2px; left: 2px; width: 15px; height: 15px; border-radius: 50%;
+        background: #fff; transition: transform 0.16s ease; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      }
+      .cwb-qs-module.is-on .cwb-qs-switch { background: var(--qs-accent); }
+      .cwb-qs-module.is-on .cwb-qs-switch i { transform: translateX(15px); }
+      .cwb-qs-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+      .cwb-qs-sum-tile {
+        padding: 10px 12px; border-radius: 11px; border: 1px solid var(--qs-line); background: var(--qs-panel);
+      }
+      .cwb-qs-sum-tile small { display: block; color: var(--qs-muted); font-size: 10.5px; letter-spacing: 0.06em; }
+      .cwb-qs-sum-tile b { display: block; font-size: 16px; font-variant-numeric: tabular-nums; line-height: 1.35; }
+      .cwb-qs-sum-tile em { font-style: normal; font-size: 11px; color: var(--qs-muted); }
+      .cwb-qs-files { display: grid; gap: 6px; grid-template-columns: minmax(0, 1fr); }
+      @media (min-width: 720px) {
+        .cwb-qs-files { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      .cwb-qs-file {
+        display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 8px; align-items: center;
+        padding: 7px 10px; border-radius: 9px; background: var(--qs-soft); font-size: 11.5px;
+      }
+      .cwb-qs-file i { font-style: normal; color: var(--qs-accent); }
+      .cwb-qs-file span { color: var(--qs-muted); font-variant-numeric: tabular-nums; }
+      .cwb-qs-note {
+        padding: 9px 11px; border-radius: 10px; font-size: 11.5px; color: var(--qs-muted);
+        border: 1px dashed var(--qs-line); background: var(--qs-soft);
+      }
+      .cwb-qs-note b { color: var(--qs-ink); }
+      .cwb-qs-error {
+        margin: 0 22px 10px; padding: 9px 11px; border-radius: 10px; font-size: 12px;
+        color: #b3261e; background: rgba(220, 70, 50, 0.1); border: 1px solid rgba(220, 70, 50, 0.28);
+      }
+      .cwb-qs[data-style="dsh"] .cwb-qs-error { color: #ffb4a8; background: rgba(255, 120, 100, 0.12); }
+      .cwb-qs-foot {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 12px 20px; border-top: 1px solid var(--qs-line); background: var(--qs-soft);
+      }
+      .cwb-qs-foot-side { display: flex; align-items: center; gap: 8px; min-width: 0; }
+      .cwb-qs-tip { font-size: 11px; color: var(--qs-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .cwb-qs-btn {
+        padding: 8px 15px; border-radius: 10px; cursor: pointer; font-size: 12.5px; font-weight: 650;
+        border: 1px solid var(--qs-line); background: var(--qs-panel); color: var(--qs-ink);
+        transition: all 0.16s ease;
+      }
+      .cwb-qs-btn:hover { border-color: var(--qs-accent); color: var(--qs-accent); }
+      .cwb-qs-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+      .cwb-qs-btn:focus-visible { outline: 2px solid var(--qs-accent); outline-offset: 2px; }
+      .cwb-qs-btn.is-primary {
+        background: var(--qs-accent); border-color: var(--qs-accent); color: #fff;
+        box-shadow: 0 6px 16px var(--qs-accent-soft);
+      }
+      .cwb-qs-btn.is-primary:hover { color: #fff; filter: brightness(1.06); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-btn.is-primary { color: #04121f; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-btn.is-primary:hover { color: #04121f; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-done-mark { color: #04121f; }
+      .cwb-qs-done { display: grid; gap: 12px; justify-items: center; text-align: center; padding: 10px 0 4px; }
+      .cwb-qs-done-mark {
+        width: 54px; height: 54px; border-radius: 50%; display: inline-flex; align-items: center;
+        justify-content: center; font-size: 24px; color: #fff; background: var(--qs-accent);
+        box-shadow: 0 10px 26px var(--qs-accent-soft);
+      }
+      .cwb-qs-done h3 { margin: 0; font-size: 17px; }
+      .cwb-qs-done p { margin: 0; color: var(--qs-muted); font-size: 12.5px; max-width: 46ch; }
+      .cwb-qs-done .cwb-qs-sum { width: 100%; }
+      @keyframes cwb-qs-fade { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes cwb-qs-pop { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: none; } }
+      .cwb-qs-entry {
+        display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
+        padding: 8px 14px 8px 10px; border-radius: 999px; cursor: pointer;
+        border: 1px solid var(--cw-line, rgba(120, 100, 80, 0.24)); background: var(--cw-card, #fff);
+        color: inherit; font-size: 12.5px; font-weight: 650; transition: all 0.18s ease;
+      }
+      .cwb-qs-entry:hover { border-color: var(--cw-accent, #b4552d); transform: translateY(-1px); }
+      .cwb-qs-entry:focus-visible { outline: 2px solid var(--cw-accent, #b4552d); outline-offset: 2px; }
+      .cwb-qs-entry-icon {
+        display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px;
+        border-radius: 50%; background: rgba(180, 85, 45, 0.14); color: var(--cw-accent, #b4552d); font-size: 12px;
+      }
+      .cwb-qs-entry small { color: var(--cw-muted, #7b7168); font-weight: 500; font-size: 11px; }
+      .cwb-wb-setup-summary { display: grid; gap: 8px; }
+      .cwb-wb-setup-line {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+        padding: 8px 11px; border-radius: 10px; background: rgba(120, 100, 80, 0.06); font-size: 12px;
+      }
+      .cwb-wb-setup-line b { font-weight: 650; }
+      .cwb-wb-setup-line span { color: inherit; opacity: 0.7; font-variant-numeric: tabular-nums; }
+      @media (max-width: 780px) {
+        .cwb-qs-layer { padding: 10px; align-items: flex-end; }
+        .cwb-qs { max-height: 92vh; border-radius: 18px; width: 100%; }
+        .cwb-qs-head { padding: 16px 16px 12px; }
+        .cwb-qs-title { font-size: 18px; }
+        .cwb-qs-progress { padding: 10px 12px 8px; }
+        .cwb-qs-step span { display: none; }
+        .cwb-qs-step { padding: 5px; }
+        .cwb-qs-body { padding: 14px 16px 16px; }
+        .cwb-qs-goals, .cwb-qs-modules { grid-template-columns: minmax(0, 1fr); }
+        .cwb-qs-row { grid-template-columns: minmax(0, 1fr); }
+        .cwb-qs-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .cwb-qs-foot { padding: 10px 14px; }
+        .cwb-qs-tip { display: none; }
+        .cwb-qs-picked-row { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+        .cwb-qs-picked-name { flex: 1 1 100%; }
+        .cwb-qs-stepper { flex: 0 0 auto; }
+        .cwb-qs-picked-row .cwb-qs-mini-btn { margin-left: auto; }
+        .cwb-qs-mini-btn { font-size: 10.5px; padding: 4px 7px; }
+        .cwb-qs-step.is-on span { display: inline; }
+        .cwb-qs-step.is-on { padding: 5px 9px 5px 5px; }
+        .cwb-qs-sum-tile { padding: 8px 10px; }
+        .cwb-qs-sum-tile b { font-size: 15px; }
+      }
+      @media (max-width: 460px) {
+        .cwb-qs-btn { padding: 7px 11px; font-size: 12px; }
+        .cwb-qs-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .cwb-qs-body { padding: 12px 14px 14px; }
+      }
+      @media (max-width: 340px) {
+        .cwb-qs-sum { grid-template-columns: minmax(0, 1fr); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cwb-qs-layer, .cwb-qs { animation: none !important; }
+        .cwb-qs *, .cwb-qs *::before, .cwb-qs *::after { transition-duration: 0.01ms !important; }
+      }
     `;
 
     function useSnapshot(form) {
@@ -14322,6 +14654,7 @@ window.__ModuleLoader__.load({
       detail: "detail", mascot: true, decor: true, motion: true, chatFloat: true,
       edgeLight: true, lightLevel: 80, lightMode: "breathe", cardGlow: true,
       contentWidth: "wide", mascotSide: "right", quickBar: true, stackBoard: true,
+      setupAt: "", setupGoal: "", setupSubjects: 0, setupExam: "",
     };
     // v0.44.0：三套界面风格各自的看板娘、特征文案与装饰设定（v0.46.0 参考图角色重设计）
     const WB_STYLE_PROFILE = {
@@ -14473,10 +14806,16 @@ window.__ModuleLoader__.load({
       const mascotSide = TYPE_MASCOT_POS_OPTIONS.some(([id]) => id === source.mascotSide) ? source.mascotSide : "right";
       const quickBar = source.quickBar !== false;
       const stackBoard = source.stackBoard !== false;
+      const setupAt = typeof source.setupAt === "string" && /^\d{4}-\d{2}-\d{2}T/.test(source.setupAt) ? source.setupAt : "";
+      const setupGoal = ["kaoyan", "final", "cert", "self"].includes(source.setupGoal) ? source.setupGoal : "";
+      const rawSetupSubjects = Number(source.setupSubjects);
+      const setupSubjects = Number.isFinite(rawSetupSubjects) ? Math.max(0, Math.min(12, Math.round(rawSetupSubjects))) : 0;
+      const setupExam = typeof source.setupExam === "string" && /^\d{4}-\d{2}-\d{2}$/.test(source.setupExam) ? source.setupExam : "";
       return {
         prefsVersion: TYPE_PREF_VERSION,
         fontSize, density, reading, style, detail, mascot, decor, motion, chatFloat,
         edgeLight, lightLevel, lightMode, cardGlow, contentWidth, mascotSide, quickBar, stackBoard,
+        setupAt, setupGoal, setupSubjects, setupExam,
       };
     }
 
@@ -14631,7 +14970,933 @@ window.__ModuleLoader__.load({
       { id: "light", icon: "✧", label: "灯光特效", hint: "亮度、动态与悬浮光" },
       { id: "reading", icon: "A", label: "阅读文字", hint: "字号与阅读字体" },
       { id: "widgets", icon: "◈", label: "组件浮窗", hint: "看板娘、装饰与浮窗" },
+      { id: "setup", icon: "⚡", label: "学习配置", hint: "一键配置与重跑" },
     ];
+
+// ── v0.59.0：一键配置 ─────────────────────────────────────────────
+    // 六步向导：目标 → 科目 → 时间节奏 → 阶段 → 模块 → 确认写入。
+    // 阶段算法与服务端 quickSetupPhases 保持一致，客户端只做预览，真值以服务端返回为准。
+    const QUICK_SETUP_URL = "api/control-workbench/quick-setup";
+    const QUICK_SETUP_OPEN_EVENT = "cwb:open-quick-setup";
+    const QUICK_SETUP_DRAFT_KEY = "dsh-control-workbench.quick-setup-draft.v1";
+    const QUICK_SETUP_FOCUS_KEY = "dsh-control-workbench.immersive-focus.v1";
+    const QUICK_SETUP_MAX_SUBJECTS = 12;
+
+    const QUICK_SETUP_STEPS = [
+      { id: "goal", label: "学习目标", tip: "先定方向，后面的排布都按它来" },
+      { id: "subjects", label: "学什么", tip: "选几门主攻科目，按周分配时长" },
+      { id: "time", label: "时间节奏", tip: "考试日、每天能投入多久、哪天休息" },
+      { id: "phases", label: "阶段规划", tip: "从考试日倒推，最后一阶段收在考试当天" },
+      { id: "modules", label: "模块任务", tip: "决定哪些模块一起配好" },
+      { id: "review", label: "确认写入", tip: "核对一遍，一次写进工作台" },
+    ];
+
+    const QUICK_SETUP_GOALS = [
+      { id: "kaoyan", label: "考研", icon: "◎", desc: "长线备考，按基础 / 强化 / 冲刺推进" },
+      { id: "final", label: "期末", icon: "▣", desc: "一学期内的课程考试与结课任务" },
+      { id: "cert", label: "证书", icon: "✦", desc: "四六级、教资、软考等证书考试" },
+      { id: "self", label: "自学", icon: "◇", desc: "没有固定考试日，按主线稳步推进" },
+    ];
+
+    const QUICK_SETUP_PHASE_NAMES = {
+      kaoyan: ["基础", "强化", "冲刺", "模考"],
+      final: ["打基础", "强化刷题", "考前冲刺", "模拟"],
+      cert: ["入门", "系统学习", "专题突破", "冲刺模考"],
+      self: ["入门", "主线", "巩固", "拓展"],
+    };
+
+    const QUICK_SETUP_MODULES = [
+      { id: "dashboard", icon: "▤", label: "总览仪表盘", desc: "今日任务、周进度与考试倒数" },
+      { id: "daily", icon: "☑", label: "每日计划", desc: "每天学什么、打卡与学习模式" },
+      { id: "schedule", icon: "▦", label: "课表日历", desc: "课程表、考试事件与阶段切换待办" },
+      { id: "resources", icon: "◈", label: "学习资源", desc: "科目清单、知识地图与仿真实验分类" },
+      { id: "sticky", icon: "▩", label: "便签墙", desc: "起步便签：阶段目标、每日节奏、每周复盘" },
+      { id: "immersive", icon: "◐", label: "沉浸学习", desc: "默认专注时长，进入即开始计时" },
+    ];
+
+    const QUICK_SETUP_SUBJECT_PRESETS = [
+      "自动控制原理", "现代控制理论", "电路原理", "模拟电子技术", "数字电子技术",
+      "信号与系统", "单片机原理", "传感器技术", "高等数学", "线性代数",
+      "概率论与数理统计", "大学物理", "英语一", "英语二", "政治", "工程力学",
+    ];
+
+    const QUICK_SETUP_DAILY_PRESETS = [60, 90, 120, 180, 240, 300];
+    const QUICK_SETUP_SEGMENTS = [2, 3, 4];
+    const QUICK_SETUP_REST_DAYS = [
+      { id: "sunday", label: "周日休息", hint: "每周 6 天" },
+      { id: "saturday-sunday", label: "周末双休", hint: "每周 5 天" },
+      { id: "none", label: "不设休息日", hint: "每天都可排" },
+    ];
+    const QUICK_SETUP_FOCUS_OPTIONS = [25, 45, 60, 90];
+
+    function quickSetupPad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function quickSetupIso(value) {
+      const text = String(value === undefined || value === null ? "" : value).trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return "";
+      const [y, m, d] = text.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return "";
+      return text;
+    }
+
+    function quickSetupToday() {
+      const now = new Date();
+      return `${now.getFullYear()}-${quickSetupPad(now.getMonth() + 1)}-${quickSetupPad(now.getDate())}`;
+    }
+
+    function quickSetupAddDays(iso, days) {
+      const base = quickSetupIso(iso);
+      if (!base) return "";
+      const [y, m, d] = base.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setDate(dt.getDate() + Math.round(Number(days) || 0));
+      return `${dt.getFullYear()}-${quickSetupPad(dt.getMonth() + 1)}-${quickSetupPad(dt.getDate())}`;
+    }
+
+    function quickSetupDaysBetween(fromIso, toIso) {
+      const from = quickSetupIso(fromIso);
+      const to = quickSetupIso(toIso);
+      if (!from || !to) return 0;
+      const [fy, fm, fd] = from.split("-").map(Number);
+      const [ty, tm, td] = to.split("-").map(Number);
+      return Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(fy, fm - 1, fd)) / 86400000);
+    }
+
+    function quickSetupRestDays(restDay) {
+      if (restDay === "saturday-sunday") return 2;
+      if (restDay === "none") return 0;
+      return 1;
+    }
+
+    /** 与服务端 quickSetupPhases 同一算法：从考试日倒推，最后一阶段收在考试当天。 */
+    function quickSetupPhases(draft) {
+      const src = draft && typeof draft === "object" ? draft : {};
+      const goal = QUICK_SETUP_PHASE_NAMES[src.goal] ? src.goal : "kaoyan";
+      const today = quickSetupIso(src.today) || quickSetupToday();
+      const exam = src.noExam ? "" : quickSetupIso(src.examDate);
+      const segments = QUICK_SETUP_SEGMENTS.includes(Number(src.segments)) ? Number(src.segments) : 3;
+      const names = QUICK_SETUP_PHASE_NAMES[goal];
+      const spanDays = exam ? quickSetupDaysBetween(today, exam) : segments * 28;
+      const totalWeeks = Math.max(segments, Math.ceil(Math.max(1, spanDays) / 7));
+      const baseWeeks = Math.floor(totalWeeks / segments);
+      const extra = totalWeeks - baseWeeks * segments;
+      const out = [];
+      let cursor = today;
+      for (let i = 0; i < segments; i += 1) {
+        const weeks = baseWeeks + (i >= segments - extra ? 1 : 0);
+        const end = quickSetupAddDays(cursor, weeks * 7 - 1);
+        out.push({ id: `p${i + 1}`, name: names[i] || `阶段 ${i + 1}`, weeks, start: cursor, end });
+        cursor = quickSetupAddDays(end, 1);
+      }
+      if (exam && out.length) {
+        const last = out[out.length - 1];
+        if (last.start > exam) {
+          // 考试日比分段数还近：按天均分，末段正好收在考试日
+          const totalDays = Math.max(segments, quickSetupDaysBetween(today, exam));
+          const perDay = Math.floor(totalDays / segments);
+          const remDays = totalDays - perDay * segments;
+          let dayCursor = today;
+          for (let i = 0; i < segments; i += 1) {
+            const days = perDay + (i >= segments - remDays ? 1 : 0);
+            const start = dayCursor;
+            const end = quickSetupAddDays(start, days - 1);
+            out[i] = { ...out[i], weeks: Math.max(1, Math.round(days / 7)), start, end };
+            dayCursor = quickSetupAddDays(end, 1);
+          }
+          out[out.length - 1].end = exam;
+        } else if (last.end > exam) {
+          last.end = exam;
+        }
+      }
+      return out;
+    }
+
+    function quickSetupWeeklyHours(dailyMinutes, restDay) {
+      const minutes = Math.max(15, Math.min(720, Math.round((Number(dailyMinutes) || 180) / 5) * 5));
+      const days = 7 - quickSetupRestDays(restDay);
+      return Math.max(1, Math.round((minutes * days) / 60 * 2) / 2);
+    }
+
+    function quickSetupDefaultDraft() {
+      const today = quickSetupToday();
+      return {
+        goal: "kaoyan",
+        goalName: "",
+        examDate: quickSetupAddDays(today, 365),
+        noExam: false,
+        dailyMinutes: 180,
+        restDay: "sunday",
+        segments: 3,
+        subjects: [],
+        primarySubject: "",
+        semester: { name: "", start: "", end: "" },
+        modules: QUICK_SETUP_MODULES.map((m) => m.id),
+        mode: "plan",
+        autoPlan: true,
+        focusMinutes: 45,
+      };
+    }
+
+    function quickSetupHoursLabel(minutes) {
+      const value = Math.round((Number(minutes) || 0) / 60 * 10) / 10;
+      return `${value} 小时`;
+    }
+
+    function quickSetupDraftFromCurrent(current) {
+      const draft = quickSetupDefaultDraft();
+      if (!current || typeof current !== "object") return draft;
+      const subjects = Array.isArray(current.subjects)
+        ? current.subjects
+          .map((item) => ({ name: String((item && item.name) || "").slice(0, 20), hours: Number(item && item.hours) || 0 }))
+          .filter((item) => item.name)
+        : [];
+      const semester = current.semester && typeof current.semester === "object" ? current.semester : {};
+      return {
+        ...draft,
+        goal: QUICK_SETUP_PHASE_NAMES[current.goal] ? current.goal : draft.goal,
+        goalName: String(current.goalName || "").slice(0, 24),
+        examDate: quickSetupIso(current.examDate) || "",
+        noExam: !quickSetupIso(current.examDate),
+        dailyMinutes: Number(current.dailyMinutes) > 0 ? Number(current.dailyMinutes) : draft.dailyMinutes,
+        restDay: QUICK_SETUP_REST_DAYS.some((r) => r.id === current.restDay) ? current.restDay : draft.restDay,
+        segments: QUICK_SETUP_SEGMENTS.includes(Number(current.segments)) ? Number(current.segments) : draft.segments,
+        subjects,
+        primarySubject: String(current.primarySubject || (subjects[0] && subjects[0].name) || ""),
+        semester: {
+          name: String(semester.name || "").slice(0, 40),
+          start: quickSetupIso(semester.start) || "",
+          end: quickSetupIso(semester.end) || "",
+        },
+        modules: Array.isArray(current.modules) && current.modules.length
+          ? current.modules.filter((id) => QUICK_SETUP_MODULES.some((m) => m.id === id))
+          : draft.modules,
+        mode: current.mode === "free" ? "free" : "plan",
+        autoPlan: current.autoPlan === true,
+      };
+    }
+
+    function quickSetupValidateStep(stepId, draft) {
+      const src = draft || {};
+      if (stepId === "goal") {
+        if (String(src.goalName || "").length > 24) return "计划名称控制在 24 个字以内";
+        if (!QUICK_SETUP_GOALS.some((g) => g.id === src.goal)) return "请先选择一个学习目标";
+        return "";
+      }
+      if (stepId === "subjects") {
+        const list = Array.isArray(src.subjects) ? src.subjects : [];
+        if (!list.length) return "至少选 1 门科目，点上面的常用科目或自己添加";
+        if (list.length > QUICK_SETUP_MAX_SUBJECTS) return `科目最多 ${QUICK_SETUP_MAX_SUBJECTS} 门`;
+        const seen = new Set();
+        for (const item of list) {
+          const name = String((item && item.name) || "").trim();
+          if (!name) return "科目名称不能为空";
+          if (name.length > 20) return "科目名称控制在 20 个字以内";
+          if (seen.has(name.toLowerCase())) return `科目「${name}」重复了`;
+          seen.add(name.toLowerCase());
+        }
+        return "";
+      }
+      if (stepId === "time") {
+        if (!src.noExam) {
+          if (!quickSetupIso(src.examDate)) return "请填写考试日期，或勾选「还没有确定考试日」";
+          if (quickSetupIso(src.examDate) < quickSetupToday()) return "考试日期不能早于今天";
+        }
+        const minutes = Number(src.dailyMinutes);
+        if (!Number.isFinite(minutes) || minutes < 15 || minutes > 720) return "每天投入时长需在 15 分钟到 12 小时之间";
+        return "";
+      }
+      if (stepId === "phases") {
+        if (!QUICK_SETUP_SEGMENTS.includes(Number(src.segments))) return "阶段数量只能选 2 / 3 / 4";
+        return "";
+      }
+      if (stepId === "modules") {
+        if (!Array.isArray(src.modules) || !src.modules.length) return "至少启用 1 个模块";
+        return "";
+      }
+      for (const step of QUICK_SETUP_STEPS) {
+        if (step.id === "review") continue;
+        const error = quickSetupValidateStep(step.id, draft);
+        if (error) return error;
+      }
+      return "";
+    }
+
+    function quickSetupProfile(draft) {
+      const src = draft || {};
+      const subjects = (Array.isArray(src.subjects) ? src.subjects : [])
+        .map((item) => ({ name: String((item && item.name) || "").trim().slice(0, 20), hours: Number(item && item.hours) || 0 }))
+        .filter((item) => item.name);
+      return {
+        goal: src.goal,
+        goalName: String(src.goalName || "").trim(),
+        examDate: src.noExam ? "" : quickSetupIso(src.examDate),
+        dailyMinutes: Number(src.dailyMinutes) || 180,
+        restDay: src.restDay,
+        segments: Number(src.segments) || 3,
+        subjects,
+        primarySubject: String(src.primarySubject || (subjects[0] && subjects[0].name) || ""),
+        semester: {
+          name: String((src.semester && src.semester.name) || "").trim(),
+          start: quickSetupIso(src.semester && src.semester.start),
+          end: quickSetupIso(src.semester && src.semester.end),
+        },
+        modules: Array.isArray(src.modules) ? src.modules : [],
+        mode: src.mode === "free" ? "free" : "plan",
+        autoPlan: src.autoPlan === true,
+        focusMinutes: QUICK_SETUP_FOCUS_OPTIONS.includes(Number(src.focusMinutes)) ? Number(src.focusMinutes) : 45,
+      };
+    }
+
+    function quickSetupSummary(draft) {
+      const src = draft || {};
+      const phases = quickSetupPhases(src);
+      const exam = src.noExam ? "" : quickSetupIso(src.examDate);
+      return {
+        phases,
+        exam,
+        daysLeft: exam ? Math.max(0, quickSetupDaysBetween(quickSetupToday(), exam)) : 0,
+        weeklyHours: quickSetupWeeklyHours(src.dailyMinutes, src.restDay),
+        studyDays: 7 - quickSetupRestDays(src.restDay),
+        phaseWeeks: phases.reduce((sum, item) => sum + item.weeks, 0),
+        subjectCount: (Array.isArray(src.subjects) ? src.subjects : []).length,
+        taskCount: phases.length + (exam ? 1 : 0),
+      };
+    }
+
+    function quickSetupGoalLabel(goal) {
+      const hit = QUICK_SETUP_GOALS.find((item) => item.id === goal);
+      return hit ? hit.label : "学习";
+    }
+
+    function qsButton(props, label) {
+      const opts = props || {};
+      return h("button", {
+        type: "button",
+        className: `cwb-qs-btn${opts.primary ? " is-primary" : ""}`,
+        disabled: opts.disabled === true,
+        onClick: opts.onClick,
+        title: opts.title || undefined,
+        "aria-label": opts.ariaLabel || undefined,
+      }, label);
+    }
+
+    function WbQuickSetupDialog(props) {
+      const prefs = props.prefs || readTypePrefs();
+      const updatePrefs = typeof props.updatePrefs === "function" ? props.updatePrefs : () => {};
+      const onClose = typeof props.onClose === "function" ? props.onClose : () => {};
+      const onApplied = typeof props.onApplied === "function" ? props.onApplied : () => {};
+      const [index, setIndex] = react.useState(0);
+      const [draft, setDraft] = react.useState(() => {
+        try {
+          const raw = window.localStorage.getItem(QUICK_SETUP_DRAFT_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object" && Array.isArray(parsed.subjects)) {
+              return { ...quickSetupDefaultDraft(), ...parsed, today: quickSetupToday() };
+            }
+          }
+        } catch {
+          /* 草稿损坏就用默认值 */
+        }
+        return quickSetupDefaultDraft();
+      });
+      const [snapshot, setSnapshot] = react.useState(null);
+      const [snapshotError, setSnapshotError] = react.useState("");
+      const [error, setError] = react.useState("");
+      const [busy, setBusy] = react.useState(false);
+      const [result, setResult] = react.useState(null);
+      const [customSubject, setCustomSubject] = react.useState("");
+      const rootRef = react.useRef(null);
+      const touched = react.useRef(false);
+
+      const step = QUICK_SETUP_STEPS[index] || QUICK_SETUP_STEPS[0];
+      const summary = quickSetupSummary(draft);
+
+      const patchDraft = react.useCallback((patch) => {
+        touched.current = true;
+        setDraft((prev) => ({ ...prev, ...(typeof patch === "function" ? patch(prev) : patch) }));
+        setError("");
+      }, []);
+
+      // 首次打开：拉一次现状，用户还没动过表单时用它预填。
+      react.useEffect(() => {
+        let alive = true;
+        const url = new URL(QUICK_SETUP_URL, document.baseURI).href;
+        fetch(url, { method: "GET", credentials: "include", cache: "no-store" })
+          .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
+          .then(({ ok, data }) => {
+            if (!alive) return;
+            if (!ok || !data || data.ok !== true) {
+              setSnapshotError((data && (data.error || data.message)) || "读取现状失败，仍可继续配置");
+              return;
+            }
+            setSnapshot(data);
+            if (!touched.current && data.current) {
+              const seeded = quickSetupDraftFromCurrent(data.current);
+              const hasSubjects = Array.isArray(seeded.subjects) && seeded.subjects.length > 0;
+              setDraft((prev) => (prev.subjects && prev.subjects.length ? prev : { ...seeded, today: quickSetupToday() }));
+              if (!hasSubjects) setIndex(0);
+            }
+          })
+          .catch(() => {
+            if (alive) setSnapshotError("读取现状失败，仍可继续配置");
+          });
+        return () => {
+          alive = false;
+        };
+      }, []);
+
+      // 草稿持久化：关掉再打开还能接着改。
+      react.useEffect(() => {
+        try {
+          window.localStorage.setItem(QUICK_SETUP_DRAFT_KEY, JSON.stringify(draft));
+        } catch {
+          /* 隐私模式下忽略 */
+        }
+      }, [draft]);
+
+      // Esc 关闭 + 焦点回到弹层。
+      react.useEffect(() => {
+        const node = rootRef.current;
+        if (node && typeof node.focus === "function") {
+          try { node.focus({ preventScroll: true }); } catch { /* 忽略 */ }
+        }
+        const onKey = (event) => {
+          if (event.key === "Escape") {
+            event.stopPropagation();
+            onClose();
+          }
+        };
+        window.addEventListener("keydown", onKey, true);
+        return () => window.removeEventListener("keydown", onKey, true);
+      }, [onClose]);
+
+      const goNext = () => {
+        const message = quickSetupValidateStep(step.id, draft);
+        if (message) {
+          setError(message);
+          return;
+        }
+        setError("");
+        setIndex((prev) => Math.min(QUICK_SETUP_STEPS.length - 1, prev + 1));
+      };
+      const goPrev = () => {
+        setError("");
+        setIndex((prev) => Math.max(0, prev - 1));
+      };
+
+      const applyNow = async () => {
+        const message = quickSetupValidateStep("review", draft);
+        if (message) {
+          setError(message);
+          return;
+        }
+        setBusy(true);
+        setError("");
+        try {
+          const url = new URL(QUICK_SETUP_URL, document.baseURI).href;
+          const profile = quickSetupProfile(draft);
+          const res = await fetch(url, {
+            method: "POST",
+            credentials: "include",
+            cache: "no-store",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ profile }),
+          });
+          const data = await res.json().catch(() => null);
+          if (!res.ok || !data || data.ok !== true) {
+            throw new Error((data && (data.error || data.message)) || `写入失败（HTTP ${res.status}）`);
+          }
+          setResult(data);
+          updatePrefs({
+            setupAt: new Date().toISOString(),
+            setupGoal: draft.goal,
+            setupSubjects: (draft.subjects || []).length,
+            setupExam: draft.noExam ? "" : quickSetupIso(draft.examDate),
+          });
+          try {
+            window.localStorage.setItem(QUICK_SETUP_FOCUS_KEY, String(quickSetupProfile(draft).focusMinutes));
+          } catch {
+            /* 忽略 */
+          }
+          try { window.localStorage.removeItem(QUICK_SETUP_DRAFT_KEY); } catch { /* 忽略 */ }
+          if (typeof onApplied === "function") onApplied(data);
+        } catch (err) {
+          setError(err && err.message ? err.message : "写入失败，请稍后再试");
+        } finally {
+          setBusy(false);
+        }
+      };
+
+      const togglePreset = (name) => {
+        const list = Array.isArray(draft.subjects) ? draft.subjects : [];
+        if (list.some((item) => item.name === name)) {
+          patchDraft({ subjects: list.filter((item) => item.name !== name) });
+          return;
+        }
+        if (list.length >= QUICK_SETUP_MAX_SUBJECTS) {
+          setError(`科目最多 ${QUICK_SETUP_MAX_SUBJECTS} 门`);
+          return;
+        }
+        const weekly = quickSetupWeeklyHours(draft.dailyMinutes, draft.restDay);
+        const hours = Math.max(1, Math.round((weekly / (list.length + 1)) * 2) / 2);
+        patchDraft({
+          subjects: list.concat([{ name, hours }]),
+          primarySubject: draft.primarySubject || name,
+        });
+      };
+
+      const addCustomSubject = () => {
+        const name = String(customSubject || "").trim().slice(0, 20);
+        if (!name) return;
+        const list = Array.isArray(draft.subjects) ? draft.subjects : [];
+        if (list.some((item) => item.name === name)) {
+          setError(`科目「${name}」已经在清单里了`);
+          return;
+        }
+        if (list.length >= QUICK_SETUP_MAX_SUBJECTS) {
+          setError(`科目最多 ${QUICK_SETUP_MAX_SUBJECTS} 门`);
+          return;
+        }
+        const weekly = quickSetupWeeklyHours(draft.dailyMinutes, draft.restDay);
+        const hours = Math.max(1, Math.round((weekly / (list.length + 1)) * 2) / 2);
+        patchDraft({
+          subjects: list.concat([{ name, hours }]),
+          primarySubject: draft.primarySubject || name,
+        });
+        setCustomSubject("");
+      };
+
+      const stepHours = (name, delta) => {
+        const list = (Array.isArray(draft.subjects) ? draft.subjects : []).map((item) => {
+          if (item.name !== name) return item;
+          const next = Math.max(0, Math.min(40, Math.round((Number(item.hours) || 0) * 2 + delta) / 2));
+          return { ...item, hours: next };
+        });
+        patchDraft({ subjects: list });
+      };
+
+      const renderGoalStep = () => h("div", { className: "cwb-qs-panel" },
+        h("p", { className: "cwb-qs-lede" }, "先告诉我你在为什么而学。目标决定阶段怎么取名、考试倒数怎么算。"),
+        h("div", { className: "cwb-qs-goals" },
+          QUICK_SETUP_GOALS.map((goal) => h("button", {
+            key: goal.id,
+            type: "button",
+            className: `cwb-qs-goal${draft.goal === goal.id ? " is-on" : ""}`,
+            "aria-pressed": draft.goal === goal.id,
+            onClick: () => patchDraft({ goal: goal.id, goalName: draft.goalName }),
+          },
+          h("span", { className: "cwb-qs-goal-icon" }, goal.icon),
+          h("span", null,
+            h("b", null, goal.label),
+            h("small", null, goal.desc)))),
+        ),
+        h("div", { className: "cwb-qs-field" },
+          h("label", { htmlFor: "cwb-qs-name" }, "计划名称"),
+          h("input", {
+            id: "cwb-qs-name",
+            className: "cwb-qs-input",
+            value: draft.goalName,
+            maxLength: 24,
+            placeholder: `${quickSetupGoalLabel(draft.goal)}计划 · 2027`,
+            onChange: (event) => patchDraft({ goalName: event.target.value }),
+          }),
+          h("small", null, "留空会自动命名为「", quickSetupGoalLabel(draft.goal), "计划」。"),
+        ),
+      );
+
+      const renderSubjectStep = () => {
+        const list = Array.isArray(draft.subjects) ? draft.subjects : [];
+        const primary = draft.primarySubject || (list[0] && list[0].name) || "";
+        return h("div", { className: "cwb-qs-panel" },
+          h("p", { className: "cwb-qs-lede" }, "常用科目点一下就加入；没有的可以自己写。周时长后面按每天投入自动填，也可以手动改。"),
+          h("div", { className: "cwb-qs-chips" },
+            QUICK_SETUP_SUBJECT_PRESETS.map((name) => h("button", {
+              key: name,
+              type: "button",
+              className: `cwb-qs-chip${list.some((item) => item.name === name) ? " is-on" : ""}`,
+              "aria-pressed": list.some((item) => item.name === name),
+              onClick: () => togglePreset(name),
+            }, name)),
+          ),
+          h("div", { className: "cwb-qs-add" },
+            h("input", {
+              className: "cwb-qs-input",
+              value: customSubject,
+              maxLength: 20,
+              placeholder: "没有的话，自己加一门，例如「电机与拖动」",
+              onChange: (event) => setCustomSubject(event.target.value),
+              onKeyDown: (event) => {
+                if (event.key === "Enter") {
+                  event.preventDefault();
+                  addCustomSubject();
+                }
+              },
+            }),
+            qsButton({ onClick: addCustomSubject }, "添加"),
+          ),
+          list.length
+            ? h("div", { className: "cwb-qs-picked" },
+              list.map((item) => h("div", { key: item.name, className: "cwb-qs-picked-row" },
+                h("div", { className: "cwb-qs-picked-name" },
+                  h("button", {
+                    type: "button",
+                    className: `cwb-qs-star${primary === item.name ? " is-on" : ""}`,
+                    title: primary === item.name ? "当前主科目：知识地图与错题本主线" : "设为主科目",
+                    "aria-label": `把 ${item.name} 设为主科目`,
+                    "aria-pressed": primary === item.name,
+                    onClick: () => patchDraft({ primarySubject: item.name }),
+                  }, primary === item.name ? "★" : "☆"),
+                  h("span", null, item.name),
+                  primary === item.name ? h("em", { className: "cwb-qs-primary-tag" }, "主科") : null),
+                h("div", { className: "cwb-qs-stepper" },
+                  h("button", { type: "button", onClick: () => stepHours(item.name, -0.5), "aria-label": `减少 ${item.name} 的每周时长` }, "−"),
+                  h("b", null, String(item.hours), h("em", null, "h/周")),
+                  h("button", { type: "button", onClick: () => stepHours(item.name, 0.5), "aria-label": `增加 ${item.name} 的每周时长` }, "+")),
+                h("button", {
+                  type: "button",
+                  className: "cwb-qs-mini-btn",
+                  onClick: () => patchDraft({
+                    subjects: list.filter((row) => row.name !== item.name),
+                    primarySubject: draft.primarySubject === item.name ? "" : draft.primarySubject,
+                  }),
+                  "aria-label": `移除 ${item.name}`,
+                }, "移除")),
+              ),
+            )
+            : h("div", { className: "cwb-qs-note" }, "还没选科目。至少要 1 门，最多 ", QUICK_SETUP_MAX_SUBJECTS, " 门。"),
+          h("div", { className: "cwb-qs-note" },
+            "每周合计 ", h("b", null, `${summary.weeklyHours} 小时`),
+            "（每天 ", quickSetupHoursLabel(draft.dailyMinutes), " × 每周 ", summary.studyDays, " 天）；单科时长可以手动微调。"),
+        );
+      };
+
+      const renderTimeStep = () => h("div", { className: "cwb-qs-panel" },
+        h("p", { className: "cwb-qs-lede" }, "考试日和每日投入决定倒计时与每周容量。不确定考试日也可以先不填，按 4 周一阶段推进。"),
+        h("div", { className: "cwb-qs-row" },
+          h("div", { className: "cwb-qs-field" },
+            h("div", { className: "cwb-qs-field-head" },
+              h("label", { htmlFor: "cwb-qs-exam" }, "考试日期"),
+              h("button", {
+                type: "button",
+                className: "cwb-qs-link",
+                "aria-pressed": draft.noExam,
+                onClick: () => patchDraft({ noExam: !draft.noExam }),
+              }, draft.noExam ? "改填日期" : "还没定日期？"),
+            ),
+            h("input", {
+              id: "cwb-qs-exam",
+              className: "cwb-qs-input",
+              type: "date",
+              value: draft.noExam ? "" : draft.examDate,
+              disabled: draft.noExam,
+              onChange: (event) => patchDraft({ examDate: event.target.value }),
+            }),
+            h("small", null, summary.exam ? `距考试 ${summary.daysLeft} 天` : "未设置考试日，按每段 4 周排布"),
+          ),
+          h("div", { className: "cwb-qs-field" },
+            h("span", { className: "cwb-qs-field-label" }, "休息节奏"),
+            h("div", { className: "cwb-qs-seg", role: "group", "aria-label": "每周休息节奏" },
+              QUICK_SETUP_REST_DAYS.map((item) => h("button", {
+                key: item.id,
+                type: "button",
+                className: draft.restDay === item.id ? "is-on" : "",
+                "aria-pressed": draft.restDay === item.id,
+                title: item.hint,
+                onClick: () => patchDraft({ restDay: item.id }),
+              }, item.label)),
+            ),
+            h("small", null, `每周学习 ${summary.studyDays} 天`),
+          ),
+        ),
+
+        h("div", { className: "cwb-qs-field" },
+          h("span", { className: "cwb-qs-field-label" }, "每天能投入多久"),
+          h("div", { className: "cwb-qs-chips" },
+            QUICK_SETUP_DAILY_PRESETS.map((minutes) => h("button", {
+              key: minutes,
+              type: "button",
+              className: `cwb-qs-chip${Number(draft.dailyMinutes) === minutes ? " is-on" : ""}`,
+              "aria-pressed": Number(draft.dailyMinutes) === minutes,
+              onClick: () => patchDraft({ dailyMinutes: minutes }),
+            }, minutes < 60 ? `${minutes} 分钟` : `${minutes / 60} 小时`)),
+          ),
+          h("div", { className: "cwb-qs-range-row" },
+            h("input", {
+              className: "cwb-qs-range",
+              type: "range",
+              min: 15,
+              max: 720,
+              step: 5,
+              value: draft.dailyMinutes,
+              "aria-label": "每天投入分钟数",
+              onChange: (event) => patchDraft({ dailyMinutes: Number(event.target.value) }),
+            }),
+            h("span", { className: "cwb-qs-range-val" },
+              quickSetupHoursLabel(draft.dailyMinutes), " / 天"),
+          ),
+        ),
+        h("div", { className: "cwb-qs-note" },
+          "按这个节奏，每周可用 ", h("b", null, `${summary.weeklyHours} 小时`),
+          "；自动规划会把它们分配到各科目与阶段里。"),
+      );
+
+      const renderPhaseStep = () => h("div", { className: "cwb-qs-panel" },
+        h("p", { className: "cwb-qs-lede" }, "阶段由考试日倒推。最后一段会收在考试当天，每段起点会自动生成一条待办。"),
+        h("div", { className: "cwb-qs-field" },
+          h("span", { className: "cwb-qs-field-label" }, "分几个阶段"),
+          h("div", { className: "cwb-qs-seg", role: "group", "aria-label": "阶段数量" },
+            QUICK_SETUP_SEGMENTS.map((count) => h("button", {
+              key: count,
+              type: "button",
+              className: Number(draft.segments) === count ? "is-on" : "",
+              "aria-pressed": Number(draft.segments) === count,
+              onClick: () => patchDraft({ segments: count }),
+            }, `${count} 段`)),
+          ),
+          h("small", null, `合计 ${summary.phaseWeeks} 周`, summary.exam ? ` · 收在 ${summary.exam}` : " · 每段约 4 周"),
+        ),
+        h("div", { className: "cwb-qs-phases" },
+          summary.phases.map((phase, i) => h("div", { key: phase.id, className: "cwb-qs-phase" },
+            h("i", null, String(i + 1)),
+            h("div", null,
+              h("b", null, phase.name),
+              h("small", null, `${phase.start} → ${phase.end}`)),
+            h("em", null, `${phase.weeks} 周`))),
+        ),
+      );
+
+      const renderModuleStep = () => h("div", { className: "cwb-qs-panel" },
+        h("p", { className: "cwb-qs-lede" }, "选中的模块会一起配好；没选的模块保持原样，不会被改动。"),
+        h("div", { className: "cwb-qs-modules" },
+          QUICK_SETUP_MODULES.map((mod) => {
+            const on = (draft.modules || []).includes(mod.id);
+            return h("button", {
+              key: mod.id,
+              type: "button",
+              className: `cwb-qs-module${on ? " is-on" : ""}`,
+              "aria-pressed": on,
+              onClick: () => patchDraft({
+                modules: on
+                  ? (draft.modules || []).filter((id) => id !== mod.id)
+                  : (draft.modules || []).concat([mod.id]),
+              }),
+            },
+            h("span", null,
+              h("b", null, mod.icon, " ", mod.label),
+              h("small", null, mod.desc)),
+            h("span", { className: "cwb-qs-switch", "aria-hidden": "true" }, h("i")));
+          }),
+        ),
+        h("div", { className: "cwb-qs-row" },
+          h("div", { className: "cwb-qs-field" },
+            h("span", { className: "cwb-qs-field-label" }, "学习模式"),
+            h("div", { className: "cwb-qs-seg", role: "group", "aria-label": "学习模式" },
+              h("button", {
+                type: "button",
+                className: draft.mode !== "free" ? "is-on" : "",
+                "aria-pressed": draft.mode !== "free",
+                onClick: () => patchDraft({ mode: "plan" }),
+              }, "按计划"),
+              h("button", {
+                type: "button",
+                className: draft.mode === "free" ? "is-on" : "",
+                "aria-pressed": draft.mode === "free",
+                onClick: () => patchDraft({ mode: "free" }),
+              }, "自由学习")),
+          ),
+          h("div", { className: "cwb-qs-field" },
+            h("span", { className: "cwb-qs-field-label" }, "沉浸专注默认时长"),
+            h("div", { className: "cwb-qs-seg", role: "group", "aria-label": "默认专注时长" },
+              QUICK_SETUP_FOCUS_OPTIONS.map((minutes) => h("button", {
+                key: minutes,
+                type: "button",
+                className: Number(draft.focusMinutes) === minutes ? "is-on" : "",
+                "aria-pressed": Number(draft.focusMinutes) === minutes,
+                onClick: () => patchDraft({ focusMinutes: minutes }),
+              }, `${minutes}′`)),
+            ),
+          ),
+        ),
+        h("div", { className: "cwb-qs-chips" },
+          h("button", {
+            type: "button",
+            className: `cwb-qs-chip${draft.autoPlan ? " is-on" : ""}`,
+            "aria-pressed": draft.autoPlan,
+            onClick: () => patchDraft({ autoPlan: !draft.autoPlan }),
+          }, draft.autoPlan ? "✓ 自动生成每日计划" : "开启自动生成每日计划"),
+        ),
+      );
+
+      const moduleFileRows = [
+        { id: "resources", file: "科目配置.json", text: `${summary.subjectCount} 门科目 · 每周 ${summary.weeklyHours}h` },
+        { id: "dashboard", file: "规划配置.json", text: `启用计划 ${quickSetupGoalLabel(draft.goal)} · 周容量 ${summary.weeklyHours}h` },
+        { id: "daily", file: "学习模式.json", text: draft.mode === "free" ? "自由学习" : "按计划推进" },
+        { id: "schedule", file: "课表日历.json", text: `${summary.taskCount} 条待办与考试事件` },
+        { id: "sticky", file: "工作台便签.json", text: "3 张起步便签" },
+        { id: "immersive", file: "沉浸学习偏好", text: `默认 ${draft.focusMinutes} 分钟` },
+      ].filter((row) => (draft.modules || []).includes(row.id));
+
+      const renderReviewStep = () => h("div", { className: "cwb-qs-panel" },
+        h("p", { className: "cwb-qs-lede" }, "核对一下，点「一键写入」就会把下面这些内容写进工作台。原有错题、导图、复习记录都不动。"),
+        h("div", { className: "cwb-qs-sum" },
+          h("div", { className: "cwb-qs-sum-tile" },
+            h("small", null, "目标"), h("b", null, draft.goalName || `${quickSetupGoalLabel(draft.goal)}计划`),
+            h("em", null, quickSetupGoalLabel(draft.goal))),
+          h("div", { className: "cwb-qs-sum-tile" },
+            h("small", null, "考试日"), h("b", null, summary.exam || "未设置"),
+            h("em", null, summary.exam ? `还剩 ${summary.daysLeft} 天` : "按 4 周一段推进")),
+          h("div", { className: "cwb-qs-sum-tile" },
+            h("small", null, "每周容量"), h("b", null, `${summary.weeklyHours} 小时`),
+            h("em", null, `${summary.studyDays} 天 × ${quickSetupHoursLabel(draft.dailyMinutes)}`)),
+          h("div", { className: "cwb-qs-sum-tile" },
+            h("small", null, "科目"), h("b", null, `${summary.subjectCount} 门`),
+            h("em", null, (draft.subjects || []).slice(0, 3).map((s) => s.name).join(" · ") || "—")),
+          h("div", { className: "cwb-qs-sum-tile" },
+            h("small", null, "阶段"), h("b", null, `${summary.phases.length} 段`),
+            h("em", null, `${summary.phaseWeeks} 周`)),
+          h("div", { className: "cwb-qs-sum-tile" },
+            h("small", null, "生成待办"), h("b", null, `${summary.taskCount} 条`),
+            h("em", null, "写进课表日历")),
+        ),
+        h("div", { className: "cwb-qs-files" },
+          moduleFileRows.map((row) => h("div", { key: row.id, className: "cwb-qs-file" },
+            h("i", null, "✓"),
+            h("div", null, h("b", null, row.file)),
+            h("span", null, row.text))),
+        ),
+        h("div", { className: "cwb-qs-note" },
+          "写入方式是", h("b", null, "覆盖同名条目"), "：一键配置生成的科目、启用计划、",
+          "「qs_」开头的待办与便签会被替换，你自己加的课程和事件、错题本、导图、复习记录都会保留。"),
+      );
+
+      const renderDone = () => {
+        const applied = result || {};
+        const brief = applied.summary || {};
+        return h("div", { className: "cwb-qs-done" },
+          h("div", { className: "cwb-qs-done-mark" }, "✓"),
+          h("h3", null, "工作台配好了"),
+          h("p", null, "科目、计划、课表待办与便签已经写进工作台。接下来直接从总览的今日任务开始就行。"),
+          h("div", { className: "cwb-qs-sum" },
+            h("div", { className: "cwb-qs-sum-tile" },
+              h("small", null, "每周容量"), h("b", null, `${brief.weeklyHours || summary.weeklyHours} 小时`)),
+            h("div", { className: "cwb-qs-sum-tile" },
+              h("small", null, "考试倒计时"), h("b", null, summary.exam ? `${summary.daysLeft} 天` : "未设置")),
+            h("div", { className: "cwb-qs-sum-tile" },
+              h("small", null, "写入文件"), h("b", null, `${(applied.written || []).length || moduleFileRows.length} 个`)),
+          ),
+        );
+      };
+
+      const stepContent = () => {
+        if (result) return renderDone();
+        if (step.id === "goal") return renderGoalStep();
+        if (step.id === "subjects") return renderSubjectStep();
+        if (step.id === "time") return renderTimeStep();
+        if (step.id === "phases") return renderPhaseStep();
+        if (step.id === "modules") return renderModuleStep();
+        return renderReviewStep();
+      };
+
+      const footer = () => {
+        if (result) {
+          return h("div", { className: "cwb-qs-foot" },
+            h("div", { className: "cwb-qs-foot-side" },
+              h("span", { className: "cwb-qs-tip" }, "想改的话，随时可以再跑一次一键配置")),
+            h("div", null,
+              qsButton({ primary: true, onClick: () => { onClose(); } }, "去工作台")));
+        }
+        const last = index === QUICK_SETUP_STEPS.length - 1;
+        return h("div", { className: "cwb-qs-foot" },
+          h("div", { className: "cwb-qs-foot-side" },
+            index > 0 ? qsButton({ onClick: goPrev }, "上一步") : null,
+            h("span", { className: "cwb-qs-tip" }, step.tip)),
+          h("div", null,
+            last
+              ? qsButton({ primary: true, disabled: busy, onClick: applyNow }, busy ? "正在写入…" : "一键写入并生效")
+              : qsButton({ primary: true, onClick: goNext }, "下一步")));
+      };
+
+      return h("div", {
+        className: "cwb-qs-layer",
+        onClick: (event) => {
+          if (event.target === event.currentTarget) onClose();
+        },
+      },
+      h("section", {
+        className: "cwb-qs",
+        "data-style": prefs.style || "claude",
+        role: "dialog",
+        "aria-modal": "true",
+        "aria-labelledby": "cwb-qs-title",
+        tabIndex: -1,
+        ref: rootRef,
+      },
+      h("header", { className: "cwb-qs-head" },
+        h("div", { className: "cwb-qs-head-main" },
+          h("div", { className: "cwb-qs-kicker" }, "Quick Setup"),
+          h("h2", { className: "cwb-qs-title", id: "cwb-qs-title" }, result ? "配置完成" : `${QUICK_SETUP_STEPS.length} 步把工作台配好`),
+          h("p", { className: "cwb-qs-sub" },
+            result
+              ? `已写入 ${(result.written || []).length || moduleFileRows.length} 个文件 · 之后想调整，随时可以再跑一次`
+              : snapshotError || (snapshot && snapshot.configured
+                ? `当前已配置：${quickSetupGoalLabel(snapshot.current.goal)} · ${snapshot.current.subjects.length} 门科目，重跑会覆盖这次生成的部分`
+                : "回答几个问题，科目、每日目标、阶段、课表与便签一次写好")),
+        ),
+        h("button", { type: "button", className: "cwb-qs-close", "aria-label": "关闭一键配置", onClick: onClose }, "×"),
+      ),
+      result ? null : h("div", { className: "cwb-qs-progress", "aria-label": "配置步骤" },
+        QUICK_SETUP_STEPS.map((item, i) => h("button", {
+          key: item.id,
+          type: "button",
+          className: `cwb-qs-step${i === index ? " is-on" : ""}${i < index ? " is-done" : ""}`,
+          "aria-current": i === index ? "step" : undefined,
+          title: item.label,
+          onClick: () => {
+            if (i <= index) {
+              setError("");
+              setIndex(i);
+              return;
+            }
+            for (let k = index; k < i; k += 1) {
+              const message = quickSetupValidateStep(QUICK_SETUP_STEPS[k].id, draft);
+              if (message) {
+                setError(message);
+                setIndex(k);
+                return;
+              }
+            }
+            setError("");
+            setIndex(i);
+          },
+        },
+        h("i", null, i < index ? "✓" : String(i + 1)),
+        h("span", null, item.label))),
+      ),
+      h("div", { className: "cwb-qs-body" }, stepContent()),
+      error ? h("p", { className: "cwb-qs-error", role: "alert" }, error) : null,
+      footer()));
+    }
+
+    function WbQuickSetupEntry(props) {
+      const opts = props || {};
+      const prefs = opts.prefs || {};
+      const goalLabel = prefs.setupGoal ? quickSetupGoalLabel(prefs.setupGoal) : "";
+      const meta = prefs.setupAt
+        ? `${goalLabel} · ${prefs.setupSubjects || 0} 门科目${prefs.setupExam ? ` · 考试 ${prefs.setupExam}` : ""}`
+        : "6 步填好科目、计划、课表与便签";
+      return h("button", {
+        type: "button",
+        className: "cwb-qs-entry",
+        onClick: opts.onClick,
+        title: prefs.setupAt ? "重新配置工作台" : "一键配置工作台",
+      },
+      h("span", { className: "cwb-qs-entry-icon" }, "⚡"),
+      h("span", null, "一键配置", h("small", null, meta)));
+    }
 
     function WorkbenchSettingsDialog(props) {
       const prefs = props.prefs;
@@ -14771,7 +16036,29 @@ window.__ModuleLoader__.load({
         ),
         h("div", { className: "cwb-wb-settings-note", key: "widgets-note" }, "所有开关只保存在本机浏览器，不写入学习台账；随时可在左下角「恢复默认」还原。"),
       ];
-      const panels = { style: [styleSection, detailSection], layout: layoutPanel, light: lightPanel, reading: readingPanel, widgets: widgetsPanel };
+      const setupPanel = [
+        h("section", { className: "cwb-wb-settings-group", key: "setup" },
+          h("div", { className: "cwb-wb-settings-title" }, h("b", null, "一键配置"), h("span", null, "6 步问答，把科目、计划、课表与便签一次配好")),
+          h("div", { className: "cwb-wb-setup-summary" },
+            h("div", { className: "cwb-wb-setup-line" },
+              h("span", null, "上次配置"), h("b", null, prefs.setupAt ? prefs.setupAt.slice(0, 16).replace("T", " ") : "还没配置过")),
+            h("div", { className: "cwb-wb-setup-line" },
+              h("span", null, "目标与科目"), h("b", null, prefs.setupGoal ? `${quickSetupGoalLabel(prefs.setupGoal)} · ${prefs.setupSubjects || 0} 门` : "—")),
+            h("div", { className: "cwb-wb-setup-line" },
+              h("span", null, "考试日"), h("b", null, prefs.setupExam || "未设置")),
+          ),
+          h("button", {
+            type: "button",
+            className: "cwb-qs-btn is-primary",
+            onClick: () => {
+              onClose();
+              try { window.dispatchEvent(new window.CustomEvent(QUICK_SETUP_OPEN_EVENT)); } catch { /* 忽略事件派发失败 */ }
+            },
+          }, "打开一键配置向导"),
+        ),
+        h("div", { className: "cwb-wb-settings-note", key: "setup-note" }, "向导只覆盖它自己生成的科目、启用计划、qs_ 待办与便签；错题本、导图、复习记录与你自己加的课程事件都会保留。"),
+      ];
+      const panels = { style: [styleSection, detailSection], layout: layoutPanel, light: lightPanel, reading: readingPanel, widgets: widgetsPanel, setup: setupPanel };
       const activeTab = WB_SETTINGS_TABS.find((item) => item.id === tab) || WB_SETTINGS_TABS[0];
       return h("div", { className: "cwb-wb-settings-layer", role: "presentation" },
         h("div", { className: "cwb-wb-settings-backdrop", onClick: onClose }),
@@ -26586,6 +27873,7 @@ window.__ModuleLoader__.load({
       const [scheduleVisited, setScheduleVisited] = react.useState(initialRef.current === "schedule");
       const [solo, setSolo] = react.useState(false);
       const [settingsOpen, setSettingsOpen] = react.useState(false);
+      const [setupOpen, setSetupOpen] = react.useState(false);
       const [todayState, setTodayState] = react.useState({ status: "loading", data: null, error: null, updatedAt: 0 });
       const [todayRefreshing, setTodayRefreshing] = react.useState(false);
       const [branchIntents, setBranchIntents] = react.useState({});
@@ -26594,6 +27882,11 @@ window.__ModuleLoader__.load({
         const openSettings = () => setSettingsOpen(true);
         window.addEventListener(WB_SETTINGS_OPEN_EVENT, openSettings);
         return () => window.removeEventListener(WB_SETTINGS_OPEN_EVENT, openSettings);
+      }, []);
+      react.useEffect(() => {
+        const openSetup = () => setSetupOpen(true);
+        window.addEventListener(QUICK_SETUP_OPEN_EVENT, openSetup);
+        return () => window.removeEventListener(QUICK_SETUP_OPEN_EVENT, openSetup);
       }, []);
 
       const loadToday = react.useCallback(async (force) => {
@@ -26759,6 +28052,7 @@ window.__ModuleLoader__.load({
 
               h("h1", { className: "cwb-wb-home-title" }, "学习工作台"),
               h("p", { className: "cwb-wb-home-sub" }, "学习看板、每日学习、学习资源、网课与 Vibe 学习收进同一个入口。按需打开任意分支，专注学完再回来；也可以把当前分支独立成窗口。"),
+              h(WbQuickSetupEntry, { prefs: typePrefs, onClick: () => setSetupOpen(true) }),
             ),
             typePrefs.quickBar === false ? null : h("div", { className: "cwb-wb-home-side" },
               lastBranchInfo
@@ -26975,6 +28269,12 @@ window.__ModuleLoader__.load({
         ),
         typePrefs.chatFloat !== false ? h(WorkbenchChatDock, { chat }) : null,
         settingsOpen ? h(WorkbenchSettingsDialog, { prefs: typePrefs, updatePrefs: updateTypePrefs, onClose: closeSettings }) : null,
+        setupOpen ? h(WbQuickSetupDialog, {
+          prefs: typePrefs,
+          updatePrefs: updateTypePrefs,
+          onClose: () => setSetupOpen(false),
+          onApplied: () => { void loadToday(true); },
+        }) : null,
       );
     }
 
