@@ -163,6 +163,15 @@ const STICKY_NOTES_ROUTE = '/api/control-workbench/sticky-notes'
 const STICKY_COLORS = new Set(['amber', 'clay', 'sage', 'blue', 'rose'])
 const STICKY_TEXT_MAX = 500
 const STICKY_MAX_NOTES = 100
+const SCHEDULE_CALENDAR_FILE = path.join(TOOLS_DIR, '课表日历.json')
+const SCHEDULE_CALENDAR_ROUTE = '/api/control-workbench/schedule-calendar'
+const SCHEDULE_COURSE_MAX = 200
+const SCHEDULE_EVENT_MAX = 500
+const SCHEDULE_WEEK_MAX = 30
+const SCHEDULE_EVENT_TYPES = new Set(['exam', 'todo', 'note', 'event'])
+const SCHEDULE_PARITIES = new Set(['all', 'odd', 'even'])
+const SCHEDULE_DATE_RE = /^\d{4}-\d{2}-\d{2}$/
+const SCHEDULE_TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/
 const VIDEO_EXTENSIONS = new Set(['.mp4', '.webm', '.ogg', '.ogv', '.m4v', '.mov'])
 const VIDEO_SUBTITLE_EXTENSIONS = new Set(['.vtt', '.srt'])
 const VIDEO_MAX_UPLOAD = 300 * 1024 * 1024
@@ -1326,6 +1335,351 @@ async function handleStickyNotesRequest(request) {
   }
 
   return jsonResponse({ ok: false, error: `不支持的便签操作：${action || '(空)'}` }, 400)
+}
+
+function defaultScheduleSemester() {
+  return { name: '2026–2027 学年第一学期', start: '2026-09-14', end: '2027-01-31' }
+}
+
+function validScheduleDate(value) {
+  const text = String(value || '').trim()
+  if (!SCHEDULE_DATE_RE.test(text)) return ''
+  const [y, m, d] = text.split('-').map(Number)
+  const dt = new Date(y, m - 1, d)
+  if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return ''
+  return text
+}
+
+function normalizeScheduleSemester(raw) {
+  const src = raw && typeof raw === 'object' ? raw : {}
+  const fallback = defaultScheduleSemester()
+  let name = String(src.name || fallback.name).trim().slice(0, 40)
+  if (!name) name = fallback.name
+  let start = validScheduleDate(src.start) || fallback.start
+  let end = validScheduleDate(src.end) || fallback.end
+  if (end < start) end = start
+  return { name, start, end }
+}
+
+function normalizeScheduleCourse(raw) {
+  if (!raw || typeof raw !== 'object') return null
+  const id = String(raw.id || '').trim()
+  const name = String(raw.name || '').trim().slice(0, 60)
+  if (!id || !name) return null
+  const weekday = Math.min(7, Math.max(1, Math.round(Number(raw.weekday) || 1)))
+  const start = Math.min(12, Math.max(1, Math.round(Number(raw.start_period) || 1)))
+  const end = Math.min(12, Math.max(start, Math.round(Number(raw.end_period) || start)))
+  const weekStart = Math.min(SCHEDULE_WEEK_MAX, Math.max(1, Math.round(Number(raw.week_start) || 1)))
+  const weekEnd = Math.min(SCHEDULE_WEEK_MAX, Math.max(weekStart, Math.round(Number(raw.week_end) || weekStart)))
+  const parity = SCHEDULE_PARITIES.has(String(raw.week_parity || '')) ? String(raw.week_parity) : 'all'
+  return {
+    id,
+    name,
+    weekday,
+    start_period: start,
+    end_period: end,
+    location: String(raw.location || '').trim().slice(0, 60),
+    teacher: String(raw.teacher || '').trim().slice(0, 30),
+    week_start: weekStart,
+    week_end: weekEnd,
+    week_parity: parity,
+    note: String(raw.note || '').trim().slice(0, 200),
+    demo: raw.demo === true,
+  }
+}
+
+function normalizeScheduleEvent(raw) {
+  if (!raw || typeof raw !== 'object') return null
+  const id = String(raw.id || '').trim()
+  const title = String(raw.title || '').trim().slice(0, 60)
+  const date = validScheduleDate(raw.date)
+  if (!id || !title || !date) return null
+  const rawTime = String(raw.time || '').trim()
+  const time = SCHEDULE_TIME_RE.test(rawTime) ? rawTime : ''
+  const type = SCHEDULE_EVENT_TYPES.has(String(raw.type || '')) ? String(raw.type) : 'todo'
+  const now = new Date().toISOString()
+  const created = typeof raw.created_at === 'string' && raw.created_at ? raw.created_at : now
+  return {
+    id,
+    title,
+    date,
+    time,
+    type,
+    note: String(raw.note || '').trim().slice(0, 500),
+    done: raw.done === true,
+    demo: raw.demo === true,
+    created_at: created,
+    updated_at: typeof raw.updated_at === 'string' && raw.updated_at ? raw.updated_at : created,
+  }
+}
+
+function sortScheduleCourses(courses) {
+  return courses.slice().sort((a, b) => (a.weekday - b.weekday)
+    || (a.start_period - b.start_period)
+    || (a.end_period - b.end_period)
+    || String(a.name).localeCompare(String(b.name), 'zh'))
+}
+
+function sortScheduleEvents(events) {
+  return events.slice().sort((a, b) => String(a.date).localeCompare(String(b.date))
+    || String(a.time || '').localeCompare(String(b.time || ''))
+    || String(a.title).localeCompare(String(b.title), 'zh'))
+}
+
+function normalizeScheduleCalendar(raw) {
+  const src = raw && typeof raw === 'object' ? raw : {}
+  const courses = Array.isArray(src.courses) ? src.courses.map(normalizeScheduleCourse).filter(Boolean) : []
+  const events = Array.isArray(src.events) ? src.events.map(normalizeScheduleEvent).filter(Boolean) : []
+  return {
+    semester: normalizeScheduleSemester(src.semester),
+    courses: sortScheduleCourses(courses),
+    events: sortScheduleEvents(events),
+  }
+}
+
+function defaultScheduleCalendar() {
+  const semester = defaultScheduleSemester()
+  const courses = [
+    { id: 'demo_c1', name: '专业导论', weekday: 1, start_period: 1, end_period: 2, location: '教二楼 302', teacher: '张老师', week_start: 1, week_end: 16, week_parity: 'all', note: '第一章 课程导论 · 提前 10 分钟到教室', demo: true },
+    { id: 'demo_c2', name: '高等数学', weekday: 2, start_period: 3, end_period: 4, location: '阶梯教室 101', teacher: '李老师', week_start: 1, week_end: 16, week_parity: 'all', note: '带好习题册与计算器', demo: true },
+    { id: 'demo_c3', name: '大学英语', weekday: 3, start_period: 3, end_period: 4, location: '南教 201', teacher: '王老师', week_start: 1, week_end: 16, week_parity: 'all', note: '', demo: true },
+    { id: 'demo_c4', name: '大学物理', weekday: 4, start_period: 5, end_period: 6, location: '实验楼 B204', teacher: '陈老师', week_start: 1, week_end: 16, week_parity: 'all', note: '实验课 · 预习实验指导书', demo: true },
+    { id: 'demo_c5', name: '线性代数', weekday: 5, start_period: 3, end_period: 4, location: '教三楼 105', teacher: '周老师', week_start: 1, week_end: 16, week_parity: 'all', note: '第三章 线性方程组', demo: true },
+    { id: 'demo_c6', name: '程序设计基础', weekday: 5, start_period: 7, end_period: 8, location: '计算机楼 205', teacher: '赵老师', week_start: 1, week_end: 16, week_parity: 'all', note: '上机课 · 带好笔记本', demo: true },
+  ]
+  const events = [
+    { id: 'demo_e1', title: '周五复盘：整理线性代数第 3 章公式', date: '2026-12-18', time: '19:30', type: 'note', note: '把矩阵初等变换整理成一张思维导图，顺手过一遍本周错题。', done: false, demo: true },
+    { id: 'demo_e2', title: '交大学物理实验报告', date: '2026-12-21', time: '20:00', type: 'todo', note: '整理实验数据与误差分析两部分，附实验记录。', done: false, demo: true },
+    { id: 'demo_e3', title: '高等数学阶段自测', date: '2026-12-24', time: '09:00', type: 'exam', note: '第三章至第五章，限时 2 小时，做完先对答案标记薄弱点。', done: false, demo: true },
+    { id: 'demo_e4', title: '期末考试周开始', date: '2027-01-11', time: '09:00', type: 'exam', note: '各科具体安排以教务处通知为准。', done: false, demo: true },
+    { id: 'demo_e5', title: '寒假开始', date: '2027-02-01', time: '', type: 'event', note: '2027-02-01 至 2027-02-28。', done: false, demo: true },
+    { id: 'demo_e6', title: '第二学期开课', date: '2027-03-01', time: '08:00', type: 'event', note: '2 月 27–28 日报到，3 月 1 日正式上课。', done: false, demo: true },
+    { id: 'demo_e7', title: '研究生考试初试', date: '2028-12-23', time: '08:30', type: 'exam', note: '以官方公告为准，按阶段稳步推进。', done: false, demo: true },
+  ]
+  return { semester, ...normalizeScheduleCalendar({ courses, events }) }
+}
+
+function readScheduleCalendarFile() {
+  let raw
+  try {
+    raw = fs.readFileSync(SCHEDULE_CALENDAR_FILE, 'utf8')
+  } catch (error) {
+    if (error && error.code === 'ENOENT') {
+      return { ok: true, exists: false, format: 'control-workbench-schedule-calendar', version: 1, updated_at: null, ...defaultScheduleCalendar() }
+    }
+    return { ok: false, error: `读取课表日历失败：${error && error.message ? error.message : error}` }
+  }
+  let parsed
+  try {
+    parsed = JSON.parse(raw)
+  } catch (error) {
+    return { ok: false, error: `课表日历文件不是合法 JSON：${error && error.message ? error.message : error}` }
+  }
+  if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.courses) || !Array.isArray(parsed.events)) {
+    return { ok: false, error: '课表日历文件结构异常：缺少 courses / events 数组' }
+  }
+  return {
+    ok: true,
+    exists: true,
+    format: 'control-workbench-schedule-calendar',
+    version: 1,
+    updated_at: typeof parsed.updated_at === 'string' ? parsed.updated_at : null,
+    ...normalizeScheduleCalendar(parsed),
+  }
+}
+
+function saveScheduleCalendar(payload) {
+  const norm = normalizeScheduleCalendar(payload)
+  const next = {
+    format: 'control-workbench-schedule-calendar',
+    version: 1,
+    updated_at: new Date().toISOString(),
+    semester: norm.semester,
+    courses: norm.courses,
+    events: norm.events,
+  }
+  writeJsonAtomic(SCHEDULE_CALENDAR_FILE, next)
+  return { ok: true, exists: true, ...next }
+}
+
+function parseScheduleCourseInput(body, base) {
+  const src = base ? { ...base, ...body } : body
+  const name = String(src.name || '').trim()
+  if (!name) return { error: '课程名称不能为空' }
+  if (name.length > 60) return { error: '课程名称不能超过 60 个字符' }
+  const weekday = Number(src.weekday)
+  if (!Number.isInteger(weekday) || weekday < 1 || weekday > 7) return { error: '星期必须是 1–7' }
+  const start = Number(src.start_period)
+  const end = Number(src.end_period === undefined ? start : src.end_period)
+  if (!Number.isInteger(start) || !Number.isInteger(end) || start < 1 || end > 12 || start > end) {
+    return { error: '节次必须是 1–12，且开始节次不能晚于结束节次' }
+  }
+  const weekStart = Number(src.week_start === undefined ? 1 : src.week_start)
+  const weekEnd = Number(src.week_end === undefined ? weekStart : src.week_end)
+  if (!Number.isInteger(weekStart) || !Number.isInteger(weekEnd) || weekStart < 1 || weekEnd > SCHEDULE_WEEK_MAX || weekStart > weekEnd) {
+    return { error: `周次必须在 1–${SCHEDULE_WEEK_MAX} 之间，且起始周不能晚于结束周` }
+  }
+  const parity = String(src.week_parity || 'all')
+  if (!SCHEDULE_PARITIES.has(parity)) return { error: '单双周参数不正确' }
+  const location = String(src.location || '').trim().slice(0, 60)
+  const teacher = String(src.teacher || '').trim().slice(0, 30)
+  const note = String(src.note || '').trim().slice(0, 200)
+  return { value: { name, weekday, start_period: start, end_period: end, location, teacher, week_start: weekStart, week_end: weekEnd, week_parity: parity, note } }
+}
+
+function parseScheduleEventInput(body, base) {
+  const src = base ? { ...base, ...body } : body
+  const title = String(src.title || '').trim()
+  if (!title) return { error: '事项标题不能为空' }
+  if (title.length > 60) return { error: '事项标题不能超过 60 个字符' }
+  const date = validScheduleDate(src.date)
+  if (!date) return { error: '日期必须是合法的 YYYY-MM-DD' }
+  const type = String(src.type || 'todo')
+  if (!SCHEDULE_EVENT_TYPES.has(type)) return { error: '事项类型不正确' }
+  const rawTime = String(src.time || '').trim()
+  if (rawTime && !SCHEDULE_TIME_RE.test(rawTime)) return { error: '时间必须是 HH:MM' }
+  const note = String(src.note || '').trim().slice(0, 500)
+  return { value: { title, date, time: rawTime, type, note, done: src.done === true } }
+}
+
+async function handleScheduleCalendarRequest(request) {
+  const current = readScheduleCalendarFile()
+  if (!current.ok) return jsonResponse({ ok: false, error: current.error }, 500)
+  if (request.method === 'GET') {
+    return jsonResponse({
+      ok: true,
+      exists: current.exists,
+      format: 'control-workbench-schedule-calendar',
+      version: 1,
+      updated_at: current.updated_at,
+      semester: current.semester,
+      courses: current.courses,
+      events: current.events,
+    })
+  }
+
+  let body
+  try {
+    body = await request.json()
+  } catch {
+    return jsonResponse({ ok: false, error: '请求体不是 JSON' }, 400)
+  }
+  if (!body || typeof body !== 'object') return jsonResponse({ ok: false, error: '请求体格式不正确' }, 400)
+  const action = String(body.action || '').trim()
+  const now = new Date().toISOString()
+  const working = {
+    semester: { ...current.semester },
+    courses: current.courses.map((course) => ({ ...course })),
+    events: current.events.map((event) => ({ ...event })),
+  }
+  const saveWorking = () => {
+    try {
+      return jsonResponse(saveScheduleCalendar(working))
+    } catch (error) {
+      return jsonResponse({ ok: false, error: error?.message || String(error) }, 500)
+    }
+  }
+
+  if (action === 'update_semester') {
+    const raw = body.semester && typeof body.semester === 'object' ? body.semester : body
+    const name = String(raw.name === undefined ? working.semester.name : raw.name).trim().slice(0, 40)
+    if (!name) return jsonResponse({ ok: false, error: '学期名称不能为空' }, 400)
+    const start = String(raw.start === undefined ? working.semester.start : raw.start).trim()
+    const end = String(raw.end === undefined ? working.semester.end : raw.end).trim()
+    if (!validScheduleDate(start) || !validScheduleDate(end)) return jsonResponse({ ok: false, error: '开学日期和结束日期必须是合法的 YYYY-MM-DD' }, 400)
+    if (end < start) return jsonResponse({ ok: false, error: '学期结束日期不能早于开学日期' }, 400)
+    working.semester = { name, start, end }
+    return saveWorking()
+  }
+
+  if (action === 'create_course') {
+    if (working.courses.length >= SCHEDULE_COURSE_MAX) return jsonResponse({ ok: false, error: `最多保存 ${SCHEDULE_COURSE_MAX} 门课程` }, 400)
+    const parsed = parseScheduleCourseInput(body)
+    if (parsed.error) return jsonResponse({ ok: false, error: parsed.error }, 400)
+    let id = ''
+    do {
+      id = `c_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`
+    } while (working.courses.some((course) => course.id === id))
+    working.courses.push({ id, ...parsed.value, demo: false })
+    return saveWorking()
+  }
+
+  if (action === 'update_course') {
+    const id = String(body.id || '').trim()
+    const index = working.courses.findIndex((course) => course.id === id)
+    if (index < 0) return jsonResponse({ ok: false, error: '课程不存在' }, 404)
+    const parsed = parseScheduleCourseInput(body, working.courses[index])
+    if (parsed.error) return jsonResponse({ ok: false, error: parsed.error }, 400)
+    working.courses[index] = { ...parsed.value, id, demo: false }
+    return saveWorking()
+  }
+
+  if (action === 'delete_course') {
+    const id = String(body.id || '').trim()
+    const next = working.courses.filter((course) => course.id !== id)
+    if (next.length === working.courses.length) return jsonResponse({ ok: false, error: '课程不存在' }, 404)
+    working.courses = next
+    return saveWorking()
+  }
+
+  if (action === 'create_event') {
+    if (working.events.length >= SCHEDULE_EVENT_MAX) return jsonResponse({ ok: false, error: `最多保存 ${SCHEDULE_EVENT_MAX} 条日程事项` }, 400)
+    const parsed = parseScheduleEventInput(body)
+    if (parsed.error) return jsonResponse({ ok: false, error: parsed.error }, 400)
+    let id = ''
+    do {
+      id = `e_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`
+    } while (working.events.some((event) => event.id === id))
+    working.events.push({ id, ...parsed.value, demo: false, created_at: now, updated_at: now })
+    return saveWorking()
+  }
+
+  if (action === 'update_event') {
+    const id = String(body.id || '').trim()
+    const index = working.events.findIndex((event) => event.id === id)
+    if (index < 0) return jsonResponse({ ok: false, error: '日程事项不存在' }, 404)
+    const parsed = parseScheduleEventInput(body, working.events[index])
+    if (parsed.error) return jsonResponse({ ok: false, error: parsed.error }, 400)
+    const prev = working.events[index]
+    working.events[index] = {
+      ...parsed.value,
+      id,
+      demo: false,
+      created_at: prev.created_at || now,
+      updated_at: now,
+    }
+    return saveWorking()
+  }
+
+  if (action === 'delete_event') {
+    const id = String(body.id || '').trim()
+    const next = working.events.filter((event) => event.id !== id)
+    if (next.length === working.events.length) return jsonResponse({ ok: false, error: '日程事项不存在' }, 404)
+    working.events = next
+    return saveWorking()
+  }
+
+  if (action === 'clear_demo') {
+    working.courses = working.courses.filter((course) => !course.demo)
+    working.events = working.events.filter((event) => !event.demo)
+    return saveWorking()
+  }
+
+  if (action === 'load_demo') {
+    const demo = defaultScheduleCalendar()
+    if (working.courses.length + demo.courses.length > SCHEDULE_COURSE_MAX || working.events.length + demo.events.length > SCHEDULE_EVENT_MAX) {
+      return jsonResponse({ ok: false, error: '加入示例数据后会超过数量上限' }, 400)
+    }
+    demo.courses.forEach((course) => {
+      if (!working.courses.some((item) => item.id === course.id)) working.courses.push({ ...course })
+    })
+    demo.events.forEach((event) => {
+      if (!working.events.some((item) => item.id === event.id)) working.events.push({ ...event })
+    })
+    return saveWorking()
+  }
+
+  return jsonResponse({ ok: false, error: `不支持的课表日历操作：${action || '(空)'}` }, 400)
 }
 
 function writeJsonAtomic(file, data) {
@@ -2744,6 +3098,19 @@ export function apply(_ctx, config) {
           }, 'control-workbench: sticky notes route')
         } catch (error) {
           console.warn('[control-workbench] 便签路由注册失败：', error)
+        }
+        try {
+          ctx.effect(() => {
+            const dispose = ctx.connection.fetch.register({
+              path: SCHEDULE_CALENDAR_ROUTE,
+              methods: ['GET', 'POST'],
+              requestBody: 'buffered',
+              fetch: (request) => handleScheduleCalendarRequest(request),
+            })
+            return () => { void dispose() }
+          }, 'control-workbench: schedule calendar route')
+        } catch (error) {
+          console.warn('[control-workbench] 课表日历路由注册失败：', error)
         }
         try {
           ctx.effect(() => {

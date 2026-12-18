@@ -5,13 +5,16 @@
 | 文件 | 内容 | 说明 |
 |---|---|---|
 | `assets/banner.svg` | 仓库横幅 | 通用版：DSH 学习工作台 |
+| `assets/screenshots/v1.7-home-{claude,chatgpt,deepseek}.png` | v1.7 三风格看板娘语录 | 静态预览，示意数据 |
+| `assets/screenshots/v1.7-schedule-{claude,chatgpt,deepseek}.png` | v1.7 三风格课表日历 | 静态预览，示意数据 |
+| `assets/screenshots/v1.7-schedule-exam.png` | v1.7 选中考试日的考试倒数与议程 | 静态预览，示意数据 |
 | `assets/screenshots/study-plan-switch.png` | 学习计划与自动规划开关 | 控制包示例 |
 | `assets/screenshots/immersive-starry.png` | 沉浸学习 · 星河夜航 | 控制包示例 |
 | `assets/screenshots/theme-contact-sheet.jpg` | 14 套 CSS 场景主题拼图 | 通用主题，不依赖专业 |
 
 ## 使用方式
 
-README 顶部用 banner；正文用两张面板图 + 一张主题拼图。截图来自控制专业包，用来展示面板布局与主题；通用模板的布局相同，内容由 `工作台配置.json` 决定。
+README 顶部用 banner；正文依次展示 v1.7 三风格语录与课表日历预览、v1.6 总览与便签墙，以及两张早期面板图和一张主题拼图。静态预览来自控制版工作台，用来展示面板布局与风格；通用模板的布局相同，内容由 `工作台配置.json` 决定。
 
 ## 关于主题
 
