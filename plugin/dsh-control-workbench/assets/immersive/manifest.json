@@ -1,0 +1,185 @@
+{
+ "generatedAt": "2026-12-20",
+ "source": "MotionBGs",
+ "sourceHome": "https://www.motionbgs.com",
+ "usage": "仅本地学习工作台沉浸学习背景，个人使用；来源页面见各项 page 字段。",
+ "spec": "1280x720, 24fps, H.264 yuv420p, 无音轨, 首尾 1s 交叉淡化无缝循环, +faststart",
+ "items": {
+  "dusk": {
+   "theme": "dusk",
+   "video": "dusk.mp4",
+   "poster": "dusk.jpg",
+   "durationSec": 15.0,
+   "bytes": 655972,
+   "sourceTitle": "Night Study on the Balcony",
+   "sourceSlug": "night-study-on-the-balcony",
+   "sourceId": "2621",
+   "page": "https://www.motionbgs.com/night-study-on-the-balcony"
+  },
+  "paper": {
+   "theme": "paper",
+   "video": "paper.mp4",
+   "poster": "paper.jpg",
+   "durationSec": 15.0,
+   "bytes": 1267342,
+   "sourceTitle": "Morning Coffee",
+   "sourceSlug": "morning-coffee",
+   "sourceId": "7032",
+   "page": "https://www.motionbgs.com/morning-coffee"
+  },
+  "mist": {
+   "theme": "mist",
+   "video": "mist.mp4",
+   "poster": "mist.jpg",
+   "durationSec": 11.35,
+   "bytes": 669658,
+   "sourceTitle": "Misty Mountain Lake",
+   "sourceSlug": "misty-mountain-lake",
+   "sourceId": "6442",
+   "page": "https://www.motionbgs.com/misty-mountain-lake"
+  },
+  "forest": {
+   "theme": "forest",
+   "video": "forest.mp4",
+   "poster": "forest.jpg",
+   "durationSec": 15.0,
+   "bytes": 835555,
+   "sourceTitle": "Forest in the Morning Fog",
+   "sourceSlug": "forest-in-the-morning-fog",
+   "sourceId": "2699",
+   "page": "https://www.motionbgs.com/forest-in-the-morning-fog"
+  },
+  "sakura": {
+   "theme": "sakura",
+   "video": "sakura.mp4",
+   "poster": "sakura.jpg",
+   "durationSec": 11.7,
+   "bytes": 1773494,
+   "sourceTitle": "Large Cherry Blossom Tree",
+   "sourceSlug": "large-cherry-blossom-tree",
+   "sourceId": "9121",
+   "page": "https://www.motionbgs.com/large-cherry-blossom-tree"
+  },
+  "anime": {
+   "theme": "anime",
+   "video": "anime.mp4",
+   "poster": "anime.jpg",
+   "durationSec": 12.534,
+   "bytes": 901146,
+   "sourceTitle": "SUNSET (Kimi No Na Wa)",
+   "sourceSlug": "sunset-kimi-no-na-wa",
+   "sourceId": "2913",
+   "page": "https://www.motionbgs.com/sunset-kimi-no-na-wa"
+  },
+  "ocean": {
+   "theme": "ocean",
+   "video": "ocean.mp4",
+   "poster": "ocean.jpg",
+   "durationSec": 13.0,
+   "bytes": 2725103,
+   "sourceTitle": "Ocean With a Sunset",
+   "sourceSlug": "ocean-with-a-sunset",
+   "sourceId": "5267",
+   "page": "https://www.motionbgs.com/ocean-with-a-sunset"
+  },
+  "starry": {
+   "theme": "starry",
+   "video": "starry.mp4",
+   "poster": "starry.jpg",
+   "durationSec": 15.0,
+   "bytes": 1394065,
+   "sourceTitle": "Mountain Under Starry Skies",
+   "sourceSlug": "mountain-starry-skies",
+   "sourceId": "1909",
+   "page": "https://www.motionbgs.com/mountain-starry-skies"
+  },
+  "shinkai-sky": {
+   "theme": "shinkai-sky",
+   "video": "shinkai-sky.mp4",
+   "poster": "shinkai-sky.jpg",
+   "durationSec": 9.134,
+   "bytes": 852079,
+   "sourceTitle": "Anime Train",
+   "sourceSlug": "anime-train",
+   "sourceId": "3321",
+   "page": "https://www.motionbgs.com/anime-train"
+  },
+  "shinkai-rain": {
+   "theme": "shinkai-rain",
+   "video": "shinkai-rain.mp4",
+   "poster": "shinkai-rain.jpg",
+   "durationSec": 15.0,
+   "bytes": 559171,
+   "sourceTitle": "Tokyo Midnight Rain",
+   "sourceSlug": "tokyo-midnight-rain",
+   "sourceId": "9963",
+   "page": "https://www.motionbgs.com/tokyo-midnight-rain"
+  },
+  "ghibli-meadow": {
+   "theme": "ghibli-meadow",
+   "video": "ghibli-meadow.mp4",
+   "poster": "ghibli-meadow.jpg",
+   "durationSec": 15.0,
+   "bytes": 1433789,
+   "sourceTitle": "Windmill in Flower Field",
+   "sourceSlug": "windmill-in-flower-field",
+   "sourceId": "6980",
+   "page": "https://www.motionbgs.com/windmill-in-flower-field"
+  },
+  "ghibli-dusk": {
+   "theme": "ghibli-dusk",
+   "video": "ghibli-dusk.mp4",
+   "poster": "ghibli-dusk.jpg",
+   "durationSec": 15.0,
+   "bytes": 797101,
+   "sourceTitle": "Beyond the Rolling Hills",
+   "sourceSlug": "beyond-the-rolling-hills",
+   "sourceId": "8010",
+   "page": "https://www.motionbgs.com/beyond-the-rolling-hills"
+  },
+  "seaside-town": {
+   "theme": "seaside-town",
+   "video": "seaside-town.mp4",
+   "poster": "seaside-town.jpg",
+   "durationSec": 10.034,
+   "bytes": 925070,
+   "sourceTitle": "Summer House",
+   "sourceSlug": "summer-house",
+   "sourceId": "5298",
+   "page": "https://www.motionbgs.com/summer-house"
+  },
+  "water-train": {
+   "theme": "water-train",
+   "video": "water-train.mp4",
+   "poster": "water-train.jpg",
+   "durationSec": 15.0,
+   "bytes": 767416,
+   "sourceTitle": "Train Crossing the Majestic Bridge",
+   "sourceSlug": "train-crossing-the-majestic-bridge",
+   "sourceId": "2783",
+   "page": "https://www.motionbgs.com/train-crossing-the-majestic-bridge"
+  },
+  "aurora-snow": {
+   "theme": "aurora-snow",
+   "video": "aurora-snow.mp4",
+   "poster": "aurora-snow.jpg",
+   "durationSec": 13.9,
+   "bytes": 1414553,
+   "sourceTitle": "Aurora Nights",
+   "sourceSlug": "aurora-nights",
+   "sourceId": "7256",
+   "page": "https://www.motionbgs.com/aurora-nights"
+  },
+  "wheat-dusk": {
+   "theme": "wheat-dusk",
+   "video": "wheat-dusk.mp4",
+   "poster": "wheat-dusk.jpg",
+   "durationSec": 9.167,
+   "bytes": 952059,
+   "sourceTitle": "Wildflower Field",
+   "sourceSlug": "wildflower-field",
+   "sourceId": "7898",
+   "page": "https://www.motionbgs.com/wildflower-field"
+  }
+ }
+}

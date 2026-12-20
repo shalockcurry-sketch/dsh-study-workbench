@@ -47,7 +47,7 @@ node scripts/install.mjs --pack control
 装到指定目录：
 
 ```powershell
-node scripts/install.mjs --pack control --root "D:\学习工作台"
+node scripts/install.mjs --pack control --root "$env:USERPROFILE\study-workbench-control"
 ```
 
 目标目录已存在时保留原文件；控制包不会合并进通用模板。

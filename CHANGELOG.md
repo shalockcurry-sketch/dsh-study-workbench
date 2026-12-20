@@ -1,13 +1,16 @@
 # Changelog
 
-## 未发布 — 界面说明与插图同步本地最新版（v1.11 预览）
+## 1.11.0 — 2026-12-20
 
-> 仅更新仓库文档与静态界面预览，同步本地插件 2026-12-20 的 v74–v77 改动；插件源码、`package.json` 版本（1.10.0）与 tag 不变，动态壁纸资产与对应代码尚未同步进本仓库快照。
+> 同步本地插件 v0.68.0 的 v74–v81 改动；三风格名称（Claude / ChatGPT / DeepSeek）与通用化约定保持不变，不带回任何个人学习台账、配置、笔记或本机路径。
 
-- **新增 v1.11 界面预览**：`assets/screenshots/v1.11-taskboard-deepseek.png`（当前任务看板列出具体任务）、`v1.11-theme-contact-sheet.png`（16 套本地动态壁纸联系表，1600×1188）、`v1.11-immersive-{seaside-town,water-train,aurora-snow,shinkai-rain}.png`（1600×900）与 `v1.11-immersive-water-train-mobile.png`（780×1688）；均为真实组件实拍，示意数据。
-- **README / README.en / docs/panels / docs/screenshots / 插件 README 同步**：沉浸学习由「16 套纯 CSS 主题」更新为「16 套本地动态壁纸 + 原 CSS 场景回退」（服务端只读流式路由、壁纸层 `wallState` 与淡入 / 海报 / CSS 三级回退、9 秒弱网降级、后台暂停续播、减少动效仅海报、每主题 `--imm-veil-rgb` 柔光遮罩、海报缩略图色点）；当前任务看板更新为「先列具体任务、摘要折叠进每列底部 `<details class="cwb-taskboard-meta">`」，五类可执行卡与 `calendar_todos` 只读汇总口径同步写入。
-- **历史保留**：v1.8 纯 CSS 场景截图标注为历史存档，v1.8 联系表继续保留；v1.10 及其之前版本条目未改。
-- **校验**：`node scripts/check.mjs` 为 78✓ / 0! / 0✗；README 中所有图片引用均指向 `assets/screenshots/` 实际存在的文件。
+- **沉浸学习 16 套本地动态壁纸**：`plugin/dsh-control-workbench/assets/immersive/` 新增 16 条无缝循环 mp4、16 张首帧 jpg 与 `manifest.json`（共 33 个文件，约 19.1 MB），服务端新增 `GET /api/control-workbench/immersive-wallpaper?theme=<id>&kind=video|poster`（主题白名单、ETag / 304、Range / 206、416、HEAD、缓存头）；客户端壁纸层按「海报解码或视频起播后才淡入」切换，视频失败退静态海报、资源缺失保留原 CSS 场景，弱网 9 秒降级、后台暂停续播、减少动效仅海报，并保留 v74 的闪动修复。
+- **当前任务看板列出具体任务**：任务看板先列课表日历待办与考试节点、今日学习目标（按一键配置 `dailyMinutes`）、本周科目配额、到期复习 / 错题逐条与薄弱点行动卡，支持本机任务；计划 / 目标 / 阶段等背景摘要折叠进每列底部 `<details>`，服务端只读汇总 `calendar_todos`。
+- **模块删除与自我调整**：笔记支持删除 `06-笔记` 内自定义 Markdown 笔记（通用模板 `workbench/05-工具/笔记.py` 同步新增 `delete --id`，内置文档 / README 受保护）；详解输出支持删除并拦截目录穿越；网课删除本地视频时同步删除视频文件及关联 `.srt/.vtt` 字幕，在线链接只移除记录；计划删除采用暂停→删除→失败恢复 `active`；任务看板支持清空本机任务并二段确认。
+- **课表节次时间可修改**：`schedule-calendar` 新增 `update_periods` / `reset_periods`，冬季 / 夏季作息各 12 节可逐节编辑起止时间，校验 `HH:MM` 与先后顺序并支持按学期恢复默认。
+- **偏好备份、全局搜索与字体系统**：偏好备份可导出 / 预览恢复（不含台账）；全局 `Ctrl/⌘ + K` 搜索覆盖课表与日历事项并支持日期直达；全站字体令牌、全站字体 / 阅读行距选项、实时预览与 Markdown 排版细节同步进客户端。
+- **通用化与隐私**：客户端与本地化文案继续按通用模板处理（专业包构建开关 `pack`、动态错题本路径、通用科目 / 课表 / 资源示例）；快照不包含任何学习台账、错题本、知识地图、个人配置、笔记、网课视频或 `99-工作台自检.md`。
+- **验证**：`node --check` 通过；`node scripts/check.mjs` 79✓ / 0! / 0✗（`PYTHON` 指向 Python 3.14）；真实 React SSR 冒烟 26/26；隔离临时沙盒服务端冒烟 28/28（`/status` `plan_center`、壁纸范围 / ETag / 404、节次更新与恢复、笔记删除与文件移除、详解删除越界拦截、本地视频上传→删除连带文件与字幕）；更新插件后需重启或重载 DSH；尚未在 DSH 桌面端实机逐项点验。插件 `package.json` 升至 `1.11.0`（本地 `0.68.0`）。
 
 ## 1.10.0 — 全模块体验增强、统一 8 步自适应一键配置与通用化同步
 

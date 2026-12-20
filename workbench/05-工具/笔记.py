@@ -13,6 +13,7 @@
   python 笔记.py stats                         # 科目/类型/标签计数
   python 笔记.py add --title "一个概念怎么用" --subject 专业课 --type 随手笔记 --tags "概念,易错" --content "..."
   python 笔记.py add --json note.json          # 面板/宿主用：从 JSON 读 title/subject/type/tags/content
+  python 笔记.py delete --id "06-笔记/2026-xx.md"  # 只删除 06-笔记 内的自定义 Markdown 笔记
 """
 from __future__ import annotations
 
@@ -352,6 +353,38 @@ def cmd_add(args) -> None:
     print(f"✓ 已添加笔记：{path.relative_to(ROOT)}")
 
 
+def cmd_delete(args) -> None:
+    """删除 06-笔记 下的自定义 Markdown 笔记；内置学习文档与 README 受保护。"""
+    raw_id = str(args.id or "").strip().replace("\\", "/")
+    if not raw_id:
+        raise ValueError("缺少笔记 id")
+    if raw_id.startswith("/") or ".." in raw_id.split("/") or "\x00" in raw_id:
+        raise ValueError("笔记路径不合法")
+    path = (ROOT / raw_id).resolve()
+    notes_dir = NOTES_DIR.resolve()
+    try:
+        inside = path.parent == notes_dir or notes_dir in path.parents
+    except ValueError:
+        inside = False
+    if not inside:
+        raise ValueError("只能删除 06-笔记 里的自定义笔记；工作台内置学习文档受保护")
+    if path.suffix.lower() != ".md":
+        raise ValueError("只能删除 Markdown 笔记")
+    if path.name.lower() in {"readme.md", "readme.markdown"}:
+        raise ValueError("README.md 不能删除")
+    known = {str(p.resolve()).lower() for p in note_files()}
+    if str(path).lower() not in known:
+        raise ValueError("这篇笔记不在笔记索引中，未删除")
+    if not path.exists() or not path.is_file():
+        raise ValueError("笔记不存在或已被删除")
+    path.unlink()
+    try:
+        rel = path.relative_to(ROOT).as_posix()
+    except ValueError:
+        rel = raw_id
+    print(f"✓ 已删除笔记：{rel}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="学习工作台 · 笔记汇总与分类")
     sub = ap.add_subparsers(dest="cmd")
@@ -371,6 +404,8 @@ def main() -> None:
     p_add.add_argument("--type")
     p_add.add_argument("--tags")
     p_add.add_argument("--content")
+    p_delete = sub.add_parser("delete")
+    p_delete.add_argument("--id", required=True)
     args = ap.parse_args()
 
     try:
@@ -382,6 +417,8 @@ def main() -> None:
             cmd_stats(args)
         elif args.cmd == "add":
             cmd_add(args)
+        elif args.cmd == "delete":
+            cmd_delete(args)
         else:
             cmd_stats(args)
     except (ValueError, OSError, json.JSONDecodeError) as error:

@@ -20,6 +20,7 @@ import path from 'node:path'
 import { Readable } from 'node:stream'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
+import { fileURLToPath } from 'node:url'
 
 const execFileAsync = promisify(execFile)
 
@@ -178,10 +179,41 @@ function isScheduleEventType(value) {
 const SCHEDULE_PARITIES = new Set(['all', 'odd', 'even'])
 const SCHEDULE_DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 const SCHEDULE_TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/
+// v78：节次时间改为可编辑，按冬季 / 夏季两套作息分别保存到 课表日历.json 的 periods 字段
+const SCHEDULE_PERIOD_COUNT = 12
+const SCHEDULE_PERIOD_DEFAULTS = {
+  winter: [
+    ['07:50', '08:35'], ['08:40', '09:25'], ['09:35', '10:20'], ['10:25', '11:10'],
+    ['11:15', '12:00'], ['14:00', '14:45'], ['14:50', '15:35'], ['15:45', '16:30'],
+    ['16:35', '17:20'], ['18:40', '19:25'], ['19:30', '20:15'], ['20:20', '21:05'],
+  ],
+  summer: [
+    ['07:50', '08:35'], ['08:40', '09:25'], ['09:35', '10:20'], ['10:25', '11:10'],
+    ['11:15', '12:00'], ['14:15', '15:00'], ['15:05', '15:50'], ['16:00', '16:45'],
+    ['16:50', '17:35'], ['18:40', '19:25'], ['19:30', '20:15'], ['20:20', '21:05'],
+  ],
+}
 const VIDEO_EXTENSIONS = new Set(['.mp4', '.webm', '.ogg', '.ogv', '.m4v', '.mov'])
 const VIDEO_SUBTITLE_EXTENSIONS = new Set(['.vtt', '.srt'])
 const VIDEO_MAX_UPLOAD = 300 * 1024 * 1024
 const VIDEO_MAX_SUBTITLE = 5 * 1024 * 1024
+// 沉浸学习动态壁纸（v75）：随插件包分发的 assets/immersive/<theme>.mp4（无缝循环）与 <theme>.jpg（海报首帧）。
+// 按主题白名单流式提供，支持 Range / 206、ETag 与长缓存；文件缺失时 404，客户端自动回退原 CSS 场景。
+const IMMERSIVE_WALLPAPER_ROUTE = '/api/control-workbench/immersive-wallpaper'
+// 以 data: URL 加载（逻辑单测会这样导入）时 import.meta.url 不是 file:，fileURLToPath 会抛错；此时置空，壁纸路由按 404 处理。
+const IMMERSIVE_WALLPAPER_DIR = (() => {
+  try {
+    return path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'immersive')
+  } catch {
+    return ''
+  }
+})()
+const IMMERSIVE_WALLPAPER_THEMES = new Set([
+  'dusk', 'paper', 'mist', 'forest', 'sakura', 'anime', 'ocean', 'starry',
+  'shinkai-sky', 'shinkai-rain', 'ghibli-meadow', 'ghibli-dusk',
+  'seaside-town', 'water-train', 'aurora-snow', 'wheat-dusk',
+])
+
 
 export const name = 'control-workbench'
 export const inject = []
@@ -602,6 +634,143 @@ async function handleModeRequest(request) {
   }
 }
 
+function taskBoardIsoDay(value) {
+  const m = /^(\d{4}-\d{2}-\d{2})/.exec(String(value || ''))
+  return m ? m[1] : ''
+}
+
+const TASK_BOARD_CAL_PAST_DAYS = 7
+const TASK_BOARD_CAL_FUTURE_DAYS = 21
+const TASK_BOARD_CAL_MAX_ITEMS = 12
+
+/**
+ * 只读汇总任务看板所需的「近期日历待办 + 考试节点」。
+ * 过滤默认示例（demo）事项；窗口 = 今天前 7 天 ~ 后 21 天，另保留最近一场更远的未来考试。
+ */
+function buildTaskBoardCalendarTodos(todayIso) {
+  const today = taskBoardIsoDay(todayIso) || quickSetupTodayIso()
+  const schedule = readScheduleCalendarFile()
+  if (!schedule.ok) return { ok: false, error: schedule.error, today, items: [] }
+  const events = (Array.isArray(schedule.events) ? schedule.events : [])
+    .filter((ev) => ev && ev.id && ev.title && ev.date && ev.demo !== true)
+  const from = quickSetupAddDays(today, -TASK_BOARD_CAL_PAST_DAYS)
+  const to = quickSetupAddDays(today, TASK_BOARD_CAL_FUTURE_DAYS)
+  const picked = events.filter((ev) => ev.date >= from && ev.date <= to)
+  const nextExam = events
+    .filter((ev) => ev.type === 'exam' && ev.done !== true && ev.date > to)
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)))[0]
+  if (nextExam && !picked.some((ev) => ev.id === nextExam.id)) picked.push(nextExam)
+  const items = picked
+    .map((ev) => ({
+      id: String(ev.id),
+      title: String(ev.title).slice(0, 60),
+      date: ev.date,
+      time: ev.time || '',
+      type: ev.type || 'todo',
+      done: ev.done === true,
+      note: String(ev.note || '').slice(0, 160),
+      days: quickSetupDaysBetween(today, ev.date),
+    }))
+    .sort((a, b) => a.date.localeCompare(b.date) || String(a.time || '').localeCompare(String(b.time || '')) || a.title.localeCompare(b.title, 'zh'))
+    .slice(0, TASK_BOARD_CAL_MAX_ITEMS)
+  return { ok: true, today, from, to, items }
+}
+
+/** 只读汇总任务看板所需的「进行中计划 + 一键配置目标与阶段 + 日历待办」。 */
+function buildTaskBoardPlanCenter() {
+  try {
+    const warnings = []
+    const planFile = readJsonFileStrict(PLAN_CONFIG_FILE, '规划配置')
+    if (!planFile.ok) warnings.push(planFile.error)
+    const planDocRes = readQuickSetupPlanDoc()
+    if (!planDocRes.ok) warnings.push(planDocRes.error)
+
+    const plans = planFile.ok && planFile.value && Array.isArray(planFile.value.plans) ? planFile.value.plans : []
+    const activePlans = plans
+      .filter((item) => item && item.state === 'active')
+      .map((item) => ({
+        id: quickSetupText(item.id, 60),
+        name: quickSetupText(item.name, 40),
+        kind: quickSetupText(item.kind, 24),
+        start: taskBoardIsoDay(item.start),
+        end: taskBoardIsoDay(item.end),
+        exam: taskBoardIsoDay(item.exam),
+        weeklyHours: Number(item.weekly_hours) || 0,
+        priority: quickSetupText(item.priority, 20),
+        subjects: (Array.isArray(item.subjects) ? item.subjects : [])
+          .map((sub) => (typeof sub === 'string' ? quickSetupText(sub, 30) : quickSetupText(sub && (sub.name || sub.subject), 30)))
+          .filter(Boolean)
+          .slice(0, 12),
+        note: quickSetupText(item.note, 120),
+      }))
+      .filter((item) => item.name)
+
+    let quickSetup = { configured: false, goal: '', goalLabel: '', goalName: '', examDate: '', examTime: '', dailyMinutes: 0, weeklyHours: 0, primarySubject: '', subjects: [], phases: [], updatedAt: '', inquiry: null }
+    if (planDocRes.doc) {
+      const p = planDocRes.doc.profile
+      const inquiry = normalizeQuickSetupInquiry(p.inquiry)
+      quickSetup = {
+        configured: true,
+        goal: quickSetupIsGoal(p.goal) ? String(p.goal) : 'kaoyan',
+        goalLabel: QUICK_SETUP_GOAL_LABELS[String(p.goal)] || quickSetupText(p.goalLabel, 8) || '',
+        goalName: quickSetupText(p.goalName, 24) || '',
+        examDate: taskBoardIsoDay(p.examDate),
+        examTime: /^([01]\d|2[0-3]):[0-5]\d$/.test(String(p.examTime || '')) ? String(p.examTime) : '',
+        dailyMinutes: Math.max(0, Number(p.dailyMinutes) || 0),
+        weeklyHours: Math.max(0, Number(p.weeklyHours) || 0),
+        primarySubject: quickSetupText(p.primarySubject, 20) || '',
+        subjects: (Array.isArray(p.subjects) ? p.subjects : [])
+          .map((item) => ({ name: quickSetupText(item && item.name, 20), hours: Number(item && item.hours_per_week) || 0 }))
+          .filter((item) => item.name)
+          .slice(0, 12),
+        phases: (Array.isArray(p.phases) ? p.phases : [])
+          .map((ph, idx) => ({
+            id: quickSetupText(ph && ph.id, 20) || `p${idx + 1}`,
+            name: quickSetupText(ph && ph.name, 30),
+            weeks: Number(ph && ph.weeks) || 0,
+            start: taskBoardIsoDay(ph && ph.start),
+            end: taskBoardIsoDay(ph && ph.end),
+          }))
+          .filter((ph) => ph.name && ph.start && ph.end)
+          .slice(0, 8),
+        updatedAt: typeof planDocRes.doc.updated_at === 'string'
+          ? planDocRes.doc.updated_at
+          : (typeof planDocRes.doc.applied_at === 'string' ? planDocRes.doc.applied_at : ''),
+        inquiry: {
+          coreNeed: inquiry.coreNeed || '',
+          outcome: inquiry.outcome || '',
+          baseline: inquiry.baseline || '',
+          weakSubjects: Array.isArray(inquiry.weakSubjects) ? inquiry.weakSubjects : [],
+          timePref: inquiry.timePref || '',
+          videoNeed: inquiry.videoNeed || '',
+          notes: inquiry.notes || '',
+          completed: inquiry.completed === true,
+        },
+      }
+    }
+
+    const calendarTodos = buildTaskBoardCalendarTodos()
+    if (!calendarTodos.ok) warnings.push(calendarTodos.error)
+
+    return {
+      ok: true,
+      source: 'local-readonly',
+      active_plans: activePlans,
+      quick_setup: quickSetup,
+      calendar_todos: calendarTodos,
+      ...(warnings.length ? { warnings: warnings.slice(0, 3) } : {}),
+    }
+  } catch (error) {
+    return {
+      ok: false,
+      error: error && error.message ? error.message : String(error),
+      active_plans: [],
+      quick_setup: { configured: false, goal: '', goalLabel: '', goalName: '', examDate: '', examTime: '', dailyMinutes: 0, weeklyHours: 0, primarySubject: '', subjects: [], phases: [], updatedAt: '', inquiry: null },
+      calendar_todos: { ok: false, items: [] },
+    }
+  }
+}
+
 async function handleDashRequest(request) {
   let force = false
   try {
@@ -616,8 +785,10 @@ async function handleDashRequest(request) {
       hint: '先在工作台跑 python 05-工具\\看板数据.py --out 05-工具\\看板数据.json；面板点「刷新」也会自动跑。',
     })
   }
+  const planCenter = buildTaskBoardPlanCenter()
   return jsonResponse({
     ...data,
+    plan_center: planCenter,
     served_at: new Date().toISOString(),
     stale: Boolean(dashCache.error),
     ...(dashCache.error ? { error: dashCache.error } : {}),
@@ -732,6 +903,7 @@ function handlePlanRequest(request) {
     const action = String(body?.action || '')
     const id = String(body?.id || body?.name || '').trim()
     const args = []
+    let result = null
     try {
       if (action === 'add') {
         args.push('add', '--name', String(body.name || '').trim())
@@ -753,7 +925,26 @@ function handlePlanRequest(request) {
         pushArg(args, '--hours', body.hours)
         pushArg(args, '--priority', body.priority)
         pushRawArg(args, '--note', body.note)
-      } else if (['start', 'pause', 'end', 'off', 'reopen', 'remove'].includes(action)) {
+      } else if (action === 'remove') {
+        if (!id) return jsonResponse({ ok: false, error: '缺少计划 id' }, 400)
+        // 规划.py 保护进行中的计划：界面已做两步确认，服务端先临时暂停再删除；删除失败则恢复 active
+        let target = null
+        try {
+          const listed = await runPlanScript(['list', '--json'])
+          const parsed = JSON.parse(listed.stdout || '{}')
+          target = (Array.isArray(parsed.plans) ? parsed.plans : []).find((plan) => plan && (String(plan.id || '') === id || String(plan.name || '') === id)) || null
+        } catch { /* 查询失败时交给 remove 命令报错 */ }
+        const wasActive = Boolean(target && target.state === 'active')
+        if (wasActive) await runPlanScript(['pause', id])
+        try {
+          result = await runPlanScript(['remove', id])
+        } catch (removeError) {
+          if (wasActive) {
+            try { await runPlanScript(['reopen', id]) } catch { /* 回滚失败保留原始删除错误 */ }
+          }
+          throw removeError
+        }
+      } else if (['start', 'pause', 'end', 'off', 'reopen'].includes(action)) {
         if (!id) return jsonResponse({ ok: false, error: '缺少计划 id' }, 400)
         args.push(action, id)
       } else if (action === 'auto') {
@@ -762,7 +953,7 @@ function handlePlanRequest(request) {
         return jsonResponse({ ok: false, error: `不支持的 action：${action}` }, 400)
       }
 
-      const result = await runPlanScript(args)
+      if (!result) result = await runPlanScript(args)
       const listed = await runPlanScript(['list', '--json'])
       let data = {}
       try {
@@ -901,6 +1092,25 @@ function handleExplainRequest(request) {
     const subject = String(body?.subject || '').trim()
     let sourceAbs = ''
     let sourceRel = ''
+
+    if (String(body?.action || '') === 'delete') {
+      const rel = String(body?.path || '').replace(/\\/g, '/').trim()
+      const abs = path.resolve(WORKBENCH_ROOT, rel)
+      if (!rel || !isInsideDir(abs, EXPLAIN_DIR) || path.dirname(abs) !== path.resolve(EXPLAIN_DIR) || !/\.html$/i.test(abs)) {
+        return jsonResponse({ ok: false, error: '只能删除 06-笔记/详解 下生成的详解页' }, 400)
+      }
+      try {
+        if (!fs.existsSync(abs)) return jsonResponse({ ok: false, error: '这个详解页已经不存在' }, 404)
+        fs.unlinkSync(abs)
+        return jsonResponse({
+          ok: true,
+          message: '详解页已删除（源 Markdown 保留）',
+          path: path.relative(WORKBENCH_ROOT, abs).replace(/\\/g, '/'),
+        })
+      } catch (error) {
+        return jsonResponse({ ok: false, error: error && error.message ? error.message : String(error) }, 500)
+      }
+    }
 
     try {
       if (text) {
@@ -1676,6 +1886,18 @@ function normalizeQuickSetupProfile(raw) {
       if (videoUrlFiles.length >= 300) break
     }
   }
+  // 网址导入中确实由本次下载新建的文件（不含复用到的已有文件）；清除方案时只删除这些归属文件
+  const videoUrlOwnedFiles = []
+  if (Array.isArray(videoSrc.urlOwnedFiles)) {
+    for (const item of videoSrc.urlOwnedFiles) {
+      if (typeof item !== 'string') continue
+      const rel = item.replace(/\\/g, '/').trim()
+      if (!rel || rel.length > QUICK_SETUP_URL_FILE_MAX || rel.includes('..') || !/^06-笔记\/网课\/.+\.(mp4|m4v|webm|mov|mkv)$/i.test(rel)) continue
+      if (!videoUrlFiles.includes(rel)) continue
+      if (!videoUrlOwnedFiles.includes(rel)) videoUrlOwnedFiles.push(rel)
+      if (videoUrlOwnedFiles.length >= 300) break
+    }
+  }
   const video = {
     rate: QUICK_SETUP_VIDEO_RATES.includes(Number(videoSrc.rate)) ? Number(videoSrc.rate) : 1,
     subtitle: videoSrc.subtitle !== false,
@@ -1686,6 +1908,7 @@ function normalizeQuickSetupProfile(raw) {
     hiddenCategories: videoHiddenCategories,
     categoryAliases: videoCategoryAliases,
     urlFiles: videoUrlFiles,
+    urlOwnedFiles: videoUrlOwnedFiles,
   }
   const phases = quickSetupPhases({ goal, today, examDate, segments })
   const inquiry = normalizeQuickSetupInquiry(src.inquiry)
@@ -2112,6 +2335,7 @@ function buildQuickSetupSchedule(existing, profile) {
   })
   return {
     semester,
+    periods: normalizeSchedulePeriods(base.periods),
     courses: sortScheduleCourses(courses),
     events: events.concat(tasks).sort((a, b) => (String(a.date) === String(b.date) ? String(a.id).localeCompare(String(b.id)) : String(a.date).localeCompare(String(b.date)))),
   }
@@ -2287,6 +2511,7 @@ function quickSetupImportVideos(lib, profile, options) {
   if (!Array.isArray(lib.videos)) lib.videos = []
   if (!Array.isArray(lib.categories)) lib.categories = []
   const known = new Set(lib.videos.map((item) => String((item && item.path) || '')))
+  const ownedBefore = new Set((Array.isArray(opts.ownedPaths) ? opts.ownedPaths : []).map((item) => String(item || '').replace(/\\/g, '/')))
   const copies = []
   const paths = []
   const titles = []
@@ -2300,11 +2525,27 @@ function quickSetupImportVideos(lib, profile, options) {
         destAbs = path.join(destRoot, rel)
         if (!isVideoPathSafe(destAbs)) { skipped += 1; continue }
         let needCopy = true
+        let destExisted = false
         try {
           const dst = fs.statSync(destAbs)
+          destExisted = true
           const src = fs.statSync(abs)
           if (dst.size === src.size) needCopy = false
         } catch { needCopy = true }
+        // 目标已有不同内容且不是旧方案自己的拷贝：换一个不冲突的文件名，绝不覆盖用户原有视频
+        if (destExisted && needCopy) {
+          const relBefore = path.relative(WORKBENCH_ROOT, destAbs).replace(/\\/g, '/')
+          if (!ownedBefore.has(relBefore)) {
+            const ext = path.extname(destAbs)
+            const baseName = path.basename(destAbs, ext)
+            let n = 2
+            let alt = path.join(path.dirname(destAbs), `${baseName} (${n})${ext}`)
+            while (fs.existsSync(alt) && n < 1000) { n += 1; alt = path.join(path.dirname(destAbs), `${baseName} (${n})${ext}`) }
+            if (fs.existsSync(alt)) { skipped += 1; continue }
+            destAbs = alt
+            if (!isVideoPathSafe(destAbs)) { skipped += 1; continue }
+          }
+        }
         const sidecars = quickSetupSidecarFiles(abs)
         const copiedHere = []
         if (!dryRun) {
@@ -2314,7 +2555,7 @@ function quickSetupImportVideos(lib, profile, options) {
             copiedHere.push(destAbs)
           }
           for (const sub of sidecars) {
-            const subDest = path.join(path.dirname(destAbs), path.basename(sub))
+            const subDest = path.join(path.dirname(destAbs), `${path.basename(destAbs, path.extname(destAbs))}${path.extname(sub).toLowerCase()}`)
             if (!isVideoPathSafe(subDest)) continue
             try {
               fs.copyFileSync(sub, subDest)
@@ -2323,7 +2564,7 @@ function quickSetupImportVideos(lib, profile, options) {
           }
         } else if (needCopy) {
           for (const sub of sidecars) {
-            const subDest = path.join(path.dirname(destAbs), path.basename(sub))
+            const subDest = path.join(path.dirname(destAbs), `${path.basename(destAbs, path.extname(destAbs))}${path.extname(sub).toLowerCase()}`)
             if (isVideoPathSafe(subDest) && !fs.existsSync(subDest)) copiedHere.push(subDest)
           }
         }
@@ -2680,7 +2921,8 @@ async function quickSetupImportVideoUrl(rawUrl, options) {
       const rel = finishPath(destAbs)
       return {
         ok: true, kind: 'direct', url: parsed.url, title: path.basename(destAbs, path.extname(destAbs)), category,
-        files: [{ path: rel, title: path.basename(destAbs, path.extname(destAbs)), size, part: 0, reused }],
+        files: [{ path: rel, title: path.basename(destAbs, path.extname(destAbs)), size, part: 0, reused, owned: !reused }],
+        ownedFiles: reused ? [] : [rel],
         count: 1, bytes, skipped, warnings,
       }
     }
@@ -2756,6 +2998,7 @@ async function quickSetupImportVideoUrl(rawUrl, options) {
         size,
         part: page.page,
         reused,
+        owned: !reused,
       })
     }
     if (!files.length) {
@@ -2764,7 +3007,8 @@ async function quickSetupImportVideoUrl(rawUrl, options) {
     }
     return {
       ok: true, kind: 'bilibili', url: parsed.url, bvid: meta.bvid, title: meta.title, category,
-      files, count: files.length, totalParts: meta.pages.length, truncated, bytes, skipped, warnings,
+      files, ownedFiles: createdAbs.map((abs) => finishPath(abs)),
+      count: files.length, totalParts: meta.pages.length, truncated, bytes, skipped, warnings,
     }
   } catch (error) {
     for (const abs of createdAbs.slice().reverse()) {
@@ -2774,13 +3018,26 @@ async function quickSetupImportVideoUrl(rawUrl, options) {
   }
 }
 
-/** 删除尚未应用的网址导入文件（仅限网课目录内，且仅限视频与同名 .srt/.vtt）。 */
+/** 删除尚未应用的网址导入文件（仅限网课目录内，且仅限视频与同名 .srt/.vtt；已登记进网课库的用户文件绝不删除）。 */
 function quickSetupDiscardUrlFiles(files) {
   const removed = []
   const list = Array.isArray(files) ? files.slice(0, 60) : []
+  const registered = new Set()
+  const registeredStems = new Set()
+  try {
+    const lib = readVideoLibrary()
+    for (const item of (Array.isArray(lib.videos) ? lib.videos : [])) {
+      const rel = String((item && item.path) || '').replace(/\\/g, '/').trim()
+      if (!rel) continue
+      registered.add(rel)
+      registeredStems.add(rel.replace(/\.[^.\/]+$/, ''))
+    }
+  } catch { /* 读不到库时按原逻辑保守处理 */ }
   for (const raw of list) {
     const rel = String(raw || '').replace(/\\/g, '/').trim()
     if (!rel || rel.includes('..') || !/^06-笔记\/网课\/.+\.(mp4|m4v|webm|mov|srt|vtt)$/i.test(rel)) continue
+    if (registered.has(rel)) continue
+    if (/\.(srt|vtt)$/i.test(rel) && registeredStems.has(rel.replace(/\.(srt|vtt)$/i, ''))) continue
     const abs = path.resolve(WORKBENCH_ROOT, rel)
     if (!isVideoPathSafe(abs)) continue
     try {
@@ -2898,18 +3155,19 @@ function applyQuickSetup(profile, options) {
   const videoLibrary = wants.course ? buildQuickSetupVideoLibrary(baseVideo.value, profile) : null
   const mode = profile.mode
 
-  // 网课文件夹导入（dryRun 只统计不拷贝）
-  let importResult = null
-  if (wants.course && videoLibrary && profile.video && profile.video.folder) {
-    const imported = quickSetupImportVideos(videoLibrary, profile, { dryRun })
-    if (!imported.ok) return { ok: false, status: imported.status || 400, error: imported.error }
-    importResult = imported
-  }
-
   // 拷贝归属：本方案导入并拷贝进网课库的文件（清除方案时一并删除）；重跑换文件夹时旧拷贝变孤儿，写成功后清掉
   const previousCopies = existingPlan && existingPlan.imported && Array.isArray(existingPlan.imported.copies)
     ? existingPlan.imported.copies.map((item) => String(item || '')).filter(Boolean)
     : []
+
+  // 网课文件夹导入（dryRun 只统计不拷贝）；传入旧方案归属，重跑同名视频时可安全覆盖自己的拷贝
+  let importResult = null
+  if (wants.course && videoLibrary && profile.video && profile.video.folder) {
+    const imported = quickSetupImportVideos(videoLibrary, profile, { dryRun, ownedPaths: previousCopies })
+    if (!imported.ok) return { ok: false, status: imported.status || 400, error: imported.error }
+    importResult = imported
+  }
+
   let ownedCopies = previousCopies
   let staleCopies = []
   let importedBlock = existingPlan && existingPlan.imported && typeof existingPlan.imported === 'object' ? existingPlan.imported : null
@@ -2918,16 +3176,25 @@ function applyQuickSetup(profile, options) {
     // 网址导入：下载阶段已落盘，这里把文件登记进网课库并纳入方案归属（清除方案时一并删除）
     urlRegistered = quickSetupRegisterVideoFiles(videoLibrary, profile.video && profile.video.urlFiles, { dryRun })
     const urlPaths = urlRegistered.paths
+    const registeredPathSet = new Set(urlPaths)
+    // 只把本次下载新建的网址文件纳入方案归属；复用到的已有视频绝不归方案所有，清除方案时不能删
+    const urlOwnedPaths = (Array.isArray(profile.video && profile.video.urlOwnedFiles) ? profile.video.urlOwnedFiles : [])
+      .map((rel) => String(rel || '').replace(/\\/g, '/').trim())
+      .filter((rel) => rel && registeredPathSet.has(rel))
     const importedPaths = new Set([
       ...(importResult && Array.isArray(importResult.paths) ? importResult.paths : []),
       ...urlPaths,
     ])
+    // 同名字幕 sidecar 跟随视频保留归属；避免重跑时把已重写的字幕误当旧拷贝删掉
+    const stemOf = (rel) => String(rel || '').replace(/\.(mp4|m4v|webm|mov|mkv|srt|vtt)$/i, '')
+    const importedStems = new Set(Array.from(importedPaths).map(stemOf))
+    const keepPrevious = (rel) => importedPaths.has(rel) || (/\.(srt|vtt)$/i.test(rel) && importedStems.has(stemOf(rel)))
     ownedCopies = [...new Set([
-      ...previousCopies.filter((rel) => importedPaths.has(rel)),
+      ...previousCopies.filter(keepPrevious),
       ...(importResult ? importResult.copies : []),
-      ...urlPaths,
+      ...urlOwnedPaths,
     ])]
-    staleCopies = previousCopies.filter((rel) => !importedPaths.has(rel))
+    staleCopies = previousCopies.filter((rel) => !keepPrevious(rel))
     const prevImported = importedBlock && typeof importedBlock === 'object' ? importedBlock : {}
     importedBlock = (importResult || urlPaths.length) ? {
       folder: importResult ? importResult.folder : (prevImported.folder || ''),
@@ -3236,7 +3503,11 @@ async function handleQuickSetupRequest(request) {
     }
   }
   if (action === 'discard-url') {
-    const result = quickSetupDiscardUrlFiles(body.files)
+    // 只清理客户端明确标记为本次新建的归属文件；旧客户端只传字符串 files 或复用到的已有文件一律不删
+    const owned = Array.isArray(body.ownedFiles)
+      ? body.ownedFiles
+      : (Array.isArray(body.files) ? body.files.filter((f) => f && typeof f === 'object' && f.owned === true).map((f) => f.path) : [])
+    const result = quickSetupDiscardUrlFiles(owned)
     return jsonResponse(result, 200)
   }
   if (action) return jsonResponse({ ok: false, error: `未知 action：${action}` }, 400)
@@ -3432,6 +3703,58 @@ function normalizeScheduleSemester(raw) {
   return { name, start, end }
 }
 
+function defaultSchedulePeriods() {
+  return {
+    winter: SCHEDULE_PERIOD_DEFAULTS.winter.map((slot) => slot.slice()),
+    summer: SCHEDULE_PERIOD_DEFAULTS.summer.map((slot) => slot.slice()),
+  }
+}
+
+/** 容错归一化：已存文件里缺失或损坏的节次回退到默认作息，不影响旧课表读取。 */
+function normalizeSchedulePeriods(raw) {
+  const src = raw && typeof raw === 'object' ? raw : {}
+  const defaults = defaultSchedulePeriods()
+  const one = (key) => Array.from({ length: SCHEDULE_PERIOD_COUNT }, (_, index) => {
+    const list = Array.isArray(src[key]) ? src[key] : null
+    const item = list ? list[index] : null
+    const start = String(Array.isArray(item) ? item[0] : '').trim()
+    const end = String(Array.isArray(item) ? item[1] : '').trim()
+    if (!SCHEDULE_TIME_RE.test(start) || !SCHEDULE_TIME_RE.test(end) || end <= start) {
+      return defaults[key][index].slice()
+    }
+    return [start, end]
+  })
+  return { winter: one('winter'), summer: one('summer') }
+}
+
+/** 写入前严格校验（update_periods 用）：12 节齐全、HH:MM、结束晚于开始。 */
+function parseSchedulePeriodsInput(raw) {
+  if (!raw || typeof raw !== 'object') return { error: 'periods 必须是包含 winter / summer 的对象' }
+  const out = {}
+  for (const key of ['winter', 'summer']) {
+    const label = key === 'winter' ? '冬季' : '夏季'
+    const list = raw[key]
+    if (!Array.isArray(list) || list.length !== SCHEDULE_PERIOD_COUNT) {
+      return { error: `${label}作息需要提供 12 节课的起止时间` }
+    }
+    const slots = []
+    for (let i = 0; i < SCHEDULE_PERIOD_COUNT; i += 1) {
+      const item = list[i]
+      const start = String(Array.isArray(item) ? item[0] : '').trim()
+      const end = String(Array.isArray(item) ? item[1] : '').trim()
+      if (!SCHEDULE_TIME_RE.test(start) || !SCHEDULE_TIME_RE.test(end)) {
+        return { error: `${label}第 ${i + 1} 节时间格式应为 HH:MM` }
+      }
+      if (end <= start) {
+        return { error: `${label}第 ${i + 1} 节结束时间必须晚于开始时间` }
+      }
+      slots.push([start, end])
+    }
+    out[key] = slots
+  }
+  return { value: out }
+}
+
 function normalizeScheduleCourse(raw) {
   if (!raw || typeof raw !== 'object') return null
   const id = String(raw.id || '').trim()
@@ -3503,6 +3826,7 @@ function normalizeScheduleCalendar(raw) {
   const events = Array.isArray(src.events) ? src.events.map(normalizeScheduleEvent).filter(Boolean) : []
   return {
     semester: normalizeScheduleSemester(src.semester),
+    periods: normalizeSchedulePeriods(src.periods),
     courses: sortScheduleCourses(courses),
     events: sortScheduleEvents(events),
   }
@@ -3566,6 +3890,7 @@ function saveScheduleCalendar(payload) {
     version: 1,
     updated_at: new Date().toISOString(),
     semester: norm.semester,
+    periods: norm.periods,
     courses: norm.courses,
     events: norm.events,
   }
@@ -3627,6 +3952,7 @@ async function handleScheduleCalendarRequest(request) {
       version: 1,
       updated_at: current.updated_at,
       semester: current.semester,
+      periods: current.periods,
       courses: current.courses,
       events: current.events,
     })
@@ -3645,6 +3971,7 @@ async function handleScheduleCalendarRequest(request) {
   const now = new Date().toISOString()
   const working = {
     semester: { ...current.semester },
+    periods: normalizeSchedulePeriods(current.periods),
     courses: current.courses.map((course) => ({ ...course })),
     events: current.events.map((event) => ({ ...event })),
   }
@@ -3669,6 +3996,23 @@ async function handleScheduleCalendarRequest(request) {
       return jsonResponse({ ok: false, error: `学期跨度不能超过 ${SCHEDULE_WEEK_MAX} 周` }, 400)
     }
     working.semester = { name, start, end }
+    return saveWorking()
+  }
+
+  if (action === 'update_periods') {
+    const source = body.periods && typeof body.periods === 'object' ? body.periods : body
+    const parsed = parseSchedulePeriodsInput(source)
+    if (parsed.error) return jsonResponse({ ok: false, error: parsed.error }, 400)
+    working.periods = parsed.value
+    return saveWorking()
+  }
+
+  if (action === 'reset_periods') {
+    const term = String(body.term || '').trim()
+    if (term !== 'winter' && term !== 'summer') {
+      return jsonResponse({ ok: false, error: 'term 只能是 winter 或 summer' }, 400)
+    }
+    working.periods[term] = defaultSchedulePeriods()[term]
     return saveWorking()
   }
 
@@ -3849,6 +4193,60 @@ function removeVideoSubtitleFile(record) {
   try { fs.unlinkSync(abs) } catch { /* 文件已经不在 */ }
 }
 
+// 删除本地网课记录时同时清理视频文件与关联字幕（仅限网课目录内的视频文件）。
+function removeVideoLocalFile(record) {
+  const result = { deleted: false, missing: false, skipped: false, removed: [], warning: '', error: '' }
+  if (!record || record.source !== 'local' || !record.path) {
+    result.skipped = true
+    return result
+  }
+  const abs = path.resolve(WORKBENCH_ROOT, record.path)
+  if (!VIDEO_EXTENSIONS.has(path.extname(abs).toLowerCase())) {
+    result.error = '记录路径不是视频文件，已取消删除'
+    return result
+  }
+  if (!isVideoPathSafe(abs)) {
+    result.error = '视频文件不在网课目录内，已取消删除'
+    return result
+  }
+  try {
+    fs.unlinkSync(abs)
+    result.deleted = true
+    result.removed.push(path.basename(abs))
+  } catch (error) {
+    if (error && error.code === 'ENOENT') {
+      result.missing = true
+      result.removed.push(path.basename(abs))
+    } else {
+      result.error = `删除视频文件失败：${error && error.message ? error.message : error}`
+      return result
+    }
+  }
+  const subtitles = new Set()
+  const base = path.join(path.dirname(abs), path.basename(abs, path.extname(abs)))
+  for (const ext of ['.vtt', '.srt']) {
+    const sidecar = `${base}${ext}`
+    if (isVideoPathSafe(sidecar)) subtitles.add(sidecar)
+  }
+  if (record.subtitle) {
+    const subAbs = path.resolve(WORKBENCH_ROOT, record.subtitle)
+    const subdir = path.resolve(VIDEO_SUBTITLE_DIR)
+    const rel = path.relative(subdir, subAbs)
+    if (rel && !rel.startsWith('..') && !path.isAbsolute(rel)) subtitles.add(subAbs)
+  }
+  for (const file of subtitles) {
+    try {
+      fs.unlinkSync(file)
+      result.removed.push(path.basename(file))
+    } catch (error) {
+      if (!error || error.code !== 'ENOENT') {
+        result.warning = `视频已删除，但字幕文件未删除：${error && error.message ? error.message : error}`
+      }
+    }
+  }
+  return result
+}
+
 function scanVideoFiles(lib) {
   fs.mkdirSync(VIDEO_DIR, { recursive: true })
   const found = []
@@ -3968,6 +4366,68 @@ function handleVideoStreamRequest(request) {
   })
 }
 
+function handleImmersiveWallpaperRequest(request) {
+  let theme = ''
+  let kind = 'video'
+  try {
+    const url = new URL(request.url)
+    theme = url.searchParams.get('theme') || ''
+    kind = url.searchParams.get('kind') || 'video'
+  } catch { /* 参数异常按未找到处理 */ }
+  if (!IMMERSIVE_WALLPAPER_DIR || !IMMERSIVE_WALLPAPER_THEMES.has(theme) || (kind !== 'video' && kind !== 'poster')) {
+    return new Response('not found', { status: 404 })
+  }
+  const abs = path.join(IMMERSIVE_WALLPAPER_DIR, `${theme}.${kind === 'poster' ? 'jpg' : 'mp4'}`)
+  let stat
+  try { stat = fs.statSync(abs) } catch { return new Response('not found', { status: 404 }) }
+  const size = stat.size
+  const type = kind === 'poster' ? 'image/jpeg' : 'video/mp4'
+  const etag = `"${theme}-${kind}-${size.toString(16)}-${Math.round(stat.mtimeMs).toString(16)}"`
+  const cacheHeaders = {
+    'accept-ranges': 'bytes',
+    'cache-control': 'public, max-age=86400',
+    etag,
+  }
+  if (request.headers.get('if-none-match') === etag) {
+    return new Response(null, { status: 304, headers: cacheHeaders })
+  }
+  if (request.method === 'HEAD') {
+    return new Response(null, { status: 200, headers: { ...cacheHeaders, 'content-type': type, 'content-length': String(size) } })
+  }
+  const range = request.headers.get('range')
+  if (!range) {
+    return new Response(Readable.toWeb(fs.createReadStream(abs)), {
+      status: 200,
+      headers: { ...cacheHeaders, 'content-type': type, 'content-length': String(size) },
+    })
+  }
+  const match = /^bytes=(\d*)-(\d*)$/.exec(String(range).trim())
+  if (!match) {
+    return new Response('range not satisfiable', { status: 416, headers: { 'content-range': `bytes */${size}` } })
+  }
+  let start = match[1] ? Number(match[1]) : NaN
+  let end = match[2] ? Number(match[2]) : NaN
+  if (Number.isNaN(start)) {
+    const suffix = Number.isNaN(end) ? 0 : end
+    start = Math.max(0, size - suffix)
+    end = size - 1
+  } else if (Number.isNaN(end) || end >= size) {
+    end = size - 1
+  }
+  if (!Number.isFinite(start) || start < 0 || start > end || start >= size) {
+    return new Response('range not satisfiable', { status: 416, headers: { 'content-range': `bytes */${size}` } })
+  }
+  return new Response(Readable.toWeb(fs.createReadStream(abs, { start, end })), {
+    status: 206,
+    headers: {
+      ...cacheHeaders,
+      'content-type': type,
+      'content-length': String(end - start + 1),
+      'content-range': `bytes ${start}-${end}/${size}`,
+    },
+  })
+}
+
 let videoWrite = Promise.resolve()
 
 function handleVideoRequest(request) {
@@ -4080,14 +4540,29 @@ function handleVideoRequest(request) {
 
     if (action === 'delete') {
       const id = String(body?.id || '')
-      const before = lib.videos.length
+      const record = lib.videos.find((item) => item.id === id)
+      if (!record) return jsonResponse({ ok: false, error: '找不到这个视频' }, 404)
+      const cleanup = removeVideoLocalFile(record)
+      if (cleanup.error) return jsonResponse({ ok: false, error: cleanup.error }, 409)
       lib.videos = lib.videos.filter((item) => item.id !== id)
-      if (lib.videos.length === before) return jsonResponse({ ok: false, error: '找不到这个视频' }, 404)
       if (!lib.categories.includes('未分类')) lib.categories.push('未分类')
       delete history.items[id]
       saveVideoLibrary(lib)
       saveVideoHistory(history)
-      return jsonResponse({ ok: true, message: '已移除' })
+      const message = cleanup.skipped
+        ? '已移除在线链接'
+        : cleanup.deleted
+          ? '已删除视频文件与关联字幕，并移除记录'
+          : cleanup.missing
+            ? '视频文件已不存在，已移除记录'
+            : '已移除记录'
+      return jsonResponse({
+        ok: true,
+        message: cleanup.warning || message,
+        file_deleted: cleanup.deleted,
+        file_missing: cleanup.missing,
+        removed_files: cleanup.removed,
+      })
     }
 
     if (action === 'history') {
@@ -4923,6 +5398,33 @@ function handleNotesRequest(request) {
       return jsonResponse({ ok: false, error: '请求体不是 JSON' }, 400)
     }
     const action = String(body?.action || 'add')
+    if (action === 'delete') {
+      const wanted = String(body?.id || '').replace(/\\/g, '/').trim()
+      if (!wanted) return jsonResponse({ ok: false, error: '缺少笔记 id' }, 400)
+      try {
+        await refreshNotes(true)
+        const note = (notesCache.data?.notes || []).find((item) => String(item.id).replace(/\\/g, '/') === wanted)
+        if (!note) return jsonResponse({ ok: false, error: '找不到这篇笔记，可能已被删除' }, 404)
+        if (note.source !== '06-笔记') {
+          return jsonResponse({ ok: false, error: '工作台内置学习文档受保护，只能删除 06-笔记 里的自定义笔记' }, 403)
+        }
+        const result = await runNotesScript(['delete', '--id', note.id])
+        notesCache = { at: 0, data: notesCache.data, error: null }
+        dashCache = { at: 0, data: dashCache.data, error: null }
+        await refreshNotes(true)
+        return jsonResponse({
+          ok: true,
+          message: result.stdout || '已删除笔记',
+          id: note.id,
+          path: String(note.path || '').replace(/\\/g, '/'),
+        })
+      } catch (error) {
+        return jsonResponse({
+          ok: false,
+          error: error && error.message ? error.message : String(error),
+        }, 400)
+      }
+    }
     if (action !== 'add') {
       return jsonResponse({ ok: false, error: `不支持的 action：${action}` }, 400)
     }
@@ -4977,6 +5479,19 @@ export function apply(_ctx, config) {
   try {
     if (_ctx && typeof _ctx.inject === 'function') {
       _ctx.inject(['connection'], (ctx) => {
+        try {
+          ctx.effect(() => {
+            const dispose = ctx.connection.fetch.register({
+              path: IMMERSIVE_WALLPAPER_ROUTE,
+              methods: ['GET'],
+              requestBody: 'buffered',
+              fetch: (request) => handleImmersiveWallpaperRequest(request),
+            })
+            return () => { void dispose() }
+          }, 'control-workbench: immersive wallpaper route')
+        } catch (error) {
+          console.warn('[control-workbench] 沉浸壁纸路由注册失败：', error)
+        }
         try {
           ctx.effect(() => {
             const dispose = ctx.connection.fetch.register({
