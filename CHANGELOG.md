@@ -1,5 +1,14 @@
 # Changelog
 
+## 未发布 — 界面说明与插图同步本地最新版（v1.11 预览）
+
+> 仅更新仓库文档与静态界面预览，同步本地插件 2026-12-20 的 v74–v77 改动；插件源码、`package.json` 版本（1.10.0）与 tag 不变，动态壁纸资产与对应代码尚未同步进本仓库快照。
+
+- **新增 v1.11 界面预览**：`assets/screenshots/v1.11-taskboard-deepseek.png`（当前任务看板列出具体任务）、`v1.11-theme-contact-sheet.png`（16 套本地动态壁纸联系表，1600×1188）、`v1.11-immersive-{seaside-town,water-train,aurora-snow,shinkai-rain}.png`（1600×900）与 `v1.11-immersive-water-train-mobile.png`（780×1688）；均为真实组件实拍，示意数据。
+- **README / README.en / docs/panels / docs/screenshots / 插件 README 同步**：沉浸学习由「16 套纯 CSS 主题」更新为「16 套本地动态壁纸 + 原 CSS 场景回退」（服务端只读流式路由、壁纸层 `wallState` 与淡入 / 海报 / CSS 三级回退、9 秒弱网降级、后台暂停续播、减少动效仅海报、每主题 `--imm-veil-rgb` 柔光遮罩、海报缩略图色点）；当前任务看板更新为「先列具体任务、摘要折叠进每列底部 `<details class="cwb-taskboard-meta">`」，五类可执行卡与 `calendar_todos` 只读汇总口径同步写入。
+- **历史保留**：v1.8 纯 CSS 场景截图标注为历史存档，v1.8 联系表继续保留；v1.10 及其之前版本条目未改。
+- **校验**：`node scripts/check.mjs` 为 78✓ / 0! / 0✗；README 中所有图片引用均指向 `assets/screenshots/` 实际存在的文件。
+
 ## 1.10.0 — 全模块体验增强、统一 8 步自适应一键配置与通用化同步
 
 > 汇总同步本地插件 v0.60–v0.66（合并记为本地 `0.67.0`）；三风格名称（Claude / ChatGPT / DeepSeek）与通用化约定保持不变，不带回已回滚的 AI 图标、徽章与水印。
