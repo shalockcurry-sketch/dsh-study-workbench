@@ -16,18 +16,18 @@ window.__ModuleLoader__.load({
 
     const FEATURES = [
       { id: "coach", kind: "技能", label: "学习流程教练", hint: "每日闭环 · 复习调度 · 周复盘" },
-      { id: "theory", kind: "技能", label: "概念讲解与解题批改", hint: "按科目讲解 · 推导 · 批改" },
+      { id: "theory", kind: "技能", label: "概念讲解与解题批改", hint: "自控原理推导与解题批改" },
       { id: "tutor", kind: "技能", label: "追问讲解与诊断补强", hint: "六段讲解 · 主动提问 · 掌握诊断" },
-      { id: "simlab", kind: "技能", label: "仿真实验", hint: "Python / 数值实验与出图" },
+      { id: "simlab", kind: "技能", label: "仿真实验", hint: "python-control 仿真与出图" },
       { id: "model", kind: "技能", label: "三维建模", hint: "Blender 白模 · 曲面 · 装配 · 导出" },
-      { id: "pack", kind: "技能", label: "专业包构建", hint: "把任意专业接进工作台" },
-      { id: "kaoyan", kind: "技能", label: "考试规划与择校", hint: "时间轴 · 择校 · 真题策略" },
+      { id: "measurement", kind: "技能", label: "测控基础", hint: "误差 · 传感器 · 信号采集" },
+      { id: "kaoyan", kind: "技能", label: "考研规划与择校", hint: "时间轴 · 择校 · 真题策略" },
       { id: "research", kind: "技能", label: "科研入门", hint: "文献 · 复现 · 联系导师" },
       { id: "web", kind: "行为", label: "联网检索", hint: "off 时人设不使用联网检索" },
       { id: "schedule", kind: "行为", label: "定时提醒", hint: "off 时人设不创建定时任务" },
       { id: "ask", kind: "行为", label: "主动提问与追问", hint: "off 时不用 ask_user，改为正文轻提问" },
       { id: "todo", kind: "行为", label: "任务清单", hint: "off 时不用 todo_write" },
-      { id: "cockpit", kind: "行为", label: "看板数据与诊断", hint: "off 时不引用看板数据 / 诊断脚本 / 学习档案" },
+      { id: "cockpit", kind: "行为", label: "驾驶舱与诊断脚本", hint: "off 时不引用驾驶舱 / 诊断.py / 学习档案" },
       { id: "quiz", kind: "行为", label: "抽测自测", hint: "off 时不主动抽题考问" },
       { id: "mindmap", kind: "行为", label: "思维导图", hint: "off 时不引用 / 不重建导图" },
     ];
@@ -2824,6 +2824,59 @@ window.__ModuleLoader__.load({
       @media (prefers-reduced-motion: reduce) {
         .cwb-imm.is-running .cwb-imm-clock { transform: none; }
       }
+      /* ── 本轮目标与完成动作：保持在中央阅读区，移动端可触达，不写学习台账 ── */
+      .cwb-imm-goal {
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        width: min(520px, 100%); min-height: 32px; margin-top: 7px; padding: 6px 10px;
+        border: 1px solid var(--imm-line); border-radius: 999px; background: var(--imm-card);
+        color: var(--imm-muted); font: inherit; font-size: 9px; line-height: 1.4; cursor: pointer;
+        box-shadow: var(--imm-shadow); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      }
+      .cwb-imm-goal:hover { border-color: var(--imm-accent); color: var(--imm-ink); }
+      .cwb-imm-goal > span { flex: none; color: var(--imm-accent); letter-spacing: 0.08em; }
+      .cwb-imm-goal > b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--imm-ink); font-weight: 560; }
+      .cwb-imm-goal > kbd { flex: none; padding: 2px 5px; border: 1px solid var(--imm-line); border-radius: 5px; color: var(--imm-muted); font: inherit; font-size: 8px; }
+      .cwb-imm-goal.is-custom { border-color: var(--imm-accent); background: var(--imm-card-strong); }
+      .cwb-imm-goal-editor {
+        display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;
+        width: min(580px, 100%); margin-top: 7px; padding: 6px 8px;
+        border: 1px solid var(--imm-accent); border-radius: 13px; background: var(--imm-card-strong); box-shadow: var(--imm-shadow);
+      }
+      .cwb-imm-goal-input {
+        flex: 1; min-width: 160px; height: 30px; padding: 0 8px; border: 1px solid var(--imm-line);
+        border-radius: 8px; outline: none; background: transparent; color: var(--imm-ink); font: inherit; font-size: 10px;
+      }
+      .cwb-imm-goal-input:focus { border-color: var(--imm-accent); box-shadow: 0 0 0 3px var(--imm-accent-soft); }
+      .cwb-imm-goal-editor button, .cwb-imm-complete button {
+        min-height: 28px; padding: 5px 10px; border: 1px solid var(--imm-line); border-radius: 999px;
+        background: transparent; color: var(--imm-ink); font: inherit; font-size: 9px; cursor: pointer; white-space: nowrap;
+      }
+      .cwb-imm-goal-editor .cwb-imm-goal-save, .cwb-imm-complete .cwb-imm-complete-again { border-color: var(--imm-accent); background: var(--imm-accent); color: var(--imm-on-accent); }
+      .cwb-imm-complete {
+        display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap;
+        max-width: min(600px, 100%); margin-top: 12px; padding: 7px 9px;
+        border: 1px solid var(--imm-line); border-radius: 12px; background: var(--imm-card-strong);
+        color: var(--imm-ink); font-size: 9.5px; line-height: 1.5; box-shadow: var(--imm-shadow);
+      }
+      .cwb-imm-complete > span { max-width: 100%; overflow-wrap: anywhere; }
+      .cwb-imm.is-wallpaper .cwb-imm-goal, .cwb-imm.is-wallpaper .cwb-imm-goal-editor, .cwb-imm.is-wallpaper .cwb-imm-complete {
+        background: rgba(var(--imm-veil-rgb), 0.88); color: var(--imm-ink);
+      }
+      @media (max-width: 860px) {
+        .cwb-imm-goal { min-height: 36px; margin-top: 4px; }
+        .cwb-imm-goal-editor { margin-top: 4px; }
+        .cwb-imm-goal-editor button, .cwb-imm-complete button { min-height: 34px; }
+        .cwb-imm-complete { margin-top: 8px; }
+      }
+      @media (max-width: 420px) {
+        .cwb-imm-goal { max-width: calc(100vw - 32px); }
+        .cwb-imm-goal > kbd { display: none; }
+        .cwb-imm-goal-input { min-width: 140px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cwb-imm-goal, .cwb-imm-goal-editor, .cwb-imm-complete { transition: none; animation: none; }
+      }
+
       /* ── v75 沉浸学习：真实动态壁纸层（16 套本地视频 + 首帧海报；减弱动效/加载失败时回退原 CSS 场景） ── */
       .cwb-imm { --imm-veil-rgb: 6, 14, 26; --imm-veil-top: 0.58; --imm-veil-mid: 0.10; --imm-veil-low: 0.32; --imm-veil-bottom: 0.58; --imm-veil-edge: 0.46; --imm-veil-center: 0.26; }
       .cwb-imm[data-theme="paper"], .cwb-imm[data-theme="mist"], .cwb-imm[data-theme="forest"], .cwb-imm[data-theme="sakura"],
@@ -3035,6 +3088,58 @@ window.__ModuleLoader__.load({
       .cwb-note-button { display: block; width: 100%; border: 0; border-bottom: 1px solid rgba(127,127,127,0.14); background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer; }
       .cwb-note-button:last-child { border-bottom: none; }
       .cwb-note-button:hover { background: rgba(76,141,255,0.06); }
+      .cwb-notes-view .cwb-note-list { max-height: 560px; }
+      .cwb-note-moved { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 12px; border: 1px dashed rgba(127,127,127,0.3); border-radius: 10px; }
+      .cwb-note-moved > div { display: flex; flex-direction: column; gap: 3px; min-width: 220px; flex: 1 1 320px; }
+      .cwb-note-moved b { font-size: 13px; }
+      .cwb-note-moved span { font-size: 12px; opacity: 0.68; line-height: 1.55; }
+      .cwb-paper-list { display: flex; flex-direction: column; gap: 10px; }
+      .cwb-paper-card { border: 1px solid rgba(127,127,127,0.2); border-radius: 11px; padding: 11px 12px; background: rgba(127,127,127,0.045); display: flex; flex-direction: column; gap: 7px; }
+      .cwb-paper-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+      .cwb-paper-title-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+      .cwb-paper-title { font-size: 13.5px; line-height: 1.4; overflow-wrap: anywhere; }
+      .cwb-paper-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .cwb-paper-actions .cwb-mini { border: 1px solid rgba(127,127,127,0.24); background: transparent; border-radius: 6px; padding: 4px 8px; font-size: 11.5px; cursor: pointer; color: inherit; }
+      .cwb-paper-actions .cwb-mini:hover:not(:disabled) { background: rgba(127,127,127,0.1); }
+      .cwb-paper-actions .cwb-mini:disabled { opacity: 0.5; cursor: default; }
+      .cwb-paper-actions .cwb-paper-analyze { border-color: rgba(76,141,255,0.45); color: #4c8dff; }
+      .cwb-paper-actions .cwb-paper-del-confirm { border-color: rgba(220,38,38,0.62); color: #dc2626; }
+      .cwb-paper-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11.5px; opacity: 0.72; }
+      .cwb-paper-meta span { white-space: nowrap; }
+      .cwb-paper-meta .cwb-paper-missing { color: #b45309; opacity: 1; white-space: normal; }
+      .cwb-paper-analysis-bar { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; padding-top: 7px; border-top: 1px dashed rgba(127,127,127,0.2); font-size: 12px; }
+      .cwb-paper-analysis-bar.is-empty { opacity: 0.72; }
+      .cwb-paper-analysis-summary { flex: 1 1 220px; min-width: 0; }
+      .cwb-paper-analysis-bar a.cwb-mini { text-decoration: none; border: 1px solid rgba(127,127,127,0.26); border-radius: 6px; padding: 3px 8px; font-size: 11.5px; color: inherit; white-space: nowrap; }
+      .cwb-paper-analysis-bar a.cwb-paper-open { border-color: rgba(76,141,255,0.45); color: #4c8dff; }
+      .cwb-paper-analysis-bar button.cwb-mini { border: 1px solid rgba(127,127,127,0.26); background: transparent; border-radius: 6px; padding: 3px 8px; font-size: 11.5px; color: inherit; cursor: pointer; }
+      .cwb-paper-summary { display: flex; flex-direction: column; gap: 4px; padding: 7px 8px; border-radius: 8px; background: rgba(127,127,127,0.07); }
+      .cwb-paper-summary-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: 12px; }
+      .cwb-paper-summary-row b { flex: 0 0 auto; }
+      .cwb-paper-summary-row .cwb-paper-answer { flex: 1 1 180px; min-width: 0; overflow-wrap: anywhere; }
+      .cwb-paper-summary-row em { font-style: normal; font-size: 11px; opacity: 0.58; }
+      .cwb-paper-source summary { cursor: pointer; font-size: 11.5px; opacity: 0.65; }
+      .cwb-paper-source pre { margin: 6px 0 0; padding: 8px 10px; border-radius: 8px; background: rgba(127,127,127,0.08); font-size: 11.5px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow: auto; }
+      .cwb-paper-form { margin: 6px 0 12px; }
+      .cwb-paper-textarea { min-height: 190px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.6; }
+      .cwb-paper-form-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+      .cwb-paper-file { position: relative; overflow: hidden; cursor: pointer; border: 1px solid rgba(127,127,127,0.28); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; }
+      .cwb-paper-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+      .cwb-paper-empty { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; text-align: left; padding: 14px; line-height: 1.65; }
+      .cwb-paper-empty b { font-size: 13px; }
+      .cwb-paper-empty span { font-size: 12px; opacity: 0.72; }
+      .cwb-paper-msg-link { margin-left: 8px; }
+      .cwb-vplayer-subpop { max-width: min(340px, calc(100vw - 32px)); }
+      .cwb-vplayer-subjob { display: flex; flex-direction: column; gap: 5px; padding: 7px 8px; border: 1px solid rgba(127,127,127,0.24); border-radius: 8px; background: rgba(127,127,127,0.08); }
+      .cwb-vplayer-subjob.is-error { border-color: rgba(220,38,38,0.45); }
+      .cwb-vplayer-subjob-head { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; }
+      .cwb-vplayer-subjob-bar { height: 6px; border-radius: 999px; background: rgba(127,127,127,0.22); overflow: hidden; }
+      .cwb-vplayer-subjob-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #4c8dff, #3bb6ff); transition: width 0.25s ease; }
+      .cwb-vplayer-subjob-msg { font-size: 11px; opacity: 0.78; line-height: 1.45; }
+      .cwb-vplayer-subjob-meta { font-size: 10.5px; opacity: 0.62; }
+      .cwb-vplayer-btn.is-subgen { animation: cwbSubPulse 1.4s ease-in-out infinite; }
+      @keyframes cwbSubPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+      @media (prefers-reduced-motion: reduce) { .cwb-vplayer-btn.is-subgen { animation: none; } }
       .cwb-note-dialog-mask { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(4,8,18,0.78); backdrop-filter: blur(8px); }
       .cwb-note-dialog { display: flex; flex-direction: column; width: min(860px, 94vw); max-height: 88vh; overflow: hidden; border: 1px solid rgba(127,127,127,0.24); border-radius: 14px; background: #101827; box-shadow: 0 24px 80px rgba(0,0,0,0.5); }
       .cwb-note-dialog-head { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; padding: 11px 13px; border-bottom: 1px solid rgba(127,127,127,0.14); }
@@ -3791,6 +3896,24 @@ window.__ModuleLoader__.load({
       .cwb-video-statuschip.is-on { opacity: 1; color: #d9f4ff; font-weight: 600; border-color: rgba(111,214,255,0.55); background: rgba(111,214,255,0.14); }
       .cwb-video-statuschip em { font-style: normal; font-size: 9px; opacity: 0.6; }
       .cwb-video-cats { display: flex; gap: 5px; flex-wrap: wrap; }
+      .cwb-video-filterbar {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 7px 0;
+        padding: 7px 10px; border: 1px solid var(--cw-line); border-radius: 9px;
+        background: var(--cw-panel-soft, rgba(127,127,127,0.055)); color: var(--cw-muted);
+        font-size: 10.5px; line-height: 1.5;
+      }
+      .cwb-video-filterbar b { color: var(--cw-text); font-variant-numeric: tabular-nums; }
+      .cwb-video-filterclear {
+        margin-left: auto; min-height: 26px; padding: 3px 9px; border: 1px solid var(--cw-line);
+        border-radius: 7px; background: transparent; color: var(--cw-text); font: inherit; cursor: pointer;
+      }
+      .cwb-video-filterclear:hover { border-color: var(--cw-clay); color: var(--cw-clay); }
+      .cwb-video-filterclear:focus-visible, .cwb-imm-goal:focus-visible, .cwb-imm-goal-editor button:focus-visible,
+      .cwb-imm-complete button:focus-visible { outline: 2px solid var(--imm-accent, #4c8dff); outline-offset: 3px; }
+      @media (max-width: 620px) {
+        .cwb-video-filterbar { gap: 5px 9px; }
+        .cwb-video-filterclear { margin-left: 0; min-height: 32px; }
+      }
       .cwb-video-chip {
         display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px;
         border: 1px solid rgba(127,127,127,0.18); border-radius: 999px;
@@ -5034,6 +5157,115 @@ window.__ModuleLoader__.load({
       }
       .cwb-vibe-statrow span { color: var(--cw-muted); opacity: 1; }
       .cwb-vibe-statrow b { color: var(--cw-ink); opacity: 1; }
+      .cwb-vibe-statrow .cwb-vibe-today { padding: 1px 8px; border: 1px solid var(--cw-clay-line); border-radius: 999px; background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-weight: 600; }
+      .cwb-vibe-statrow .cwb-vibe-today.is-done { border-color: #86c9a3; background: rgba(46, 160, 101, 0.12); color: #1f7a4d; }
+      .cwb-vibe-statrow .cwb-vibe-prefbadge { padding: 1px 8px; border: 1px dashed var(--cw-line-strong); border-radius: 999px; color: var(--cw-muted); font-size: 9.5px; }
+      .cwb-en-page { min-height: 100%; padding: 22px 20px 52px; background: var(--cw-bg); color: var(--cw-ink); }
+      .cwb-en-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+      .cwb-en-hero { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 22px; border: 1px solid var(--cw-line); border-radius: 18px; background: linear-gradient(135deg, var(--cw-surface), var(--cw-surface-soft) 60%, var(--cw-clay-soft)); box-shadow: var(--cw-shadow-sm); }
+      .cwb-en-hero-main { min-width: 0; flex: 1 1 auto; }
+      .cwb-en-kicker { margin-bottom: 5px; color: var(--cw-clay-deep); font-size: 9.5px; font-weight: 700; letter-spacing: 1.2px; }
+      .cwb-en-hero h3 { margin: 0; color: var(--cw-ink); font-size: 22px; line-height: 1.3; letter-spacing: -0.3px; }
+      .cwb-en-hero p { margin: 7px 0 0; max-width: 680px; color: var(--cw-muted); font-size: 12px; line-height: 1.75; }
+      .cwb-en-statrow { display: flex; flex-wrap: wrap; gap: 8px 13px; margin-top: 12px; color: var(--cw-muted); font-size: 10px; }
+      .cwb-en-statrow b { margin-right: 3px; color: var(--cw-ink); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .cwb-en-mark { flex: 0 0 auto; width: 68px; height: 68px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--cw-clay-line); border-radius: 18px; background: var(--cw-surface); color: var(--cw-clay-deep); box-shadow: var(--cw-shadow-sm); }
+      .cwb-en-mark b { font-size: 24px; line-height: 1; letter-spacing: -1px; font-family: "Georgia", "Times New Roman", serif; }
+      .cwb-en-mark span { margin-top: 3px; font-size: 8px; letter-spacing: 1.4px; opacity: 0.75; }
+      .cwb-en-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 5px; border: 1px solid var(--cw-line); border-radius: 13px; background: var(--cw-surface); width: fit-content; max-width: 100%; }
+      .cwb-en-tab { display: inline-flex; align-items: center; gap: 6px; min-height: 31px; padding: 0 12px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--cw-muted); font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+      .cwb-en-tab:hover { color: var(--cw-ink); background: var(--cw-surface-soft); }
+      .cwb-en-tab.is-on { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-en-tab em { min-width: 17px; padding: 0 5px; border-radius: 999px; background: var(--cw-surface); color: var(--cw-muted); font-style: normal; font-size: 9.5px; line-height: 17px; text-align: center; }
+      .cwb-en-tab.is-on em { color: var(--cw-clay-deep); }
+      .cwb-en-notice { padding: 9px 12px; border: 1px solid var(--cw-clay-line); border-radius: 10px; background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-size: 11px; line-height: 1.65; overflow-wrap: anywhere; }
+      .cwb-en-panel { display: flex; flex-direction: column; gap: 12px; }
+      .cwb-en-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .cwb-en-card { padding: 14px 15px; border: 1px solid var(--cw-line); border-radius: 14px; background: var(--cw-surface); box-shadow: var(--cw-shadow-sm); min-width: 0; }
+      .cwb-en-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+      .cwb-en-card-head h4 { margin: 0; color: var(--cw-ink); font-size: 13px; line-height: 1.4; }
+      .cwb-en-card-head small { display: block; margin-top: 3px; color: var(--cw-muted); font-size: 10px; line-height: 1.55; }
+      .cwb-en-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .cwb-en-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+      .cwb-en-field.is-wide { grid-column: 1 / -1; }
+      .cwb-en-field > span { color: var(--cw-muted); font-size: 10px; font-weight: 600; }
+      .cwb-en-input, .cwb-en-textarea, .cwb-en-select { width: 100%; box-sizing: border-box; border: 1px solid var(--cw-line-strong); border-radius: 9px; background: var(--cw-surface); color: var(--cw-ink); font: inherit; font-size: 10.5px; line-height: 1.6; padding: 7px 9px; outline: none; }
+      .cwb-en-textarea { resize: vertical; min-height: 76px; }
+      .cwb-en-input:focus, .cwb-en-textarea:focus, .cwb-en-select:focus { border-color: var(--cw-clay); box-shadow: 0 0 0 2px var(--cw-clay-soft); }
+      .cwb-en-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+      .cwb-en-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 29px; padding: 0 11px; border: 1px solid var(--cw-line-strong); border-radius: 9px; background: var(--cw-surface); color: var(--cw-ink); font: inherit; font-size: 10.5px; font-weight: 650; cursor: pointer; white-space: nowrap; transition: all 0.15s ease; }
+      .cwb-en-btn:hover:not(:disabled) { border-color: var(--cw-clay); color: var(--cw-clay-deep); }
+      .cwb-en-btn:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
+      .cwb-en-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+      .cwb-en-btn.primary { border-color: var(--cw-clay); background: var(--cw-clay); color: #fff; }
+      .cwb-en-btn.primary:hover:not(:disabled) { background: var(--cw-clay-deep); color: #fff; }
+      .cwb-en-btn.soft { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-en-btn.danger { color: var(--cw-red); border-color: rgba(190, 80, 70, 0.3); background: var(--cw-red-soft); }
+      .cwb-en-btn.sm { min-height: 25px; padding: 0 8px; font-size: 9.5px; border-radius: 7px; }
+      .cwb-en-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+      .cwb-en-chip { display: inline-flex; align-items: center; min-height: 24px; padding: 0 9px; border: 1px solid var(--cw-line); border-radius: 999px; background: var(--cw-surface-soft); color: var(--cw-muted); font: inherit; font-size: 9.5px; font-weight: 600; cursor: pointer; }
+      .cwb-en-chip.is-on { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-en-search { min-width: 150px; flex: 1 1 150px; max-width: 260px; }
+      .cwb-en-wordlist, .cwb-en-sentlist, .cwb-en-essaylist { display: flex; flex-direction: column; gap: 7px; }
+      .cwb-en-wordrow { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 9px 10px; border: 1px solid var(--cw-line); border-radius: 10px; background: var(--cw-surface-soft); }
+      .cwb-en-wordmain { min-width: 0; flex: 1 1 auto; }
+      .cwb-en-wordmain b { color: var(--cw-ink); font-size: 12.5px; font-family: "Georgia", "Times New Roman", serif; }
+      .cwb-en-wordmain em { margin-left: 6px; color: var(--cw-muted); font-size: 9.5px; font-style: normal; }
+      .cwb-en-wordmain p { margin: 3px 0 0; color: var(--cw-ink-2); font-size: 10.5px; line-height: 1.65; overflow-wrap: anywhere; }
+      .cwb-en-wordmain small { display: block; margin-top: 2px; color: var(--cw-muted); font-size: 9.5px; line-height: 1.55; overflow-wrap: anywhere; }
+      .cwb-en-status { display: inline-flex; align-items: center; margin-left: 5px; padding: 0 6px; border-radius: 999px; font-size: 8.5px; font-weight: 650; line-height: 17px; vertical-align: middle; }
+      .cwb-en-status.new { background: var(--cw-surface); color: var(--cw-muted); border: 1px solid var(--cw-line); }
+      .cwb-en-status.learning { background: var(--cw-clay-soft); color: var(--cw-clay-deep); border: 1px solid var(--cw-clay-line); }
+      .cwb-en-status.mastered { background: rgba(46, 160, 101, 0.12); color: #1f7a4d; border: 1px solid #86c9a3; }
+      .cwb-en-empty { padding: 14px 12px; border: 1px dashed var(--cw-line-strong); border-radius: 10px; background: var(--cw-surface-soft); color: var(--cw-muted); font-size: 10.5px; line-height: 1.7; text-align: center; }
+      .cwb-en-progress { height: 5px; margin-top: 8px; border-radius: 999px; background: var(--cw-line); overflow: hidden; }
+      .cwb-en-progress i { display: block; height: 100%; border-radius: inherit; background: var(--cw-clay); transition: width 0.25s ease; }
+      .cwb-en-progress.is-done i { background: #2ea065; }
+      .cwb-en-flash { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 16px; border: 1px solid var(--cw-clay-line); border-radius: 14px; background: linear-gradient(180deg, var(--cw-clay-soft), var(--cw-surface) 70%); text-align: center; }
+      .cwb-en-flash-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--cw-muted); font-size: 10px; }
+      .cwb-en-flash-word { color: var(--cw-ink); font-family: "Georgia", "Times New Roman", serif; font-size: 30px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+      .cwb-en-flash-phon { color: var(--cw-muted); font-size: 12px; }
+      .cwb-en-flash-answer { width: 100%; max-width: 600px; padding: 10px 12px; border: 1px solid var(--cw-line); border-radius: 10px; background: var(--cw-surface); text-align: left; }
+      .cwb-en-flash-answer b { display: block; color: var(--cw-ink); font-size: 12px; line-height: 1.6; }
+      .cwb-en-flash-answer p { margin: 5px 0 0; color: var(--cw-ink-2); font-size: 10.5px; line-height: 1.7; }
+      .cwb-en-flash-hint { color: var(--cw-muted); font-size: 10.5px; line-height: 1.6; }
+      .cwb-en-clauses { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
+      .cwb-en-clause { display: flex; align-items: flex-start; gap: 8px; padding: 7px 9px; border: 1px solid var(--cw-line); border-radius: 9px; background: var(--cw-surface-soft); }
+      .cwb-en-clause b { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 19px; height: 19px; border-radius: 6px; background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-size: 9px; }
+      .cwb-en-clause span { flex: 1 1 auto; min-width: 0; color: var(--cw-ink-2); font-size: 10.5px; line-height: 1.65; overflow-wrap: anywhere; }
+      .cwb-en-clause em { flex: 0 0 auto; color: var(--cw-muted); font-size: 9px; font-style: normal; white-space: nowrap; }
+      .cwb-en-sentitem, .cwb-en-essayitem { border: 1px solid var(--cw-line); border-radius: 10px; background: var(--cw-surface-soft); padding: 9px 10px; }
+      .cwb-en-sentitem summary { cursor: pointer; color: var(--cw-ink); font-size: 11.5px; line-height: 1.65; overflow-wrap: anywhere; font-family: "Georgia", "Times New Roman", serif; }
+      .cwb-en-sentitem-body { margin-top: 8px; }
+      .cwb-en-essayitem { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+      .cwb-en-essaymain { min-width: 0; flex: 1 1 220px; }
+      .cwb-en-essaymain b { display: block; color: var(--cw-ink); font-size: 11.5px; line-height: 1.5; overflow-wrap: anywhere; }
+      .cwb-en-essaymain small { display: block; margin-top: 2px; color: var(--cw-muted); font-size: 9.5px; }
+      .cwb-en-essaymain p { margin: 4px 0 0; color: var(--cw-ink-2); font-size: 10px; line-height: 1.6; overflow-wrap: anywhere; }
+      .cwb-en-planrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 10px; border: 1px solid var(--cw-line); border-radius: 10px; background: var(--cw-surface-soft); }
+      .cwb-en-planrow b { display: block; color: var(--cw-ink); font-size: 11px; }
+      .cwb-en-planrow small { display: block; margin-top: 2px; color: var(--cw-muted); font-size: 9.5px; }
+      .cwb-en-planval { color: var(--cw-clay-deep); font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+      .cwb-en-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+      .cwb-en-day { padding: 7px 4px; border: 1px solid var(--cw-line); border-radius: 9px; background: var(--cw-surface-soft); text-align: center; }
+      .cwb-en-day.is-today { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); }
+      .cwb-en-day.is-done { border-color: #86c9a3; background: rgba(46, 160, 101, 0.1); }
+      .cwb-en-day span { display: block; color: var(--cw-muted); font-size: 8.5px; }
+      .cwb-en-day b { display: block; margin: 2px 0; color: var(--cw-ink); font-size: 10px; font-variant-numeric: tabular-nums; }
+      .cwb-en-day em { display: block; color: var(--cw-muted); font-size: 8px; font-style: normal; }
+      .cwb-en-foot { color: var(--cw-faint); font-size: 9.5px; line-height: 1.6; }
+      @media (max-width: 720px) {
+        .cwb-en-page { padding: 14px 12px 40px; }
+        .cwb-en-hero { padding: 15px; border-radius: 14px; }
+        .cwb-en-hero h3 { font-size: 18px; }
+        .cwb-en-mark { width: 52px; height: 52px; border-radius: 14px; }
+        .cwb-en-mark b { font-size: 19px; }
+        .cwb-en-form { grid-template-columns: minmax(0, 1fr); }
+        .cwb-en-wordrow { flex-direction: column; }
+        .cwb-en-planrow { grid-template-columns: minmax(0, 1fr); }
+        .cwb-en-week { gap: 4px; }
+        .cwb-en-tab { padding: 0 9px; font-size: 10.5px; }
+      }
       .cwb-vibe-library { gap: 8px; margin: 12px 0 14px; }
       .cwb-vibe-lesson-card {
         --vibe-accent: var(--cw-clay) !important;
@@ -5778,7 +6010,7 @@ window.__ModuleLoader__.load({
          全板块联动优化（v0.31.0）
          本周节奏条 / 笔记排序与加载更多 / 资源随机与记忆 / 网课筛选 / Vibe 状态筛选
          ============================================================ */
-      /* 学习看板 · 笔记排序与分页 */
+      /* 控制学习 · 笔记排序与分页 */
       .cwb-note-tools .cwb-note-sort { flex: 0 0 auto; min-width: 108px; }
       .cwb-note-more {
         display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -6976,7 +7208,7 @@ window.__ModuleLoader__.load({
       .cwb-wb-resume-arrow { font-size: 13px; line-height: 1; }
       .cwb-board[data-cw-style="claude"] .cwb-wb-home-title { font-size: 34px; }
       
-      /* 核心入口：学习看板大卡，横向信息 + 右侧主操作 */
+      /* 核心入口：控制学习大卡，横向信息 + 右侧主操作 */
       .cwb-wb-branch.is-feature {
         width: 100%; display: flex; flex-direction: row; align-items: center; gap: 20px;
         min-height: 178px; padding: 24px 24px 22px; border-radius: 20px; overflow: hidden;
@@ -14208,47 +14440,49 @@ window.__ModuleLoader__.load({
       .cwb-qs-folder-result.is-ok b { color: #1f7a4a; }
       .cwb-qs-folder-result.is-error { border-color: rgba(220, 70, 50, 0.3); background: rgba(220, 70, 50, 0.09); }
       .cwb-qs-folder-result.is-error b { color: #a52a20; }
-      /* 界面风格选择卡（每张卡按自己的风格着色，与当前弹层风格无关） */
+      /* 界面风格选择卡（每张卡按工作台实际风格着色，与当前弹层风格无关） */
       .cwb-qs-styles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
       .cwb-qs-style {
-        --qs-card-bg: #fffaf2; --qs-card-ink: #2c2520; --qs-card-muted: #857666;
-        --qs-card-line: rgba(140, 105, 70, 0.32); --qs-card-accent: #b4552d; --qs-card-radius: 14px 14px 14px 6px;
+        --qs-card-bg: #FFFBF4; --qs-card-ink: #2A211B; --qs-card-muted: #7A6A5C;
+        --qs-card-line: #E2D1BC; --qs-card-accent: #C05A36; --qs-card-radius: 14px;
         position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr) 18px; gap: 9px; align-items: start;
         padding: 11px 11px 10px; border-radius: var(--qs-card-radius);
         border: 1px solid var(--qs-card-line); background: var(--qs-card-bg); color: var(--qs-card-ink);
         text-align: left; cursor: pointer; transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
       }
       .cwb-qs-style[data-style="chatgpt"] {
-        --qs-card-bg: #ffffff; --qs-card-ink: #0d0d0d; --qs-card-muted: #666666;
-        --qs-card-line: #c9c9c9; --qs-card-accent: #0d0d0d; --qs-card-radius: 4px;
-        font-family: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+        --qs-card-bg: #FFFFFF; --qs-card-ink: #0D0D0D; --qs-card-muted: #6B6B6B;
+        --qs-card-line: #111111; --qs-card-accent: #10A37F; --qs-card-radius: 7px;
+        border-width: 1.5px;
       }
       .cwb-qs-style[data-style="dsh"] {
-        --qs-card-bg: linear-gradient(160deg, #0c1b31, #112c4c); --qs-card-ink: #e9f3ff; --qs-card-muted: #93a8c6;
-        --qs-card-line: rgba(96, 176, 255, 0.34); --qs-card-accent: #5fd8ff; --qs-card-radius: 14px;
+        --qs-card-bg: linear-gradient(160deg, #F8FBFF, #EAF1FF); --qs-card-ink: #101C35; --qs-card-muted: #5F7190;
+        --qs-card-line: rgba(77, 107, 254, 0.32); --qs-card-accent: #4D6BFE; --qs-card-radius: 4px 12px 4px 12px;
       }
       .cwb-qs-style:hover { border-color: var(--qs-card-accent); transform: translateY(-1px); }
       .cwb-qs-style.is-on { border-color: var(--qs-card-accent); box-shadow: 0 0 0 2px var(--qs-card-accent); }
-      .cwb-qs-style[data-style="dsh"].is-on { box-shadow: 0 0 0 1px #4cd2ff, 0 0 20px rgba(76, 210, 255, 0.34); }
+      .cwb-qs-style[data-style="claude"].is-on { border-color: #C05A36; box-shadow: 0 0 0 2px rgba(192, 90, 54, 0.14); }
+      .cwb-qs-style[data-style="chatgpt"].is-on { border-color: #111111; box-shadow: 3px 3px 0 #10A37F; }
+      .cwb-qs-style[data-style="dsh"].is-on { border-color: #4D6BFE; box-shadow: 0 0 0 2px rgba(77, 107, 254, 0.16), 0 0 16px rgba(56, 189, 248, 0.14); }
       .cwb-qs-style:focus-visible { outline: 2px solid var(--qs-card-accent); outline-offset: 2px; }
       .cwb-qs-style-swatch {
         display: flex; flex-direction: column; justify-content: center; gap: 3px; width: 34px; height: 34px;
         padding: 6px 6px; border-radius: 9px; overflow: hidden;
       }
       .cwb-qs-style-swatch i { display: block; height: 4px; border-radius: 2px; }
-      .cwb-qs-style[data-style="claude"] .cwb-qs-style-swatch { background: #fff4e4; box-shadow: inset 0 0 0 1px rgba(140, 105, 70, 0.25); }
-      .cwb-qs-style[data-style="claude"] .cwb-qs-style-swatch i:nth-child(1) { background: #c15f3c; }
-      .cwb-qs-style[data-style="claude"] .cwb-qs-style-swatch i:nth-child(2) { background: #e2a45f; width: 72%; }
-      .cwb-qs-style[data-style="claude"] .cwb-qs-style-swatch i:nth-child(3) { background: #b9a48c; width: 46%; }
-      .cwb-qs-style[data-style="chatgpt"] .cwb-qs-style-swatch { background: #ffffff; border-radius: 3px; box-shadow: inset 0 0 0 1px #0d0d0d; }
-      .cwb-qs-style[data-style="chatgpt"] .cwb-qs-style-swatch i { border-radius: 0; background: #0d0d0d; }
+      .cwb-qs-style[data-style="claude"] .cwb-qs-style-swatch { background: #FFFDF8; box-shadow: inset 0 0 0 1px #E2D1BC; }
+      .cwb-qs-style[data-style="claude"] .cwb-qs-style-swatch i:nth-child(1) { background: #C05A36; }
+      .cwb-qs-style[data-style="claude"] .cwb-qs-style-swatch i:nth-child(2) { background: #DE8B55; width: 72%; }
+      .cwb-qs-style[data-style="claude"] .cwb-qs-style-swatch i:nth-child(3) { background: #C7A888; width: 46%; }
+      .cwb-qs-style[data-style="chatgpt"] .cwb-qs-style-swatch { background: #FFFFFF; border-radius: 5px; box-shadow: inset 0 0 0 1.5px #111111; }
+      .cwb-qs-style[data-style="chatgpt"] .cwb-qs-style-swatch i { border-radius: 1px; background: #0D0D0D; }
       .cwb-qs-style[data-style="chatgpt"] .cwb-qs-style-swatch i:nth-child(1) { width: 56%; }
-      .cwb-qs-style[data-style="chatgpt"] .cwb-qs-style-swatch i:nth-child(2) { width: 86%; height: 3px; background: #8a8a8a; }
-      .cwb-qs-style[data-style="chatgpt"] .cwb-qs-style-swatch i:nth-child(3) { width: 64%; height: 3px; background: #bdbdbd; }
-      .cwb-qs-style[data-style="dsh"] .cwb-qs-style-swatch { background: linear-gradient(160deg, #0d213c, #123a63); box-shadow: inset 0 0 0 1px rgba(96, 176, 255, 0.4); }
-      .cwb-qs-style[data-style="dsh"] .cwb-qs-style-swatch i { background: linear-gradient(90deg, #4cd2ff, rgba(76, 210, 255, 0.15)); }
-      .cwb-qs-style[data-style="dsh"] .cwb-qs-style-swatch i:nth-child(2) { width: 76%; }
-      .cwb-qs-style[data-style="dsh"] .cwb-qs-style-swatch i:nth-child(3) { width: 50%; }
+      .cwb-qs-style[data-style="chatgpt"] .cwb-qs-style-swatch i:nth-child(2) { width: 86%; height: 3px; background: #10A37F; }
+      .cwb-qs-style[data-style="chatgpt"] .cwb-qs-style-swatch i:nth-child(3) { width: 64%; height: 3px; background: #C9C9C9; }
+      .cwb-qs-style[data-style="dsh"] .cwb-qs-style-swatch { background: linear-gradient(160deg, #FFFFFF, #EAF1FF); border-radius: 4px 8px 4px 8px; box-shadow: inset 0 0 0 1px rgba(77, 107, 254, 0.4); }
+      .cwb-qs-style[data-style="dsh"] .cwb-qs-style-swatch i { background: linear-gradient(90deg, #4D6BFE, #2BA7E8); }
+      .cwb-qs-style[data-style="dsh"] .cwb-qs-style-swatch i:nth-child(2) { width: 76%; opacity: 0.78; }
+      .cwb-qs-style[data-style="dsh"] .cwb-qs-style-swatch i:nth-child(3) { width: 50%; opacity: 0.5; }
       .cwb-qs-style-copy { min-width: 0; display: grid; gap: 1px; }
       .cwb-qs-style-copy b { font-size: 12.5px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
       .cwb-qs-style-copy b em { font-style: normal; font-weight: 500; font-size: 10px; color: var(--qs-card-muted); }
@@ -14259,8 +14493,8 @@ window.__ModuleLoader__.load({
         font-size: 10px; color: transparent; border: 1px solid var(--qs-card-line);
       }
       .cwb-qs-style.is-on .cwb-qs-style-check { background: var(--qs-card-accent); border-color: var(--qs-card-accent); color: #fff; }
-      .cwb-qs-style[data-style="dsh"].is-on .cwb-qs-style-check { color: #04121f; }
-      .cwb-qs-style[data-style="chatgpt"].is-on .cwb-qs-style-check { border-radius: 2px; }
+      .cwb-qs-style[data-style="chatgpt"].is-on .cwb-qs-style-check { border-radius: 4px; background: #111111; border-color: #111111; color: #FFFFFF; }
+      .cwb-qs-style[data-style="dsh"].is-on .cwb-qs-style-check { border-radius: 4px 2px 4px 2px; background: linear-gradient(135deg, #4D6BFE, #2BA7E8); border-color: transparent; color: #FFFFFF; }
       .cwb-qs-phases { display: grid; gap: 7px; }
       .cwb-qs-phase {
         display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: center;
@@ -14329,7 +14563,7 @@ window.__ModuleLoader__.load({
         margin: 0 22px 10px; padding: 9px 11px; border-radius: 10px; font-size: 12px;
         color: #b3261e; background: rgba(220, 70, 50, 0.1); border: 1px solid rgba(220, 70, 50, 0.28);
       }
-      .cwb-qs[data-style="dsh"] .cwb-qs-error { color: #ffb4a8; background: rgba(255, 120, 100, 0.12); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-error { color: #D93A3A; background: #FEF0F0; border-color: rgba(217, 58, 58, 0.3); }
       .cwb-qs-foot {
         display: flex; align-items: center; justify-content: space-between; gap: 10px;
         padding: 12px 20px; border-top: 1px solid var(--qs-line); background: var(--qs-soft);
@@ -14351,9 +14585,9 @@ window.__ModuleLoader__.load({
       .cwb-qs-btn.is-primary:hover { color: #fff; filter: brightness(1.06); }
       .cwb-qs-btn.is-danger { background: #b3261e; border-color: #b3261e; color: #fff; }
       .cwb-qs-btn.is-danger:hover { color: #fff; filter: brightness(1.06); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-btn.is-primary { color: #04121f; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-btn.is-primary:hover { color: #04121f; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-done-mark { color: #04121f; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-btn.is-primary { color: #FFFFFF; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-btn.is-primary:hover { color: #FFFFFF; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-done-mark { color: #FFFFFF; }
       .cwb-qs-done { display: grid; gap: 12px; justify-items: center; text-align: center; padding: 10px 0 4px; }
       .cwb-qs-done-mark {
         width: 54px; height: 54px; border-radius: 50%; display: inline-flex; align-items: center;
@@ -14368,16 +14602,28 @@ window.__ModuleLoader__.load({
       .cwb-qs-entry {
         display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
         padding: 8px 14px 8px 10px; border-radius: 999px; cursor: pointer;
-        border: 1px solid var(--cw-line, rgba(120, 100, 80, 0.24)); background: var(--cw-card, #fff);
-        color: inherit; font-size: 12.5px; font-weight: 650; transition: all 0.18s ease;
+        border: 1px solid var(--cw-line-strong, rgba(120, 100, 80, 0.24)); background: var(--cw-surface, #fff);
+        color: var(--cw-ink, inherit); font-size: 12.5px; font-weight: 650; transition: all 0.18s ease;
       }
-      .cwb-qs-entry:hover { border-color: var(--cw-accent, #b4552d); transform: translateY(-1px); }
-      .cwb-qs-entry:focus-visible { outline: 2px solid var(--cw-accent, #b4552d); outline-offset: 2px; }
+      .cwb-qs-entry:hover { border-color: var(--cw-clay, #b4552d); transform: translateY(-1px); }
+      .cwb-qs-entry:focus-visible { outline: 2px solid var(--cw-clay, #b4552d); outline-offset: 2px; }
       .cwb-qs-entry-icon {
         display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px;
-        border-radius: 50%; background: rgba(180, 85, 45, 0.14); color: var(--cw-accent, #b4552d); font-size: 12px;
+        border-radius: 50%; background: var(--cw-clay-soft, rgba(180, 85, 45, 0.14)); color: var(--cw-clay, #b4552d); font-size: 12px;
       }
       .cwb-qs-entry small { color: var(--cw-muted, #7b7168); font-weight: 500; font-size: 11px; }
+      /* 一键配置入口按三套界面风格各自着色（与看板娘风格一致） */
+      .cwb-board[data-cw-style="claude"] .cwb-qs-entry { border-color: #E2D1BC; background: #FFFDF8; color: #2A211B; box-shadow: 0 1px 2px rgba(90, 54, 32, 0.07); }
+      .cwb-board[data-cw-style="claude"] .cwb-qs-entry:hover { border-color: #C05A36; background: #FAF3E7; }
+      .cwb-board[data-cw-style="claude"] .cwb-qs-entry-icon { background: #F6E0D2; color: #C05A36; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-qs-entry { border: 1.5px solid #111111; border-radius: 6px; background: #FFFFFF; color: #0D0D0D; box-shadow: 2px 2px 0 #10A37F; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-qs-entry:hover { border-color: #111111; background: #FFFFFF; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #10A37F; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-qs-entry-icon { border-radius: 4px; background: #111111; color: #FFFFFF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-qs-entry small { color: #6B6B6B; }
+      .cwb-board[data-cw-style="dsh"] .cwb-qs-entry { border-color: #C6D6EF; background: #FFFFFF; color: #101C35; }
+      .cwb-board[data-cw-style="dsh"] .cwb-qs-entry:hover { border-color: #4D6BFE; background: #F4F8FF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-qs-entry-icon { border-radius: 8px; background: #EBF0FF; color: #2F4FD8; }
+      .cwb-board[data-cw-style="dsh"] .cwb-qs-entry small { color: #5F7190; }
       .cwb-wb-setup-summary { display: grid; gap: 8px; }
       .cwb-wb-setup-line {
         display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
@@ -14386,170 +14632,194 @@ window.__ModuleLoader__.load({
       .cwb-wb-setup-line b { font-weight: 650; text-align: right; min-width: 0; overflow-wrap: anywhere; }
       .cwb-wb-setup-line span { color: inherit; opacity: 0.7; font-variant-numeric: tabular-nums; flex: 0 0 auto; }
 
-      /* ── 一键配置 2.0：三套风格各自独立设计 ── */
+      /* ── 一键配置 2.0：三套风格与工作台三套界面风格一一对应 ── */
 
-      /* ① Claude · 手帐纸页：暖纸横线底 + 陶土顶边 + 衬线标题 + 虚线下划线步骤条 + 手贴圆角卡片 */
+      /* ① Claude · 奶油暖纸：暖纸底 + 陶土顶边 + 衬线标题 + 虚线下划线步骤条 + 柔和暖投影卡片 */
       .cwb-qs[data-style="claude"] {
-        --qs-bg: #fffaf1;
-        --qs-panel: #fffefb;
-        --qs-ink: #2c2520;
-        --qs-muted: #857666;
-        --qs-line: rgba(140, 105, 70, 0.26);
-        --qs-soft: rgba(201, 100, 66, 0.065);
-        --qs-accent: #c15f3c;
-        --qs-accent-soft: rgba(193, 95, 60, 0.13);
-        background-image: repeating-linear-gradient(180deg, transparent 0 31px, rgba(193, 95, 60, 0.055) 31px 32px);
+        --qs-bg: radial-gradient(900px 360px at 12% -10%, rgba(192, 90, 54, 0.13), transparent 62%), linear-gradient(180deg, #FFFBF4 0%, #F8F0E4 100%);
+        --qs-panel: #FFFDF8;
+        --qs-ink: #2A211B;
+        --qs-muted: #7A6A5C;
+        --qs-line: #E2D1BC;
+        --qs-soft: #FAF3E7;
+        --qs-accent: #C05A36;
+        --qs-accent-soft: #F6E0D2;
+        --qs-radius: 20px 20px 24px 16px;
+        border-color: #DCC2A4;
+        border-top: 3px solid #C05A36;
+        box-shadow: 0 3px 6px rgba(140, 80, 45, 0.05), 0 18px 40px rgba(140, 80, 45, 0.10), 0 30px 80px rgba(30, 20, 10, 0.18);
       }
-      .cwb-qs[data-style="claude"]::before {
-        content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; z-index: 3;
-        background: linear-gradient(90deg, #c15f3c 0%, #e2a45f 46%, #f3d9b5 78%, transparent 100%);
-      }
-      .cwb-qs[data-style="claude"] .cwb-qs-head { padding-top: 24px; background: linear-gradient(180deg, rgba(255, 243, 226, 0.9), rgba(255, 250, 241, 0)); }
-      .cwb-qs[data-style="claude"] .cwb-qs-kicker { color: #a8522f; letter-spacing: 0.22em; }
-      .cwb-qs[data-style="claude"] .cwb-qs-style-badge { background: #fff2e0; border-color: rgba(193, 95, 60, 0.34); color: #a8522f; letter-spacing: 0.04em; }
-      .cwb-qs[data-style="claude"] .cwb-qs-title { font-family: Georgia, "Songti SC", "Noto Serif SC", "SimSun", serif; font-weight: 600; letter-spacing: 0.01em; }
-      .cwb-qs[data-style="claude"] .cwb-qs-progress { background: transparent; border-bottom: 1px dashed rgba(140, 105, 70, 0.34); padding-top: 10px; }
+      .cwb-qs[data-style="claude"]::before,
+      .cwb-qs[data-style="claude"]::after { content: none; }
+      .cwb-qs[data-style="claude"] .cwb-qs-head { padding-top: 20px; background: linear-gradient(135deg, #FBF1E2, #FFF9EF); border-bottom-color: #E2D1BC; }
+      .cwb-qs[data-style="claude"] .cwb-qs-head .cwb-qs-kicker { color: #B05332; letter-spacing: 0.13em; }
+      .cwb-qs[data-style="claude"] .cwb-qs-style-badge { background: #F6E0D2; border-color: #E3BEA8; color: #9B4527; letter-spacing: 0.04em; }
+      .cwb-qs[data-style="claude"] .cwb-qs-title { font-family: Georgia, "Songti SC", "Noto Serif SC", "SimSun", serif; font-weight: 600; letter-spacing: 0.012em; color: #2A211B; }
+      .cwb-qs[data-style="claude"] .cwb-qs-close { border-color: #D1BAA0; color: #7A6A5C; background: #FFFDF8; }
+      .cwb-qs[data-style="claude"] .cwb-qs-close:hover { color: #9B4527; border-color: #C05A36; }
+      .cwb-qs[data-style="claude"] .cwb-qs-progress { background: #FAF3E7; border-bottom: 1px dashed #D4BDA3; padding-top: 10px; }
       .cwb-qs[data-style="claude"] .cwb-qs-step { border-radius: 0; border: 0; border-bottom: 2px solid transparent; padding: 5px 9px; }
-      .cwb-qs[data-style="claude"] .cwb-qs-step.is-on { background: transparent; border-color: transparent; border-bottom-color: #c15f3c; color: #2c2520; border-radius: 0; }
-      .cwb-qs[data-style="claude"] .cwb-qs-step.is-done { color: #a8522f; }
-      .cwb-qs[data-style="claude"] .cwb-qs-goal, .cwb-qs[data-style="claude"] .cwb-qs-module { border-radius: 16px 16px 16px 6px; }
-      .cwb-qs[data-style="claude"] .cwb-qs-goal.is-on { background: #fff4e6; box-shadow: 0 4px 0 rgba(193, 95, 60, 0.2); }
-      .cwb-qs[data-style="claude"] .cwb-qs-goal-icon { border-radius: 50%; font-family: Georgia, "Songti SC", serif; }
-      .cwb-qs[data-style="claude"] .cwb-qs-seg { border-radius: 12px; background: #fbf1e3; }
-      .cwb-qs[data-style="claude"] .cwb-qs-seg button { border-radius: 9px; }
-      .cwb-qs[data-style="claude"] .cwb-qs-btn { border-radius: 999px; }
-      .cwb-qs[data-style="claude"] .cwb-qs-btn.is-primary { background: linear-gradient(180deg, #c96a45, #b4552d); box-shadow: 0 5px 0 #8f4124, 0 12px 22px rgba(180, 85, 45, 0.24); }
-      .cwb-qs[data-style="claude"] .cwb-qs-btn.is-primary:active { transform: translateY(2px); box-shadow: 0 3px 0 #8f4124; }
+      .cwb-qs[data-style="claude"] .cwb-qs-step i { background: #F6E0D2; color: #9B4527; border-radius: 50%; }
+      .cwb-qs[data-style="claude"] .cwb-qs-step.is-on { background: transparent; border-color: transparent; border-bottom-color: #C05A36; color: #2A211B; border-radius: 0; }
+      .cwb-qs[data-style="claude"] .cwb-qs-step.is-done i { background: #C05A36; color: #FFFFFF; }
+      .cwb-qs[data-style="claude"] .cwb-qs-goal, .cwb-qs[data-style="claude"] .cwb-qs-module,
       .cwb-qs[data-style="claude"] .cwb-qs-phase, .cwb-qs[data-style="claude"] .cwb-qs-folder,
-      .cwb-qs[data-style="claude"] .cwb-qs-sum-tile, .cwb-qs[data-style="claude"] .cwb-qs-picked-row { border-radius: 14px 14px 14px 5px; background: #fffdfa; }
-      .cwb-qs[data-style="claude"] .cwb-qs-sum-tile b { font-family: Georgia, "Songti SC", serif; font-weight: 600; }
-      .cwb-qs[data-style="claude"] .cwb-qs-note { border-radius: 12px; background: #fdf5e8; }
-      .cwb-qs[data-style="claude"] .cwb-qs-foot { background: #fbf2e4; border-top-style: dashed; }
+      .cwb-qs[data-style="claude"] .cwb-qs-sum-tile, .cwb-qs[data-style="claude"] .cwb-qs-picked-row { border-radius: 16px; border-color: #E2D1BC; background: #FFFDF8; }
+      .cwb-qs[data-style="claude"] .cwb-qs-goal:hover, .cwb-qs[data-style="claude"] .cwb-qs-module:hover { border-color: #C7A888; }
+      .cwb-qs[data-style="claude"] .cwb-qs-goal.is-on, .cwb-qs[data-style="claude"] .cwb-qs-module.is-on { border-color: #C05A36; background: #FFF7EC; box-shadow: 0 3px 10px rgba(192, 90, 54, 0.14); }
+      .cwb-qs[data-style="claude"] .cwb-qs-goal-icon { border-radius: 50%; background: #F6E0D2; color: #9B4527; font-family: Georgia, "Songti SC", serif; }
+      .cwb-qs[data-style="claude"] .cwb-qs-input, .cwb-qs[data-style="claude"] .cwb-qs-select { border-color: #E2D1BC; background: #FAF0E2; border-radius: 12px; }
+      .cwb-qs[data-style="claude"] .cwb-qs-input:focus-visible, .cwb-qs[data-style="claude"] .cwb-qs-select:focus-visible { outline-color: #C05A36; border-color: #C05A36; box-shadow: 0 0 0 3px rgba(192, 90, 54, 0.14); }
+      .cwb-qs[data-style="claude"] .cwb-qs-chip { border-color: #E2D1BC; background: #FFFDF8; color: #7A6A5C; }
+      .cwb-qs[data-style="claude"] .cwb-qs-chip.is-on { border-style: solid; border-color: #C05A36; background: #C05A36; color: #FFFFFF; }
+      .cwb-qs[data-style="claude"] .cwb-qs-seg { border-radius: 12px; border-color: #E2D1BC; background: #F5EADB; }
+      .cwb-qs[data-style="claude"] .cwb-qs-seg button { border-radius: 9px; }
+      .cwb-qs[data-style="claude"] .cwb-qs-seg button.is-on { background: #FFFDF8; color: #9B4527; box-shadow: 0 1px 4px rgba(120, 70, 40, 0.14); }
+      .cwb-qs[data-style="claude"] .cwb-qs-btn { border-radius: 12px; border-color: #D1BAA0; background: #FFFDF8; color: #2A211B; }
+      .cwb-qs[data-style="claude"] .cwb-qs-btn:hover { background: #F6EBDD; border-color: #C7A888; color: #2A211B; }
+      .cwb-qs[data-style="claude"] .cwb-qs-btn.is-primary { background: #C05A36; border-color: #C05A36; color: #FFFFFF; box-shadow: 0 4px 12px rgba(192, 90, 54, 0.22); }
+      .cwb-qs[data-style="claude"] .cwb-qs-btn.is-primary:hover { background: #A84B2C; border-color: #A84B2C; color: #FFFFFF; filter: none; }
+      .cwb-qs[data-style="claude"] .cwb-qs-btn.is-primary:active { transform: none; box-shadow: 0 2px 8px rgba(192, 90, 54, 0.2); }
+      .cwb-qs[data-style="claude"] .cwb-qs-mini-btn { border-color: #D1BAA0; background: #FFFDF8; color: #54463C; }
+      .cwb-qs[data-style="claude"] .cwb-qs-mini-btn:hover { background: #F6EBDD; border-color: #C7A888; color: #2A211B; }
+      .cwb-qs[data-style="claude"] .cwb-qs-mini-btn.is-primary { border-color: #E3BEA8; background: #F6E0D2; color: #9B4527; }
+      .cwb-qs[data-style="claude"] .cwb-qs-sum-tile b { font-family: Georgia, "Songti SC", serif; font-weight: 600; color: #9B4527; }
+      .cwb-qs[data-style="claude"] .cwb-qs-note { border-radius: 12px; border-color: #E2D1BC; background: #FAF3E7; }
+      .cwb-qs[data-style="claude"] .cwb-qs-file { border-radius: 10px; background: #FAF3E7; }
+      .cwb-qs[data-style="claude"] .cwb-qs-foot { background: #FAF3E7; border-top: 1px dashed #D4BDA3; }
+      .cwb-qs[data-style="claude"] .cwb-qs-done-mark { background: #C05A36; color: #FFFFFF; box-shadow: 0 10px 26px rgba(192, 90, 54, 0.22); }
+      .cwb-qs[data-style="claude"] .cwb-qs-folder-result.is-ok { border-color: #C4E0D3; background: #E7F2EC; }
+      .cwb-qs[data-style="claude"] .cwb-qs-folder-result.is-ok b { color: #25634F; }
 
-      /* ② ChatGPT · 极简终端：纯白底 + 1px 硬黑线 + 小圆角 + 等宽字 + 方块分段进度 + 黑色主按钮 */
+      /* ② ChatGPT · 纯白极简：白底 + 绿色顶边 + 黑白灰硬边卡片 + 无衬线正文 + 绿色硬投影点睛 */
       .cwb-qs[data-style="chatgpt"] {
-        --qs-bg: #ffffff; --qs-panel: #ffffff; --qs-ink: #0d0d0d; --qs-muted: #5f5f5f;
-        --qs-line: #d4d4d4; --qs-soft: #f6f6f6;
-        --qs-accent: #0d0d0d; --qs-accent-soft: #ebebeb; --qs-radius: 8px;
-        box-shadow: 0 0 0 1px #0d0d0d, 0 22px 60px rgba(0, 0, 0, 0.24);
-        font-family: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Consolas, "Microsoft YaHei Mono", monospace;
+        --qs-bg: #FFFFFF; --qs-panel: #FFFFFF; --qs-ink: #0D0D0D; --qs-muted: #6B6B6B;
+        --qs-line: #E5E5E5; --qs-soft: #FAFAFA;
+        --qs-accent: #0D0D0D; --qs-accent-soft: #F1F1F1; --qs-radius: 10px;
+        border: 1.5px solid #111111; border-top: 3px solid #10A37F;
+        box-shadow: 8px 8px 0 #111111, 0 22px 60px rgba(0, 0, 0, 0.18);
       }
-      .cwb-qs[data-style="chatgpt"]::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 22px; z-index: 3; background: #0d0d0d; }
-      .cwb-qs[data-style="chatgpt"]::after {
-        content: "●  ●  ●   quick-setup — zsh"; position: absolute; left: 12px; top: 0; height: 22px; line-height: 22px; z-index: 4;
-        font-size: 10px; letter-spacing: 0.06em; color: #cfcfcf; pointer-events: none;
+      .cwb-qs[data-style="chatgpt"]::before,
+      .cwb-qs[data-style="chatgpt"]::after { content: none; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-head { padding-top: 20px; border-bottom: 1.5px solid #111111; background: #FFFFFF; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-head .cwb-qs-kicker { font-family: ui-monospace, Menlo, Consolas, monospace; color: #555555; letter-spacing: 0.08em; font-weight: 600; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-style-badge { background: #111111; border-color: #111111; color: #FFFFFF; border-radius: 4px; padding: 1px 7px; letter-spacing: 0.02em; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-title { font-weight: 850; font-size: 21px; letter-spacing: -0.03em; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-sub { font-size: 12px; color: #6B6B6B; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-close { border: 1.5px solid #111111; border-radius: 5px; color: #111111; background: #FFFFFF; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-close:hover { background: #111111; color: #FFFFFF; border-color: #111111; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-progress { background: #FFFFFF; border-bottom: 1.5px solid #111111; padding: 10px 16px 9px; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-step { border-radius: 6px; border: 1px solid transparent; padding: 6px 11px 6px 7px; font-weight: 600; font-size: 12px; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-step i { border-radius: 4px; background: #F1F1F1; color: #111111; font-weight: 700; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-step.is-on { background: #111111; color: #FFFFFF; border-color: #111111; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-step.is-on i { background: #FFFFFF; color: #111111; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-step.is-done i { background: #111111; border-color: #111111; color: #FFFFFF; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-step:hover { background: #F1F1F1; color: #111111; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-step.is-on:hover { background: #111111; color: #FFFFFF; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-goal, .cwb-qs[data-style="chatgpt"] .cwb-qs-module,
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-phase, .cwb-qs[data-style="chatgpt"] .cwb-qs-folder,
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-sum-tile, .cwb-qs[data-style="chatgpt"] .cwb-qs-picked-row {
+        border: 1.5px solid #111111; border-radius: 7px; background: #FFFFFF;
       }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-head { padding-top: 34px; border-bottom: 1px solid #0d0d0d; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-kicker { color: #0d0d0d; letter-spacing: 0.1em; font-weight: 600; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-kicker > span:first-child::before { content: "$ "; color: #8a8a8a; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-style-badge { background: #0d0d0d; border-color: #0d0d0d; color: #ffffff; border-radius: 3px; padding: 1px 6px; letter-spacing: 0.02em; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-title { font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-sub { font-size: 12px; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-close { border-radius: 6px; border: 1px solid #0d0d0d; color: #0d0d0d; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-close:hover { background: #0d0d0d; color: #ffffff; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-progress { background: #ffffff; border-bottom: 1px solid #0d0d0d; gap: 0; padding: 0 14px; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-step { border-radius: 0; border: 0; border-right: 1px solid #d4d4d4; padding: 11px 10px; gap: 6px; font-weight: 500; font-size: 11.5px; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-step:last-child { border-right: 0; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-step i { border-radius: 2px; background: transparent; border: 1px solid currentColor; color: inherit; font-weight: 600; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-step.is-on { background: #0d0d0d; color: #ffffff; border-color: #0d0d0d; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-step.is-on i { background: #ffffff; color: #0d0d0d; border-color: #ffffff; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-step.is-done i { background: #0d0d0d; border-color: #0d0d0d; color: #ffffff; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-step:hover { background: #f0f0f0; color: #0d0d0d; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-step.is-on:hover { background: #0d0d0d; color: #ffffff; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-goal, .cwb-qs[data-style="chatgpt"] .cwb-qs-module, .cwb-qs[data-style="chatgpt"] .cwb-qs-phase,
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-folder, .cwb-qs[data-style="chatgpt"] .cwb-qs-sum-tile,
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-picked-row { border-radius: 4px; border-color: #d4d4d4; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-goal:hover, .cwb-qs[data-style="chatgpt"] .cwb-qs-module:hover { border-color: #0d0d0d; transform: none; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-goal.is-on, .cwb-qs[data-style="chatgpt"] .cwb-qs-module.is-on { border-color: #0d0d0d; box-shadow: inset 0 0 0 1px #0d0d0d; background: #fafafa; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-goal-icon { border-radius: 3px; background: #0d0d0d; color: #ffffff; font-weight: 600; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-input, .cwb-qs[data-style="chatgpt"] .cwb-qs-select { border-radius: 3px; border-color: #c9c9c9; padding: 8px 10px; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-input:focus-visible, .cwb-qs[data-style="chatgpt"] .cwb-qs-select:focus-visible { outline: 2px solid #0d0d0d; outline-offset: 0; border-color: #0d0d0d; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-chip { border-radius: 3px; border-style: solid; border-color: #c9c9c9; background: #ffffff; color: #404040; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-chip.is-on { background: #0d0d0d; border-color: #0d0d0d; color: #ffffff; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-seg { border-radius: 3px; background: #f4f4f4; border-color: #d4d4d4; padding: 2px; gap: 2px; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-seg button { border-radius: 2px; padding: 5px 10px; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-seg button.is-on { background: #0d0d0d; color: #ffffff; box-shadow: none; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-btn { border-radius: 3px; border-color: #0d0d0d; font-weight: 600; padding: 8px 16px; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-btn:hover { background: #f0f0f0; color: #0d0d0d; border-color: #0d0d0d; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-btn.is-primary { background: #0d0d0d; color: #ffffff; border-color: #0d0d0d; box-shadow: 3px 3px 0 #bdbdbd; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-btn.is-primary:hover { background: #2b2b2b; color: #ffffff; filter: none; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-btn.is-primary:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #bdbdbd; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-mini-btn { border-radius: 2px; border-color: #0d0d0d; color: #0d0d0d; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-mini-btn:hover { background: #0d0d0d; color: #ffffff; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-switch { border-radius: 2px; background: #e2e2e2; border: 1px solid #0d0d0d; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-switch i { border-radius: 1px; box-shadow: none; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-module.is-on .cwb-qs-switch { background: #0d0d0d; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-note { border-radius: 3px; border-style: solid; border-color: #d4d4d4; background: #fafafa; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-file { border-radius: 2px; background: #f6f6f6; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-goal:hover, .cwb-qs[data-style="chatgpt"] .cwb-qs-module:hover { border-color: #111111; transform: none; box-shadow: 2px 2px 0 #10A37F; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-goal.is-on, .cwb-qs[data-style="chatgpt"] .cwb-qs-module.is-on { border-color: #111111; box-shadow: 3px 3px 0 #10A37F; background: #FAFAFA; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-goal-icon { border-radius: 5px; background: #111111; color: #FFFFFF; font-weight: 600; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-input, .cwb-qs[data-style="chatgpt"] .cwb-qs-select { border: 1.5px solid #C9C9C9; border-radius: 6px; padding: 8px 10px; background: #FFFFFF; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-input:focus-visible, .cwb-qs[data-style="chatgpt"] .cwb-qs-select:focus-visible { outline: 2px solid #111111; outline-offset: 0; border-color: #111111; box-shadow: none; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-chip { border: 1.5px solid #C9C9C9; border-radius: 6px; background: #FFFFFF; color: #404040; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-chip.is-on { background: #111111; border-color: #111111; color: #FFFFFF; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-seg { border: 1.5px solid #111111; border-radius: 6px; background: #FFFFFF; padding: 2px; gap: 2px; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-seg button { border-radius: 4px; padding: 5px 10px; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-seg button.is-on { background: #111111; color: #FFFFFF; box-shadow: none; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-btn { border: 1.5px solid #111111; border-radius: 6px; background: #FFFFFF; color: #111111; font-weight: 650; padding: 8px 16px; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-btn:hover { background: #F1F1F1; color: #111111; border-color: #111111; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-btn.is-primary { background: #111111; color: #FFFFFF; border-color: #111111; box-shadow: 2px 2px 0 #10A37F; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-btn.is-primary:hover { background: #2B2B2B; color: #FFFFFF; border-color: #111111; filter: none; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-btn.is-primary:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 #10A37F; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-mini-btn { border: 1.5px solid #111111; border-radius: 6px; background: #FFFFFF; color: #111111; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-mini-btn:hover { background: #111111; color: #FFFFFF; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-mini-btn.is-primary { border-color: #111111; background: #111111; color: #FFFFFF; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-switch { border: 1.5px solid #111111; border-radius: 4px; background: #E5E5E5; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-switch i { border-radius: 2px; box-shadow: none; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-module.is-on .cwb-qs-switch { background: #111111; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-sum-tile b { color: #0D0D0D; }
       .cwb-qs[data-style="chatgpt"] .cwb-qs-sum-tile small { text-transform: uppercase; letter-spacing: 0.08em; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-foot { border-top: 1px solid #0d0d0d; background: #fafafa; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-done-mark { border-radius: 3px; box-shadow: 4px 4px 0 #bdbdbd; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-folder { border: 1px dashed #0d0d0d; background: #fafafa; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-folder-result.is-ok { border-color: #0d0d0d; background: #f3f9f4; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-folder-result.is-ok b { color: #0b6b32; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-note { border: 1.5px solid #E5E5E5; border-radius: 7px; background: #FAFAFA; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-file { border-radius: 5px; background: #F7F7F8; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-foot { border-top: 1.5px solid #111111; background: #FFFFFF; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-done-mark { border-radius: 6px; background: #111111; color: #FFFFFF; box-shadow: 3px 3px 0 #10A37F; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-folder { border: 1.5px dashed #111111; background: #FAFAFA; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-folder-result.is-ok { border-color: #10A37F; background: #F2FBF7; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-folder-result.is-ok b { color: #0B6B52; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-error { border: 1.5px solid #B3261E; border-radius: 6px; }
 
-      /* ③ DeepSeek · 深海机舱：深蓝玻璃 + 青色辉光描边 + 顶边扫描光 + 网格底纹 + 发光激活芯片 */
+      /* ③ DeepSeek · 深海蓝白：蓝白清透底 + 深海军蓝标题带 + 科技蓝渐变按钮 + 切角卡片 */
       .cwb-qs[data-style="dsh"] {
-        --qs-bg: linear-gradient(158deg, #0a1424 0%, #10213b 52%, #081120 100%);
-        --qs-panel: rgba(12, 30, 54, 0.72); --qs-ink: #e9f3ff; --qs-muted: #8fa9c9;
-        --qs-line: rgba(96, 176, 255, 0.24); --qs-soft: rgba(56, 138, 255, 0.1);
-        --qs-accent: #4cd2ff; --qs-accent-soft: rgba(76, 210, 255, 0.16); --qs-radius: 18px;
-        box-shadow: 0 0 0 1px rgba(76, 210, 255, 0.32), 0 0 46px rgba(36, 132, 255, 0.3), 0 36px 90px rgba(0, 6, 18, 0.66);
+        --qs-bg: linear-gradient(160deg, #F8FBFF 0%, #EAF1FF 100%);
+        --qs-panel: rgba(255, 255, 255, 0.92);
+        --qs-ink: #101C35; --qs-muted: #5F7190;
+        --qs-line: #DDE7F6; --qs-soft: rgba(255, 255, 255, 0.68);
+        --qs-accent: #4D6BFE; --qs-accent-soft: rgba(77, 107, 254, 0.12);
+        --qs-radius: 8px 22px 8px 22px;
+        border-color: rgba(77, 107, 254, 0.55);
+        box-shadow: 0 0 0 1px rgba(77, 107, 254, 0.2), 0 0 42px rgba(56, 189, 248, 0.18), 0 32px 72px -24px rgba(8, 30, 100, 0.45);
       }
-      .cwb-qs[data-style="dsh"]::before {
-        content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit;
-        background-image: linear-gradient(rgba(92, 168, 255, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(92, 168, 255, 0.06) 1px, transparent 1px);
-        background-size: 26px 26px;
-        mask-image: linear-gradient(180deg, #000 0%, transparent 44%, transparent 78%, #000 100%);
-        -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 44%, transparent 78%, #000 100%);
+      .cwb-qs[data-style="dsh"]::before,
+      .cwb-qs[data-style="dsh"]::after { content: none; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-head {
+        background: linear-gradient(118deg, #08142F 0%, #102358 58%, #173677 100%);
+        border-bottom: 1px solid rgba(88, 197, 255, 0.55);
       }
-      .cwb-qs[data-style="dsh"]::after {
-        content: ""; position: absolute; left: 6%; right: 6%; top: 0; height: 2px; z-index: 4;
-        background: linear-gradient(90deg, transparent, #4cd2ff 30%, #a6ecff 50%, #4cd2ff 70%, transparent);
-        box-shadow: 0 0 16px rgba(76, 210, 255, 0.9);
-        animation: cwb-qs-scan 3.8s ease-in-out infinite alternate;
+      .cwb-qs[data-style="dsh"] .cwb-qs-head .cwb-qs-kicker { color: #7CE5FF; font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.12em; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-title { color: #FFFFFF; font-weight: 800; letter-spacing: -0.01em; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-sub { color: #B8D4FF; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-style-badge { background: rgba(7, 18, 46, 0.6); border-color: rgba(125, 220, 255, 0.55); color: #DFF4FF; padding: 2px 10px; letter-spacing: 0.06em; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-close { border-color: rgba(125, 220, 255, 0.55); color: #DFF4FF; background: rgba(7, 18, 46, 0.6); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-close:hover { color: #FFFFFF; border-color: #58C5FF; background: rgba(77, 107, 254, 0.35); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-progress { background: rgba(255, 255, 255, 0.62); border-bottom: 1px solid rgba(77, 107, 254, 0.22); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-step { border-radius: 6px 2px 6px 2px; border: 1px solid transparent; color: #5F7190; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-step i { border-radius: 4px 2px 4px 2px; background: rgba(77, 107, 254, 0.1); color: #3653A8; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-step:hover { color: #2F4FD8; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-step.is-on { background: linear-gradient(135deg, #4D6BFE, #2BA7E8); border-color: transparent; color: #FFFFFF; box-shadow: 0 0 12px rgba(56, 189, 248, 0.22); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-step.is-on i { background: rgba(255, 255, 255, 0.22); color: #FFFFFF; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-step.is-done i { background: linear-gradient(135deg, #4D6BFE, #2BA7E8); color: #FFFFFF; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-goal, .cwb-qs[data-style="dsh"] .cwb-qs-module,
+      .cwb-qs[data-style="dsh"] .cwb-qs-picked-row {
+        border: 1px solid rgba(77, 107, 254, 0.28); border-radius: 4px 11px 4px 11px; background: rgba(255, 255, 255, 0.92);
       }
-      .cwb-qs[data-style="dsh"] > * { position: relative; z-index: 1; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-head { border-bottom-color: rgba(96, 176, 255, 0.22); background: linear-gradient(180deg, rgba(32, 86, 156, 0.28), transparent); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-kicker { color: #5fd8ff; text-shadow: 0 0 12px rgba(76, 210, 255, 0.55); letter-spacing: 0.3em; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-title { font-weight: 800; letter-spacing: 0.02em; text-shadow: 0 0 22px rgba(76, 210, 255, 0.3); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-style-badge { border-color: rgba(76, 210, 255, 0.48); background: rgba(76, 210, 255, 0.1); color: #8fe6ff; padding: 2px 10px; letter-spacing: 0.1em; box-shadow: inset 0 0 10px rgba(76, 210, 255, 0.2), 0 0 12px rgba(76, 210, 255, 0.25); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-close { border-color: rgba(96, 176, 255, 0.34); color: #9ed4ff; background: rgba(12, 30, 54, 0.5); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-close:hover { color: #ffffff; border-color: #4cd2ff; box-shadow: 0 0 14px rgba(76, 210, 255, 0.5); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-progress { background: rgba(7, 20, 38, 0.62); border-bottom-color: rgba(96, 176, 255, 0.2); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-step { border-radius: 8px; border: 1px solid transparent; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-step i { border-radius: 6px; background: rgba(76, 210, 255, 0.12); color: #7fe0ff; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-step.is-on { background: rgba(76, 210, 255, 0.12); border-color: rgba(76, 210, 255, 0.58); color: #eaf7ff; border-radius: 8px; box-shadow: 0 0 14px rgba(76, 210, 255, 0.24), inset 0 0 10px rgba(76, 210, 255, 0.12); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-step.is-done i { background: #4cd2ff; color: #04121f; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-goal, .cwb-qs[data-style="dsh"] .cwb-qs-module, .cwb-qs[data-style="dsh"] .cwb-qs-picked-row,
       .cwb-qs[data-style="dsh"] .cwb-qs-phase, .cwb-qs[data-style="dsh"] .cwb-qs-folder,
-      .cwb-qs[data-style="dsh"] .cwb-qs-sum-tile { background: rgba(13, 32, 58, 0.68); border-color: rgba(96, 176, 255, 0.22); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-goal:hover { border-color: rgba(76, 210, 255, 0.7); box-shadow: 0 0 18px rgba(76, 210, 255, 0.16); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-goal.is-on, .cwb-qs[data-style="dsh"] .cwb-qs-module.is-on { border-color: #4cd2ff; background: linear-gradient(160deg, rgba(30, 92, 160, 0.42), rgba(12, 34, 62, 0.72)); box-shadow: 0 0 0 1px rgba(76, 210, 255, 0.6), 0 0 22px rgba(76, 210, 255, 0.26), inset 0 0 18px rgba(76, 210, 255, 0.1); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-goal-icon { background: linear-gradient(160deg, rgba(76, 210, 255, 0.24), rgba(40, 120, 255, 0.18)); color: #8fe8ff; box-shadow: inset 0 0 10px rgba(76, 210, 255, 0.25); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-input, .cwb-qs[data-style="dsh"] .cwb-qs-select { background: rgba(7, 20, 38, 0.72); border-color: rgba(96, 176, 255, 0.28); color: #e9f3ff; color-scheme: dark; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-input::placeholder { color: #6c88ab; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-input:focus-visible, .cwb-qs[data-style="dsh"] .cwb-qs-select:focus-visible { outline-color: #4cd2ff; border-color: #4cd2ff; box-shadow: 0 0 0 3px rgba(76, 210, 255, 0.16); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-chip { border-radius: 8px; border-color: rgba(96, 176, 255, 0.32); color: #a9c4e4; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-chip.is-on { background: rgba(76, 210, 255, 0.16); border-color: #4cd2ff; color: #b9f0ff; box-shadow: 0 0 12px rgba(76, 210, 255, 0.22); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-seg { border-radius: 10px; background: rgba(7, 20, 38, 0.7); border-color: rgba(96, 176, 255, 0.26); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-seg button { border-radius: 8px; color: #9db8d8; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-seg button.is-on { background: linear-gradient(180deg, rgba(76, 210, 255, 0.3), rgba(40, 120, 255, 0.22)); color: #f2fbff; box-shadow: inset 0 0 0 1px rgba(76, 210, 255, 0.5), 0 0 10px rgba(76, 210, 255, 0.22); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-btn { border-radius: 10px; background: rgba(10, 26, 48, 0.8); border-color: rgba(96, 176, 255, 0.34); color: #cfe6ff; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-btn:hover { border-color: #4cd2ff; color: #ffffff; box-shadow: 0 0 12px rgba(76, 210, 255, 0.22); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-btn.is-primary { background: linear-gradient(180deg, #59d6ff, #2aa2ee); color: #04121f; border-color: transparent; box-shadow: 0 0 20px rgba(76, 210, 255, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-btn.is-primary:hover { filter: brightness(1.08); color: #04121f; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-mini-btn { border-color: rgba(96, 176, 255, 0.32); color: #9ed0ff; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-mini-btn.is-primary { border-color: rgba(76, 210, 255, 0.62); color: #8fe6ff; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-note { border-radius: 10px; border-style: solid; border-color: rgba(96, 176, 255, 0.2); background: rgba(56, 138, 255, 0.07); color: #a5bedc; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-note b { color: #e9f3ff; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-file { border-radius: 8px; background: rgba(56, 138, 255, 0.09); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-foot { background: rgba(7, 20, 38, 0.66); border-top-color: rgba(96, 176, 255, 0.22); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-folder-result.is-ok { border-color: rgba(76, 210, 255, 0.45); background: rgba(40, 160, 140, 0.14); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-folder-result.is-ok b { color: #7ff0d2; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-folder-result.is-error { border-color: rgba(255, 120, 100, 0.4); background: rgba(255, 120, 100, 0.1); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-sum-tile b { color: #eaf7ff; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-done-mark { background: linear-gradient(160deg, #5bd7ff, #2a9ee8); box-shadow: 0 0 28px rgba(76, 210, 255, 0.5); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-sum-tile {
+        border: 1px solid rgba(77, 107, 254, 0.25); border-radius: 4px 12px 4px 12px; background: rgba(255, 255, 255, 0.84);
+      }
+      .cwb-qs[data-style="dsh"] .cwb-qs-goal:hover, .cwb-qs[data-style="dsh"] .cwb-qs-module:hover { border-color: #4D6BFE; box-shadow: 0 0 14px rgba(56, 189, 248, 0.14); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-goal.is-on, .cwb-qs[data-style="dsh"] .cwb-qs-module.is-on { border-color: #4D6BFE; background: #F4F8FF; box-shadow: 0 0 0 2px rgba(77, 107, 254, 0.16), 0 0 16px rgba(56, 189, 248, 0.14); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-goal-icon { border-radius: 4px 8px 4px 8px; background: linear-gradient(135deg, #4D6BFE, #2BA7E8); color: #FFFFFF; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-input, .cwb-qs[data-style="dsh"] .cwb-qs-select { border-color: rgba(77, 107, 254, 0.28); border-radius: 8px; background: #FFFFFF; color: #101C35; color-scheme: light; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-input::placeholder { color: #8C9BB4; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-input:focus-visible, .cwb-qs[data-style="dsh"] .cwb-qs-select:focus-visible { outline-color: #4D6BFE; border-color: #4D6BFE; box-shadow: 0 0 0 3px rgba(77, 107, 254, 0.14); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-chip { border-radius: 6px 2px 6px 2px; border-color: #C6D6EF; background: #FFFFFF; color: #5F7190; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-chip.is-on { border-style: solid; border-color: #4D6BFE; background: #EBF0FF; color: #2F4FD8; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-seg { border-radius: 8px; border-color: rgba(77, 107, 254, 0.25); background: rgba(77, 107, 254, 0.08); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-seg button { border-radius: 6px; color: #5F7190; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-seg button.is-on { background: linear-gradient(135deg, #4D6BFE, #2BA7E8); color: #FFFFFF; box-shadow: 0 0 10px rgba(56, 189, 248, 0.22); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-btn { border-radius: 5px 12px 5px 12px; border-color: rgba(77, 107, 254, 0.35); background: rgba(255, 255, 255, 0.88); color: #3653A8; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-btn:hover { border-color: #4D6BFE; color: #233A8F; box-shadow: 0 0 12px rgba(56, 189, 248, 0.18); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-btn.is-primary { background: linear-gradient(135deg, #4D6BFE, #1F9BE6); border-color: transparent; color: #FFFFFF; box-shadow: 0 0 16px rgba(56, 189, 248, 0.32); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-btn.is-primary:hover { filter: brightness(1.06); color: #FFFFFF; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-mini-btn { border-color: rgba(77, 107, 254, 0.32); border-radius: 5px 9px 5px 9px; background: #FFFFFF; color: #3653A8; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-mini-btn:hover { border-color: #4D6BFE; color: #233A8F; background: #EBF0FF; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-mini-btn.is-primary { border-color: rgba(77, 107, 254, 0.5); color: #2F4FD8; background: #EBF0FF; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-switch { background: #C6D6EF; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-module.is-on .cwb-qs-switch { background: linear-gradient(135deg, #4D6BFE, #2BA7E8); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-note { border-radius: 4px 12px 4px 12px; border-style: solid; border-color: rgba(77, 107, 254, 0.25); background: rgba(255, 255, 255, 0.68); color: #5F7190; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-note b { color: #101C35; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-file { border-radius: 4px 8px 4px 8px; background: rgba(255, 255, 255, 0.75); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-foot { background: rgba(255, 255, 255, 0.72); border-top: 1px solid rgba(77, 107, 254, 0.25); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-folder-result.is-ok { border-color: rgba(22, 138, 110, 0.34); background: #E6F7F2; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-folder-result.is-ok b { color: #168A6E; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-folder-result.is-error { border-color: rgba(217, 58, 58, 0.3); background: #FEF0F0; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-sum-tile b { color: #101C35; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-done-mark { background: linear-gradient(135deg, #4D6BFE, #2BA7E8); color: #FFFFFF; box-shadow: 0 10px 26px rgba(77, 107, 254, 0.28); }
       @keyframes cwb-qs-scan { from { transform: translateX(-6%); opacity: 0.75; } to { transform: translateX(6%); opacity: 1; } }
 
       /* ── 设置中心 → 学习配置（独立方案状态 + 一键清除） ── */
@@ -14614,13 +14884,12 @@ window.__ModuleLoader__.load({
         .cwb-qs-layer { padding: 10px; align-items: flex-end; }
         .cwb-qs { max-height: 92vh; border-radius: 18px; width: 100%; }
         .cwb-qs-head { padding: 16px 16px 12px; }
-        .cwb-qs[data-style="claude"] .cwb-qs-head, .cwb-qs[data-style="chatgpt"] .cwb-qs-head { padding-top: 34px; }
+        .cwb-qs[data-style="claude"] .cwb-qs-head, .cwb-qs[data-style="chatgpt"] .cwb-qs-head { padding-top: 16px; }
         .cwb-qs-title { font-size: 18px; }
         .cwb-qs-progress { padding: 10px 12px 8px; }
         .cwb-qs-step span { display: none; }
         .cwb-qs-step { padding: 5px; }
-        .cwb-qs[data-style="chatgpt"] .cwb-qs-progress { padding: 0 8px; }
-        .cwb-qs[data-style="chatgpt"] .cwb-qs-step { padding: 9px 7px; }
+        .cwb-qs[data-style="chatgpt"] .cwb-qs-step { padding: 5px; }
         .cwb-qs[data-style="claude"] .cwb-qs-step { padding: 5px 7px; }
         .cwb-qs-body { padding: 14px 16px 16px; }
         .cwb-qs-goals, .cwb-qs-modules { grid-template-columns: minmax(0, 1fr); }
@@ -14636,8 +14905,7 @@ window.__ModuleLoader__.load({
         .cwb-qs-mini-btn { font-size: 10.5px; padding: 4px 7px; }
         .cwb-qs-step.is-on span { display: inline; }
         .cwb-qs-step.is-on { padding: 5px 9px 5px 5px; }
-        .cwb-qs[data-style="chatgpt"] .cwb-qs-step.is-on { padding: 9px 8px; }
-        .cwb-qs[data-style="claude"] .cwb-qs-step.is-on { padding: 5px 9px; }
+        .cwb-qs[data-style="chatgpt"] .cwb-qs-step.is-on { padding: 5px 9px 5px 5px; }
         .cwb-qs-sum-tile { padding: 8px 10px; }
         .cwb-qs-sum-tile b { font-size: 15px; }
         .cwb-qs-sum-tile em { white-space: normal; overflow: visible; }
@@ -14721,20 +14989,22 @@ window.__ModuleLoader__.load({
       .cwb-qs-seg .cwb-qs-seg-add.is-open { color: var(--qs-accent); background: var(--qs-accent-soft); }
 
       /* 三风格各自的细节呼应 */
-      .cwb-qs[data-style="claude"] .cwb-qs-customform { border-radius: 14px 14px 14px 5px; background: #fdf5e8; }
+      .cwb-qs[data-style="claude"] .cwb-qs-customform { border-radius: 14px 14px 14px 6px; background: #FAF3E7; }
       .cwb-qs[data-style="claude"] .cwb-qs-goal-x { font-family: Georgia, "Songti SC", serif; }
       .cwb-qs[data-style="claude"] .cwb-qs-goal.is-add .cwb-qs-goal-icon { border-radius: 50%; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-customform { border-style: solid; border-color: #0d0d0d; border-radius: 2px; background: #fafafa; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-goal-x { border-radius: 2px; box-shadow: none; border-color: #0d0d0d; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-chip-x { border-radius: 2px; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-goal.is-add .cwb-qs-goal-icon { border-radius: 2px; }
-.cwb-qs[data-style="chatgpt"] .cwb-qs-goal.is-custom .cwb-qs-goal-icon { color: var(--qs-accent); }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-seg .cwb-qs-seg-add { border-radius: 0; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-customform { border-style: solid; border-color: rgba(96, 176, 255, 0.34); background: rgba(8, 24, 44, 0.46); box-shadow: inset 0 0 18px rgba(76, 210, 255, 0.06); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-goal-x { border-color: rgba(96, 176, 255, 0.4); background: rgba(12, 30, 54, 0.86); color: #9ed4ff; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-goal.is-add.is-open { box-shadow: 0 0 16px rgba(76, 210, 255, 0.24); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-chip-x { background: rgba(96, 176, 255, 0.22); color: #cfeeff; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-customform-err { color: #ff9d9d; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-customform { border: 1.5px solid #111111; border-radius: 7px; background: #FAFAFA; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-goal.is-add:not(.is-open) { border-style: dashed; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-goal-x { border: 1.5px solid #111111; border-radius: 4px; box-shadow: none; background: #FFFFFF; color: #111111; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-chip-x { border-radius: 4px; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-goal.is-add .cwb-qs-goal-icon { border-radius: 5px; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-goal.is-custom .cwb-qs-goal-icon { color: var(--qs-accent); }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-seg .cwb-qs-seg-add { border-radius: 4px; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-customform { border: 1px solid rgba(77, 107, 254, 0.25); border-radius: 4px 12px 4px 12px; background: rgba(255, 255, 255, 0.88); box-shadow: none; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-goal.is-add:not(.is-open) { border-style: dashed; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-goal-x { border-color: rgba(77, 107, 254, 0.4); background: #FFFFFF; color: #3653A8; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-goal.is-add.is-open { box-shadow: 0 0 0 2px rgba(77, 107, 254, 0.16); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-chip-x { background: rgba(77, 107, 254, 0.16); color: #3653A8; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-customform-err { color: #B3261E; }
 
       @media (max-width: 780px) {
         .cwb-qs-customform-row .cwb-qs-input { flex: 1 1 100%; }
@@ -14854,53 +15124,117 @@ window.__ModuleLoader__.load({
       }
       .cwb-qs-focusinput::-webkit-outer-spin-button, .cwb-qs-focusinput::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
       .cwb-qs-focusunit { font-size: 11px; color: var(--qs-muted); }
+      .cwb-qs-videogoal { padding: 10px 12px; border: 1px solid var(--qs-line); border-radius: 13px; background: var(--qs-soft); }
+      .cwb-qs-videogoal-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .cwb-qs-videogoal-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 8px 9px; border: 1px solid var(--qs-line); border-radius: 11px; background: var(--qs-panel); }
+      .cwb-qs-videogoal-col > b { font-size: 11.5px; color: var(--qs-ink); }
+      .cwb-qs-videogoal-custom { display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 3px 9px 3px 10px; border-radius: 999px; border: 1px solid var(--qs-line); background: var(--qs-soft); font-size: 11px; color: var(--qs-muted); font-weight: 600; }
+      .cwb-qs-videogoal-input { width: 66px; padding: 4px 4px; text-align: center; border-radius: 7px; font-size: 12px; font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
+      .cwb-qs-videogoal-input::-webkit-outer-spin-button, .cwb-qs-videogoal-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+      @media (max-width: 620px) { .cwb-qs-videogoal-row { grid-template-columns: minmax(0, 1fr); } }
       @keyframes cwb-qs-spin { to { transform: rotate(360deg); } }
+      /* 一键配置内 AI 找课 */
+      .cwb-qs-aifind {
+        padding: 11px 12px; border: 1px solid var(--qs-line); border-radius: 14px; background: var(--qs-soft);
+      }
+      .cwb-qs-aifind-row { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) auto; gap: 8px; align-items: end; }
+      .cwb-qs-aifind-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+      .cwb-qs-aifind-field > span { font-size: 11px; font-weight: 600; color: var(--qs-muted); }
+      .cwb-qs-aifind-field .cwb-qs-input { width: 100%; height: 34px; box-sizing: border-box; }
+      .cwb-qs-aifind-hint { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 7px; font-size: 11px; line-height: 1.55; color: var(--qs-muted); }
+      .cwb-qs-aifind-bar {
+        display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; padding: 7px 10px;
+        border: 1px solid var(--qs-line); border-radius: 10px; background: var(--qs-panel); font-size: 11px; color: var(--qs-muted);
+      }
+      .cwb-qs-aifind-bar b { color: var(--qs-ink); font-size: 11.5px; }
+      .cwb-qs-aifind-list { display: grid; gap: 6px; max-height: 330px; overflow: auto; padding-right: 2px; }
+      .cwb-qs-aifind-item {
+        display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: start;
+        padding: 8px 10px; border: 1px solid var(--qs-line); border-radius: 11px; background: var(--qs-panel);
+      }
+      .cwb-qs-aifind-rank {
+        display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; box-sizing: border-box;
+        border-radius: 8px; background: var(--qs-accent-soft); color: var(--qs-accent); font-size: 10.5px; font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .cwb-qs-aifind-main { min-width: 0; display: grid; gap: 3px; }
+      .cwb-qs-aifind-main b { font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; color: var(--qs-ink); }
+      .cwb-qs-aifind-main small { font-size: 10.5px; line-height: 1.5; color: var(--qs-muted); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .cwb-qs-aifind-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 7px; font-size: 10px; line-height: 1.5; color: var(--qs-muted); }
+      .cwb-qs-aifind-actions { display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-width: 90px; }
+      .cwb-qs-aifind-add {
+        height: 27px; padding: 0 8px; border: 1px solid var(--qs-accent); border-radius: 8px;
+        background: var(--qs-accent); color: #FFFFFF; font: inherit; font-size: 10.5px; font-weight: 650; cursor: pointer; white-space: nowrap;
+      }
+      .cwb-qs-aifind-add:hover { filter: brightness(0.96); }
+      .cwb-qs-aifind-add:disabled { border-color: var(--qs-line); background: var(--qs-soft); color: var(--qs-muted); cursor: default; filter: none; }
+      .cwb-qs-aifind-empty {
+        display: flex; flex-direction: column; gap: 3px; padding: 12px; border: 1px dashed var(--qs-line); border-radius: 11px;
+        background: var(--qs-panel); color: var(--qs-muted); font-size: 11px; line-height: 1.55;
+      }
+      .cwb-qs-aifind-empty b { color: var(--qs-ink); font-size: 12px; }
+      .cwb-qs-onlinesel { display: grid; gap: 6px; margin-top: 2px; }
       /* 三风格区分 */
+      .cwb-qs[data-style="claude"] .cwb-qs-aifind { border-radius: 14px 14px 14px 6px; background: #FAF3E7; }
+      .cwb-qs[data-style="claude"] .cwb-qs-aifind-item, .cwb-qs[data-style="claude"] .cwb-qs-aifind-empty { border-radius: 12px 12px 12px 5px; background: #FFFDF8; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-aifind { border: 1.5px solid #111111; border-radius: 7px; background: #FAFAFA; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-aifind-item, .cwb-qs[data-style="chatgpt"] .cwb-qs-aifind-empty { border: 1.5px solid #111111; border-radius: 6px; background: #FFFFFF; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-aifind-add { border-radius: 4px; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-aifind-field .cwb-qs-input { border: 1.5px solid #111111; border-radius: 5px; font-family: inherit; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-aifind { border: 1px solid rgba(77, 107, 254, 0.25); border-radius: 4px 12px 4px 12px; background: rgba(255, 255, 255, 0.78); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-aifind-item, .cwb-qs[data-style="dsh"] .cwb-qs-aifind-empty { background: rgba(255, 255, 255, 0.9); border-color: rgba(77, 107, 254, 0.22); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-aifind-rank { background: linear-gradient(135deg, #EBF0FF, #E8F5FF); color: #3653A8; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-aifind-add { border-color: #4D6BFE; background: linear-gradient(135deg, #4D6BFE, #2BA7E8); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-aifind-add:disabled { border-color: rgba(77, 107, 254, 0.22); background: rgba(235, 240, 255, 0.72); color: #7B86A6; filter: none; }
       .cwb-qs[data-style="claude"] .cwb-qs-chip-editing .cwb-qs-chip-input { font-family: Georgia, "Songti SC", serif; font-style: italic; }
-      .cwb-qs[data-style="claude"] .cwb-qs-extrgoals, .cwb-qs[data-style="claude"] .cwb-qs-modgroup { border-radius: 14px 14px 14px 6px; background: #fdf5e8; }
-      .cwb-qs[data-style="claude"] .cwb-qs-urlbox, .cwb-qs[data-style="claude"] .cwb-qs-focusfield { border-radius: 14px 14px 14px 6px; background: #fdf5e8; }
-      .cwb-qs[data-style="claude"] .cwb-qs-urlitem { border-radius: 12px 12px 12px 5px; }
+      .cwb-qs[data-style="claude"] .cwb-qs-extrgoals, .cwb-qs[data-style="claude"] .cwb-qs-modgroup { border-radius: 14px 14px 14px 6px; background: #FAF3E7; }
+      .cwb-qs[data-style="claude"] .cwb-qs-urlbox, .cwb-qs[data-style="claude"] .cwb-qs-focusfield { border-radius: 14px 14px 14px 6px; background: #FAF3E7; }
+      .cwb-qs[data-style="claude"] .cwb-qs-urlitem { border-radius: 12px 12px 12px 5px; background: #FFFDF8; }
       .cwb-qs[data-style="claude"] .cwb-qs-chip-order { font-family: Georgia, "Songti SC", serif; font-style: italic; font-weight: 600; }
       .cwb-qs[data-style="chatgpt"] .cwb-qs-extrgoals, .cwb-qs[data-style="chatgpt"] .cwb-qs-modgroup,
       .cwb-qs[data-style="chatgpt"] .cwb-qs-urlbox, .cwb-qs[data-style="chatgpt"] .cwb-qs-focusfield {
-        border-style: solid; border-color: #0d0d0d; border-radius: 2px; background: #fafafa;
+        border: 1.5px solid #111111; border-radius: 7px; background: #FAFAFA;
       }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-chip-edit, .cwb-qs[data-style="chatgpt"] .cwb-qs-chip-ok, .cwb-qs[data-style="chatgpt"] .cwb-qs-chip-cancel { border-radius: 2px; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-chip-editing { border-radius: 2px; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-chip-editing .cwb-qs-chip-input { border-radius: 0; font-family: ui-monospace, Menlo, Consolas, monospace; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-chip-order, .cwb-qs[data-style="chatgpt"] .cwb-qs-count { border-radius: 2px; font-family: ui-monospace, Menlo, Consolas, monospace; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-urlitem { border-radius: 3px; border-color: #bdbdbd; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-focuscustom { border-radius: 2px; border-color: #0d0d0d; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-seg.is-wrap { border-radius: 3px; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-picked-input { border-radius: 2px; border-color: #0d0d0d; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-chip-edit, .cwb-qs[data-style="chatgpt"] .cwb-qs-chip-ok, .cwb-qs[data-style="chatgpt"] .cwb-qs-chip-cancel { border-radius: 4px; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-chip-editing { border-radius: 4px; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-chip-editing .cwb-qs-chip-input { border-radius: 0; font-family: inherit; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-chip-order, .cwb-qs[data-style="chatgpt"] .cwb-qs-count { border-radius: 4px; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-urlitem { border: 1.5px solid #111111; border-radius: 6px; background: #FFFFFF; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-focuscustom { border: 1.5px solid #111111; border-radius: 6px; background: #FFFFFF; color: #111111; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-seg.is-wrap { border-radius: 6px; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-picked-input { border-radius: 6px; border: 1.5px solid #111111; font-family: inherit; }
       .cwb-qs[data-style="dsh"] .cwb-qs-extrgoals, .cwb-qs[data-style="dsh"] .cwb-qs-modgroup,
       .cwb-qs[data-style="dsh"] .cwb-qs-urlbox, .cwb-qs[data-style="dsh"] .cwb-qs-focusfield {
-        border-color: rgba(96, 176, 255, 0.32); background: rgba(8, 24, 44, 0.42); box-shadow: inset 0 0 18px rgba(76, 210, 255, 0.05);
+        border: 1px solid rgba(77, 107, 254, 0.25); border-radius: 4px 12px 4px 12px; background: rgba(255, 255, 255, 0.78);
       }
-      .cwb-qs[data-style="dsh"] .cwb-qs-chip-edit { background: rgba(96, 176, 255, 0.2); color: #cfeeff; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-chip-editing { border-color: #4cd2ff; background: rgba(8, 24, 48, 0.85); box-shadow: 0 0 12px rgba(76, 210, 255, 0.22); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-chip-editing .cwb-qs-chip-input { color: #eaf8ff; font-family: ui-monospace, Menlo, Consolas, monospace; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-chip-ok { background: rgba(76, 210, 255, 0.85); color: #04121f; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-chip-cancel { background: rgba(96, 176, 255, 0.2); color: #cfeeff; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-chip-cancel:hover { background: #b3261e; color: #fff; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-chip-order { background: rgba(76, 210, 255, 0.85); color: #04121f; font-family: ui-monospace, Menlo, Consolas, monospace; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-urlstate { background: rgba(8, 24, 48, 0.6); border-color: rgba(96, 176, 255, 0.28); color: #cfe9ff; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-urlstate.is-ok { color: #8ef0c0; border-color: rgba(80, 220, 160, 0.4); background: rgba(20, 80, 60, 0.28); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-urlstate.is-error { color: #ffb4a8; border-color: rgba(255, 120, 100, 0.4); background: rgba(255, 120, 100, 0.12); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-urlitem { background: rgba(10, 30, 62, 0.66); border-color: rgba(96, 176, 255, 0.26); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-urlitem-main small { color: #9fc0e0; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-urlwarn { color: #ffd27a; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-modgroup .cwb-qs-module { background: rgba(10, 30, 62, 0.66); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-focuscustom { background: rgba(8, 24, 48, 0.7); border-color: rgba(96, 176, 255, 0.34); color: #9fc0e0; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-focusinput { background: rgba(6, 18, 38, 0.8); border-color: rgba(96, 176, 255, 0.4); color: #eaf8ff; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-restore-row { background: rgba(8, 24, 44, 0.42); border-color: rgba(96, 176, 255, 0.3); color: #9fc0e0; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-inline-error { color: #ff9d9d; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-chip-edit { background: rgba(77, 107, 254, 0.14); color: #3653A8; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-chip-edit:hover { background: #4D6BFE; color: #FFFFFF; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-chip-editing { border-color: #4D6BFE; background: #F4F8FF; box-shadow: 0 0 0 3px rgba(77, 107, 254, 0.12); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-chip-editing .cwb-qs-chip-input { color: #101C35; font-family: inherit; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-chip-ok { background: linear-gradient(135deg, #4D6BFE, #2BA7E8); color: #FFFFFF; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-chip-cancel { background: rgba(77, 107, 254, 0.12); color: #3653A8; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-chip-cancel:hover { background: #B3261E; color: #FFFFFF; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-chip-order { background: linear-gradient(135deg, #4D6BFE, #2BA7E8); color: #FFFFFF; font-family: inherit; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-urlstate { background: rgba(255, 255, 255, 0.85); border-color: rgba(77, 107, 254, 0.24); color: #2C3E5C; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-urlstate.is-ok { color: #168A6E; border-color: rgba(22, 138, 110, 0.32); background: #E6F7F2; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-urlstate.is-error { color: #D93A3A; border-color: rgba(217, 58, 58, 0.3); background: #FEF0F0; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-urlitem { background: rgba(255, 255, 255, 0.9); border-color: rgba(77, 107, 254, 0.22); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-urlitem-main small { color: #5F7190; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-urlwarn { color: #B26A0A; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-modgroup .cwb-qs-module { background: #FFFFFF; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-focuscustom { background: #FFFFFF; border-color: rgba(77, 107, 254, 0.3); color: #3653A8; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-focusinput { background: #FFFFFF; border-color: rgba(77, 107, 254, 0.35); color: #101C35; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-restore-row { background: rgba(255, 255, 255, 0.7); border-color: rgba(77, 107, 254, 0.25); color: #5F7190; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-inline-error { color: #B3261E; }
       @media (max-width: 780px) {
         .cwb-qs-focuscustom { margin-left: 0; }
         .cwb-qs-picked-input { max-width: none; }
       }
       @media (max-width: 620px) {
         .cwb-qs-modgroup .cwb-qs-modules { grid-template-columns: minmax(0, 1fr); }
+        .cwb-qs-aifind-row { grid-template-columns: 1fr; }
+        .cwb-qs-aifind-item { grid-template-columns: 24px minmax(0, 1fr); }
+        .cwb-qs-aifind-actions { grid-column: 2; flex-direction: row; align-items: center; justify-content: flex-end; min-width: 0; }
       }
       @media (prefers-reduced-motion: reduce) {
         .cwb-qs-urlstate.is-working i { animation: none; }
@@ -15061,9 +15395,9 @@ window.__ModuleLoader__.load({
       .cwb-qs-urlstate { flex-wrap: wrap; }
       .cwb-qs-urlstate em { flex: 1 1 100%; font-style: normal; font-size: 10.5px; line-height: 1.5; opacity: .88; overflow-wrap: anywhere; }
       .cwb-qs-urlstate.is-partial { border-color: rgba(190, 130, 30, .38); background: rgba(210, 150, 40, .11); color: #82550a; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-urlstate.is-partial { color: #ffd27a; border-color: rgba(255, 210, 122, .4); background: rgba(255, 210, 122, .12); }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-urlarea { border-radius: 2px; border-color: #0d0d0d; font-family: ui-monospace, Menlo, Consolas, monospace; }
-      .cwb-qs[data-style="claude"] .cwb-qs-urlarea { border-radius: 12px 12px 12px 5px; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-urlstate.is-partial { color: #B26A0A; border-color: rgba(178, 106, 10, 0.35); background: #FFF5E4; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-urlarea { border: 1.5px solid #111111; border-radius: 6px; font-family: inherit; }
+      .cwb-qs[data-style="claude"] .cwb-qs-urlarea { border-radius: 12px; background: #FAF0E2; }
 
       .cwb-wb-prefbackup-card { display: grid; gap: 10px; }
       .cwb-wb-prefbackup-stat {
@@ -15127,15 +15461,15 @@ window.__ModuleLoader__.load({
       .cwb-board[data-cw-style="chatgpt"] .cwb-wb-prefbackup .cwb-qs-btn.is-primary { background: #111111; border-color: #111111; color: #FFFFFF; box-shadow: 2px 2px 0 #10A37F; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-wb-prefbackup .cwb-qs-btn.is-primary:hover { background: #2B2B2B; color: #FFFFFF; filter: none; }
       .cwb-board[data-cw-style="chatgpt"] .cwb-wb-prefbackup-stat b { color: #0B6B52; }
-      /* DeepSeek：深海机舱 —— 深色状态卡、蓝紫渐变主按钮、切角 */
-      .cwb-board[data-cw-style="dsh"] .cwb-wb-prefbackup-stat { border-color: rgba(88, 197, 255, .42); background: linear-gradient(160deg, #0E2647, #0A1830); color: #EAF7FF; }
-      .cwb-board[data-cw-style="dsh"] .cwb-wb-prefbackup-stat b { color: #5BD7FF; }
-      .cwb-board[data-cw-style="dsh"] .cwb-wb-prefbackup-stat em { color: #B8D3EE; opacity: .9; }
-      .cwb-board[data-cw-style="dsh"] .cwb-wb-prefbackup-preview { border-color: rgba(88, 197, 255, .42); background: #0C1E38; color: #E6F2FF; }
-      .cwb-board[data-cw-style="dsh"] .cwb-wb-prefbackup-preview small { color: #B8D3EE; opacity: .92; }
-      .cwb-board[data-cw-style="dsh"] .cwb-wb-prefbackup-preview p { color: #D3E4F7; opacity: .9; }
-      .cwb-board[data-cw-style="dsh"] .cwb-wb-prefbackup-msg.is-ok { border-color: rgba(90, 220, 150, .42); background: rgba(46, 200, 130, .14); color: #8FF0BD; }
-      .cwb-board[data-cw-style="dsh"] .cwb-wb-prefbackup-msg.is-error { border-color: rgba(255, 120, 100, .42); background: rgba(255, 110, 100, .14); color: #FFB4A8; }
+      /* DeepSeek：深海蓝白 —— 浅蓝白状态卡、科技蓝数值、切角 */
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-prefbackup-stat { border-color: rgba(77, 107, 254, .28); border-radius: 4px 12px 4px 12px; background: rgba(255, 255, 255, .88); color: #101C35; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-prefbackup-stat b { color: #4D6BFE; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-prefbackup-stat em { color: #5F7190; opacity: 1; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-prefbackup-preview { border-color: rgba(77, 107, 254, .28); border-radius: 4px 12px 4px 12px; background: #F6F9FF; color: #101C35; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-prefbackup-preview small { color: #5F7190; opacity: 1; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-prefbackup-preview p { color: #2C3E5C; opacity: 1; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-prefbackup-msg.is-ok { border-color: rgba(22, 138, 110, .32); background: #E6F7F2; color: #168A6E; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-prefbackup-msg.is-error { border-color: rgba(217, 58, 58, .3); background: #FEF0F0; color: #D93A3A; }
       .cwb-board[data-cw-style="dsh"] .cwb-wb-prefbackup .cwb-qs-btn { border-radius: 5px 12px 5px 12px; border-color: rgba(77, 107, 254, .4); background: rgba(255, 255, 255, .9); color: #3653A8; }
       .cwb-board[data-cw-style="dsh"] .cwb-wb-prefbackup .cwb-qs-btn:hover { border-color: #4D6BFE; color: #233A8F; box-shadow: 0 0 12px rgba(77, 107, 254, .18); }
       .cwb-board[data-cw-style="dsh"] .cwb-wb-prefbackup .cwb-qs-btn.is-primary { background: linear-gradient(135deg, #4D6BFE, #1F9BE6); border-color: transparent; color: #FFFFFF; box-shadow: 0 0 16px rgba(56, 189, 248, .35); }
@@ -15280,22 +15614,21 @@ window.__ModuleLoader__.load({
       .cwb-qs-inq-captured-body span { font-size: 10px; font-weight: 700; color: var(--qs-muted); }
       .cwb-qs-inq-captured-body p { margin: 0; font-size: 11.5px; line-height: 1.55; overflow-wrap: anywhere; }
       .cwb-qs-inq-captured-body em { font-style: normal; font-size: 10.5px; color: var(--qs-muted); line-height: 1.5; overflow-wrap: anywhere; }
-      .cwb-qs[data-style="claude"] .cwb-qs-modetabs { border-radius: 12px; background: #fbf1e3; }
-      .cwb-qs[data-style="claude"] .cwb-qs-modetab.is-on { border-radius: 9px; }
-      .cwb-qs[data-style="claude"] .cwb-qs-inq-card, .cwb-qs[data-style="claude"] .cwb-qs-inq-audit-item, .cwb-qs[data-style="claude"] .cwb-qs-inq-plan, .cwb-qs[data-style="claude"] .cwb-qs-inq-captured { border-radius: 14px 14px 14px 5px; }
+      .cwb-qs[data-style="claude"] .cwb-qs-modetabs { border-radius: 12px; border-color: #E2D1BC; background: #F5EADB; }
+      .cwb-qs[data-style="claude"] .cwb-qs-modetab.is-on { border-radius: 9px; background: #FFFDF8; color: #9B4527; }
+      .cwb-qs[data-style="claude"] .cwb-qs-inq-card, .cwb-qs[data-style="claude"] .cwb-qs-inq-audit-item, .cwb-qs[data-style="claude"] .cwb-qs-inq-plan, .cwb-qs[data-style="claude"] .cwb-qs-inq-captured { border-radius: 15px; }
       .cwb-qs[data-style="claude"] .cwb-qs-inq-qnum { font-family: Georgia, "Songti SC", serif; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-modetabs { border-radius: 3px; background: #f4f4f4; border-color: #0d0d0d; padding: 0; gap: 0; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-modetab { border-radius: 0; border-right: 1px solid #d4d4d4; padding: 6px 11px; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-modetab:last-child { border-right: 0; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-modetab.is-on { background: #0d0d0d; color: #fff; border-color: #0d0d0d; box-shadow: none; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-inq-card, .cwb-qs[data-style="chatgpt"] .cwb-qs-inq-audit-item, .cwb-qs[data-style="chatgpt"] .cwb-qs-inq-plan, .cwb-qs[data-style="chatgpt"] .cwb-qs-inq-captured, .cwb-qs[data-style="chatgpt"] .cwb-qs-inq-textarea { border-radius: 3px; border-color: #d4d4d4; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-inq-card.is-on { border-color: #0d0d0d; box-shadow: inset 0 0 0 1px #0d0d0d; background: #fafafa; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-inq-qnum { border-radius: 2px; background: #0d0d0d; color: #fff; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-inq-pill { border-radius: 3px; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-modetabs { background: rgba(56, 138, 255, .1); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-inq-card, .cwb-qs[data-style="dsh"] .cwb-qs-inq-audit-item, .cwb-qs[data-style="dsh"] .cwb-qs-inq-plan, .cwb-qs[data-style="dsh"] .cwb-qs-inq-captured { background: rgba(12, 30, 54, .62); border-color: rgba(96, 176, 255, .24); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-inq-card.is-on, .cwb-qs[data-style="dsh"] .cwb-qs-inq-audit-item.is-missing { border-color: rgba(76, 210, 255, .75); box-shadow: 0 0 16px rgba(76, 210, 255, .16); }
-      .cwb-qs[data-style="dsh"] .cwb-qs-inq-qnum { box-shadow: 0 0 12px rgba(76, 210, 255, .22); }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-modetabs { border: 1.5px solid #111111; border-radius: 6px; background: #FFFFFF; padding: 2px; gap: 2px; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-modetab { border-radius: 4px; padding: 6px 11px; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-modetab.is-on { background: #111111; color: #FFFFFF; border-color: #111111; box-shadow: none; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-inq-card, .cwb-qs[data-style="chatgpt"] .cwb-qs-inq-audit-item, .cwb-qs[data-style="chatgpt"] .cwb-qs-inq-plan, .cwb-qs[data-style="chatgpt"] .cwb-qs-inq-captured, .cwb-qs[data-style="chatgpt"] .cwb-qs-inq-textarea { border: 1.5px solid #111111; border-radius: 7px; background: #FFFFFF; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-inq-card.is-on { border-color: #111111; box-shadow: 3px 3px 0 #10A37F; background: #FAFAFA; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-inq-qnum { border-radius: 4px; background: #111111; color: #FFFFFF; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-inq-pill { border-radius: 6px; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-modetabs { border-radius: 8px; border-color: rgba(77, 107, 254, 0.25); background: rgba(77, 107, 254, 0.08); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-inq-card, .cwb-qs[data-style="dsh"] .cwb-qs-inq-audit-item, .cwb-qs[data-style="dsh"] .cwb-qs-inq-plan, .cwb-qs[data-style="dsh"] .cwb-qs-inq-captured { border: 1px solid rgba(77, 107, 254, 0.24); border-radius: 4px 12px 4px 12px; background: rgba(255, 255, 255, 0.88); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-inq-card.is-on, .cwb-qs[data-style="dsh"] .cwb-qs-inq-audit-item.is-missing { border-color: #4D6BFE; box-shadow: 0 0 0 2px rgba(77, 107, 254, 0.16), 0 0 16px rgba(56, 189, 248, 0.14); }
+      .cwb-qs[data-style="dsh"] .cwb-qs-inq-qnum { box-shadow: none; }
       @media (max-width: 760px) {
         .cwb-qs-inq-grid2, .cwb-qs-inq-audit, .cwb-qs-inq-captured-body { grid-template-columns: 1fr; }
         .cwb-qs-modetab em { display: none; }
@@ -15342,11 +15675,11 @@ window.__ModuleLoader__.load({
       .cwb-qs-inq-targetgrid p { margin: 0; font-size: 11.5px; line-height: 1.55; overflow-wrap: anywhere; }
       .cwb-qs-inq-metarow { display: flex; align-items: baseline; gap: 8px; padding-top: 8px; border-top: 1px dashed var(--qs-line); font-size: 11px; color: var(--qs-muted); }
       .cwb-qs-inq-metarow b { color: var(--qs-ink); font-weight: 650; }
-      .cwb-qs[data-style="claude"] .cwb-qs-targetpanel { border-radius: 14px 14px 14px 5px; background: #fbf1e3; }
-      .cwb-qs[data-style="claude"] .cwb-qs-targetnote, .cwb-qs[data-style="claude"] .cwb-qs-targetq { border-radius: 12px 12px 12px 4px; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-targetpanel, .cwb-qs[data-style="chatgpt"] .cwb-qs-targetnote, .cwb-qs[data-style="chatgpt"] .cwb-qs-targetq { border-radius: 3px; border-color: #d4d4d4; }
-      .cwb-qs[data-style="chatgpt"] .cwb-qs-targetpanel { background: #f7f7f7; }
-      .cwb-qs[data-style="dsh"] .cwb-qs-targetpanel, .cwb-qs[data-style="dsh"] .cwb-qs-targetnote, .cwb-qs[data-style="dsh"] .cwb-qs-targetq { background: rgba(12, 30, 54, .62); border-color: rgba(96, 176, 255, .24); }
+      .cwb-qs[data-style="claude"] .cwb-qs-targetpanel { border-radius: 15px; background: #FAF3E7; }
+      .cwb-qs[data-style="claude"] .cwb-qs-targetnote, .cwb-qs[data-style="claude"] .cwb-qs-targetq { border-radius: 12px; background: #FFFDF8; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-targetpanel, .cwb-qs[data-style="chatgpt"] .cwb-qs-targetnote, .cwb-qs[data-style="chatgpt"] .cwb-qs-targetq { border: 1.5px solid #111111; border-radius: 7px; background: #FFFFFF; }
+      .cwb-qs[data-style="chatgpt"] .cwb-qs-targetpanel { background: #FAFAFA; }
+      .cwb-qs[data-style="dsh"] .cwb-qs-targetpanel, .cwb-qs[data-style="dsh"] .cwb-qs-targetnote, .cwb-qs[data-style="dsh"] .cwb-qs-targetq { border: 1px solid rgba(77, 107, 254, 0.24); border-radius: 4px 12px 4px 12px; background: rgba(255, 255, 255, 0.88); }
       @media (max-width: 760px) {
         .cwb-qs-inq-targetgrid { grid-template-columns: 1fr; }
         .cwb-qs-targetpanel, .cwb-qs-targetnote, .cwb-qs-targetq { padding: 10px; }
@@ -17278,6 +17611,1597 @@ window.__ModuleLoader__.load({
       .cwb-vibe-modal-ok, .cwb-vibe-modal-err { font-size: 11.5px; }
       .cwb-vibe-filter-count { font-size: 12px; }
       .cwb-vibe-statuschip em { font-size: 11px; }
+      /* ── v0.69 网课 AI 找课（B 站公开课搜索 + 相关度排序 + 一键加入网课库） ── */
+      .cwb-video-tool.is-ai { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-weight: 650; }
+      .cwb-video-tool.is-ai:hover { border-color: var(--cw-clay); background: var(--cw-clay-soft); color: var(--cw-clay-deep); filter: brightness(0.97); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-tool.is-ai { border-color: #0D0D0D; background: #0D0D0D; color: #FFFFFF; box-shadow: 0 2px 0 rgba(13,13,13,0.16); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-tool.is-ai:hover { border-color: #2F2F2F; background: #2F2F2F; color: #FFFFFF; filter: none; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-tool.is-ai { border-color: #C7D4FF; background: linear-gradient(135deg, #EBF0FF, #F1F8FF); color: #2F4FD8; box-shadow: 0 2px 8px rgba(77,107,254,0.12); }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-tool.is-ai:hover { border-color: #4D6BFE; background: linear-gradient(135deg, #E1EAFF, #EBF5FF); color: #2F4FD8; filter: none; }
+      .cwb-video-find-card { width: min(820px, 95vw); max-height: 92vh; overflow: hidden; }
+      .cwb-video-find-body { display: flex; flex: 1 1 auto; flex-direction: column; gap: 10px; padding: 12px 14px 14px; min-height: 0; overflow: hidden; }
+      .cwb-video-find-form { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) auto; gap: 8px; align-items: end; }
+      .cwb-video-find-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+      .cwb-video-find-field label { font-size: 10px; font-weight: 600; color: var(--cw-muted); }
+      .cwb-video-find-field input { width: 100%; box-sizing: border-box; height: 34px; padding: 0 10px; border: 1px solid var(--cw-line-strong); border-radius: 9px; background: var(--cw-surface); color: var(--cw-ink); font: inherit; font-size: 12px; outline: 0; }
+      .cwb-video-find-field input:focus { border-color: var(--cw-clay); box-shadow: 0 0 0 3px rgba(127,127,127,0.12); }
+      .cwb-video-find-field input::placeholder { color: var(--cw-faint); }
+      .cwb-video-find-submit { height: 34px; padding: 0 14px; border: 1px solid var(--cw-clay); border-radius: 9px; background: var(--cw-clay); color: #FFFFFF; font: inherit; font-size: 11.5px; font-weight: 650; cursor: pointer; white-space: nowrap; }
+      .cwb-video-find-submit:hover { filter: brightness(0.96); }
+      .cwb-video-find-submit:disabled { opacity: 0.55; cursor: not-allowed; filter: none; }
+      .cwb-video-find-hint { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 9.5px; line-height: 1.6; color: var(--cw-muted); }
+      .cwb-video-find-example { padding: 2px 8px; border: 1px dashed var(--cw-line-strong); border-radius: 999px; background: var(--cw-surface-soft); color: var(--cw-ink-2); font: inherit; font-size: 9.5px; cursor: pointer; }
+      .cwb-video-find-example:hover { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-video-find-example:disabled { opacity: 0.45; cursor: not-allowed; }
+      .cwb-video-find-bar { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; padding: 8px 10px; border: 1px solid var(--cw-line); border-radius: 10px; background: var(--cw-surface-soft); font-size: 10px; color: var(--cw-muted); }
+      .cwb-video-find-bar b { color: var(--cw-ink); font-size: 11px; }
+      .cwb-video-find-cat { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; white-space: nowrap; }
+      .cwb-video-find-cat select { height: 26px; max-width: 150px; padding: 0 5px; border: 1px solid var(--cw-line-strong); border-radius: 7px; background: var(--cw-surface); color: var(--cw-ink); font: inherit; font-size: 10px; }
+      .cwb-video-find-notice { padding: 7px 10px; border: 1px solid var(--cw-clay-line); border-radius: 9px; background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-size: 10.5px; line-height: 1.55; }
+      .cwb-video-find-error { padding: 8px 10px; border: 1px solid rgba(190,80,70,0.3); border-radius: 9px; background: var(--cw-red-soft); color: var(--cw-red); font-size: 10.5px; line-height: 1.55; }
+      .cwb-video-find-state { display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 150px; padding: 22px 14px; box-sizing: border-box; border: 1px dashed var(--cw-line-strong); border-radius: 12px; background: var(--cw-surface-soft); color: var(--cw-muted); font-size: 11.5px; line-height: 1.7; text-align: center; }
+      .cwb-video-find-state b { color: var(--cw-ink); font-size: 12.5px; }
+      .cwb-video-find-spinner { width: 18px; height: 18px; border: 2px solid var(--cw-line-strong); border-top-color: var(--cw-clay); border-radius: 50%; animation: cwb-find-spin 0.8s linear infinite; }
+      @keyframes cwb-find-spin { to { transform: rotate(360deg); } }
+      .cwb-video-find-list { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 7px; padding-right: 2px; }
+      .cwb-video-find-item { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px; border: 1px solid var(--cw-line); border-radius: 12px; background: var(--cw-surface); box-shadow: var(--cw-shadow-sm); }
+      .cwb-video-find-item:hover { border-color: var(--cw-clay-line); box-shadow: var(--cw-shadow-md); }
+      .cwb-video-find-rank { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; box-sizing: border-box; border-radius: 9px; background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .cwb-video-find-main { min-width: 0; }
+      .cwb-video-find-title { color: var(--cw-ink); font-size: 12.5px; font-weight: 650; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .cwb-video-find-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-top: 4px; color: var(--cw-muted); font-size: 9.5px; line-height: 1.55; }
+      .cwb-video-find-badge { padding: 1px 6px; border: 1px solid var(--cw-line); border-radius: 999px; background: var(--cw-surface-soft); color: var(--cw-ink-2); font-size: 9px; line-height: 1.55; }
+      .cwb-video-find-badge.is-teacher { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-weight: 600; }
+      .cwb-video-find-badge.is-course { border-color: var(--cw-line-strong); background: var(--cw-surface-soft); color: var(--cw-ink); font-weight: 600; }
+      .cwb-video-find-badge.is-both { border-color: var(--cw-clay); background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-weight: 650; }
+      .cwb-video-find-desc { margin-top: 4px; color: var(--cw-muted); font-size: 10px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .cwb-video-find-actions { display: flex; flex-direction: column; align-items: stretch; gap: 5px; min-width: 92px; }
+      .cwb-video-find-add { height: 29px; padding: 0 9px; border: 1px solid var(--cw-clay); border-radius: 8px; background: var(--cw-clay); color: #FFFFFF; font: inherit; font-size: 10px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+      .cwb-video-find-add:hover { filter: brightness(0.96); }
+      .cwb-video-find-add:disabled { border-color: var(--cw-line-strong); background: var(--cw-surface-soft); color: var(--cw-muted); cursor: default; filter: none; }
+      .cwb-video-find-open { color: var(--cw-clay-deep); font-size: 9.5px; text-align: center; text-decoration: none; }
+      .cwb-video-find-open:hover { text-decoration: underline; }
+      .cwb-video-find-foot { display: flex; align-items: center; gap: 5px 9px; flex-wrap: wrap; padding-top: 2px; color: var(--cw-faint); font-size: 9px; line-height: 1.55; }
+      .cwb-video-find-foot a { color: var(--cw-clay-deep); text-decoration: none; white-space: nowrap; }
+      .cwb-video-find-foot a:hover { text-decoration: underline; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-find-item { box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-find-rank { border-radius: 7px; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-find-add { border-radius: 7px; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-find-submit { border-radius: 8px; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-find-rank { background: linear-gradient(135deg, #EBF0FF, #E8F5FF); }
+      @media (prefers-reduced-motion: reduce) { .cwb-video-find-spinner { animation: none; } }
+      @media (max-width: 620px) {
+        .cwb-video-find-card { width: 100%; max-height: 100vh; border-radius: 0; overflow: auto; }
+        .cwb-video-find-body { flex: none; overflow: visible; }
+        .cwb-video-find-form { grid-template-columns: 1fr; }
+        .cwb-video-find-submit { width: 100%; }
+        .cwb-video-find-list { flex: none; overflow: visible; max-height: none; }
+        .cwb-video-find-item { grid-template-columns: 26px minmax(0, 1fr); gap: 8px; padding: 9px; }
+        .cwb-video-find-rank { width: 26px; height: 26px; border-radius: 8px; }
+        .cwb-video-find-actions { grid-column: 2; flex-direction: row; align-items: center; justify-content: flex-end; min-width: 0; }
+        .cwb-video-find-cat { margin-left: 0; }
+      }
+
+      /* ══════════════════════════════════════════════════════════════
+         v82：开始学习 · 跟着今日计划自动打开各模块
+         ══════════════════════════════════════════════════════════════ */
+      .cwb-wb-home-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+      .cwb-wb-home-cta .cwb-qs-entry, .cwb-wb-home-cta .cwb-sf-entry { margin-top: 0; }
+      .cwb-sf-entry {
+        display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px;
+        border: 1px solid var(--cw-clay, #b4552d); border-radius: 999px; cursor: pointer;
+        background: var(--cw-clay, #b4552d); color: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 650;
+        transition: all 0.18s ease;
+      }
+      .cwb-sf-entry:hover { filter: brightness(0.96); transform: translateY(-1px); }
+      .cwb-sf-entry:focus-visible { outline: 2px solid var(--cw-clay, #b4552d); outline-offset: 2px; }
+      .cwb-sf-entry.is-active { box-shadow: 0 0 0 2px var(--cw-clay-soft, rgba(180, 85, 45, 0.18)); }
+      .cwb-sf-entry-icon {
+        display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px;
+        border-radius: 50%; background: rgba(255, 255, 255, 0.22); color: currentColor; font-size: 10px;
+      }
+      .cwb-sf-entry small { color: inherit; opacity: 0.84; font-weight: 500; font-size: 11px; }
+      .cwb-board[data-cw-style="claude"] .cwb-sf-entry { border-color: #C05A36; background: #C05A36; color: #FFFDF8; box-shadow: 0 1px 2px rgba(90, 54, 32, 0.10); }
+      .cwb-board[data-cw-style="claude"] .cwb-sf-entry:hover { background: #A84F31; border-color: #A84F31; filter: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-sf-entry { border: 1.5px solid #111111; border-radius: 6px; background: #10A37F; color: #FFFFFF; box-shadow: 2px 2px 0 #111111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-sf-entry:hover { border-color: #111111; background: #0E8E6F; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #111111; filter: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-sf-entry-icon { border-radius: 4px; background: #FFFFFF; color: #0D7F65; }
+      .cwb-board[data-cw-style="dsh"] .cwb-sf-entry { border-color: #4D6BFE; background: linear-gradient(135deg, #4D6BFE, #2BA7E8); color: #FFFFFF; box-shadow: 0 6px 16px rgba(77, 107, 254, 0.22); }
+      .cwb-board[data-cw-style="dsh"] .cwb-sf-entry:hover { filter: brightness(1.05); }
+      .cwb-board[data-cw-style="dsh"] .cwb-sf-entry-icon { border-radius: 8px; background: rgba(255, 255, 255, 0.2); }
+
+      .cwb-wb-study-btn {
+        display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px;
+        border: 1px solid var(--cw-line-strong, rgba(120, 100, 80, 0.25)); border-radius: 10px;
+        background: var(--cw-surface, #fff); color: var(--cw-ink, inherit); font: inherit;
+        font-size: 12px; font-weight: 650; cursor: pointer; white-space: nowrap; flex: 0 0 auto;
+        transition: all 0.16s ease;
+      }
+      .cwb-wb-study-btn:hover { border-color: var(--cw-clay, #b4552d); }
+      .cwb-wb-study-btn:focus-visible { outline: 2px solid var(--cw-clay, #b4552d); outline-offset: 2px; }
+      .cwb-wb-study-btn.is-active { border-color: var(--cw-clay, #b4552d); background: var(--cw-clay-soft, rgba(180, 85, 45, 0.14)); color: var(--cw-clay-deep, #8d3d20); }
+      .cwb-wb-study-icon { font-size: 10px; line-height: 1; }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-study-btn { background: #FFF7EB; border-color: #DCC3A7; color: #8D3D20; }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-study-btn:hover { background: #FFF2E2; border-color: #C99872; }
+      .cwb-board[data-cw-style="claude"] .cwb-wb-study-btn.is-active { background: #C05A36; border-color: #C05A36; color: #FFFDF8; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-study-btn { background: #FFFFFF; border: 1.5px solid #111111; border-radius: 6px; color: #0D0D0D; box-shadow: 2px 2px 0 #10A37F; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-study-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 #10A37F; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-wb-study-btn.is-active { background: #10A37F; border-color: #111111; color: #FFFFFF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-study-btn { background: linear-gradient(135deg, #4D6BFE, #2BA7E8); border-color: #4D6BFE; color: #FFFFFF; box-shadow: 0 4px 12px rgba(77, 107, 254, 0.22); }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-study-btn:hover { filter: brightness(1.05); }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-study-btn.is-active { box-shadow: 0 0 0 2px rgba(77, 107, 254, 0.22), 0 6px 16px rgba(77, 107, 254, 0.28); }
+      @container (max-width: 920px) {
+        .cwb-wb-study-btn-label { display: none; }
+        .cwb-wb-study-btn { padding: 0 8px; }
+      }
+      @container (max-width: 640px) {
+        .cwb-wb-study-btn { width: 28px; height: 28px; padding: 0; justify-content: center; border-width: 1px; box-shadow: none; }
+      }
+
+      /* ── 开始学习流程弹层（Portal，三风格变量与专属设计） ── */
+      .cwb-sf-mask {
+        position: fixed; inset: 0; z-index: 10020; display: flex; align-items: center; justify-content: center;
+        padding: 18px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+        animation: cwb-sf-fade 0.18s ease both;
+      }
+      .cwb-sf-mask[data-cw-style="claude"] {
+        --cw-surface: #FFFDF8; --cw-surface-soft: #FAF3E8; --cw-ink: #2B2520; --cw-muted: #7D6E5F; --cw-faint: #9A8D80;
+        --cw-line: #E7DDD0; --cw-line-strong: #D8C7B5; --cw-clay: #C05A36; --cw-clay-line: #E3C3B1; --cw-clay-deep: #A84F31;
+        --cw-clay-soft: #F6ECDF; --cw-red: #A9443E; --cw-red-soft: #FBEDEA;
+        background: rgba(46, 33, 23, 0.36); font-family: var(--cwb-font-sans);
+      }
+      .cwb-sf-mask[data-cw-style="chatgpt"] {
+        --cw-surface: #FFFFFF; --cw-surface-soft: #FAFAFA; --cw-ink: #0D0D0D; --cw-muted: #6B6B6B; --cw-faint: #9B9B9B;
+        --cw-line: #E5E5E5; --cw-line-strong: #CFCFCF; --cw-clay: #0D0D0D; --cw-clay-line: #D4D4D4; --cw-clay-deep: #000000;
+        --cw-clay-soft: #F4F4F4; --cw-red: #C0392B; --cw-red-soft: #FBEDEB;
+        background: rgba(0, 0, 0, 0.42); font-family: var(--cwb-font-sans);
+      }
+      .cwb-sf-mask[data-cw-style="dsh"] {
+        --cw-surface: #FFFFFF; --cw-surface-soft: #F4F8FF; --cw-ink: #101C35; --cw-muted: #5F7190; --cw-faint: #8C9BB4;
+        --cw-line: #DDE7F6; --cw-line-strong: #C7D4FF; --cw-clay: #4D6BFE; --cw-clay-line: #C7D4FF; --cw-clay-deep: #2F4FD8;
+        --cw-clay-soft: #EBF0FF; --cw-red: #D14343; --cw-red-soft: #FDEEEE;
+        background: rgba(6, 15, 36, 0.48); font-family: var(--cwb-font-sans);
+      }
+      .cwb-sf-mask[data-cw-typeface="serif"] .cwb-sf { font-family: var(--cwb-font-serif-claude); }
+      .cwb-sf {
+        position: relative; width: min(760px, 100%); max-height: min(90vh, 860px);
+        display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box;
+        border: 1px solid var(--cw-line); border-radius: 20px; background: var(--cw-surface); color: var(--cw-ink);
+        box-shadow: 0 28px 80px rgba(30, 20, 10, 0.28);
+        animation: cwb-sf-pop 0.22s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+        font-size: 13px; line-height: 1.6;
+      }
+      .cwb-sf *, .cwb-sf *::before, .cwb-sf *::after { box-sizing: border-box; }
+      .cwb-sf:focus, .cwb-sf:focus-visible { outline: none; }
+      .cwb-sf-mask[data-cw-style="claude"] .cwb-sf { border-color: #E2D5C5; border-radius: 18px; background: #FFFDF8; box-shadow: 0 26px 80px rgba(70, 45, 25, 0.28); }
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf { border: 2px solid #0D0D0D; border-radius: 14px; background: #FFFFFF; box-shadow: 5px 5px 0 #0D0D0D, 0 24px 60px rgba(0, 0, 0, 0.18); }
+      .cwb-sf-mask[data-cw-style="dsh"] .cwb-sf { border-color: #C7D4FF; background: linear-gradient(180deg, #FFFFFF 0%, #F8FBFF 100%); box-shadow: 0 26px 80px rgba(9, 28, 75, 0.32), 0 0 0 1px rgba(77, 107, 254, 0.08); }
+      .cwb-sf-head { display: flex; align-items: flex-start; gap: 14px; padding: 18px 20px 12px; border-bottom: 1px solid var(--cw-line); }
+      .cwb-sf-head-main { min-width: 0; flex: 1 1 auto; }
+      .cwb-sf-kicker {
+        display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--cw-clay);
+        font-size: 10px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+      }
+      .cwb-sf-mask[data-cw-style="claude"] .cwb-sf-kicker { font-family: var(--cwb-font-serif-claude); letter-spacing: 0.12em; }
+      .cwb-sf-badge {
+        display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
+        border: 1px solid var(--cw-line); background: var(--cw-surface-soft); color: var(--cw-muted);
+        font-size: 10px; font-weight: 600; letter-spacing: 0; text-transform: none;
+      }
+      .cwb-sf-title { margin: 4px 0 4px; font-size: 20px; line-height: 1.3; font-weight: 700; }
+      .cwb-sf-sub { margin: 0; color: var(--cw-muted); font-size: 12px; line-height: 1.65; }
+      .cwb-sf-close {
+        flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--cw-line);
+        background: transparent; color: var(--cw-muted); font-size: 17px; line-height: 1; cursor: pointer;
+        transition: all 0.16s ease;
+      }
+      .cwb-sf-close:hover { color: var(--cw-ink); border-color: var(--cw-clay); }
+      .cwb-sf-close:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
+      .cwb-sf-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 11px 20px 0; }
+      .cwb-sf-pill {
+        display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border: 1px solid var(--cw-line);
+        border-radius: 999px; background: var(--cw-surface-soft); color: var(--cw-muted); font-size: 10.5px; line-height: 1.6;
+      }
+      .cwb-sf-pill.is-accent { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-weight: 650; }
+      .cwb-sf-progress { height: 6px; margin: 10px 20px 0; border-radius: 999px; background: var(--cw-surface-soft); overflow: hidden; }
+      .cwb-sf-progress i { display: block; height: 100%; border-radius: inherit; background: var(--cw-clay); transition: width 0.25s ease; }
+      .cwb-sf-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 14px 20px; display: flex; flex-direction: column; gap: 10px; }
+      .cwb-sf-error {
+        padding: 8px 10px; border: 1px solid rgba(190, 80, 70, 0.3); border-radius: 10px;
+        background: var(--cw-red-soft); color: var(--cw-red); font-size: 11px; line-height: 1.6;
+      }
+      .cwb-sf-state {
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+        min-height: 160px; padding: 22px 14px; border: 1px dashed var(--cw-line-strong); border-radius: 12px;
+        background: var(--cw-surface-soft); color: var(--cw-muted); font-size: 12px; line-height: 1.7; text-align: center;
+      }
+      .cwb-sf-state b { color: var(--cw-ink); font-size: 13px; }
+      .cwb-sf-spinner { width: 18px; height: 18px; border: 2px solid var(--cw-line-strong); border-top-color: var(--cw-clay); border-radius: 50%; animation: cwb-sf-spin 0.8s linear infinite; }
+      .cwb-sf-empty-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-top: 4px; }
+      .cwb-sf-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+      .cwb-sf-step {
+        display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+        padding: 10px 12px; border: 1px solid var(--cw-line); border-radius: 12px;
+        background: var(--cw-surface); transition: border-color 0.16s ease, background 0.16s ease;
+      }
+      .cwb-sf-step:hover { border-color: var(--cw-clay-line); }
+      .cwb-sf-step.is-current { border-color: var(--cw-clay); background: var(--cw-surface); box-shadow: 0 0 0 2px var(--cw-clay-soft); }
+      .cwb-sf-step.is-done { background: var(--cw-surface-soft); opacity: 0.76; }
+      .cwb-sf-step-no {
+        display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%;
+        background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
+      }
+      .cwb-sf-step.is-current .cwb-sf-step-no { background: var(--cw-clay); color: #FFFFFF; }
+      .cwb-sf-step-main { min-width: 0; }
+      .cwb-sf-step-top { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin-bottom: 2px; }
+      .cwb-sf-mod {
+        display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border: 1px solid var(--cw-clay-line);
+        border-radius: 999px; background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-size: 9.5px; font-weight: 650; line-height: 1.6;
+      }
+      .cwb-sf-step.is-done .cwb-sf-mod { border-color: var(--cw-line); background: var(--cw-surface); color: var(--cw-muted); }
+      .cwb-sf-stage {
+        display: inline-flex; align-items: center; padding: 1px 7px; border: 1px solid var(--cw-line);
+        border-radius: 999px; background: var(--cw-surface); color: var(--cw-muted); font-size: 9px; font-weight: 650; line-height: 1.6;
+      }
+      .cwb-sf-stage.is-stage { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-sf-step.is-done .cwb-sf-stage { opacity: 0.55; }
+      .cwb-sf-src { color: var(--cw-faint); font-size: 9.5px; line-height: 1.6; }
+      .cwb-sf-step-title { color: var(--cw-ink); font-size: 12.5px; font-weight: 650; line-height: 1.5; overflow-wrap: anywhere; }
+      .cwb-sf-step.is-done .cwb-sf-step-title { color: var(--cw-muted); text-decoration: line-through; text-decoration-color: var(--cw-line-strong); }
+      .cwb-sf-step-note { margin-top: 2px; color: var(--cw-muted); font-size: 10.5px; line-height: 1.55; overflow-wrap: anywhere; }
+      .cwb-sf-go {
+        height: 30px; padding: 0 11px; border: 1px solid var(--cw-line-strong); border-radius: 999px;
+        background: var(--cw-surface); color: var(--cw-ink); font: inherit; font-size: 10.5px; font-weight: 650;
+        cursor: pointer; white-space: nowrap; transition: all 0.16s ease;
+      }
+      .cwb-sf-go:hover { border-color: var(--cw-clay); color: var(--cw-clay-deep); }
+      .cwb-sf-go:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
+      .cwb-sf-go.is-primary { border-color: var(--cw-clay); background: var(--cw-clay); color: #FFFFFF; }
+      .cwb-sf-go.is-primary:hover { filter: brightness(0.96); color: #FFFFFF; }
+      .cwb-sf-go:disabled { border-color: var(--cw-line); background: var(--cw-surface-soft); color: var(--cw-faint); cursor: default; }
+      .cwb-sf-foot {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+        padding: 12px 20px 14px; border-top: 1px solid var(--cw-line); background: var(--cw-surface-soft);
+      }
+      .cwb-sf-foot-note { flex: 1 1 220px; min-width: 0; color: var(--cw-muted); font-size: 10.5px; line-height: 1.6; }
+      .cwb-sf-foot-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .cwb-sf-btn {
+        height: 34px; padding: 0 13px; border: 1px solid var(--cw-line-strong); border-radius: 9px;
+        background: var(--cw-surface); color: var(--cw-ink); font: inherit; font-size: 11.5px; font-weight: 650;
+        cursor: pointer; white-space: nowrap; transition: all 0.16s ease;
+      }
+      .cwb-sf-btn:hover { border-color: var(--cw-clay); color: var(--cw-clay-deep); }
+      .cwb-sf-btn:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
+      .cwb-sf-btn.is-primary { border-color: var(--cw-clay); background: var(--cw-clay); color: #FFFFFF; }
+      .cwb-sf-btn.is-primary:hover { filter: brightness(0.96); color: #FFFFFF; }
+      /* ── 开始学习 · 本步讲义卡片 ── */
+      .cwb-sf-teach {
+        display: flex; flex-direction: column; gap: 6px; padding: 12px 13px 11px;
+        border: 1px solid var(--cw-clay-line); border-radius: 13px; background: var(--cw-surface);
+        box-shadow: 0 3px 12px rgba(60, 40, 20, 0.06);
+      }
+      .cwb-sf-teach:not(.has-content) { border-style: dashed; border-color: var(--cw-line-strong); background: var(--cw-surface-soft); box-shadow: none; }
+      .cwb-sf-teach-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+      .cwb-sf-teach-head-main { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+      .cwb-sf-teach-kicker {
+        display: inline-flex; align-items: center; gap: 3px; padding: 1px 8px; border: 1px solid var(--cw-clay-line);
+        border-radius: 999px; background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-size: 9.5px; font-weight: 700; line-height: 1.7;
+      }
+      .cwb-sf-teach-src { color: var(--cw-faint); font-size: 9.5px; line-height: 1.6; }
+      .cwb-sf-teach-for { color: var(--cw-muted); font-size: 9.5px; line-height: 1.6; text-align: right; overflow-wrap: anywhere; }
+      .cwb-sf-teach-title { color: var(--cw-ink); font-size: 15px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+      .cwb-sf-mask[data-cw-style="claude"] .cwb-sf-teach-title { font-family: var(--cwb-font-serif-claude); }
+      .cwb-sf-teach-sub { color: var(--cw-clay-deep); font-size: 10px; font-weight: 600; line-height: 1.55; overflow-wrap: anywhere; }
+      .cwb-sf-teach-lead { margin: 1px 0 0; color: var(--cw-ink); font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+      .cwb-sf-teach-body { display: flex; flex-direction: column; gap: 5px; }
+      .cwb-sf-teach-body p { margin: 0; color: var(--cw-ink); font-size: 12px; line-height: 1.72; overflow-wrap: anywhere; }
+      .cwb-sf-teach-body p b { color: var(--cw-clay-deep); }
+      .cwb-sf-teach-points-wrap { padding: 8px 10px; border: 1px solid var(--cw-line); border-radius: 10px; background: var(--cw-surface-soft); }
+      .cwb-sf-teach-points-wrap b, .cwb-sf-teach-takeaway b, .cwb-sf-teach-check b {
+        display: block; margin-bottom: 4px; color: var(--cw-clay-deep); font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em;
+      }
+      .cwb-sf-teach-points { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 3px; }
+      .cwb-sf-teach-points li { color: var(--cw-ink); font-size: 11.5px; line-height: 1.65; overflow-wrap: anywhere; }
+      .cwb-sf-teach-takeaway, .cwb-sf-teach-check { display: flex; flex-direction: column; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--cw-line); }
+      .cwb-sf-teach-takeaway { background: var(--cw-clay-soft); border-color: var(--cw-clay-line); }
+      .cwb-sf-teach-takeaway span, .cwb-sf-teach-check span { color: var(--cw-ink); font-size: 11.5px; line-height: 1.68; overflow-wrap: anywhere; }
+      .cwb-sf-teach-check { background: var(--cw-surface-soft); border-style: dashed; }
+      .cwb-sf-teach-loading { display: flex; align-items: center; gap: 7px; color: var(--cw-muted); font-size: 11px; line-height: 1.6; }
+      .cwb-sf-teach-loading .cwb-sf-spinner { width: 13px; height: 13px; border-width: 2px; }
+      .cwb-sf-teach-warn { padding: 6px 8px; border-radius: 8px; background: var(--cw-red-soft); color: var(--cw-red); font-size: 10.5px; line-height: 1.6; }
+      .cwb-sf-teach-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+      .cwb-sf-teach-btn {
+        height: 30px; padding: 0 11px; border: 1px solid var(--cw-line-strong); border-radius: 999px;
+        background: var(--cw-surface); color: var(--cw-ink); font: inherit; font-size: 10.5px; font-weight: 650;
+        cursor: pointer; white-space: nowrap; transition: all 0.16s ease;
+      }
+      .cwb-sf-teach-btn:hover { border-color: var(--cw-clay); color: var(--cw-clay-deep); }
+      .cwb-sf-teach-btn:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
+      .cwb-sf-teach-btn.is-primary { border-color: var(--cw-clay); background: var(--cw-clay); color: #FFFFFF; }
+      .cwb-sf-teach-btn.is-primary:hover { filter: brightness(0.96); color: #FFFFFF; }
+      .cwb-sf-teach-hint { color: var(--cw-faint); font-size: 9.5px; line-height: 1.5; }
+      .cwb-sf-has-teach {
+        display: inline-flex; align-items: center; padding: 0 6px; border: 1px solid var(--cw-clay-line); border-radius: 999px;
+        background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-size: 9px; font-weight: 650; line-height: 1.65;
+      }
+      .cwb-sf-bar-teach { display: block; margin-top: 1px; color: var(--cw-clay-deep); font-size: 10px; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.9; }
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-teach,
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-teach-points-wrap,
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-teach-takeaway,
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-teach-check { border-radius: 6px; border-color: #D9D9D9; }
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-teach-kicker,
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-has-teach,
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-teach-btn { border-radius: 5px; }
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-teach-title { letter-spacing: -0.01em; }
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-teach-btn.is-primary { border-color: #0D0D0D; background: #0D0D0D; color: #FFFFFF; }
+      .cwb-sf-mask[data-cw-style="dsh"] .cwb-sf-teach { border-color: #C7D4FF; background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFF 100%); }
+      .cwb-sf-mask[data-cw-style="dsh"] .cwb-sf-teach-btn.is-primary { border-color: #4D6BFE; background: linear-gradient(135deg, #4D6BFE, #2BA7E8); color: #FFFFFF; }
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-badge,
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-pill,
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-mod,
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-go,
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-btn,
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-close { border-radius: 6px; }
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-progress { border-radius: 3px; }
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-step { border-radius: 8px; }
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-step.is-current { box-shadow: 3px 3px 0 #0D0D0D; }
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-btn.is-primary { border-color: #0D0D0D; background: #0D0D0D; color: #FFFFFF; }
+      .cwb-sf-mask[data-cw-style="dsh"] .cwb-sf-btn.is-primary,
+      .cwb-sf-mask[data-cw-style="dsh"] .cwb-sf-go.is-primary { border-color: #4D6BFE; background: linear-gradient(135deg, #4D6BFE, #2BA7E8); color: #FFFFFF; }
+      .cwb-sf-mask[data-cw-style="claude"] .cwb-sf-title { font-family: var(--cwb-font-serif-claude); }
+
+      /* ── 掌握检查：目标 / 主动复述 / 自评 / 回补 ── */
+      .cwb-sf-mastery {
+        display: flex; flex-direction: column; gap: 9px; padding: 13px;
+        border: 1px solid var(--cw-clay-line); border-radius: 13px; background: var(--cw-surface-soft);
+      }
+      .cwb-sf-mastery.needs-review { border-color: var(--cw-clay); }
+      .cwb-sf-mastery-head, .cwb-sf-recap-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+      .cwb-sf-mastery-head > div, .cwb-sf-recap-head > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+      .cwb-sf-mastery-head strong, .cwb-sf-recap-head strong { color: var(--cw-ink); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+      .cwb-sf-mastery-kicker { color: var(--cw-clay-deep); font-size: 9.5px; font-weight: 750; letter-spacing: 0.08em; }
+      .cwb-sf-mastery-time { flex: 0 0 auto; padding: 2px 8px; border: 1px solid var(--cw-line); border-radius: 999px; background: var(--cw-surface); color: var(--cw-muted); font-size: 9.5px; white-space: nowrap; }
+      .cwb-sf-reflection-label { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; color: var(--cw-muted); font-size: 10px; line-height: 1.55; }
+      .cwb-sf-reflection-label b { flex: 0 0 auto; color: var(--cw-ink); font-size: 11px; }
+      .cwb-sf-reflection-label span { text-align: right; }
+      .cwb-sf-reflection-input {
+        width: 100%; min-height: 100px; max-height: 260px; resize: vertical; padding: 10px 11px;
+        border: 1px solid var(--cw-line-strong); border-radius: 10px; outline: none;
+        background: var(--cw-surface); color: var(--cw-ink); font: inherit; font-size: 12px; line-height: 1.75;
+      }
+      .cwb-sf-reflection-input::placeholder { color: var(--cw-faint); opacity: 0.9; }
+      .cwb-sf-reflection-input:focus { border-color: var(--cw-clay); box-shadow: 0 0 0 3px var(--cw-clay-soft); }
+      .cwb-sf-practice-evidence { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 1px solid var(--cw-line); border-radius: 9px; background: var(--cw-surface); }
+      .cwb-sf-practice-evidence b { color: var(--cw-clay-deep); font-size: 10px; }
+      .cwb-sf-practice-evidence span { color: var(--cw-ink); font-size: 11px; line-height: 1.6; }
+      .cwb-sf-practice-evidence small { color: var(--cw-muted); font-size: 9px; line-height: 1.5; }
+      .cwb-sf-practice-evidence.is-error { border-color: var(--cw-red); }
+      .cwb-sf-rating { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); align-items: center; gap: 6px; }
+      .cwb-sf-rating > span { color: var(--cw-muted); font-size: 10px; white-space: nowrap; }
+      .cwb-sf-rating button {
+        min-height: 34px; padding: 6px 8px; border: 1px solid var(--cw-line-strong); border-radius: 8px;
+        background: var(--cw-surface); color: var(--cw-ink); font: inherit; font-size: 10px; font-weight: 650; cursor: pointer;
+      }
+      .cwb-sf-rating button:hover { border-color: var(--cw-clay); }
+      .cwb-sf-rating button:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
+      .cwb-sf-rating button.is-on { border-color: var(--cw-clay); background: var(--cw-clay-soft); color: var(--cw-clay-deep); box-shadow: inset 0 0 0 1px var(--cw-clay-line); }
+      .cwb-sf-rating button.is-again.is-on { border-color: var(--cw-red); background: var(--cw-red-soft); color: var(--cw-red); }
+      .cwb-sf-mastery-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--cw-faint); font-size: 9.5px; line-height: 1.5; }
+      .cwb-sf-mastery-error { padding: 7px 9px; border: 1px solid var(--cw-red); border-radius: 8px; background: var(--cw-red-soft); color: var(--cw-red); font-size: 10.5px; line-height: 1.6; }
+      .cwb-sf-mastery-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+      .cwb-sf-mastery-actions .cwb-sf-btn.is-primary { margin-left: auto; }
+      .cwb-sf-mastery-note { margin: 0; color: var(--cw-muted); font-size: 9.5px; line-height: 1.55; }
+      .cwb-sf-step-protocol { margin-top: 4px; color: var(--cw-clay-deep); font-size: 9.5px; line-height: 1.5; }
+      .cwb-sf-evidence-badge { display: inline-flex; align-items: center; padding: 0 6px; border: 1px solid var(--cw-clay-line); border-radius: 999px; background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-size: 9px; font-weight: 650; }
+      .cwb-sf-evidence-badge.is-review { border-color: var(--cw-red); background: var(--cw-red-soft); color: var(--cw-red); }
+      .cwb-sf-recap { display: flex; flex-direction: column; gap: 9px; padding: 13px; border: 1px solid var(--cw-clay-line); border-radius: 13px; background: var(--cw-clay-soft); }
+      .cwb-sf-recap > p { margin: 0; color: var(--cw-muted); font-size: 10.5px; line-height: 1.65; }
+      .cwb-sf-recap-list { display: flex; flex-direction: column; gap: 6px; }
+      .cwb-sf-recap-item { border: 1px solid var(--cw-line); border-radius: 9px; background: var(--cw-surface); overflow: hidden; }
+      .cwb-sf-recap-item.needs-review { border-color: var(--cw-clay); }
+      .cwb-sf-recap-item > summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 8px 10px; cursor: pointer; list-style: none; }
+      .cwb-sf-recap-item > summary::-webkit-details-marker { display: none; }
+      .cwb-sf-recap-item > summary > span { color: var(--cw-clay-deep); font-size: 9.5px; white-space: nowrap; }
+      .cwb-sf-recap-item > summary > b { min-width: 0; color: var(--cw-ink); font-size: 10.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .cwb-sf-recap-item > summary > em { color: var(--cw-muted); font-size: 9px; font-style: normal; white-space: nowrap; }
+      .cwb-sf-recap-item > p { margin: 0; padding: 0 10px 10px; color: var(--cw-ink); font-size: 11px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .cwb-sf-recap-item > p.cwb-sf-recap-gap { padding-top: 0; color: var(--cw-clay-deep); font-size: 10px; line-height: 1.6; }
+      .cwb-sf-recap-next { flex: 0 0 auto; margin: 0; padding: 8px 10px; border: 1px dashed var(--cw-clay); border-radius: 9px; background: var(--cw-surface); color: var(--cw-ink); font-size: 10px; line-height: 1.65; overflow-wrap: anywhere; }
+      .cwb-sf-recap-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+      .cwb-sf-recap-actions .cwb-sf-btn { min-height: 32px; }
+      .cwb-sf-recap-actions .cwb-sf-btn:disabled { opacity: 0.62; cursor: default; }
+      .cwb-sf-recap-msg { margin: 0; color: var(--cw-muted); font-size: 10px; line-height: 1.55; overflow-wrap: anywhere; }
+      .cwb-sf-recap-msg.is-ok { color: var(--cw-clay-deep); }
+      .cwb-sf-recap-msg.is-error { color: var(--cw-red); }
+      /* 补学—再测回环 */
+      .cwb-sf-revisit { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; padding: 9px 10px; border: 1px solid var(--cw-clay-line); border-radius: 10px; background: var(--cw-clay-soft); }
+      .cwb-sf-revisit.is-open { border-color: var(--cw-clay); }
+      .cwb-sf-revisit.is-passed { border-color: var(--cw-line-strong); background: var(--cw-surface); }
+      .cwb-sf-revisit.is-passed.is-hard { border-color: var(--cw-clay); }
+      .cwb-sf-revisit-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; }
+      .cwb-sf-revisit-head b { color: var(--cw-clay-deep); font-size: 10.5px; line-height: 1.5; }
+      .cwb-sf-revisit.is-passed .cwb-sf-revisit-head b { color: var(--cw-ink); }
+      .cwb-sf-revisit-head span { color: var(--cw-muted); font-size: 9.5px; line-height: 1.5; }
+      .cwb-sf-revisit-gap { margin: 0; padding: 6px 8px; border-left: 2px solid var(--cw-clay); border-radius: 0 7px 7px 0; background: var(--cw-surface); color: var(--cw-ink); font-size: 10.5px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .cwb-sf-revisit-steps { margin: 0; padding-left: 16px; color: var(--cw-muted); font-size: 9.5px; line-height: 1.65; }
+      .cwb-sf-revisit-steps li { margin: 1px 0; }
+      .cwb-sf-revisit-badge { display: inline-flex; align-items: center; padding: 0 6px; border: 1px solid var(--cw-clay-line); border-radius: 999px; background: var(--cw-surface); color: var(--cw-clay-deep); font-size: 9px; font-weight: 650; }
+      /* 掌握档案（跨天留存） */
+      .cwb-sf-history { flex: 0 0 auto; border: 1px solid var(--cw-line); border-radius: 12px; background: var(--cw-surface-soft); overflow: hidden; }
+      .cwb-sf-history > summary { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; padding: 10px 12px; cursor: pointer; list-style: none; }
+      .cwb-sf-history > summary::-webkit-details-marker { display: none; }
+      .cwb-sf-history > summary b { color: var(--cw-ink); font-size: 11px; }
+      .cwb-sf-history > summary em { color: var(--cw-muted); font-size: 9.5px; font-style: normal; }
+      .cwb-sf-history-note { margin: 0; padding: 0 12px 8px; color: var(--cw-faint); font-size: 9.5px; line-height: 1.55; }
+      .cwb-sf-history-list { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0 10px 10px; list-style: none; }
+      .cwb-sf-history-day { display: flex; flex-direction: column; gap: 3px; padding: 8px 9px; border: 1px solid var(--cw-line); border-radius: 9px; background: var(--cw-surface); }
+      .cwb-sf-history-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 3px 8px; }
+      .cwb-sf-history-head b { color: var(--cw-ink); font-size: 10.5px; }
+      .cwb-sf-history-head span { color: var(--cw-muted); font-size: 9.5px; line-height: 1.5; }
+      .cwb-sf-history-weak { display: flex; flex-direction: column; gap: 2px; color: var(--cw-clay-deep); font-size: 9.5px; line-height: 1.55; overflow-wrap: anywhere; }
+      .cwb-sf-history-weak span { display: block; }
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-mastery,
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-recap,
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-recap-item,
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-reflection-input,
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-rating button,
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-revisit,
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-recap-next,
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-history,
+      .cwb-sf-mask[data-cw-style="chatgpt"] .cwb-sf-history-day { border-radius: 6px; }
+      .cwb-sf-mask[data-cw-style="dsh"] .cwb-sf-mastery { background: #F4F8FF; }
+      .cwb-sf-mask[data-cw-style="dsh"] .cwb-sf-history { background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%); }
+      @media (max-width: 620px) {
+        .cwb-sf-mastery, .cwb-sf-recap { padding: 11px; }
+        .cwb-sf-mastery-head, .cwb-sf-recap-head { flex-direction: column; gap: 6px; }
+        .cwb-sf-reflection-label { flex-direction: column; gap: 2px; }
+        .cwb-sf-reflection-label span { text-align: left; }
+        .cwb-sf-rating { grid-template-columns: 1fr; }
+        .cwb-sf-rating > span { margin-bottom: 2px; }
+        .cwb-sf-rating button { min-height: 40px; text-align: left; }
+        .cwb-sf-mastery-meta { align-items: flex-start; flex-direction: column; }
+        .cwb-sf-mastery-actions { flex-direction: column; align-items: stretch; }
+        .cwb-sf-mastery-actions .cwb-sf-btn.is-primary { margin-left: 0; }
+        .cwb-sf-mastery-actions .cwb-sf-teach-btn, .cwb-sf-mastery-actions .cwb-sf-btn { width: 100%; min-height: 40px; }
+        .cwb-sf-recap-actions { flex-direction: column; align-items: stretch; }
+        .cwb-sf-recap-actions .cwb-sf-btn { width: 100%; min-height: 40px; }
+        .cwb-sf-recap-item > summary { grid-template-columns: 1fr auto; }
+        .cwb-sf-recap-item > summary > span { grid-column: 1 / -1; }
+      }
+
+      @keyframes cwb-sf-fade { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes cwb-sf-pop { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: none; } }
+      @keyframes cwb-sf-spin { to { transform: rotate(360deg); } }
+
+      /* ── 底部学习流程引导条 ── */
+      .cwb-sf-bar-wrap { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 10010; pointer-events: none; }
+      /* 学习闭环需要能在播放器 / 练习弹层上打开掌握检查；为引导条预留空间，不遮住下方学习区。 */
+      .cwb-wb-body:has(.cwb-sf-bar-wrap) .cwb-video-modal { padding-bottom: 116px; }
+      .cwb-wb-body:has(.cwb-sf-bar-wrap) .cwb-video-player-card { max-height: calc(94vh - 102px); }
+      .cwb-wb-body:has(.cwb-sf-bar-wrap) { padding-bottom: 104px; }
+      .cwb-sf-bar {
+        position: relative; overflow: hidden; pointer-events: auto; margin: 0 auto; max-width: 900px;
+        display: flex; align-items: center; gap: 12px; padding: 11px 12px 10px;
+        border: 1px solid var(--cw-line-strong); border-radius: 16px; background: var(--cw-surface); color: var(--cw-ink);
+        box-shadow: 0 14px 40px rgba(30, 20, 10, 0.22); animation: cwb-sf-pop 0.22s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+      }
+      .cwb-board[data-cw-style="claude"] .cwb-sf-bar { border-color: #DCC7B1; background: #FFFBF3; box-shadow: 0 14px 38px rgba(70, 45, 25, 0.22); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-sf-bar { border: 1.5px solid #111111; border-radius: 10px; background: #FFFFFF; box-shadow: 4px 4px 0 #111111, 0 12px 30px rgba(0, 0, 0, 0.18); }
+      .cwb-board[data-cw-style="dsh"] .cwb-sf-bar { border-color: #C7D4FF; background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%); box-shadow: 0 14px 40px rgba(9, 28, 75, 0.26); }
+      .cwb-sf-bar.is-done { border-color: var(--cw-clay-line); background: var(--cw-surface); }
+      .cwb-sf-bar-progress { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--cw-surface-soft); }
+      .cwb-sf-bar-progress i { display: block; height: 100%; background: var(--cw-clay); transition: width 0.25s ease; }
+      .cwb-sf-bar-main { flex: 1 1 240px; min-width: 0; }
+      .cwb-sf-bar-top { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-bottom: 2px; }
+      .cwb-sf-bar-kicker { color: var(--cw-clay-deep); font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; }
+      .cwb-sf-bar-module { display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; border: 1px solid var(--cw-clay-line); border-radius: 999px; background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-size: 9.5px; font-weight: 650; line-height: 1.7; }
+      .cwb-sf-bar-count { color: var(--cw-muted); font-size: 9.5px; font-variant-numeric: tabular-nums; }
+      .cwb-sf-bar-title { display: block; color: var(--cw-ink); font-size: 12.5px; font-weight: 650; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .cwb-sf-bar-note { display: block; margin-top: 1px; color: var(--cw-muted); font-size: 10px; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .cwb-sf-bar-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; flex: 0 0 auto; }
+      .cwb-sf-bar-actions button {
+        height: 30px; padding: 0 10px; border: 1px solid var(--cw-line-strong); border-radius: 9px;
+        background: var(--cw-surface); color: var(--cw-ink); font: inherit; font-size: 10.5px; font-weight: 650;
+        cursor: pointer; white-space: nowrap; transition: all 0.16s ease;
+      }
+      .cwb-sf-bar-actions button:hover { border-color: var(--cw-clay); color: var(--cw-clay-deep); }
+      .cwb-sf-bar-actions button:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
+      .cwb-sf-bar-actions button.is-primary { border-color: var(--cw-clay); background: var(--cw-clay); color: #FFFFFF; }
+      .cwb-sf-bar-actions button.is-primary:hover { filter: brightness(0.96); color: #FFFFFF; }
+      .cwb-sf-bar-actions button.is-quiet { width: 30px; padding: 0; color: var(--cw-muted); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-sf-bar-actions button { border-radius: 6px; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-sf-bar-actions button.is-primary { background: #0D0D0D; border-color: #0D0D0D; color: #FFFFFF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-sf-bar-actions button.is-primary { border-color: #4D6BFE; background: linear-gradient(135deg, #4D6BFE, #2BA7E8); color: #FFFFFF; }
+      @container (max-width: 640px) {
+        .cwb-wb-body:has(.cwb-sf-bar-wrap) { padding-bottom: 148px; }
+        .cwb-wb-body:has(.cwb-sf-bar-wrap) .cwb-video-modal { padding-bottom: 156px; }
+        .cwb-wb-body:has(.cwb-sf-bar-wrap) .cwb-video-player-card { max-height: calc(96vh - 140px); }
+        .cwb-sf-bar-wrap { left: 8px; right: 8px; bottom: 8px; }
+        .cwb-sf-bar { flex-wrap: wrap; gap: 8px; padding: 10px 10px 9px; border-radius: 14px; }
+        .cwb-sf-bar-main { flex-basis: 100%; }
+        .cwb-sf-bar-title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+        .cwb-sf-bar-note { display: none; }
+        .cwb-sf-bar-teach { display: none; }
+        .cwb-sf-bar-actions { width: 100%; flex-wrap: wrap; }
+        .cwb-sf-bar-actions button { flex: 1 1 auto; }
+        .cwb-sf-bar-actions button.is-quiet { flex: 0 0 30px; }
+      }
+      @media (max-width: 620px) {
+        .cwb-sf-mask { padding: 10px; align-items: flex-end; }
+        .cwb-sf { max-height: 94vh; border-radius: 18px; }
+        .cwb-sf-head { padding: 15px 15px 10px; gap: 10px; }
+        .cwb-sf-title { font-size: 18px; }
+        .cwb-sf-summary { padding: 9px 15px 0; }
+        .cwb-sf-progress { margin: 9px 15px 0; }
+        .cwb-sf-body { padding: 12px 15px; }
+        .cwb-sf-step { grid-template-columns: 26px minmax(0, 1fr); gap: 8px; padding: 9px 10px; }
+        .cwb-sf-teach { padding: 11px 11px 10px; }
+        .cwb-sf-teach-for { width: 100%; text-align: left; }
+        .cwb-sf-teach-actions { flex-direction: column; align-items: stretch; }
+        .cwb-sf-teach-btn { width: 100%; }
+        .cwb-sf-step-no { width: 26px; height: 26px; }
+        .cwb-sf-go { grid-column: 2; width: 100%; }
+        .cwb-sf-foot { padding: 10px 15px 12px; }
+        .cwb-sf-foot-actions { width: 100%; }
+        .cwb-sf-foot-actions .cwb-sf-btn { flex: 1 1 auto; }
+        .cwb-wb-home-cta { width: 100%; }
+        .cwb-wb-home-cta .cwb-sf-entry, .cwb-wb-home-cta .cwb-qs-entry { width: 100%; justify-content: flex-start; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cwb-sf-mask, .cwb-sf, .cwb-sf-bar, .cwb-sf-spinner { animation: none !important; }
+      }
+
+
+      /* ── 网课章节要点（公开目录 / 字幕 / 重点笔记自动提炼） ── */
+      .cwb-video-outline-entry { width: auto; min-width: 46px; padding: 0 7px; white-space: nowrap; }
+      .cwb-video-outline-entry:hover, .cwb-video-outline-headbtn:hover { border-color: var(--cw-clay); color: var(--cw-clay-deep); }
+      .cwb-video-outline-card { width: min(880px, 95vw); max-height: 92vh; overflow: hidden; display: flex; flex-direction: column; }
+      .cwb-video-outline-body { display: flex; flex: 1 1 auto; flex-direction: column; gap: 10px; padding: 12px 14px 14px; min-height: 0; overflow: hidden; }
+      .cwb-video-outline-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px 10px; flex-wrap: wrap; }
+      .cwb-video-outline-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; min-width: 0; }
+      .cwb-video-outline-pill { display: inline-flex; align-items: center; padding: 1px 8px; border: 1px solid var(--cw-line); border-radius: 999px; background: var(--cw-surface-soft); color: var(--cw-muted); font-size: 9.5px; line-height: 1.7; white-space: nowrap; }
+      .cwb-video-outline-pill.is-source { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-weight: 650; }
+      .cwb-video-outline-time { color: var(--cw-faint); font-size: 9.5px; }
+      .cwb-video-outline-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .cwb-video-outline-btn { height: 30px; padding: 0 11px; border: 1px solid var(--cw-line-strong); border-radius: 9px; background: var(--cw-surface); color: var(--cw-ink); font: inherit; font-size: 10.5px; font-weight: 650; cursor: pointer; white-space: nowrap; transition: all 0.16s ease; }
+      .cwb-video-outline-btn:hover { border-color: var(--cw-clay); color: var(--cw-clay-deep); }
+      .cwb-video-outline-btn:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
+      .cwb-video-outline-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+      .cwb-video-outline-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 3px; }
+      .cwb-video-outline-intro { padding: 12px 13px; border: 1px solid var(--cw-line); border-radius: 12px; background: var(--cw-surface-soft); display: flex; align-items: stretch; gap: 12px; }
+      .cwb-video-outline-intro.has-cover { align-items: center; }
+      .cwb-video-outline-intro-text { flex: 1 1 auto; min-width: 0; }
+      .cwb-video-outline-kicker { margin-bottom: 3px; color: var(--cw-clay-deep); font-size: 9px; font-weight: 700; letter-spacing: 0.8px; line-height: 1.5; text-transform: uppercase; }
+      .cwb-video-outline-intro b { display: block; color: var(--cw-ink); font-size: 13px; line-height: 1.5; }
+      .cwb-video-outline-intro p { margin: 5px 0 0; color: var(--cw-ink-2); font-size: 11px; line-height: 1.72; overflow-wrap: anywhere; }
+      .cwb-video-outline-intro-note { margin-top: 5px; color: var(--cw-faint); font-size: 9.5px; line-height: 1.55; }
+      .cwb-video-outline-cover { flex: 0 0 190px; width: 190px; border-radius: 10px; overflow: hidden; border: 1px solid var(--cw-line); background: var(--cw-surface); }
+      .cwb-video-outline-cover img { display: block; width: 100%; height: 106px; object-fit: cover; }
+      .cwb-video-outline-warning, .cwb-video-outline-error { padding: 8px 10px; border-radius: 10px; font-size: 10.5px; line-height: 1.65; }
+      .cwb-video-outline-warning { border: 1px solid var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-video-outline-error { border: 1px solid rgba(190,80,70,0.3); background: var(--cw-red-soft); color: var(--cw-red); }
+      .cwb-video-outline-loading { padding: 6px 10px; border: 1px dashed var(--cw-line-strong); border-radius: 9px; background: var(--cw-surface-soft); color: var(--cw-muted); font-size: 10px; }
+      .cwb-video-outline-terms { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; }
+      .cwb-video-outline-terms-label { color: var(--cw-muted); font-size: 9.5px; font-weight: 650; margin-right: 2px; }
+      .cwb-video-outline-term { display: inline-flex; align-items: center; padding: 1px 8px; border: 1px solid var(--cw-line); border-radius: 999px; background: var(--cw-surface); color: var(--cw-ink-2); font-size: 9.5px; line-height: 1.7; overflow-wrap: anywhere; }
+      .cwb-video-outline-term.is-sm { padding: 0 6px; font-size: 9px; color: var(--cw-muted); background: var(--cw-surface-soft); }
+      .cwb-video-outline-list { display: flex; flex-direction: column; gap: 9px; }
+      .cwb-video-outline-chapter { padding: 11px 12px; border: 1px solid var(--cw-line); border-radius: 12px; background: var(--cw-surface); box-shadow: var(--cw-shadow-sm); }
+      .cwb-video-outline-chapter:hover { border-color: var(--cw-clay-line); }
+      .cwb-video-outline-ch-head { display: flex; align-items: flex-start; gap: 9px; }
+      .cwb-video-outline-ch-no { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 9px; background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .cwb-video-outline-ch-main { flex: 1 1 auto; min-width: 0; }
+      .cwb-video-outline-ch-title { color: var(--cw-ink); font-size: 12.5px; font-weight: 650; line-height: 1.5; overflow-wrap: anywhere; }
+      .cwb-video-outline-ch-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; margin-top: 3px; color: var(--cw-muted); font-size: 9.5px; line-height: 1.6; }
+      .cwb-video-outline-badge { display: inline-flex; align-items: center; padding: 0 6px; border: 1px solid var(--cw-line); border-radius: 999px; background: var(--cw-surface-soft); color: var(--cw-muted); font-size: 9px; line-height: 1.65; }
+      .cwb-video-outline-jump { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 28px; padding: 0 9px; border: 1px solid var(--cw-line-strong); border-radius: 8px; background: var(--cw-surface); color: var(--cw-clay-deep); font: inherit; font-size: 10px; font-weight: 650; text-decoration: none; cursor: pointer; white-space: nowrap; }
+      .cwb-video-outline-jump:hover { border-color: var(--cw-clay); background: var(--cw-clay-soft); }
+      .cwb-video-outline-points { margin: 8px 0 0; padding: 0 0 0 17px; display: flex; flex-direction: column; gap: 4px; color: var(--cw-ink-2); font-size: 11px; line-height: 1.65; }
+      .cwb-video-outline-points li { overflow-wrap: anywhere; }
+      .cwb-video-outline-points li::marker { color: var(--cw-clay); }
+      .cwb-video-outline-points-empty { margin: 8px 0 2px; padding: 9px 11px; border: 1px dashed var(--cw-line-strong); border-radius: 9px; background: var(--cw-surface-soft); color: var(--cw-muted); font-size: 10.5px; line-height: 1.75; overflow-wrap: anywhere; }
+      .cwb-video-outline-btn.is-ai { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-video-outline-btn.is-ai:hover { border-color: var(--cw-clay); background: var(--cw-clay); color: #fff; }
+      .cwb-video-outline-ai { margin-top: 10px; padding: 11px 12px; border: 1px solid var(--cw-clay-line); border-radius: 12px; background: linear-gradient(180deg, var(--cw-clay-soft), var(--cw-surface) 72%); }
+      .cwb-video-outline-ai[data-ai-state="error"], .cwb-video-outline-ai[data-ai-state="unavailable"] { border-style: dashed; background: var(--cw-surface-soft); }
+      .cwb-video-outline-ai-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+      .cwb-video-outline-ai-title { flex: 1 1 190px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+      .cwb-video-outline-ai-title b { color: var(--cw-ink); font-size: 11px; font-weight: 700; letter-spacing: 0.2px; }
+      .cwb-video-outline-ai-title em { color: var(--cw-muted); font-size: 9.5px; font-style: normal; line-height: 1.55; overflow-wrap: anywhere; }
+      .cwb-video-outline-ai-body { display: flex; flex-direction: column; gap: 9px; margin-top: 9px; }
+      .cwb-video-outline-ai-kicker { display: block; margin-bottom: 4px; color: var(--cw-clay-deep); font-size: 9px; font-weight: 700; letter-spacing: 0.6px; }
+      .cwb-video-outline-ai-overview { padding: 8px 10px; border: 1px solid var(--cw-line); border-radius: 9px; background: var(--cw-surface); }
+      .cwb-video-outline-ai-overview p { margin: 0; color: var(--cw-ink-2); font-size: 11px; line-height: 1.78; overflow-wrap: anywhere; white-space: pre-wrap; }
+      .cwb-video-outline-ai-block { padding: 8px 10px; border: 1px solid var(--cw-line); border-radius: 9px; background: var(--cw-surface); }
+      .cwb-video-outline-ai-concepts, .cwb-video-outline-ai-pitfalls { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+      .cwb-video-outline-ai-concepts li { padding: 7px 9px; border-left: 3px solid var(--cw-clay); border-radius: 0 7px 7px 0; background: var(--cw-surface-soft); }
+      .cwb-video-outline-ai-concepts b { display: block; color: var(--cw-ink); font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+      .cwb-video-outline-ai-concepts p { margin: 2px 0 0; color: var(--cw-ink-2); font-size: 10.5px; line-height: 1.72; overflow-wrap: anywhere; }
+      .cwb-video-outline-ai-formulas { display: flex; flex-direction: column; gap: 6px; }
+      .cwb-video-outline-ai-formula { padding: 8px 9px; border: 1px solid var(--cw-clay-line); border-radius: 8px; background: var(--cw-surface-soft); }
+      .cwb-video-outline-ai-latex { color: var(--cw-ink); font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 13px; line-height: 1.7; overflow-x: auto; overflow-wrap: anywhere; }
+      .cwb-video-outline-ai-formula p { margin: 3px 0 0; color: var(--cw-ink-2); font-size: 10.5px; line-height: 1.65; overflow-wrap: anywhere; }
+      .cwb-video-outline-ai-formula em { display: block; margin-top: 3px; color: var(--cw-muted); font-size: 9.5px; font-style: normal; line-height: 1.6; }
+      .cwb-video-outline-ai-steps { margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 6px; }
+      .cwb-video-outline-ai-steps li { color: var(--cw-ink-2); font-size: 10.5px; line-height: 1.7; overflow-wrap: anywhere; }
+      .cwb-video-outline-ai-steps li::marker { color: var(--cw-clay); font-weight: 700; }
+      .cwb-video-outline-ai-steps b { display: block; color: var(--cw-ink); font-size: 11px; line-height: 1.5; }
+      .cwb-video-outline-ai-steps p { margin: 2px 0 0; }
+      .cwb-video-outline-ai-pitfalls li { position: relative; padding-left: 13px; color: var(--cw-ink-2); font-size: 10.5px; line-height: 1.7; overflow-wrap: anywhere; }
+      .cwb-video-outline-ai-pitfalls li::before { content: "!"; position: absolute; left: 0; top: 2px; display: inline-flex; align-items: center; justify-content: center; width: 10px; height: 10px; border-radius: 50%; background: var(--cw-red-soft); color: var(--cw-red); font-size: 7px; font-weight: 700; }
+      .cwb-video-outline-ai-foot { color: var(--cw-faint); font-size: 9px; line-height: 1.6; overflow-wrap: anywhere; }
+      .cwb-video-outline-ai-empty { display: flex; flex-direction: column; gap: 3px; margin-top: 8px; color: var(--cw-muted); font-size: 10px; line-height: 1.65; overflow-wrap: anywhere; }
+      .cwb-video-outline-ai-loading { display: flex; align-items: center; gap: 7px; margin-top: 8px; color: var(--cw-muted); font-size: 10px; line-height: 1.6; }
+      .cwb-video-outline-knowledge[data-knowledge-state="empty"] .cwb-video-outline-sec-label { color: var(--cw-muted); }
+      .cwb-video-outline-keys { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px; align-items: start; margin-top: 8px; padding: 7px 9px; border: 1px solid var(--cw-clay-line); border-radius: 9px; background: var(--cw-clay-soft); }
+      .cwb-video-outline-keys-label { color: var(--cw-clay-deep); font-size: 9.5px; font-weight: 700; line-height: 1.7; white-space: nowrap; }
+      .cwb-video-outline-keys ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+      .cwb-video-outline-keys li { color: var(--cw-ink); font-size: 10.5px; line-height: 1.6; overflow-wrap: anywhere; }
+      .cwb-video-outline-ch-terms { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+      .cwb-video-outline-hint { margin-top: 8px; color: var(--cw-muted); font-size: 10px; line-height: 1.6; overflow-wrap: anywhere; }
+      .cwb-video-outline-badge.is-detail { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-video-outline-badge.is-catalog { border-style: dashed; border-color: var(--cw-line-strong); background: transparent; color: var(--cw-muted); font-weight: 600; }
+      .cwb-video-outline-pill.is-scan { border-color: var(--cw-line-strong); color: var(--cw-ink); }
+      .cwb-video-outline-ch-body { display: flex; flex-direction: column; gap: 9px; margin-top: 9px; }
+      .cwb-video-outline-ch-content { display: flex; flex-direction: column; min-width: 0; }
+      .cwb-video-outline-figure { margin: 0; border: 1px solid var(--cw-line); border-radius: 11px; overflow: hidden; background: var(--cw-surface-soft); width: 100%; max-width: 440px; }
+      .cwb-video-outline-figure figcaption { padding: 4px 8px; border-top: 1px solid var(--cw-line); background: var(--cw-surface-soft); color: var(--cw-muted); font-size: 9px; line-height: 1.55; }
+      .cwb-video-outline-img { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 246px; object-fit: cover; background: #111418; }
+      .cwb-video-outline-figure.is-sprite { max-width: 420px; }
+      .cwb-video-outline-sprite { position: relative; overflow: hidden; width: 100%; background: #111418; }
+      .cwb-video-outline-sprite img { position: absolute; display: block; max-width: none; pointer-events: none; user-select: none; }
+      .cwb-video-outline-sprite .cwb-video-outline-sprite-hd { inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+      .cwb-video-outline-figure.is-concept { max-width: 640px; background: transparent; }
+      .cwb-video-outline-svg { display: block; width: 100%; height: auto; }
+      .cwb-outline-svg-bg { fill: var(--cw-surface-soft); stroke: var(--cw-line); stroke-width: 1; }
+      .cwb-outline-svg-halo { fill: var(--cw-clay-soft); opacity: 0.8; }
+      .cwb-outline-svg-kicker { fill: var(--cw-faint); font-family: var(--cwb-font-mono); font-size: 11px; font-weight: 700; letter-spacing: 1.2px; }
+      .cwb-outline-svg-title { fill: var(--cw-ink); font-size: 21px; font-weight: 700; }
+      .cwb-outline-svg-link { fill: none; stroke: var(--cw-clay-line); stroke-width: 2; stroke-dasharray: 4 5; }
+      .cwb-outline-svg-dot { fill: var(--cw-clay); }
+      .cwb-outline-svg-node { fill: var(--cw-surface); stroke: var(--cw-line-strong); stroke-width: 1.4; }
+      .cwb-outline-svg-node.is-main { fill: var(--cw-clay-soft); stroke: var(--cw-clay); stroke-width: 1.6; }
+      .cwb-outline-svg-nodetext { fill: var(--cw-ink-2); font-size: 15px; font-weight: 650; }
+      .cwb-outline-svg-nodetext.is-main { fill: var(--cw-clay-deep); font-size: 17px; font-weight: 700; }
+      .cwb-outline-svg-nodeindex { fill: var(--cw-faint); font-family: var(--cwb-font-mono); font-size: 10.5px; }
+      .cwb-outline-svg-chip { fill: var(--cw-surface); stroke: var(--cw-line); stroke-width: 1; }
+      .cwb-outline-svg-chiptext { fill: var(--cw-muted); font-size: 12px; font-weight: 600; }
+      .cwb-video-outline-summary { padding: 9px 10px; border: 1px solid var(--cw-line); border-radius: 10px; background: var(--cw-surface-soft); }
+      .cwb-video-outline-sec-label { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; color: var(--cw-clay-deep); font-size: 9.5px; font-weight: 700; letter-spacing: 0.35px; line-height: 1.5; }
+      .cwb-video-outline-sec-label.is-sub { margin-top: 8px; }
+      .cwb-video-outline-sec-label em { display: inline-flex; align-items: center; padding: 0 6px; border: 1px solid var(--cw-line); border-radius: 999px; background: var(--cw-surface); color: var(--cw-muted); font-size: 8.5px; font-style: normal; font-weight: 600; letter-spacing: 0; }
+      .cwb-video-outline-summary p { margin: 0; color: var(--cw-ink-2); font-size: 11px; line-height: 1.78; overflow-wrap: anywhere; }
+      .cwb-video-outline-details { margin-top: 8px; }
+      .cwb-video-outline-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px; }
+      .cwb-video-outline-detail { padding: 7px 9px; border: 1px solid var(--cw-line); border-radius: 9px; background: var(--cw-surface-soft); }
+      .cwb-video-outline-detail b { display: block; color: var(--cw-clay-deep); font-size: 9.5px; line-height: 1.55; font-weight: 700; }
+      .cwb-video-outline-detail p { margin: 3px 0 0; color: var(--cw-ink-2); font-size: 10.5px; line-height: 1.68; overflow-wrap: anywhere; }
+      .cwb-video-outline-badge.is-note, .cwb-video-outline-pill.is-note { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-weight: 650; }
+      .cwb-video-outline-complete { flex: 0 0 auto; margin-top: 10px; border: 1px solid var(--cw-line-strong); border-radius: 10px; background: var(--cw-surface); overflow: hidden; }
+      .cwb-video-outline-complete > summary { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px; padding: 9px 11px; box-sizing: border-box; cursor: pointer; list-style: none; background: var(--cw-surface-soft); color: var(--cw-ink); font-size: 11px; font-weight: 700; line-height: 1.6; user-select: none; }
+      .cwb-video-outline-complete > summary::-webkit-details-marker { display: none; }
+      .cwb-video-outline-complete > summary::before { content: "＋"; flex: 0 0 auto; color: var(--cw-clay-deep); font-size: 13px; }
+      .cwb-video-outline-complete[open] > summary::before { content: "−"; }
+      .cwb-video-outline-complete > summary:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: -2px; }
+      .cwb-video-outline-complete > summary em { padding: 0 7px; border: 1px solid var(--cw-line); border-radius: 999px; background: var(--cw-surface); color: var(--cw-muted); font-size: 9px; font-style: normal; font-weight: 600; }
+      .cwb-video-outline-complete > summary i { margin-left: auto; color: var(--cw-faint); font-size: 9px; font-style: normal; font-weight: 500; }
+      .cwb-video-outline-complete-body { padding: 4px 12px 12px; }
+      .cwb-video-outline-complete-warning { margin: 7px 0; padding: 7px 9px; border: 1px solid var(--cw-clay-line); border-radius: 8px; background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-size: 10px; line-height: 1.65; }
+      .cwb-video-outline-complete-section { padding-top: 9px; }
+      .cwb-video-outline-complete-section + .cwb-video-outline-complete-section { margin-top: 9px; border-top: 1px dashed var(--cw-line); }
+      .cwb-video-outline-complete-section > b { display: block; margin-bottom: 4px; color: var(--cw-clay-deep); font-size: 11px; line-height: 1.6; }
+      .cwb-video-outline-complete-section p { margin: 6px 0 0; color: var(--cw-ink-2); font-size: 11.5px; line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; text-align: justify; }
+      .cwb-video-outline-ch-body .cwb-video-outline-points { margin-top: 4px; }
+      .cwb-video-outline-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 210px; padding: 24px 16px; box-sizing: border-box; border: 1px dashed var(--cw-line-strong); border-radius: 12px; background: var(--cw-surface-soft); color: var(--cw-muted); font-size: 11px; line-height: 1.7; text-align: center; }
+      .cwb-video-outline-state b { color: var(--cw-ink); font-size: 12.5px; }
+      .cwb-video-outline-spinner { width: 18px; height: 18px; border: 2px solid var(--cw-line-strong); border-top-color: var(--cw-clay); border-radius: 50%; animation: cwb-find-spin 0.8s linear infinite; }
+      .cwb-video-outline-empty { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 24px 14px; border: 1px dashed var(--cw-line-strong); border-radius: 12px; background: var(--cw-surface-soft); color: var(--cw-muted); font-size: 10.5px; line-height: 1.65; text-align: center; }
+      .cwb-video-outline-empty b { color: var(--cw-ink); font-size: 12px; }
+      .cwb-video-outline-foot { color: var(--cw-faint); font-size: 9.5px; line-height: 1.6; padding-top: 2px; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-video-outline-pill,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-video-outline-btn,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-video-outline-jump,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-video-outline-badge,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-video-outline-term { border-radius: 4px; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-video-outline-chapter { border-radius: 6px; border-color: #111111; box-shadow: 2px 2px 0 #111111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-video-outline-ch-no { border-radius: 4px; background: #111111; color: #FFFFFF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-video-outline-keys { border-color: #111111; background: #F4F4F4; border-radius: 4px; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-video-outline-btn { border-color: #111111; background: #FFFFFF; color: #111111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-video-outline-btn:hover { background: #111111; color: #FFFFFF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-video-outline-intro,
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-video-outline-state { background: linear-gradient(180deg, #F7FAFF, #FFFFFF); border-color: #C7D4FF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-video-outline-pill.is-source { border-color: #C7D4FF; background: linear-gradient(135deg, #EBF0FF, #F1F8FF); color: #2F4FD8; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-video-outline-btn:hover { border-color: #4D6BFE; color: #2F4FD8; background: #F4F8FF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-video-outline-chapter { border-color: #D9E4FF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-video-outline-ch-no { background: linear-gradient(135deg, #4D6BFE, #2BA7E8); color: #FFFFFF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-video-outline-keys { border-color: #C7D4FF; background: #F2F7FF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-video-outline-keys-label { color: #2F4FD8; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card { border-color: #DCC7B1; background: #FFFBF3; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-video-modal-title b,
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-video-outline-intro b,
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-video-outline-ch-title { font-family: var(--cwb-font-serif-claude); }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-video-outline-chapter { border-color: #E6D6C3; background: #FFFDF8; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-video-outline-keys { border-color: #E5CEB5; background: #FAF0E2; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-video-outline-intro { border-color: #E6D6C3; background: #FAF4EA; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-video-outline-figure { border-radius: 4px; border-color: #111111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-video-outline-summary,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-video-outline-detail { border-color: #111111; border-radius: 4px; background: #FFFFFF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-video-outline-sec-label,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-video-outline-detail b { color: #111111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-video-outline-kicker { color: #555555; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-outline-svg-bg { fill: #FFFFFF; stroke: #111111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-outline-svg-halo { fill: #F2F2F2; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-outline-svg-title { fill: #111111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-outline-svg-kicker,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-outline-svg-nodeindex { fill: #666666; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-outline-svg-link { stroke: #111111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-outline-svg-dot { fill: #111111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-outline-svg-node { fill: #FFFFFF; stroke: #111111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-outline-svg-node.is-main { fill: #111111; stroke: #111111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-outline-svg-nodetext { fill: #111111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-outline-svg-nodetext.is-main { fill: #FFFFFF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-outline-svg-chip { fill: #FFFFFF; stroke: #111111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-card .cwb-outline-svg-chiptext { fill: #111111; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-video-outline-summary,
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-video-outline-detail { border-color: #D9E4FF; background: #F7FAFF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-video-outline-sec-label,
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-video-outline-detail b,
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-video-outline-kicker { color: #2F4FD8; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-video-outline-cover { border-color: #C7D4FF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-outline-svg-bg { fill: #F7FAFF; stroke: #C7D4FF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-outline-svg-halo { fill: #E8F0FF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-outline-svg-title { fill: #1F2A44; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-outline-svg-node { fill: #FFFFFF; stroke: #B9CCFF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-outline-svg-node.is-main { fill: #E9F1FF; stroke: #4D6BFE; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-outline-svg-nodetext { fill: #2B3A55; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-outline-svg-nodetext.is-main { fill: #2F4FD8; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-outline-svg-link { stroke: #A9C0FF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-outline-svg-dot { fill: #4D6BFE; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-outline-svg-chip { fill: #FFFFFF; stroke: #C7D4FF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-card .cwb-outline-svg-chiptext { fill: #43537A; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-video-outline-summary,
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-video-outline-detail { border-color: #E6D6C3; background: #FFFDF8; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-video-outline-sec-label,
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-video-outline-detail b,
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-video-outline-kicker { color: #9A5B2E; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-video-outline-cover,
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-video-outline-figure { border-color: #E6D6C3; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-video-outline-summary p { color: #4B4038; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-outline-svg-bg { fill: #FBF5EB; stroke: #E6D6C3; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-outline-svg-halo { fill: #F3E4D2; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-outline-svg-title { fill: #3F352D; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-outline-svg-node { fill: #FFFDF8; stroke: #DFC9B1; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-outline-svg-node.is-main { fill: #F6E7D5; stroke: #C98A57; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-outline-svg-nodetext { fill: #4B4038; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-outline-svg-nodetext.is-main { fill: #8D4F23; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-outline-svg-link { stroke: #D8BFA4; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-outline-svg-dot { fill: #B87444; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-outline-svg-chip { fill: #FFFDF8; stroke: #E6D6C3; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-card .cwb-outline-svg-chiptext { fill: #6A5B50; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-complete { border-color: #111111; border-radius: 4px; box-shadow: 2px 2px 0 #111111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-complete > summary { background: #F4F4F4; color: #111111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-complete-section > b,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-outline-complete > summary::before { color: #111111; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-complete { border-color: #C7D4FF; background: #FFFFFF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-complete > summary { background: linear-gradient(180deg, #F4F8FF, #EDF3FF); color: #2F4FD8; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-outline-complete-section > b { color: #2F4FD8; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-complete { border-color: #DFC9B1; background: #FFFDF8; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-complete > summary { background: #FAF4EA; color: #8D4F23; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-complete-section > b { color: #9A5B2E; font-family: var(--cwb-font-serif-claude); }
+      .cwb-board[data-cw-style="claude"] .cwb-video-outline-complete-section p { color: #4B4038; }
+      /* ── 章节要点 v4：顶层弹层（不受宿主裁切/堆叠影响）与配图放大查看 ── */
+      .cwb-board.cwb-video-portal {
+        position: static; width: auto; height: auto; min-height: 0; max-width: none; max-height: none;
+        margin: 0; padding: 0; overflow: visible; container-type: normal; background: none; pointer-events: none;
+      }
+      .cwb-video-portal .cwb-video-modal, .cwb-video-portal .cwb-video-lightbox { pointer-events: auto; }
+      .cwb-video-outline-figure.is-zoomable { position: relative; cursor: zoom-in; transition: border-color 0.16s ease, box-shadow 0.16s ease; }
+      .cwb-video-outline-figure.is-zoomable:hover { border-color: var(--cw-clay); box-shadow: 0 0 0 2px var(--cw-clay-soft); }
+      .cwb-video-outline-figure.is-zoomable:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
+      .cwb-video-outline-zoom { position: absolute; top: 6px; right: 6px; z-index: 2; display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px; border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; background: rgba(10,14,22,0.66); color: #fff; font-size: 9px; font-weight: 600; line-height: 1.7; pointer-events: none; opacity: 0.86; }
+      .cwb-video-outline-figure.is-zoomable:hover .cwb-video-outline-zoom, .cwb-video-outline-cover.is-zoomable:hover .cwb-video-outline-zoom { opacity: 1; background: rgba(10,14,22,0.86); }
+      .cwb-video-outline-cover.is-zoomable { position: relative; display: block; padding: 0; font: inherit; color: inherit; text-align: left; cursor: zoom-in; }
+      .cwb-video-outline-cover.is-zoomable:hover { border-color: var(--cw-clay); }
+      .cwb-video-outline-cover.is-zoomable:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
+      .cwb-video-outline-cover .cwb-video-outline-zoom { top: 4px; right: 4px; }
+      .cwb-video-outline-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: 0 0 auto; }
+      .cwb-video-outline-foot > span { flex: 1 1 auto; min-width: 0; }
+      .cwb-video-outline-exit { flex: 0 0 auto; height: 28px; }
+      .cwb-video-lightbox { position: fixed; inset: 0; z-index: 10010; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(3,6,12,0.93); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+      .cwb-video-lightbox-card { display: flex; flex-direction: column; gap: 10px; width: min(1120px, 96vw); max-height: 96vh; min-height: 0; animation: cwb-lb-pop 0.16s ease both; }
+      @keyframes cwb-lb-pop { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+      .cwb-video-lightbox-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: 0 0 auto; color: #fff; }
+      .cwb-video-lightbox-title { min-width: 0; font-size: 12px; font-weight: 650; line-height: 1.55; overflow-wrap: anywhere; }
+      .cwb-video-lightbox-title em { display: block; margin-top: 2px; color: rgba(255,255,255,0.62); font-size: 10px; font-style: normal; font-weight: 500; }
+      .cwb-video-lightbox-tools { display: flex; align-items: center; gap: 8px; flex: none; }
+      .cwb-video-lightbox-link { display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border: 1px solid rgba(255,255,255,0.3); border-radius: 9px; color: #fff; font-size: 10.5px; font-weight: 650; text-decoration: none; white-space: nowrap; }
+      .cwb-video-lightbox-link:hover { background: rgba(255,255,255,0.14); }
+      .cwb-video-lightbox-quality { display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border: 1px solid rgba(255,255,255,0.34); border-radius: 9px; background: rgba(255,255,255,0.1); color: #fff; font: inherit; font-size: 10.5px; font-weight: 650; white-space: nowrap; cursor: pointer; }
+      .cwb-video-lightbox-quality:hover { background: rgba(255,255,255,0.2); }
+      .cwb-video-lightbox-quality:disabled { opacity: 0.55; cursor: default; }
+      .cwb-video-lightbox-quality:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+      .cwb-video-lightbox-quality[data-quality-mode="enhanced"] { border-color: rgba(255,255,255,0.72); background: rgba(255,255,255,0.2); }
+      .cwb-video-lightbox-close { flex: none; width: 34px; height: 34px; border: 1px solid rgba(255,255,255,0.34); border-radius: 50%; background: rgba(255,255,255,0.1); color: #fff; font-size: 19px; line-height: 1; cursor: pointer; }
+      .cwb-video-lightbox-close:hover { background: rgba(255,255,255,0.24); }
+      .cwb-video-lightbox-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+      .cwb-video-lightbox-stage { display: flex; align-items: center; justify-content: center; flex: 1 1 auto; min-height: 0; overflow: auto; padding: 10px; border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; background: rgba(0,0,0,0.55); }
+      .cwb-video-lightbox-stage > img { display: block; max-width: 100%; max-height: 76vh; width: auto; height: auto; margin: 0 auto; border-radius: 8px; background: #0b0f18; object-fit: contain; }
+      .cwb-video-lightbox-sprite { position: relative; overflow: hidden; flex: 0 1 auto; width: min(100%, var(--lb-max, 1060px), calc(76vh * var(--lb-ratio, 1.7778))); margin: 0 auto; border-radius: 8px; background: #0b0f18; }
+      .cwb-video-lightbox-sprite img { position: absolute; display: block; max-width: none; pointer-events: none; user-select: none; }
+      .cwb-video-lightbox-concept { width: 100%; max-width: 1060px; margin: 0 auto; }
+      .cwb-video-lightbox-concept .cwb-video-outline-figure.is-concept { max-width: 100%; width: 100%; margin: 0; border-color: rgba(255,255,255,0.16); }
+      .cwb-video-lightbox-concept .cwb-video-outline-svg { width: 100%; height: auto; }
+      .cwb-video-lightbox-concept figcaption { display: none; }
+      .cwb-video-outline-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(176px, 1fr)); gap: 8px; width: 100%; max-width: 720px; align-items: start; }
+      .cwb-video-outline-gallery.is-single { grid-template-columns: minmax(0, 1fr); max-width: 440px; }
+      .cwb-video-outline-gallery.is-single.is-concept { max-width: 640px; }
+      .cwb-video-outline-gallery .cwb-video-outline-figure { max-width: none; }
+      .cwb-video-outline-gallery .cwb-video-outline-figure.is-concept { max-width: 100%; }
+      .cwb-video-outline-gallery.is-single .cwb-video-outline-figure.is-frame, .cwb-video-outline-gallery.is-single .cwb-video-outline-figure.is-sprite { max-width: 440px; }
+      .cwb-video-lightbox-count { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border: 1px solid rgba(255,255,255,0.26); border-radius: 999px; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.86); font-size: 10px; font-weight: 650; line-height: 1; white-space: nowrap; }
+      .cwb-video-lightbox-nav { position: absolute; top: 50%; z-index: 3; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid rgba(255,255,255,0.34); border-radius: 50%; background: rgba(4,8,16,0.62); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+      .cwb-video-lightbox-nav:hover { background: rgba(4,8,16,0.9); border-color: rgba(255,255,255,0.6); }
+      .cwb-video-lightbox-nav:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+      .cwb-video-lightbox-nav.is-prev { left: 8px; }
+      .cwb-video-lightbox-nav.is-next { right: 8px; }
+      .cwb-video-lightbox-sprite .cwb-video-lightbox-sprite-hd { left: 0; top: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; }
+      .cwb-video-lightbox-stage { position: relative; }
+      .cwb-video-lightbox-tip { flex: 0 0 auto; color: rgba(255,255,255,0.6); font-size: 10px; line-height: 1.6; text-align: center; }
+      @media (max-width: 620px) {
+      .cwb-video-outline-gallery { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 6px; max-width: 100%; }
+      .cwb-video-outline-gallery.is-single .cwb-video-outline-figure.is-frame, .cwb-video-outline-gallery.is-single .cwb-video-outline-figure.is-sprite { max-width: 100%; }
+      .cwb-video-lightbox-count { height: 22px; padding: 0 7px; font-size: 9px; }
+      .cwb-video-lightbox-nav { width: 32px; height: 32px; font-size: 18px; }
+      .cwb-video-outline-card { width: 100%; max-height: 100vh; border-radius: 0; }
+      .cwb-video-outline-card .cwb-video-modal-close { top: max(9px, env(safe-area-inset-top, 0px)); right: max(10px, env(safe-area-inset-right, 0px)); }
+      .cwb-video-lightbox { padding: 8px; }
+      .cwb-video-lightbox-card { width: 100%; max-height: 100vh; gap: 8px; }
+      .cwb-video-lightbox-stage { padding: 6px; }
+      .cwb-video-lightbox-stage > img { max-height: 70vh; }
+      .cwb-video-lightbox-sprite { width: min(100%, var(--lb-max, 1060px), calc(70vh * var(--lb-ratio, 1.7778))); }
+      .cwb-video-lightbox-title { font-size: 11px; }
+      .cwb-video-lightbox-link { height: 28px; padding: 0 8px; font-size: 10px; }
+      .cwb-video-lightbox-quality { height: 28px; padding: 0 8px; font-size: 10px; }
+      .cwb-video-lightbox-tools { flex-wrap: wrap; justify-content: flex-end; }
+      .cwb-video-lightbox-tip { font-size: 9.5px; }
+      .cwb-video-outline-body { padding: 10px 12px 12px; overflow: auto; }
+      .cwb-video-outline-scroll { overflow: visible; }
+      .cwb-video-outline-ch-head { flex-wrap: wrap; }
+      .cwb-video-outline-jump { margin-left: 37px; }
+      .cwb-video-outline-intro.has-cover { flex-direction: column; align-items: stretch; }
+      .cwb-video-outline-cover { flex: 0 0 auto; width: 100%; }
+      .cwb-video-outline-cover img { height: 152px; }
+      .cwb-video-outline-detail-grid { grid-template-columns: 1fr; }
+      .cwb-video-outline-figure { max-width: 100%; }
+      }
+      /* ── 网课例题练习与自动批改 ── */
+      .cwb-video-exercise-entry:hover { border-color: var(--cw-clay); color: var(--cw-clay-deep); }
+      .cwb-video-exercise-card { width: min(880px, 95vw); max-height: 92vh; overflow: hidden; display: flex; flex-direction: column; }
+      .cwb-video-exercise-body { display: flex; flex: 1 1 auto; flex-direction: column; gap: 10px; padding: 12px 14px 14px; min-height: 0; overflow: auto; }
+      .cwb-video-exercise-stats { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; padding: 9px 11px; border: 1px solid var(--cw-line); border-radius: 11px; background: var(--cw-surface-soft); color: var(--cw-muted); font-size: 10.5px; line-height: 1.6; }
+      .cwb-video-exercise-stats b { color: var(--cw-ink); font-size: 12px; }
+      .cwb-video-exercise-stats em { flex: 1 0 100%; color: var(--cw-faint); font-size: 9.5px; font-style: normal; }
+      .cwb-video-exercise-form { display: flex; flex-direction: column; gap: 9px; padding: 12px; border: 1px solid var(--cw-clay-line); border-radius: 12px; background: var(--cw-surface-soft); }
+      .cwb-video-exercise-formhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .cwb-video-exercise-formhead b { color: var(--cw-ink); font-size: 12.5px; }
+      .cwb-video-exercise-typerow { display: flex; flex-wrap: wrap; gap: 6px; }
+      .cwb-video-exercise-typebtn { height: 28px; padding: 0 11px; border: 1px solid var(--cw-line-strong); border-radius: 8px; background: var(--cw-surface); color: var(--cw-muted); font: inherit; font-size: 10.5px; font-weight: 600; cursor: pointer; }
+      .cwb-video-exercise-typebtn.is-on { border-color: var(--cw-clay); background: var(--cw-clay-soft); color: var(--cw-clay-deep); }
+      .cwb-video-exercise-field { display: flex; flex-direction: column; gap: 4px; color: var(--cw-muted); font-size: 10px; line-height: 1.5; }
+      .cwb-video-exercise-field > span:first-child { font-weight: 650; color: var(--cw-ink-2); }
+      .cwb-video-exercise-field input, .cwb-video-exercise-field textarea, .cwb-video-exercise-field select,
+      .cwb-video-exercise-input, .cwb-video-exercise-textarea { width: 100%; box-sizing: border-box; padding: 7px 9px; border: 1px solid var(--cw-line-strong); border-radius: 8px; background: var(--cw-surface); color: var(--cw-ink); font: inherit; font-size: 11px; line-height: 1.55; resize: vertical; }
+      .cwb-video-exercise-optionsedit { display: flex; flex-direction: column; gap: 5px; }
+      .cwb-video-exercise-optrow { display: flex; align-items: center; gap: 6px; }
+      .cwb-video-exercise-optrow > b { flex: 0 0 auto; width: 18px; color: var(--cw-clay-deep); font-size: 10.5px; text-align: center; }
+      .cwb-video-exercise-optrow > input { flex: 1 1 auto; min-width: 0; }
+      .cwb-video-exercise-optadd { flex-wrap: wrap; justify-content: space-between; }
+      .cwb-video-exercise-optadd label { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; white-space: nowrap; }
+      .cwb-video-exercise-optadd select { width: auto; min-width: 58px; padding: 4px 6px; }
+      .cwb-video-exercise-formfoot { display: flex; justify-content: flex-end; gap: 7px; }
+      .cwb-video-exercise-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-height: 170px; padding: 22px 14px; border: 1px dashed var(--cw-line-strong); border-radius: 12px; background: var(--cw-surface-soft); color: var(--cw-muted); font-size: 10.5px; line-height: 1.65; text-align: center; }
+      .cwb-video-exercise-empty b { color: var(--cw-ink); font-size: 12.5px; }
+      .cwb-video-exercise-empty.is-error { border-color: rgba(190,80,70,0.35); color: var(--cw-red); }
+      .cwb-video-exercise-list { display: flex; flex-direction: column; gap: 10px; }
+      .cwb-video-exercise-q { display: flex; flex-direction: column; gap: 8px; padding: 11px 12px; border: 1px solid var(--cw-line); border-radius: 12px; background: var(--cw-surface); box-shadow: var(--cw-shadow-sm); }
+      .cwb-video-exercise-q.is-correct { border-color: rgba(52,130,92,0.45); }
+      .cwb-video-exercise-q.is-wrong { border-color: var(--cw-clay-line); }
+      .cwb-video-exercise-qhead { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+      .cwb-video-exercise-qno { color: var(--cw-ink); font-size: 11px; font-weight: 700; }
+      .cwb-video-exercise-type { padding: 1px 7px; border: 1px solid var(--cw-line); border-radius: 999px; background: var(--cw-surface-soft); color: var(--cw-muted); font-size: 9.5px; line-height: 1.6; }
+      .cwb-video-exercise-result.is-correct { color: #2E7D55; font-size: 10px; font-weight: 650; }
+      .cwb-video-exercise-result.is-wrong { color: var(--cw-red); font-size: 10px; font-weight: 650; }
+      .cwb-video-exercise-undone { color: var(--cw-faint); font-size: 10px; }
+      .cwb-video-exercise-qacts { margin-left: auto; display: flex; gap: 4px; }
+      .cwb-video-exercise-stem { color: var(--cw-ink); font-size: 11.5px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .cwb-video-exercise-options { display: flex; flex-direction: column; gap: 5px; }
+      .cwb-video-exercise-options.cwb-video-exercise-judge { flex-direction: row; flex-wrap: wrap; }
+      .cwb-video-exercise-option { display: flex; align-items: flex-start; gap: 7px; padding: 6px 9px; border: 1px solid var(--cw-line); border-radius: 9px; background: var(--cw-surface-soft); color: var(--cw-ink-2); font-size: 11px; line-height: 1.55; cursor: pointer; }
+      .cwb-video-exercise-option.is-on { border-color: var(--cw-clay); background: var(--cw-clay-soft); color: var(--cw-ink); }
+      .cwb-video-exercise-option input { margin-top: 2px; accent-color: var(--cw-clay); }
+      .cwb-video-exercise-option b { color: var(--cw-clay-deep); }
+      .cwb-video-exercise-submitrow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+      .cwb-video-exercise-last { min-width: 0; color: var(--cw-faint); font-size: 9.5px; overflow-wrap: anywhere; }
+      .cwb-video-exercise-feedback { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border: 1px solid var(--cw-line); border-radius: 9px; background: var(--cw-surface-soft); font-size: 10.5px; line-height: 1.6; color: var(--cw-ink-2); }
+      .cwb-video-exercise-feedback.is-correct { border-color: rgba(52,130,92,0.4); background: rgba(52,130,92,0.08); }
+      .cwb-video-exercise-feedback.is-wrong { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); }
+      .cwb-video-exercise-feedback b { color: var(--cw-ink); }
+      .cwb-video-exercise-feedback em { color: var(--cw-muted); font-style: normal; }
+      .cwb-video-exercise-feedback p { margin: 2px 0 0; overflow-wrap: anywhere; }
+      .cwb-video-exercise-foot { color: var(--cw-faint); font-size: 9.5px; line-height: 1.6; }
+      /* ── 网课自动分类 ── */
+      .cwb-video-classify-card { width: min(760px, 95vw); max-height: 92vh; overflow: hidden; display: flex; flex-direction: column; }
+      .cwb-video-classify-body { display: flex; flex: 1 1 auto; flex-direction: column; gap: 9px; padding: 12px 14px 14px; min-height: 0; overflow: auto; }
+      .cwb-video-classify-summary { display: flex; flex-direction: column; gap: 3px; padding: 9px 11px; border: 1px solid var(--cw-line); border-radius: 11px; background: var(--cw-surface-soft); color: var(--cw-ink-2); font-size: 10.5px; line-height: 1.6; }
+      .cwb-video-classify-summary em { color: var(--cw-muted); font-size: 9.5px; font-style: normal; }
+      .cwb-video-classify-list { display: flex; flex-direction: column; gap: 7px; }
+      .cwb-video-classify-item { display: flex; align-items: flex-start; gap: 9px; padding: 9px 10px; border: 1px solid var(--cw-line); border-radius: 10px; background: var(--cw-surface); }
+      .cwb-video-classify-item.is-on { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); }
+      .cwb-video-classify-check { padding-top: 2px; }
+      .cwb-video-classify-check input { accent-color: var(--cw-clay); width: 14px; height: 14px; }
+      .cwb-video-classify-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+      .cwb-video-classify-main b { color: var(--cw-ink); font-size: 11.5px; line-height: 1.5; overflow-wrap: anywhere; }
+      .cwb-video-classify-main span { color: var(--cw-muted); font-size: 9.5px; }
+      .cwb-video-classify-main em { color: var(--cw-faint); font-size: 9.5px; font-style: normal; line-height: 1.55; overflow-wrap: anywhere; }
+      .cwb-video-classify-target { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+      .cwb-video-classify-target span { color: var(--cw-faint); font-size: 9px; }
+      .cwb-video-classify-target select { max-width: 150px; padding: 4px 6px; border: 1px solid var(--cw-line-strong); border-radius: 7px; background: var(--cw-surface); color: var(--cw-ink); font: inherit; font-size: 10px; }
+      .cwb-video-classify-conf { padding: 0 6px; border-radius: 999px; border: 1px solid var(--cw-line); background: var(--cw-surface-soft); color: var(--cw-muted); font-size: 9px; font-style: normal; line-height: 1.7; }
+      .cwb-video-classify-conf.is-high { border-color: rgba(52,130,92,0.4); color: #2E7D55; background: rgba(52,130,92,0.08); }
+      .cwb-video-classify-conf.is-medium { border-color: var(--cw-clay-line); color: var(--cw-clay-deep); background: var(--cw-clay-soft); }
+      /* ── B 站课程自选导入 ── */
+      .cwb-video-bili-import { display: flex; flex-direction: column; gap: 9px; }
+      .cwb-video-bili-urlrow { display: flex; gap: 6px; align-items: center; }
+      .cwb-video-bili-urlrow input { flex: 1 1 auto; min-width: 0; padding: 7px 9px; border: 1px solid var(--cw-line-strong); border-radius: 8px; background: var(--cw-surface); color: var(--cw-ink); font: inherit; font-size: 11px; }
+      .cwb-video-bili-urlrow .cwb-btn { flex: 0 0 auto; height: 32px; }
+      .cwb-video-bili-result { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px solid var(--cw-line); border-radius: 11px; background: var(--cw-surface-soft); }
+      .cwb-video-bili-meta { display: flex; flex-direction: column; gap: 2px; }
+      .cwb-video-bili-meta b { color: var(--cw-ink); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+      .cwb-video-bili-meta span { color: var(--cw-muted); font-size: 9.5px; }
+      .cwb-video-bili-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+      .cwb-video-bili-tools span { margin-left: auto; color: var(--cw-clay-deep); font-size: 10px; font-weight: 650; }
+      .cwb-video-bili-list { display: flex; flex-direction: column; gap: 5px; max-height: 250px; overflow: auto; padding-right: 2px; }
+      .cwb-video-bili-item { display: flex; align-items: flex-start; gap: 7px; padding: 6px 8px; border: 1px solid var(--cw-line); border-radius: 8px; background: var(--cw-surface); cursor: pointer; }
+      .cwb-video-bili-item.is-on { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); }
+      .cwb-video-bili-item input { margin-top: 2px; accent-color: var(--cw-clay); }
+      .cwb-video-bili-idx { flex: 0 0 auto; color: var(--cw-faint); font-size: 9.5px; font-variant-numeric: tabular-nums; line-height: 1.65; }
+      .cwb-video-bili-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+      .cwb-video-bili-main b { color: var(--cw-ink); font-size: 10.5px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+      .cwb-video-bili-main em { color: var(--cw-faint); font-size: 9px; font-style: normal; line-height: 1.5; overflow-wrap: anywhere; }
+      .cwb-video-bili-options { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 9px; align-items: start; }
+      .cwb-video-bili-modes { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+      .cwb-video-bili-modes label { display: inline-flex; align-items: center; gap: 5px; color: var(--cw-ink-2); font-size: 10.5px; cursor: pointer; }
+      .cwb-video-bili-modes input { accent-color: var(--cw-clay); }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-exercise-card,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-classify-card { border-color: #111111; box-shadow: 3px 3px 0 #111111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-exercise-q,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-classify-item,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-bili-result { border-color: #111111; border-radius: 5px; box-shadow: 2px 2px 0 #111111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-exercise-typebtn.is-on { background: #111111; color: #FFFFFF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-exercise-card,
+      .cwb-board[data-cw-style="dsh"] .cwb-video-classify-card { border-color: #C7D4FF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-exercise-stats,
+      .cwb-board[data-cw-style="dsh"] .cwb-video-exercise-form,
+      .cwb-board[data-cw-style="dsh"] .cwb-video-classify-summary,
+      .cwb-board[data-cw-style="dsh"] .cwb-video-bili-result { background: linear-gradient(180deg, #F7FAFF, #FFFFFF); border-color: #C7D4FF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-exercise-typebtn.is-on { border-color: #4D6BFE; background: #EBF0FF; color: #2F4FD8; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-exercise-card,
+      .cwb-board[data-cw-style="claude"] .cwb-video-classify-card { border-color: #DCC7B1; background: #FFFBF3; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-modal-title b { font-family: var(--cwb-font-serif-claude); }
+      .cwb-board[data-cw-style="claude"] .cwb-video-exercise-q,
+      .cwb-board[data-cw-style="claude"] .cwb-video-classify-item,
+      .cwb-board[data-cw-style="claude"] .cwb-video-bili-result { border-color: #E6D6C3; background: #FFFDF8; }
+      @media (max-width: 620px) {
+      .cwb-video-exercise-card, .cwb-video-classify-card { width: 100%; max-height: 100vh; border-radius: 0; }
+      .cwb-video-exercise-body, .cwb-video-classify-body { padding: 10px 12px 12px; }
+      .cwb-video-bili-options { grid-template-columns: minmax(0, 1fr); }
+      .cwb-video-classify-item { flex-wrap: wrap; }
+      .cwb-video-classify-target { flex: 1 0 100%; flex-direction: row; align-items: center; flex-wrap: wrap; margin-left: 23px; }
+      }
+      /* ── 网课工作台：学习概览 / 课程库 / 学习记录 / 课程配置 ── */
+      .cwb-video-wb-shell { display: grid; grid-template-columns: 178px minmax(0, 1fr); gap: 12px; align-items: start; margin-top: 10px; }
+      .cwb-video-wb-nav {
+        position: sticky; top: 8px; display: flex; flex-direction: column; gap: 4px; padding: 7px;
+        border: 1px solid var(--cw-line); border-radius: 14px; background: var(--cw-surface); box-shadow: var(--cw-shadow-sm);
+      }
+      .cwb-video-wb-tab {
+        display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 9px; border: 1px solid transparent; border-radius: 10px;
+        background: transparent; color: var(--cw-ink); font: inherit; text-align: left; cursor: pointer; transition: all 0.16s ease;
+      }
+      .cwb-video-wb-tab:hover { background: var(--cw-surface-soft); border-color: var(--cw-line); }
+      .cwb-video-wb-tab:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
+      .cwb-video-wb-tab.is-on { border-color: var(--cw-clay); background: var(--cw-clay); color: #FFFFFF; box-shadow: 0 4px 12px rgba(80, 50, 30, 0.18); }
+      .cwb-video-wb-tab-glyph {
+        display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: none; border-radius: 8px;
+        background: var(--cw-surface-soft); color: var(--cw-clay-deep); font-size: 12px; line-height: 1;
+      }
+      .cwb-video-wb-tab.is-on .cwb-video-wb-tab-glyph { background: rgba(255, 255, 255, 0.2); color: #FFFFFF; }
+      .cwb-video-wb-tab-text { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+      .cwb-video-wb-tab-text b { font-size: 11.5px; font-weight: 650; line-height: 1.4; white-space: nowrap; }
+      .cwb-video-wb-tab-text em { font-style: normal; font-size: 9px; line-height: 1.45; opacity: 0.72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .cwb-video-wb-panel { min-width: 0; animation: cwb-video-wb-in 0.22s ease both; }
+      .cwb-video-wb-view { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+      .cwb-video-wb-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(230px, 0.85fr); gap: 10px; align-items: start; }
+      .cwb-video-wb-main, .cwb-video-wb-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+      .cwb-video-wb-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
+      .cwb-video-wb-card {
+        position: relative; min-width: 0; padding: 12px 13px; border: 1px solid var(--cw-line); border-radius: 14px;
+        background: var(--cw-surface); box-shadow: var(--cw-shadow-sm); display: flex; flex-direction: column; gap: 8px;
+      }
+      .cwb-video-wb-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+      .cwb-video-wb-card-head b { color: var(--cw-ink); font-size: 12px; font-weight: 700; line-height: 1.45; }
+      .cwb-video-wb-card-head > span { color: var(--cw-faint); font-size: 9.5px; line-height: 1.5; }
+      .cwb-video-wb-link { padding: 0; border: 0; background: transparent; color: var(--cw-clay-deep); font: inherit; font-size: 10px; font-weight: 650; cursor: pointer; white-space: nowrap; }
+      .cwb-video-wb-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+      .cwb-video-wb-link:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; border-radius: 4px; }
+      .cwb-video-wb-focus {
+        overflow: hidden; border-color: var(--cw-clay-line);
+        background: linear-gradient(135deg, var(--cw-clay-soft) 0%, var(--cw-surface) 72%);
+      }
+      .cwb-video-wb-focus::after {
+        content: ""; position: absolute; right: -30px; top: -30px; width: 120px; height: 120px; border-radius: 50%;
+        background: var(--cw-clay-soft); opacity: 0.55; pointer-events: none;
+      }
+      .cwb-video-wb-eyebrow { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+      .cwb-video-wb-eyebrow span { color: var(--cw-clay-deep); font-size: 9.5px; font-weight: 700; letter-spacing: 0.12em; }
+      .cwb-video-wb-eyebrow em {
+        font-style: normal; padding: 1px 8px; border: 1px solid var(--cw-clay-line); border-radius: 999px;
+        background: var(--cw-surface); color: var(--cw-clay-deep); font-size: 9px; font-weight: 650; line-height: 1.65; white-space: nowrap;
+      }
+      .cwb-video-wb-focus-title { position: relative; z-index: 1; color: var(--cw-ink); font-size: 18px; font-weight: 700; line-height: 1.35; letter-spacing: -0.005em; overflow-wrap: anywhere; }
+      .cwb-video-wb-focus-meta { position: relative; z-index: 1; color: var(--cw-muted); font-size: 10.5px; line-height: 1.55; overflow-wrap: anywhere; }
+      .cwb-video-wb-bar { display: block; width: 100%; height: 5px; border-radius: 999px; background: var(--cw-surface-soft); overflow: hidden; }
+      .cwb-video-wb-bar.is-lg { height: 8px; }
+      .cwb-video-wb-bar em { display: block; height: 100%; min-width: 0; border-radius: inherit; background: var(--cw-clay); transition: width 0.25s ease; }
+      .cwb-video-wb-focus-actions { position: relative; z-index: 1; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+      .cwb-video-wb-focus-actions .cwb-btn { font-size: 11px; padding: 6px 12px; border-radius: 9px  !important; }
+      .cwb-video-wb-empty {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 12px; border: 1px dashed var(--cw-line-strong);
+        border-radius: 10px; background: var(--cw-surface-soft); color: var(--cw-muted); font-size: 11px; line-height: 1.65;
+      }
+      .cwb-video-wb-empty b { color: var(--cw-ink); font-size: 12.5px; }
+      .cwb-video-wb-empty.is-sm { padding: 10px; font-size: 10.5px; }
+      .cwb-video-wb-empty-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+      .cwb-video-wb-empty-actions .cwb-btn { font-size: 10.5px; padding: 5px 10px; }
+      .cwb-video-wb-rows { display: flex; flex-direction: column; gap: 6px; }
+      .cwb-video-wb-row { display: flex; align-items: center; gap: 8px; padding: 8px 9px; border: 1px solid var(--cw-line); border-radius: 10px; background: var(--cw-surface-soft); }
+      .cwb-video-wb-row-main {
+        flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding: 0; border: 0; background: transparent;
+        color: inherit; font: inherit; text-align: left; cursor: pointer;
+      }
+      .cwb-video-wb-row-main:hover b { color: var(--cw-clay-deep); }
+      .cwb-video-wb-row-main:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 3px; border-radius: 6px; }
+      .cwb-video-wb-row-main b { color: var(--cw-ink); font-size: 11.5px; font-weight: 650; line-height: 1.45; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+      .cwb-video-wb-row-main span { color: var(--cw-muted); font-size: 9.5px; line-height: 1.5; overflow-wrap: anywhere; }
+      .cwb-video-wb-row-actions { display: flex; align-items: center; gap: 4px; flex: none; }
+      .cwb-video-wb-row-actions .cwb-video-tool { padding: 4px 7px; font-size: 9.5px; }
+      .cwb-video-wb-cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 7px; }
+      .cwb-video-wb-cat {
+        display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 9px 10px; border: 1px solid var(--cw-line); border-radius: 10px;
+        background: var(--cw-surface-soft); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: all 0.16s ease;
+      }
+      .cwb-video-wb-cat:hover { border-color: var(--cw-clay-line); background: var(--cw-surface); }
+      .cwb-video-wb-cat:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
+      .cwb-video-wb-cat-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+      .cwb-video-wb-cat-top b { color: var(--cw-ink); font-size: 11.5px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .cwb-video-wb-cat-top em { color: var(--cw-clay-deep); font-style: normal; font-size: 9.5px; font-weight: 650; white-space: nowrap; }
+      .cwb-video-wb-cat small { color: var(--cw-faint); font-size: 9px; line-height: 1.5; overflow-wrap: anywhere; }
+      .cwb-video-wb-goal-num { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 6px; }
+      .cwb-video-wb-goal-num b { color: var(--cw-clay-deep); font-size: 26px; font-weight: 750; line-height: 1.1; font-variant-numeric: tabular-nums; }
+      .cwb-video-wb-goal-num span { color: var(--cw-muted); font-size: 10.5px; }
+      .cwb-video-wb-goal-num em { margin-left: auto; font-style: normal; color: var(--cw-clay-deep); font-size: 10px; font-weight: 700; }
+      .cwb-video-wb-goal-sub { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; color: var(--cw-muted); font-size: 9.5px; line-height: 1.5; }
+      .cwb-video-wb-quick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .cwb-video-wb-quickbtn {
+        display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 9px 9px; border: 1px solid var(--cw-line); border-radius: 10px;
+        background: var(--cw-surface-soft); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: all 0.16s ease;
+      }
+      .cwb-video-wb-quickbtn:hover { border-color: var(--cw-clay-line); background: var(--cw-surface); transform: translateY(-1px); }
+      .cwb-video-wb-quickbtn:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
+      .cwb-video-wb-quickbtn b { color: var(--cw-ink); font-size: 10.5px; font-weight: 650; line-height: 1.4; white-space: nowrap; }
+      .cwb-video-wb-quickbtn span { color: var(--cw-muted); font-size: 9px; line-height: 1.5; overflow-wrap: anywhere; }
+      .cwb-video-wb-quickbtn.is-ai { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); }
+      .cwb-video-wb-quickbtn.is-ai b { color: var(--cw-clay-deep); }
+      .cwb-video-wb-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+      .cwb-video-wb-steps li { display: flex; flex-direction: column; gap: 1px; padding: 7px 0; border-bottom: 1px dashed var(--cw-line); }
+      .cwb-video-wb-steps li:first-child { padding-top: 0; }
+      .cwb-video-wb-steps li:last-child { padding-bottom: 0; border-bottom: 0; }
+      .cwb-video-wb-steps b { color: var(--cw-clay-deep); font-size: 10.5px; font-weight: 650; line-height: 1.4; }
+      .cwb-video-wb-steps span { color: var(--cw-muted); font-size: 9.5px; line-height: 1.6; overflow-wrap: anywhere; }
+      .cwb-video-wb-libhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+      .cwb-video-wb-libhead > div { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+      .cwb-video-wb-libhead b { color: var(--cw-ink); font-size: 15px; font-weight: 700; }
+      .cwb-video-wb-libhead span { color: var(--cw-muted); font-size: 10px; }
+      .cwb-video-wb-libhead em { font-style: normal; padding: 1px 8px; border: 1px solid var(--cw-line); border-radius: 999px; background: var(--cw-surface); color: var(--cw-muted); font-size: 9.5px; line-height: 1.65; white-space: nowrap; }
+      .cwb-video-wb-statgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+      .cwb-video-wb-stat { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 11px 11px; border: 1px solid var(--cw-line); border-radius: 12px; background: var(--cw-surface); box-shadow: var(--cw-shadow-sm); }
+      .cwb-video-wb-stat span { color: var(--cw-faint); font-size: 9px; font-weight: 600; letter-spacing: 0.06em; }
+      .cwb-video-wb-stat b { color: var(--cw-ink); font-size: 16px; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+      .cwb-video-wb-stat em { font-style: normal; color: var(--cw-muted); font-size: 9px; line-height: 1.5; }
+      .cwb-video-wb-chart { display: flex; align-items: stretch; gap: 7px; height: 156px; padding-top: 4px; }
+      .cwb-video-wb-chart-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+      .cwb-video-wb-chart-val { color: var(--cw-faint); font-size: 9px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+      .cwb-video-wb-chart-col.is-active .cwb-video-wb-chart-val { color: var(--cw-clay-deep); font-weight: 650; }
+      .cwb-video-wb-chart-track { flex: 1 1 auto; width: 100%; max-width: 36px; min-height: 0; display: flex; align-items: flex-end; border-radius: 7px; background: var(--cw-surface-soft); overflow: hidden; }
+      .cwb-video-wb-chart-track i { display: block; width: 100%; border-radius: 6px 6px 2px 2px; background: var(--cw-clay); transition: height 0.25s ease; }
+      .cwb-video-wb-chart-col.is-today .cwb-video-wb-chart-day { color: var(--cw-clay-deep); font-weight: 700; }
+      .cwb-video-wb-chart-day { color: var(--cw-muted); font-size: 9px; line-height: 1.5; white-space: nowrap; }
+      .cwb-video-wb-chart-foot { color: var(--cw-faint); font-size: 9px; line-height: 1.55; }
+      .cwb-video-wb-note { margin: 0; color: var(--cw-muted); font-size: 10px; line-height: 1.65; overflow-wrap: anywhere; }
+      .cwb-video-wb-field { display: flex; flex-direction: column; gap: 5px; }
+      .cwb-video-wb-field-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+      .cwb-video-wb-field-head b { color: var(--cw-ink); font-size: 11px; font-weight: 650; }
+      .cwb-video-wb-field-head span { color: var(--cw-clay-deep); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .cwb-video-wb-range { width: 100%; margin: 0; accent-color: var(--cw-clay); cursor: pointer; }
+      .cwb-video-wb-chips { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+      .cwb-video-wb-chip {
+        height: 24px; padding: 0 9px; border: 1px solid var(--cw-line-strong); border-radius: 999px; background: var(--cw-surface);
+        color: var(--cw-muted); font: inherit; font-size: 9.5px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all 0.16s ease;
+      }
+      .cwb-video-wb-chip:hover { border-color: var(--cw-clay); color: var(--cw-clay-deep); }
+      .cwb-video-wb-chip.is-on { border-color: var(--cw-clay); background: var(--cw-clay); color: #FFFFFF; }
+      .cwb-video-wb-chip:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
+      .cwb-video-wb-goal-line { display: grid; grid-template-columns: minmax(120px, auto) minmax(0, 1fr) auto; align-items: center; gap: 8px; color: var(--cw-muted); font-size: 9.5px; line-height: 1.5; }
+      .cwb-video-wb-goal-line span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .cwb-video-wb-goal-line em { font-style: normal; color: var(--cw-clay-deep); font-weight: 700; font-variant-numeric: tabular-nums; }
+      .cwb-video-wb-pref { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--cw-line); }
+      .cwb-video-wb-pref:last-of-type { border-bottom: 0; }
+      .cwb-video-wb-pref > div { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+      .cwb-video-wb-pref b { color: var(--cw-ink); font-size: 11px; font-weight: 650; line-height: 1.45; }
+      .cwb-video-wb-pref span { color: var(--cw-muted); font-size: 9px; line-height: 1.5; }
+      .cwb-video-wb-pref .cwb-video-select { flex: none; min-width: 76px; font-size: 10.5px; padding: 4px 7px; }
+      .cwb-video-wb-toggle {
+        flex: none; height: 26px; padding: 0 10px; border: 1px solid var(--cw-line-strong); border-radius: 999px; background: var(--cw-surface);
+        color: var(--cw-muted); font: inherit; font-size: 9.5px; font-weight: 650; cursor: pointer; white-space: nowrap; transition: all 0.16s ease;
+      }
+      .cwb-video-wb-toggle:hover { border-color: var(--cw-clay); color: var(--cw-clay-deep); }
+      .cwb-video-wb-toggle.is-on { border-color: var(--cw-clay); background: var(--cw-clay); color: #FFFFFF; }
+      .cwb-video-wb-toggle:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
+      .cwb-video-wb-catadd { display: flex; align-items: center; gap: 6px; }
+      .cwb-video-wb-catadd input, .cwb-video-wb-catname input {
+        min-width: 0; flex: 1 1 auto; padding: 6px 9px; border: 1px solid var(--cw-line-strong); border-radius: 8px;
+        background: var(--cw-surface-soft); color: var(--cw-ink); font: inherit; font-size: 11px; line-height: 1.4;
+      }
+      .cwb-video-wb-catadd input:focus, .cwb-video-wb-catname input:focus { outline: 2px solid var(--cw-clay); outline-offset: 1px; border-color: var(--cw-clay); }
+      .cwb-video-wb-catadd .cwb-btn { flex: none; font-size: 10.5px; padding: 6px 11px; }
+      .cwb-video-wb-catlist { display: flex; flex-direction: column; gap: 6px; }
+      .cwb-video-wb-catrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 9px; border: 1px solid var(--cw-line); border-radius: 10px; background: var(--cw-surface-soft); }
+      .cwb-video-wb-catname { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+      .cwb-video-wb-catname b { color: var(--cw-ink); font-size: 11px; font-weight: 650; overflow-wrap: anywhere; }
+      .cwb-video-wb-catname span { color: var(--cw-faint); font-size: 9px; line-height: 1.5; }
+      .cwb-video-wb-catname input { flex: 1 1 120px; padding: 3px 7px; font-size: 10.5px; }
+      .cwb-video-wb-importactions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+      .cwb-video-wb-importactions .cwb-btn { font-size: 10.5px; padding: 6px 11px; border-radius: 9px !important; }
+      @keyframes cwb-video-wb-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+      .cwb-board[data-cw-style="claude"] .cwb-video-wb-card { border-color: #E2D1BC; border-radius: 16px; background: #FFFDF8; box-shadow: 0 2px 4px rgba(90,54,32,0.04), 0 10px 26px rgba(90,54,32,0.07); }
+      .cwb-board[data-cw-style="claude"] .cwb-video-wb-nav { border-color: #E2D1BC; border-radius: 16px; background: #FFFDF8; }
+      .cwb-board[data-cw-style="claude"] .cwb-video-wb-tab.is-on { border-color: #C05A36; background: #C05A36; box-shadow: 0 4px 12px rgba(192,90,54,0.22); }
+      .cwb-board[data-cw-style="claude"] .cwb-video-wb-focus { border-color: #E6C5AB; background: linear-gradient(135deg, #FFF7EB 0%, #F9E4D1 100%); }
+      .cwb-board[data-cw-style="claude"] .cwb-video-wb-focus-title,
+      .cwb-board[data-cw-style="claude"] .cwb-video-wb-libhead b { font-family: var(--cwb-font-serif-claude); }
+      .cwb-board[data-cw-style="claude"] .cwb-video-wb-bar em { background: linear-gradient(90deg, #C05A36, #E0A05A); }
+      .cwb-board[data-cw-style="claude"] .cwb-video-wb-eyebrow em { background: #FFFDF8; border-color: #E6C5AB; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-card { border: 1.5px solid #111111; border-radius: 8px; background: #FFFFFF; box-shadow: 2px 2px 0 #111111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-nav { border: 1.5px solid #111111; border-radius: 8px; background: #FFFFFF; box-shadow: 2px 2px 0 #111111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-tab { border-radius: 6px; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-tab.is-on { border-color: #0D0D0D; background: #0D0D0D; color: #FFFFFF; box-shadow: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-tab.is-on .cwb-video-wb-tab-glyph { background: #333333; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-focus { border-left: 4px solid #0D0D0D; background: #FFFFFF; box-shadow: 2px 2px 0 #111111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-focus::after { display: none; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-bar { border-radius: 2px; background: #EDEDED; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-bar em { border-radius: 2px; background: #0D0D0D; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-row,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-cat,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-quickbtn,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-stat,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-catrow,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-empty { border-radius: 6px; border-color: #111111; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-chip,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-toggle,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-eyebrow em,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-libhead em { border-radius: 4px; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-chip.is-on,
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-toggle.is-on { border-color: #0D0D0D; background: #0D0D0D; color: #FFFFFF; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-chart-track { border-radius: 3px; }
+      .cwb-board[data-cw-style="chatgpt"] .cwb-video-wb-chart-track i { border-radius: 2px 2px 0 0; background: #0D0D0D; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-wb-card { border-color: #D9E4FF; background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFF 100%); }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-wb-nav { border-color: #C7D4FF; background: linear-gradient(180deg, #FFFFFF 0%, #F5F9FF 100%); }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-wb-tab.is-on { border-color: transparent; background: linear-gradient(135deg, #4D6BFE, #2BA7E8); color: #FFFFFF; box-shadow: 0 6px 16px rgba(77,107,254,0.28); }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-wb-focus { border-color: #C7D4FF; background: linear-gradient(135deg, #EEF3FF 0%, #FFFFFF 72%); }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-wb-eyebrow em { border-color: #C7D4FF; background: #EAF0FF; color: #2F4FD8; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-wb-bar em { background: linear-gradient(90deg, #4D6BFE, #2BA7E8); }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-wb-quickbtn.is-ai { border-color: #C7D4FF; background: linear-gradient(135deg, #EEF3FF, #F3FAFF); }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-wb-chip.is-on,
+      .cwb-board[data-cw-style="dsh"] .cwb-video-wb-toggle.is-on { border-color: transparent; background: linear-gradient(135deg, #4D6BFE, #2BA7E8); color: #FFFFFF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-wb-chart-track i { background: linear-gradient(180deg, #4D6BFE, #2BA7E8); }
+      .cwb-board[data-cw-style="dsh"] .cwb-video-wb-focus-actions .cwb-btn.primary { border-color: transparent; background: linear-gradient(135deg, #4D6BFE, #2BA7E8); color: #FFFFFF; }
+      @container (max-width: 760px) {
+        .cwb-video-wb-shell { grid-template-columns: 1fr; gap: 8px; }
+        .cwb-video-wb-nav { position: static; flex-direction: row; overflow-x: auto; padding: 5px; gap: 4px; border-radius: 12px; }
+        .cwb-video-wb-tab { flex: 1 0 auto; width: auto; padding: 6px 10px; }
+        .cwb-video-wb-tab-text em { display: none; }
+        .cwb-video-wb-grid { grid-template-columns: 1fr; }
+        .cwb-video-wb-two { grid-template-columns: 1fr; }
+        .cwb-video-wb-statgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @container (max-width: 480px) {
+        .cwb-video-wb-tab-glyph { display: none; }
+        .cwb-video-wb-tab { padding: 6px 8px; }
+        .cwb-video-wb-focus-title { font-size: 16px; }
+        .cwb-video-wb-focus-actions { flex-direction: column; align-items: stretch; }
+        .cwb-video-wb-focus-actions .cwb-btn { width: 100%; }
+        .cwb-video-wb-quick-grid { grid-template-columns: 1fr; }
+        .cwb-video-wb-chart { height: 130px; gap: 4px; }
+        .cwb-video-wb-catadd { flex-direction: column; align-items: stretch; }
+        .cwb-video-wb-catrow { flex-wrap: wrap; }
+        .cwb-video-wb-pref { flex-wrap: wrap; }
+      }
+      /* ── 顶栏响应式：窄容器分两行，模块标签不再被右侧动作按钮挤掉或遮挡 ── */
+      @container (max-width: 1080px) {
+        .cwb-wb-top { flex-wrap: wrap; row-gap: 6px; align-content: center; }
+        .cwb-wb-brand { flex: 1 1 auto; }
+        .cwb-wb-tabs { order: 10; flex: 1 0 100%; width: 100%; padding: 2px 0 1px; }
+        .cwb-wb-top .cwb-wb-study-btn,
+        .cwb-wb-top .cwb-wb-cmdbtn,
+        .cwb-wb-top .cwb-wb-settings-btn,
+        .cwb-wb-top .cwb-wb-solo-entry { flex: none; }
+      }
+      @container (max-width: 480px) {
+        .cwb-wb-top { padding: 6px 8px; gap: 5px; }
+        .cwb-wb-tabs { margin: 0 -2px; padding: 2px 2px 1px; }
+        .cwb-wb-tab { padding: 5px 9px; }
+      }
+      /* ── 网课播放器工作台：上方视频 + 下方章节考点 / 笔记 / 例题 / 提问 ── */
+      .cwb-video-player-card { width: min(1180px, 96vw); max-height: 94vh; }
+      .cwb-video-player-card .cwb-video-stage video { max-height: min(48vh, 480px); }
+      .cwb-vp-tabs {
+        position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        padding: 8px 13px; border-bottom: 1px solid var(--cw-line); background: var(--cw-surface);
+        backdrop-filter: blur(8px);
+      }
+      .cwb-vp-tablist { display: flex; align-items: center; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: thin; }
+      .cwb-vp-tab {
+        flex: none; padding: 6px 12px; border: 1px solid transparent; border-radius: 999px; background: transparent;
+        color: var(--cw-ink); font: inherit; font-size: 10.5px; line-height: 1.5; opacity: 0.62; cursor: pointer; white-space: nowrap;
+        transition: background 0.16s ease, opacity 0.16s ease, border-color 0.16s ease;
+      }
+      .cwb-vp-tab:hover { opacity: 1; background: var(--cw-clay-soft); }
+      .cwb-vp-tab:focus-visible { outline: 2px solid var(--cw-clay); outline-offset: 2px; }
+      .cwb-vp-tab.is-on { opacity: 1; border-color: var(--cw-clay-line); background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-weight: 650; }
+      .cwb-vp-layout-hint { flex: none; font-size: 9.5px; color: var(--cw-muted); white-space: nowrap; }
+      .cwb-vp-panel { padding: 4px 14px 16px; }
+      .cwb-vp-outline-toolbar { padding: 8px 0 6px; margin-bottom: 8px; border-bottom: 1px solid rgba(127,127,127,0.12); flex-wrap: wrap; }
+      .cwb-vp-outline .cwb-video-outline-actions { flex-wrap: wrap; }
+      .cwb-vp-outline-scroll { max-height: 42vh; overflow: auto; padding-right: 4px; }
+      .cwb-vp-outline .cwb-video-outline-chapter { margin-top: 10px; }
+      .cwb-vp-outline .cwb-video-outline-intro { margin-top: 4px; }
+      .cwb-vp-state {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 18px 14px; margin-top: 10px;
+        border: 1px dashed rgba(127,127,127,0.28); border-radius: 10px; font-size: 11px; line-height: 1.65; opacity: 0.86;
+      }
+      .cwb-vp-state b { font-size: 12.5px; }
+      .cwb-vp-state.is-error { border-color: rgba(255,120,120,0.4); color: #ffb3b3; }
+      .cwb-vp-loadingline { padding: 4px 0 6px; font-size: 10px; opacity: 0.55; }
+      .cwb-vp-importmsg {
+        margin: 6px 0 8px; padding: 7px 10px; border: 1px solid rgba(34,197,94,0.38); border-radius: 8px;
+        background: rgba(34,197,94,0.10); color: var(--cw-ink); font-size: 10.5px; line-height: 1.6;
+      }
+      .cwb-video-outline-btn.is-primary,
+      .cwb-video-exercise-extract {
+        border-color: var(--cw-clay) !important; background: var(--cw-clay) !important; color: #FFFFFF !important;
+      }
+      .cwb-video-outline-btn.is-primary:hover:not(:disabled),
+      .cwb-video-exercise-extract:hover:not(:disabled) { filter: brightness(0.96); }
+      .cwb-video-outline-btn.is-primary:disabled,
+      .cwb-video-exercise-extract:disabled { opacity: 0.48; cursor: not-allowed; }
+      .cwb-vp-exercise { display: flex; flex-direction: column; gap: 9px; padding-top: 10px; }
+      .cwb-vp-exercise-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+      .cwb-vp-exercise-summary b { display: block; font-size: 12.5px; }
+      .cwb-vp-exercise-summary span { display: block; margin-top: 3px; font-size: 10px; opacity: 0.58; }
+      .cwb-vp-exercise-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .cwb-vp-exercise-actions .cwb-btn { font-size: 10.5px; padding: 5px 10px; }
+      .cwb-vp-exercise-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+      .cwb-vp-exercise-list li {
+        display: flex; align-items: center; gap: 7px; padding: 7px 9px; border: 1px solid var(--cw-line);
+        border-radius: 8px; font-size: 10.5px; line-height: 1.55; background: var(--cw-surface);
+      }
+      .cwb-vp-exercise-list li.is-more { opacity: 0.62; justify-content: center; border-style: dashed; }
+      .cwb-vp-exercise-type { flex: none; padding: 1px 6px; border: 1px solid var(--cw-clay-line); border-radius: 999px; background: var(--cw-clay-soft); color: var(--cw-clay-deep); font-size: 9px; }
+      .cwb-vp-exercise-list b { flex: none; }
+      .cwb-vp-exercise-list li > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--cw-muted); }
+      .cwb-vp-exercise-note { margin: 0; font-size: 9.5px; line-height: 1.6; color: var(--cw-faint); }
+      .cwb-video-find-batchbar { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; width: 100%; margin-top: 2px; }
+      .cwb-video-find-selall, .cwb-video-find-batch {
+        height: 26px; padding: 0 9px; border: 1px solid var(--cw-line-strong); border-radius: 7px;
+        background: var(--cw-surface); color: var(--cw-ink); font: inherit; font-size: 9.5px; cursor: pointer;
+      }
+      .cwb-video-find-selall:hover:not(:disabled) { border-color: var(--cw-clay); background: var(--cw-clay-soft); }
+      .cwb-video-find-batch { border-color: var(--cw-clay); background: var(--cw-clay); color: #FFFFFF; font-weight: 650; }
+      .cwb-video-find-batch:hover:not(:disabled) { filter: brightness(0.96); }
+      .cwb-video-find-selall:disabled, .cwb-video-find-batch:disabled { opacity: 0.42; cursor: not-allowed; }
+      .cwb-video-find-check { flex: none; width: 15px; height: 15px; accent-color: var(--cw-clay); cursor: pointer; }
+      .cwb-video-find-item.is-selected { border-color: var(--cw-clay-line); background: var(--cw-clay-soft); }
+      .cwb-video-exercise-extractmsg { margin: 0 0 8px; }
+      @media (max-width: 640px) {
+        .cwb-video-player-card { width: 98vw; max-height: 96vh; }
+        .cwb-vp-tabs { align-items: flex-start; flex-direction: column; gap: 4px; }
+        .cwb-vp-layout-hint { display: none; }
+        .cwb-vp-panel { padding: 4px 10px 12px; }
+        .cwb-vp-outline-scroll { max-height: 38vh; }
+        .cwb-vp-outline-toolbar { flex-direction: column; align-items: flex-start; }
+        .cwb-vp-exercise-actions { width: 100%; }
+        .cwb-vp-exercise-actions .cwb-btn, .cwb-vp-exercise-actions .cwb-video-outline-btn { flex: 1 1 auto; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cwb-video-wb-panel { animation: none !important; }
+        .cwb-video-wb-bar em, .cwb-video-wb-chart-track i { transition: none !important; }
+      }
+      /* ── v87 效率改版：任务导航 / 今日驾驶舱 / 知识点中心 / 低频设置折叠 ── */
+      .cwb-v86-nav { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px; }
+      .cwb-v86-nav-btn {
+        display: inline-flex; align-items: center; gap: 4px; flex: none;
+        height: 30px; padding: 0 12px; border-radius: 9px; border: 1px solid transparent;
+        background: transparent; color: inherit; font-family: inherit;
+        font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+        transition: background .16s ease, color .16s ease, border-color .16s ease;
+      }
+      .cwb-v86-nav-btn:hover { background: color-mix(in srgb, var(--cw-clay, #4d6bfe) 10%, transparent); }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-top .cwb-v86-nav-btn,
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-top .cwb-v86-more > summary { color: #EAF2FF; }
+      .cwb-board[data-cw-style="dsh"] .cwb-wb-top .cwb-v86-nav-btn.is-active { color: #fff; }
+      .cwb-v86-nav-btn.is-active { background: var(--cw-clay, #4d6bfe); color: #fff; box-shadow: 0 3px 10px -5px color-mix(in srgb, var(--cw-clay, #4d6bfe) 60%, transparent); }
+      .cwb-v86-more { position: relative; flex: none; }
+      .cwb-v86-more > summary {
+        list-style: none; cursor: pointer; user-select: none; height: 30px; padding: 0 10px;
+        display: inline-flex; align-items: center; gap: 4px; border-radius: 9px;
+        font-size: 12px; font-weight: 600; color: inherit; opacity: .82;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+      }
+      .cwb-v86-more > summary::-webkit-details-marker { display: none; }
+      .cwb-v86-more > summary::after { content: "▾"; font-size: 10px; opacity: .7; }
+      .cwb-v86-more:not([open]) > .cwb-wb-tabs { display: none; }
+      .cwb-v86-more[open] > summary { opacity: 1; background: color-mix(in srgb, var(--cw-clay, #4d6bfe) 9%, transparent); }
+      .cwb-v86-more > .cwb-wb-tabs {
+        position: absolute; right: 0; top: calc(100% + 8px); z-index: 80;
+        width: min(92vw, 520px); max-height: 60vh; overflow: auto; flex-wrap: wrap;
+        padding: 10px; gap: 6px; border-radius: 14px;
+        background: var(--cw-card, #fff); border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        box-shadow: 0 18px 44px -16px rgba(15, 23, 42, .35);
+      }
+      .cwb-wb-home.is-cockpit { padding: 0; }
+      .cwb-v86-cockpit {
+        max-width: 1080px; margin: 0 auto; padding: 18px 22px 28px;
+        display: flex; flex-direction: column; gap: 14px;
+        color: var(--cw-ink, inherit); font-family: inherit;
+      }
+      .cwb-v86-topline { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+      .cwb-v86-date { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: color-mix(in srgb, currentColor 74%, transparent); }
+      .cwb-v86-updated { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; opacity: .68; }
+      .cwb-v86-refresh {
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent); background: transparent; color: inherit;
+        border-radius: 8px; padding: 4px 9px; font-size: 11.5px; cursor: pointer; font-family: inherit;
+      }
+      .cwb-v86-refresh:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+      .cwb-v86-focus {
+        position: relative; border-radius: 20px; padding: 22px 24px;
+        background: var(--cw-card, #fff);
+        border: 1px solid color-mix(in srgb, var(--cw-clay, #4d6bfe) 24%, transparent);
+        box-shadow: 0 18px 42px -30px color-mix(in srgb, var(--cw-clay, #4d6bfe) 70%, transparent);
+        overflow: hidden;
+      }
+      .cwb-v86-focus::before {
+        content: ""; position: absolute; inset: 0 auto 0 0; width: 5px;
+        background: linear-gradient(180deg, var(--cw-clay, #4d6bfe), color-mix(in srgb, var(--cw-clay, #4d6bfe) 45%, #f5b642));
+      }
+      .cwb-v86-kicker { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--cw-clay, #4d6bfe); }
+      .cwb-v86-focus-main { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+      .cwb-v86-focus-copy { flex: 1 1 auto; min-width: 0; }
+      .cwb-v86-title { margin: 8px 0 6px; font-size: clamp(20px, 2.2vw, 27px); line-height: 1.24; font-weight: 760; letter-spacing: -.01em; }
+      .cwb-bento-title, .cwb-v86-title { text-wrap: balance; }
+      .cwb-v86-reason { margin: 0; font-size: 13.5px; line-height: 1.7; color: color-mix(in srgb, currentColor 78%, transparent); max-width: 680px; }
+      .cwb-v86-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+      .cwb-v86-chip {
+        display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px;
+        font-size: 11.5px; line-height: 1.45; background: color-mix(in srgb, currentColor 7%, transparent);
+        border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+      }
+      .cwb-v86-chip.is-accent { background: color-mix(in srgb, var(--cw-clay, #4d6bfe) 12%, transparent); color: var(--cw-clay, #4d6bfe); border-color: color-mix(in srgb, var(--cw-clay, #4d6bfe) 22%, transparent); font-weight: 650; }
+      .cwb-v86-chip.is-warn { background: #fff4e5; color: #9a5b00; border-color: #f2d2a4; }
+      .cwb-v86-actions { display: flex; flex-direction: column; align-items: stretch; gap: 8px; flex: 0 0 auto; min-width: 170px; }
+      .cwb-v86-primary {
+        display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+        min-height: 42px; padding: 0 18px; border-radius: 12px; border: 0; cursor: pointer;
+        background: var(--cw-clay, #4d6bfe); color: #fff; font-family: inherit;
+        font-size: 14px; font-weight: 720; letter-spacing: .01em;
+        box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--cw-clay, #4d6bfe) 85%, transparent);
+        transition: transform .14s ease, filter .14s ease;
+      }
+      .cwb-v86-primary:hover { filter: brightness(1.05); transform: translateY(-1px); }
+      .cwb-v86-primary:active { transform: translateY(0); }
+      .cwb-v86-secondary {
+        min-height: 34px; padding: 0 12px; border-radius: 10px; cursor: pointer;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        background: transparent; color: inherit; font-family: inherit; font-size: 12.5px; font-weight: 600;
+      }
+      .cwb-v86-secondary:hover { background: color-mix(in srgb, currentColor 7%, transparent); }
+      .cwb-v86-loadbtn { background: color-mix(in srgb, #f59e0b 12%, transparent); border-color: color-mix(in srgb, #f59e0b 34%, transparent); }
+      .cwb-v86-focus .cwb-v86-actions .cwb-v86-primary { min-height: 46px; font-size: 14.5px; }
+      .cwb-v86-queues { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .cwb-v86-queue {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 14px 16px; border-radius: 15px; cursor: pointer; text-align: left;
+        background: var(--cw-card, #fff); color: inherit; font-family: inherit;
+        border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+        transition: border-color .16s ease, transform .16s ease;
+      }
+      .cwb-v86-queue:hover { border-color: color-mix(in srgb, var(--cw-clay, #4d6bfe) 42%, transparent); transform: translateY(-1px); }
+      .cwb-v86-queue b { display: flex; align-items: baseline; gap: 6px; font-size: 13.5px; }
+      .cwb-v86-queue b em { font-style: normal; font-size: 24px; line-height: 1; font-weight: 760; color: var(--cw-clay, #4d6bfe); font-variant-numeric: tabular-nums; }
+      .cwb-v86-queue span { display: block; margin-top: 5px; font-size: 11.5px; line-height: 1.5; color: color-mix(in srgb, currentColor 66%, transparent); }
+      .cwb-v86-queue i { font-style: normal; font-size: 12px; font-weight: 650; color: var(--cw-clay, #4d6bfe); white-space: nowrap; }
+      .cwb-v86-quickmodes {
+        display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+        padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, currentColor 4.5%, transparent);
+        border: 1px dashed color-mix(in srgb, currentColor 15%, transparent);
+      }
+      .cwb-v86-quick-label { font-size: 11.5px; font-weight: 700; opacity: .68; margin-right: 2px; }
+      .cwb-v86-quickmodes button {
+        border: 1px solid color-mix(in srgb, currentColor 15%, transparent); background: var(--cw-card, transparent); color: inherit;
+        border-radius: 999px; padding: 5px 11px; font-size: 12px; font-family: inherit; cursor: pointer;
+      }
+      .cwb-v86-quickmodes button:hover { border-color: color-mix(in srgb, var(--cw-clay, #4d6bfe) 50%, transparent); color: var(--cw-clay, #4d6bfe); }
+      .cwb-v86-quickmodes button.is-on { background: color-mix(in srgb, var(--cw-clay, #4d6bfe) 14%, transparent); color: var(--cw-clay, #4d6bfe); border-color: color-mix(in srgb, var(--cw-clay, #4d6bfe) 42%, transparent); font-weight: 650; }
+      .cwb-v86-evidence { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+      .cwb-v86-ev {
+        padding: 13px 14px; border-radius: 14px; background: var(--cw-card, #fff);
+        border: 1px solid color-mix(in srgb, currentColor 11%, transparent); min-width: 0;
+      }
+      .cwb-v86-ev span { display: block; font-size: 11px; font-weight: 650; opacity: .64; letter-spacing: .02em; }
+      .cwb-v86-ev b { display: block; margin: 5px 0 3px; font-size: 21px; line-height: 1.1; font-weight: 760; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+      .cwb-v86-ev em { display: block; font-style: normal; font-size: 11px; line-height: 1.5; opacity: .66; }
+      .cwb-v86-detail { border-radius: 14px; border: 1px solid color-mix(in srgb, currentColor 11%, transparent); background: color-mix(in srgb, currentColor 3%, transparent); }
+      .cwb-v86-detail > summary { cursor: pointer; padding: 11px 14px; font-size: 12.5px; font-weight: 650; }
+      .cwb-v86-detail-body { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 10px; font-size: 12px; line-height: 1.7; }
+      .cwb-v86-detail-body b { font-weight: 700; }
+      .cwb-wb-legacy { margin-top: 14px; border-top: 1px dashed color-mix(in srgb, currentColor 16%, transparent); padding-top: 10px; }
+      .cwb-wb-legacy > summary { cursor: pointer; padding: 8px 10px; border-radius: 10px; font-size: 12.5px; font-weight: 650; opacity: .78; list-style: none; display: flex; align-items: center; gap: 6px; }
+      .cwb-wb-legacy > summary::-webkit-details-marker { display: none; }
+      .cwb-wb-legacy > summary::before { content: "▸"; font-size: 11px; }
+      .cwb-wb-legacy[open] > summary::before { content: "▾"; }
+      .cwb-wb-legacy > summary:hover { background: color-mix(in srgb, currentColor 6%, transparent); }
+      .cwb-wb-legacy-body { padding-top: 8px; }
+
+      /* 知识点中心 */
+      .cwb-v86-hub-pane { padding: 16px 20px 28px; }
+      .cwb-v86-hub { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+      .cwb-v86-hub-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+      .cwb-v86-hub-head h2 { margin: 4px 0 4px; font-size: 22px; font-weight: 760; letter-spacing: -.01em; }
+      .cwb-v86-hub-head p { margin: 0; font-size: 12.5px; line-height: 1.65; opacity: .68; max-width: 640px; }
+      .cwb-v86-hub-search {
+        width: min(100%, 280px); height: 36px; padding: 0 12px; border-radius: 11px;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        background: var(--cw-card, #fff); color: inherit; font-family: inherit; font-size: 12.5px;
+      }
+      .cwb-v86-hub-layout { display: grid; grid-template-columns: minmax(220px, 310px) minmax(0, 1fr); gap: 14px; align-items: start; }
+      .cwb-v86-hub-list { display: flex; flex-direction: column; gap: 6px; max-height: min(64vh, 620px); overflow: auto; padding-right: 2px; }
+      .cwb-v86-hub-card {
+        display: flex; flex-direction: column; gap: 4px; text-align: left; width: 100%;
+        padding: 10px 12px; border-radius: 12px; cursor: pointer; font-family: inherit; color: inherit;
+        background: var(--cw-card, #fff); border: 1px solid color-mix(in srgb, currentColor 11%, transparent);
+      }
+      .cwb-v86-hub-card:hover { border-color: color-mix(in srgb, var(--cw-clay, #4d6bfe) 42%, transparent); }
+      .cwb-v86-hub-card.is-on { border-color: var(--cw-clay, #4d6bfe); background: color-mix(in srgb, var(--cw-clay, #4d6bfe) 8%, var(--cw-card, #fff)); }
+      .cwb-v86-hub-card b { font-size: 13px; font-weight: 680; line-height: 1.4; }
+      .cwb-v86-hub-card span { font-size: 11px; opacity: .62; }
+      .cwb-v86-hub-detail {
+        display: flex; flex-direction: column; gap: 10px; padding: 18px 18px 16px; border-radius: 17px;
+        background: var(--cw-card, #fff); border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+        min-width: 0;
+      }
+      .cwb-v86-hub-detail h3 { margin: 0; font-size: 19px; line-height: 1.35; font-weight: 740; }
+      .cwb-v86-hub-mastery { margin: 0; font-size: 12px; font-weight: 650; color: var(--cw-clay, #4d6bfe); }
+      .cwb-v86-hub-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .cwb-v86-hub-sections > div {
+        padding: 12px; border-radius: 12px; background: color-mix(in srgb, currentColor 3.5%, transparent);
+        border: 1px solid color-mix(in srgb, currentColor 9%, transparent); min-width: 0;
+      }
+      .cwb-v86-hub-sections b { display: block; font-size: 12px; margin-bottom: 5px; }
+      .cwb-v86-hub-sections p { margin: 0 0 6px; font-size: 11.5px; line-height: 1.6; opacity: .7; }
+      .cwb-v86-hub-sections ul { margin: 0 0 7px; padding-left: 16px; font-size: 11.5px; line-height: 1.65; opacity: .84; }
+      .cwb-v86-hub-sections button, .cwb-v86-hub-actions button {
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent); background: transparent; color: inherit;
+        border-radius: 8px; padding: 4px 9px; font-size: 11.5px; font-family: inherit; cursor: pointer; margin: 2px 4px 0 0;
+      }
+      .cwb-v86-hub-sections button:hover { border-color: var(--cw-clay, #4d6bfe); color: var(--cw-clay, #4d6bfe); }
+      .cwb-v86-hub-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+      .cwb-v86-hub-actions .cwb-v86-primary { min-height: 38px; padding: 0 14px; font-size: 12.5px; }
+      .cwb-v86-hub-empty {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 22px;
+        border-radius: 16px; border: 1px dashed color-mix(in srgb, currentColor 20%, transparent);
+        background: color-mix(in srgb, currentColor 3%, transparent);
+      }
+      .cwb-v86-hub-empty b { font-size: 15px; }
+      .cwb-v86-hub-empty p { margin: 0; font-size: 12.5px; line-height: 1.7; opacity: .7; max-width: 620px; }
+
+      /* 设置分层 / 存储 / 备份差异 */
+      .cwb-wb-settings-advanced-toggle {
+        width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        padding: 8px 10px; border-radius: 10px; cursor: pointer;
+        border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+        background: color-mix(in srgb, currentColor 4%, transparent); color: inherit; font-family: inherit; font-size: 12px; font-weight: 650;
+      }
+      .cwb-wb-settings-recommend { border-color: color-mix(in srgb, #10b981 38%, transparent); background: color-mix(in srgb, #10b981 10%, transparent); }
+      .cwb-wb-storage { display: flex; flex-direction: column; gap: 10px; font-size: 12px; }
+      .cwb-wb-storage-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+      .cwb-wb-storage-summary { font-size: 12.5px; line-height: 1.65; }
+      .cwb-wb-storage-warn { padding: 8px 10px; border-radius: 10px; background: #fff4e5; color: #8a5200; border: 1px solid #f0d0a2; font-size: 12px; line-height: 1.6; }
+      .cwb-wb-storage-groups { display: flex; flex-direction: column; gap: 6px; }
+      .cwb-wb-storage-none { opacity: .62; font-size: 12px; }
+      .cwb-wb-backup-diff { display: flex; flex-direction: column; gap: 6px; padding: 9px 10px; border-radius: 10px; background: color-mix(in srgb, currentColor 4%, transparent); font-size: 12px; }
+      .cwb-wb-backup-diff-list { display: flex; flex-wrap: wrap; gap: 5px; }
+      .cwb-wb-backup-diff-list span { padding: 2px 7px; border-radius: 999px; background: color-mix(in srgb, currentColor 8%, transparent); font-size: 11px; }
+
+      /* 学习流程分档 / 跳过 */
+      .cwb-sf-modes {
+        display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; padding: 9px 10px;
+        border-radius: 12px; background: color-mix(in srgb, currentColor 4%, transparent);
+        border: 1px solid color-mix(in srgb, currentColor 10%, transparent); flex: 0 0 auto;
+      }
+      .cwb-sf-modes-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11.5px; opacity: .78; }
+      .cwb-sf-modes-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .cwb-sf-mode {
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent); background: transparent; color: inherit;
+        border-radius: 999px; padding: 4px 11px; font-size: 12px; font-family: inherit; cursor: pointer;
+      }
+      .cwb-sf-mode.is-on { background: var(--cw-clay, #4d6bfe); border-color: var(--cw-clay, #4d6bfe); color: #fff; font-weight: 650; }
+      .cwb-sf-modes-skip { border-color: color-mix(in srgb, #f59e0b 38%, transparent); color: #8a5200; background: color-mix(in srgb, #f59e0b 10%, transparent); }
+
+      .cwb-wb-body:has(.cwb-sf-bar-wrap) .cwb-wb-pane,
+      .cwb-wb-body:has(.cwb-sf-bar-wrap) .cwb-wb-home { padding-bottom: 116px; }
+      @media (max-width: 760px) {
+        .cwb-wb-body:has(.cwb-sf-bar-wrap) .cwb-wb-pane,
+        .cwb-wb-body:has(.cwb-sf-bar-wrap) .cwb-wb-home { padding-bottom: 168px; }
+      }
+      /* 低状态模式下的流程条避让：底部固定条不遮挡正文操作 */
+      .cwb-wb-shell.has-study-bar .cwb-wb-pane,
+      .cwb-wb-shell.has-study-bar .cwb-wb-home { scroll-padding-bottom: 110px; }
+      .cwb-wb-shell.has-study-bar .cwb-vp-root,
+      .cwb-wb-shell.has-study-bar .cwb-video-wb-panel { padding-bottom: 86px; }
+
+      @media (max-width: 1080px) {
+        .cwb-v86-nav { order: 9; flex: 1 0 100%; width: 100%; justify-content: flex-start; overflow-x: auto; padding: 1px 0 2px; scrollbar-width: none; }
+        .cwb-v86-nav::-webkit-scrollbar { display: none; }
+        .cwb-v86-more { order: 8; }
+        .cwb-v86-more > .cwb-wb-tabs { position: fixed; left: 12px; right: 12px; top: 96px; width: auto; }
+      }
+      @media (max-width: 760px) {
+        .cwb-v86-cockpit { padding: 12px 12px 20px; gap: 10px; }
+        .cwb-v86-focus { padding: 15px 14px 15px 17px; border-radius: 16px; }
+        .cwb-v86-focus-main { flex-direction: column; gap: 12px; }
+        .cwb-v86-title { font-size: 20px; margin-top: 6px; }
+        .cwb-v86-reason { font-size: 13px; }
+        .cwb-v86-actions { width: 100%; min-width: 0; flex-direction: row; flex-wrap: wrap; }
+        .cwb-v86-focus .cwb-v86-actions .cwb-v86-primary { flex: 1 1 100%; }
+        .cwb-v86-actions .cwb-v86-secondary { flex: 1 1 auto; }
+        .cwb-v86-queues { gap: 8px; }
+        .cwb-v86-queue { padding: 11px 12px; flex-direction: column; align-items: flex-start; gap: 6px; }
+        .cwb-v86-queue b em { font-size: 21px; }
+        .cwb-v86-evidence { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .cwb-v86-ev { padding: 11px 12px; }
+        .cwb-v86-ev b { font-size: 18px; }
+        .cwb-v86-hub-pane { padding: 12px 12px 22px; }
+        .cwb-v86-hub-layout { grid-template-columns: 1fr; }
+        .cwb-v86-hub-list { flex-direction: row; overflow-x: auto; max-height: none; padding-bottom: 4px; }
+        .cwb-v86-hub-card { flex: 0 0 68%; }
+        .cwb-v86-hub-sections { grid-template-columns: 1fr; }
+        .cwb-v86-hub-search { width: 100%; }
+        .cwb-v86-nav-btn { height: 32px; padding: 0 12px; font-size: 13px; }
+        .cwb-v86-more > summary { height: 32px; padding: 0 9px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cwb-v86-primary, .cwb-v86-queue { transition: none !important; }
+      }
+
     `;
 
     function useSnapshot(form) {
@@ -17356,7 +19280,7 @@ window.__ModuleLoader__.load({
 
       return react.createElement("div", { className: "cwb-settings" },
         react.createElement("div", { className: "cwb-head" },
-          react.createElement("span", { className: "cwb-title" }, "学习工作台 · 功能开关"),
+          react.createElement("span", { className: "cwb-title" }, "控制学习工作台 · 功能开关"),
           react.createElement("span", { className: "cwb-sub" }, "dsh-control-workbench"),
           react.createElement("span", { className: "cwb-count" }, `开启 ${onCount}/${FEATURES.length}`),
           react.createElement("button", {
@@ -17390,7 +19314,7 @@ window.__ModuleLoader__.load({
       );
     }
 
-    /* ── 学习看板：DSH 右侧栏「学习工作台」标签页 ─────────────────────── */
+    /* ── 学习看板：DSH 右侧栏「控制学习」标签页 ─────────────────────── */
 
     const h = react.createElement;
     const DASH_URL = "api/control-workbench/status";
@@ -17398,6 +19322,7 @@ window.__ModuleLoader__.load({
     const SUBJECT_URL = "api/control-workbench/subjects";
     const PLAN_URL = "api/control-workbench/plans";
     const LEDGER_URL = "api/control-workbench/ledger";
+    const WRONG_BOOK_ID = "01-自动控制原理/错题本.md";
     const WRONG_BOOK_SAVE_URL = "api/control-workbench/wrong-book";
     const NOTES_URL = "api/control-workbench/notes";
     const NOTE_CONTENT_URL = "api/control-workbench/note-content";
@@ -17405,10 +19330,15 @@ window.__ModuleLoader__.load({
     const ASSET_URL = "api/control-workbench/asset";
     const RESOURCES_URL = "api/control-workbench/resources";
     const RESOURCE_URL = "api/control-workbench/resource";
+    const PAPERS_URL = "api/control-workbench/papers";
     const EXPLAIN_URL = "api/control-workbench/explain";
     const VIDEOS_URL = "api/control-workbench/videos";
     const VIDEO_IMPORT_URL = "api/control-workbench/video-import";
     const VIDEO_SUBTITLE_URL = "api/control-workbench/video-subtitle";
+    const VIDEO_FIND_URL = "api/control-workbench/video-find";
+    const VIDEO_OUTLINE_URL = "api/control-workbench/video-outline";
+    const VIDEO_EXERCISE_URL = "api/control-workbench/video-exercises";
+    const VIDEO_GOAL_EVENT = "dsh-control-workbench:video-goal-change";
     const VIBE_URL = "api/control-workbench/vibe-lessons";
     const STICKY_URL = "api/control-workbench/sticky-notes";
     const SCHEDULE_URL = "api/control-workbench/schedule-calendar";
@@ -17564,6 +19494,34 @@ window.__ModuleLoader__.load({
       return m > 0 ? `${h} 小时 ${m} 分` : `${h} 小时`;
     }
 
+
+    function videoFindPlayLabel(value) {
+      const n = Math.max(0, Math.round(Number(value) || 0));
+      const short = (v) => String(Number(v.toFixed(1)));
+      if (n >= 100000000) return `${short(n / 100000000)} 亿`;
+      if (n >= 10000) return `${short(n / 10000)} 万`;
+      return String(n);
+    }
+
+    function videoFindDateLabel(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "";
+      const p = (x) => String(x).padStart(2, "0");
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    }
+
+    function videoFindDurationLabel(seconds, fallback) {
+      const total = Math.max(0, Math.round(Number(seconds) || 0));
+      if (!total) return fallback || "";
+      const h = Math.floor(total / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      const sec = total % 60;
+      if (h > 0) return `${h} 小时 ${m} 分`;
+      if (m > 0) return `${m} 分 ${sec} 秒`;
+      return `${sec} 秒`;
+    }
+
     function videoLibraryStats(videos) {
       const list = Array.isArray(videos) ? videos : [];
       let total = 0;
@@ -17600,6 +19558,22 @@ window.__ModuleLoader__.load({
       return Math.max(0, duration - position);
     }
 
+    function videoResumeChoice(videos) {
+      const list = Array.isArray(videos) ? videos.filter(Boolean) : [];
+      const byRecentWatch = (a, b) => {
+        const at = new Date((a.history && a.history.updated_at) || 0).getTime();
+        const bt = new Date((b.history && b.history.updated_at) || 0).getTime();
+        return (Number.isFinite(bt) ? bt : 0) - (Number.isFinite(at) ? at : 0);
+      };
+      const inProgress = list.filter((video) => { const pct = videoPercent(video); return pct > 0 && pct < 95; }).sort(byRecentWatch)[0] || null;
+      if (inProgress) return { video: inProgress, mode: "progress" };
+      const fresh = list.find((video) => videoPercent(video) <= 0) || null;
+      if (fresh) return { video: fresh, mode: "fresh" };
+      const finished = list.filter((video) => videoPercent(video) >= 95).sort(byRecentWatch)[0] || null;
+      if (finished) return { video: finished, mode: "finished" };
+      return { video: list[0] || null, mode: "progress" };
+    }
+
     function videoSortSeconds(video) {
       if (!video) return Number.POSITIVE_INFINITY;
       const history = video.history && typeof video.history === "object" ? video.history : null;
@@ -17631,6 +19605,67 @@ window.__ModuleLoader__.load({
         return false;
       }
     }
+    // 网课工作台：页面视图、学习目标与近 7 日记录（都只存本机 localStorage）
+    const VIDEO_WB_VIEW_KEY = "dsh-control-workbench.video.wbview.v1";
+    const VIDEO_GOAL_KEY = "dsh-control-workbench.video.goal.v1";
+    const VIDEO_WB_TABS = [
+      { id: "overview", label: "学习概览", glyph: "◉", desc: "继续学习、今日目标与分类进度" },
+      { id: "library", label: "课程库", glyph: "▤", desc: "搜索、筛选、要点与播放" },
+      { id: "records", label: "学习记录", glyph: "◷", desc: "近 7 日观看、在看与已看完" },
+      { id: "config", label: "课程配置", glyph: "⚙", desc: "观看目标、播放偏好与分类管理" },
+    ];
+    function readVideoWbView() {
+      try {
+        const saved = window.localStorage.getItem(VIDEO_WB_VIEW_KEY);
+        if (VIDEO_WB_TABS.some((tab) => tab.id === saved)) return saved;
+      } catch { /* 无 localStorage 时用默认页 */ }
+      return "overview";
+    }
+    function writeVideoWbView(view) {
+      try { window.localStorage.setItem(VIDEO_WB_VIEW_KEY, VIDEO_WB_TABS.some((tab) => tab.id === view) ? view : "overview"); } catch { /* 忽略 */ }
+    }
+    function videoClampGoal(value, min, max, fallback) {
+      const n = Math.round(Number(value));
+      if (!Number.isFinite(n) || n <= 0) return fallback;
+      return Math.max(min, Math.min(max, n));
+    }
+    function readVideoGoal() {
+      try {
+        const raw = JSON.parse(window.localStorage.getItem(VIDEO_GOAL_KEY) || "{}");
+        return {
+          dailyMinutes: videoClampGoal(raw && raw.dailyMinutes, 5, 360, 30),
+          weeklyMinutes: videoClampGoal(raw && raw.weeklyMinutes, 20, 2520, 180),
+        };
+      } catch {
+        return { dailyMinutes: 30, weeklyMinutes: 180 };
+      }
+    }
+    function writeVideoGoal(goal) {
+      const next = {
+        dailyMinutes: videoClampGoal(goal && goal.dailyMinutes, 5, 360, 30),
+        weeklyMinutes: videoClampGoal(goal && goal.weeklyMinutes, 20, 2520, 180),
+      };
+      try { window.localStorage.setItem(VIDEO_GOAL_KEY, JSON.stringify(next)); } catch { /* 忽略 */ }
+      try { window.dispatchEvent(new CustomEvent(VIDEO_GOAL_EVENT, { detail: next })); } catch { /* 忽略 */ }
+      return next;
+    }
+    function videoWeekDays(log, at) {
+      const source = log && typeof log === "object" ? log : {};
+      const now = at ? new Date(at) : new Date();
+      const labels = ["日", "一", "二", "三", "四", "五", "六"];
+      const days = [];
+      for (let offset = 6; offset >= 0; offset -= 1) {
+        const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - offset);
+        const key = videoDayKey(date);
+        days.push({
+          day: key,
+          label: offset === 0 ? "今天" : `周${labels[date.getDay()]}`,
+          seconds: Math.max(0, Math.round(Number(source[key]) || 0)),
+        });
+      }
+      return days;
+    }
+
     const VIDEO_SHORTCUTS = [
       ["空格 / K", "播放 / 暂停"],
       ["← / →", "后退 / 前进 5 秒"],
@@ -17669,6 +19704,865 @@ window.__ModuleLoader__.load({
     function videoSourceLabel(video) {
       if (!video || video.source !== "url") return "本地视频";
       return isBilibiliVideoUrl(video.url) ? "B 站课程" : "在线链接";
+    }
+
+
+    function videoOutlineNeedsUpgrade(outline) {
+      if (!outline || typeof outline !== "object") return false;
+      const version = Number(outline.schema_version);
+      return !Number.isFinite(version) || version < 5;
+    }
+
+    function outlineChapterFigures(chapter) {
+      if (!chapter || typeof chapter !== "object") return [];
+      const list = Array.isArray(chapter.figures)
+        ? chapter.figures.filter((item) => item && typeof item === "object").slice(0, 6)
+        : [];
+      if (list.length) return list;
+      if (chapter.figure && typeof chapter.figure === "object") return [chapter.figure];
+      return [];
+    }
+
+    // 旧缓存可能已有完整正文却漏存 points：展示与复制统一从真实正文回填。
+    // 只拆分已有句子，目录章不从标题生成任何课程结论。
+    function outlineChapterKnowledgePoints(chapter) {
+      if (!chapter || typeof chapter !== "object" || chapter.summary_kind === "catalog" || chapter.summary_kind === "none") return [];
+      const existing = (Array.isArray(chapter.points) ? chapter.points : []).map((item) => String(item || "").trim()).filter(Boolean);
+      if (existing.length) return Array.from(new Set(existing)).slice(0, 6);
+      const note = chapter.complete_notes;
+      const paragraphs = note && Array.isArray(note.sections)
+        ? note.sections.flatMap((section) => Array.isArray(section && section.paragraphs) ? section.paragraphs : []).map((item) => String(item || "").trim()).filter(Boolean)
+        : [];
+      const details = (Array.isArray(chapter.details) ? chapter.details : []).map((item) => String(item && item.text || "").trim()).filter(Boolean);
+      const summary = String(chapter.summary || "").replace(/^本讲核心知识点[：:]/, "").trim();
+      const source = paragraphs.length ? paragraphs.join("\n") : (details.length ? details.join("\n") : summary);
+      if (!source) return [];
+      const split = source.split(/[。！？!?；;\n]+/)
+        .map((item) => item.trim().replace(/^本讲核心知识点[：:]/, "").replace(/[，,、：:\s]+$/g, ""))
+        .filter((item) => item.length >= 4 && !/^(?:那么|然后|接下来|谢谢|感谢|同学们)/.test(item));
+      return Array.from(new Set(split)).slice(0, 6);
+    }
+
+    // AI 知识点总结：只展示服务端已落盘的结构化结果；旧缓存或模型不可用时保留本地知识点回退。
+    function outlineChapterAiKnowledge(chapter) {
+      const raw = chapter && chapter.ai_knowledge && typeof chapter.ai_knowledge === "object" ? chapter.ai_knowledge : null;
+      const status = raw && ["ok", "unavailable", "error", "skipped"].includes(raw.status) ? raw.status : "none";
+      const concepts = (raw && Array.isArray(raw.concepts) ? raw.concepts : [])
+        .filter((item) => item && item.name && item.explanation)
+        .map((item) => ({ name: String(item.name), explanation: String(item.explanation) }));
+      const formulas = (raw && Array.isArray(raw.formulas) ? raw.formulas : [])
+        .filter((item) => item && item.latex)
+        .map((item) => ({ latex: String(item.latex), meaning: String(item.meaning || ""), condition: String(item.condition || "") }));
+      const steps = (raw && Array.isArray(raw.steps) ? raw.steps : [])
+        .filter((item) => item && item.detail)
+        .map((item, index) => ({ title: String(item.title || `第 ${index + 1} 步`), detail: String(item.detail) }));
+      const pitfalls = (raw && Array.isArray(raw.pitfalls) ? raw.pitfalls : []).map((item) => String(item || "").trim()).filter(Boolean);
+      const overview = String(raw && raw.overview || "").trim();
+      const ok = status === "ok" && Boolean(overview || concepts.length || formulas.length || steps.length || pitfalls.length);
+      return {
+        status: ok ? "ok" : (status === "ok" ? "none" : status),
+        overview, concepts, formulas, steps, pitfalls,
+        error: String(raw && raw.error || "").trim(),
+        model: String(raw && raw.model || "").trim(),
+      };
+    }
+
+    function outlineKnowledgeEmptyText(chapter) {
+      return chapter && chapter.summary_kind === "catalog"
+        ? "当前只有课程目录，未读取到公开字幕或公开看点，不能据此推断课程知识点。请点上方「⌕ 深度查找公开字幕」，或先在「重点笔记」记下板书结论后重新生成。"
+        : "当前章节还没有可用于提炼知识点的字幕、公开看点或重点笔记；这里不编造内容，请补充资料后重新生成。";
+    }
+
+    function outlineLightboxItems(payload) {
+      if (!payload || typeof payload !== "object") return [];
+      if (Array.isArray(payload.items) && payload.items.length) {
+        return payload.items.filter((item) => item && typeof item === "object");
+      }
+      return [payload];
+    }
+
+    function outlineLightboxStep(payload, delta) {
+      const items = outlineLightboxItems(payload);
+      if (!payload || items.length < 2) return payload;
+      const current = Math.max(0, Math.min(items.length - 1, Number(payload.index) || 0));
+      const next = ((current + delta) % items.length + items.length) % items.length;
+      return { ...payload, index: next };
+    }
+
+    // B 站雪碧图单格通常只有 480×270（老视频更低），灯箱 / 画廊 1:1 放大后必然发糊。
+    // 这里在浏览器内按 2.5× 目标分辨率两级重采样 + 两次可分离 unsharp，并输出无损 PNG；CORS 不可用时静默回退原图。
+    const outlineSpriteHdCache = new Map();
+
+    function enhanceOutlineSpriteCell(item) {
+      if (!item || item.kind !== "sprite" || !item.src || typeof document === "undefined") return Promise.resolve("");
+      const src = String(item.src);
+      if (!/^(https?:|data:image\/)/i.test(src)) return Promise.resolve("");
+      const cols = Math.max(1, Number(item.cols) || 10);
+      const rows = Math.max(1, Number(item.rows) || 10);
+      const col = Math.max(0, Math.min(cols - 1, Number(item.col) || 0));
+      const row = Math.max(0, Math.min(rows - 1, Number(item.row) || 0));
+      return new Promise((resolve) => {
+        const image = new Image();
+        let settled = false;
+        const finish = (value) => {
+          if (settled) return;
+          settled = true;
+          window.clearTimeout(timer);
+          image.onload = null;
+          image.onerror = null;
+          resolve(value);
+        };
+        const timer = window.setTimeout(() => finish(""), 8000);
+        image.crossOrigin = "anonymous";
+        image.referrerPolicy = "no-referrer";
+        image.onload = () => {
+          try {
+            const nw = image.naturalWidth || 0;
+            const nh = image.naturalHeight || 0;
+            if (nw < 2 || nh < 2) { finish(""); return; }
+            const sw = nw / cols;
+            const sh = nh / rows;
+            const sx = col * sw;
+            const sy = row * sh;
+            const targetW = Math.min(1600, Math.max(640, Math.round(sw * 2.5)));
+            const targetH = Math.max(1, Math.round(targetW * (sh / sw)));
+            const canvas = document.createElement("canvas");
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext("2d", { willReadFrequently: true });
+            if (!ctx) { finish(""); return; }
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            // 三级放大（1× → 1.6× → 2.1× → 目标）减少一次大倍率双线性插值的糊边。
+            const mid1W = Math.min(targetW, Math.max(2, Math.round(sw * 1.6)));
+            const mid1H = Math.max(1, Math.round(mid1W * (sh / sw)));
+            const mid1 = document.createElement("canvas");
+            mid1.width = mid1W;
+            mid1.height = mid1H;
+            const m1ctx = mid1.getContext("2d");
+            if (!m1ctx) { finish(""); return; }
+            m1ctx.imageSmoothingEnabled = true;
+            m1ctx.imageSmoothingQuality = "high";
+            m1ctx.drawImage(image, sx, sy, sw, sh, 0, 0, mid1W, mid1H);
+            if (targetW > mid1W) {
+              const mid2W = Math.min(targetW, Math.max(mid1W, Math.round(targetW * 0.84)));
+              const mid2H = Math.max(1, Math.round(mid2W * (sh / sw)));
+              if (mid2W > mid1W && mid2W < targetW) {
+                const mid2 = document.createElement("canvas");
+                mid2.width = mid2W;
+                mid2.height = mid2H;
+                const m2ctx = mid2.getContext("2d");
+                if (m2ctx) {
+                  m2ctx.imageSmoothingEnabled = true;
+                  m2ctx.imageSmoothingQuality = "high";
+                  m2ctx.drawImage(mid1, 0, 0, mid1W, mid1H, 0, 0, mid2W, mid2H);
+                  ctx.drawImage(mid2, 0, 0, mid2W, mid2H, 0, 0, targetW, targetH);
+                } else {
+                  ctx.drawImage(mid1, 0, 0, mid1W, mid1H, 0, 0, targetW, targetH);
+                }
+              } else {
+                ctx.drawImage(mid1, 0, 0, mid1W, mid1H, 0, 0, targetW, targetH);
+              }
+            } else {
+              ctx.drawImage(mid1, 0, 0, mid1W, mid1H, 0, 0, targetW, targetH);
+            }
+            try {
+              const frame = ctx.getImageData(0, 0, targetW, targetH);
+              const srcData = frame.data;
+              const stride = targetW * 4;
+              const sharpen = (input, amount) => {
+                const out = new Uint8ClampedArray(input);
+                const center = 1 + 4 * amount;
+                for (let y = 1; y < targetH - 1; y += 1) {
+                  for (let x = 1; x < targetW - 1; x += 1) {
+                    const i = y * stride + x * 4;
+                    for (let c = 0; c < 3; c += 1) {
+                      const v = input[i + c] * center
+                        - amount * (input[i - stride + c] + input[i + stride + c] + input[i - 4 + c] + input[i + 4 + c]);
+                      out[i + c] = v < 0 ? 0 : (v > 255 ? 255 : v);
+                    }
+                  }
+                }
+                return out;
+              };
+              // 两次轻量锐化（0.52 + 0.26）比单次重锐化更少光晕，同时让白板文字边缘更清晰。
+              const sharpened = sharpen(sharpen(srcData, 0.52), 0.26);
+              ctx.putImageData(new ImageData(sharpened, targetW, targetH), 0, 0);
+            } catch { /* 锐化失败时保留多级放大结果 */ }
+            // 无损 PNG：不再二次有损压缩，避免文字 / 公式边缘发糊。
+            finish(canvas.toDataURL("image/png"));
+          } catch {
+            finish("");
+          }
+        };
+        image.onerror = () => finish("");
+        image.src = src;
+      });
+    }
+
+    // 画廊里的雪碧图缩略图同样叠加无损增强层：原雪碧图立即显示，高清层在接近视口时按需生成，不阻塞首屏。
+    function OutlineSpriteThumb(props) {
+      const item = props.item || {};
+      const alt = props.alt || "";
+      const onError = typeof props.onError === "function" ? props.onError : () => {};
+      const [hdSrc, setHdSrc] = react.useState("");
+      const holderRef = react.useRef(null);
+      const cacheKey = `${item.src}|${item.cols}|${item.rows}|${item.col}|${item.row}`;
+      react.useEffect(() => {
+        setHdSrc("");
+        const cached = outlineSpriteHdCache.get(cacheKey);
+        if (cached) { setHdSrc(cached); return undefined; }
+        const target = holderRef.current;
+        if (!target) return undefined;
+        let alive = true;
+        let started = false;
+        const run = () => {
+          if (started) return;
+          started = true;
+          const hit = outlineSpriteHdCache.get(cacheKey);
+          if (hit) { setHdSrc(hit); return; }
+          enhanceOutlineSpriteCell(item).then((url) => {
+            if (!alive || !url) return;
+            if (outlineSpriteHdCache.size >= 48) outlineSpriteHdCache.clear();
+            outlineSpriteHdCache.set(cacheKey, url);
+            setHdSrc(url);
+          }).catch(() => {});
+        };
+        if (typeof IntersectionObserver === "undefined") { run(); return () => { alive = false; }; }
+        const observer = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            run();
+          }
+        }, { rootMargin: "260px 0px" });
+        observer.observe(target);
+        return () => {
+          alive = false;
+          observer.disconnect();
+        };
+      }, [cacheKey]);
+      return h("div", {
+        ref: holderRef,
+        className: "cwb-video-outline-sprite",
+        "data-sprite-hd": hdSrc ? "true" : "false",
+        style: { aspectRatio: `${item.cellW} / ${item.cellH}` },
+      },
+        h("img", {
+          className: "cwb-video-outline-sprite-raw",
+          src: item.src,
+          alt,
+          loading: "lazy",
+          draggable: false,
+          referrerPolicy: "no-referrer",
+          style: {
+            width: `${item.cols * 100}%`,
+            height: "auto",
+            left: `${-item.col * 100}%`,
+            top: `${-item.row * 100}%`,
+          },
+          onError,
+        }),
+        hdSrc ? h("img", {
+          className: "cwb-video-outline-sprite-hd",
+          src: hdSrc,
+          alt: "",
+          "aria-hidden": "true",
+          draggable: false,
+        }) : null,
+      );
+    }
+
+    function OutlineLightbox(props) {
+      const payload = props && props.payload ? props.payload : {};
+      const items = outlineLightboxItems(payload);
+      const count = items.length;
+      const rawIndex = Math.max(0, Math.min(count - 1, Number(payload.index) || 0));
+      const item = items[rawIndex] || payload;
+      const title = payload.title || item.title || "配图";
+      const captionText = item.caption || payload.caption || "";
+      const onClose = props && typeof props.onClose === "function" ? props.onClose : () => {};
+      const onStep = props && typeof props.onStep === "function" ? props.onStep : null;
+      const [hdSrc, setHdSrc] = react.useState("");
+      const [showOriginal, setShowOriginal] = react.useState(false);
+      const spriteKey = item && item.kind === "sprite"
+        ? `${item.src}|${item.cols}|${item.rows}|${item.col}|${item.row}`
+        : "";
+      react.useEffect(() => {
+        setHdSrc("");
+        setShowOriginal(false);
+        if (!item || item.kind !== "sprite" || !item.src) return undefined;
+        const cacheKey = `${item.src}|${item.cols}|${item.rows}|${item.col}|${item.row}`;
+        const cached = outlineSpriteHdCache.get(cacheKey);
+        if (cached) { setHdSrc(cached); return undefined; }
+        let alive = true;
+        enhanceOutlineSpriteCell(item).then((url) => {
+          if (!alive || !url) return;
+          if (outlineSpriteHdCache.size >= 48) outlineSpriteHdCache.clear();
+          outlineSpriteHdCache.set(cacheKey, url);
+          setHdSrc(url);
+        }).catch(() => {});
+        return () => { alive = false; };
+      }, [spriteKey]);
+      react.useEffect(() => {
+        if (count < 2 || !onStep) return undefined;
+        const onNav = (event) => {
+          if (!event || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+          if (typeof event.preventDefault === "function") event.preventDefault();
+          if (typeof event.stopPropagation === "function") event.stopPropagation();
+          onStep(event.key === "ArrowLeft" ? -1 : 1);
+        };
+        window.addEventListener("keydown", onNav, true);
+        return () => window.removeEventListener("keydown", onNav, true);
+      }, [count, onStep]);
+      const external = item.kind !== "concept" && item.src && /^https?:\/\//i.test(String(item.src)) ? String(item.src) : "";
+      let stageNode = null;
+      if (item.kind === "sprite" && item.src) {
+        const cols = Math.max(1, Number(item.cols) || 10);
+        const rows = Math.max(1, Number(item.rows) || 10);
+        const col = Math.max(0, Number(item.col) || 0);
+        const row = Math.max(0, Number(item.row) || 0);
+        const cellW = Math.max(1, Number(item.cellW) || 160);
+        const cellH = Math.max(1, Number(item.cellH) || 90);
+        const ratio = cellW / cellH;
+        const enhancedVisible = Boolean(hdSrc) && !showOriginal;
+        stageNode = h("div", {
+          className: "cwb-video-lightbox-sprite",
+          style: {
+            aspectRatio: `${cellW} / ${cellH}`,
+            "--lb-ratio": String(ratio),
+            // 按单格实际像素限制最大展示宽度（小格不强行铺满 1060px），避免把低清雪碧格放大成糊图。
+            "--lb-max": `${Math.round(Math.min(1100, Math.max(360, cellW * 2.4)))}px`,
+          },
+          "data-sprite-col": String(col),
+          "data-sprite-row": String(row),
+          "data-quality": enhancedVisible ? "enhanced" : "original",
+        },
+          h("img", {
+            className: "cwb-video-lightbox-sprite-raw",
+            src: item.src,
+            alt: captionText || title,
+            draggable: false,
+            referrerPolicy: "no-referrer",
+            style: { width: `${cols * 100}%`, height: "auto", left: `${-col * 100}%`, top: `${-row * 100}%` },
+          }),
+          enhancedVisible ? h("img", {
+            className: "cwb-video-lightbox-sprite-hd",
+            src: hdSrc,
+            alt: captionText || title,
+            draggable: false,
+          }) : null,
+        );
+      } else if (item.kind === "concept" && item.chapter) {
+        stageNode = h("div", { className: "cwb-video-lightbox-concept" },
+          h(OutlineConceptFigure, { chapter: item.chapter, index: item.index }));
+      } else if (item.src) {
+        stageNode = h("img", { src: item.src, alt: captionText || title, draggable: false, referrerPolicy: "no-referrer" });
+      }
+      return h("div", {
+        className: "cwb-video-lightbox",
+        role: "dialog",
+        "aria-modal": "true",
+        "aria-label": "查看大图",
+        onClick: onClose,
+      },
+        h("div", { className: "cwb-video-lightbox-card", onClick: (event) => event.stopPropagation() },
+          h("div", { className: "cwb-video-lightbox-head" },
+            h("div", { className: "cwb-video-lightbox-title" }, title, captionText ? h("em", null, captionText) : null),
+            h("div", { className: "cwb-video-lightbox-tools" },
+              count > 1 ? h("span", { className: "cwb-video-lightbox-count" }, `${rawIndex + 1} / ${count}`) : null,
+              item.kind === "sprite" && item.src ? h("button", {
+                type: "button",
+                className: "cwb-video-lightbox-quality",
+                "data-quality-mode": hdSrc && !showOriginal ? "enhanced" : "original",
+                disabled: !hdSrc,
+                title: hdSrc
+                  ? (showOriginal ? "切回无损增强画面（更清晰）" : "查看未经放大的原始雪碧格画面")
+                  : "正在生成无损清晰增强画面…",
+                onClick: (event) => { event.stopPropagation(); setShowOriginal((value) => !value); },
+              }, !hdSrc ? "增强中…" : (showOriginal ? "查看清晰增强" : "查看原始画面")) : null,
+              external ? h("a", {
+                className: "cwb-video-lightbox-link",
+                href: external,
+                target: "_blank",
+                rel: "noopener noreferrer",
+                onClick: (event) => event.stopPropagation(),
+              }, "在新标签打开原图 ↗") : null,
+              h("button", {
+                type: "button",
+                className: "cwb-video-lightbox-close",
+                autoFocus: true,
+                "aria-label": "关闭大图",
+                title: "关闭（Esc）",
+                onClick: onClose,
+              }, "×"),
+            ),
+          ),
+          h("div", { className: "cwb-video-lightbox-stage" },
+            count > 1 && onStep ? h("button", {
+              type: "button",
+              className: "cwb-video-lightbox-nav is-prev",
+              "aria-label": "上一张配图",
+              title: "上一张（←）",
+              onClick: (event) => { event.stopPropagation(); onStep(-1); },
+            }, "‹") : null,
+            stageNode,
+            count > 1 && onStep ? h("button", {
+              type: "button",
+              className: "cwb-video-lightbox-nav is-next",
+              "aria-label": "下一张配图",
+              title: "下一张（→）",
+              onClick: (event) => { event.stopPropagation(); onStep(1); },
+            }, "›") : null,
+          ),
+          h("div", { className: "cwb-video-lightbox-tip" }, (count > 1
+            ? `点击空白处或按 Esc 关闭，← → 切换配图（第 ${rawIndex + 1} / ${count} 张）`
+            : "点击空白处或按 Esc 关闭，回到章节要点继续阅读")
+            + (item.kind === "sprite" && item.src ? "；可点「查看原始画面 / 查看清晰增强」切换对比" : "")),
+        ),
+      );
+    }
+
+    function videoOutlineSvgText(text, maxLength) {
+      const clean = String(text || "").replace(/\s+/g, " ").trim();
+      const limit = Math.max(2, Number(maxLength) || 12);
+      return clean.length > limit ? `${clean.slice(0, limit - 1)}…` : clean;
+    }
+
+    function OutlineConceptFigure(props) {
+      const chapter = (props && props.chapter) || {};
+      const index = Number(props && props.index) || Number(chapter.index) || 1;
+      const onZoom = props && typeof props.onZoom === "function" ? props.onZoom : null;
+      const zoomProps = onZoom ? {
+        role: "button",
+        tabIndex: 0,
+        title: "点击放大查看",
+        "aria-label": `放大查看：${chapter.topic || chapter.title || "知识结构示意图"}`,
+        onClick: (event) => { if (event && typeof event.stopPropagation === "function") event.stopPropagation(); onZoom(); },
+        onKeyDown: (event) => {
+          if (!event) return;
+          if (event.key === "Enter" || event.key === " ") {
+            if (typeof event.preventDefault === "function") event.preventDefault();
+            if (typeof event.stopPropagation === "function") event.stopPropagation();
+            onZoom();
+          }
+        },
+      } : {};
+      const topic = videoOutlineSvgText(chapter.topic || chapter.title || `第 ${index} 讲`, 11);
+      const detailList = (Array.isArray(chapter.details) ? chapter.details : []).filter((item) => item && item.text).slice(0, 3);
+      let branchLabels = detailList.map((item) => videoOutlineSvgText(item.label || "要点", 10));
+      if (!branchLabels.length) {
+        branchLabels = (Array.isArray(chapter.points) ? chapter.points : []).slice(0, 3)
+          .map((point) => videoOutlineSvgText(point, 14));
+      }
+      if (!branchLabels.length) branchLabels = ["核心概念", "方法步骤", "易错提醒"];
+      while (branchLabels.length < 3) branchLabels.push(["核心概念", "方法步骤", "易错提醒"][branchLabels.length]);
+      const terms = (Array.isArray(chapter.terms) ? chapter.terms : [])
+        .filter(Boolean)
+        .map((term) => videoOutlineSvgText(term, 9))
+        .slice(0, 4);
+      const branchY = [104, 158, 212];
+      const nodeX = 334;
+      const nodeW = 278;
+      const nodeH = 38;
+      const centerX = 26;
+      const centerY = 132;
+      const centerW = 214;
+      const centerH = 68;
+      const centerMidY = centerY + centerH / 2;
+      const children = [
+        h("rect", { key: "bg", className: "cwb-outline-svg-bg", x: 0, y: 0, width: 640, height: 310, rx: 18 }),
+        h("circle", { key: "halo", className: "cwb-outline-svg-halo", cx: 562, cy: 44, r: 94 }),
+        h("text", { key: "kicker", className: "cwb-outline-svg-kicker", x: 26, y: 34 }, `KNOWLEDGE MAP · ${String(index).padStart(2, "0")}`),
+        h("text", { key: "title", className: "cwb-outline-svg-title", x: 26, y: 66 }, videoOutlineSvgText(chapter.title || topic, 26)),
+        h("rect", { key: "center", className: "cwb-outline-svg-node is-main", x: centerX, y: centerY, width: centerW, height: centerH, rx: 16 }),
+        h("text", { key: "center-t", className: "cwb-outline-svg-nodetext is-main", x: centerX + centerW / 2, y: centerMidY + 6, textAnchor: "middle" }, topic),
+      ];
+      branchLabels.slice(0, 3).forEach((label, branchIndex) => {
+        const y = branchY[branchIndex];
+        const midY = y + nodeH / 2;
+        children.push(
+          h("path", {
+            key: `link-${branchIndex}`,
+            className: "cwb-outline-svg-link",
+            d: `M ${centerX + centerW} ${centerMidY} C 284 ${centerMidY}, 284 ${midY}, ${nodeX} ${midY}`,
+          }),
+          h("circle", { key: `dot-${branchIndex}`, className: "cwb-outline-svg-dot", cx: nodeX, cy: midY, r: 4 }),
+          h("rect", { key: `node-${branchIndex}`, className: "cwb-outline-svg-node", x: nodeX, y, width: nodeW, height: nodeH, rx: 12 }),
+          h("text", { key: `node-t-${branchIndex}`, className: "cwb-outline-svg-nodetext", x: nodeX + 18, y: y + 24 }, label),
+          h("text", { key: `node-no-${branchIndex}`, className: "cwb-outline-svg-nodeindex", x: nodeX + nodeW - 14, y: y + 24, textAnchor: "end" }, `0${branchIndex + 1}`),
+        );
+      });
+      if (terms.length) {
+        const gap = 8;
+        const chipW = Math.min(136, Math.floor((588 - gap * (terms.length - 1)) / terms.length));
+        terms.forEach((term, termIndex) => {
+          const x = 26 + termIndex * (chipW + gap);
+          children.push(
+            h("rect", { key: `chip-${termIndex}`, className: "cwb-outline-svg-chip", x, y: 266, width: chipW, height: 28, rx: 14 }),
+            h("text", { key: `chip-t-${termIndex}`, className: "cwb-outline-svg-chiptext", x: x + chipW / 2, y: 285, textAnchor: "middle" }, term),
+          );
+        });
+      }
+      const caption = chapter.figure && chapter.figure.caption ? chapter.figure.caption : "知识结构示意图";
+      return h("figure", { className: `cwb-video-outline-figure is-concept${onZoom ? " is-zoomable" : ""}`, "data-figure-kind": "concept", ...zoomProps },
+        onZoom ? h("span", { className: "cwb-video-outline-zoom", "aria-hidden": "true" }, "⤢ 放大") : null,
+        h("svg", {
+          className: "cwb-video-outline-svg",
+          viewBox: "0 0 640 310",
+          role: "img",
+          "aria-label": `${chapter.topic || chapter.title || "本讲"} 知识结构示意图`,
+        }, ...children),
+        h("figcaption", null, caption),
+      );
+    }
+
+    function VideoOutlineCompleteNote(props) {
+      const note = props && props.note;
+      const sections = note && Array.isArray(note.sections)
+        ? note.sections.filter((section) => section && Array.isArray(section.paragraphs) && section.paragraphs.some(Boolean))
+        : [];
+      if (!sections.length) return null;
+      const basisLabel = note.basis === "notes" ? "重点笔记" : note.basis === "view-points" ? "公开看点" : "课程字幕";
+      const included = Math.max(0, Number(note.included_sentence_count) || 0);
+      const total = Math.max(0, Number(note.sentence_count) || 0);
+      const paragraphs = Math.max(0, Number(note.paragraph_count) || sections.reduce((sum, section) => sum + section.paragraphs.length, 0));
+      return h("details", {
+        className: "cwb-video-outline-complete",
+        open: Boolean(props && props.defaultOpen),
+        "data-note-complete": note.complete ? "true" : "false",
+      },
+        h("summary", null,
+          h("span", null, "▰ 完整笔记"),
+          h("em", null, `${basisLabel} · ${included}/${total} 句 · ${paragraphs} 段`),
+          h("i", null, "展开 / 收起"),
+        ),
+        h("div", { className: "cwb-video-outline-complete-body" },
+          !note.complete ? h("div", { className: "cwb-video-outline-complete-warning" }, `当前只整理到 ${included}/${total} 个有效内容句；补充资料或重新生成后再导入更完整。`) : null,
+          sections.map((section, sectionIndex) => h("section", { key: `note-s-${sectionIndex}`, className: "cwb-video-outline-complete-section" },
+            h("b", null, section.label || "内容梳理"),
+            section.paragraphs.filter(Boolean).map((paragraph, paragraphIndex) => h("p", { key: `note-p-${paragraphIndex}` }, paragraph)),
+          )),
+        ),
+      );
+    }
+
+    function VideoOutlineAiKnowledge(props) {
+      const chapter = props && props.chapter;
+      if (!chapter || chapter.summary_kind === "catalog" || chapter.summary_kind === "none") return null;
+      const ai = outlineChapterAiKnowledge(chapter);
+      const busy = Boolean(props && props.busy);
+      const disabled = Boolean(props && props.disabled);
+      const statusText = ai.status === "ok"
+        ? `AI 智能提炼 · ${ai.concepts.length} 个概念 · ${ai.formulas.length} 个公式 · ${ai.steps.length} 步`
+        : ai.status === "error" ? "上次 AI 总结未成功，本地提炼内容仍保留"
+          : ai.status === "unavailable" ? "当前未检测到可用 AI 模型，本地提炼内容仍保留"
+            : "还没有 AI 总结，点击生成概念、公式与解题步骤";
+      return h("div", { className: "cwb-video-outline-ai", "data-ai-state": busy ? "busy" : ai.status },
+        h("div", { className: "cwb-video-outline-ai-head" },
+          h("div", { className: "cwb-video-outline-ai-title" },
+            h("b", null, "✦ AI 知识点总结"),
+            h("em", null, busy ? "正在逐章提炼重要概念、公式与解题步骤…" : statusText),
+          ),
+          h("button", {
+            type: "button",
+            className: "cwb-video-outline-btn is-ai",
+            disabled: busy || disabled,
+            title: "调用 DSH 已配置的 AI 模型，根据本课字幕 / 笔记资料重新提炼概念、公式与解题步骤；失败不会覆盖本地内容",
+            onClick: props && props.onSummarize,
+          }, busy ? "AI 总结中…" : ai.status === "ok" ? "↻ AI 重新总结" : "✦ AI 智能总结"),
+        ),
+        busy ? h("div", { className: "cwb-video-outline-ai-loading", role: "status" },
+          h("span", { className: "cwb-video-outline-spinner", "aria-hidden": "true" }),
+          h("span", null, "正在阅读本课字幕与笔记，提炼重要概念、公式条件和解题步骤…"),
+        ) : null,
+        !busy && ai.status === "ok" ? h("div", { className: "cwb-video-outline-ai-body" },
+          ai.overview ? h("div", { className: "cwb-video-outline-ai-overview" },
+            h("span", { className: "cwb-video-outline-ai-kicker" }, "AI 详细讲解"),
+            h("p", null, ai.overview),
+          ) : null,
+          ai.concepts.length ? h("div", { className: "cwb-video-outline-ai-block" },
+            h("span", { className: "cwb-video-outline-ai-kicker" }, `重要概念 · ${ai.concepts.length}`),
+            h("ul", { className: "cwb-video-outline-ai-concepts" },
+              ai.concepts.map((item, index) => h("li", { key: `ai-c-${index}` },
+                h("b", null, item.name),
+                h("p", null, item.explanation),
+              )),
+            ),
+          ) : null,
+          ai.formulas.length ? h("div", { className: "cwb-video-outline-ai-block" },
+            h("span", { className: "cwb-video-outline-ai-kicker" }, `重要公式 · ${ai.formulas.length}`),
+            h("div", { className: "cwb-video-outline-ai-formulas" },
+              ai.formulas.map((item, index) => h("div", { key: `ai-f-${index}`, className: "cwb-video-outline-ai-formula" },
+                h("div", { className: "cwb-video-outline-ai-latex" }, `\\(${item.latex}\\)`),
+                item.meaning ? h("p", null, item.meaning) : null,
+                item.condition ? h("em", null, `适用条件：${item.condition}`) : null,
+              )),
+            ),
+          ) : null,
+          ai.steps.length ? h("div", { className: "cwb-video-outline-ai-block" },
+            h("span", { className: "cwb-video-outline-ai-kicker" }, `解题步骤 · ${ai.steps.length}`),
+            h("ol", { className: "cwb-video-outline-ai-steps" },
+              ai.steps.map((item, index) => h("li", { key: `ai-s-${index}` },
+                h("b", null, item.title),
+                h("p", null, item.detail),
+              )),
+            ),
+          ) : null,
+          ai.pitfalls.length ? h("div", { className: "cwb-video-outline-ai-block" },
+            h("span", { className: "cwb-video-outline-ai-kicker" }, "易错提醒"),
+            h("ul", { className: "cwb-video-outline-ai-pitfalls" },
+              ai.pitfalls.map((item, index) => h("li", { key: `ai-p-${index}` }, item)),
+            ),
+          ) : null,
+          ai.model ? h("div", { className: "cwb-video-outline-ai-foot" }, `由 ${ai.model} 依据本课真实资料总结；公式与步骤如与老师板书不一致，以课程原文为准。`) : null,
+        ) : null,
+        !busy && ai.status !== "ok" ? h("div", { className: "cwb-video-outline-ai-empty" },
+          h("span", null, ai.error ? `${ai.error}。` : "AI 会只根据本课已读取的字幕与笔记资料总结，不编造资料里没有的公式或步骤。"),
+          h("span", null, "下方仍显示本地提炼的原文知识点；点击右上角「✦ AI 智能总结」可重试。"),
+        ) : null,
+      );
+    }
+
+    async function captureVideoOutlineLocalFrames(video, outline, isActive, onFrame) {
+      if (!video || !outline || !Array.isArray(outline.chapters) || typeof document === "undefined") return;
+      if (video.source === "url") return;
+      const streamUrl = video.play_url ? new URL(String(video.play_url), document.baseURI).href : "";
+      if (!streamUrl) return;
+      const targets = [];
+      outline.chapters.forEach((chapter, index) => {
+        if (!chapter) return;
+        const key = String(chapter.id || `ch-${index + 1}`);
+        const figures = outlineChapterFigures(chapter);
+        const specs = [];
+        if (!figures.length) {
+          specs.push({ figureIndex: 0, figure: { kind: "local-frame", time: Number(chapter.start) || 0, caption: "", alt: "" } });
+        } else {
+          figures.forEach((figure, figureIndex) => {
+            if (figure && figure.kind === "local-frame") specs.push({ figureIndex, figure });
+          });
+        }
+        if (specs.length) targets.push({ chapter, key, specs });
+      });
+      if (!targets.length) return;
+      const el = document.createElement("video");
+      el.preload = "auto";
+      el.muted = true;
+      el.playsInline = true;
+      el.setAttribute("playsinline", "");
+      const cleanup = () => {
+        try {
+          el.pause();
+          el.removeAttribute("src");
+          el.load();
+        } catch { /* 忽略清理失败 */ }
+      };
+      const waitReady = () => new Promise((resolve) => {
+        let settled = false;
+        const finish = (ok) => {
+          if (settled) return;
+          settled = true;
+          window.clearTimeout(timer);
+          el.removeEventListener("loadeddata", onLoaded);
+          el.removeEventListener("error", onError);
+          resolve(ok);
+        };
+        const onLoaded = () => finish(true);
+        const onError = () => finish(false);
+        const timer = window.setTimeout(() => finish(false), 5000);
+        el.addEventListener("loadeddata", onLoaded, { once: true });
+        el.addEventListener("error", onError, { once: true });
+      });
+      try {
+        const ready = waitReady();
+        el.src = streamUrl;
+        el.load();
+        if (!(await ready) || !isActive()) return;
+        const duration = Number.isFinite(el.duration) && el.duration > 0 ? el.duration : 0;
+        let failures = 0;
+        let stopped = false;
+        for (const item of targets) {
+          if (stopped) break;
+          const seenTargetKeys = new Set();
+          for (const spec of item.specs) {
+            if (!isActive()) return;
+            const figure = spec.figure || {};
+            const specTime = Number(figure.time);
+            const wanted = Math.max(0, Number.isFinite(specTime) ? specTime : Number(item.chapter.start) || 0);
+            const maxTime = duration > 0 ? Math.max(0, duration - 0.12) : wanted;
+            const target = duration > 0 ? Math.min(wanted, maxTime) : wanted;
+            const clampedTarget = Math.max(0, duration > 0 ? Math.min(target, maxTime) : target);
+            const clampedKey = clampedTarget.toFixed(2);
+            // 多个目标时间落在同一实际可截位置（例如章节时长大于视频元数据）时只截一张，避免重复画面。
+            if (seenTargetKeys.has(clampedKey)) continue;
+            seenTargetKeys.add(clampedKey);
+            const dataUrl = await new Promise((resolve) => {
+              let settled = false;
+              const finish = (value) => {
+                if (settled) return;
+                settled = true;
+                window.clearTimeout(timer);
+                el.removeEventListener("seeked", onSeeked);
+                resolve(value);
+              };
+              const draw = () => {
+                try {
+                  const vw = el.videoWidth || 0;
+                  const vh = el.videoHeight || 0;
+                  // 按视频原生分辨率截帧（不放大低清源、最多 1920 宽），避免把 480p/720p 源强行拉大反而发糊。
+                  const nativeW = vw > 0 ? vw : 1280;
+                  const nativeH = vh > 0 ? vh : Math.round(nativeW * 9 / 16);
+                  const outW = Math.min(1920, Math.max(1, Math.round(nativeW)));
+                  const outH = Math.max(1, Math.round(outW * (nativeH / nativeW)));
+                  const canvas = document.createElement("canvas");
+                  canvas.width = outW;
+                  canvas.height = outH;
+                  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+                  if (!ctx) { finish(""); return; }
+                  ctx.imageSmoothingEnabled = true;
+                  ctx.imageSmoothingQuality = "high";
+                  ctx.drawImage(el, 0, 0, outW, outH);
+                  try {
+                    // 原生分辨率上做一次轻度 unsharp，提升板书 / 字幕边缘清晰度（不放大、不过锐）。
+                    const frame = ctx.getImageData(0, 0, outW, outH);
+                    const srcData = frame.data;
+                    const out = new Uint8ClampedArray(srcData);
+                    const amount = 0.34;
+                    const center = 1 + 4 * amount;
+                    const stride = outW * 4;
+                    for (let y = 1; y < outH - 1; y += 1) {
+                      for (let x = 1; x < outW - 1; x += 1) {
+                        const i = y * stride + x * 4;
+                        for (let c = 0; c < 3; c += 1) {
+                          const v = srcData[i + c] * center
+                            - amount * (srcData[i - stride + c] + srcData[i + stride + c] + srcData[i - 4 + c] + srcData[i + 4 + c]);
+                          out[i + c] = v < 0 ? 0 : (v > 255 ? 255 : v);
+                        }
+                      }
+                    }
+                    ctx.putImageData(new ImageData(out, outW, outH), 0, 0);
+                  } catch { /* 锐化失败时保留原生截帧 */ }
+                  // 优先 WebP 0.94（同样清晰度体积更小、色度不糊），浏览器不支持时回退高质量 JPEG 0.92。
+                  let shotUrl = canvas.toDataURL("image/webp", 0.94);
+                  if (!/^data:image\/webp/i.test(shotUrl)) shotUrl = canvas.toDataURL("image/jpeg", 0.92);
+                  finish(shotUrl);
+                } catch {
+                  finish("");
+                }
+              };
+              const onSeeked = () => draw();
+              const timer = window.setTimeout(() => finish(""), 3500);
+              el.addEventListener("seeked", onSeeked, { once: true });
+              try {
+                const current = Number(el.currentTime) || 0;
+                if (Math.abs(current - clampedTarget) < 0.03) {
+                  window.setTimeout(draw, 20);
+                  return;
+                }
+                el.currentTime = clampedTarget;
+              } catch {
+                finish("");
+              }
+            });
+            if (!isActive()) return;
+            if (!dataUrl) {
+              failures += 1;
+              if (failures >= 2) { stopped = true; break; }
+              continue;
+            }
+            failures = 0;
+            onFrame(item.key, spec.figureIndex, dataUrl);
+          }
+        }
+      } catch { /* 抓帧失败时前端回退知识结构图 */ } finally {
+        cleanup();
+      }
+    }
+
+    function videoOutlineMarkdown(outline, record) {
+      if (!outline || typeof outline !== "object") return "";
+      const courseTitle = String(record && record.title || outline.title || "未命名网课");
+      const lines = [`# 网课完整笔记 · ${courseTitle}`];
+      const meta = [`来源：网课《${courseTitle}》`];
+      if (record && record.category) meta.push(`分类：${record.category}`);
+      if (outline.source_label) meta.push(`资料来源：${outline.source_label}`);
+      if (Number(outline.page_count) > 0) meta.push(`章节数：${Number(outline.page_count)}`);
+      if (Number(outline.total_duration) > 0) meta.push(`总时长：${videoClock(outline.total_duration)}`);
+      lines.push("", meta.map((item) => `- ${item}`).join("\n"));
+      if (outline.note_stats && Number(outline.note_stats.included_sentence_count) > 0) {
+        lines.push("", `> 完整笔记：${outline.note_stats.chapters_with_notes} 章 · ${outline.note_stats.included_sentence_count}/${outline.note_stats.sentence_count} 个有效内容句 · ${outline.note_stats.paragraph_count} 段`);
+      }
+      if (outline.warning) lines.push("", `> 资料限制：${outline.warning}`);
+      if (outline.summary) lines.push("", "## 全课总结", "", outline.summary);
+      const terms = Array.isArray(outline.terms) ? outline.terms.filter(Boolean) : [];
+      if (terms.length) lines.push("", "## 全课核心关键词", "", ...terms.map((term) => `- ${term}`));
+      const chapters = Array.isArray(outline.chapters) ? outline.chapters : [];
+      chapters.forEach((chapter, index) => {
+        const no = Number(chapter.index) || index + 1;
+        lines.push("", `## ${String(no).padStart(2, "0")} · ${chapter.title || `第 ${no} 讲`}`);
+        const chapterMeta = [];
+        if (chapter.source_label) chapterMeta.push(chapter.source_label);
+        const start = Math.max(0, Number(chapter.start) || 0);
+        const dur = Math.max(0, Number(chapter.duration) || 0);
+        if (dur > 0) chapterMeta.push(`${videoClock(start)} – ${videoClock(start + dur)}`);
+        if (Number(chapter.page) > 0) chapterMeta.push(`P${Number(chapter.page)}`);
+        if (chapterMeta.length) lines.push(`> ${chapterMeta.join(" · ")}`);
+        if (chapter.url) lines.push(`> 本讲链接：${chapter.url}`);
+        const isCatalogChapter = chapter.summary_kind === "catalog";
+        if (chapter.summary) lines.push("", isCatalogChapter ? "### 目录导学（非内容总结）" : "### 本章精讲", "", chapter.summary);
+        const details = Array.isArray(chapter.details) ? chapter.details.filter((item) => item && item.text) : [];
+        if (details.length) {
+          lines.push("", isCatalogChapter ? "### 目录导学提示（非内容总结）" : "### 分主题提炼");
+          details.forEach((item) => lines.push("", `#### ${item.label || "内容梳理"}`, "", item.text));
+        }
+        const note = chapter.complete_notes;
+        const noteSections = note && Array.isArray(note.sections) ? note.sections : [];
+        if (noteSections.length) {
+          const basisLabel = note.basis === "notes" ? "依据重点笔记" : note.basis === "view-points" ? "依据公开看点" : "依据课程字幕";
+          lines.push("", `### 完整笔记（${basisLabel}）`);
+          if (!note.complete) lines.push("", `> 本章仅整理已读取内容；有效内容句覆盖 ${note.included_sentence_count}/${note.sentence_count}，请补充资料后重新生成。`);
+          noteSections.forEach((section) => {
+            lines.push("", `#### ${section.label || "内容梳理"}`);
+            (Array.isArray(section.paragraphs) ? section.paragraphs : []).filter(Boolean).forEach((paragraph) => lines.push("", paragraph));
+          });
+        } else if (chapter.hint) {
+          lines.push("", "### 完整笔记资料说明", "", `> ${chapter.hint}`);
+        }
+        const ai = outlineChapterAiKnowledge(chapter);
+        if (ai.status === "ok") {
+          lines.push("", "### AI 知识点总结", "");
+          if (ai.overview) lines.push(ai.overview, "");
+          if (ai.concepts.length) {
+            lines.push("#### 重要概念");
+            ai.concepts.forEach((item) => lines.push(`- **${item.name}**：${item.explanation}`));
+            lines.push("");
+          }
+          if (ai.formulas.length) {
+            lines.push("#### 重要公式");
+            ai.formulas.forEach((item) => {
+              lines.push(`- \\(${item.latex}\\)${item.meaning ? `：${item.meaning}` : ""}${item.condition ? `（适用条件：${item.condition}）` : ""}`);
+            });
+            lines.push("");
+          }
+          if (ai.steps.length) {
+            lines.push("#### 解题步骤");
+            ai.steps.forEach((item, stepIndex) => lines.push(`${stepIndex + 1}. **${item.title}**：${item.detail}`));
+            lines.push("");
+          }
+          if (ai.pitfalls.length) {
+            lines.push("#### 易错提醒");
+            ai.pitfalls.forEach((item) => lines.push(`- ${item}`));
+            lines.push("");
+          }
+        }
+        const points = outlineChapterKnowledgePoints(chapter);
+        if (points.length) lines.push("", "### 本地提炼要点（原文关键句）", ...points.map((point) => `- ${point}`));
+        else if (ai.status !== "ok") lines.push("", "### 本节知识点", `> ${outlineKnowledgeEmptyText(chapter)}`);
+        const keys = chapter.summary_kind === "catalog" || chapter.summary_kind === "none" ? [] : (Array.isArray(chapter.keys) ? chapter.keys.filter(Boolean) : []);
+        if (keys.length) lines.push("", "### 本章重点", ...keys.map((key) => `- ${key}`));
+        if (chapter.hint && noteSections.length) lines.push("", `> 提示：${chapter.hint}`);
+      });
+      lines.push("", "---", "", "> 正文只来自课程字幕、公开看点或你的重点笔记；AI 知识点总结仅依据同章资料提炼概念、公式与步骤，失败时保留本地内容；复制与导入不会改动网课库和台账。");
+      return lines.join("\n").replace(/\n{4,}/g, "\n\n\n").trim();
     }
 
     function VideoBackgroundPlayer() {
@@ -18518,13 +21412,15 @@ window.__ModuleLoader__.load({
 
     // v0.48.0：设置中心分类——外观 / 布局 / 灯光 / 阅读 / 组件
     const WB_SETTINGS_TABS = [
-      { id: "style", icon: "✦", label: "外观风格", hint: "风格与显示模式" },
-      { id: "layout", icon: "▦", label: "布局模块", hint: "版心、密度与位置" },
-      { id: "light", icon: "✧", label: "灯光特效", hint: "亮度、动态与悬浮光" },
-      { id: "reading", icon: "A", label: "阅读文字", hint: "字号与阅读字体" },
-      { id: "widgets", icon: "◈", label: "组件浮窗", hint: "看板娘、装饰与浮窗" },
-      { id: "setup", icon: "⚡", label: "学习配置", hint: "一键配置与重跑" },
-      { id: "backup", icon: "⇅", label: "数据备份", hint: "本机偏好与学习数据" },
+      { id: "common", icon: "★", label: "常用设置", hint: "风格、字号、动效一屏搞定", group: "common" },
+      { id: "style", icon: "✦", label: "外观风格", hint: "风格与显示模式", group: "advanced" },
+      { id: "layout", icon: "▦", label: "布局模块", hint: "版心、密度与位置", group: "advanced" },
+      { id: "light", icon: "✧", label: "灯光特效", hint: "亮度、动态与悬浮光", group: "advanced" },
+      { id: "reading", icon: "A", label: "阅读文字", hint: "字号与阅读字体", group: "advanced" },
+      { id: "widgets", icon: "◈", label: "组件浮窗", hint: "看板娘、装饰与浮窗", group: "advanced" },
+      { id: "setup", icon: "⚡", label: "一键配置", hint: "学习目标与重跑", group: "advanced" },
+      { id: "backup", icon: "⇅", label: "数据备份", hint: "本机偏好与学习数据", group: "advanced" },
+      { id: "storage", icon: "◫", label: "存储空间", hint: "本机占用与清理预览", group: "advanced" },
     ];
 
 // ── v0.59.0：一键配置 ─────────────────────────────────────────────
@@ -18963,6 +21859,7 @@ window.__ModuleLoader__.load({
     const QUICK_SETUP_FOCUS_MAX = 180;
     const QUICK_SETUP_URL_MAX = 10;
     const QUICK_SETUP_URL_MAX_PARTS = 12;
+    const QUICK_SETUP_ONLINE_MAX = 20;
     const QUICK_SETUP_URL_LINE_MAX = 500;
     const QUICK_SETUP_URL_TEXT_MAX = 4000;
 
@@ -18973,7 +21870,7 @@ window.__ModuleLoader__.load({
       { id: "time", label: "时间节奏", tip: "考试日与考试时间、每天能投入多久、哪天休息" },
       { id: "phases", label: "阶段规划", tip: "从考试日倒推，最后一阶段收在考试当天" },
       { id: "resources", label: "学习资源", tip: "默认分类（可多选，首个为默认进入）与布局" },
-      { id: "video", label: "网课", tip: "粘贴 B 站等网址或填本机文件夹一键导入；分类与播放习惯一次定好" },
+      { id: "video", label: "网课", tip: "粘贴 B 站等网址、填本机文件夹或输入老师/课程名 AI 找课；分类与播放习惯一次定好" },
       { id: "modules", label: "模块任务", tip: "按分类决定哪些模块一起配好；没选的模块保持原样" },
       { id: "review", label: "确认写入", tip: "作为独立方案写入，随时可在设置里一键清除" },
     ];
@@ -18981,9 +21878,9 @@ window.__ModuleLoader__.load({
     // 三套风格固定命名：Claude / ChatGPT / DeepSeek；id 与工作台界面风格一致
     const QUICK_SETUP_STYLES = [["claude", "Claude"], ["chatgpt", "ChatGPT"], ["dsh", "DeepSeek"]];
     const QUICK_SETUP_STYLE_META = {
-      claude: { badge: "✿ 手帐纸页", hint: "暖纸 · 陶土橙 · 衬线 · 虚线下划线" },
-      chatgpt: { badge: ">_ 极简终端", hint: "纯白 · 细黑线 · 等宽 · 方块进度" },
-      dsh: { badge: "◈ 深海机舱", hint: "深蓝玻璃 · 青色辉光 · 发光芯片" },
+      claude: { badge: "✿ 手帐纸页", hint: "暖纸底 · 陶土橙 · 衬线标题 · 柔和暖影" },
+      chatgpt: { badge: "✦ 极简终端", hint: "纯白底 · 黑白灰 · 无衬线 · 绿色点睛" },
+      dsh: { badge: "◈ 深海机舱", hint: "蓝白清透 · 科技蓝渐变 · 切角卡片" },
     };
     const QUICK_SETUP_WEEKDAYS = [
       { id: 1, label: "周一" }, { id: 2, label: "周二" }, { id: 3, label: "周三" }, { id: 4, label: "周四" },
@@ -18997,6 +21894,37 @@ window.__ModuleLoader__.load({
     ];
 
     const QUICK_SETUP_RESOURCE_KEY = "dsh-control-workbench.resource-prefs.v1";
+    const VIBE_PREFS_KEY = "dsh-control-workbench.vibe-prefs.v1";
+    function vibePrefsNormalize(raw) {
+      const src = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+      const goal = Math.round(Number(src.dailyGoal));
+      return {
+        dailyGoal: Number.isFinite(goal) ? Math.max(1, Math.min(5, goal)) : 1,
+        requireTeach: src.requireTeach === true,
+        autoNext: src.autoNext === true,
+      };
+    }
+    // Vibe 学习偏好保存在本机 localStorage，不写课程库 JSON；一键配置与 Vibe 面板共用同一份读写。
+    function vibeReadPrefs() {
+      try {
+        if (typeof window === "undefined") return vibePrefsNormalize(null);
+        return vibePrefsNormalize(JSON.parse(window.localStorage.getItem(VIBE_PREFS_KEY) || "null"));
+      } catch {
+        return vibePrefsNormalize(null);
+      }
+    }
+    function vibeWritePrefs(value) {
+      const next = vibePrefsNormalize(value);
+      try {
+        if (typeof window !== "undefined") window.localStorage.setItem(VIBE_PREFS_KEY, JSON.stringify(next));
+      } catch { /* 隐私模式下仅在当前会话生效 */ }
+      return next;
+    }
+    function vibeLocalDateKey(value) {
+      const d = value ? new Date(value) : new Date();
+      if (Number.isNaN(d.getTime())) return "";
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
     const QUICK_SETUP_VIDEO_KEYS = {
       rate: "dsh-control-workbench.video.rate",
       subtitle: "dsh-control-workbench.video.subtitle",
@@ -19009,6 +21937,8 @@ window.__ModuleLoader__.load({
       { id: "quiz", label: "题库自测", icon: "▤" },
       { id: "calc", label: "计算题", icon: "∑" },
       { id: "formula", label: "公式卡片", icon: "❖" },
+      { id: "notes", label: "笔记", icon: "✎" },
+      { id: "papers", label: "试卷", icon: "▣" },
       { id: "tools", label: "学习工具", icon: "⚙" },
     ];
     const QUICK_SETUP_RESOURCE_MODES = [
@@ -19022,16 +21952,32 @@ window.__ModuleLoader__.load({
       { id: "title", label: "标题" },
     ];
     const QUICK_SETUP_VIDEO_RATES = [1, 1.25, 1.5, 1.75, 2];
+    const QUICK_SETUP_VIDEO_GOAL_CHIPS = [15, 30, 45, 60, 90, 120];
+    const QUICK_SETUP_VIDEO_WEEK_CHIPS = [90, 180, 300, 420, 600];
+
+    function quickSetupVideoGoalValue(value, min, max, fallback) {
+      if (value === "" || value === null || value === undefined) return fallback;
+      const n = Math.round(Number(value));
+      if (!Number.isFinite(n)) return fallback;
+      return Math.max(min, Math.min(max, n));
+    }
 
     function quickSetupReadLocalPrefs() {
       const fallback = {
         resourceView: "maps",
         resourceViews: QUICK_SETUP_RESOURCE_VIEWS.map((v) => v.id),
         resourceMode: "grid", resourceSort: "recommended",
-        videoRate: 1.25, videoSubtitle: true, videoAutoplay: true, videoBackground: false,
+        videoRate: 1.25, videoDailyMinutes: 30, videoWeeklyMinutes: 180,
+        videoSubtitle: true, videoAutoplay: true, videoBackground: false,
+        vibeDailyGoal: 1, vibeRequireTeach: false, vibeAutoNext: false,
       };
       try {
         if (typeof window === "undefined") return fallback;
+        try {
+          const goal = readVideoGoal();
+          fallback.videoDailyMinutes = quickSetupVideoGoalValue(goal.dailyMinutes, 5, 360, 30);
+          fallback.videoWeeklyMinutes = quickSetupVideoGoalValue(goal.weeklyMinutes, 20, 2520, 180);
+        } catch { /* 沿用默认目标 */ }
         const raw = JSON.parse(window.localStorage.getItem(QUICK_SETUP_RESOURCE_KEY) || "null");
         if (raw && typeof raw === "object") {
           if (QUICK_SETUP_RESOURCE_VIEWS.some((v) => v.id === raw.view)) fallback.resourceView = raw.view;
@@ -19051,6 +21997,10 @@ window.__ModuleLoader__.load({
         fallback.videoSubtitle = window.localStorage.getItem(QUICK_SETUP_VIDEO_KEYS.subtitle) !== "0";
         fallback.videoAutoplay = window.localStorage.getItem(QUICK_SETUP_VIDEO_KEYS.next) !== "0";
         fallback.videoBackground = window.localStorage.getItem(QUICK_SETUP_VIDEO_KEYS.background) === "1";
+        const vibe = vibeReadPrefs();
+        fallback.vibeDailyGoal = vibe.dailyGoal;
+        fallback.vibeRequireTeach = vibe.requireTeach;
+        fallback.vibeAutoNext = vibe.autoNext;
         return fallback;
       } catch {
         return fallback;
@@ -19087,7 +22037,26 @@ window.__ModuleLoader__.load({
         window.localStorage.setItem(QUICK_SETUP_VIDEO_KEYS.next, src.videoAutoplay === false ? "0" : "1");
         window.localStorage.setItem(QUICK_SETUP_VIDEO_KEYS.background, src.videoBackground === true ? "1" : "0");
       } catch { /* 忽略 */ }
-      return { view, views: allViews, mode, sort };
+      if (!Array.isArray(src.modules) || src.modules.includes("course")) {
+        try {
+          writeVideoGoal({
+            dailyMinutes: quickSetupVideoGoalValue(src.videoDailyMinutes, 5, 360, 30),
+            weeklyMinutes: quickSetupVideoGoalValue(src.videoWeeklyMinutes, 20, 2520, 180),
+          });
+        } catch { /* 忽略 */ }
+      }
+      let vibe = null;
+      if (!Array.isArray(src.modules) || src.modules.includes("vibe")) {
+        vibe = vibeWritePrefs({
+          dailyGoal: src.vibeDailyGoal,
+          requireTeach: src.vibeRequireTeach === true,
+          autoNext: src.vibeAutoNext === true,
+        });
+        try {
+          window.dispatchEvent(new window.CustomEvent("cwb-vibe-prefs-updated"));
+        } catch { /* 忽略事件派发失败 */ }
+      }
+      return { view, views: allViews, mode, sort, vibe };
     }
 
     const QUICK_SETUP_GOALS = [
@@ -19117,7 +22086,8 @@ window.__ModuleLoader__.load({
       { id: "daily", cat: "core", icon: "☑", label: "每日计划", desc: "每天学什么、打卡与学习模式" },
       { id: "schedule", cat: "core", icon: "▦", label: "课表日历 · 考试与阶段待办", desc: "只写入考试日与阶段切换待办；学期课表与已有课程保持不动" },
       { id: "resources", cat: "content", icon: "◈", label: "学习资源", desc: "科目清单与资源面板默认分类（可多选）" },
-      { id: "course", cat: "content", icon: "▶", label: "网课", desc: "分类按科目重建，可从本机文件夹或 B 站等网址导入" },
+      { id: "course", cat: "content", icon: "▶", label: "网课", desc: "分类按科目重建，可从本机文件夹、B 站等网址导入，或用 AI 找课选入在线课程" },
+      { id: "vibe", cat: "content", icon: "V", label: "Vibe 学习", desc: "每日微课目标、先复述再完成、完成后自动进入下一课（进度与偏好本机保存）" },
       { id: "sticky", cat: "habit", icon: "▩", label: "便签墙", desc: "起步便签：阶段目标、每日节奏、每周复盘" },
       { id: "immersive", cat: "habit", icon: "◐", label: "沉浸学习", desc: "默认专注时长（可自定义 5–180 分钟），进入即开始计时" },
     ];
@@ -19146,6 +22116,11 @@ window.__ModuleLoader__.load({
     function quickSetupFocusSafe(value, fallback) {
       const n = Number(value);
       return quickSetupFocusValid(n) ? n : (fallback === undefined ? 45 : fallback);
+    }
+
+    function quickSetupVibeGoalValue(value, fallback) {
+      const n = Math.round(Number(value));
+      return Number.isFinite(n) ? Math.max(1, Math.min(5, n)) : (fallback === undefined ? 1 : fallback);
     }
 
     function quickSetupPad(n) {
@@ -19317,6 +22292,7 @@ window.__ModuleLoader__.load({
       { id: "review", label: "复习与错题有闭环", desc: "到期复习、错题重做与可复制待清清单", modules: ["dashboard", "daily"] },
       { id: "schedule", label: "考试节点与课表不遗漏", desc: "考试倒数、阶段切换待办与课表日历", modules: ["schedule"] },
       { id: "video", label: "网课学习有进度", desc: "本地网课、字幕、倍速与观看进度", modules: ["course"] },
+      { id: "vibe", label: "难点用微课讲透", desc: "Vibe 可视化微课、先复述再完成与每日微课目标", modules: ["vibe"] },
       { id: "resources", label: "资料按科目井井有条", desc: "知识地图、题库、公式与工具集中找", modules: ["resources"] },
       { id: "focus", label: "专注计时抗拖延", desc: "沉浸学习、专注时长与自动计时", modules: ["immersive"] },
       { id: "notes", label: "便签与复盘随手记", desc: "起步便签与每周复盘提醒", modules: ["sticky"] },
@@ -19705,9 +22681,14 @@ window.__ModuleLoader__.load({
         resourceView: QUICK_SETUP_RESOURCE_VIEWS.some((v) => v.id === src.resourceView) ? src.resourceView : "maps",
         resourceViews: Array.isArray(src.resourceViews) ? src.resourceViews.slice() : base.resourceViews,
         videoRate: QUICK_SETUP_VIDEO_RATES.includes(Number(src.videoRate)) ? Number(src.videoRate) : 1,
+        videoDailyMinutes: quickSetupVideoGoalValue(src.videoDailyMinutes, 5, 360, 30),
+        videoWeeklyMinutes: quickSetupVideoGoalValue(src.videoWeeklyMinutes, 20, 2520, 180),
         videoSubtitle: src.videoSubtitle !== false,
         videoAutoplay: src.videoAutoplay !== false,
         videoBackground: src.videoBackground === true,
+        vibeDailyGoal: quickSetupVibeGoalValue(src.vibeDailyGoal),
+        vibeRequireTeach: src.vibeRequireTeach === true,
+        vibeAutoNext: src.vibeAutoNext === true,
         weakSubjects: weak,
         examConfirmed: src.noExam === true ? true : Boolean(quickSetupIso(src.examDate)),
       };
@@ -19818,7 +22799,7 @@ window.__ModuleLoader__.load({
         baseline: baselineIds.includes(String(src.baseline || "")) ? String(src.baseline) : "",
         weakSubjects: weak,
         timePref: timeIds.includes(String(src.timePref || "")) ? String(src.timePref) : "",
-        mustHave: quickSetupInquiryNormalizeList(src.mustHave, mustIds, 7),
+        mustHave: quickSetupInquiryNormalizeList(src.mustHave, mustIds, 8),
         videoNeed: videoIds.includes(String(src.videoNeed || "")) ? String(src.videoNeed) : "",
         notes: String(src.notes || "").trim().slice(0, 200),
         examConfirmed: src.examConfirmed === true,
@@ -20013,6 +22994,8 @@ window.__ModuleLoader__.load({
         style: QUICK_SETUP_STYLES.some(([id]) => id === src.style) ? src.style : "claude",
         resourceView: QUICK_SETUP_RESOURCE_VIEWS.some((v) => v.id === src.resourceView) ? src.resourceView : "maps",
         videoRate: QUICK_SETUP_VIDEO_RATES.includes(Number(src.videoRate)) ? Number(src.videoRate) : 1,
+        videoDailyMinutes: quickSetupVideoGoalValue(src.videoDailyMinutes, 5, 360, 30),
+        videoWeeklyMinutes: quickSetupVideoGoalValue(src.videoWeeklyMinutes, 20, 2520, 180),
         videoSubtitle: src.videoSubtitle !== false,
         videoAutoplay: src.videoAutoplay !== false,
         videoBackground: src.videoBackground === true,
@@ -20082,6 +23065,8 @@ window.__ModuleLoader__.load({
         focusMinutes: quickSetupFocusSafe(src.focusMinutes, 45),
         style, resourceView, resourceViews,
         videoRate: QUICK_SETUP_VIDEO_RATES.includes(Number(src.videoRate)) ? Number(src.videoRate) : 1,
+        videoDailyMinutes: quickSetupVideoGoalValue(src.videoDailyMinutes, 5, 360, 30),
+        videoWeeklyMinutes: quickSetupVideoGoalValue(src.videoWeeklyMinutes, 20, 2520, 180),
         videoSubtitle: src.videoSubtitle !== false,
         videoAutoplay: src.videoAutoplay !== false,
         videoBackground: src.videoBackground === true,
@@ -20122,12 +23107,18 @@ window.__ModuleLoader__.load({
         resourceMode: local.resourceMode,
         resourceSort: local.resourceSort,
         videoRate: local.videoRate,
+        videoDailyMinutes: local.videoDailyMinutes,
+        videoWeeklyMinutes: local.videoWeeklyMinutes,
         videoSubtitle: local.videoSubtitle,
         videoAutoplay: local.videoAutoplay,
         videoBackground: local.videoBackground,
+        vibeDailyGoal: local.vibeDailyGoal,
+        vibeRequireTeach: local.vibeRequireTeach,
+        vibeAutoNext: local.vibeAutoNext,
         videoFolder: "",
         videoCategory: "",
         videoUrls: [],
+        videoOnline: [],
         inquiry: quickSetupInquiryDefault(),
       };
     }
@@ -20164,6 +23155,50 @@ window.__ModuleLoader__.load({
           warnings: Array.isArray(src.warnings) ? src.warnings.slice(0, 6).map(String) : [],
           files,
           ownedFiles,
+        });
+      }
+      return out;
+    }
+
+    /** 从 B 站链接 / bvid 里取标准 BV 号；取不到返回空串。 */
+    function quickSetupBiliBvid(item) {
+      const raw = String((item && (item.bvid || item.url)) || item || "");
+      const hit = raw.match(/BV[0-9A-Za-z]{10}/);
+      return hit ? hit[0] : "";
+    }
+
+    /** 在线网课去重键：优先 BV 号，其次规范化链接（与服务端 videoExistingKeys 保持一致）。 */
+    function quickSetupOnlineKey(item) {
+      if (!item) return "";
+      const bvid = quickSetupBiliBvid(item);
+      if (bvid) return `bv:${bvid.toLowerCase()}`;
+      const url = String(item.url || "").trim().replace(/\/+$/, "").toLowerCase();
+      return url ? `url:${url}` : "";
+    }
+
+    /** 一键配置「AI 找课」选入的在线 B 站课程：只保留标准 BV 号，统一成 B 站视频链接，最多 20 门。 */
+    function quickSetupNormalizeOnlineItems(list) {
+      if (!Array.isArray(list)) return [];
+      const out = [];
+      const seen = new Set();
+      for (const raw of list.slice(0, QUICK_SETUP_ONLINE_MAX)) {
+        const src = raw && typeof raw === "object" ? raw : {};
+        const bvid = quickSetupBiliBvid(src);
+        if (!bvid) continue;
+        const key = `bv:${bvid.toLowerCase()}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const title = String(src.title || "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim().slice(0, 120);
+        const author = String(src.author || "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim().slice(0, 60);
+        const category = String(src.category || "").replace(/\s+/g, " ").trim().slice(0, 20);
+        out.push({
+          bvid,
+          url: `https://www.bilibili.com/video/${bvid}`,
+          title: title || `B 站网课 ${bvid}`,
+          author,
+          category: category === "全部" ? "" : category,
+          duration_seconds: Math.max(0, Math.round(Number(src.duration_seconds) || 0)),
+          play: Math.max(0, Math.round(Number(src.play) || 0)),
         });
       }
       return out;
@@ -20225,12 +23260,19 @@ window.__ModuleLoader__.load({
       next.resourceMode = QUICK_SETUP_RESOURCE_MODES.some((v) => v.id === raw.resourceMode) ? raw.resourceMode : base.resourceMode;
       next.resourceSort = QUICK_SETUP_RESOURCE_SORTS.some((v) => v.id === raw.resourceSort) ? raw.resourceSort : base.resourceSort;
       next.videoRate = QUICK_SETUP_VIDEO_RATES.includes(Number(raw.videoRate)) ? Number(raw.videoRate) : base.videoRate;
+      next.videoDailyMinutes = quickSetupVideoGoalValue(raw.videoDailyMinutes, 5, 360, base.videoDailyMinutes);
+      next.videoWeeklyMinutes = quickSetupVideoGoalValue(raw.videoWeeklyMinutes, 20, 2520, base.videoWeeklyMinutes);
       next.videoSubtitle = raw.videoSubtitle !== false;
       next.videoAutoplay = raw.videoAutoplay !== false;
       next.videoBackground = raw.videoBackground === true;
+      const vibeGoal = Math.round(Number(raw.vibeDailyGoal));
+      next.vibeDailyGoal = Number.isFinite(vibeGoal) ? Math.max(1, Math.min(5, vibeGoal)) : base.vibeDailyGoal;
+      next.vibeRequireTeach = raw.vibeRequireTeach === true;
+      next.vibeAutoNext = raw.vibeAutoNext === true;
       next.videoFolder = String(raw.videoFolder || "").slice(0, 260);
       next.videoCategory = String(raw.videoCategory || "").slice(0, 20);
       next.videoUrls = quickSetupNormalizeUrlItems(raw.videoUrls);
+      next.videoOnline = quickSetupNormalizeOnlineItems(raw.videoOnline);
       next.inquiry = quickSetupNormalizeInquiry(raw.inquiry);
       return next;
     }
@@ -20267,6 +23309,7 @@ window.__ModuleLoader__.load({
         primarySubject: String(current.primarySubject || (subjects[0] && subjects[0].name) || ""),
         videoFolder: String(current.videoFolder || "").slice(0, 260),
         videoCategory: String(current.videoCategory || "").slice(0, 20),
+        videoOnline: quickSetupNormalizeOnlineItems(current.videoOnline),
         modules: Array.isArray(current.modules) && current.modules.length
           ? current.modules.filter((id) => QUICK_SETUP_MODULES.some((m) => m.id === id))
           : draft.modules,
@@ -20291,6 +23334,12 @@ window.__ModuleLoader__.load({
         next.videoSubtitle = current.videoSubtitle !== false;
         next.videoAutoplay = current.videoAutoplay !== false;
         next.videoBackground = current.videoBackground === true;
+      }
+      if (Number.isFinite(Number(current.videoDailyMinutes))) {
+        next.videoDailyMinutes = quickSetupVideoGoalValue(current.videoDailyMinutes, 5, 360, next.videoDailyMinutes);
+      }
+      if (Number.isFinite(Number(current.videoWeeklyMinutes))) {
+        next.videoWeeklyMinutes = quickSetupVideoGoalValue(current.videoWeeklyMinutes, 20, 2520, next.videoWeeklyMinutes);
       }
       next.inquiry = quickSetupNormalizeInquiry(current.inquiry);
       return next;
@@ -20348,11 +23397,18 @@ window.__ModuleLoader__.load({
       }
       if (stepId === "video") {
         if (!QUICK_SETUP_VIDEO_RATES.includes(Number(src.videoRate))) return "默认倍速只能选 1× / 1.25× / 1.5× / 1.75× / 2×";
+        const videoDaily = Number(src.videoDailyMinutes);
+        if (!Number.isInteger(videoDaily) || videoDaily < 5 || videoDaily > 360) return "每日网课目标需在 5–360 分钟之间";
+        const videoWeekly = Number(src.videoWeeklyMinutes);
+        if (!Number.isInteger(videoWeekly) || videoWeekly < 20 || videoWeekly > 2520) return "每周网课目标需在 20–2520 分钟之间";
         if (String(src.videoFolder || "").trim().length > 260) return "网课文件夹路径最多 260 个字符";
         if (String(src.videoCategory || "").trim() === "全部") return "网课分类不能命名为「全部」";
         const urls = Array.isArray(src.videoUrls) ? src.videoUrls : [];
         if (urls.length > QUICK_SETUP_URL_MAX) return `网址导入最多添加 ${QUICK_SETUP_URL_MAX} 条，删除一些再添加`;
         if (urls.some((item) => !item || !Array.isArray(item.files) || !item.files.length)) return "网址导入里有失效条目，删掉后重新导入";
+        const online = Array.isArray(src.videoOnline) ? src.videoOnline : [];
+        if (online.length > QUICK_SETUP_ONLINE_MAX) return `AI 找课最多选入 ${QUICK_SETUP_ONLINE_MAX} 门，先移除一些再继续`;
+        if (online.some((item) => !quickSetupBiliBvid(item))) return "AI 找课里有失效条目，移除后重新选入";
         return "";
       }
       if (stepId === "modules") {
@@ -20400,6 +23456,8 @@ window.__ModuleLoader__.load({
       const resourceView = validViewIds.includes(src.resourceView) ? src.resourceView : (pickedViews[0] || "maps");
       const resourceViews = [resourceView].concat(pickedViews.filter((id) => id !== resourceView));
       const videoCatEdits = quickSetupVideoCategoryEdits();
+      // 在线课程统一跟随本次方案最终选定的网课分类（服务端按 video.category / 主科目兜底归类）
+      const onlineVideos = quickSetupNormalizeOnlineItems(src.videoOnline).map((item) => ({ ...item, category: "" }));
       const urlFiles = [];
       const urlOwnedFiles = [];
       for (const item of (Array.isArray(src.videoUrls) ? src.videoUrls : [])) {
@@ -20444,6 +23502,8 @@ window.__ModuleLoader__.load({
         },
         video: {
           rate: QUICK_SETUP_VIDEO_RATES.includes(Number(src.videoRate)) ? Number(src.videoRate) : 1,
+          dailyMinutes: quickSetupVideoGoalValue(src.videoDailyMinutes, 5, 360, 30),
+          weeklyMinutes: quickSetupVideoGoalValue(src.videoWeeklyMinutes, 20, 2520, 180),
           subtitle: src.videoSubtitle !== false,
           autoplay: src.videoAutoplay !== false,
           background: src.videoBackground === true,
@@ -20453,6 +23513,7 @@ window.__ModuleLoader__.load({
           categoryAliases: videoCatEdits.categoryAliases,
           urlFiles,
           urlOwnedFiles,
+          onlineVideos,
         },
         inquiry: quickSetupNormalizeInquiry(src.inquiry),
       };
@@ -20476,6 +23537,7 @@ window.__ModuleLoader__.load({
         goalCount: 1 + extraGoals.length,
         urlCount: urls.length,
         urlFiles: urls.reduce((sum, item) => sum + (Array.isArray(item.files) ? item.files.length : 0), 0),
+        onlineCount: (Array.isArray(src.videoOnline) ? src.videoOnline : []).length,
       };
     }
 
@@ -21060,7 +24122,7 @@ window.__ModuleLoader__.load({
           ["计划与阶段", `${preview.goalName || quickSetupInquirySuggestedName(goalLabel, outcome)} · ${goalLabel}${extraLabels.length ? ` + ${extraLabels.join("、")}` : ""} · ${summary2.phases.length} 段共 ${summary2.phaseWeeks} 周`],
           ["科目与时长", subjectLine || "—"],
           ["资源默认", `${viewHit.label}${viewHit.icon ? ` ${viewHit.icon}` : ""} · 常用 ${(preview.resourceViews || []).length} 个分类`],
-          ["网课与播放", `${Number(preview.videoRate)}× · ${preview.videoSubtitle === false ? "不自动挂字幕" : "自动挂字幕"} · ${preview.videoAutoplay === false ? "不自动连播" : "自动连播"}${preview.videoBackground === true ? " · 允许后台播放" : ""}${videoNeedHit && answers.videoNeed !== "none" ? ` · ${videoNeedHit.label}` : ""}`],
+          ["网课与播放", `${Number(preview.videoRate)}× · ${preview.videoSubtitle === false ? "不自动挂字幕" : "自动挂字幕"} · ${preview.videoAutoplay === false ? "不自动连播" : "自动连播"}${preview.videoBackground === true ? " · 允许后台播放" : ""} · 目标 ${quickSetupVideoGoalValue(preview.videoDailyMinutes, 5, 360, 30)} 分/天 / ${quickSetupVideoGoalValue(preview.videoWeeklyMinutes, 20, 2520, 180)} 分/周${videoNeedHit && answers.videoNeed !== "none" ? ` · ${videoNeedHit.label}` : ""}`],
           ["工作台模块", moduleLabels.join("、") || "—"],
           ["推进方式与外观", `${answers.mode === "free" ? "自由学习" : "按计划推进"} · ${answers.autoPlan === false ? "不自动生成每日计划" : "自动生成每日计划"} · 专注 ${quickSetupFocusSafe(answers.focusMinutes, 45)} 分钟 · ${styleLabel} ${styleM.badge || ""}`],
         ];
@@ -21109,7 +24171,7 @@ window.__ModuleLoader__.load({
               h("em", null, `专注默认 ${quickSetupFocusSafe(preview.focusMinutes, 45)} 分钟 · ${moduleLabels.length} 个模块`)),
             h("div", { className: "cwb-qs-sum-tile", key: "prefs" },
               h("small", null, "资料与外观"), h("b", null, `${viewHit.label} · ${styleLabel}`),
-              h("em", null, `${videoNeedHit ? videoNeedHit.label : "未选网课安排"} · ${Number(preview.videoRate)}×`)),
+              h("em", null, `${videoNeedHit ? videoNeedHit.label : "未选网课安排"} · ${Number(preview.videoRate)}× · 目标 ${quickSetupVideoGoalValue(preview.videoDailyMinutes, 5, 360, 30)} 分/天`)),
           ),
           h("div", { className: "cwb-qs-inq-plan" },
             h("b", null, "据此生成的配置（写入前仍可在表单里逐项微调）"),
@@ -21194,7 +24256,17 @@ window.__ModuleLoader__.load({
       // 网址导入：输入框、进行中的状态（URL 批量导入中），以及沉浸专注自定义时长输入
       const [urlInput, setUrlInput] = react.useState("");
       const [urlState, setUrlState] = react.useState({ status: "idle", message: "", error: "" });
+      // AI 找课（一键配置内）：按老师 / 课程名搜 B 站公开课，选入方案后应用时写入网课库
+      const [qsFindTeacher, setQsFindTeacher] = react.useState("");
+      const [qsFindCourse, setQsFindCourse] = react.useState("");
+      const [qsFindBusy, setQsFindBusy] = react.useState(false);
+      const [qsFindError, setQsFindError] = react.useState("");
+      const [qsFindNotice, setQsFindNotice] = react.useState("");
+      const [qsFindResults, setQsFindResults] = react.useState([]);
+      const [qsFindMeta, setQsFindMeta] = react.useState(null);
+      const qsFindSeq = react.useRef(0);
       const [focusEdit, setFocusEdit] = react.useState({ text: null, error: "" });
+      const [videoGoalEdit, setVideoGoalEdit] = react.useState({ daily: null, weekly: null, error: "" });
       const rootRef = react.useRef(null);
       const touched = react.useRef(false);
       const urlDiscardRef = react.useRef([]);
@@ -21232,6 +24304,10 @@ window.__ModuleLoader__.load({
       const urlItems = Array.isArray(draft.videoUrls) ? draft.videoUrls : [];
       const pendingUrlItems = quickSetupParseUrlInput(urlInput);
       const remainingUrlSlots = Math.max(0, QUICK_SETUP_URL_MAX - urlItems.length);
+      const onlineItems = Array.isArray(draft.videoOnline) ? draft.videoOnline : [];
+      const onlineItemKeys = new Set(onlineItems.map(quickSetupOnlineKey).filter(Boolean));
+      const existingOnlineKeys = new Set((snapshot && snapshot.current && Array.isArray(snapshot.current.videoExistingKeys) ? snapshot.current.videoExistingKeys : []).map(String));
+      const remainingOnlineSlots = Math.max(0, QUICK_SETUP_ONLINE_MAX - onlineItems.length);
 
       const patchDraft = react.useCallback((patch) => {
         touched.current = true;
@@ -21342,6 +24418,7 @@ window.__ModuleLoader__.load({
 
       // 关闭向导时，如果还有「已下载但没应用」的网址导入文件，顺手清掉，避免网课库里留下未登记的孤儿文件
       const requestClose = react.useCallback(() => {
+        qsFindSeq.current += 1;
         // 已写入成功（result 存在）时直接关闭：下载的视频已登记进方案，不能再当孤儿清掉
         if (result) { onClose(); return; }
         // 只回收本次下载新建的文件；复用到的已有视频不归方案所有，关闭/丢弃时绝不能删
@@ -21781,6 +24858,91 @@ window.__ModuleLoader__.load({
         } catch { /* ignore */ }
         patchDraft((prev) => ({ videoUrls: (Array.isArray(prev.videoUrls) ? prev.videoUrls : []).filter((x) => x.url !== item.url) }));
         setUrlState({ status: "idle", message: "", error: "" });
+      };
+
+      // ── 一键配置内 AI 找课：复用公开搜索接口，选中后只存进方案草稿，应用方案时登记为在线 B 站课程 ──
+      const runQuickSetupFind = async (teacherValue, courseValue) => {
+        const teacher = String(typeof teacherValue === "string" ? teacherValue : qsFindTeacher).trim().slice(0, 40);
+        const course = String(typeof courseValue === "string" ? courseValue : qsFindCourse).trim().slice(0, 80);
+        if (!teacher && !course) {
+          setQsFindError("至少填写老师姓名或课程名称");
+          setQsFindResults([]);
+          setQsFindMeta(null);
+          setQsFindNotice("");
+          return;
+        }
+        const seq = ++qsFindSeq.current;
+        setQsFindBusy(true);
+        setQsFindError("");
+        setQsFindNotice("");
+        setQsFindResults([]);
+        setQsFindMeta(null);
+        try {
+          const res = await fetch(new URL(VIDEO_FIND_URL, document.baseURI).href, {
+            method: "POST",
+            credentials: "include",
+            cache: "no-store",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ teacher, course }),
+          });
+          const json = await res.json().catch(() => null);
+          if (seq !== qsFindSeq.current) return;
+          if (!res.ok || !json || json.ok === false) throw new Error((json && json.error) || `HTTP ${res.status}`);
+          const list = Array.isArray(json.results) ? json.results : [];
+          setQsFindResults(list);
+          setQsFindMeta({
+            teacher: json.teacher || teacher,
+            course: json.course || course,
+            keyword: json.keyword || [teacher, course].filter(Boolean).join(" "),
+            count: list.length,
+            cached: Boolean(json.cached),
+          });
+        } catch (error) {
+          if (seq !== qsFindSeq.current) return;
+          setQsFindError(`找课失败：${error && error.message ? error.message : String(error)}`);
+          setQsFindResults([]);
+          setQsFindMeta(null);
+        } finally {
+          if (seq === qsFindSeq.current) setQsFindBusy(false);
+        }
+      };
+      const pickFoundOnline = (item) => {
+        if (!item || !item.url) return;
+        const key = quickSetupOnlineKey(item);
+        if (!key) {
+          setQsFindError("这门课缺少有效的 B 站链接，换一条结果试试");
+          return;
+        }
+        if (onlineItemKeys.has(key)) {
+          setQsFindNotice("这门课已经选入方案了");
+          return;
+        }
+        if (existingOnlineKeys.has(key)) {
+          setQsFindNotice("这门课已经在网课库里了，无需重复选入");
+          return;
+        }
+        if (onlineItems.length >= QUICK_SETUP_ONLINE_MAX) {
+          setQsFindError(`AI 找课最多选入 ${QUICK_SETUP_ONLINE_MAX} 门，先移除一些再选`);
+          return;
+        }
+        const [nextItem] = quickSetupNormalizeOnlineItems([item]);
+        if (!nextItem) {
+          setQsFindError("这门课缺少有效的 B 站 BV 号，换一条结果试试");
+          return;
+        }
+        patchDraft((prev) => ({
+          videoOnline: quickSetupNormalizeOnlineItems([...(Array.isArray(prev.videoOnline) ? prev.videoOnline : []), nextItem]),
+        }));
+        setQsFindError("");
+        setQsFindNotice(`已选入《${nextItem.title}》，应用时归入「${effectiveVideoCategory}」。作为在线 B 站课程写入网课库，不下载本地视频。`);
+      };
+      const dropOnlineItem = (item) => {
+        const key = quickSetupOnlineKey(item);
+        patchDraft((prev) => ({
+          videoOnline: (Array.isArray(prev.videoOnline) ? prev.videoOnline : []).filter((x) => quickSetupOnlineKey(x) !== key),
+        }));
+        setQsFindNotice("");
+        setQsFindError("");
       };
 
       // ── 科目与网课分类：行内改名 / 删除内置 / 恢复内置 ──
@@ -22673,6 +25835,8 @@ window.__ModuleLoader__.load({
 // ── 第 7 步：网课（网址导入 / 文件夹位置一键导入 / 分类 / 播放习惯） ──
       const renderVideoStep = () => {
         const curCat = String(draft.videoCategory || "").trim();
+        const videoDailyGoal = quickSetupVideoGoalValue(draft.videoDailyMinutes, 5, 360, 30);
+        const videoWeeklyGoal = quickSetupVideoGoalValue(draft.videoWeeklyMinutes, 20, 2520, 180);
         const chipEditor = presetChipEditor;
         const pickCategory = (name) => {
           patchDraft({ videoCategory: curCat === name ? "" : name });
@@ -22687,7 +25851,7 @@ window.__ModuleLoader__.load({
         }, name);
         const editingCat = presetEdit.kind === "videoCatPreset" || presetEdit.kind === "videoCatCustom";
         return h("div", { className: "cwb-qs-panel" },
-          h("p", { className: "cwb-qs-lede" }, `两种方式导入网课：粘贴 B 站等网址一键下载，或填本机网课文件夹的位置，再归到某个分类；都不填也能跳过，只按科目重建分类与播放习惯。${currentBlueprint.videoHint || ""}导入会复制一份到网课库，清除方案时会一并删掉。分类里的内置项可改名（✎）或删除（×），删了能「恢复内置分类」。`),
+          h("p", { className: "cwb-qs-lede" }, `三种方式导入网课：粘贴 B 站等网址一键下载、填本机网课文件夹的位置，或直接用「✦ AI 找课」输入老师 / 课程名选入在线 B 站课程；都不填也能跳过，只按科目重建分类与播放习惯。${currentBlueprint.videoHint || ""}网址与文件夹导入会复制一份到网课库，清除方案时会一并删掉；AI 找课选入的是在线条目，清除方案时按基线还原移除。分类里的内置项可改名（✎）或删除（×），删了能「恢复内置分类」。`),
           h("div", { className: "cwb-qs-targetnote" },
             h("div", { className: "cwb-qs-targetnote-head" },
               h("b", null, "网课安排（必选）"),
@@ -22765,7 +25929,7 @@ window.__ModuleLoader__.load({
                   value: draft.videoFolder || "",
                   maxLength: 260,
                   spellCheck: false,
-                  placeholder: "例如 D:\\网课\\专业课，或工作台内 06-笔记\\网课\\专业课",
+                  placeholder: "例如 D:\\网课\\专业课，或工作台内 06-笔记\\网课\\自动控制原理",
                   onChange: (event) => {
                     patchDraft({ videoFolder: event.target.value });
                     setFolderState({ status: "idle", message: "", info: null });
@@ -22837,6 +26001,195 @@ window.__ModuleLoader__.load({
                 : `应用时复制到网课库的「${effectiveVideoCategory}」分类下。`),
               folderState.info.sample && folderState.info.sample.length ? h("em", null, `包含：${folderState.info.sample.join("、")}${folderState.info.count > folderState.info.sample.length ? " 等" : ""}`) : null) : null,
           ),
+          h("div", { className: "cwb-qs-field cwb-qs-aifind" },
+            h("span", { className: "cwb-qs-field-label" }, "③ ✦ AI 找课（输入老师 / 课程名，直接选入方案）", h("em", { className: "cwb-qs-count" }, `${onlineItems.length}/${QUICK_SETUP_ONLINE_MAX}`)),
+            h("small", null, `在 B 站公开课里按老师 / 课程名相关度找课；选中的课程按当前分类《${effectiveVideoCategory}》记为在线 B 站课程（不下载本地视频），应用方案时写入网课库。`),
+            h("div", { className: "cwb-qs-aifind-row" },
+              h("label", { className: "cwb-qs-aifind-field" },
+                h("span", null, "老师姓名"),
+                h("input", {
+                  id: "cwb-qs-find-teacher",
+                  className: "cwb-qs-input",
+                  value: qsFindTeacher,
+                  maxLength: 40,
+                  onChange: (event) => { setQsFindTeacher(event.target.value); if (!qsFindBusy) setQsFindError(""); },
+                  onKeyDown: (event) => { if (event.key === "Enter") { event.preventDefault(); if (!qsFindBusy) void runQuickSetupFind(); } },
+                  placeholder: "例如：卢京潮（可留空）",
+                  "aria-label": "一键配置找课老师姓名",
+                })),
+              h("label", { className: "cwb-qs-aifind-field" },
+                h("span", null, "课程名称"),
+                h("input", {
+                  id: "cwb-qs-find-course",
+                  className: "cwb-qs-input",
+                  value: qsFindCourse,
+                  maxLength: 80,
+                  onChange: (event) => { setQsFindCourse(event.target.value); if (!qsFindBusy) setQsFindError(""); },
+                  onKeyDown: (event) => { if (event.key === "Enter") { event.preventDefault(); if (!qsFindBusy) void runQuickSetupFind(); } },
+                  placeholder: "例如：自动控制原理（至少填一项）",
+                  "aria-label": "一键配置找课课程名称",
+                })),
+              qsButton({ primary: true, onClick: () => void runQuickSetupFind(), disabled: qsFindBusy }, qsFindBusy ? "找课中…" : "✦ 开始找课"),
+            ),
+            h("div", { className: "cwb-qs-aifind-hint" },
+              h("span", null, "试试："),
+              [["卢京潮", "自动控制原理"], ["宋浩", "高等数学"], ["汤家凤", "高等数学"]].map(([teacher, course]) =>
+                h("button", {
+                  key: `${teacher}-${course}`,
+                  type: "button",
+                  className: "cwb-video-find-example",
+                  disabled: qsFindBusy,
+                  onClick: () => {
+                    setQsFindTeacher(teacher);
+                    setQsFindCourse(course);
+                    void runQuickSetupFind(teacher, course);
+                  },
+                }, `${teacher} · ${course}`)),
+              h("span", null, "至少填一项；老师 + 课程一起填会优先匹配双命中。"),
+            ),
+            qsFindNotice ? h("div", { className: "cwb-qs-urlstate is-ok", role: "status" }, h("b", null, "✓ 已选入"), h("span", null, qsFindNotice)) : null,
+            qsFindError ? h("div", { className: "cwb-qs-urlstate is-error", role: "alert" }, h("b", null, "✕ 找课失败"), h("span", null, qsFindError)) : null,
+            qsFindMeta ? h("div", { className: "cwb-qs-aifind-bar" },
+              h("span", null, "搜索：", h("b", null, qsFindMeta.keyword)),
+              h("span", null, qsFindMeta.count > 0 ? `按相关度排列 ${qsFindMeta.count} 条` : "没有命中结果"),
+              qsFindMeta.cached ? h("span", null, "· 5 分钟内缓存") : null,
+            ) : null,
+            qsFindBusy
+              ? h("div", { className: "cwb-qs-urlstate is-working", role: "status" }, h("i", { "aria-hidden": "true" }), h("span", null, "正在检索 B 站公开课，并按老师 / 课程命中与播放热度排序…"))
+              : qsFindResults.length
+                ? h("div", { className: "cwb-qs-aifind-list" },
+                    qsFindResults.map((item, index) => {
+                      const key = quickSetupOnlineKey(item);
+                      const inPlan = onlineItemKeys.has(key);
+                      const inLibrary = existingOnlineKeys.has(key);
+                      const full = onlineItems.length >= QUICK_SETUP_ONLINE_MAX;
+                      const both = Boolean(item.teacher_matched && item.course_matched);
+                      const rawReasons = Array.isArray(item.match_reasons) ? item.match_reasons : [];
+                      const reasons = rawReasons.filter((reason) => !(both && reason === "老师 + 课程双命中")).slice(0, 2);
+                      return h("div", { key: item.bvid || item.url || index, className: "cwb-qs-aifind-item" },
+                        h("span", { className: "cwb-qs-aifind-rank", "aria-label": `第 ${index + 1} 条` }, String(index + 1).padStart(2, "0")),
+                        h("div", { className: "cwb-qs-aifind-main" },
+                          h("b", { title: item.title }, item.title || "未命名课程"),
+                          h("div", { className: "cwb-qs-aifind-meta" },
+                            both ? h("span", { className: "cwb-video-find-badge is-both" }, "老师 + 课程双命中") : null,
+                            reasons.map((reason, reasonIndex) => h("span", {
+                              key: `${reason}-${reasonIndex}`,
+                              className: `cwb-video-find-badge ${reason.includes("老师") || reason.includes("UP 主") ? "is-teacher" : reason.includes("课程") ? "is-course" : ""}`,
+                            }, reason)),
+                            item.author ? h("span", null, `UP：${item.author}`) : null,
+                            item.play ? h("span", null, `▶ ${videoFindPlayLabel(item.play)}`) : null,
+                            videoFindDurationLabel(item.duration_seconds, item.duration) ? h("span", null, `⏱ ${videoFindDurationLabel(item.duration_seconds, item.duration)}`) : null,
+                            item.pubdate ? h("span", null, videoFindDateLabel(item.pubdate)) : null,
+                          ),
+                          item.description ? h("small", { title: item.description }, item.description) : null,
+                        ),
+                        h("div", { className: "cwb-qs-aifind-actions" },
+                          h("button", {
+                            type: "button",
+                            className: "cwb-qs-aifind-add",
+                            disabled: inPlan || inLibrary || full,
+                            title: inPlan ? "已选入本方案" : inLibrary ? "已在网课库中" : full ? `最多选入 ${QUICK_SETUP_ONLINE_MAX} 门` : `选入方案，应用时归入「${effectiveVideoCategory}」`,
+                            onClick: () => pickFoundOnline(item),
+                          }, inPlan ? "✓ 已选入" : inLibrary ? "已在网课库" : full ? "已满" : "＋ 选入方案"),
+                          h("a", { className: "cwb-video-find-open", href: item.url, target: "_blank", rel: "noopener noreferrer" }, "B 站打开 ↗"),
+                        ),
+                      );
+                    }),
+                  )
+                : qsFindMeta
+                  ? h("div", { className: "cwb-qs-aifind-empty" }, h("b", null, "没有找到匹配的公开课"), h("span", null, "可以试试只填课程名、缩短关键词，或直接粘贴 B 站网址导入。"))
+                  : null,
+            onlineItems.length ? h("div", { className: "cwb-qs-onlinesel" },
+              h("span", { className: "cwb-qs-field-label" }, "已选入方案的在线课程", h("em", { className: "cwb-qs-count" }, `${onlineItems.length} 门 · 还能选 ${remainingOnlineSlots} 门`)),
+              h("div", { className: "cwb-qs-urllist", role: "list", "aria-label": "AI 找课已选入的在线课程" },
+                onlineItems.map((item, idx) => h("div", { key: `${quickSetupOnlineKey(item)}-${idx}`, className: "cwb-qs-urlitem", role: "listitem" },
+                  h("div", { className: "cwb-qs-urlitem-main" },
+                    h("b", null, item.title || item.url),
+                    h("small", null, `在线 B 站课程${item.author ? ` · UP：${item.author}` : ""} · 归入《${item.category || effectiveVideoCategory}》`),
+                  ),
+                  h("button", { type: "button", className: "cwb-qs-chip-x", title: "从方案移除（不会改动网课库）", "aria-label": `从方案移除在线课程《${item.title || item.url}》`, onClick: () => dropOnlineItem(item) }, "×"),
+                )),
+              )) : null,
+          ),
+          h("div", { className: "cwb-qs-field cwb-qs-videogoal" },
+            h("span", { className: "cwb-qs-field-label" }, "④ 每日网课进度规划（写入本机网课目标，不改打卡台账）", h("em", { className: "cwb-qs-count" }, `${videoDailyGoal} 分/天 · ${videoWeeklyGoal} 分/周`)),
+            h("div", { className: "cwb-qs-videogoal-row" },
+              h("div", { className: "cwb-qs-videogoal-col" },
+                h("b", null, "每日网课目标"),
+                h("div", { className: "cwb-qs-chips", role: "group", "aria-label": "每日网课目标预设" },
+                  QUICK_SETUP_VIDEO_GOAL_CHIPS.map((minutes) => h("button", {
+                    key: `vd-${minutes}`,
+                    type: "button",
+                    className: `cwb-qs-chip${videoDailyGoal === minutes ? " is-on" : ""}`,
+                    "aria-pressed": videoDailyGoal === minutes,
+                    onClick: () => { setVideoGoalEdit({ daily: null, weekly: null, error: "" }); patchDraft({ videoDailyMinutes: minutes }); },
+                  }, `${minutes} 分`)),
+                ),
+                h("label", { className: "cwb-qs-videogoal-custom" },
+                  h("span", null, "自定义"),
+                  h("input", {
+                    type: "number",
+                    inputMode: "numeric",
+                    min: 5,
+                    max: 360,
+                    step: 1,
+                    className: "cwb-qs-input cwb-qs-videogoal-input",
+                    value: videoGoalEdit.daily === null ? String(videoDailyGoal) : videoGoalEdit.daily,
+                    "aria-label": "每日网课目标（5–360 分钟）",
+                    onChange: (event) => {
+                      const text = event.target.value;
+                      const n = Number(text);
+                      if (text === "" || !Number.isInteger(n) || n < 5 || n > 360) {
+                        setVideoGoalEdit((prev) => ({ ...prev, daily: text, error: "每日网课目标需填 5–360 之间的整数分钟" }));
+                        return;
+                      }
+                      setVideoGoalEdit((prev) => ({ ...prev, daily: text, error: "" }));
+                      patchDraft({ videoDailyMinutes: n });
+                    },
+                    onBlur: () => setVideoGoalEdit((prev) => ({ ...prev, daily: null, error: prev.daily === null ? prev.error : "" })),
+                  }),
+                  h("span", null, "分钟/天")),
+              ),
+              h("div", { className: "cwb-qs-videogoal-col" },
+                h("b", null, "每周网课目标"),
+                h("div", { className: "cwb-qs-chips", role: "group", "aria-label": "每周网课目标预设" },
+                  QUICK_SETUP_VIDEO_WEEK_CHIPS.map((minutes) => h("button", {
+                    key: `vw-${minutes}`,
+                    type: "button",
+                    className: `cwb-qs-chip${videoWeeklyGoal === minutes ? " is-on" : ""}`,
+                    "aria-pressed": videoWeeklyGoal === minutes,
+                    onClick: () => { setVideoGoalEdit({ daily: null, weekly: null, error: "" }); patchDraft({ videoWeeklyMinutes: minutes }); },
+                  }, `${minutes} 分`)),
+                ),
+                h("label", { className: "cwb-qs-videogoal-custom" },
+                  h("span", null, "自定义"),
+                  h("input", {
+                    type: "number",
+                    inputMode: "numeric",
+                    min: 20,
+                    max: 2520,
+                    step: 1,
+                    className: "cwb-qs-input cwb-qs-videogoal-input",
+                    value: videoGoalEdit.weekly === null ? String(videoWeeklyGoal) : videoGoalEdit.weekly,
+                    "aria-label": "每周网课目标（20–2520 分钟）",
+                    onChange: (event) => {
+                      const text = event.target.value;
+                      const n = Number(text);
+                      if (text === "" || !Number.isInteger(n) || n < 20 || n > 2520) {
+                        setVideoGoalEdit((prev) => ({ ...prev, weekly: text, error: "每周网课目标需填 20–2520 之间的整数分钟" }));
+                        return;
+                      }
+                      setVideoGoalEdit((prev) => ({ ...prev, weekly: text, error: "" }));
+                      patchDraft({ videoWeeklyMinutes: n });
+                    },
+                    onBlur: () => setVideoGoalEdit((prev) => ({ ...prev, weekly: null, error: prev.weekly === null ? prev.error : "" })),
+                  }),
+                  h("span", null, "分钟/周")),
+              ),
+            ),
+            videoGoalEdit.error ? h("div", { className: "cwb-qs-inline-error", role: "alert" }, videoGoalEdit.error) : null,
+            h("small", null, "应用方案时同步写入本机网课目标（学习概览、课程配置、学习记录共用），只用于进度提醒，不写打卡台账、不生成虚假学习数据。"),
+          ),
           h("div", { className: "cwb-qs-field" },
             h("span", { className: "cwb-qs-field-label" }, "默认播放倍速"),
             h("div", { className: "cwb-qs-seg", role: "group", "aria-label": "默认播放倍速" },
@@ -22889,7 +26242,7 @@ window.__ModuleLoader__.load({
           h("p", { className: "cwb-qs-lede" }, `选中的模块会一起配好；没选的模块保持原样，不会被改动。已按「${draftGoalLabel}」调整了诉求选项顺序，先告诉我们你最希望工作台帮你做什么，再微调下面的模块清单（至少保留 1 个）。`),
           h("div", { className: "cwb-qs-targetnote" },
             h("div", { className: "cwb-qs-targetnote-head" },
-              h("b", null, "你最希望工作台帮你做什么（可多选）", h("em", { className: "cwb-qs-count" }, `${((inquiry && inquiry.mustHave) || []).length}/7`)),
+              h("b", null, "你最希望工作台帮你做什么（可多选）", h("em", { className: "cwb-qs-count" }, `${((inquiry && inquiry.mustHave) || []).length}/8`)),
               qsButton({ onClick: applyRecommendedModules }, "按诉求启用推荐模块")),
             h("div", { className: "cwb-qs-chips", role: "group", "aria-label": "使用诉求" },
               QUICK_SETUP_INQUIRY_MUST_HAVES.slice().sort((a, b) => {
@@ -22908,7 +26261,7 @@ window.__ModuleLoader__.load({
                   className: `cwb-qs-chip${on ? " is-on" : ""}`,
                   "aria-pressed": on,
                   title: item.desc,
-                  onClick: () => toggleInquiryList("mustHave", item.id, 7),
+                  onClick: () => toggleInquiryList("mustHave", item.id, 8),
                 }, on ? `✓ ${item.label}` : item.label);
               })),
             h("small", null, (() => {
@@ -22983,6 +26336,36 @@ window.__ModuleLoader__.load({
             focusEdit.error ? h("div", { className: "cwb-qs-inline-error", role: "alert" }, focusEdit.error) : null,
             h("small", null, `默认 ${focusVal} 分钟：可直接点预设（${QUICK_SETUP_FOCUS_OPTIONS.join(" / ")} 分钟），或在右侧填 ${QUICK_SETUP_FOCUS_MIN}–${QUICK_SETUP_FOCUS_MAX} 之间的任意整数分钟；应用时写入沉浸学习的默认时长。`),
           ),
+          selectedMods.includes("vibe") ? h("div", { className: "cwb-qs-field cwb-qs-vibefield" },
+            h("span", { className: "cwb-qs-field-label" }, "Vibe 学习 · 每日微课目标", h("em", { className: "cwb-qs-count" }, `${quickSetupVibeGoalValue(draft.vibeDailyGoal)} 节`)),
+            h("div", { className: "cwb-qs-seg", role: "group", "aria-label": "每日 Vibe 微课目标" },
+              [1, 2, 3, 4, 5].map((n) => h("button", {
+                key: n,
+                type: "button",
+                className: quickSetupVibeGoalValue(draft.vibeDailyGoal) === n ? "is-on" : "",
+                "aria-pressed": quickSetupVibeGoalValue(draft.vibeDailyGoal) === n,
+                title: `每天完成 ${n} 节可视化微课`,
+                onClick: () => patchDraft({ vibeDailyGoal: n }),
+              }, `${n} 节`)),
+            ),
+            h("div", { className: "cwb-qs-chips" },
+              h("button", {
+                type: "button",
+                className: `cwb-qs-chip${draft.vibeRequireTeach === true ? " is-on" : ""}`,
+                "aria-pressed": draft.vibeRequireTeach === true,
+                title: "开启后：必须先在「换我讲」复述达标（覆盖率 ≥ 80%），才能把这一课标记为已完成",
+                onClick: () => patchDraft({ vibeRequireTeach: draft.vibeRequireTeach !== true }),
+              }, draft.vibeRequireTeach === true ? "✓ 先复述达标再完成" : "先复述达标再完成"),
+              h("button", {
+                type: "button",
+                className: `cwb-qs-chip${draft.vibeAutoNext === true ? " is-on" : ""}`,
+                "aria-pressed": draft.vibeAutoNext === true,
+                title: "开启后：标记本课完成后自动进入下一节微课",
+                onClick: () => patchDraft({ vibeAutoNext: draft.vibeAutoNext !== true }),
+              }, draft.vibeAutoNext === true ? "✓ 完成后自动下一课" : "完成后自动下一课"),
+            ),
+            h("small", null, "应用时写入本机 Vibe 偏好（不改动画布课程库 JSON 与学习进度）：Vibe 面板顶部会显示今日已完成 / 目标，并把「先复述再完成」与自动下一节直接用于学习流程。"),
+          ) : null,
           h("div", { className: "cwb-qs-chips" },
             h("button", {
               type: "button",
@@ -23004,14 +26387,18 @@ window.__ModuleLoader__.load({
           if (draft.videoFolder) parts.push(`文件夹 ${draft.videoFolder} → 「${effectiveVideoCategory}」`);
           const urlCount = (Array.isArray(draft.videoUrls) ? draft.videoUrls : []).length;
           if (urlCount) parts.push(`网址导入 ${urlCount} 条（${(draft.videoUrls || []).reduce((sum, i) => sum + ((i && i.count) || 0), 0)} 个视频）`);
-          return parts.length ? parts.join("；") : "未填文件夹与网址 · 跳过导入";
+          const onlineCount = (Array.isArray(draft.videoOnline) ? draft.videoOnline : []).length;
+          if (onlineCount) parts.push(`AI 找课 ${onlineCount} 门（在线 B 站课程）`);
+          return parts.length ? parts.join("；") : "未填文件夹、网址与 AI 找课 · 跳过导入";
         })() },
         { key: "video-prefs", id: "course", file: "网课播放偏好", text: `默认 ${draft.videoRate}× · ${draft.videoSubtitle === false ? "不自动挂字幕" : "自动挂字幕"}` },
+        { key: "video-goal", id: "course", file: "网课进度目标", text: `每日 ${quickSetupVideoGoalValue(draft.videoDailyMinutes, 5, 360, 30)} 分钟 · 每周 ${quickSetupVideoGoalValue(draft.videoWeeklyMinutes, 20, 2520, 180)} 分钟（只写本机网课目标，不改打卡台账）` },
         { key: "plan", id: "dashboard", file: "规划配置.json", text: `启用计划 ${draftGoalLabel}${(Array.isArray(draft.extraGoals) && draft.extraGoals.length) ? ` + ${draft.extraGoals.length} 个附加目标` : ""} · 周容量 ${summary.weeklyHours}h` },
         { key: "mode", id: "daily", file: "学习模式.json", text: draft.mode === "free" ? "自由学习" : "按计划推进" },
         { key: "schedule", id: "schedule", file: "课表日历.json", text: `${summary.taskCount} 条考试日与阶段待办 · 学期课表保持不动` },
         { key: "notes", id: "sticky", file: "工作台便签.json", text: "3 张起步便签" },
         { key: "focus", id: "immersive", file: "沉浸学习偏好", text: `默认 ${draft.focusMinutes} 分钟` },
+        { key: "vibe", id: "vibe", file: "Vibe 学习偏好（本机）", text: `每日 ${quickSetupVibeGoalValue(draft.vibeDailyGoal)} 节 · ${draft.vibeRequireTeach === true ? "先复述达标再完成" : "可直接标记完成"} · ${draft.vibeAutoNext === true ? "完成后自动下一课" : "手动切换下一课"}` },
       ].filter((row) => (draft.modules || []).includes(row.id));
       const planFileRow = { key: "plan-doc", file: "一键配置方案.json", text: "独立方案 · baseline 备份 · 可一键清除" };
 
@@ -23028,6 +26415,8 @@ window.__ModuleLoader__.load({
         const videoEmParts = [];
         if (draft.videoFolder) videoEmParts.push(`文件夹 → ${effectiveVideoCategory}`);
         if (urlList.length) videoEmParts.push(`网址导入 ${urlList.length} 条 / ${urlVideos} 个视频`);
+        if (summary.onlineCount) videoEmParts.push(`AI 找课 ${summary.onlineCount} 门在线课程`);
+        videoEmParts.push(`目标 ${quickSetupVideoGoalValue(draft.videoDailyMinutes, 5, 360, 30)} 分/天 · ${quickSetupVideoGoalValue(draft.videoWeeklyMinutes, 20, 2520, 180)} 分/周`);
         if (!videoEmParts.length) videoEmParts.push(`${summary.subjectCount} 个分类 · ${draft.videoSubtitle === false ? "不挂字幕" : "挂字幕"}`);
         const unifiedNow = quickSetupUnifiedAnswers(draft, inquiry);
         const captured = quickSetupNormalizeInquiry({ ...unifiedNow, completed: true });
@@ -23127,7 +26516,7 @@ window.__ModuleLoader__.load({
         ),
         h("div", { className: "cwb-qs-note" },
           "写入方式是 ", h("b", null, "独立方案"), "：首次应用前把 6 个配置文件的原文存为基线，再从基线重建本方案内容 —— ",
-          "原有科目、学期课表、事件、便签、视频都保留，你自己加的内容不会被冲掉。之后在 设置 → 学习配置 点「清除一键配置方案」，会按基线逐字节还原并删掉本方案导入的网课拷贝（含网址导入下载的视频）。"),
+          "原有科目、学期课表、事件、便签、视频都保留，你自己加的内容不会被冲掉。之后在 设置 → 学习配置 点「清除一键配置方案」，会按基线逐字节还原并删掉本方案导入的网课拷贝（含网址导入下载的视频；AI 找课选入的在线课程随网课库基线还原移除）。"),
       ); };
 
       const renderDone = () => {
@@ -23135,11 +26524,15 @@ window.__ModuleLoader__.load({
         const brief = applied.summary || {};
         const imported = applied.imported || brief.imported || null;
         const briefUrlCount = imported ? (Array.isArray(imported.url_files) ? imported.url_files.length : (Number(imported.urlFiles) || 0)) : 0;
+        const onlineCount = imported ? (Number(imported.online) || 0) : 0;
+        const importedParts = [];
+        if (imported && imported.folder) importedParts.push(`文件夹→${imported.category || "未分类"}`);
+        if (briefUrlCount) importedParts.push(`网址导入 ${briefUrlCount} 个`);
+        if (onlineCount) importedParts.push(`AI 找课 ${onlineCount} 门`);
         const importedNote = imported
-          ? (imported.folder && briefUrlCount ? `文件夹→${imported.category} + 网址导入 ${briefUrlCount} 个`
-            : briefUrlCount ? `网址导入 ${briefUrlCount} 个 · 已登记进网课库`
-              : `${imported.category || "未分类"} · 找到 ${imported.found} 个`)
-          : "未填文件夹与网址";
+          ? (importedParts.length ? `${importedParts.join(" + ")} · 已登记进网课库`
+            : `${imported.category || "未分类"} · 找到 ${imported.found} 个`)
+          : "未填文件夹、网址与 AI 找课";
         return h("div", { className: "cwb-qs-done" },
           h("div", { className: "cwb-qs-done-mark" }, "✓"),
           h("h3", null, "工作台配好了"),
@@ -23387,7 +26780,7 @@ window.__ModuleLoader__.load({
             h("div", { className: "cwb-wb-setup-line" },
               h("span", null, "网课导入"),
               h("b", null, imported && imported.added
-                ? `${imported.added} 个视频${imported.category ? ` → ${imported.category}` : ""}${imported.folder ? ` · ${imported.folder}` : ""}${imported.urlFiles ? "（含网址导入）" : ""}`
+                ? `${imported.added} 个视频${Number(imported.online) ? `（含 AI 找课 ${Number(imported.online)} 门在线课程）` : ""}${imported.category ? ` → ${imported.category}` : ""}${imported.folder ? ` · ${imported.folder}` : ""}${imported.urlFiles ? "（含网址导入）" : ""}`
                 : "未导入")),
           ),
         ),
@@ -23405,7 +26798,7 @@ window.__ModuleLoader__.load({
         ),
         h("p", { className: "cwb-wb-qsplan-tip" },
           canClear
-            ? "清除会：按基线原样写回科目、规划、课表日历、便签、网课库与学习模式 6 个文件；删除本方案导入时拷贝进网课库的视频与字幕；清理对应的观看历史。错题本、导图、复习记录与你自己新增的内容不受影响。"
+            ? "清除会：按基线原样写回科目、规划、课表日历、便签、网课库与学习模式 6 个文件（AI 找课选入的在线课程随网课库基线一并移除）；删除本方案导入时拷贝进网课库的视频与字幕；清理对应的观看历史。错题本、导图、复习记录与你自己新增的内容不受影响。"
             : "独立方案写入前会先备份原有配置；应用后这里会出现「清除一键配置方案」，一键还原到应用前的原样。"),
       );
     }
@@ -23669,8 +27062,57 @@ window.__ModuleLoader__.load({
       "dsh-control-workbench.video.watchlog.v1": "网课观看记录",
       "cwb-quiz-bank-history-v1": "题库自测历史",
       "dsh-control-workbench.quick-setup-draft.v1": "一键配置草稿",
+      "dsh-control-workbench.english.v1": "英语学习",
+      "dsh-control-workbench.study-flow.v1": "学习流程进度",
+      "dsh-control-workbench.study-flow.history.v1": "学习掌握档案",
+      "dsh-control-workbench.vibe-prefs.v1": "Vibe 学习偏好",
+      "dsh-control-workbench.video.goal.v1": "网课学习目标",
+      "dsh-control-workbench.video.wbview.v1": "网课工作台视图",
+      "dsh-control-workbench.immersive-goal.v1": "沉浸学习目标",
+      "dsh-control-workbench.video.background.pending": "视频背景设置",
+      "dsh-control-workbench.study-mode.v1": "学习流程档位",
+      "dsh-control-workbench.study-load.v1": "今日降载状态",
     };
     const WB_LEARNING_BACKUP_KEYS = Object.keys(WB_LEARNING_BACKUP_LABELS);
+
+    function workbenchBackupChecksum(entries) {
+      const source = entries && typeof entries === "object" ? entries : {};
+      const keys = Object.keys(source).sort();
+      let h1 = 0x811c9dc5;
+      let h2 = 0x9e3779b9;
+      for (const key of keys) {
+        const value = String(source[key] == null ? "" : source[key]);
+        for (let i = 0; i < key.length; i += 1) {
+          h1 = Math.imul(h1 ^ key.charCodeAt(i), 16777619);
+          h2 = Math.imul(h2 ^ key.charCodeAt(i), 2246822519);
+        }
+        h1 = Math.imul(h1 ^ 61, 16777619);
+        for (let i = 0; i < value.length; i += 1) {
+          h1 = Math.imul(h1 ^ value.charCodeAt(i), 16777619);
+          h2 = Math.imul(h2 ^ value.charCodeAt(i), 2246822519);
+        }
+      }
+      return `${(h1 >>> 0).toString(16).padStart(8, "0")}${(h2 >>> 0).toString(16).padStart(8, "0")}`;
+    }
+
+    function workbenchBackupDiff(entries, storage) {
+      const store = storage || workbenchPrefStorage();
+      const items = [];
+      let added = 0;
+      let changed = 0;
+      let same = 0;
+      for (const key of WB_LEARNING_BACKUP_KEYS) {
+        if (typeof (entries || {})[key] !== "string") continue;
+        let current = null;
+        try { current = store ? store.getItem(key) : null; } catch { current = null; }
+        const status = current === null ? "added" : (current === entries[key] ? "same" : "changed");
+        if (status === "added") added += 1;
+        else if (status === "changed") changed += 1;
+        else same += 1;
+        items.push({ key, label: WB_LEARNING_BACKUP_LABELS[key] || key, status });
+      }
+      return { added, changed, same, items };
+    }
 
     function workbenchLearningBackupEntries(storage) {
       const store = storage || workbenchPrefStorage();
@@ -23705,6 +27147,7 @@ window.__ModuleLoader__.load({
         exportedAt: date.toISOString(),
         keys: Object.keys(entries).length,
         entries,
+        checksum: workbenchBackupChecksum(entries),
       };
     }
 
@@ -23716,6 +27159,10 @@ window.__ModuleLoader__.load({
       if (Number(parsed.version) !== WB_LEARNING_BACKUP_VERSION) return { ok: false, error: `备份文件版本不受支持（需要 v${WB_LEARNING_BACKUP_VERSION}）` };
       const rawEntries = parsed.entries;
       if (!rawEntries || typeof rawEntries !== "object" || Array.isArray(rawEntries)) return { ok: false, error: "备份文件缺少有效的学习数据清单" };
+      const hasChecksum = typeof parsed.checksum === "string" && parsed.checksum.length > 0;
+      if (hasChecksum && parsed.checksum !== workbenchBackupChecksum(rawEntries)) {
+        return { ok: false, error: "备份校验码不匹配：文件可能在传输或保存时被改动，请重新导出后再试" };
+      }
       const entries = {};
       let skipped = 0;
       let total = 0;
@@ -23733,7 +27180,22 @@ window.__ModuleLoader__.load({
       if (!count) return { ok: false, error: "备份文件里没有可恢复的本机学习数据项" };
       const exportedAt = typeof parsed.exportedAt === "string" && Number.isFinite(new Date(parsed.exportedAt).getTime()) ? parsed.exportedAt : "";
       const labels = WB_LEARNING_BACKUP_KEYS.filter((key) => typeof entries[key] === "string").map((key) => WB_LEARNING_BACKUP_LABELS[key] || key);
-      return { ok: true, entries, count, skipped, exportedAt, labels };
+      return { ok: true, entries, count, skipped, exportedAt, labels, hasChecksum };
+    }
+
+    function workbenchRestoreBackupSnapshot(snapshot, storage) {
+      const store = storage || workbenchPrefStorage();
+      if (!store || !snapshot || typeof snapshot !== "object") return { restored: 0, failed: 0 };
+      let restored = 0;
+      let failed = 0;
+      for (const key of WB_LEARNING_BACKUP_KEYS) {
+        try {
+          if (typeof snapshot[key] === "string") store.setItem(key, snapshot[key]);
+          else store.removeItem(key);
+          restored += 1;
+        } catch { failed += 1; }
+      }
+      return { restored, failed };
     }
 
     function workbenchApplyLearningBackup(entries, storage) {
@@ -23768,10 +27230,10 @@ window.__ModuleLoader__.load({
 
     /** 设置中心 → 数据备份：导出 / 恢复本机学习数据（自定义内容与学习进度；只写 localStorage，不上传）。 */
     function WbLearningBackupPanel() {
-      const [state, setState] = react.useState({ status: "idle", message: "", error: "", pending: null });
+      const [state, setState] = react.useState({ status: "idle", message: "", error: "", pending: null, undo: null });
       const fileRef = react.useRef(null);
       const summary = workbenchLearningBackupSummary();
-      const resetState = () => setState({ status: "idle", message: "", error: "", pending: null });
+      const resetState = () => setState({ status: "idle", message: "", error: "", pending: null, undo: null });
 
       const exportBackup = () => {
         if (!summary.count) {
@@ -23818,6 +27280,8 @@ window.__ModuleLoader__.load({
               skipped: parsed.skipped,
               exportedAt: parsed.exportedAt,
               labels: parsed.labels,
+              hasChecksum: parsed.hasChecksum,
+              diff: workbenchBackupDiff(parsed.entries),
             },
           });
         };
@@ -23828,9 +27292,10 @@ window.__ModuleLoader__.load({
       const confirmRestore = () => {
         const pending = state.pending;
         if (!pending) return;
+        const before = workbenchLearningBackupEntries();
         const result = workbenchApplyLearningBackup(pending.entries);
         if (!result.applied) {
-          setState({ status: "error", message: "", error: "恢复失败：本机浏览器存储不可用或空间不足", pending: null });
+          setState({ status: "error", message: "", error: "恢复失败：本机浏览器存储不可用或空间不足", pending: null, undo: null });
           return;
         }
         try {
@@ -23842,6 +27307,24 @@ window.__ModuleLoader__.load({
           message: `已恢复 ${result.applied} 类本机学习数据${result.failed ? `（${result.failed} 类写入失败）` : ""}${pending.skipped ? `，已忽略 ${pending.skipped} 项无效或非白名单条目` : ""}。点「刷新工作台」后各模块会重新读取恢复结果。`,
           error: "",
           pending: null,
+          undo: { entries: before },
+        });
+      };
+
+      const undoRestore = () => {
+        const undo = state.undo;
+        if (!undo || !undo.entries) return;
+        const result = workbenchRestoreBackupSnapshot(undo.entries);
+        try {
+          window.dispatchEvent(new window.CustomEvent("dsh-cwb-learning-paths-change"));
+          window.dispatchEvent(new window.CustomEvent("dsh-cwb-task-board-change"));
+        } catch { /* ignore */ }
+        setState({
+          status: "ok",
+          message: `已撤销本次恢复，回到恢复前状态（${result.restored} 类${result.failed ? `，${result.failed} 类失败` : ""}）。刷新工作台后生效。`,
+          error: "",
+          pending: null,
+          undo: null,
         });
       };
 
@@ -23856,7 +27339,7 @@ window.__ModuleLoader__.load({
             h("em", null, `约 ${summary.label} · 仅存当前浏览器`)),
           h("div", { className: "cwb-wb-prefbackup-chips" },
             summary.items.length ? summary.items.map((item) => h("span", { key: item.key, title: `${item.label} · ${item.size}` }, item.label, h("i", null, item.size))) : h("span", null, "暂无本机学习数据")),
-          h("p", { className: "cwb-wb-prefbackup-note" }, "备份范围：任务看板、学习路径、自定义学习资源、自定义 Vibe 微课、导图收藏/标签/自测、微课进度、网课观看记录、题库自测历史与一键配置草稿。不包含笔记文件、错题本、复习/打卡台账、导图原图或视频文件；恢复只写入当前浏览器 localStorage，不上传，也不会改动服务端文件。"),
+          h("p", { className: "cwb-wb-prefbackup-note" }, "备份范围：任务看板、学习路径、自定义学习资源、自定义 Vibe 微课、导图收藏/标签/自测、微课进度、网课观看记录与目标、题库自测历史、一键配置草稿、英语学习、学习流程进度/掌握档案/档位、Vibe 偏好与降载状态。不包含服务端笔记文件、错题本、复习/打卡台账、导图原图或视频文件；恢复前会展示差异与校验码结果，恢复后还可撤销，只写当前浏览器 localStorage，不上传。"),
           h("div", { className: "cwb-wb-prefbackup-actions" },
             h("button", { type: "button", className: "cwb-qs-btn is-primary", onClick: exportBackup }, "⬇ 导出学习数据备份"),
             h("button", { type: "button", className: "cwb-qs-btn", onClick: () => { if (fileRef.current) fileRef.current.click(); } }, "⬆ 选择备份文件恢复"),
@@ -23868,9 +27351,16 @@ window.__ModuleLoader__.load({
           ),
           state.status === "preview" && state.pending ? h("div", { className: "cwb-wb-prefbackup-preview", role: "status" },
             h("b", null, `待恢复：${state.pending.fileName}`),
-            h("small", null, `${state.pending.count} 类学习数据${state.pending.exportedAt ? ` · 导出于 ${workbenchFormatBackupTime(state.pending.exportedAt)}` : ""}${state.pending.skipped ? ` · 将忽略 ${state.pending.skipped} 项无效或非白名单条目` : ""}`),
+            h("small", null, `${state.pending.count} 类学习数据${state.pending.exportedAt ? ` · 导出于 ${workbenchFormatBackupTime(state.pending.exportedAt)}` : ""}${state.pending.skipped ? ` · 将忽略 ${state.pending.skipped} 项无效或非白名单条目` : ""} · ${state.pending.hasChecksum ? "校验码通过" : "旧版备份未带校验码，按兼容模式读取"}`),
             h("p", null, `包含：${state.pending.labels.join("、")}`),
-            h("p", null, "确认后会覆盖当前浏览器里同名的本机学习数据；备份里没有的类别保持原样，不会影响任何服务端文件、笔记文件、复习/打卡或错题台账。恢复后请刷新工作台。"),
+            state.pending.diff ? h("div", { className: "cwb-wb-backup-diff", "data-diff": "preview" },
+              h("span", { className: "is-added" }, `新增 ${state.pending.diff.added}`),
+              h("span", { className: "is-changed" }, `覆盖 ${state.pending.diff.changed}`),
+              h("span", { className: "is-same" }, `相同 ${state.pending.diff.same}`),
+            ) : null,
+            state.pending.diff && state.pending.diff.items.length ? h("p", { className: "cwb-wb-backup-diff-list" },
+              state.pending.diff.items.map((item) => `${item.label}（${item.status === "added" ? "新增" : item.status === "changed" ? "覆盖" : "相同"}）`).join("、")) : null,
+            h("p", null, "确认后会覆盖当前浏览器里同名且内容不同的本机学习数据；备份里没有的类别保持原样，不会影响任何服务端文件、笔记文件、复习/打卡或错题台账。恢复后请刷新工作台。"),
             h("div", { className: "cwb-wb-prefbackup-actions" },
               h("button", { type: "button", className: "cwb-qs-btn is-primary", onClick: confirmRestore }, "确认覆盖恢复"),
               h("button", { type: "button", className: "cwb-qs-btn", onClick: resetState }, "取消"),
@@ -23878,6 +27368,7 @@ window.__ModuleLoader__.load({
           ) : null,
           state.status === "ok" ? h("div", { className: "cwb-wb-prefbackup-msg is-ok", role: "status" },
             h("span", null, state.message),
+            state.undo ? h("button", { type: "button", className: "cwb-qs-btn is-small", onClick: undoRestore }, "撤销本次恢复") : null,
             h("button", { type: "button", className: "cwb-qs-btn is-small", onClick: () => { try { window.location.reload(); } catch { /* ignore */ } } }, "刷新工作台"),
           ) : null,
           state.status === "error" ? h("div", { className: "cwb-wb-prefbackup-msg is-error", role: "alert" }, state.error) : null,
@@ -23885,11 +27376,115 @@ window.__ModuleLoader__.load({
       );
     }
 
+    function workbenchStorageReport() {
+      const store = workbenchPrefStorage();
+      const items = [];
+      let total = 0;
+      if (store) {
+        try {
+          for (let i = 0; i < store.length; i += 1) {
+            const key = store.key(i);
+            if (!key || !(key.indexOf("dsh-control-workbench.") === 0 || key.indexOf("cwb") === 0)) continue;
+            const value = store.getItem(key) || "";
+            const bytes = (key.length + value.length) * 2;
+            total += bytes;
+            let group = "其他本机数据";
+            if (key.indexOf("quick-setup") >= 0) group = "一键配置";
+            else if (key.indexOf("study-flow") >= 0 || key.indexOf("study-mode") >= 0 || key.indexOf("study-load") >= 0) group = "学习流程";
+            else if (key.indexOf("video") >= 0) group = "网课";
+            else if (key.indexOf("vibe") >= 0) group = "Vibe";
+            else if (key.indexOf("english") >= 0) group = "英语";
+            else if (key.indexOf("type-prefs") >= 0 || key.indexOf("preset") >= 0 || key.indexOf("branch") >= 0) group = "外观与偏好";
+            else if (key.indexOf("task-board") >= 0 || key.indexOf("resource") >= 0 || key.indexOf("learning.paths") >= 0 || key.indexOf("mindmap") >= 0) group = "自定义与任务";
+            items.push({ key, group, bytes, size: quickSetupBytesLabel(bytes) || "0 B" });
+          }
+        } catch { /* ignore */ }
+      }
+      items.sort((a, b) => b.bytes - a.bytes);
+      const groups = {};
+      for (const item of items) groups[item.group] = (groups[item.group] || 0) + item.bytes;
+      return { items, total, size: quickSetupBytesLabel(total) || "0 B", groups };
+    }
+
+    const WB_STORAGE_CLEANUP_KEYS = [
+      { key: QUICK_SETUP_DRAFT_KEY, label: "一键配置未应用草稿（不影响已应用方案）" },
+    ];
+
+    function WbStoragePanel() {
+      const [report, setReport] = react.useState(() => workbenchStorageReport());
+      const [quota, setQuota] = react.useState(null);
+      const [armed, setArmed] = react.useState(false);
+      const [message, setMessage] = react.useState("");
+      const refresh = () => setReport(workbenchStorageReport());
+      react.useEffect(() => {
+        let alive = true;
+        if (typeof navigator !== "undefined" && navigator.storage && typeof navigator.storage.estimate === "function") {
+          navigator.storage.estimate().then((est) => {
+            if (alive && est) setQuota({ usage: Number(est.usage) || 0, quota: Number(est.quota) || 0 });
+          }).catch(() => {});
+        }
+        return () => { alive = false; };
+      }, []);
+      const store = workbenchPrefStorage();
+      const cleanable = WB_STORAGE_CLEANUP_KEYS.map((item) => {
+        let size = 0;
+        try { const v = store ? store.getItem(item.key) : null; size = v ? (item.key.length + v.length) * 2 : 0; } catch { size = 0; }
+        return { ...item, size, exists: size > 0 };
+      }).filter((item) => item.exists);
+      const cleanBytes = cleanable.reduce((sum, item) => sum + item.size, 0);
+      const doClean = () => {
+        if (!store) return;
+        let removed = 0;
+        for (const item of cleanable) {
+          try { store.removeItem(item.key); removed += 1; } catch { /* ignore */ }
+        }
+        setArmed(false);
+        setMessage(`已清理 ${removed} 项未应用草稿，释放约 ${quickSetupBytesLabel(cleanBytes) || "0 B"}；任务、学习流程与台账未受影响。`);
+        refresh();
+      };
+      const quotaPct = quota && quota.quota > 0 ? Math.min(100, Math.round(quota.usage / quota.quota * 100)) : null;
+      const warn = report.total > 4 * 1024 * 1024 || (quotaPct !== null && quotaPct >= 80);
+      return h("section", { className: "cwb-wb-settings-group cwb-wb-storage", key: "storage" },
+        h("div", { className: "cwb-wb-settings-title" }, h("b", null, "本机存储空间"), h("span", null, "工作台在本浏览器占用的空间与可安全清理项")),
+        h("div", { className: "cwb-wb-storage-summary" },
+          h("b", null, report.size),
+          h("span", null, `${report.items.length} 个本机键${quotaPct !== null ? ` · 浏览器配额已用 ${quotaPct}%` : " · 配额信息不可用"}`),
+        ),
+        warn ? h("p", { className: "cwb-wb-storage-warn", role: "alert" }, "本机存储接近上限，建议先导出学习数据备份，再清理未应用草稿；不要直接清空浏览器数据。") : null,
+        h("div", { className: "cwb-wb-storage-groups" },
+          Object.keys(report.groups).sort((a, b) => report.groups[b] - report.groups[a]).slice(0, 8).map((name) =>
+            h("span", { key: name }, name, h("i", null, quickSetupBytesLabel(report.groups[name]) || "0 B")),
+          ),
+        ),
+        h("div", { className: "cwb-wb-storage-top" },
+          report.items.slice(0, 5).map((item) => h("div", { key: item.key, title: item.key },
+            h("span", null, item.key.replace(/^dsh-control-workbench\./, "").replace(/^cwb[-.]?/, "cwb · ")),
+            h("b", null, item.size),
+          )),
+        ),
+        h("div", { className: "cwb-wb-prefbackup-actions" },
+          h("button", { type: "button", className: "cwb-qs-btn", onClick: refresh }, "↻ 重新统计"),
+          cleanable.length ? h("button", { type: "button", className: "cwb-qs-btn", onClick: () => setArmed(true) }, `预览清理（${cleanable.length} 项 · ${quickSetupBytesLabel(cleanBytes) || "0 B"}）`) : h("span", { className: "cwb-wb-storage-none" }, "没有可安全清理的未应用草稿"),
+        ),
+        armed && cleanable.length ? h("div", { className: "cwb-wb-prefbackup-preview", role: "status" },
+          h("b", null, "将清理以下未应用草稿（不会动任务、学习流程、台账或备份）："),
+          h("p", null, cleanable.map((item) => `${item.label} · ${quickSetupBytesLabel(item.size) || "0 B"}`).join("；")),
+          h("div", { className: "cwb-wb-prefbackup-actions" },
+            h("button", { type: "button", className: "cwb-qs-btn is-primary", onClick: doClean }, "确认清理"),
+            h("button", { type: "button", className: "cwb-qs-btn", onClick: () => setArmed(false) }, "取消"),
+          ),
+        ) : null,
+        message ? h("p", { className: "cwb-wb-prefbackup-msg is-ok", role: "status" }, message) : null,
+        h("p", { className: "cwb-wb-prefbackup-note" }, "说明：学习数据备份与台账文件不在这里清理；本机 localStorage 只保存进度、草稿与偏好。清理前先导出 JSON 备份可回滚。"),
+      );
+    }
+
     function WorkbenchSettingsDialog(props) {
       const prefs = props.prefs;
       const updatePrefs = props.updatePrefs;
       const onClose = props.onClose;
-      const [tab, setTab] = react.useState("style");
+      const [tab, setTab] = react.useState("common");
+      const [advancedOpen, setAdvancedOpen] = react.useState(false);
       react.useEffect(() => {
         const onKey = (event) => { if (event.key === "Escape") onClose(); };
         window.addEventListener("keydown", onKey);
@@ -24037,6 +27632,18 @@ window.__ModuleLoader__.load({
         ),
         h("div", { className: "cwb-wb-settings-note", key: "widgets-note" }, "所有开关只保存在本机浏览器，不写入学习台账；随时可在左下角「恢复默认」还原。"),
       ];
+      const commonPanel = [
+        styleSection,
+        detailSection,
+        h("section", { className: "cwb-wb-settings-group", key: "common-quick" },
+          h("div", { className: "cwb-wb-settings-title" }, h("b", null, "常用快捷"), h("span", null, "字号、动效与浮窗，改完立即生效")),
+          seg("阅读字号", TYPE_FONT_OPTIONS, "fontSize", "作用于正文、笔记、解析与微课文字"),
+          toggle("界面动效", "全息环旋转、悬浮球呼吸、灯光流动与过渡动画", "motion"),
+          toggle("看板娘卡片", "详细版总览页显示看板娘与台词；简洁版自动收起", "mascot"),
+          toggle("会话浮窗", "右下角悬浮会话对话框与收起后的悬浮球", "chatFloat"),
+          h("p", { className: "cwb-wb-settings-note" }, "推荐配置 = 简洁版 + 关闭界面动效/堆叠看板/浮窗/边缘灯光，适合专注与低配机器。更多布局、灯光、备份与存储选项在下方「高级设置」。"),
+        ),
+      ];
       const backupPanel = [
         h(CwbErrorBoundary, { key: "backup", label: "偏好备份" }, h(WbPrefsBackupPanel, {})),
         h(CwbErrorBoundary, { key: "learning-backup", label: "学习数据备份" }, h(WbLearningBackupPanel, {})),
@@ -24047,7 +27654,8 @@ window.__ModuleLoader__.load({
         h(CwbErrorBoundary, { key: "setup", label: "一键配置" }, h(WbQuickSetupPanel, { prefs, updatePrefs, onClose })),
         h("div", { className: "cwb-wb-settings-note", key: "setup-note" }, "独立方案说明：一键配置写入的是独立方案 —— 首次应用前会把 科目配置、规划配置、课表日历、工作台便签、网课库、学习模式 6 个文件的原文存为基线，可从基线重建，也能「清除一键配置方案」逐字节还原并删掉本方案导入的网课拷贝。原有科目、课程、事件、便签、视频与自定义分类都保留；错题本、导图、复习记录永不受影响。"),
       ];
-      const panels = { style: [styleSection, detailSection], layout: layoutPanel, light: lightPanel, reading: readingPanel, widgets: widgetsPanel, setup: setupPanel, backup: backupPanel };
+      const panels = { common: commonPanel, style: [styleSection, detailSection], layout: layoutPanel, light: lightPanel, reading: readingPanel, widgets: widgetsPanel, setup: setupPanel, backup: backupPanel, storage: [h(CwbErrorBoundary, { key: "storage", label: "存储空间" }, h(WbStoragePanel, {}))] };
+      const visibleTabs = WB_SETTINGS_TABS.filter((item) => item.group === "common" || advancedOpen || tab === item.id);
       const activeTab = WB_SETTINGS_TABS.find((item) => item.id === tab) || WB_SETTINGS_TABS[0];
       return h("div", { className: "cwb-wb-settings-layer", role: "presentation" },
         h("div", { className: "cwb-wb-settings-backdrop", onClick: onClose }),
@@ -24056,13 +27664,13 @@ window.__ModuleLoader__.load({
             h("div", null,
               h("div", { className: "cwb-wb-settings-kicker" }, "WORKBENCH SETTINGS"),
               h("h2", null, "工作台设置"),
-              h("p", null, "风格、布局模块、灯光特效、阅读与组件开关分类管理；本机偏好与学习数据可在「数据备份」导出与恢复。"),
+              h("p", null, "常用设置一屏搞定；布局、灯光、备份等低频项收进「高级设置」。外观与偏好实时生效；仅插件功能开关需要重启 DSH。"),
             ),
             h("button", { type: "button", className: "cwb-wb-settings-close", title: "关闭设置（Esc）", "aria-label": "关闭设置", onClick: onClose }, "×"),
           ),
           h("div", { className: "cwb-wb-settings-main" },
             h("nav", { className: "cwb-wb-settings-nav", role: "tablist", "aria-label": "设置分类", "aria-orientation": "vertical" },
-              WB_SETTINGS_TABS.map((item) => h("button", {
+              visibleTabs.map((item) => h("button", {
                 key: item.id, type: "button", role: "tab",
                 className: `cwb-wb-settings-tab${tab === item.id ? " is-on" : ""}`,
                 "aria-selected": tab === item.id ? "true" : "false",
@@ -24071,13 +27679,19 @@ window.__ModuleLoader__.load({
                 h("i", { className: "cwb-wb-settings-tab-icon", "aria-hidden": "true" }, item.icon),
                 h("span", { className: "cwb-wb-settings-tab-copy" }, h("b", null, item.label), h("small", null, item.hint)),
               )),
+              h("button", {
+                type: "button", className: `cwb-wb-settings-advanced-toggle${advancedOpen ? " is-open" : ""}`,
+                "aria-expanded": advancedOpen ? "true" : "false",
+                onClick: () => setAdvancedOpen((v) => !v),
+              }, advancedOpen ? "收起高级设置 ▴" : "高级设置 ▾"),
             ),
             h("div", { className: "cwb-wb-settings-body", role: "tabpanel", "aria-label": activeTab.label },
-              panels[tab] || panels.style,
+              panels[tab] || panels.common,
             ),
           ),
           h("footer", { className: "cwb-wb-settings-foot" },
             h("button", { type: "button", className: "cwb-wb-settings-reset", onClick: () => updatePrefs(TYPE_DEFAULT_PREFS) }, "恢复默认"),
+            h("button", { type: "button", className: "cwb-wb-settings-recommend", onClick: () => updatePrefs({ ...TYPE_DEFAULT_PREFS, detail: "simple", motion: false, stackBoard: false, chatFloat: false, edgeLight: false }) }, "推荐配置（专注）"),
             h("button", { type: "button", className: "cwb-wb-settings-done", onClick: onClose }, "完成"),
           ),
         ),
@@ -24703,9 +28317,9 @@ window.__ModuleLoader__.load({
 
     const SHORTCUT_GROUPS = [
       {
-        id: "dashboard", title: "学习看板",
+        id: "dashboard", title: "控制学习看板",
         rows: [
-          ["Alt + 1–5", "切换到对应工作台分支"],
+          ["Alt + 1–6", "切换到对应工作台分支"],
           ["Alt + 0", "回到工作台总览"],
           ["Ctrl / ⌘ + K", "全局搜索学习内容、页面与动作"],
           ["?", "打开这张快捷键速查表"],
@@ -24760,7 +28374,8 @@ window.__ModuleLoader__.load({
           ["空格", "开始 / 暂停专注计时"],
           ["← / →", "切换上一套 / 下一套主题"],
           ["T", "开关主题自动轮换"],
-          ["Esc", "退出沉浸学习"],
+          ["G", "设置本轮专注目标"],
+          ["Esc", "关闭目标编辑器 / 退出沉浸学习"],
         ],
       },
     ];
@@ -24820,9 +28435,9 @@ window.__ModuleLoader__.load({
       const wr = d.wrong || {};
       const ph = d.phase || {};
       const ex = d.exam || {};
-      const lines = [`【学习简报】${d.date || ""}${d.weekday ? ` 周${d.weekday}` : ""}`];
+      const lines = [`【控制学习简报】${d.date || ""}${d.weekday ? ` 周${d.weekday}` : ""}`];
       if (ph && ph.id) {
-        lines.push(`阶段：${ph.id} ${ph.name || ""} · 第 ${ph.day || 0}/${ph.total || 0} 天（${ph.pct || 0}%）${ex.days != null ? ` · 距初试 ${ex.days} 天` : ""}`);
+        lines.push(`阶段：${ph.id} ${ph.name || ""} · 第 ${ph.day || 0}/${ph.total || 0} 天（${ph.pct || 0}%）${ex.days != null ? ` · 距${examKindLabel(ex)} ${ex.days} 天` : ""}`);
       }
       lines.push(`打卡：连续 ${ck.streak || 0} 天（最长 ${ck.best || 0} 天）· 今日 ${ck.today_minutes || 0}/${ck.goal || 60} 分钟`);
       lines.push(`到期：复习 ${rv.due || 0} 项（冲刺 ${rv.due_sprint || 0} / 长期 ${rv.due_long || 0}）· 错题 ${wr.due || 0} 道（已过关 ${wr.passed || 0}/${wr.total || 0}）`);
@@ -25126,7 +28741,7 @@ window.__ModuleLoader__.load({
               }, saving ? "保存中…" : "保存修改"),
             ] : [
               h("span", { className: "cwb-card-meta", key: "hint" },
-                editable ? "可编辑台账 · 保存后写回主科目的错题本"
+                editable ? "可编辑台账 · 保存后写回 01-自动控制原理\\错题本.md"
                   : state.meta.source === "06-笔记" ? "只读预览 · 自定义笔记可删除，正文请编辑原文件"
                     : "只读预览 · 内置学习文档受保护"),
               editable && state.status === "ready" ? h("button", {
@@ -25176,7 +28791,7 @@ window.__ModuleLoader__.load({
                 h("option", { value: "sprint" }, "冲刺"),
               )
             : h("span", { className: "cwb-form-static" }, sprint ? "冲刺" : "长期")),
-          field("名称", textInput("name", "text", "例如 数学")),
+          field("名称", textInput("name", "text", "例如 数学一")),
           sprint ? null : field("每周目标（小时）", textInput("hours_week", "number", "4", "0.5")),
           sprint ? field("开始日期", textInput("from", "date")) : null,
           sprint ? field("结束日期", textInput("to", "date")) : null,
@@ -25559,7 +29174,7 @@ window.__ModuleLoader__.load({
       );
     }
 
-    const NOTE_SUBJECTS = ["未分类", "专业课", "基础课", "数学", "英语", "政治", "科研", "规划", "复盘"];
+    const NOTE_SUBJECTS = ["未分类", "自动控制原理", "测控基础", "数学一", "英语一", "科研", "规划", "复盘"];
     const NOTE_TYPES = ["随手笔记", "概念", "方法", "易错", "错题", "实验记录", "阅读", "复盘", "导入文件"];
 
     function ExplainPanel() {
@@ -25705,7 +29320,7 @@ window.__ModuleLoader__.load({
           h("label", { className: "cwb-field" },
             h("span", { className: "cwb-field-label" }, "科目（可选）"),
             h("input", {
-              className: "cwb-input", value: subject, placeholder: "例如：专业课 / 数学 / 英语",
+              className: "cwb-input", value: subject, placeholder: "例如：数学一 / 英语一 / 自控",
               onChange: (event) => setSubject(event.target.value),
             }),
           ),
@@ -25755,7 +29370,10 @@ window.__ModuleLoader__.load({
       return { title: "", subject: "未分类", type: "随手笔记", tags: "", content: "" };
     }
 
-    function NotesPanel() {
+    function NotesPanel(props) {
+      const embedded = Boolean(props && props.embedded);
+      const onCountRef = react.useRef(props && props.onCount);
+      onCountRef.current = props && props.onCount;
       const [state, setState] = react.useState({ status: "loading", data: null, error: null });
       const [subject, setSubject] = react.useState("");
       const [type, setType] = react.useState("");
@@ -25780,6 +29398,7 @@ window.__ModuleLoader__.load({
             setState((prev) => ({ status: prev.data ? "ready" : "error", data: prev.data, error: json.error || "读取笔记失败" }));
           } else {
             setState({ status: "ready", data: json, error: json.error || null });
+            if (onCountRef.current) onCountRef.current(Array.isArray(json.notes) ? json.notes.length : 0);
           }
         } catch (error) {
           setState((prev) => ({
@@ -25924,10 +29543,17 @@ window.__ModuleLoader__.load({
         ),
       ));
 
-      return h(Card, {
-        title: "笔记汇总",
-        meta: data.total ? `${data.total} 篇 · ${subjectCounts.length} 个科目` : "工作台 + 06-笔记",
-      },
+      const noteMeta = data.total ? `${data.total} 篇 · ${subjectCounts.length} 个科目` : "工作台 + 06-笔记";
+      const noteContent = h(react.Fragment, null,
+        embedded ? h("div", { className: "cwb-rl-section-head" },
+          h("div", null,
+            h("h4", null, "学科笔记"),
+            h("span", null, "汇总工作台与 06-笔记 的 Markdown；支持按科目/类型筛选、搜索、新建与阅读正文"),
+          ),
+          h("div", { className: "cwb-rl-doc-actions" },
+            h("span", { className: "cwb-rl-section-count" }, noteMeta),
+          ),
+        ) : null,
         h("div", { className: "cwb-note-tools" },
           h("select", {
             className: "cwb-input", value: subject,
@@ -26034,6 +29660,345 @@ window.__ModuleLoader__.load({
               )
             : h("div", { className: "cwb-empty" }, "还没有笔记。把 Markdown 放进 06-笔记，或点「新建笔记」。")),
         reader ? h(NoteReader, { note: reader, onClose: () => setReader(null), onDelete: deleteNote, onDeleted: handleNoteDeleted }) : null,
+      );
+      return embedded
+        ? h("div", { className: "cwb-rl-view cwb-notes-view" }, noteContent)
+        : h(Card, { title: "笔记汇总", meta: noteMeta }, noteContent);
+    }
+
+    /* ── 试卷模块：整理试卷题目、可选答案与生成逐题解析页 ───────────── */
+
+    function blankPaperDraft() {
+      return { id: "", title: "", subject: "自动控制原理", tags: "", content: "", answer_content: "" };
+    }
+
+    function paperTimeLabel(value) {
+      if (!value) return "";
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return String(value);
+      return date.toLocaleString("zh-CN", { hour12: false, month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+    }
+
+    function PapersPanel(props) {
+      const onCountRef = react.useRef(props && props.onCount);
+      onCountRef.current = props && props.onCount;
+      const [state, setState] = react.useState({ status: "loading", papers: [], error: "" });
+      const [editing, setEditing] = react.useState(null);
+      const [saving, setSaving] = react.useState(false);
+      const [busyId, setBusyId] = react.useState("");
+      const [error, setError] = react.useState("");
+      const [message, setMessage] = react.useState(null);
+      const [confirmId, setConfirmId] = react.useState("");
+      const [openId, setOpenId] = react.useState("");
+
+      const load = react.useCallback(async () => {
+        setState((prev) => ({ ...prev, status: prev.papers.length ? "ready" : "loading", error: "" }));
+        try {
+          const res = await fetch(new URL(PAPERS_URL, document.baseURI).href, { credentials: "include", cache: "no-store" });
+          const json = await res.json().catch(() => null);
+          if (!json) throw new Error(`HTTP ${res.status}：试卷接口返回的不是 JSON`);
+          if (!res.ok || json.ok === false) throw new Error((json && json.error) || `HTTP ${res.status}`);
+          const papers = Array.isArray(json.papers) ? json.papers : [];
+          setState({ status: "ready", papers, error: "" });
+          if (onCountRef.current) onCountRef.current(papers.length);
+        } catch (err) {
+          const text = err && err.message ? err.message : String(err);
+          setState((prev) => ({ status: prev.papers.length ? "ready" : "error", papers: prev.papers, error: text }));
+        }
+      }, []);
+
+      react.useEffect(() => { void load(); }, [load]);
+
+      const postAction = async (payload) => {
+        const res = await fetch(new URL(PAPERS_URL, document.baseURI).href, {
+          method: "POST",
+          credentials: "include",
+          cache: "no-store",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const json = await res.json().catch(() => null);
+        if (!json) throw new Error(`HTTP ${res.status}：试卷接口返回的不是 JSON`);
+        if (!res.ok || json.ok === false) throw new Error((json && json.error) || `HTTP ${res.status}`);
+        return json;
+      };
+
+      const openNew = () => {
+        setError("");
+        setMessage(null);
+        setConfirmId("");
+        setEditing(blankPaperDraft());
+      };
+
+      const openEdit = (paper) => {
+        if (!paper) return;
+        setError("");
+        setMessage(null);
+        setConfirmId("");
+        setEditing({
+          id: paper.id,
+          title: paper.title || "",
+          subject: paper.subject || "未分类",
+          tags: (paper.tags || []).join(", "),
+          content: paper.content || "",
+          answer_content: paper.answer_content || "",
+        });
+      };
+
+      const setDraftField = (key, value) => setEditing((prev) => (prev ? { ...prev, [key]: value } : prev));
+
+      const importPaperFile = async (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (event.target) event.target.value = "";
+        if (!file) return;
+        if (file.size > 1024 * 1024) {
+          setError("导入文件不能超过 1 MB；更大的试卷请拆成多份或直接粘贴文本");
+          return;
+        }
+        try {
+          const text = await file.text();
+          if (!String(text || "").trim()) throw new Error("文件内容为空");
+          setEditing((prev) => {
+            const base = prev || blankPaperDraft();
+            const fromName = String(file.name || "").replace(/\.[^.]+$/, "").trim();
+            return {
+              ...base,
+              title: base.title.trim() ? base.title : fromName,
+              content: text.replace(/^\uFEFF/, "").trim(),
+            };
+          });
+          setError("");
+          setMessage({ text: `已导入「${file.name}」，请检查题号与答案后保存` });
+        } catch (err) {
+          setError(`导入失败：${err && err.message ? err.message : err}`);
+        }
+      };
+
+      const savePaper = async () => {
+        if (!editing || saving) return;
+        if (!editing.title.trim()) { setError("请填写试卷标题"); return; }
+        if (!editing.content.trim()) { setError("请粘贴试卷题目，或导入 Markdown / 文本文件"); return; }
+        setSaving(true);
+        setError("");
+        setMessage(null);
+        try {
+          const json = await postAction({
+            action: "save",
+            paper: {
+              id: editing.id || undefined,
+              title: editing.title,
+              subject: editing.subject,
+              tags: editing.tags,
+              content: editing.content,
+              answer_content: editing.answer_content,
+            },
+          });
+          await load();
+          setEditing(null);
+          setMessage({ text: json.message || "试卷已保存", paperId: json.paper && json.paper.id });
+        } catch (err) {
+          setError(err && err.message ? err.message : String(err));
+        } finally {
+          setSaving(false);
+        }
+      };
+
+      const analyzePaper = async (paper) => {
+        if (!paper || busyId) return;
+        setBusyId(paper.id);
+        setConfirmId("");
+        setError("");
+        setMessage(null);
+        try {
+          const json = await postAction({ action: "analyze", id: paper.id });
+          await load();
+          setOpenId(paper.id);
+          const warning = json.warning ? `（${json.warning}）` : "";
+          setMessage({ text: `${json.message || "解析已生成"}${warning}`, paperId: paper.id, html: json.analysis && json.analysis.html_path ? true : false });
+        } catch (err) {
+          setError(err && err.message ? err.message : String(err));
+        } finally {
+          setBusyId("");
+        }
+      };
+
+      const deletePaper = async (paper) => {
+        if (!paper || busyId) return;
+        if (confirmId !== paper.id) {
+          setConfirmId(paper.id);
+          setMessage(null);
+          return;
+        }
+        setBusyId(paper.id);
+        setError("");
+        setMessage(null);
+        try {
+          const json = await postAction({ action: "delete", id: paper.id });
+          setConfirmId("");
+          if (openId === paper.id) setOpenId("");
+          await load();
+          setMessage({ text: json.message || "试卷已删除" });
+        } catch (err) {
+          setError(err && err.message ? err.message : String(err));
+        } finally {
+          setBusyId("");
+        }
+      };
+
+      const papers = state.papers || [];
+      const subjectOptions = [...new Set([...NOTE_SUBJECTS, ...(editing && editing.subject ? [editing.subject] : [])])];
+      const field = (label, node, full) => h("label", { className: `cwb-field${full ? " cwb-span2" : ""}` },
+        h("span", { className: "cwb-field-label" }, label), node);
+
+      const renderPaperCard = (paper) => {
+        const stats = paper.stats || {};
+        const analysis = paper.analysis || null;
+        const total = Number(stats.question_count) || 0;
+        const answered = Number(stats.answered_count) || 0;
+        const missing = Array.isArray(stats.missing_numbers) ? stats.missing_numbers : [];
+        const rows = analysis && Array.isArray(analysis.summary) ? analysis.summary : [];
+        const analysisAnswered = rows.filter((item) => String(item.answer || "").trim()).length;
+        const analysisSteps = rows.filter((item) => item.has_analysis).length;
+        const busy = busyId === paper.id;
+        return h("article", { className: `cwb-paper-card${openId === paper.id ? " is-open" : ""}`, key: paper.id, "data-paper-id": paper.id },
+          h("div", { className: "cwb-paper-head" },
+            h("div", { className: "cwb-paper-title-wrap" },
+              h("b", { className: "cwb-paper-title" }, paper.title),
+              h("span", { className: "cwb-tag blue" }, paper.subject || "未分类"),
+              (paper.tags || []).map((tag) => h("span", { className: "cwb-mini-tag", key: tag }, tag)),
+            ),
+            h("div", { className: "cwb-paper-actions" },
+              h("button", { className: "cwb-mini", type: "button", disabled: busy || saving, onClick: () => openEdit(paper) }, "✎ 编辑"),
+              h("button", {
+                className: "cwb-mini cwb-paper-analyze", type: "button", disabled: busy || saving,
+                onClick: () => { void analyzePaper(paper); },
+              }, busy ? "解析生成中…" : (analysis ? "↻ 重新生成解析" : "✦ 生成解析")),
+              h("button", {
+                className: `cwb-mini${confirmId === paper.id ? " cwb-paper-del-confirm" : ""}`,
+                type: "button", disabled: busy || saving,
+                onClick: () => { void deletePaper(paper); },
+                onBlur: () => { if (confirmId === paper.id) setConfirmId(""); },
+              }, confirmId === paper.id ? "确认删除" : "删除"),
+            ),
+          ),
+          h("div", { className: "cwb-paper-meta" },
+            h("span", null, `共 ${total} 题`),
+            h("span", null, `含答案 ${answered}/${total}`),
+            missing.length ? h("span", { className: "cwb-paper-missing" }, `待补充：第 ${missing.join("、")} 题`) : null,
+            h("span", null, analysis ? `上次生成 ${paperTimeLabel(analysis.generated_at)}` : "尚未生成解析"),
+            paper.updated_at ? h("span", { className: "cwb-paper-date" }, `更新 ${paperTimeLabel(paper.updated_at)}`) : null,
+          ),
+          analysis && analysis.warning ? h("div", { className: "cwb-warn" }, analysis.warning) : null,
+          analysis
+            ? h("div", { className: "cwb-paper-analysis-bar" },
+                h("span", { className: "cwb-paper-analysis-summary" },
+                  `解析页：${analysisAnswered}/${analysis.total || total} 题含答案 · ${analysisSteps} 题含解题步骤`),
+                analysis.html_path ? h("a", {
+                  className: "cwb-mini cwb-paper-open", href: resourceUrl(analysis.html_path),
+                  target: "_blank", rel: "noopener noreferrer",
+                }, "打开解析页 ↗") : null,
+                analysis.md_path ? h("a", {
+                  className: "cwb-mini", href: resourceUrl(analysis.md_path),
+                  target: "_blank", rel: "noopener noreferrer",
+                }, "Markdown ↗") : null,
+                rows.length ? h("button", {
+                  className: "cwb-mini", type: "button",
+                  onClick: () => setOpenId(openId === paper.id ? "" : paper.id),
+                }, openId === paper.id ? "收起逐题概览" : "逐题概览") : null,
+              )
+            : h("div", { className: "cwb-paper-analysis-bar is-empty" },
+                h("span", null, "还没有解析页；点「生成解析」按题整理答案与解题步骤（原卷没有答案的题不会编造）。"),
+              ),
+          openId === paper.id && rows.length
+            ? h("div", { className: "cwb-paper-summary" },
+                rows.map((item) => h("div", { className: "cwb-paper-summary-row", key: item.number },
+                  h("b", null, `第 ${item.number} 题`),
+                  h("span", { className: "cwb-paper-answer" }, String(item.answer || "").trim() ? `答案：${item.answer}` : "答案待补充（原卷未提供）"),
+                  h("em", null, item.has_analysis ? "含解析" : (String(item.answer || "").trim() ? "仅答案" : "原卷未提供")),
+                )),
+              )
+            : null,
+          h("details", { className: "cwb-paper-source" },
+            h("summary", null, "查看原卷文本"),
+            h("pre", null, paper.content),
+            paper.answer_content ? h("pre", null, paper.answer_content) : null,
+          ),
+        );
+      };
+
+      return h("div", { className: "cwb-rl-view cwb-papers-view" },
+        h("div", { className: "cwb-rl-section-head" },
+          h("div", null,
+            h("h4", null, "试卷与解析"),
+            h("span", null, "粘贴或导入试卷题目，按题号整理；可附带答案/解析区，一键生成逐题解析页"),
+          ),
+          h("div", { className: "cwb-rl-doc-actions" },
+            h("span", { className: "cwb-rl-section-count" }, `${papers.length} 份试卷`),
+            h("button", { className: "cwb-btn primary", type: "button", disabled: saving, onClick: openNew }, "＋ 新建试卷"),
+            h("button", { className: "cwb-mini", type: "button", disabled: state.status === "loading", onClick: () => { void load(); } }, state.status === "loading" ? "读取中…" : "↻ 刷新"),
+          ),
+        ),
+        state.error ? h("div", { className: "cwb-warn" }, state.error) : null,
+        error ? h("div", { className: "cwb-warn", role: "alert" }, error) : null,
+        message ? h("div", { className: "cwb-msg" },
+          message.text,
+          message.paperId && !editing ? (() => {
+            const target = papers.find((item) => item.id === message.paperId);
+            return target && target.analysis && target.analysis.html_path
+              ? h("a", { className: "cwb-mini cwb-paper-msg-link", href: resourceUrl(target.analysis.html_path), target: "_blank", rel: "noopener noreferrer" }, "打开刚生成的解析页 ↗")
+              : null;
+          })() : null,
+        ) : null,
+        editing ? h("div", { className: "cwb-form cwb-paper-form" },
+          h("div", { className: "cwb-form-title" }, editing.id ? "编辑试卷" : "新建试卷"),
+          h("div", { className: "cwb-form-grid" },
+            field("标题", h("input", {
+              className: "cwb-input", value: editing.title, placeholder: "例如：自动控制原理 第三章 小测",
+              onChange: (event) => setDraftField("title", event.target.value),
+            })),
+            field("科目", h("select", {
+              className: "cwb-input", value: editing.subject,
+              onChange: (event) => setDraftField("subject", event.target.value),
+            }, subjectOptions.map((name) => h("option", { value: name, key: name }, name)))),
+            field("标签", h("input", {
+              className: "cwb-input", value: editing.tags, placeholder: "逗号分隔，例如 小测, 根轨迹",
+              onChange: (event) => setDraftField("tags", event.target.value),
+            }), true),
+            field("试卷题目", h("textarea", {
+              className: "cwb-input cwb-textarea cwb-paper-textarea", value: editing.content,
+              placeholder: "按题号粘贴题目，例如：\n1. 一阶系统单位阶跃响应的调节时间约为\nA. 3T  B. 4T  C. 5T  D. 2T\n2. 传递函数 G(s)=1/(s+1) 的极点位于\nA. -1  B. 0\n\n也可在末尾加「参考答案」区：\n参考答案\n1-2 AB\n3. 错误 解析：……",
+              onChange: (event) => setDraftField("content", event.target.value),
+            }), true),
+            field("参考答案 / 解析（可选）", h("textarea", {
+              className: "cwb-input cwb-textarea", value: editing.answer_content,
+              placeholder: "可以单独粘贴在这里，也可以直接写在上面「参考答案」区。\n支持「1. B」「1-5 BCDAB」「3. 错误 解析：……」「5. 解：……」等写法。",
+              onChange: (event) => setDraftField("answer_content", event.target.value),
+            }), true),
+          ),
+          h("div", { className: "cwb-paper-form-tools" },
+            h("label", { className: "cwb-mini cwb-paper-file" },
+              "导入 .md / .txt 文件",
+              h("input", { type: "file", accept: ".md,.markdown,.txt,text/markdown,text/plain", onChange: (event) => void importPaperFile(event) }),
+            ),
+            h("span", { className: "cwb-row-sub" }, "导入会填入题目文本；答案可写在正文末尾或下方单独粘贴"),
+          ),
+          h("div", { className: "cwb-form-actions" },
+            h("button", { className: "cwb-btn primary", type: "button", disabled: saving, onClick: () => void savePaper() }, saving ? "保存中…" : (editing.id ? "保存修改" : "保存试卷")),
+            h("button", {
+              className: "cwb-btn", type: "button", disabled: saving,
+              onClick: () => { setEditing(null); setError(""); },
+            }, "取消"),
+          ),
+        ) : null,
+        state.status === "loading"
+          ? h("div", { className: "cwb-empty" }, "正在读取试卷库…")
+          : (papers.length
+            ? h("div", { className: "cwb-paper-list" }, papers.map(renderPaperCard))
+            : h("div", { className: "cwb-empty cwb-paper-empty" },
+                h("b", null, "试卷库还是空的"),
+                h("span", null, "点「＋ 新建试卷」粘贴或导入一份试卷；保存后点「生成解析」，会生成每题一卡的 HTML 解析页（内含题干、答案、解题步骤）。原卷没有答案的题会标为待补充，不会编造。"),
+                h("span", null, "生成文件位置：06-笔记\\试卷\\解析\\；试卷库：05-工具\\试卷库.json"),
+              )),
       );
     }
 
@@ -26232,7 +30197,7 @@ window.__ModuleLoader__.load({
     const MAP_QUIZ_KEY = "dsh-control-workbench.mindmap-quiz.v1";
     const RESOURCE_PREF_KEY = "dsh-control-workbench.resource-prefs.v1";
 
-    const RESOURCE_VIEW_IDS = ["maps", "sims", "quiz", "calc", "formula", "tools"];
+    const RESOURCE_VIEW_IDS = ["maps", "sims", "quiz", "calc", "formula", "notes", "papers", "tools"];
 
     function readResourcePrefs() {
       const fallback = { view: "maps", views: RESOURCE_VIEW_IDS.slice(), scope: "all", mode: "grid", sort: "recommended" };
@@ -26306,7 +30271,7 @@ window.__ModuleLoader__.load({
     }
 
     function mapSubjectRank(item) {
-      return { "全流程": 0 }[item && item.group] ?? 9;
+      return { "自动控制原理": 0, "测控基础": 1, "全流程": 2 }[item && item.group] ?? 9;
     }
 
     function localDateKey(date = new Date()) {
@@ -26888,7 +30853,7 @@ window.__ModuleLoader__.load({
     const V65_VIBE_STUDIO_KEY = "dsh-control-workbench.vibe-studio.v1";
     const V65_TASK_BOARD_KEY = "dsh-control-workbench.task-board.v1";
     const V65_RESOURCE_VIEWS = ["maps", "sims", "quiz", "calc", "formula", "tools"];
-    const V65_RESOURCE_LABELS = { maps: "知识地图", sims: "仿真实验", quiz: "题库自测", calc: "计算题", formula: "公式卡片", tools: "学习工具" };
+    const V65_RESOURCE_LABELS = { maps: "知识地图", sims: "仿真实验", quiz: "题库自测", calc: "计算题", formula: "公式卡片", notes: "学科笔记", papers: "试卷解析", tools: "学习工具" };
 
     function v65ReadJson(key, fallback) {
       try {
@@ -28348,7 +32313,7 @@ window.__ModuleLoader__.load({
             editing && editing.mode === "override" ? h("div", { className: "cwb-vibe-modal-hint" }, "正在编辑内置微课：只保存本机覆盖，可随时恢复默认。") : null,
             h("div", { className: "cwb-rl-studio-grid" },
               h("label", null, "课程标题"), h("input", { className: "cwb-input", value: draft.title, onChange: (e) => set({ title: e.target.value }), placeholder: "课程标题" }),
-              h("label", null, "分类（学科）"), h("input", { className: "cwb-input", value: draft.subject, onChange: (e) => set({ subject: e.target.value }), placeholder: "例如：专业课" }),
+              h("label", null, "分类（学科）"), h("input", { className: "cwb-input", value: draft.subject, onChange: (e) => set({ subject: e.target.value }), placeholder: "例如：自动控制原理" }),
               h("label", null, "章节"), h("input", { className: "cwb-input", value: draft.chapter, onChange: (e) => set({ chapter: e.target.value }), placeholder: "例如：第 3 章 时域分析" }),
               h("label", null, "标签（逗号分隔）"), h("input", { className: "cwb-input", value: draft.tags, onChange: (e) => set({ tags: e.target.value }), placeholder: "例如：超调量，二阶系统" }),
               h("label", null, "副标题"), h("input", { className: "cwb-input", value: draft.subtitle, onChange: (e) => set({ subtitle: e.target.value }), placeholder: "一句话说明" }),
@@ -28398,6 +32363,8 @@ window.__ModuleLoader__.load({
       const [meta, setMeta] = react.useState(readMapMeta);
       const [v65Studio, setV65Studio] = react.useState(v65ReadResourceStudio);
       const [v65Modal, setV65Modal] = react.useState(null);
+      const [notesCount, setNotesCount] = react.useState(null);
+      const [papersCount, setPapersCount] = react.useState(null);
       const canvasRef = react.useRef(null);
       const dragRef = react.useRef(null);
       const resourceSearchRef = react.useRef(null);
@@ -28408,12 +32375,15 @@ window.__ModuleLoader__.load({
       react.useEffect(() => {
         if (!resourceIntent || !resourceIntent.id || !resourceIntent.view) return undefined;
         setView(resourceIntent.view);
+        if (resourceIntent.view === "notes" || resourceIntent.view === "papers" || resourceIntent.resetFilters || typeof resourceIntent.query === "string") {
+          setDoc(null);
+        }
         if (resourceIntent.resetFilters || typeof resourceIntent.query === "string") {
           setScope("all");
           setQuery(typeof resourceIntent.query === "string" ? resourceIntent.query : "");
           setDoc(null);
         }
-        const labelMap = { maps: "知识地图", sims: "仿真实验", quiz: "题库自测", calc: "计算题", formula: "公式卡片", tools: "学习工具" };
+        const labelMap = { maps: "知识地图", sims: "仿真实验", quiz: "题库自测", calc: "计算题", formula: "公式卡片", notes: "学科笔记", papers: "试卷解析", tools: "学习工具" };
         setIntentNotice({ id: resourceIntent.id, text: `已定位到「${labelMap[resourceIntent.view] || resourceIntent.view}」` });
         const timer = window.setTimeout(() => setIntentNotice(null), 2600);
         return () => window.clearTimeout(timer);
@@ -28433,6 +32403,19 @@ window.__ModuleLoader__.load({
       }, []);
 
       react.useEffect(() => { void load(); }, [load]);
+      react.useEffect(() => {
+        let cancelled = false;
+        const readCount = async (url, key, setter) => {
+          try {
+            const res = await fetch(new URL(url, document.baseURI).href, { credentials: "include", cache: "no-store" });
+            const json = await res.json().catch(() => null);
+            if (!cancelled && res.ok && json && json.ok !== false) setter(Array.isArray(json[key]) ? json[key].length : 0);
+          } catch { /* 分类计数失败不影响资源页 */ }
+        };
+        void readCount(NOTES_URL, "notes", setNotesCount);
+        void readCount(PAPERS_URL, "papers", setPapersCount);
+        return () => { cancelled = true; };
+      }, []);
       react.useEffect(() => {
         try {
           // 保留已存的常用分类顺序（views，含一键配置写入的），只把切换后的 view 提到首位，避免切一次视图就把 views 冲掉
@@ -28555,7 +32538,8 @@ window.__ModuleLoader__.load({
         };
       }).map((item) => v65ApplyResourceOverride(item, v65Studio, "maps"));
 
-      const groupOrder = ["全流程"];
+      const groupOrder = ["自动控制原理", "测控基础", "全流程"];
+      const groupColor = { "自动控制原理": "#5b8cff", "测控基础": "#2ec4a6", "全流程": "#a78bfa" };
       const groupNames = Array.from(new Set(maps.map((item) => item.group || "未分类"))).sort((a, b) => {
         const ai = groupOrder.indexOf(a);
         const bi = groupOrder.indexOf(b);
@@ -28564,9 +32548,6 @@ window.__ModuleLoader__.load({
         if (bi < 0) return -1;
         return ai - bi;
       });
-      const groupColor = {};
-      const GROUP_PALETTE = ["#5b8cff", "#2ec4a6", "#a78bfa", "#f59e0b", "#ef4444", "#06b6d4", "#84cc16"];
-      groupNames.forEach((name, index) => { groupColor[name] = GROUP_PALETTE[index % GROUP_PALETTE.length]; });
       const groupTree = groupNames.map((group) => {
         const items = maps.filter((item) => (item.group || "未分类") === group);
         const categoryMap = new Map();
@@ -29322,6 +33303,8 @@ window.__ModuleLoader__.load({
         { id: "quiz", label: "题库自测", count: tabQuizCount },
         { id: "calc", label: "计算题", count: tabCalcCount },
         { id: "formula", label: "公式卡片", count: tabFormulaCount },
+        { id: "notes", label: "笔记", count: notesCount === null ? "…" : notesCount },
+        { id: "papers", label: "试卷", count: papersCount === null ? "…" : papersCount },
         { id: "tools", label: "学习工具", count: tabToolCount },
       ];
       // 常用分类（views）排到前面：一键配置或偏好里排好的顺序在这里生效，没列到的按原顺序接在后面
@@ -29702,7 +33685,9 @@ window.__ModuleLoader__.load({
         toolDocs.length ? toolDocs.map(renderDocRow) : h("div", { className: "cwb-empty" }, "暂无学习工具。"),
       );
 
-      const viewMap = { maps: mapWorkspace, sims: simView, quiz: quizView, calc: calcView, formula: formulaView, tools: toolsView };
+      const notesView = h(NotesPanel, { embedded: true, onCount: setNotesCount });
+      const papersView = h(PapersPanel, { onCount: setPapersCount });
+      const viewMap = { maps: mapWorkspace, sims: simView, quiz: quizView, calc: calcView, formula: formulaView, notes: notesView, papers: papersView, tools: toolsView };
       const workspaceNode = doc ? docView : (viewMap[view] || mapWorkspace);
 
       const statsWrap = h("div", {
@@ -29778,7 +33763,7 @@ window.__ModuleLoader__.load({
               role: "tab",
               "aria-selected": view === tab.id,
               className: `cwb-rl-tab ${view === tab.id ? "is-on" : ""}${pinnedViewOrder.slice(0, 3).includes(tab.id) ? " is-pinned" : ""}`,
-              onClick: () => { setIntentNotice(null); setView(tab.id); },
+              onClick: () => { setIntentNotice(null); setDoc(null); setView(tab.id); },
             }, h("span", null, tab.label), h("em", null, tab.count)),
           })),
         }),
@@ -29788,7 +33773,7 @@ window.__ModuleLoader__.load({
         title: "学习资源",
         meta: `${mapCount} 导图 · ${categoryCount} 分类`,
         className: "cwb-page-dark",
-        actions: [h("button", { key: "v65-import", type: "button", className: "cwb-mini", title: "为当前资源模块导入或新建条目", onClick: () => setV65Modal({ view, editing: null }) }, "＋ 导入/编辑"), h(TypeMenu, { key: "typemenu" }), ...(layoutActions(layout) || [])],
+        actions: [...(view !== "notes" && view !== "papers" ? [h("button", { key: "v65-import", type: "button", className: "cwb-mini", title: "为当前资源模块导入或新建条目", onClick: () => setV65Modal({ view, editing: null }) }, "＋ 导入/编辑")] : []), h(TypeMenu, { key: "typemenu" }), ...(layoutActions(layout) || [])],
       },
         h("div", { className: "cwb-rl" },
           h(LayoutHint, { editing: layout.editing }),
@@ -29857,12 +33842,32 @@ window.__ModuleLoader__.load({
         : board(normalBody);
     }
 
+    function videoExerciseAnswerDisplay(question) {
+      if (!question) return "";
+      if (question.type === "choice") {
+        const idx = Math.max(0, String(question.answer || "A").charCodeAt(0) - 65);
+        const opt = Array.isArray(question.options) ? question.options[idx] || "" : "";
+        return `${question.answer || "A"}. ${opt}`.trim();
+      }
+      if (question.type === "judge") return question.answer === "true" ? "正确" : "错误";
+      if (question.type === "fill") {
+        const list = Array.isArray(question.accepted) && question.accepted.length ? question.accepted : [question.answer];
+        return list.filter(Boolean).join(" / ");
+      }
+      if (Array.isArray(question.keywords) && question.keywords.length) {
+        return `${question.answer || "（按关键词批改）"}${question.answer ? " · " : ""}关键词：${question.keywords.join("、")}`;
+      }
+      return question.answer || "";
+    }
+
     function VideoPanel(props) {
       const videoIntent = props && props.intent ? props.intent : null;
       const videoIntentId = videoIntent && videoIntent.id ? videoIntent.id : null;
       const [state, setState] = react.useState({ status: "loading", data: null, error: null });
       const [query, setQuery] = react.useState("");
       const [viewPrefs] = react.useState(() => readVideoViewPrefs());
+      const [wbView, setWbView] = react.useState(() => readVideoWbView());
+      const [videoGoal, setVideoGoal] = react.useState(() => readVideoGoal());
       const [category, setCategory] = react.useState(viewPrefs.category);
       const [sort, setSort] = react.useState(viewPrefs.sort);
       const [statusFilter, setStatusFilter] = react.useState("all");
@@ -29900,6 +33905,7 @@ window.__ModuleLoader__.load({
       const [subtitleBusy, setSubtitleBusy] = react.useState(false);
       const [subtitleError, setSubtitleError] = react.useState("");
       const [subtitleMenu, setSubtitleMenu] = react.useState(false);
+      const [subtitleJob, setSubtitleJob] = react.useState(null);
       const [categoryOpen, setCategoryOpen] = react.useState(false);
       const [categoryDraft, setCategoryDraft] = react.useState("");
       const [categoryEdit, setCategoryEdit] = react.useState(null);
@@ -29909,8 +33915,54 @@ window.__ModuleLoader__.load({
       const [importForm, setImportForm] = react.useState({ title: "", category: "未分类", url: "", file: null });
       const [importBusy, setImportBusy] = react.useState(false);
       const [importError, setImportError] = react.useState(null);
+      const [findOpen, setFindOpen] = react.useState(false);
+      const [findTeacher, setFindTeacher] = react.useState("");
+      const [findCourse, setFindCourse] = react.useState("");
+      const [findBusy, setFindBusy] = react.useState(false);
+      const [findError, setFindError] = react.useState("");
+      const [findResults, setFindResults] = react.useState([]);
+      const [findMeta, setFindMeta] = react.useState(null);
+      const [findCategory, setFindCategory] = react.useState("未分类");
+      const [findAdding, setFindAdding] = react.useState("");
+      const [findNotice, setFindNotice] = react.useState("");
+      const [findAddedUrls, setFindAddedUrls] = react.useState([]);
+      const [findSelected, setFindSelected] = react.useState([]);
+      const [findBatchBusy, setFindBatchBusy] = react.useState(false);
+      const [outlineOpen, setOutlineOpen] = react.useState(false);
+      const [playerTab, setPlayerTab] = react.useState("outline");
+      const [outlineImportBusy, setOutlineImportBusy] = react.useState(false);
+      const [outlineImportMsg, setOutlineImportMsg] = react.useState("");
+      const [outlineVideoId, setOutlineVideoId] = react.useState("");
+      const [outlineState, setOutlineState] = react.useState({ status: "idle", outline: null, error: "" });
+      const [outlineAiBusy, setOutlineAiBusy] = react.useState(false);
+      const [outlineCopied, setOutlineCopied] = react.useState(false);
+      const [outlineFrames, setOutlineFrames] = react.useState({});
+      const [outlineFigureErrors, setOutlineFigureErrors] = react.useState({});
+      const [exerciseOpen, setExerciseOpen] = react.useState(false);
+      const [exerciseVideoId, setExerciseVideoId] = react.useState("");
+      const [exerciseState, setExerciseState] = react.useState({ status: "idle", questions: [], attempts: [], stats: null, error: "" });
+      const [exerciseFormOpen, setExerciseFormOpen] = react.useState(false);
+      const [exerciseForm, setExerciseForm] = react.useState({ type: "choice", stem: "", options: ["", "", "", ""], answer: "A", accepted: "", keywords: "", explanation: "" });
+      const [exerciseFormError, setExerciseFormError] = react.useState("");
+      const [exerciseSaving, setExerciseSaving] = react.useState(false);
+      const [exerciseAnswers, setExerciseAnswers] = react.useState({});
+      const [exerciseExtractBusy, setExerciseExtractBusy] = react.useState(false);
+      const [exerciseExtractMsg, setExerciseExtractMsg] = react.useState("");
+      const [exerciseSubmitting, setExerciseSubmitting] = react.useState("");
+      const [exerciseDeleteId, setExerciseDeleteId] = react.useState("");
+      const [classifyOpen, setClassifyOpen] = react.useState(false);
+      const [classifyState, setClassifyState] = react.useState({ status: "idle", items: [], error: "", categories: [], total: 0, unclassified: 0 });
+      const [classifyBusy, setClassifyBusy] = react.useState(false);
+      const [biliUrl, setBiliUrl] = react.useState("");
+      const [biliBusy, setBiliBusy] = react.useState(false);
+      const [biliError, setBiliError] = react.useState("");
+      const [biliPreview, setBiliPreview] = react.useState(null);
+      const [biliSelected, setBiliSelected] = react.useState([]);
+      const [biliCategory, setBiliCategory] = react.useState("未分类");
+      const [biliMode, setBiliMode] = react.useState("local");
       const [playSrc, setPlaySrc] = react.useState("");
       const [playLoading, setPlayLoading] = react.useState(false);
+      const [playLoadNote, setPlayLoadNote] = react.useState("");
       const [playError, setPlayError] = react.useState(null);
       const lastHistoryAt = react.useRef(0);
       const startSent = react.useRef(false);
@@ -29931,6 +33983,24 @@ window.__ModuleLoader__.load({
       const watchRef = react.useRef({ at: 0, pos: 0, acc: 0 });
       const osdTimer = react.useRef(0);
       const osdRef = react.useRef(null);
+      const findSeq = react.useRef(0);
+      const outlineSeq = react.useRef(0);
+      const outlineImportSeq = react.useRef(0);
+      const outlineCaptureSeq = react.useRef(0);
+      const exerciseSeq = react.useRef(0);
+      const pendingSeekRef = react.useRef(null);
+      const outlineCopiedTimer = react.useRef(0);
+      const [outlineLightbox, setOutlineLightbox] = react.useState(null);
+      const handledIntentRef = react.useRef(null);
+      const panelVisible = !(props && props.visible === false);
+      react.useEffect(() => {
+        if (panelVisible) return;
+        // 分支被切走（含键盘快捷键 / 工作台首页）时，顶层弹层要一并收起，避免浮在其他分支上方。
+        setOutlineOpen(false);
+        setOutlineLightbox(null);
+        setOutlineVideoId("");
+        setOutlineState({ status: "idle", outline: null, error: "" });
+      }, [panelVisible]);
 
       const load = react.useCallback(async (force) => {
         try {
@@ -29956,6 +34026,12 @@ window.__ModuleLoader__.load({
       }, [load]);
 
       react.useEffect(() => {
+        const syncGoal = () => setVideoGoal(readVideoGoal());
+        window.addEventListener(VIDEO_GOAL_EVENT, syncGoal);
+        return () => window.removeEventListener(VIDEO_GOAL_EVENT, syncGoal);
+      }, []);
+
+      react.useEffect(() => {
         const onKey = (event) => {
           if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
           const target = event.target;
@@ -29964,7 +34040,7 @@ window.__ModuleLoader__.load({
           const input = videoSearchRef.current;
           const board = input && typeof input.closest === "function" ? input.closest(".cwb-video-board") : null;
           if (!input || !board || typeof board.getClientRects !== "function" || board.getClientRects().length === 0) return;
-          if (board.querySelector(".cwb-video-modal")) return;
+          if (document.querySelector(".cwb-video-modal, .cwb-video-lightbox")) return;
           event.preventDefault();
           input.focus();
           if (typeof input.select === "function") input.select();
@@ -29986,8 +34062,26 @@ window.__ModuleLoader__.load({
       }, [videos]);
       const favoriteSet = react.useMemo(() => new Set(favoriteIds), [favoriteIds]);
       react.useEffect(() => {
+        if (state.status !== "ready" || !state.data) return;
+        const list = Array.isArray(state.data.videos) ? state.data.videos : [];
+        const known = new Set(list.map((video) => video.id));
+        setFavoriteIds((prev) => {
+          const next = prev.filter((id) => known.has(id));
+          return next.length === prev.length ? prev : next;
+        });
+      }, [state.status, state.data]);
+      react.useEffect(() => {
         writeVideoViewPrefs({ sort, category });
       }, [sort, category]);
+      const switchWbView = (view) => {
+        const next = VIDEO_WB_TABS.some((tab) => tab.id === view) ? view : "overview";
+        setWbView(next);
+        writeVideoWbView(next);
+      };
+      const updateVideoGoal = (patch) => {
+        const next = writeVideoGoal({ ...videoGoal, ...(patch || {}) });
+        setVideoGoal(next);
+      };
       react.useEffect(() => {
         if (!categories.length) return;
         if (category !== "全部" && !categories.includes(category)) setCategory("全部");
@@ -30031,14 +34125,9 @@ window.__ModuleLoader__.load({
           return bCreated - aCreated;
         });
       }, [videos, query, category, sort, statusFilter, favoriteSet]);
-      const lastWatched = videos
-        .filter((video) => video.history && Number(video.history.position) > 0)
-        .sort((a, b) => {
-          const at = new Date(a.history.updated_at || 0).getTime();
-          const bt = new Date(b.history.updated_at || 0).getTime();
-          return bt - at;
-        })[0] || null;
+      const hasActiveFilters = Boolean(query.trim()) || category !== "全部" || statusFilter !== "all";
       const selected = videos.find((video) => video.id === selectedId) || null;
+      const outlineVideo = outlineVideoId ? videos.find((video) => video.id === outlineVideoId) || null : null;
       const selectedPlayUrl = selected
         ? (String(selected.play_url || "").startsWith("http")
           ? selected.play_url
@@ -30046,11 +34135,15 @@ window.__ModuleLoader__.load({
         : "";
       const selectedIsLocal = Boolean(selected && selected.source === "local");
       const selectedSubtitleUrl = selected ? String(selected.subtitle_url || "") : "";
+      const subtitleJobRunning = Boolean(subtitleJob && (subtitleJob.status === "queued" || subtitleJob.status === "running"));
       const selectedNoteStamps = Array.from(new Set(String((selected && selected.notes) || "").match(/\[\d{1,2}:\d{2}(?::\d{2})?\]/g) || []));
       const watchedCount = videos.filter((video) => video.history && Number(video.history.position) > 0).length;
       const libraryStats = react.useMemo(() => videoLibraryStats(videos), [videos]);
-      const resumeVideo = lastWatched || videos.find((video) => videoPercent(video) <= 0) || videos[0] || null;
-      const resumeIsFresh = !lastWatched && Boolean(resumeVideo);
+      // 有筛选时只在当前结果内续看，避免从「收藏 / 某分类」跳到筛选外课程；无筛选时保持全库三态。
+      const resumeChoice = videoResumeChoice(hasActiveFilters ? filtered : videos);
+      const resumeVideo = resumeChoice.video;
+      const resumeMode = resumeChoice.mode;
+      const filteredStats = react.useMemo(() => videoLibraryStats(filtered), [filtered]);
       const statusCounts = react.useMemo(() => ({
         all: videos.length,
         learning: videos.filter((video) => { const p = videoPercent(video); return p > 0 && p < 95; }).length,
@@ -30069,9 +34162,11 @@ window.__ModuleLoader__.load({
       react.useEffect(() => {
         let cancelled = false;
         let objectUrl = "";
+        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
         setPlaySrc("");
         setPlayError(null);
         setPlayLoading(false);
+        setPlayLoadNote("");
         if (!selected || !selectedPlayUrl) return undefined;
         if (!selectedIsLocal) {
           setPlaySrc(selectedPlayUrl);
@@ -30080,22 +34175,60 @@ window.__ModuleLoader__.load({
         // 本地视频先整段取成 Blob：dsh-app 协议下 <video> 的 seekable 是 [0,0]，
         // 直接挂流地址会导致进度条拖不动、断点续播也跳不过去；Blob 的 seekable 正常。
         setPlayLoading(true);
+        setPlayLoadNote("正在读取本地视频…");
         void (async () => {
           try {
-            const res = await fetch(selectedPlayUrl, { credentials: "include", cache: "no-store" });
+            const res = await fetch(selectedPlayUrl, {
+              credentials: "include",
+              cache: "no-store",
+              signal: controller ? controller.signal : undefined,
+            });
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const blob = await res.blob();
+            const totalBytes = Math.max(0, Number(res.headers.get("content-length")) || 0);
+            let blob;
+            if (res.body && typeof res.body.getReader === "function") {
+              const reader = res.body.getReader();
+              const chunks = [];
+              let loaded = 0;
+              let lastPaint = 0;
+              while (true) {
+                const part = await reader.read();
+                if (part.done) break;
+                if (cancelled) {
+                  try { await reader.cancel(); } catch { /* 已取消 */ }
+                  return;
+                }
+                if (part.value && part.value.length) chunks.push(part.value);
+                loaded += part.value ? part.value.length : 0;
+                const now = Date.now();
+                if (now - lastPaint >= 120) {
+                  lastPaint = now;
+                  const size = `${(loaded / 1048576).toFixed(loaded >= 10485760 ? 0 : 1)} MB`;
+                  setPlayLoadNote(totalBytes > 0
+                    ? `正在载入本地视频 ${Math.min(100, Math.round(loaded / totalBytes * 100))}% · ${size}`
+                    : `正在载入本地视频 · ${size}`);
+                }
+              }
+              if (cancelled) return;
+              blob = new Blob(chunks, { type: res.headers.get("content-type") || "video/mp4" });
+            } else {
+              blob = await res.blob();
+            }
             if (cancelled) return;
             objectUrl = URL.createObjectURL(blob);
             setPlaySrc(objectUrl);
           } catch (error) {
             if (!cancelled) setPlayError(`视频载入失败：${error && error.message ? error.message : error}`);
           } finally {
-            if (!cancelled) setPlayLoading(false);
+            if (!cancelled) {
+              setPlayLoading(false);
+              setPlayLoadNote("");
+            }
           }
         })();
         return () => {
           cancelled = true;
+          if (controller) controller.abort();
           if (objectUrl) URL.revokeObjectURL(objectUrl);
         };
       }, [selectedId, selectedPlayUrl, selectedIsLocal]);
@@ -30117,6 +34250,7 @@ window.__ModuleLoader__.load({
         setMinimized(false);
         setSubtitleMenu(false);
         setSubtitleError("");
+        setSubtitleJob(selected && selected.subtitle_job ? selected.subtitle_job : null);
         setSubtitleOn(readVideoPref(VIDEO_PREFS.subtitle, "1") !== "0");
         lastHistoryAt.current = 0;
         startSent.current = false;
@@ -30169,6 +34303,54 @@ window.__ModuleLoader__.load({
           if (objectUrl) URL.revokeObjectURL(objectUrl);
         };
       }, [selectedId, selectedSubtitleUrl]);
+
+      // 本地字幕生成任务轮询：完成后刷新视频库，自动挂上新字幕；失败或离开视频时停止。
+      const subtitleJobId = subtitleJob && subtitleJob.id ? String(subtitleJob.id) : "";
+      const subtitleJobStatus = subtitleJob && subtitleJob.status ? String(subtitleJob.status) : "";
+      react.useEffect(() => {
+        if (!subtitleJobId || !selectedId) return undefined;
+        if (subtitleJobStatus === "done") {
+          setSubtitleJob(null);
+          return undefined;
+        }
+        if (subtitleJobStatus === "error") return undefined;
+        let cancelled = false;
+        let timer = 0;
+        const poll = async () => {
+          try {
+            const url = new URL(VIDEO_SUBTITLE_URL, document.baseURI);
+            url.searchParams.set("job", subtitleJobId);
+            const res = await fetch(url.href, { credentials: "include", cache: "no-store" });
+            const json = await res.json().catch(() => null);
+            if (cancelled) return;
+            if (!res.ok || !json || json.ok === false) throw new Error((json && json.error) || `HTTP ${res.status}`);
+            const job = json.job || null;
+            if (!job) throw new Error("任务状态为空");
+            setSubtitleJob(job);
+            if (job.status === "done") {
+              const cues = job.result && job.result.cues ? `（${job.result.cues} 条）` : "";
+              setNotice(`本地字幕已生成${cues}并自动挂上`);
+              await load(true);
+              return;
+            }
+            if (job.status === "error") {
+              const text = job.error || job.message || "本地字幕生成失败";
+              setSubtitleError(text);
+              setNotice(`本地字幕生成失败：${text}`);
+              return;
+            }
+          } catch (error) {
+            if (!cancelled) setSubtitleError(`本地字幕任务状态查询失败：${error && error.message ? error.message : error}`);
+            return;
+          }
+          if (!cancelled) timer = window.setTimeout(poll, 700);
+        };
+        timer = window.setTimeout(poll, 500);
+        return () => {
+          cancelled = true;
+          if (timer) window.clearTimeout(timer);
+        };
+      }, [selectedId, subtitleJobId, subtitleJobStatus, load]);
 
       react.useEffect(() => {
         const player = videoRef.current;
@@ -30238,6 +34420,7 @@ window.__ModuleLoader__.load({
           autoNextTimer.current = 0;
         }
         autoNextPlay.current = Boolean(autoplay);
+        outlineImportSeq.current += 1;
         externalResume.current = null;
         setSelectedId(video.id);
         setMinimized(false);
@@ -30247,13 +34430,380 @@ window.__ModuleLoader__.load({
         setSubtitleMenu(false);
         setCategoryOpen(false);
         setImportError(null);
+        setOutlineImportMsg("");
+        setOutlineFrames({});
+        setOutlineFigureErrors({});
+        setOutlineVideoId(String(video.id));
+        setOutlineState({ status: "loading", outline: null, error: "" });
+        void loadOutline(video, false, null);
+        setExerciseExtractMsg("");
+        setExerciseVideoId(String(video.id));
+        setExerciseState({ status: "idle", questions: [], attempts: [], stats: null, error: "" });
+        if (playerTab === "exercise") {
+          const seq = ++exerciseSeq.current;
+          setExerciseState({ status: "loading", questions: [], attempts: [], stats: null, error: "" });
+          void loadExercise(String(video.id), seq);
+        }
+      };
+
+
+      const loadOutline = async (video, force, previous, options) => {
+        if (!video || !video.id) return;
+        const id = String(video.id);
+        const deep = Boolean(options && options.deep);
+        const seq = ++outlineSeq.current;
+        const requestJson = async (regenerate) => {
+          const target = regenerate
+            ? new URL(VIDEO_OUTLINE_URL, document.baseURI).href
+            : new URL(`${VIDEO_OUTLINE_URL}?id=${encodeURIComponent(id)}`, document.baseURI).href;
+          const init = regenerate
+            ? {
+                method: "POST",
+                credentials: "include",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({ id, force: true, ...(deep ? { deep: true } : {}) }),
+              }
+            : { credentials: "include", cache: "no-store" };
+          const res = await fetch(target, init);
+          const json = await res.json().catch(() => null);
+          if (!json) throw new Error(`HTTP ${res.status}：接口返回的不是 JSON`);
+          if (!res.ok || json.ok === false) throw new Error(json.error || `HTTP ${res.status}`);
+          return json;
+        };
+        setOutlineState({ status: "loading", outline: previous || null, error: "" });
+        try {
+          if (!force) {
+            const cached = await requestJson(false);
+            if (seq !== outlineSeq.current) return;
+            if (cached && cached.outline && !cached.outdated && !videoOutlineNeedsUpgrade(cached.outline)) {
+              setOutlineState({ status: "ready", outline: cached.outline, error: "" });
+              return;
+            }
+          }
+          const json = await requestJson(true);
+          if (seq !== outlineSeq.current) return;
+          if (!json || !json.outline) throw new Error("接口没有返回章节要点");
+          setOutlineState({ status: "ready", outline: json.outline, error: "" });
+          if (deep) {
+            const scan = json.outline.subtitle_scan || {};
+            const checked = Math.max(0, Number(scan.checked_pages) || 0);
+            const hits = Math.max(0, Number(scan.transcript_pages) || 0);
+            setOutlineImportMsg(hits > 0
+              ? `深度检索完成：检查 ${checked} 讲公开字幕，命中 ${hits} 讲，已按真实字幕重新生成知识点总结。`
+              : `深度检索完成：检查 ${checked} 讲，仍未发现公开字幕；可用「重点笔记」补充内容后重新生成。`);
+          }
+        } catch (error) {
+          if (seq !== outlineSeq.current) return;
+          const message = error && error.message ? error.message : String(error);
+          setOutlineState({ status: previous ? "ready" : "error", outline: previous || null, error: message });
+        }
+      };
+
+      const openOutline = (video) => {
+        if (!video || !video.id) return;
+        setPlaylistOpen(false);
+        setPlaylistQuery("");
+        setPlaylistFavOnly(false);
+        setSubtitleMenu(false);
+        setCategoryOpen(false);
+        setFindOpen(false);
+        outlineImportSeq.current += 1;
+        setOutlineCopied(false);
+        setOutlineImportMsg("");
+        setOutlineFrames({});
+        setOutlineFigureErrors({});
+        setOutlineLightbox(null);
+        setOutlineVideoId(String(video.id));
+        setOutlineOpen(true);
+        setOutlineState({ status: "loading", outline: null, error: "" });
+        void loadOutline(video, false, null);
+      };
+
+      const regenerateOutline = (options) => {
+        if (!outlineVideo || outlineState.status === "loading" || outlineAiBusy) return;
+        setOutlineCopied(false);
+        setOutlineImportMsg("");
+        setOutlineFrames({});
+        setOutlineFigureErrors({});
+        setOutlineLightbox(null);
+        void loadOutline(outlineVideo, true, outlineState.outline || null, options || {});
+      };
+
+      // AI 知识点总结：复用已缓存章节，只调用宿主模型提炼概念 / 公式 / 解题步骤；失败保留原有本地内容。
+      const summarizeOutlineAI = async () => {
+        const target = outlineVideo;
+        if (!target || !target.id || outlineState.status === "loading" || outlineAiBusy) return;
+        const id = String(target.id);
+        const seq = ++outlineSeq.current;
+        setOutlineAiBusy(true);
+        setOutlineCopied(false);
+        setOutlineImportMsg("AI 正在逐章提炼重要概念、公式与解题步骤，请稍候…");
+        try {
+          const res = await fetch(new URL(VIDEO_OUTLINE_URL, document.baseURI).href, {
+            method: "POST",
+            credentials: "include",
+            cache: "no-store",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ id, action: "ai-summarize" }),
+          });
+          const json = await res.json().catch(() => null);
+          if (seq !== outlineSeq.current) return;
+          if (!json) throw new Error(`HTTP ${res.status}：接口返回的不是 JSON`);
+          if (!res.ok || json.ok === false) throw new Error(json.error || `HTTP ${res.status}`);
+          if (!json.outline) throw new Error("接口没有返回章节要点");
+          setOutlineState({ status: "ready", outline: json.outline, error: "" });
+          const ai = json.ai || json.outline.ai_summary || {};
+          const okCount = Math.max(0, Number(ai.chapters_ok) || 0);
+          const total = Math.max(0, Number(ai.chapters_total) || 0);
+          const message = json.warning || (total ? `AI 知识点总结完成：${okCount}/${total} 个章节已生成概念、公式与解题步骤。` : "AI 知识点总结完成。");
+          setOutlineImportMsg(message);
+          setNotice(message);
+        } catch (error) {
+          if (seq !== outlineSeq.current) return;
+          const message = `AI 总结失败：${error && error.message ? error.message : String(error)}`;
+          setOutlineImportMsg(message);
+          setOutlineState((prev) => ({ ...prev, error: prev.outline ? prev.error : message }));
+        } finally {
+          setOutlineAiBusy(false);
+        }
+      };
+
+      const closeOutline = () => {
+        outlineSeq.current += 1;
+        outlineImportSeq.current += 1;
+        outlineCaptureSeq.current += 1;
+        setOutlineOpen(false);
+        setOutlineLightbox(null);
+        setOutlineImportMsg("");
+        setOutlineCopied(false);
+        setOutlineFrames({});
+        setOutlineFigureErrors({});
+        const active = selectedId ? videos.find((item) => item.id === selectedId) : null;
+        if (active && playerTab === "outline") {
+          setOutlineVideoId(String(active.id));
+          setOutlineState({ status: "loading", outline: null, error: "" });
+          void loadOutline(active, false, null);
+          return;
+        }
+        setOutlineVideoId("");
+        setOutlineState({ status: "idle", outline: null, error: "" });
       };
 
       react.useEffect(() => {
-        if (!videoIntent || !videoIntent.id || !videoIntent.videoId || state.status !== "ready") return;
+        const outlineVisible = outlineOpen || Boolean(selectedId && outlineVideo && String(outlineVideo.id) === String(selectedId) && playerTab === "outline");
+        if (!outlineVisible || !outlineVideo || !outlineState.outline || outlineState.status !== "ready") {
+          outlineCaptureSeq.current += 1;
+          return undefined;
+        }
+        const seq = ++outlineCaptureSeq.current;
+        const active = () => seq === outlineCaptureSeq.current;
+        setOutlineFrames({});
+        void captureVideoOutlineLocalFrames(outlineVideo, outlineState.outline, active, (key, figureIndex, url) => {
+          if (!active()) return;
+          setOutlineFrames((prev) => ({ ...prev, [`${key}::${figureIndex}`]: url }));
+        });
+        return () => {
+          if (outlineCaptureSeq.current === seq) outlineCaptureSeq.current += 1;
+        };
+      }, [outlineOpen, playerTab, selectedId, outlineState.status, outlineState.outline, outlineVideo && outlineVideo.id, outlineVideo && outlineVideo.play_url]);
+
+      const copyOutlineMarkdown = async () => {
+        if (!outlineState.outline) return;
+        const ok = await copyTextToClipboard(videoOutlineMarkdown(outlineState.outline, outlineVideo || selected));
+        if (!ok) {
+          setOutlineState((prev) => ({ ...prev, error: "复制失败，请手动选择文本复制" }));
+          return;
+        }
+        setOutlineCopied(true);
+        if (outlineCopiedTimer.current) window.clearTimeout(outlineCopiedTimer.current);
+        outlineCopiedTimer.current = window.setTimeout(() => {
+          outlineCopiedTimer.current = 0;
+          setOutlineCopied(false);
+        }, 1800);
+      };
+
+      const jumpOutlineChapter = (chapter) => {
+        if (!outlineVideo || !chapter) return;
+        const target = outlineVideo;
+        const start = Math.max(0, Number(chapter.start) || 0);
+        if (playerTab === "outline" && selectedId === target.id && videoRef.current) {
+          seekTo(start);
+          setNotice(`已跳到 ${videoClock(start)}`);
+          return;
+        }
+        if (selectedId === target.id && videoRef.current) {
+          seekTo(start);
+          closeOutline();
+          setNotice(`已跳到 ${videoClock(start)}`);
+          return;
+        }
+        pendingSeekRef.current = { id: target.id, time: start };
+        openVideo(target, false);
+        if (playerTab === "outline") setOutlineOpen(false);
+        else closeOutline();
+        setNotice(`已打开「${target.title || "未命名网课"}」并定位到 ${videoClock(start)}`);
+      };
+
+      const importOutlineNote = async () => {
+        const target = outlineVideo || selected;
+        if (!target || !target.id || outlineImportBusy) return;
+        if (!outlineState.outline) {
+          setOutlineImportMsg("请先生成章节要点，再导入完整笔记");
+          return;
+        }
+        const importSeq = ++outlineImportSeq.current;
+        setOutlineImportBusy(true);
+        setOutlineImportMsg("");
+        try {
+          const res = await fetch(new URL(VIDEO_OUTLINE_URL, document.baseURI).href, {
+            method: "POST",
+            credentials: "include",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              id: target.id,
+              action: "import-note",
+              subject: target.category && target.category !== "未分类" && target.category !== "全部" ? target.category : undefined,
+            }),
+          });
+          const json = await res.json().catch(() => null);
+          if (!res.ok || !json || json.ok === false) throw new Error((json && json.error) || `HTTP ${res.status}`);
+          const message = json.message || `已导入「${target.title || "未命名网课"}」的完整笔记`;
+          if (importSeq === outlineImportSeq.current) setOutlineImportMsg(message);
+          setNotice(message);
+        } catch (error) {
+          const message = `导入「${target.title || "未命名网课"}」完整笔记失败：${error && error.message ? error.message : String(error)}`;
+          if (importSeq === outlineImportSeq.current) setOutlineImportMsg(message);
+          setNotice(message);
+        } finally {
+          setOutlineImportBusy(false);
+        }
+      };
+
+      const switchPlayerTab = (tab, video) => {
+        const next = ["outline", "notes", "exercise", "ask"].includes(String(tab)) ? String(tab) : "outline";
+        outlineImportSeq.current += 1;
+        setOutlineImportMsg("");
+        setPlayerTab(next);
+        if (!video || !video.id) return;
+        if (next === "outline") {
+          if (outlineVideoId !== video.id || (!outlineState.outline && outlineState.status !== "loading")) {
+            setOutlineImportMsg("");
+            setOutlineCopied(false);
+            setOutlineFrames({});
+            setOutlineFigureErrors({});
+            setOutlineVideoId(String(video.id));
+            setOutlineState({ status: "loading", outline: null, error: "" });
+            void loadOutline(video, false, null);
+          }
+        } else if (next === "exercise") {
+          if (exerciseVideoId !== video.id || exerciseState.status === "idle") {
+            setExerciseExtractMsg("");
+            setExerciseAnswers({});
+            const seq = ++exerciseSeq.current;
+            setExerciseVideoId(String(video.id));
+            setExerciseState({ status: "loading", questions: [], attempts: [], stats: null, error: "" });
+            void loadExercise(String(video.id), seq);
+          }
+        } else if (next === "notes") {
+          setEditingNotes(false);
+        }
+      };
+
+      const extractCourseExercises = async (video) => {
+        if (!video || !video.id || exerciseExtractBusy) return;
+        setExerciseExtractBusy(true);
+        setExerciseExtractMsg("");
+        try {
+          const res = await fetch(new URL(VIDEO_EXERCISE_URL, document.baseURI).href, {
+            method: "POST",
+            credentials: "include",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ action: "extract", video_id: video.id }),
+          });
+          const json = await res.json().catch(() => null);
+          if (!res.ok || !json || json.ok === false) throw new Error((json && json.error) || `HTTP ${res.status}`);
+          if (exerciseVideoId === video.id || selectedId === video.id || exerciseOpen) applyExercisePayload(json);
+          setExerciseExtractMsg(json.message || "自动识别完成");
+        } catch (error) {
+          setExerciseExtractMsg(`自动识别失败：${error && error.message ? error.message : String(error)}`);
+        } finally {
+          setExerciseExtractBusy(false);
+        }
+      };
+
+      react.useEffect(() => () => {
+        if (outlineCopiedTimer.current) window.clearTimeout(outlineCopiedTimer.current);
+      }, []);
+
+      react.useEffect(() => {
+        if (!videoIntent || !videoIntent.id || state.status !== "ready") return;
+        // 同一个 intent 只消费一次：轮询/重载导致状态起伏或组件重挂时，不再把已关闭的章节要点或播放器重新弹出来。
+        if (handledIntentRef.current === videoIntent.id) return;
+        handledIntentRef.current = videoIntent.id;
+        if (!videoIntent.videoId && videoIntent.wbView) {
+          switchWbView(String(videoIntent.wbView) === "library" ? "library" : (String(videoIntent.wbView) === "config" ? "config" : (String(videoIntent.wbView) === "records" ? "records" : "overview")));
+          setCategory("全部");
+          setStatusFilter("all");
+          setQuery(typeof videoIntent.query === "string" ? videoIntent.query : "");
+          if (videoIntent.openImport) {
+            const preferred = category !== "全部" && categories.includes(category) ? category : "未分类";
+            setImportTab(videoIntent.wbView === "config" ? "upload" : "bili");
+            setImportForm((prev) => ({ ...prev, category: preferred }));
+            setBiliCategory(preferred);
+            setImportError(null);
+            setBiliError("");
+            setBiliPreview(null);
+            setBiliSelected([]);
+            setImportOpen(true);
+          }
+          if (videoIntent.openFind) setFindOpen(true);
+          return;
+        }
+        if (!videoIntent.videoId) return;
         const target = videos.find((item) => String(item.id) === String(videoIntent.videoId));
         if (!target) {
           setNotice("没有找到这节网课，可能已被移除");
+          return;
+        }
+        setCategory("全部");
+        setStatusFilter("all");
+        if (videoIntent.outline) {
+          setCategory("全部");
+          setStatusFilter("all");
+          setQuery("");
+          switchWbView("library");
+          openOutline(target);
+          setNotice(`已打开「${target.title}」的章节要点`);
+          return;
+        }
+        if (videoIntent.playerTab) {
+          setCategory("全部");
+          setStatusFilter("all");
+          setQuery("");
+          switchWbView("library");
+          if (isBilibiliVideoUrl(target.url)) {
+            openOutline(target);
+            setNotice(`已定位到「${target.title}」的章节考点（B 站课程在线打开）`);
+            return;
+          }
+          const wantedTab = ["outline", "notes", "exercise", "ask"].includes(String(videoIntent.playerTab)) ? String(videoIntent.playerTab) : "outline";
+          setPlayerTab(wantedTab);
+          openVideo(target, Boolean(videoIntent.autoplay));
+          if (wantedTab === "exercise") {
+            const seq = ++exerciseSeq.current;
+            setExerciseVideoId(String(target.id));
+            setExerciseState({ status: "loading", questions: [], attempts: [], stats: null, error: "" });
+            void loadExercise(String(target.id), seq);
+          }
+          setNotice(`已打开「${target.title}」· ${wantedTab === "outline" ? "章节考点" : wantedTab === "exercise" ? "例题练习" : wantedTab === "notes" ? "重点笔记" : "边看边问"}`);
+          return;
+        }
+        if (videoIntent.openModal === false) {
+          switchWbView("library");
+          setCategory("全部");
+          setStatusFilter("all");
+          setQuery(String(target.title || ""));
+          setNotice(`已定位到「${target.title}」，在列表中点击播放即可`);
           return;
         }
         setCategory("全部");
@@ -30265,6 +34815,7 @@ window.__ModuleLoader__.load({
 
       const closeVideo = () => {
         closingRef.current = true;
+        outlineImportSeq.current += 1;
         if (autoNextTimer.current) {
           window.clearTimeout(autoNextTimer.current);
           autoNextTimer.current = 0;
@@ -30283,6 +34834,44 @@ window.__ModuleLoader__.load({
         setSubtitleMenu(false);
         window.dispatchEvent(new CustomEvent(VIDEO_BG_STOP));
       };
+
+      react.useEffect(() => {
+        const onEscape = (event) => {
+          if (!event || event.key !== "Escape") return;
+          const consume = () => {
+            if (typeof event.preventDefault === "function") event.preventDefault();
+            // 捕获阶段消费 Esc：即使宿主或页面别处先前调用过 preventDefault，章节要点/大图也能正常退出，且不再传给宿主。
+            if (typeof event.stopPropagation === "function") event.stopPropagation();
+          };
+          if (outlineLightbox) { consume(); setOutlineLightbox(null); return; }
+          if (exerciseOpen) { consume(); closeExercise(); return; }
+          if (outlineOpen) { consume(); closeOutline(); return; }
+          if (classifyOpen) { consume(); if (!classifyBusy) setClassifyOpen(false); return; }
+          if (findOpen) { consume(); setFindOpen(false); return; }
+          if (subtitleMenu) { consume(); setSubtitleMenu(false); return; }
+          if (keysOpen) { consume(); setKeysOpen(false); return; }
+          if (playlistOpen) { consume(); setPlaylistOpen(false); return; }
+          const target = event.target;
+          const tag = target && target.tagName ? target.tagName.toLowerCase() : "";
+          if (tag === "input" || tag === "textarea" || tag === "select" || (target && target.isContentEditable)) return;
+          if (categoryOpen) {
+            consume();
+            if (!categoryBusy) setCategoryOpen(false);
+            return;
+          }
+          if (importOpen) {
+            consume();
+            if (!importBusy && !biliBusy) setImportOpen(false);
+            return;
+          }
+          if (selectedId) {
+            consume();
+            closeVideo();
+          }
+        };
+        window.addEventListener("keydown", onEscape, true);
+        return () => window.removeEventListener("keydown", onEscape, true);
+      }, [selectedId, selected, categoryOpen, importOpen, categoryBusy, importBusy, biliBusy, playlistOpen, keysOpen, subtitleMenu, findOpen, outlineOpen, outlineLightbox, exerciseOpen, classifyOpen, classifyBusy]);
 
       const minimizePlayer = () => {
         if (!selected || !selectedPlayUrl) return;
@@ -30428,7 +35017,7 @@ window.__ModuleLoader__.load({
       }, []);
 
       react.useEffect(() => {
-        if (!selectedId || categoryOpen || importOpen) return undefined;
+        if (!selectedId || categoryOpen || importOpen || outlineOpen || exerciseOpen || classifyOpen) return undefined;
         const onKey = (event) => {
           if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
           const target = event.target;
@@ -30520,31 +35109,33 @@ window.__ModuleLoader__.load({
         };
         window.addEventListener("keydown", onKey);
         return () => window.removeEventListener("keydown", onKey);
-      }, [selectedId, categoryOpen, importOpen, duration, rate, filtered, videos]);
+      }, [selectedId, categoryOpen, importOpen, outlineOpen, duration, rate, filtered, videos]);
 
       const saveHistory = (video, position, duration, start) => {
         if (!video || !video.id) return;
         const pos = Math.max(0, Number(position) || 0);
-        const dur = Math.max(0, Number(duration) || 0);
-        const percent = dur > 0 ? Math.min(100, Math.round((pos / dur) * 1000) / 10) : 0;
+        const rawDur = Math.max(0, Number(duration) || 0);
         setState((prev) => {
           if (!prev.data) return prev;
           return {
             ...prev,
             data: {
               ...prev.data,
-              videos: prev.data.videos.map((item) => item.id === video.id
-                ? {
+              videos: prev.data.videos.map((item) => {
+                if (item.id !== video.id) return item;
+                const prevDur = Math.max(0, Number(item.history && item.history.duration) || 0);
+                const dur = rawDur > 0 ? rawDur : prevDur;
+                return {
                   ...item,
                   history: {
                     position: pos,
                     duration: dur,
-                    percent,
+                    percent: dur > 0 ? Math.min(100, Math.round((pos / dur) * 1000) / 10) : 0,
                     plays: Math.max(1, Number(item.history && item.history.plays) || 0),
                     updated_at: new Date().toISOString(),
                   },
-                }
-                : item),
+                };
+              }),
             },
           };
         });
@@ -30552,7 +35143,7 @@ window.__ModuleLoader__.load({
           method: "POST",
           credentials: "include",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ action: "history", id: video.id, position: pos, duration: dur, start: Boolean(start) }),
+          body: JSON.stringify({ action: "history", id: video.id, position: pos, duration: rawDur, start: Boolean(start) }),
         }).catch(() => {});
       };
 
@@ -30566,6 +35157,353 @@ window.__ModuleLoader__.load({
         const json = await res.json().catch(() => null);
         if (!res.ok || !json || json.ok === false) throw new Error((json && json.error) || `HTTP ${res.status}`);
         return json;
+      };
+
+      const exerciseRequest = async (options) => {
+        const res = await fetch(new URL(VIDEO_EXERCISE_URL, document.baseURI).href, {
+          credentials: "include",
+          ...(options || {}),
+        });
+        const json = await res.json().catch(() => null);
+        if (!res.ok || !json || json.ok === false) throw new Error((json && json.error) || `HTTP ${res.status}`);
+        return json;
+      };
+
+      const applyExercisePayload = (json) => {
+        setExerciseState({
+          status: "ready",
+          questions: Array.isArray(json.questions) ? json.questions : [],
+          attempts: Array.isArray(json.attempts) ? json.attempts : [],
+          stats: json.stats || { questions: 0, attempted: 0, mastered: 0, attempts: 0, accuracy: 0 },
+          error: "",
+        });
+      };
+
+      const loadExercise = async (videoId, seq) => {
+        try {
+          const url = new URL(VIDEO_EXERCISE_URL, document.baseURI);
+          url.searchParams.set("video_id", videoId);
+          const res = await fetch(url.href, { credentials: "include", cache: "no-store" });
+          const json = await res.json().catch(() => null);
+          if (seq !== exerciseSeq.current) return;
+          if (!res.ok || !json || json.ok === false) throw new Error((json && json.error) || `HTTP ${res.status}`);
+          applyExercisePayload(json);
+        } catch (error) {
+          if (seq !== exerciseSeq.current) return;
+          setExerciseState((prev) => ({ ...prev, status: "error", error: error && error.message ? error.message : String(error) }));
+        }
+      };
+
+      const resetExerciseForm = () => {
+        setExerciseForm({ type: "choice", stem: "", options: ["", "", "", ""], answer: "A", accepted: "", keywords: "", explanation: "" });
+        setExerciseFormError("");
+      };
+
+      const openExercise = (video) => {
+        if (!video || !video.id) return;
+        setPlaylistOpen(false);
+        setPlaylistQuery("");
+        setPlaylistFavOnly(false);
+        setSubtitleMenu(false);
+        setCategoryOpen(false);
+        setFindOpen(false);
+        setClassifyOpen(false);
+        setOutlineOpen(false);
+        setExerciseOpen(true);
+        setExerciseVideoId(String(video.id));
+        setExerciseFormOpen(false);
+        setExerciseFormError("");
+        setExerciseAnswers({});
+        setExerciseDeleteId("");
+        resetExerciseForm();
+        setExerciseState({ status: "loading", questions: [], attempts: [], stats: null, error: "" });
+        const seq = ++exerciseSeq.current;
+        void loadExercise(String(video.id), seq);
+      };
+
+      const closeExercise = () => {
+        exerciseSeq.current += 1;
+        setExerciseOpen(false);
+        setExerciseVideoId("");
+        setExerciseFormOpen(false);
+        setExerciseFormError("");
+        setExerciseDeleteId("");
+        setExerciseState({ status: "idle", questions: [], attempts: [], stats: null, error: "" });
+      };
+
+      const changeExerciseType = (type) => {
+        setExerciseForm((prev) => {
+          let answer = "";
+          if (type === "choice") answer = /^[A-F]$/.test(prev.answer) ? prev.answer : "A";
+          if (type === "judge") answer = prev.answer === "false" ? "false" : "true";
+          return { ...prev, type, answer };
+        });
+        setExerciseFormError("");
+      };
+
+      const changeExerciseOption = (index, value) => {
+        setExerciseForm((prev) => {
+          const options = prev.options.slice();
+          options[index] = value;
+          let answer = prev.answer;
+          if (answer.charCodeAt(0) - 65 > options.length - 1) answer = "A";
+          return { ...prev, options, answer };
+        });
+      };
+
+      const addExerciseOption = () => {
+        setExerciseForm((prev) => prev.options.length >= 6 ? prev : { ...prev, options: [...prev.options, ""] });
+      };
+
+      const removeExerciseOption = (index) => {
+        setExerciseForm((prev) => {
+          if (prev.options.length <= 2) return prev;
+          const options = prev.options.filter((_, i) => i !== index);
+          let answerIndex = prev.answer.charCodeAt(0) - 65;
+          if (index < answerIndex) answerIndex -= 1;
+          if (answerIndex < 0 || answerIndex >= options.length) answerIndex = 0;
+          return { ...prev, options, answer: String.fromCharCode(65 + answerIndex) };
+        });
+      };
+
+      const saveExercise = async () => {
+        if (exerciseSaving || !exerciseVideoId) return;
+        const form = exerciseForm;
+        if (!form.stem.trim()) { setExerciseFormError("先填写题干，再保存例题"); return; }
+        const payload = {
+          action: "create",
+          video_id: exerciseVideoId,
+          type: form.type,
+          stem: form.stem,
+          explanation: form.explanation,
+        };
+        if (form.type === "choice") {
+          const filled = form.options.map((text, index) => ({ text: String(text || "").trim(), letter: String.fromCharCode(65 + index) })).filter((item) => item.text);
+          payload.options = filled.map((item) => item.text);
+          if (payload.options.length < 2) { setExerciseFormError("单选题至少需要填写 2 个选项"); return; }
+          const answerIndex = filled.findIndex((item) => item.letter === form.answer);
+          if (answerIndex < 0) { setExerciseFormError("正确答案选项不能是空选项"); return; }
+          payload.answer = String.fromCharCode(65 + answerIndex);
+        } else if (form.type === "judge") {
+          payload.answer = form.answer;
+        } else if (form.type === "fill") {
+          payload.answer = form.accepted;
+          if (!form.accepted.trim()) { setExerciseFormError("填空题至少填写一个正确答案（多个答案用 | 分隔）"); return; }
+        } else {
+          payload.answer = form.answer;
+          payload.keywords = form.keywords;
+          if (!form.answer.trim() && !form.keywords.trim()) { setExerciseFormError("简答题至少填写参考答案或批改关键词"); return; }
+        }
+        setExerciseSaving(true);
+        setExerciseFormError("");
+        try {
+          const json = await exerciseRequest({
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          applyExercisePayload(json);
+          resetExerciseForm();
+          setExerciseFormOpen(false);
+          setNotice("例题已保存，可以在下方作答并提交批改");
+        } catch (error) {
+          setExerciseFormError(error && error.message ? error.message : String(error));
+        } finally {
+          setExerciseSaving(false);
+        }
+      };
+
+      const submitExerciseAnswer = async (question) => {
+        if (!question || exerciseSubmitting) return;
+        const answer = String(exerciseAnswers[question.id] || "").trim();
+        if (!answer) { setNotice("先写答案，再提交批改"); return; }
+        setExerciseSubmitting(question.id);
+        try {
+          const json = await exerciseRequest({
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ action: "attempt", question_id: question.id, answer }),
+          });
+          applyExercisePayload(json);
+          const result = json.result || {};
+          setNotice(result.correct ? `批改结果：正确 · ${result.score || 0} 分` : `批改结果：还差一点 · ${result.score || 0} 分`);
+        } catch (error) {
+          setNotice(`批改失败：${error && error.message ? error.message : String(error)}`);
+        } finally {
+          setExerciseSubmitting("");
+        }
+      };
+
+      const deleteExerciseQuestion = async (question) => {
+        if (!question || exerciseSaving) return;
+        if (exerciseDeleteId !== question.id) {
+          setExerciseDeleteId(question.id);
+          return;
+        }
+        setExerciseSaving(true);
+        try {
+          const json = await exerciseRequest({
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ action: "delete", id: question.id }),
+          });
+          applyExercisePayload(json);
+          setExerciseAnswers((prev) => {
+            const next = { ...prev };
+            delete next[question.id];
+            return next;
+          });
+          setExerciseDeleteId("");
+          setNotice("例题已删除");
+        } catch (error) {
+          setNotice(`删除例题失败：${error && error.message ? error.message : String(error)}`);
+        } finally {
+          setExerciseSaving(false);
+        }
+      };
+
+      const openClassifyModal = () => {
+        setOutlineOpen(false);
+        setFindOpen(false);
+        setExerciseOpen(false);
+        setClassifyOpen(true);
+        setClassifyState({ status: "loading", items: [], error: "", categories: categories.slice(), total: videos.length, unclassified: videos.filter((v) => !v.category || v.category === "未分类").length });
+        void (async () => {
+          try {
+            const json = await postVideoAction({ action: "classify" });
+            const list = (Array.isArray(json.suggestions) ? json.suggestions : []).map((item) => ({
+              ...item,
+              target_category: item.suggested_category,
+              selected: item.current_category === "未分类" || item.confidence === "high",
+            }));
+            setClassifyState({
+              status: "ready",
+              items: list,
+              error: "",
+              categories: Array.isArray(json.categories) ? json.categories : categories,
+              total: Number(json.total) || videos.length,
+              unclassified: Number(json.unclassified) || 0,
+            });
+          } catch (error) {
+            setClassifyState({ status: "error", items: [], error: error && error.message ? error.message : String(error), categories: categories.slice(), total: videos.length, unclassified: 0 });
+          }
+        })();
+      };
+
+      const toggleClassifyItem = (videoId) => {
+        setClassifyState((prev) => ({
+          ...prev,
+          error: "",
+          items: prev.items.map((item) => item.video_id === videoId ? { ...item, selected: !item.selected } : item),
+        }));
+      };
+
+      const setClassifyTarget = (videoId, target) => {
+        setClassifyState((prev) => ({
+          ...prev,
+          error: "",
+          items: prev.items.map((item) => item.video_id === videoId ? { ...item, selected: true, target_category: target } : item),
+        }));
+      };
+
+      const applyClassify = async () => {
+        if (classifyBusy) return;
+        const picked = classifyState.items.filter((item) => item.selected);
+        if (!picked.length) {
+          setClassifyState((prev) => ({ ...prev, error: "先勾选至少一条要应用的分类建议" }));
+          return;
+        }
+        setClassifyBusy(true);
+        setClassifyState((prev) => ({ ...prev, error: "" }));
+        try {
+          const json = await postVideoAction({
+            action: "classify-apply",
+            items: picked.map((item) => ({ id: item.video_id, category: item.target_category })),
+          });
+          await load(true);
+          setClassifyOpen(false);
+          setNotice(json.message || "自动分类已应用");
+        } catch (error) {
+          setClassifyState((prev) => ({ ...prev, error: error && error.message ? error.message : String(error) }));
+        } finally {
+          setClassifyBusy(false);
+        }
+      };
+
+      const parseBiliCourse = async () => {
+        const rawUrl = biliUrl.trim();
+        if (!rawUrl) { setBiliError("先粘贴 B 站视频、分 P 或合集链接"); return; }
+        if (biliBusy) return;
+        setBiliBusy(true);
+        setBiliError("");
+        setBiliPreview(null);
+        setBiliSelected([]);
+        try {
+          const json = await postVideoAction({ action: "bili-preview", url: rawUrl });
+          const items = Array.isArray(json.items) ? json.items : [];
+          const preview = { ...json, items };
+          setBiliPreview(preview);
+          setBiliSelected([]);
+          setNotice(json.total > items.length
+            ? `课程目录较长，先列出前 ${items.length} 节，请勾选要导入的课时`
+            : `已解析到 ${items.length} 节课程，请勾选要导入的课时`);
+        } catch (error) {
+          setBiliError(error && error.message ? error.message : String(error));
+        } finally {
+          setBiliBusy(false);
+        }
+      };
+
+      const toggleBiliItem = (key) => {
+        if (!key) return;
+        if (biliSelected.includes(key)) {
+          setBiliSelected(biliSelected.filter((item) => item !== key));
+          setBiliError("");
+          return;
+        }
+        if (biliSelected.length >= 20) {
+          setBiliError("一次最多选择 20 节；可先导入这批，再回来继续选择");
+          return;
+        }
+        setBiliError("");
+        setBiliSelected([...biliSelected, key]);
+      };
+
+      const selectAllBili = () => {
+        if (!biliPreview || !Array.isArray(biliPreview.items)) return;
+        const keys = biliPreview.items.slice(0, 20).map((item) => item.key);
+        setBiliSelected(keys);
+        setBiliError(biliPreview.items.length > 20 ? "一次最多选择 20 节，已勾选前 20 节" : "");
+      };
+
+      const clearBiliSelection = () => {
+        setBiliSelected([]);
+        setBiliError("");
+      };
+
+      const submitBiliImport = async () => {
+        if (biliBusy) return;
+        if (!biliPreview || !Array.isArray(biliPreview.items) || !biliPreview.items.length) {
+          setBiliError("先点「解析课程列表」，再勾选要导入的课时");
+          return;
+        }
+        const picked = biliPreview.items.filter((item) => biliSelected.includes(item.key));
+        if (!picked.length) { setBiliError("至少勾选一节课再导入"); return; }
+        const category = biliCategory.trim() || "未分类";
+        setBiliBusy(true);
+        setBiliError("");
+        try {
+          const json = await postVideoAction({ action: "bili-import", items: picked, category, mode: biliMode });
+          await load(true);
+          setImportOpen(false);
+          setBiliPreview(null);
+          setBiliSelected([]);
+          setNotice(json.message || "B 站课程已导入");
+        } catch (error) {
+          setBiliError(error && error.message ? error.message : String(error));
+        } finally {
+          setBiliBusy(false);
+        }
       };
 
       const saveMarkerList = async (next, message) => {
@@ -30731,6 +35669,35 @@ window.__ModuleLoader__.load({
         }
       };
 
+      const startLocalSubtitle = async () => {
+        if (!selected || subtitleBusy || subtitleJobRunning) return;
+        if (!selectedIsLocal) {
+          setSubtitleError("只有本地视频支持本地生成字幕；在线课程请使用「上传 .srt / .vtt」");
+          return;
+        }
+        setSubtitleBusy(true);
+        setSubtitleError("");
+        try {
+          const res = await fetch(new URL(VIDEO_SUBTITLE_URL, document.baseURI).href, {
+            method: "POST",
+            credentials: "include",
+            cache: "no-store",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ action: "generate", id: selected.id }),
+          });
+          const json = await res.json().catch(() => null);
+          if (!res.ok || !json || json.ok === false) throw new Error((json && json.error) || `HTTP ${res.status}`);
+          setSubtitleJob(json.job || null);
+          setNotice(json.message || "已开始本地生成字幕，可继续播放或做其他事情");
+        } catch (error) {
+          const message = error && error.message ? error.message : String(error);
+          setSubtitleError(message);
+          setNotice(`本地字幕生成失败：${message}`);
+        } finally {
+          setSubtitleBusy(false);
+        }
+      };
+
       const clearSubtitle = async () => {
         if (!selected || subtitleBusy) return;
         setSubtitleBusy(true);
@@ -30784,6 +35751,23 @@ window.__ModuleLoader__.load({
         player.playbackRate = rate;
         player.loop = loop;
         player.muted = muted;
+        const pendingSeek = pendingSeekRef.current;
+        if (pendingSeek && pendingSeek.id === selected.id) {
+          pendingSeekRef.current = null;
+          resumeDone.current = true;
+          externalResume.current = null;
+          const target = Math.max(0, Math.min(total > 0 ? total : pendingSeek.time, Number(pendingSeek.time) || 0));
+          try {
+            player.currentTime = target;
+            setCurrentTime(target);
+          } catch { /* 还没加载完时忽略 */ }
+          setNotice(target > 0 ? `已跳到 ${videoClock(target)}` : "已从开头开始");
+          if (autoNextPlay.current) {
+            autoNextPlay.current = false;
+            void player.play().catch(() => {});
+          }
+          return;
+        }
         const external = externalResume.current;
         if (external && external.id === selected.id) {
           externalResume.current = null;
@@ -30894,6 +35878,13 @@ window.__ModuleLoader__.load({
         if (!selected) return;
         if (typeof window.confirm === "function" && !window.confirm("清除这个视频的观看进度并从头开始？只重置观看进度，不影响重点笔记和节点。")) return;
         const player = videoRef.current;
+        const total = Math.max(
+          0,
+          Number(player && player.duration) || 0,
+          Number(duration) || 0,
+          Number(selected.history && selected.history.duration) || 0,
+          Number(selected.duration) || 0,
+        );
         if (player) {
           try { player.pause(); } catch { /* 播放器未就绪 */ }
           try { player.currentTime = 0; } catch { /* 尚未加载完 */ }
@@ -30903,7 +35894,7 @@ window.__ModuleLoader__.load({
         resumeTarget.current = 0;
         resumeDone.current = true;
         startSent.current = false;
-        saveHistory(selected, 0, 0, false);
+        saveHistory(selected, 0, total, false);
         setNotice("已清除观看进度，回到开头");
       };
 
@@ -30962,6 +35953,7 @@ window.__ModuleLoader__.load({
           const json = await res.json().catch(() => null);
           if (!res.ok || !json || json.ok === false) throw new Error((json && json.error) || `HTTP ${res.status}`);
           if (selectedId === video.id) setSelectedId("");
+          setFavoriteIds((prev) => prev.filter((id) => id !== video.id));
           await load(true);
           setNotice((json && json.message) || (isLocal ? "已删除视频文件并移除记录" : "已移除在线链接"));
         } catch (error) {
@@ -31105,6 +36097,20 @@ window.__ModuleLoader__.load({
             h("b", null, percent > 0 ? `${Math.round(percent)}%` : "未看"),
             h("button", {
               type: "button",
+              className: "cwb-video-mini cwb-video-outline-entry",
+              title: "自动生成章节课件 / 知识点 / 重点",
+              "aria-haspopup": "dialog",
+              onClick: (event) => { event.stopPropagation(); openOutline(video); },
+            }, "✦ 要点"),
+            h("button", {
+              type: "button",
+              className: "cwb-video-mini cwb-video-exercise-entry",
+              title: "自建例题、作答并自动批改",
+              "aria-haspopup": "dialog",
+              onClick: (event) => { event.stopPropagation(); openExercise(video); },
+            }, "✎ 例题"),
+            h("button", {
+              type: "button",
               className: "cwb-video-mini is-danger",
               title: video.source === "url" ? "移除在线链接" : "删除视频记录并同时删除本地视频文件与关联字幕",
               onClick: (event) => { event.stopPropagation(); void deleteVideo(video); },
@@ -31113,11 +36119,178 @@ window.__ModuleLoader__.load({
         );
       };
 
+      const findCategoryOptions = react.useMemo(() => {
+        const named = categories.filter((name) => name && name !== "全部");
+        return Array.from(new Set(["未分类", ...named]));
+      }, [categories]);
+
+      react.useEffect(() => {
+        if (!findCategoryOptions.includes(findCategory)) setFindCategory("未分类");
+      }, [findCategoryOptions, findCategory]);
+
+      const videoUrlMatchesFound = (video, item) => {
+        if (!video || !item) return false;
+        if (item.bvid) {
+          const bv = String(video.url || "").match(/BV[0-9A-Za-z]{10}/);
+          if (bv && bv[0] === item.bvid) return true;
+        }
+        const left = String(video.url || "").trim().replace(/\/+$/, "");
+        const right = String(item.url || "").trim().replace(/\/+$/, "");
+        return Boolean(left && right && left === right);
+      };
+
+      const findCourseInLibrary = (item) => {
+        if (!item) return false;
+        if (findAddedUrls.includes(item.url)) return true;
+        return videos.some((video) => videoUrlMatchesFound(video, item));
+      };
+
+      const openFindModal = () => {
+        setFindError("");
+        setFindNotice("");
+        const fallback = findCategoryOptions.includes("未分类") ? "未分类" : (findCategoryOptions[0] || "未分类");
+        const preferred = category !== "全部" && category !== "未分类" && findCategoryOptions.includes(category) ? category : fallback;
+        setFindCategory(preferred);
+        setFindOpen(true);
+      };
+
+      const runVideoFind = async (teacherValue, courseValue) => {
+        const teacher = String(typeof teacherValue === "string" ? teacherValue : findTeacher).trim();
+        const course = String(typeof courseValue === "string" ? courseValue : findCourse).trim();
+        if (!teacher && !course) {
+          setFindError("至少填写老师姓名或课程名称");
+          setFindResults([]);
+          setFindMeta(null);
+          return;
+        }
+        const seq = ++findSeq.current;
+        setFindBusy(true);
+        setFindError("");
+        setFindNotice("");
+        setFindResults([]);
+        setFindMeta(null);
+        try {
+          const res = await fetch(new URL(VIDEO_FIND_URL, document.baseURI).href, {
+            method: "POST",
+            credentials: "include",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ teacher, course }),
+          });
+          const json = await res.json().catch(() => null);
+          if (seq !== findSeq.current) return;
+          if (!res.ok || !json || json.ok === false) throw new Error((json && json.error) || `HTTP ${res.status}`);
+          const list = Array.isArray(json.results) ? json.results : [];
+          setFindResults(list);
+          setFindSelected([]);
+          setFindMeta({
+            teacher: json.teacher || teacher,
+            course: json.course || course,
+            keyword: json.keyword || [teacher, course].filter(Boolean).join(" "),
+            count: list.length,
+            note: json.note || "",
+            cached: Boolean(json.cached),
+          });
+        } catch (error) {
+          if (seq !== findSeq.current) return;
+          setFindError(`找课失败：${error && error.message ? error.message : String(error)}`);
+          setFindResults([]);
+          setFindMeta(null);
+        } finally {
+          if (seq === findSeq.current) setFindBusy(false);
+        }
+      };
+
+      const addFoundCourse = async (item) => {
+        if (!item || !item.url || findAdding || findBatchBusy) return;
+        if (findCourseInLibrary(item)) {
+          setFindNotice("这门课已经在网课库里了");
+          return;
+        }
+        const targetCategory = findCategory || "未分类";
+        setFindAdding(item.bvid || item.url);
+        setFindError("");
+        setFindNotice("");
+        try {
+          const res = await fetch(new URL(VIDEOS_URL, document.baseURI).href, {
+            method: "POST",
+            credentials: "include",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              action: "add-url",
+              url: item.url,
+              title: item.title,
+              category: targetCategory,
+            }),
+          });
+          const json = await res.json().catch(() => null);
+          if (!res.ok || !json || json.ok === false) throw new Error((json && json.error) || `HTTP ${res.status}`);
+          setFindAddedUrls((prev) => Array.from(new Set([...prev, item.url])));
+          await load(true);
+          setFindNotice(`已加入网课库《${item.title}》，归入「${targetCategory}」。可以继续添加或关闭窗口。`);
+          setNotice(`已加入网课库：${item.title}`);
+        } catch (error) {
+          setFindError(`加入失败：${error && error.message ? error.message : String(error)}`);
+        } finally {
+          setFindAdding("");
+        }
+      };
+
+      const findItemKey = (item) => String(item && (item.bvid || item.url) || "");
+      const toggleFindSelect = (item) => {
+        if (!item || !item.url || findCourseInLibrary(item)) return;
+        const key = findItemKey(item);
+        setFindSelected((prev) => prev.includes(key) ? prev.filter((value) => value !== key) : [...prev, key]);
+      };
+      const findAddSelected = async () => {
+        if (findBatchBusy || findAdding) return;
+        const chosen = findResults.filter((item) => item && item.url && findSelected.includes(findItemKey(item)) && !findCourseInLibrary(item));
+        if (!chosen.length) {
+          setFindNotice("请先勾选要导入的课程；已加入网课库的课程无需重复选择。");
+          return;
+        }
+        const targetCategory = findCategory || "未分类";
+        setFindBatchBusy(true);
+        setFindError("");
+        setFindNotice("");
+        const added = [];
+        const failed = [];
+        for (const item of chosen) {
+          try {
+            const res = await fetch(new URL(VIDEOS_URL, document.baseURI).href, {
+              method: "POST",
+              credentials: "include",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ action: "add-url", url: item.url, title: item.title, category: targetCategory }),
+            });
+            const json = await res.json().catch(() => null);
+            if (!res.ok || !json || json.ok === false) throw new Error((json && json.error) || `HTTP ${res.status}`);
+            added.push(item);
+            setFindAddedUrls((prev) => Array.from(new Set([...prev, item.url])));
+          } catch (error) {
+            failed.push(`${item.title || item.url}（${error && error.message ? error.message : String(error)}）`);
+          }
+        }
+        if (added.length) {
+          await load(true);
+          setNotice(`已批量导入 ${added.length} 门网课到「${targetCategory}」`);
+        }
+        setFindSelected((prev) => prev.filter((key) => !added.some((item) => findItemKey(item) === key)));
+        setFindBatchBusy(false);
+        if (added.length) setFindNotice(`已导入已选课程 ${added.length} 门，全部归入「${targetCategory}」。${failed.length ? `另有 ${failed.length} 门失败。` : "可以继续搜索或关闭窗口。"}`);
+        if (failed.length) setFindError(`有 ${failed.length} 门加入失败：${failed.slice(0, 3).join("；")}`);
+      };
+
+      const findSelectable = findResults.filter((item) => item && item.url && !findCourseInLibrary(item));
+      const findSelectedReady = findSelectable.filter((item) => findSelected.includes(findItemKey(item)));
+      const findAllSelected = findSelectable.length > 0 && findSelectedReady.length === findSelectable.length;
+      const toggleFindSelectAll = () => {
+        setFindSelected(findAllSelected ? [] : findSelectable.map((item) => findItemKey(item)));
+      };
       const importModal = importOpen ? h("div", {
         className: "cwb-video-modal",
         role: "dialog",
         "aria-modal": "true",
-        onClick: () => { if (!importBusy) setImportOpen(false); },
+        onClick: () => { if (!importBusy && !biliBusy) setImportOpen(false); },
       },
         h("div", { className: "cwb-video-modal-card cwb-video-import-card", onClick: (event) => event.stopPropagation() },
           h("div", { className: "cwb-video-modal-head" },
@@ -31125,16 +36298,16 @@ window.__ModuleLoader__.load({
               h("b", null, "导入网课"),
               h("span", null, "视频库在 06-笔记\\网课，大文件可直接放进目录后扫描"),
             ),
-            h("button", { type: "button", className: "cwb-video-modal-close", onClick: () => setImportOpen(false), "aria-label": "关闭" }, "×"),
+            h("button", { type: "button", className: "cwb-video-modal-close", disabled: importBusy || biliBusy, onClick: () => { if (!importBusy && !biliBusy) setImportOpen(false); }, "aria-label": "关闭" }, "×"),
           ),
           h("div", { className: "cwb-video-import-body" },
             h("div", { className: "cwb-video-import-tabs" },
-              [["upload", "上传视频"], ["link", "添加链接"], ["scan", "扫描目录"]].map(([id, label]) =>
+              [["upload", "上传视频"], ["link", "添加链接"], ["bili", "B 站自选导入"], ["scan", "扫描目录"]].map(([id, label]) =>
                 h("button", {
                   key: id,
                   type: "button",
                   className: importTab === id ? "is-on" : "",
-                  onClick: () => { setImportTab(id); setImportError(null); },
+                  onClick: () => { if (!importBusy && !biliBusy) { setImportTab(id); setImportError(null); setBiliError(""); } },
                 }, label),
               ),
             ),
@@ -31162,21 +36335,85 @@ window.__ModuleLoader__.load({
             importTab === "scan" ? h("div", { className: "cwb-video-import-hint" },
               "扫描 06-笔记\\网课 及其子目录：子目录名会自动作为分类。把大视频放进去后点下面的按钮即可。",
             ) : null,
-            importTab !== "scan" ? h("div", { className: "cwb-video-field" },
+            importTab === "bili" ? h("div", { className: "cwb-video-bili-import" },
+              h("div", { className: "cwb-video-field" },
+                h("label", null, "B 站课程链接（视频页 / 多 P 分集 / 合集）"),
+                h("div", { className: "cwb-video-bili-urlrow" },
+                  h("input", {
+                    type: "url",
+                    placeholder: "https://www.bilibili.com/video/BV...",
+                    value: biliUrl,
+                    onChange: (event) => setBiliUrl(event.target.value),
+                    onKeyDown: (event) => { if (event.key === "Enter") { event.preventDefault(); void parseBiliCourse(); } },
+                    "aria-label": "B 站课程链接",
+                  }),
+                  h("button", { type: "button", className: "cwb-btn", disabled: biliBusy, onClick: () => void parseBiliCourse() }, biliBusy && !biliPreview ? "解析中…" : "解析列表"),
+                ),
+                h("div", { className: "cwb-video-import-hint" }, "粘贴视频页、合集页或带 ?p= 的分 P 链接；解析后自行勾选要导入的课时，不会自动全选超长列表。"),
+              ),
+              biliError ? h("div", { className: "cwb-video-import-error", role: "alert" }, biliError) : null,
+              biliPreview ? h("div", { className: "cwb-video-bili-result" },
+                h("div", { className: "cwb-video-bili-meta" },
+                  h("b", null, biliPreview.title || "B 站课程"),
+                  h("span", null, `${biliPreview.owner ? `${biliPreview.owner} · ` : ""}共 ${biliPreview.total} 节${biliPreview.truncated ? ` · 先显示前 ${biliPreview.items.length} 节` : ""}${biliPreview.collection ? " · 合集" : ""}`),
+                ),
+                h("div", { className: "cwb-video-bili-tools" },
+                  h("button", { type: "button", className: "cwb-video-mini", onClick: selectAllBili }, "全选前 20 节"),
+                  h("button", { type: "button", className: "cwb-video-mini", onClick: clearBiliSelection }, "清空选择"),
+                  h("span", null, `已选 ${biliSelected.length} / ${biliPreview.items.length}`),
+                ),
+                h("div", { className: "cwb-video-bili-list", role: "group", "aria-label": "可导入的 B 站课时列表" },
+                  biliPreview.items.map((item, index) => {
+                    const checked = biliSelected.includes(item.key);
+                    return h("label", { key: item.key, className: `cwb-video-bili-item${checked ? " is-on" : ""}` },
+                      h("input", { type: "checkbox", checked, onChange: () => toggleBiliItem(item.key) }),
+                      h("span", { className: "cwb-video-bili-idx" }, String(index + 1).padStart(2, "0")),
+                      h("span", { className: "cwb-video-bili-main" },
+                        h("b", null, item.title || `第 ${index + 1} 节`),
+                        h("em", null, `${item.duration ? videoDurationLabel(item.duration) : "时长未知"} · ${item.bvid}${item.kind === "episode" ? " · 合集分集" : (item.page > 1 ? ` · P${item.page}` : "")}`)),
+                    );
+                  }),
+                ),
+                h("div", { className: "cwb-video-bili-options" },
+                  h("div", { className: "cwb-video-field" },
+                    h("label", null, "导入方式"),
+                    h("div", { className: "cwb-video-bili-modes" },
+                      h("label", null, h("input", { type: "radio", name: "cwb-bili-mode", checked: biliMode === "local", onChange: () => setBiliMode("local") }), "下载到本地网课库"),
+                      h("label", null, h("input", { type: "radio", name: "cwb-bili-mode", checked: biliMode === "online", onChange: () => setBiliMode("online") }), "仅加入在线课程（不下载）"),
+                    ),
+                    h("div", { className: "cwb-video-import-hint" }, biliMode === "local"
+                      ? "视频与公开字幕保存到 06-笔记\\网课\\<分类>，按勾选顺序逐节下载；一次最多 20 节，请保持窗口打开。"
+                      : "只保存标题和 B 站链接，点击课程时用系统浏览器打开，不占用本地存储。"),
+                  ),
+                  h("div", { className: "cwb-video-field" },
+                    h("label", null, "归入分类"),
+                    h("input", {
+                      type: "text",
+                      list: "cwb-video-categories-bili",
+                      placeholder: "未分类 / 自动控制原理 / 新分类",
+                      value: biliCategory,
+                      onChange: (event) => setBiliCategory(event.target.value),
+                    }),
+                    h("datalist", { id: "cwb-video-categories-bili" }, categories.map((name) => h("option", { key: name, value: name }))),
+                  ),
+                ),
+              ) : null,
+            ) : null,
+            importTab !== "scan" && importTab !== "bili" ? h("div", { className: "cwb-video-field" },
               h("label", null, "标题（可留空）"),
               h("input", {
                 type: "text",
-                placeholder: "例如：专业课 第 3 讲",
+                placeholder: "例如：自动控制原理 第 3 讲",
                 value: importForm.title,
                 onChange: (event) => setImportForm((prev) => ({ ...prev, title: event.target.value })),
               }),
             ) : null,
-            importTab !== "scan" ? h("div", { className: "cwb-video-field" },
+            importTab !== "scan" && importTab !== "bili" ? h("div", { className: "cwb-video-field" },
               h("label", null, "分类"),
               h("input", {
                 type: "text",
                 list: "cwb-video-categories",
-                placeholder: "专业课 / 基础课 / 新分类",
+                placeholder: "数学一 / 自动控制原理 / 新分类",
                 value: importForm.category,
                 onChange: (event) => setImportForm((prev) => ({ ...prev, category: event.target.value })),
               }),
@@ -31185,10 +36422,13 @@ window.__ModuleLoader__.load({
             importError ? h("div", { className: "cwb-video-import-error" }, importError) : null,
           ),
           h("div", { className: "cwb-note-dialog-foot" },
-            h("button", { type: "button", className: "cwb-btn", disabled: importBusy, onClick: () => setImportOpen(false) }, "取消"),
-            h("button", { type: "button", className: "cwb-btn primary", disabled: importBusy, onClick: () => void submitImport() },
-              importBusy ? "处理中…" : (importTab === "scan" ? "扫描目录" : "导入"),
-            ),
+            h("button", { type: "button", className: "cwb-btn", disabled: importBusy || biliBusy, onClick: () => setImportOpen(false) }, "取消"),
+            importTab === "bili"
+              ? h("button", { type: "button", className: "cwb-btn primary", disabled: biliBusy || !biliPreview || !biliSelected.length, onClick: () => void submitBiliImport() },
+                  biliBusy && biliPreview ? "正在导入…" : `${biliMode === "local" ? "下载并导入" : "加入网课库"}${biliSelected.length ? ` (${biliSelected.length})` : ""}`)
+              : h("button", { type: "button", className: "cwb-btn primary", disabled: importBusy, onClick: () => void submitImport() },
+                  importBusy ? "处理中…" : (importTab === "scan" ? "扫描目录" : "导入"),
+                ),
           ),
         ),
       ) : null;
@@ -31213,7 +36453,7 @@ window.__ModuleLoader__.load({
                 value: categoryDraft,
                 onChange: (event) => setCategoryDraft(event.target.value),
                 onKeyDown: (event) => { if (event.key === "Enter") { event.preventDefault(); void createCategory(); } },
-                placeholder: "新分类名，例如：专业课",
+                placeholder: "新分类名，例如：自动控制原理",
                 "aria-label": "新分类名",
               }),
               h("button", { type: "button", className: "cwb-btn primary", disabled: categoryBusy || !categoryDraft.trim(), onClick: () => void createCategory() }, categoryBusy ? "处理中…" : "新建"),
@@ -31280,13 +36520,1086 @@ window.__ModuleLoader__.load({
       if (statusFilter !== "all") activeFilterParts.push(`状态「${videoStatusLabels[statusFilter] || statusFilter}」`);
       const activeFilterSummary = activeFilterParts.join(" · ");
 
+      const findModal = findOpen ? h("div", {
+        className: "cwb-video-modal",
+        role: "dialog",
+        "aria-modal": "true",
+        "aria-label": "AI 找课",
+        onClick: () => { if (!findBusy) setFindOpen(false); },
+      },
+        h("div", { className: "cwb-video-modal-card cwb-video-find-card", onClick: (event) => event.stopPropagation() },
+          h("div", { className: "cwb-video-modal-head" },
+            h("div", { className: "cwb-video-modal-title" },
+              h("b", null, "✦ AI 找课"),
+              h("span", null, "输入老师姓名和课程名称，在 B 站公开课中按相关度找课；找到后一键加入网课库"),
+            ),
+            h("button", { type: "button", className: "cwb-video-modal-close", onClick: () => setFindOpen(false), "aria-label": "关闭" }, "×"),
+          ),
+          h("div", { className: "cwb-video-find-body" },
+            h("div", { className: "cwb-video-find-form" },
+              h("div", { className: "cwb-video-find-field" },
+                h("label", { htmlFor: "cwb-video-find-teacher" }, "老师姓名"),
+                h("input", {
+                  id: "cwb-video-find-teacher",
+                  autoFocus: true,
+                  value: findTeacher,
+                  maxLength: 40,
+                  onChange: (event) => setFindTeacher(event.target.value),
+                  onKeyDown: (event) => { if (event.key === "Enter") { event.preventDefault(); if (!findBusy) void runVideoFind(); } },
+                  placeholder: "例如：卢京潮（可留空）",
+                  "aria-label": "老师姓名",
+                }),
+              ),
+              h("div", { className: "cwb-video-find-field" },
+                h("label", { htmlFor: "cwb-video-find-course" }, "课程名称"),
+                h("input", {
+                  id: "cwb-video-find-course",
+                  value: findCourse,
+                  maxLength: 80,
+                  onChange: (event) => setFindCourse(event.target.value),
+                  onKeyDown: (event) => { if (event.key === "Enter") { event.preventDefault(); if (!findBusy) void runVideoFind(); } },
+                  placeholder: "例如：自动控制原理（至少填一项）",
+                  "aria-label": "课程名称",
+                }),
+              ),
+              h("button", {
+                type: "button",
+                className: "cwb-video-find-submit",
+                disabled: findBusy,
+                onClick: () => void runVideoFind(),
+              }, findBusy ? "找课中…" : "✦ 开始找课"),
+            ),
+            h("div", { className: "cwb-video-find-hint" },
+              h("span", null, "试试："),
+              [["卢京潮", "自动控制原理"], ["宋浩", "高等数学"], ["汤家凤", "高等数学"]].map(([teacher, course]) =>
+                h("button", {
+                  key: `${teacher}-${course}`,
+                  type: "button",
+                  className: "cwb-video-find-example",
+                  disabled: findBusy,
+                  onClick: () => {
+                    setFindTeacher(teacher);
+                    setFindCourse(course);
+                    void runVideoFind(teacher, course);
+                  },
+                }, `${teacher} · ${course}`),
+              ),
+              h("span", null, "至少填一项；老师 + 课程一起填会优先匹配双命中。"),
+            ),
+            findNotice ? h("div", { className: "cwb-video-find-notice", role: "status" }, findNotice) : null,
+            findError ? h("div", { className: "cwb-video-find-error", role: "alert" }, findError) : null,
+            findMeta ? h("div", { className: "cwb-video-find-bar" },
+              h("span", null, "搜索：", h("b", null, findMeta.keyword)),
+              h("span", null, findMeta.count > 0 ? `按相关度排列 ${findMeta.count} 条` : "没有命中结果"),
+              findMeta.cached ? h("span", null, "· 5 分钟内缓存") : null,
+              h("label", { className: "cwb-video-find-cat" },
+                h("span", null, "加入分类"),
+                h("select", {
+                  value: findCategory,
+                  onChange: (event) => setFindCategory(event.target.value),
+                  "aria-label": "加入网课库的分类",
+                }, findCategoryOptions.map((name) => h("option", { key: name, value: name }, name))),
+              ),
+              findResults.length ? h("div", { className: "cwb-video-find-batchbar" },
+                h("button", {
+                  type: "button",
+                  className: "cwb-video-find-selall",
+                  disabled: !findSelectable.length || findBatchBusy || findAdding !== "",
+                  onClick: toggleFindSelectAll,
+                }, findSelectable.length ? (findAllSelected ? "取消全选" : `全选可选（${findSelectable.length}）`) : "没有可选课程"),
+                h("button", {
+                  type: "button",
+                  className: "cwb-video-find-batch",
+                  disabled: !findSelectedReady.length || findBatchBusy || findAdding !== "",
+                  title: findSelectedReady.length ? `把已勾选的 ${findSelectedReady.length} 门课一次加入「${findCategory || "未分类"}」` : "先勾选课程再加入",
+                  onClick: () => void findAddSelected(),
+                }, findBatchBusy ? `正在导入 ${findSelectedReady.length} 门…` : `＋ 导入已选课程（${findSelectedReady.length}）`),
+              ) : null,
+            ) : null,
+            findBusy
+              ? h("div", { className: "cwb-video-find-state", role: "status" },
+                  h("span", { className: "cwb-video-find-spinner", "aria-hidden": "true" }),
+                  h("b", null, "正在找课…"),
+                  h("span", null, "正在检索 B 站公开课，并按老师 / 课程命中与播放热度排序"),
+                )
+              : findResults.length
+                ? h("div", { className: "cwb-video-find-list" },
+                    findResults.map((item, index) => {
+                      const already = findCourseInLibrary(item);
+                      const adding = findAdding === (item.bvid || item.url);
+                      const both = Boolean(item.teacher_matched && item.course_matched);
+                      const rawReasons = Array.isArray(item.match_reasons) ? item.match_reasons : [];
+                      const reasons = rawReasons.filter((reason) => !(both && reason === "老师 + 课程双命中")).slice(0, 2);
+                      return h("div", { key: item.bvid || item.url || index, className: `cwb-video-find-item${findSelected.includes(findItemKey(item)) ? " is-selected" : ""}` },
+                        h("input", {
+                          type: "checkbox",
+                          className: "cwb-video-find-check",
+                          checked: already || findSelected.includes(findItemKey(item)),
+                          disabled: already || findBatchBusy,
+                          title: already ? "已在网课库中" : "勾选后可用「导入已选课程」批量加入",
+                          "aria-label": `选择课程 ${item.title || "未命名课程"}`,
+                          onChange: () => toggleFindSelect(item),
+                        }),
+                        h("span", { className: "cwb-video-find-rank", "aria-label": `第 ${index + 1} 条` }, String(index + 1).padStart(2, "0")),
+                        h("div", { className: "cwb-video-find-main" },
+                          h("div", { className: "cwb-video-find-title", title: item.title }, item.title || "未命名课程"),
+                          h("div", { className: "cwb-video-find-meta" },
+                            both ? h("span", { className: "cwb-video-find-badge is-both" }, "老师 + 课程双命中") : null,
+                            reasons.map((reason, reasonIndex) => h("span", {
+                              key: `${reason}-${reasonIndex}`,
+                              className: `cwb-video-find-badge ${reason.includes("老师") || reason.includes("UP 主") ? "is-teacher" : reason.includes("课程") ? "is-course" : ""}`,
+                            }, reason)),
+                            item.author ? h("span", null, `UP：${item.author}`) : null,
+                            item.play ? h("span", null, `▶ ${videoFindPlayLabel(item.play)}`) : null,
+                            videoFindDurationLabel(item.duration_seconds, item.duration) ? h("span", null, `⏱ ${videoFindDurationLabel(item.duration_seconds, item.duration)}`) : null,
+                            item.pubdate ? h("span", null, videoFindDateLabel(item.pubdate)) : null,
+                          ),
+                          item.description ? h("div", { className: "cwb-video-find-desc", title: item.description }, item.description) : null,
+                        ),
+                        h("div", { className: "cwb-video-find-actions" },
+                          h("button", {
+                            type: "button",
+                            className: "cwb-video-find-add",
+                            disabled: already || findAdding !== "" || findBatchBusy,
+                            title: already ? "这门课已经在网课库里了" : `以在线 B 站课程加入「${findCategory || "未分类"}」`,
+                            onClick: () => void addFoundCourse(item),
+                          }, already ? "✓ 已加入" : adding ? "加入中…" : "＋ 加入网课库"),
+                          h("a", {
+                            className: "cwb-video-find-open",
+                            href: item.url,
+                            target: "_blank",
+                            rel: "noopener noreferrer",
+                          }, "B 站打开 ↗"),
+                        ),
+                      );
+                    }),
+                  )
+                : findMeta
+                  ? h("div", { className: "cwb-video-find-state" },
+                      h("b", null, "没有找到匹配的公开课"),
+                      h("span", null, "可以试试只填课程名、缩短关键词，或者直接到 B 站网页查看。"),
+                    )
+                  : h("div", { className: "cwb-video-find-state" },
+                      h("b", null, "输入老师 + 课程名开始找课"),
+                      h("span", null, "例如：老师「卢京潮」+ 课程「自动控制原理」。结果来自 B 站公开视频搜索，按相关度排序，支持一键加入网课库。"),
+                    ),
+            h("div", { className: "cwb-video-find-foot" },
+              h("span", null, "找课结果来自 B 站公开视频搜索，不代表付费课程；加入后作为「B 站课程」在线条目，点卡片用浏览器打开。"),
+              findMeta && findMeta.keyword ? h(react.Fragment, null,
+                h("a", { href: `https://search.bilibili.com/all?keyword=${encodeURIComponent(findMeta.keyword)}`, target: "_blank", rel: "noopener noreferrer" }, "去 B 站网页搜索 ↗"),
+                h("a", { href: `https://www.bing.com/search?q=${encodeURIComponent(`${findMeta.keyword} 网课`)}`, target: "_blank", rel: "noopener noreferrer" }, "Bing 搜索 ↗"),
+              ) : null,
+            ),
+          ),
+        ),
+      ) : null;
+
+const outlineZoomProps = (payload) => ({
+        role: "button",
+        tabIndex: 0,
+        title: "点击放大查看",
+        "aria-label": `放大查看：${payload && payload.caption ? payload.caption : "配图"}`,
+        onClick: (event) => {
+          if (event && typeof event.stopPropagation === "function") event.stopPropagation();
+          setOutlineLightbox(payload);
+        },
+        onKeyDown: (event) => {
+          if (!event) return;
+          if (event.key === "Enter" || event.key === " ") {
+            if (typeof event.preventDefault === "function") event.preventDefault();
+            if (typeof event.stopPropagation === "function") event.stopPropagation();
+            setOutlineLightbox(payload);
+          }
+        },
+      });
+
+      const renderOutlineFigureGallery = (chapter, chapterIndex, chapterKey, start) => {
+        const zoomTitle = chapter.title || `第 ${chapterIndex} 讲`;
+        const figures = outlineChapterFigures(chapter);
+        const sourceFigures = figures.length ? figures : [{ kind: "concept" }];
+        const descriptors = [];
+        sourceFigures.forEach((rawFigure, figureIndex) => {
+          const figure = rawFigure && typeof rawFigure === "object" ? rawFigure : { kind: "concept" };
+          const failKey = `${chapterKey}::${figureIndex}`;
+          if (outlineFigureErrors[failKey]) return;
+          if (figure.kind === "local-frame") {
+            const captured = outlineFrames[failKey];
+            if (!captured) return; // 尚未截到这一帧时先不显示；全部未就绪时下方回退概念图
+            descriptors.push({ type: "frame", figure, src: captured, failKey });
+          } else if (figure.kind === "bili-sprite" && figure.url) {
+            descriptors.push({ type: "sprite", figure, failKey });
+          } else if (figure.kind === "image" && figure.url) {
+            descriptors.push({ type: "image", figure, failKey });
+          } else {
+            descriptors.push({ type: "concept" });
+          }
+        });
+        if (!descriptors.length) descriptors.push({ type: "concept" });
+        const items = descriptors.map((descriptor) => {
+          const figure = descriptor.figure || {};
+          if (descriptor.type === "frame") {
+            return {
+              kind: "image",
+              src: descriptor.src,
+              title: zoomTitle,
+              caption: figure.caption || `视频画面 · ${videoClock(figure.time || start)}`,
+            };
+          }
+          if (descriptor.type === "sprite") {
+            return {
+              kind: "sprite",
+              src: figure.url,
+              cols: Math.max(1, Number(figure.sheet_cols) || 10),
+              rows: Math.max(1, Number(figure.sheet_rows) || 10),
+              col: Math.max(0, Number(figure.col) || 0),
+              row: Math.max(0, Number(figure.row) || 0),
+              cellW: Math.max(1, Number(figure.cell_w) || 160),
+              cellH: Math.max(1, Number(figure.cell_h) || 90),
+              title: zoomTitle,
+              caption: figure.caption || "视频画面",
+            };
+          }
+          if (descriptor.type === "image") {
+            return { kind: "image", src: figure.url, title: zoomTitle, caption: figure.caption || "课程配图" };
+          }
+          return {
+            kind: "concept",
+            chapter,
+            index: chapterIndex,
+            title: zoomTitle,
+            caption: (chapter.figure && chapter.figure.caption) || "知识结构示意图",
+          };
+        });
+        const nodes = descriptors.map((descriptor, figureIndex) => {
+          const figure = descriptor.figure || {};
+          const item = items[figureIndex];
+          const payload = { ...item, title: zoomTitle, items, index: figureIndex };
+          if (descriptor.type === "frame") {
+            return h("figure", {
+              key: `fig-${figureIndex}`,
+              className: "cwb-video-outline-figure is-frame is-zoomable",
+              "data-figure-kind": "frame",
+              ...outlineZoomProps(payload),
+            },
+              h("span", { className: "cwb-video-outline-zoom", "aria-hidden": "true" }, "⤢ 放大"),
+              h("img", {
+                className: "cwb-video-outline-img",
+                src: descriptor.src,
+                alt: figure.alt || `${chapter.title || "本讲"} 视频画面`,
+                draggable: false,
+                onError: () => setOutlineFigureErrors((prev) => ({ ...prev, [descriptor.failKey]: true })),
+              }),
+              h("figcaption", null, item.caption),
+            );
+          }
+          if (descriptor.type === "sprite") {
+            return h("figure", {
+              key: `fig-${figureIndex}`,
+              className: "cwb-video-outline-figure is-sprite is-zoomable",
+              "data-figure-kind": "sprite",
+              style: { maxWidth: items.length === 1 ? `${Math.min(440, Math.max(240, item.cellW))}px` : "none" },
+              ...outlineZoomProps(payload),
+            },
+              h("span", { className: "cwb-video-outline-zoom", "aria-hidden": "true" }, "⤢ 放大"),
+              h(OutlineSpriteThumb, {
+                item,
+                alt: figure.alt || `${chapter.title || "本讲"} 视频画面`,
+                onError: () => setOutlineFigureErrors((prev) => ({ ...prev, [descriptor.failKey]: true })),
+              }),
+              h("figcaption", null, item.caption),
+            );
+          }
+          if (descriptor.type === "image") {
+            return h("figure", {
+              key: `fig-${figureIndex}`,
+              className: "cwb-video-outline-figure is-frame is-zoomable",
+              "data-figure-kind": "image",
+              ...outlineZoomProps(payload),
+            },
+              h("span", { className: "cwb-video-outline-zoom", "aria-hidden": "true" }, "⤢ 放大"),
+              h("img", {
+                className: "cwb-video-outline-img",
+                src: item.src,
+                alt: figure.alt || `${chapter.title || "本讲"} 配图`,
+                loading: "lazy",
+                draggable: false,
+                referrerPolicy: "no-referrer",
+                onError: () => setOutlineFigureErrors((prev) => ({ ...prev, [descriptor.failKey]: true })),
+              }),
+              h("figcaption", null, item.caption),
+            );
+          }
+          return h(OutlineConceptFigure, {
+            key: `fig-${figureIndex}`,
+            chapter,
+            index: chapterIndex,
+            onZoom: () => setOutlineLightbox(payload),
+          });
+        });
+        const kindClass = items.length === 1
+          ? (items[0].kind === "concept" ? " is-single is-concept" : " is-single")
+          : " is-multi";
+        return h("div", { className: `cwb-video-outline-gallery${kindClass}`, "data-figure-count": String(items.length) }, ...nodes);
+      };
+
+      const outlineLightboxModal = outlineLightbox ? h(OutlineLightbox, {
+        payload: outlineLightbox,
+        onClose: () => setOutlineLightbox(null),
+        onStep: (delta) => setOutlineLightbox((prev) => outlineLightboxStep(prev, delta)),
+      }) : null;
+
+      const outlineModal = outlineOpen ? h("div", {
+        className: "cwb-video-modal cwb-video-outline-mask",
+        role: "dialog",
+        "aria-modal": "true",
+        "aria-label": "网课章节要点",
+        onClick: () => closeOutline(),
+      },
+        h("div", { className: "cwb-video-modal-card cwb-video-outline-card", onClick: (event) => event.stopPropagation() },
+          h("div", { className: "cwb-video-modal-head" },
+            h("div", { className: "cwb-video-modal-title" },
+              h("b", null, "✦ 章节要点"),
+              h("span", null, outlineVideo
+                ? `${outlineVideo.title || "未命名网课"} · ${videoSourceLabel(outlineVideo)}`
+                : "自动总结每讲详细内容并配图"),
+            ),
+            h("button", {
+              type: "button",
+              className: "cwb-video-modal-close",
+              autoFocus: true,
+              onClick: () => closeOutline(),
+              "aria-label": "关闭",
+              title: "关闭（Esc）",
+            }, "×"),
+          ),
+          h("div", { className: "cwb-video-outline-body" },
+            outlineState.error ? h("div", { className: "cwb-video-outline-error", role: "alert" }, `⚠ ${outlineState.error}`) : null,
+            outlineState.status === "loading" && !outlineState.outline ? h("div", { className: "cwb-video-outline-state" },
+              h("span", { className: "cwb-video-outline-spinner", "aria-hidden": "true" }),
+              h("b", null, "正在自动整理章节要点…"),
+              h("span", null, outlineVideo && isBilibiliVideoUrl(outlineVideo.url)
+                ? "正在读取 B 站公开分 P 目录、公开字幕与视频画面，生成每讲详细总结、分主题精讲与配图。"
+                : "正在读取本机字幕 / 重点笔记 / 时间节点，生成详细章节总结，并从本地视频截取配图。"),
+            ) : null,
+            outlineState.status === "error" && !outlineState.outline ? h("div", { className: "cwb-video-outline-state" },
+              h("b", null, "章节要点没有生成成功"),
+              h("span", null, "可以重试一次；若仍是失败，请检查网络或稍后再试。"),
+              h("div", { className: "cwb-video-outline-actions" },
+                h("button", {
+                  type: "button",
+                  className: "cwb-video-outline-btn",
+                  onClick: () => { if (outlineVideo) void loadOutline(outlineVideo, false, null); },
+                }, "↻ 重试"),
+              ),
+            ) : null,
+            outlineState.outline ? h(react.Fragment, null,
+              (() => {
+                const outline = outlineState.outline;
+                const cover = outline.cover && outline.cover.kind === "image" && outline.cover.url && !outlineFigureErrors.cover ? outline.cover : null;
+                return h("div", { className: "cwb-video-outline-toolbar" },
+                  h("div", { className: "cwb-video-outline-meta" },
+                    outline.source_label ? h("span", { className: "cwb-video-outline-pill is-source" }, outline.source_label) : null,
+                    Number(outline.page_count) > 0 ? h("span", { className: "cwb-video-outline-pill" }, `${Number(outline.page_count)} 节`) : null,
+                    Number(outline.total_duration) > 0 ? h("span", { className: "cwb-video-outline-pill" }, `共 ${videoClock(outline.total_duration)}`) : null,
+                    outline.note_stats && Number(outline.note_stats.paragraph_count) > 0 ? h("span", { className: "cwb-video-outline-pill is-note" }, `完整笔记 ${Number(outline.note_stats.paragraph_count)} 段`) : null,
+                    outline.subtitle_scan && outline.subtitle_scan.deep ? h("span", { className: "cwb-video-outline-pill is-scan" }, `深度查字幕 ${Number(outline.subtitle_scan.checked_pages) || 0} 讲 · 命中 ${Number(outline.subtitle_scan.transcript_pages) || 0} 讲`) : null,
+                    outline.generated_at ? h("span", { className: "cwb-video-outline-time" }, `生成于 ${fmtTime(outline.generated_at)}`) : null,
+                  ),
+                  h("div", { className: "cwb-video-outline-actions" },
+                    outlineVideo && outlineVideo.source === "url" && isBilibiliVideoUrl(outlineVideo.url) ? h("button", {
+                      type: "button",
+                      className: "cwb-video-outline-btn cwb-video-outline-deep",
+                      disabled: outlineState.status === "loading",
+                      title: "逐讲检查全部公开分P（最多 24 讲）的公开字幕；命中后按真实字幕重新生成知识点总结（默认只在分P ≤ 3 时自动查字幕）",
+                      onClick: () => regenerateOutline({ deep: true }),
+                    }, outlineState.status === "loading" ? "查找字幕中…" : "⌕ 深度查找公开字幕") : null,
+                    h("button", {
+                      type: "button",
+                      className: "cwb-video-outline-btn",
+                      disabled: outlineState.status === "loading",
+                      onClick: () => regenerateOutline(),
+                    }, outlineState.status === "loading" ? "生成中…" : "↻ 重新生成"),
+                    h("button", {
+                      type: "button",
+                      className: "cwb-video-outline-btn is-ai",
+                      disabled: outlineState.status === "loading" || outlineAiBusy,
+                      title: "调用 DSH 已配置的 AI 模型，逐章提炼重要概念、公式与解题步骤（不重新抓字幕，不覆盖本地内容）",
+                      onClick: () => void summarizeOutlineAI(),
+                    }, outlineAiBusy ? "AI 总结中…" : "✦ AI 重新总结"),
+                    h("button", {
+                      type: "button",
+                      className: "cwb-video-outline-btn",
+                      onClick: () => void copyOutlineMarkdown(),
+                    }, outlineCopied ? "✓ 已复制" : "⧉ 复制完整笔记"),
+                    h("button", {
+                      type: "button",
+                      className: "cwb-video-outline-btn is-primary",
+                      disabled: outlineImportBusy || outlineState.status === "loading",
+                      title: "把全部有效内容句整理成完整学科笔记并新增到笔记模块，不覆盖旧笔记",
+                      onClick: () => void importOutlineNote(),
+                    }, outlineImportBusy ? "导入中…" : "＋ 导入完整笔记"),
+                  ),
+                );
+              })(),
+              outlineImportMsg ? h("div", { className: "cwb-vp-importmsg", role: "status" }, outlineImportMsg) : null,
+              h("div", { className: "cwb-video-outline-scroll" },
+                outlineState.status === "loading" ? h("div", { className: "cwb-video-outline-loading" }, "正在重新生成章节要点…") : null,
+                (() => {
+                  const outline = outlineState.outline;
+                  const cover = outline.cover && outline.cover.kind === "image" && outline.cover.url && !outlineFigureErrors.cover ? outline.cover : null;
+                  const contentChapters = (Array.isArray(outline.chapters) ? outline.chapters : []).filter((chapter) => chapter && chapter.summary_kind !== "catalog" && chapter.summary_kind !== "none").length;
+                  const catalogOnly = !contentChapters && Array.isArray(outline.chapters) && outline.chapters.length > 0;
+                  return h("div", { className: `cwb-video-outline-intro${cover ? " has-cover" : ""}` },
+                    h("div", { className: "cwb-video-outline-intro-text" },
+                      h("div", { className: "cwb-video-outline-kicker" }, catalogOnly ? "全课目录导学（非内容总结）" : "全课内容总结"),
+                      h("b", null, outline.title || "章节要点"),
+                      outline.summary ? h("p", null, outline.summary) : null,
+                      h("div", { className: "cwb-video-outline-intro-note" }, catalogOnly
+                        ? "当前没有读取到公开字幕或公开看点：每节只展示目录导学（不是课程内容总结），不伪造知识点与重点；可点「⌕ 深度查找公开字幕」逐讲查找，或在「重点笔记」补充内容后重新生成。"
+                        : "每节包含知识点总结、分主题精讲与配图；展开「完整笔记」可连续阅读全部有效内容句，并可复制或导入笔记模块。"),
+                    ),
+                    cover ? h("button", {
+                      type: "button",
+                      className: "cwb-video-outline-cover is-zoomable",
+                      title: "点击放大查看封面",
+                      onClick: () => setOutlineLightbox({
+                        kind: "image",
+                        src: cover.url,
+                        title: outline.title || "课程封面",
+                        caption: cover.alt || `${outline.title || "课程"} 封面`,
+                      }),
+                    },
+                      h("img", {
+                        src: cover.url,
+                        alt: cover.alt || `${outline.title || "课程"} 封面`,
+                        referrerPolicy: "no-referrer",
+                        loading: "lazy",
+                        draggable: false,
+                        onError: () => setOutlineFigureErrors((prev) => ({ ...prev, cover: true })),
+                      }),
+                      h("span", { className: "cwb-video-outline-zoom", "aria-hidden": "true" }, "⤢ 放大"),
+                    ) : null,
+                  );
+                })(),
+                outlineState.outline.warning ? h("div", { className: "cwb-video-outline-warning" }, outlineState.outline.warning) : null,
+                Array.isArray(outlineState.outline.terms) && outlineState.outline.terms.length ? h("div", { className: "cwb-video-outline-terms" },
+                  h("span", { className: "cwb-video-outline-terms-label" }, "全课关键词"),
+                  outlineState.outline.terms.map((term, index) => h("span", { key: `${term}-${index}`, className: "cwb-video-outline-term" }, term)),
+                ) : null,
+                Array.isArray(outlineState.outline.chapters) && outlineState.outline.chapters.length ? h("div", { className: "cwb-video-outline-list" },
+                  outlineState.outline.chapters.map((chapter, index) => {
+                    const chapterIndex = Number(chapter.index) || index + 1;
+                    const start = Math.max(0, Number(chapter.start) || 0);
+                    const dur = Math.max(0, Number(chapter.duration) || 0);
+                    const hasExternal = Boolean(chapter.url && /^https?:\/\//i.test(String(chapter.url)));
+                    const canJumpLocal = !hasExternal && outlineVideo && outlineVideo.source !== "url";
+                    const chapterKey = String(chapter.id || `ch-${chapterIndex}`);
+                    const summaryText = String(chapter.summary || "").trim();
+                    const summaryKind = chapter.summary_kind === "catalog" ? "catalog" : (chapter.summary_kind === "none" ? "none" : "content");
+                    const isCatalog = summaryKind === "catalog";
+                    const details = Array.isArray(chapter.details)
+                      ? chapter.details.filter((item) => item && item.text)
+                      : [];
+                    const coverage = chapter.coverage && Number(chapter.coverage.ratio) > 0
+                      ? Math.round(Number(chapter.coverage.ratio) * 100)
+                      : 0;
+                    const zoomTitle = chapter.title || `第 ${chapterIndex} 讲`;
+                    const galleryNode = renderOutlineFigureGallery(chapter, chapterIndex, chapterKey, start);
+                    const chapterFigureCount = outlineChapterFigures(chapter).length || 1;
+                    const points = outlineChapterKnowledgePoints(chapter);
+                    const ai = outlineChapterAiKnowledge(chapter);
+                    const keys = chapter.summary_kind === "catalog" || chapter.summary_kind === "none" ? [] : (Array.isArray(chapter.keys) ? chapter.keys : []);
+                    return h("section", { key: chapter.id || `ch-${chapterIndex}`, className: "cwb-video-outline-chapter" },
+                      h("div", { className: "cwb-video-outline-ch-head" },
+                        h("span", { className: "cwb-video-outline-ch-no" }, String(chapterIndex).padStart(2, "0")),
+                        h("div", { className: "cwb-video-outline-ch-main" },
+                          h("div", { className: "cwb-video-outline-ch-title" }, chapter.title || `第 ${chapterIndex} 讲`),
+                          h("div", { className: "cwb-video-outline-ch-meta" },
+                            chapter.source_label ? h("span", { className: "cwb-video-outline-badge" }, chapter.source_label) : null,
+                            dur > 0 ? h("span", null, `${videoClock(start)} – ${videoClock(start + dur)}`) : null,
+                            Number(chapter.page) > 0 ? h("span", null, `P${Number(chapter.page)}`) : null,
+                            isCatalog ? h("span", { className: "cwb-video-outline-badge is-catalog" }, "目录导学 · 非内容总结") : ((summaryText || details.length) ? h("span", { className: "cwb-video-outline-badge is-detail" }, "详细精讲") : null),
+                            chapter.complete_notes && Number(chapter.complete_notes.included_sentence_count) > 0 ? h("span", { className: "cwb-video-outline-badge is-note" }, "完整笔记") : null,
+                            chapterFigureCount > 1 ? h("span", { className: "cwb-video-outline-badge" }, `${chapterFigureCount} 张配图`) : null,
+                          ),
+                        ),
+                        hasExternal ? h("a", {
+                          className: "cwb-video-outline-jump",
+                          href: chapter.url,
+                          target: "_blank",
+                          rel: "noopener noreferrer",
+                          title: "在浏览器打开这一讲",
+                        }, "打开本讲 ↗") : (canJumpLocal ? h("button", {
+                          type: "button",
+                          className: "cwb-video-outline-jump",
+                          onClick: () => jumpOutlineChapter(chapter),
+                          title: `在播放器里跳到 ${videoClock(start)}`,
+                        }, start > 0 ? `▶ ${videoClock(start)}` : "▶ 从开头看") : null),
+                      ),
+                      h("div", { className: "cwb-video-outline-ch-body" },
+                        galleryNode,
+                        h("div", { className: "cwb-video-outline-ch-content" },
+                          summaryText ? h("div", { className: "cwb-video-outline-summary" },
+                            h("div", { className: "cwb-video-outline-sec-label" },
+                              h("span", null, isCatalog ? "目录导学（不是内容总结）" : "内容精讲（知识点总结）"),
+                              coverage > 0 ? h("em", null, `覆盖约 ${coverage}% 内容片段`) : null,
+                            ),
+                            h("p", null, summaryText),
+                          ) : null,
+                          details.length ? h("div", { className: "cwb-video-outline-details" },
+                            h("div", { className: "cwb-video-outline-sec-label is-sub" }, isCatalog ? "目录导学提示（非内容总结）" : "分主题精讲"),
+                            h("div", { className: "cwb-video-outline-detail-grid" },
+                              details.map((detail, detailIndex) => h("div", { key: `d-${detailIndex}`, className: "cwb-video-outline-detail" },
+                                h("b", null, detail.label || "内容梳理"),
+                                h("p", null, detail.text),
+                              )),
+                            ),
+                          ) : null,
+                          h(VideoOutlineCompleteNote, { note: chapter.complete_notes, defaultOpen: outlineState.outline.chapters.length === 1 }),
+                          h(VideoOutlineAiKnowledge, { chapter, busy: outlineAiBusy, disabled: outlineState.status === "loading", onSummarize: summarizeOutlineAI }),
+                          h("div", { className: "cwb-video-outline-knowledge", "data-knowledge-state": points.length ? "ready" : "empty" },
+                            h("div", { className: "cwb-video-outline-sec-label is-sub" }, isCatalog ? "本节知识点（待真实内容）" : (ai.status === "ok" ? "本地提炼要点（原文关键句）" : "本节知识点（本地提炼）")),
+                            points.length ? h("ul", { className: "cwb-video-outline-points" },
+                              points.map((point, pointIndex) => h("li", { key: `p-${pointIndex}` }, point)),
+                            ) : h("p", { className: "cwb-video-outline-points-empty" }, outlineKnowledgeEmptyText(chapter)),
+                          ),
+                          keys.length ? h("div", { className: "cwb-video-outline-keys" },
+                            h("span", { className: "cwb-video-outline-keys-label" }, "重点"),
+                            h("ul", null, keys.map((key, keyIndex) => h("li", { key: `k-${keyIndex}` }, key))),
+                          ) : null,
+                          Array.isArray(chapter.terms) && chapter.terms.length ? h("div", { className: "cwb-video-outline-ch-terms" },
+                            chapter.terms.map((term, termIndex) => h("span", { key: `t-${termIndex}`, className: "cwb-video-outline-term is-sm" }, term)),
+                          ) : null,
+                          chapter.hint ? h("div", { className: "cwb-video-outline-hint" }, chapter.hint) : null,
+                        ),
+                      ),
+                    );
+                  }),
+                ) : h("div", { className: "cwb-video-outline-empty" },
+                  h("b", null, "还没有提炼出章节内容"),
+                  h("span", null, "先给这节网课上传 .srt / .vtt 字幕，或在播放器里写几句重点笔记 / 添加时间节点，再点「重新生成」。"),
+                ),
+              ),
+              // 底部操作条固定在滚动区之外：长内容滚到任何位置都能一键退出章节要点。
+              h("div", { className: "cwb-video-outline-foot" },
+                h("span", null, "只读取 B 站公开目录 / 公开字幕 / 公开视频截图，或你已有的字幕、重点笔记、时间节点与本机视频画面；配图仅在本机显示，不会修改网课库、台账和笔记原文。"),
+                h("button", { type: "button", className: "cwb-video-outline-btn cwb-video-outline-exit", onClick: () => closeOutline(), title: "关闭章节要点（Esc）" }, "× 关闭章节要点"),
+              ),
+            ) : null,
+          ),
+        ),
+      ) : null;
+
+      const exerciseVideo = exerciseVideoId ? videos.find((item) => item.id === exerciseVideoId) : null;
+      const exerciseLatest = new Map();
+      for (const attempt of exerciseState.attempts) {
+        if (attempt && attempt.question_id) exerciseLatest.set(attempt.question_id, attempt);
+      }
+      const exerciseStats = exerciseState.stats || { questions: 0, attempted: 0, mastered: 0, attempts: 0, accuracy: 0 };
+      const exerciseTypeLabels = { choice: "单选", fill: "填空", judge: "判断", short: "简答" };
+      const exerciseFormLetters = exerciseForm.options.map((_, index) => String.fromCharCode(65 + index));
+      const exerciseModal = exerciseOpen ? h("div", {
+        className: "cwb-video-modal cwb-video-exercise-mask",
+        role: "dialog",
+        "aria-modal": "true",
+        "aria-label": "网课例题练习与批改",
+        onClick: () => { if (!exerciseSaving && !exerciseSubmitting) closeExercise(); },
+      },
+        h("div", { className: "cwb-video-modal-card cwb-video-exercise-card", onClick: (event) => event.stopPropagation() },
+          h("div", { className: "cwb-video-modal-head" },
+            h("div", { className: "cwb-video-modal-title" },
+              h("b", null, "✎ 例题练习与批改"),
+              h("span", null, exerciseVideo ? `${exerciseVideo.title || "未命名网课"} · ${exerciseVideo.category || "未分类"}` : "网课例题"),
+            ),
+            h("div", { className: "cwb-video-modal-nav" },
+              h("button", {
+                type: "button",
+                className: "cwb-video-mini cwb-video-exercise-extract",
+                disabled: exerciseExtractBusy || !exerciseVideo,
+                title: "从这节网课的字幕、章节要点或重点笔记中自动识别带明确答案的例题",
+                onClick: () => { if (exerciseVideo) void extractCourseExercises(exerciseVideo); },
+              }, exerciseExtractBusy ? "识别中…" : "✦ 自动识别例题"),
+              h("button", {
+                type: "button",
+                className: "cwb-video-mini",
+                onClick: () => { setExerciseFormOpen((value) => !value); setExerciseFormError(""); },
+              }, exerciseFormOpen ? "收起新建" : "＋ 新建例题"),
+              h("button", { type: "button", className: "cwb-video-modal-close", onClick: () => closeExercise(), "aria-label": "关闭" }, "×"),
+            ),
+          ),
+          h("div", { className: "cwb-video-exercise-body" },
+            h("div", { className: "cwb-video-exercise-stats" },
+              h("span", null, "共 ", h("b", null, exerciseStats.questions || 0), " 题"),
+              h("span", null, "已练 ", h("b", null, exerciseStats.attempted || 0), " 题"),
+              h("span", null, "掌握 ", h("b", null, exerciseStats.mastered || 0), " 题"),
+              h("span", null, "正确率 ", h("b", null, `${exerciseStats.accuracy || 0}%`)),
+              h("em", null, "自动批改只保存在本机 05-工具\\网课例题.json，不改网课库、台账和笔记"),
+            ),
+            exerciseExtractMsg ? h("div", { className: "cwb-vp-importmsg cwb-video-exercise-extractmsg", role: "status" }, exerciseExtractMsg) : null,
+            exerciseFormOpen ? h("section", { className: "cwb-video-exercise-form" },
+              h("div", { className: "cwb-video-exercise-formhead" },
+                h("b", null, "新建例题"),
+                h("button", { type: "button", className: "cwb-video-mini", onClick: () => { setExerciseFormOpen(false); resetExerciseForm(); } }, "收起"),
+              ),
+              h("div", { className: "cwb-video-exercise-typerow", role: "group", "aria-label": "选择题型" },
+                [["choice", "单选"], ["fill", "填空"], ["judge", "判断"], ["short", "简答"]].map(([id, label]) =>
+                  h("button", {
+                    key: id,
+                    type: "button",
+                    className: `cwb-video-exercise-typebtn${exerciseForm.type === id ? " is-on" : ""}`,
+                    "aria-pressed": exerciseForm.type === id ? "true" : "false",
+                    onClick: () => changeExerciseType(id),
+                  }, label),
+                ),
+              ),
+              h("label", { className: "cwb-video-exercise-field" },
+                h("span", null, "题干"),
+                h("textarea", {
+                  rows: 3,
+                  value: exerciseForm.stem,
+                  placeholder: "例如：单位负反馈系统的开环传递函数为 G(s)=4/[s(s+2)]，求闭环系统阻尼比 ζ。",
+                  onChange: (event) => setExerciseForm((prev) => ({ ...prev, stem: event.target.value })),
+                }),
+              ),
+              exerciseForm.type === "choice" ? h("div", { className: "cwb-video-exercise-field" },
+                h("span", null, "选项与正确答案"),
+                h("div", { className: "cwb-video-exercise-optionsedit" },
+                  exerciseForm.options.map((option, index) => {
+                    const letter = String.fromCharCode(65 + index);
+                    return h("div", { key: `new-opt-${index}`, className: "cwb-video-exercise-optrow" },
+                      h("b", null, letter),
+                      h("input", {
+                        type: "text",
+                        value: option,
+                        placeholder: `选项 ${letter}`,
+                        "aria-label": `选项 ${letter}`,
+                        onChange: (event) => changeExerciseOption(index, event.target.value),
+                      }),
+                      exerciseForm.options.length > 2 ? h("button", {
+                        type: "button", className: "cwb-video-mini is-danger", title: "删除这个选项",
+                        onClick: () => removeExerciseOption(index),
+                      }, "×") : null,
+                    );
+                  }),
+                  h("div", { className: "cwb-video-exercise-optrow cwb-video-exercise-optadd" },
+                    h("button", {
+                      type: "button", className: "cwb-video-mini", disabled: exerciseForm.options.length >= 6,
+                      onClick: addExerciseOption,
+                    }, "＋ 添加选项"),
+                    h("label", null,
+                      h("span", null, "正确答案"),
+                      h("select", {
+                        value: exerciseForm.answer,
+                        "aria-label": "单选题正确答案",
+                        onChange: (event) => setExerciseForm((prev) => ({ ...prev, answer: event.target.value })),
+                      }, exerciseFormLetters.map((letter, index) => h("option", { key: letter, value: letter, disabled: !(exerciseForm.options[index] || "").trim() }, letter))),
+                    ),
+                  ),
+                ),
+              ) : null,
+              exerciseForm.type === "judge" ? h("div", { className: "cwb-video-exercise-field" },
+                h("span", null, "正确答案"),
+                h("div", { className: "cwb-video-exercise-options cwb-video-exercise-judge" },
+                  [["true", "正确"], ["false", "错误"]].map(([value, label]) =>
+                    h("label", { key: value, className: `cwb-video-exercise-option${exerciseForm.answer === value ? " is-on" : ""}` },
+                      h("input", { type: "radio", name: "cwb-ex-new-judge", checked: exerciseForm.answer === value, onChange: () => setExerciseForm((prev) => ({ ...prev, answer: value })) }),
+                      h("span", null, label),
+                    ),
+                  ),
+                ),
+              ) : null,
+              exerciseForm.type === "fill" ? h("label", { className: "cwb-video-exercise-field" },
+                h("span", null, "正确答案（多个可接受答案用 | 分隔，数字按误差 1e-6 比较）"),
+                h("input", {
+                  type: "text",
+                  value: exerciseForm.accepted,
+                  placeholder: "例如：2|2.0|2 rad/s",
+                  onChange: (event) => setExerciseForm((prev) => ({ ...prev, accepted: event.target.value })),
+                }),
+              ) : null,
+              exerciseForm.type === "short" ? h(react.Fragment, null,
+                h("label", { className: "cwb-video-exercise-field" },
+                  h("span", null, "参考答案（可选，用于精确匹配与回看）"),
+                  h("textarea", {
+                    rows: 2,
+                    value: exerciseForm.answer,
+                    placeholder: "例如：系统在 s 右半平面有闭环极点，因此不稳定。",
+                    onChange: (event) => setExerciseForm((prev) => ({ ...prev, answer: event.target.value })),
+                  }),
+                ),
+                h("label", { className: "cwb-video-exercise-field" },
+                  h("span", null, "批改关键词（用 | 分隔；命中 ≥60% 判为正确，留空则按参考答案精确匹配）"),
+                  h("input", {
+                    type: "text",
+                    value: exerciseForm.keywords,
+                    placeholder: "例如：右半平面|闭环极点|不稳定",
+                    onChange: (event) => setExerciseForm((prev) => ({ ...prev, keywords: event.target.value })),
+                  }),
+                ),
+              ) : null,
+              h("label", { className: "cwb-video-exercise-field" },
+                h("span", null, "解析（可选）"),
+                h("textarea", {
+                  rows: 2,
+                  value: exerciseForm.explanation,
+                  placeholder: "写清关键步骤或易错点，批改后会给学生看。",
+                  onChange: (event) => setExerciseForm((prev) => ({ ...prev, explanation: event.target.value })),
+                }),
+              ),
+              exerciseFormError ? h("div", { className: "cwb-video-import-error", role: "alert" }, exerciseFormError) : null,
+              h("div", { className: "cwb-video-exercise-formfoot" },
+                h("button", { type: "button", className: "cwb-btn", disabled: exerciseSaving, onClick: () => { setExerciseFormOpen(false); resetExerciseForm(); } }, "取消"),
+                h("button", { type: "button", className: "cwb-btn primary", disabled: exerciseSaving, onClick: () => void saveExercise() }, exerciseSaving ? "保存中…" : "保存例题"),
+              ),
+            ) : null,
+            exerciseState.status === "loading"
+              ? h("div", { className: "cwb-video-exercise-empty" }, h("b", null, "正在读取这节网课的例题…"), h("span", null, "题目和作答历史只来自本机的网课例题文件。"))
+              : exerciseState.status === "error"
+                ? h("div", { className: "cwb-video-exercise-empty is-error" },
+                    h("b", null, "例题读取失败"),
+                    h("span", null, exerciseState.error || "请稍后重试"),
+                    h("button", { type: "button", className: "cwb-btn", onClick: () => { if (exerciseVideoId) { const seq = ++exerciseSeq.current; setExerciseState({ status: "loading", questions: [], attempts: [], stats: null, error: "" }); void loadExercise(exerciseVideoId, seq); } } }, "重试"),
+                  )
+                : exerciseState.questions.length === 0
+                  ? h("div", { className: "cwb-video-exercise-empty" },
+                      h("b", null, "还没有例题"),
+                      h("span", null, "把这节课的重点例题或易错题建成单选、填空、判断或简答题；提交答案后会立即自动批改并保存记录。"),
+                      h("button", { type: "button", className: "cwb-btn primary", onClick: () => { setExerciseFormOpen(true); setExerciseFormError(""); } }, "＋ 新建第一道例题"),
+                    )
+                  : h("div", { className: "cwb-video-exercise-list" },
+                      exerciseState.questions.map((question, index) => {
+                        const attempt = exerciseLatest.get(question.id) || null;
+                        const answer = String(exerciseAnswers[question.id] || "");
+                        const statusClass = attempt ? (attempt.correct ? " is-correct" : " is-wrong") : "";
+                        return h("article", { key: question.id, className: `cwb-video-exercise-q${statusClass}` },
+                          h("div", { className: "cwb-video-exercise-qhead" },
+                            h("span", { className: "cwb-video-exercise-qno" }, `第 ${index + 1} 题`),
+                            h("span", { className: "cwb-video-exercise-type" }, exerciseTypeLabels[question.type] || question.type),
+                            attempt
+                              ? h("span", { className: `cwb-video-exercise-result${attempt.correct ? " is-correct" : " is-wrong"}` }, attempt.correct ? `✓ 正确 · ${attempt.score} 分` : `✗ 待加强 · ${attempt.score} 分`)
+                              : h("span", { className: "cwb-video-exercise-undone" }, "未作答"),
+                            h("div", { className: "cwb-video-exercise-qacts" },
+                              exerciseDeleteId === question.id
+                                ? h(react.Fragment, null,
+                                    h("button", { type: "button", className: "cwb-video-mini is-danger", disabled: exerciseSaving, onClick: () => void deleteExerciseQuestion(question) }, "确认删除"),
+                                    h("button", { type: "button", className: "cwb-video-mini", onClick: () => setExerciseDeleteId("") }, "取消"),
+                                  )
+                                : h("button", { type: "button", className: "cwb-video-mini is-danger", disabled: exerciseSaving, onClick: () => void deleteExerciseQuestion(question) }, "删除"),
+                            ),
+                          ),
+                          h("div", { className: "cwb-video-exercise-stem" }, question.stem),
+                          question.type === "choice" ? h("div", { className: "cwb-video-exercise-options" },
+                            (Array.isArray(question.options) ? question.options : []).map((option, optionIndex) => {
+                              const letter = String.fromCharCode(65 + optionIndex);
+                              const checked = answer === letter;
+                              return h("label", { key: letter, className: `cwb-video-exercise-option${checked ? " is-on" : ""}` },
+                                h("input", {
+                                  type: "radio",
+                                  name: `cwb-ex-${question.id}`,
+                                  checked,
+                                  onChange: () => setExerciseAnswers((prev) => ({ ...prev, [question.id]: letter })),
+                                }),
+                                h("b", null, letter),
+                                h("span", null, option),
+                              );
+                            }),
+                          ) : question.type === "judge" ? h("div", { className: "cwb-video-exercise-options cwb-video-exercise-judge" },
+                            [["true", "正确"], ["false", "错误"]].map(([value, label]) => {
+                              const checked = answer === value;
+                              return h("label", { key: value, className: `cwb-video-exercise-option${checked ? " is-on" : ""}` },
+                                h("input", {
+                                  type: "radio",
+                                  name: `cwb-ex-${question.id}`,
+                                  checked,
+                                  onChange: () => setExerciseAnswers((prev) => ({ ...prev, [question.id]: value })),
+                                }),
+                                h("span", null, label),
+                              );
+                            }),
+                          ) : question.type === "fill" ? h("input", {
+                            type: "text",
+                            className: "cwb-video-exercise-input",
+                            value: answer,
+                            placeholder: "填写答案（数字或文字）",
+                            "aria-label": `第 ${index + 1} 题答案`,
+                            onChange: (event) => setExerciseAnswers((prev) => ({ ...prev, [question.id]: event.target.value })),
+                            onKeyDown: (event) => { if (event.key === "Enter") { event.preventDefault(); void submitExerciseAnswer(question); } },
+                          }) : h("textarea", {
+                            rows: 3,
+                            className: "cwb-video-exercise-textarea",
+                            value: answer,
+                            placeholder: "写下你的解答、结论或关键步骤…",
+                            "aria-label": `第 ${index + 1} 题答案`,
+                            onChange: (event) => setExerciseAnswers((prev) => ({ ...prev, [question.id]: event.target.value })),
+                          }),
+                          h("div", { className: "cwb-video-exercise-submitrow" },
+                            h("button", {
+                              type: "button",
+                              className: "cwb-btn primary",
+                              disabled: exerciseSubmitting === question.id,
+                              onClick: () => void submitExerciseAnswer(question),
+                            }, exerciseSubmitting === question.id ? "批改中…" : (attempt ? "重新提交批改" : "提交批改")),
+                            attempt ? h("span", { className: "cwb-video-exercise-last" }, `最近作答：${String(attempt.answer || "").slice(0, 120) || "（空）"}`) : null,
+                          ),
+                          attempt ? h("div", { className: `cwb-video-exercise-feedback${attempt.correct ? " is-correct" : " is-wrong"}` },
+                            h("b", null, attempt.correct ? "✓ 自动批改：正确" : "✗ 自动批改：还需复习"),
+                            h("span", null, `得分 ${attempt.score || 0} 分${Number(attempt.total_keywords) > 0 ? ` · 关键词命中 ${(attempt.matched_keywords || []).length}/${attempt.total_keywords}` : ""}`),
+                            Array.isArray(attempt.matched_keywords) && attempt.matched_keywords.length ? h("em", null, `命中关键词：${attempt.matched_keywords.join("、")}`) : null,
+                            h("div", { className: "cwb-video-exercise-ref" }, h("strong", null, "参考答案："), videoExerciseAnswerDisplay(question)),
+                            question.explanation ? h("p", null, h("strong", null, "解析："), question.explanation) : null,
+                          ) : null,
+                        );
+                      }),
+                    ),
+            h("div", { className: "cwb-video-exercise-foot" }, "批改规则：单选 / 判断 / 填空精确匹配（数字允许 1e-6 相对误差）；简答按关键词覆盖率给分；所有例题和作答只保存在本机，不会写进网课库、错题本或学习台账。"),
+          ),
+        ),
+      ) : null;
+
+      const classifyTargets = classifyState.categories.filter((name) => name && name !== "全部" && name !== "未分类");
+      const classifyLabels = { high: "高置信", medium: "中置信", low: "低置信" };
+      const classifyModal = classifyOpen ? h("div", {
+        className: "cwb-video-modal cwb-video-classify-mask",
+        role: "dialog",
+        "aria-modal": "true",
+        "aria-label": "网课自动分类",
+        onClick: () => { if (!classifyBusy) setClassifyOpen(false); },
+      },
+        h("div", { className: "cwb-video-modal-card cwb-video-classify-card", onClick: (event) => event.stopPropagation() },
+          h("div", { className: "cwb-video-modal-head" },
+            h("div", { className: "cwb-video-modal-title" },
+              h("b", null, "✦ 网课自动分类"),
+              h("span", null, "根据标题、重点笔记和现有分类名做本地规则匹配，确认后才会写入网课库"),
+            ),
+            h("button", { type: "button", className: "cwb-video-modal-close", disabled: classifyBusy, onClick: () => { if (!classifyBusy) setClassifyOpen(false); }, "aria-label": "关闭" }, "×"),
+          ),
+          h("div", { className: "cwb-video-classify-body" },
+            h("div", { className: "cwb-video-classify-summary" },
+              h("span", null, `共 ${classifyState.total} 门网课，其中 ${classifyState.unclassified} 门未分类`),
+              h("em", null, "不会自动覆盖：每条建议都可以勾选、改目标分类或取消；没有匹配到的课程保持原样。"),
+            ),
+            classifyState.status === "loading" ? h("div", { className: "cwb-video-exercise-empty" }, h("b", null, "正在分析课程标题与笔记…"), h("span", null, "纯本地规则计算，不调用外部模型。")) : null,
+            classifyState.status === "error" ? h("div", { className: "cwb-video-exercise-empty is-error" }, h("b", null, "自动分类分析失败"), h("span", null, classifyState.error || "请稍后重试")) : null,
+            classifyState.status === "ready" && classifyState.items.length === 0 ? h("div", { className: "cwb-video-exercise-empty" },
+              h("b", null, "没有找到可自动分类的课程"),
+              h("span", null, classifyTargets.length ? "课程标题和笔记里暂时没有命中现有分类或学科关键词，可以先补全标题 / 笔记，或在分类管理里新建更贴近的分类。" : "目前只有「未分类」分类。先到课程配置或分类管理里建好科目分类，再回来自动分类。"),
+            ) : null,
+            classifyState.status === "ready" && classifyState.items.length > 0 ? h("div", { className: "cwb-video-classify-list" },
+              classifyState.items.map((item) => {
+                const targets = Array.from(new Set([...classifyTargets, item.target_category].filter(Boolean)));
+                return h("div", { key: item.video_id, className: `cwb-video-classify-item${item.selected ? " is-on" : ""}` },
+                  h("label", { className: "cwb-video-classify-check" },
+                    h("input", {
+                      type: "checkbox",
+                      checked: Boolean(item.selected),
+                      onChange: () => toggleClassifyItem(item.video_id),
+                      "aria-label": `选择应用《${item.title}》的分类建议`,
+                    }),
+                  ),
+                  h("div", { className: "cwb-video-classify-main" },
+                    h("b", null, item.title || "未命名网课"),
+                    h("span", null, `当前：${item.current_category || "未分类"}`),
+                    h("em", null, (item.reasons || []).join(" · ") || "匹配到学科关键词"),
+                  ),
+                  h("div", { className: "cwb-video-classify-target" },
+                    h("span", null, "建议归入"),
+                    h("select", {
+                      value: item.target_category,
+                      "aria-label": `《${item.title}》的目标分类`,
+                      onChange: (event) => setClassifyTarget(item.video_id, event.target.value),
+                    }, targets.map((name) => h("option", { key: name, value: name }, name))),
+                    h("i", { className: `cwb-video-classify-conf is-${item.confidence || "low"}` }, classifyLabels[item.confidence] || "建议"),
+                  ),
+                );
+              }),
+            ) : null,
+            classifyState.error && classifyState.status !== "error" ? h("div", { className: "cwb-video-import-error", role: "alert" }, classifyState.error) : null,
+          ),
+          h("div", { className: "cwb-note-dialog-foot" },
+            h("button", { type: "button", className: "cwb-btn", disabled: classifyBusy, onClick: () => setClassifyOpen(false) }, "取消"),
+            h("button", {
+              type: "button",
+              className: "cwb-btn primary",
+              disabled: classifyBusy || classifyState.status !== "ready" || !classifyState.items.some((item) => item.selected),
+              onClick: () => void applyClassify(),
+            }, classifyBusy ? "应用中…" : `应用所选（${classifyState.items.filter((item) => item.selected).length}）`),
+          ),
+        ),
+      ) : null;
+
+      const renderInlineOutline = () => {
+        const target = selected;
+        const outline = outlineState && outlineState.outline ? outlineState.outline : null;
+        const outlineTarget = outlineVideo || target;
+        if (!outline) {
+          if (outlineState && outlineState.status === "error") {
+            return h("div", { className: "cwb-vp-panel cwb-vp-outline" },
+              h("div", { className: "cwb-vp-state is-error", role: "alert" },
+                h("b", null, "章节考点没有生成成功"),
+                h("span", null, outlineState.error || "请检查网络后重试。"),
+                h("button", { type: "button", className: "cwb-video-outline-btn", onClick: () => { if (outlineTarget) void loadOutline(outlineTarget, false, null); } }, "↻ 重试"),
+              ),
+            );
+          }
+          return h("div", { className: "cwb-vp-panel cwb-vp-outline" },
+            h("div", { className: "cwb-vp-state", role: "status" },
+              h("span", { className: "cwb-video-outline-spinner", "aria-hidden": "true" }),
+              h("b", null, "正在自动整理章节考点…"),
+              h("span", null, "读取课程字幕 / 章节要点与重点笔记，生成详细精讲与配图；完成后直接显示在视频下方。"),
+            ),
+          );
+        }
+        const cover = outline.cover && outline.cover.kind === "image" && outline.cover.url && !outlineFigureErrors.cover ? outline.cover : null;
+        const chapters = Array.isArray(outline.chapters) ? outline.chapters : [];
+        const inlineContentPages = chapters.filter((chapter) => chapter && chapter.summary_kind !== "catalog" && chapter.summary_kind !== "none").length;
+        const inlineCatalogOnly = !inlineContentPages && chapters.length > 0;
+        return h("div", { className: "cwb-vp-panel cwb-vp-outline" },
+          h("div", { className: "cwb-video-outline-toolbar cwb-vp-outline-toolbar" },
+            h("div", { className: "cwb-video-outline-meta" },
+              outline.source_label ? h("span", { className: "cwb-video-outline-pill is-source" }, outline.source_label) : null,
+              Number(outline.page_count) > 0 ? h("span", { className: "cwb-video-outline-pill" }, `${Number(outline.page_count)} 节`) : null,
+              Number(outline.total_duration) > 0 ? h("span", { className: "cwb-video-outline-pill" }, `共 ${videoClock(outline.total_duration)}`) : null,
+              outline.note_stats && Number(outline.note_stats.paragraph_count) > 0 ? h("span", { className: "cwb-video-outline-pill is-note" }, `完整笔记 ${Number(outline.note_stats.paragraph_count)} 段`) : null,
+              outline.subtitle_scan && outline.subtitle_scan.deep ? h("span", { className: "cwb-video-outline-pill is-scan" }, `深度查字幕 ${Number(outline.subtitle_scan.checked_pages) || 0} 讲 · 命中 ${Number(outline.subtitle_scan.transcript_pages) || 0} 讲`) : null,
+            ),
+            h("div", { className: "cwb-video-outline-actions" },
+              outlineTarget && outlineTarget.source === "url" && isBilibiliVideoUrl(outlineTarget.url) ? h("button", {
+                type: "button",
+                className: "cwb-video-outline-btn cwb-video-outline-deep",
+                disabled: outlineState.status === "loading",
+                title: "逐讲检查全部公开分P（最多 24 讲）的公开字幕；命中后按真实字幕重新生成知识点总结",
+                onClick: () => { if (outlineTarget) void loadOutline(outlineTarget, true, outlineState.outline || null, { deep: true }); },
+              }, outlineState.status === "loading" ? "查找字幕中…" : "⌕ 深度查找公开字幕") : null,
+              h("button", { type: "button", className: "cwb-video-outline-btn is-primary", disabled: outlineImportBusy || outlineState.status === "loading", title: "把全部有效内容句整理为当前分类对应的完整学科笔记，新增到笔记模块且不覆盖旧笔记", onClick: () => void importOutlineNote() }, outlineImportBusy ? "导入中…" : "＋ 导入完整笔记"),
+              h("button", { type: "button", className: "cwb-video-outline-btn", disabled: outlineState.status === "loading", onClick: () => regenerateOutline() }, outlineState.status === "loading" ? "生成中…" : "↻ 重新生成"),
+              h("button", { type: "button", className: "cwb-video-outline-btn is-ai", disabled: outlineState.status === "loading" || outlineAiBusy, title: "调用 DSH AI 逐章提炼重要概念、公式与解题步骤（不重新抓字幕）", onClick: () => void summarizeOutlineAI() }, outlineAiBusy ? "AI 总结中…" : "✦ AI 重新总结"),
+              h("button", { type: "button", className: "cwb-video-outline-btn", onClick: () => void copyOutlineMarkdown() }, outlineCopied ? "✓ 已复制" : "⧉ 复制完整笔记"),
+            ),
+          ),
+          outlineImportMsg ? h("div", { className: "cwb-vp-importmsg", role: "status" }, outlineImportMsg) : null,
+          outlineState.status === "loading" ? h("div", { className: "cwb-vp-loadingline" }, "正在重新生成章节考点…") : null,
+          outline.warning ? h("div", { className: "cwb-video-outline-warning" }, outline.warning) : null,
+          h("div", { className: "cwb-vp-outline-scroll" },
+            h("div", { className: `cwb-video-outline-intro${cover ? " has-cover" : ""}` },
+              h("div", { className: "cwb-video-outline-intro-text" },
+                h("div", { className: "cwb-video-outline-kicker" }, inlineCatalogOnly ? "全课目录导学（非内容总结）" : "全课内容总结"),
+                h("b", null, outline.title || "章节考点"),
+                outline.summary ? h("p", null, outline.summary) : null,
+              ),
+              cover ? h("button", {
+                type: "button",
+                className: "cwb-video-outline-cover is-zoomable",
+                title: "点击放大查看封面",
+                onClick: () => setOutlineLightbox({ kind: "image", src: cover.url, title: outline.title || "课程封面", caption: cover.alt || "课程封面" }),
+              },
+                h("img", { src: cover.url, alt: cover.alt || "课程封面", referrerPolicy: "no-referrer", loading: "lazy", draggable: false, onError: () => setOutlineFigureErrors((prev) => ({ ...prev, cover: true })) }),
+                h("span", { className: "cwb-video-outline-zoom", "aria-hidden": "true" }, "⤢ 放大"),
+              ) : null,
+            ),
+            Array.isArray(outline.terms) && outline.terms.length ? h("div", { className: "cwb-video-outline-terms" },
+              h("span", { className: "cwb-video-outline-terms-label" }, "全课关键词"),
+              outline.terms.map((term, index) => h("span", { key: `${term}-${index}`, className: "cwb-video-outline-term" }, term)),
+            ) : null,
+            chapters.length ? h("div", { className: "cwb-video-outline-list" },
+              chapters.map((chapter, index) => {
+                const chapterIndex = Number(chapter.index) || index + 1;
+                const start = Math.max(0, Number(chapter.start) || 0);
+                const dur = Math.max(0, Number(chapter.duration) || 0);
+                const hasExternal = Boolean(chapter.url && /^https?:\/\//i.test(String(chapter.url)));
+                const canJumpLocal = !hasExternal && outlineTarget && outlineTarget.source !== "url";
+                const chapterKey = String(chapter.id || `ch-${chapterIndex}`);
+                const chapterFigureCount = outlineChapterFigures(chapter).length || 1;
+                const summaryText = String(chapter.summary || "").trim();
+                const summaryKind = chapter.summary_kind === "catalog" ? "catalog" : (chapter.summary_kind === "none" ? "none" : "content");
+                const isCatalog = summaryKind === "catalog";
+                const details = Array.isArray(chapter.details) ? chapter.details.filter((item) => item && item.text) : [];
+                const points = outlineChapterKnowledgePoints(chapter);
+                const ai = outlineChapterAiKnowledge(chapter);
+                const keys = chapter.summary_kind === "catalog" || chapter.summary_kind === "none" ? [] : (Array.isArray(chapter.keys) ? chapter.keys : []);
+                return h("section", { key: chapter.id || `ch-${chapterIndex}`, className: "cwb-video-outline-chapter" },
+                  h("div", { className: "cwb-video-outline-ch-head" },
+                    h("span", { className: "cwb-video-outline-ch-no" }, String(chapterIndex).padStart(2, "0")),
+                    h("div", { className: "cwb-video-outline-ch-main" },
+                      h("div", { className: "cwb-video-outline-ch-title" }, chapter.title || `第 ${chapterIndex} 讲`),
+                      h("div", { className: "cwb-video-outline-ch-meta" },
+                        chapter.source_label ? h("span", { className: "cwb-video-outline-badge" }, chapter.source_label) : null,
+                        dur > 0 ? h("span", null, `${videoClock(start)} – ${videoClock(start + dur)}`) : null,
+                        Number(chapter.page) > 0 ? h("span", null, `P${Number(chapter.page)}`) : null,
+                        isCatalog ? h("span", { className: "cwb-video-outline-badge is-catalog" }, "目录导学 · 非内容总结") : null,
+                        chapter.complete_notes && Number(chapter.complete_notes.included_sentence_count) > 0 ? h("span", { className: "cwb-video-outline-badge is-note" }, "完整笔记") : null,
+                        chapterFigureCount > 1 ? h("span", { className: "cwb-video-outline-badge" }, `${chapterFigureCount} 张配图`) : null,
+                      ),
+                    ),
+                    hasExternal ? h("a", { className: "cwb-video-outline-jump", href: chapter.url, target: "_blank", rel: "noopener noreferrer", title: "在浏览器打开这一讲" }, "打开本讲 ↗") : (canJumpLocal ? h("button", { type: "button", className: "cwb-video-outline-jump", onClick: () => jumpOutlineChapter(chapter), title: `在播放器里跳到 ${videoClock(start)}` }, start > 0 ? `▶ ${videoClock(start)}` : "▶ 从开头看") : null),
+                  ),
+                  h("div", { className: "cwb-video-outline-ch-body" },
+                    renderOutlineFigureGallery(chapter, chapterIndex, chapterKey, start),
+                    h("div", { className: "cwb-video-outline-ch-content" },
+                      summaryText ? h("div", { className: "cwb-video-outline-summary" }, h("div", { className: "cwb-video-outline-sec-label" }, isCatalog ? "目录导学（不是内容总结）" : "内容精讲（知识点总结）"), h("p", null, summaryText)) : null,
+                      details.length ? h("div", { className: "cwb-video-outline-details" },
+                        h("div", { className: "cwb-video-outline-sec-label is-sub" }, isCatalog ? "目录导学提示（非内容总结）" : "分主题精讲"),
+                        h("div", { className: "cwb-video-outline-detail-grid" }, details.map((detail, detailIndex) => h("div", { key: `d-${detailIndex}`, className: "cwb-video-outline-detail" }, h("b", null, detail.label || "内容梳理"), h("p", null, detail.text)))),
+                      ) : null,
+                      h(VideoOutlineCompleteNote, { note: chapter.complete_notes, defaultOpen: chapters.length === 1 }),
+                      h(VideoOutlineAiKnowledge, { chapter, busy: outlineAiBusy, disabled: outlineState.status === "loading", onSummarize: summarizeOutlineAI }),
+                      h("div", { className: "cwb-video-outline-knowledge", "data-knowledge-state": points.length ? "ready" : "empty" },
+                        h("div", { className: "cwb-video-outline-sec-label is-sub" }, isCatalog ? "本节知识点（待真实内容）" : (ai.status === "ok" ? "本地提炼要点（原文关键句）" : "本节知识点（本地提炼）")),
+                        points.length ? h("ul", { className: "cwb-video-outline-points" }, points.map((point, pointIndex) => h("li", { key: `p-${pointIndex}` }, point))) : h("p", { className: "cwb-video-outline-points-empty" }, outlineKnowledgeEmptyText(chapter)),
+                      ),
+                      keys.length ? h("div", { className: "cwb-video-outline-keys" }, h("span", { className: "cwb-video-outline-keys-label" }, "重点"), h("ul", null, keys.map((key, keyIndex) => h("li", { key: `k-${keyIndex}` }, key)))) : null,
+                      chapter.hint ? h("div", { className: "cwb-video-outline-hint" }, chapter.hint) : null,
+                    ),
+                  ),
+                );
+              }),
+            ) : h("div", { className: "cwb-video-outline-empty" }, h("b", null, "还没有提炼出章节内容"), h("span", null, "先给这节网课上传 .srt / .vtt 字幕，或在「重点笔记」里写几句要点，再点「重新生成」。")),
+          ),
+        );
+      };
+
+      const renderInlineExercise = () => {
+        const target = selected;
+        if (!target) return null;
+        const stats = exerciseState.stats || { questions: 0, attempted: 0, mastered: 0, attempts: 0, accuracy: 0 };
+        const loading = exerciseState.status === "loading" || (exerciseVideoId !== target.id && exerciseState.status === "idle");
+        const questions = Array.isArray(exerciseState.questions) ? exerciseState.questions : [];
+        return h("div", { className: "cwb-vp-panel cwb-vp-exercise" },
+          h("div", { className: "cwb-vp-exercise-head" },
+            h("div", { className: "cwb-vp-exercise-summary" },
+              h("b", null, "例题练习与自动批改"),
+              h("span", null, `共 ${stats.questions || 0} 题 · 已练 ${stats.attempted || 0} 题 · 掌握 ${stats.mastered || 0} 题 · 正确率 ${stats.accuracy || 0}%`),
+            ),
+            h("div", { className: "cwb-vp-exercise-actions" },
+              h("button", { type: "button", className: "cwb-video-outline-btn", disabled: exerciseExtractBusy || loading, title: "从课程字幕、章节要点或重点笔记中识别带明确答案的例题并导入", onClick: () => void extractCourseExercises(target) }, exerciseExtractBusy ? "识别中…" : "✦ 自动识别课程例题"),
+              h("button", { type: "button", className: "cwb-btn primary", onClick: () => openExercise(target) }, "打开完整练习 →"),
+            ),
+          ),
+          exerciseExtractMsg ? h("div", { className: "cwb-vp-importmsg", role: "status" }, exerciseExtractMsg) : null,
+          loading ? h("div", { className: "cwb-vp-state", role: "status" }, h("span", { className: "cwb-video-outline-spinner", "aria-hidden": "true" }), h("b", null, "正在读取本节例题…")) : null,
+          exerciseState.status === "error" ? h("div", { className: "cwb-vp-state is-error", role: "alert" }, h("b", null, "例题读取失败"), h("span", null, exerciseState.error || "请稍后重试")) : null,
+          !loading && exerciseState.status === "ready" && questions.length ? h("ul", { className: "cwb-vp-exercise-list" },
+            questions.slice(0, 4).map((question, index) => h("li", { key: question.id || index },
+              h("span", { className: "cwb-vp-exercise-type" }, exerciseTypeLabels[question.type] || "例题"),
+              h("b", null, `第 ${index + 1} 题`),
+              h("span", null, String(question.stem || "").slice(0, 100)),
+            )),
+            questions.length > 4 ? h("li", { className: "is-more" }, `还有 ${questions.length - 4} 题，点「打开完整练习」逐题作答`) : null,
+          ) : null,
+          !loading && exerciseState.status === "ready" && !questions.length ? h("div", { className: "cwb-vp-state" },
+            h("b", null, "本节还没有例题"),
+            h("span", null, "点「自动识别课程例题」从字幕 / 章节考点 / 重点笔记里识别，或点「打开完整练习」手动新建。自动识别只导入带明确答案的题，不编造题目。"),
+          ) : null,
+          h("p", { className: "cwb-vp-exercise-note" }, "批改只保存在本机 05-工具\\网课例题.json，不改网课库、错题本与学习台账；做错的题回到对应章节考点重看。"),
+        );
+      };
+
       const playerModal = selected ? h("div", {
         className: `cwb-video-modal${minimized ? " is-minimized" : ""}`,
         role: "dialog",
         "aria-modal": "true",
         onClick: () => closeVideo(),
       },
-        h("div", { className: "cwb-video-modal-card", onClick: (event) => event.stopPropagation() },
+        h("div", { className: "cwb-video-modal-card cwb-video-player-card", onClick: (event) => event.stopPropagation() },
           h("div", { className: "cwb-video-modal-head" },
             h("div", { className: "cwb-video-modal-title" },
               h("b", null, selected.title || "未命名网课"),
@@ -31326,7 +37639,7 @@ window.__ModuleLoader__.load({
                 onClick: () => { if (nextVideo) openVideo(nextVideo, true); },
               }, "下一节 ›"),
             ),
-            h("button", { type: "button", className: "cwb-video-modal-close", onClick: () => closeVideo(), "aria-label": "关闭" }, "×"),
+            h("button", { type: "button", className: "cwb-video-modal-close", onClick: () => closeVideo(), "aria-label": "关闭", title: "关闭（Esc）" }, "×"),
           ),
           playlistOpen ? h("div", { className: "cwb-vplayer-queue" },
             h("div", { className: "cwb-vplayer-queue-head" },
@@ -31390,7 +37703,7 @@ window.__ModuleLoader__.load({
           ) : null,
           h("div", { className: "cwb-video-stage", ref: stageRef },
             playLoading
-              ? h("div", { className: "cwb-video-loading" }, "正在载入视频…")
+              ? h("div", { className: "cwb-video-loading", role: "status", "aria-live": "polite" }, playLoadNote || "正在载入视频…")
               : (playError
                 ? h("div", { className: "cwb-video-loading is-error" }, playError)
                 : (playSrc
@@ -31515,9 +37828,9 @@ window.__ModuleLoader__.load({
                       }, VIDEO_RATES.map((value) => h("option", { key: value, value }, `${value}x`))),
                       h("button", {
                         type: "button",
-                        className: `cwb-vplayer-btn${subtitleUrl ? " has-sub" : ""}${subtitleOn ? " is-on" : ""}`,
+                        className: `cwb-vplayer-btn${subtitleUrl ? " has-sub" : ""}${subtitleOn ? " is-on" : ""}${subtitleJobRunning ? " is-subgen" : ""}`,
                         onClick: () => setSubtitleMenu((value) => !value),
-                        title: "字幕",
+                        title: subtitleJobRunning ? "字幕（本地生成中…）" : "字幕",
                       }, "CC"),
                       h("button", { type: "button", className: "cwb-vplayer-btn", onClick: toggleFullscreen, title: "全屏" }, "⛶"),
                     ),
@@ -31547,7 +37860,7 @@ window.__ModuleLoader__.load({
                             onChange: (event) => setMarkerDraft(event.target.value),
                             onKeyDown: (event) => {
                               if (event.key === "Enter") { event.preventDefault(); void addMarker(); }
-                              if (event.key === "Escape") { setMarkerEditing(false); setMarkerDraft(""); }
+                              if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setMarkerEditing(false); setMarkerDraft(""); }
                             },
                             placeholder: "节点名称，例如：定义 3.2",
                             "aria-label": "节点名称",
@@ -31557,23 +37870,73 @@ window.__ModuleLoader__.load({
                         )
                         : h("button", { type: "button", className: "cwb-vplayer-addmark", onClick: startMarker, disabled: !duration, title: "在当前时间加一个节点" }, "＋ 标记此刻"),
                     ),
-                    subtitleMenu ? h("div", { className: "cwb-vplayer-pop" },
+                    subtitleMenu ? h("div", { className: "cwb-vplayer-pop cwb-vplayer-subpop" },
                       h("b", null, subtitleUrl ? `字幕：${subtitleLabel}` : "还没有字幕"),
+                      subtitleJob ? h("div", { className: `cwb-vplayer-subjob${subtitleJob.status === "error" ? " is-error" : subtitleJob.status === "done" ? " is-done" : ""}` },
+                        (() => {
+                          const pct = Math.max(0, Math.min(100, Math.round((Number(subtitleJob.progress) || 0) * 100)));
+                          const stageText = subtitleJob.status === "queued" ? "排队等待中" : subtitleJob.status === "running" ? "正在本地生成字幕" : subtitleJob.status === "error" ? "本地字幕生成失败" : "本地字幕已生成";
+                          return h(react.Fragment, null,
+                            h("div", { className: "cwb-vplayer-subjob-head" },
+                              h("b", null, stageText),
+                              h("span", null, `${pct}%`),
+                            ),
+                            h("div", { className: "cwb-vplayer-subjob-bar", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": pct },
+                              h("i", { style: { width: `${pct}%` } }),
+                            ),
+                            subtitleJob.message ? h("span", { className: "cwb-vplayer-subjob-msg" }, subtitleJob.message) : null,
+                            subtitleJob.total_segments
+                              ? h("span", { className: "cwb-vplayer-subjob-meta" },
+                                  `已识别 ${Number(subtitleJob.done_segments) || 0}/${Number(subtitleJob.total_segments) || 0} 段`,
+                                  subtitleJob.eta_ms ? ` · 预计还需 ${Math.max(1, Math.ceil(Number(subtitleJob.eta_ms) / 1000))} 秒` : "",
+                                  subtitleJob.elapsed_ms ? ` · 已用 ${Math.max(0, Math.round(Number(subtitleJob.elapsed_ms) / 1000))} 秒` : "",
+                                )
+                              : (subtitleJob.elapsed_ms ? h("span", { className: "cwb-vplayer-subjob-meta" }, `已用 ${Math.max(0, Math.round(Number(subtitleJob.elapsed_ms) / 1000))} 秒`) : null),
+                            subtitleJob.status === "error" && subtitleJob.error ? h("span", { className: "cwb-vplayer-pop-error" }, subtitleJob.error) : null,
+                          );
+                        })(),
+                      ) : null,
                       subtitleBusy ? h("span", { className: "cwb-vplayer-pop-tip" }, "字幕处理中…") : null,
                       subtitleError ? h("span", { className: "cwb-vplayer-pop-error" }, subtitleError) : null,
                       subtitleUrl ? h("label", { className: "cwb-vplayer-check" },
                         h("input", { type: "checkbox", checked: subtitleOn, onChange: (event) => setSubtitleOn(event.target.checked) }),
                         "显示字幕",
                       ) : null,
-                      h("button", { type: "button", className: "cwb-vplayer-pop-btn", disabled: subtitleBusy, onClick: () => subtitleInputRef.current && subtitleInputRef.current.click() }, "上传 .srt / .vtt"),
-                      subtitleUrl ? h("button", { type: "button", className: "cwb-vplayer-pop-btn is-danger", disabled: subtitleBusy, onClick: () => void clearSubtitle() }, "移除字幕") : null,
+                      h("button", {
+                        type: "button",
+                        className: "cwb-vplayer-pop-btn cwb-vplayer-sub-local",
+                        disabled: subtitleBusy || subtitleJobRunning || !selectedIsLocal,
+                        title: !selectedIsLocal ? "只有本地视频支持本地生成字幕" : "用本机 SenseVoice 离线识别视频语音并自动挂上字幕",
+                        onClick: () => { void startLocalSubtitle(); },
+                      }, subtitleJobRunning ? "本地生成中…" : (subtitleUrl ? "↻ 重新本地生成字幕" : "✦ 本地生成字幕")),
+                      !selectedIsLocal ? h("span", { className: "cwb-vplayer-pop-tip" }, "本地生成字幕仅本地视频可用；在线课程可上传 .srt / .vtt。") : null,
+                      h("button", { type: "button", className: "cwb-vplayer-pop-btn", disabled: subtitleBusy || subtitleJobRunning, onClick: () => subtitleInputRef.current && subtitleInputRef.current.click() }, "上传 .srt / .vtt"),
+                      subtitleUrl ? h("button", { type: "button", className: "cwb-vplayer-pop-btn is-danger", disabled: subtitleBusy || subtitleJobRunning, onClick: () => void clearSubtitle() }, "移除字幕") : null,
+                      h("span", { className: "cwb-vplayer-pop-tip" }, "本地生成使用离线语音识别，长视频需要等待，结果可能有同音字，可在生成后上传校对后的字幕替换。"),
                       h("span", { className: "cwb-vplayer-pop-tip" }, "扫描目录时，和视频同名的 .srt / .vtt 会自动挂上。"),
                     ) : null,
                   )
                   : h("div", { className: "cwb-video-loading" }, "准备播放…"))),
           ),
           notice ? h("div", { className: "cwb-video-toast" }, notice) : null,
-          h("div", { className: "cwb-video-ask" },
+          h("div", { className: "cwb-vp-tabs", role: "tablist", "aria-label": "网课辅助功能区" },
+            h("div", { className: "cwb-vp-tablist" },
+              [["outline", "✦ 章节考点"], ["notes", "✎ 重点笔记"], ["exercise", "✎ 例题练习"], ["ask", "💬 边看边问"]].map(([id, label]) =>
+                h("button", {
+                  key: id,
+                  type: "button",
+                  role: "tab",
+                  "aria-selected": playerTab === id ? "true" : "false",
+                  className: `cwb-vp-tab${playerTab === id ? " is-on" : ""}`,
+                  onClick: () => switchPlayerTab(id, selected),
+                }, label),
+              ),
+            ),
+            h("span", { className: "cwb-vp-layout-hint" }, "上方看视频 · 下方学考点 / 记笔记 / 练例题"),
+          ),
+          playerTab === "outline" ? renderInlineOutline() : null,
+          playerTab === "exercise" ? renderInlineExercise() : null,
+          playerTab === "ask" ? h("div", { className: "cwb-video-ask" },
             h("div", { className: "cwb-video-ask-head" },
               h("div", null,
                 h("b", null, "边看边问 AI"),
@@ -31610,8 +37973,8 @@ window.__ModuleLoader__.load({
               }, asking ? "发送中…" : "问 AI"),
             ),
             h("div", { className: "cwb-video-ask-foot" }, "会替换当前对话输入框的草稿；发送后播放器暂停并保存进度，回答在对话里。"),
-          ),
-          h("div", { className: "cwb-video-notes" },
+          ) : null,
+          playerTab === "notes" ? h("div", { className: "cwb-video-notes" },
             h("div", { className: "cwb-video-notes-head" },
               h("b", null, "重点笔记"),
               h("span", null, editingNotes ? "保存后显示在视频下方" : "从视频里提炼，不要抄整段"),
@@ -31662,7 +38025,7 @@ window.__ModuleLoader__.load({
                     h("div", { className: "cwb-video-notes-body cwb-md", dangerouslySetInnerHTML: { __html: markdownToHtml(selected.notes) } }),
                   )
                 : h("div", { className: "cwb-video-note-empty" }, "还没有重点笔记。点右上角「编辑笔记」，按「本节重点 / 关键公式 / 没听懂」三段写，保存后会固定显示在视频下方。")),
-          ),
+          ) : null,
           h("input", {
             ref: subtitleInputRef,
             type: "file",
@@ -31673,7 +38036,460 @@ window.__ModuleLoader__.load({
         ),
       ) : null;
 
-      return h("div", { className: "cwb-board cwb-video-board", ...typeRootAttrs(typePrefs) },
+const overviewChoice = videoResumeChoice(videos);
+      const focusVideo = overviewChoice.video;
+      const focusMode = overviewChoice.mode;
+      const openImportTab = (tab) => {
+        setImportTab(tab);
+        setImportError(null);
+        if (tab === "bili") {
+          setBiliError("");
+          setBiliPreview(null);
+          setBiliSelected([]);
+          setBiliBusy(false);
+          const preferred = category !== "全部" && categories.includes(category) ? category : "未分类";
+          setBiliCategory(preferred);
+        }
+        setImportOpen(true);
+      };
+      const focusLibrarySearch = () => {
+        setCategory("全部");
+        setStatusFilter("all");
+        setQuery("");
+        switchWbView("library");
+        window.setTimeout(() => {
+          const input = videoSearchRef.current;
+          if (input && typeof input.focus === "function") {
+            input.focus();
+            if (typeof input.select === "function") input.select();
+          }
+        }, 60);
+      };
+      const toggleSubtitleDefault = () => {
+        const next = !subtitleOn;
+        setSubtitleOn(next);
+        writeVideoPref(VIDEO_PREFS.subtitle, next ? "1" : "0");
+        setNotice(next ? "默认字幕已开" : "默认字幕已关");
+      };
+      const todayMinutes = Math.round(watchSummary.today / 60);
+      const weekMinutes = Math.round(watchSummary.week / 60);
+      const goalDaily = Math.max(1, Number(videoGoal.dailyMinutes) || 30);
+      const goalWeekly = Math.max(1, Number(videoGoal.weeklyMinutes) || 180);
+      const dailyGoalPct = Math.max(0, Math.min(100, Math.round(todayMinutes / goalDaily * 100)));
+      const weeklyGoalPct = Math.max(0, Math.min(100, Math.round(weekMinutes / goalWeekly * 100)));
+      const weekDays = videoWeekDays(readVideoWatchLog());
+      const weekMaxSeconds = Math.max(60, ...weekDays.map((item) => item.seconds));
+      const byRecentHistory = (a, b) => {
+        const at = new Date((a.history && a.history.updated_at) || 0).getTime();
+        const bt = new Date((b.history && b.history.updated_at) || 0).getTime();
+        return (Number.isFinite(bt) ? bt : 0) - (Number.isFinite(at) ? at : 0);
+      };
+      const recentVideos = videos
+        .filter((video) => videoPercent(video) > 0 || (video.history && Number(video.history.position) > 0))
+        .sort(byRecentHistory)
+        .slice(0, 4);
+      const learningVideos = videos.filter((video) => { const pct = videoPercent(video); return pct > 0 && pct < 95; }).sort(byRecentHistory);
+      const finishedVideos = videos.filter((video) => videoPercent(video) >= 95).sort(byRecentHistory);
+      const notedVideos = videos.filter((video) => String(video.notes || "").trim()).sort(byRecentHistory).slice(0, 5);
+      const categoryProgress = categories.map((name) => {
+        const list = videos.filter((video) => (video.category || "未分类") === name);
+        const stats = videoLibraryStats(list);
+        return { name, count: list.length, percent: Math.round(stats.percent), watched: stats.watched, total: stats.total };
+      }).filter((item) => item.count > 0);
+      const wbBar = (pct, large) => h("i", { className: `cwb-video-wb-bar${large ? " is-lg" : ""}` },
+        h("em", { style: { width: `${Math.max(0, Math.min(100, Number(pct) || 0))}%` } }));
+      const wbRow = (video) => {
+        const pct = Math.round(videoPercent(video));
+        const markerCount = Array.isArray(video.markers) ? video.markers.length : 0;
+        const meta = [
+          video.category || "未分类",
+          pct >= 95 ? `已看完 ${pct}%` : `已看 ${pct}%`,
+          markerCount ? `${markerCount} 个节点` : "",
+          String(video.notes || "").trim() ? "有重点笔记" : "",
+        ].filter(Boolean).join(" · ");
+        return h("div", { key: video.id, className: "cwb-video-wb-row" },
+          h("button", { type: "button", className: "cwb-video-wb-row-main", onClick: () => openVideo(video, true), title: "打开播放器" },
+            h("b", null, video.title || "未命名网课"),
+            h("span", null, meta),
+            wbBar(pct, false)),
+          h("div", { className: "cwb-video-wb-row-actions" },
+            h("button", { type: "button", className: "cwb-video-tool", onClick: () => openOutline(video), title: "查看章节要点" }, "✦ 要点")));
+      };
+      const wbRowList = (list, emptyText) => list.length
+        ? h("div", { className: "cwb-video-wb-rows" }, list.map(wbRow))
+        : h("div", { className: "cwb-video-wb-empty is-sm" }, h("span", null, emptyText));
+
+      const overviewNode = h("div", { className: "cwb-video-wb-view cwb-video-wb-overview", "data-view": "overview" },
+        h("div", { className: "cwb-video-wb-grid" },
+          h("div", { className: "cwb-video-wb-main" },
+            h("section", { className: "cwb-video-wb-card cwb-video-wb-focus" },
+              h("div", { className: "cwb-video-wb-eyebrow" },
+                h("span", null, "继续学习"),
+                h("em", null, focusMode === "fresh" ? "下一节" : focusMode === "finished" ? "已看完 · 可复习" : "上次看到这里")),
+              focusVideo ? h(react.Fragment, null,
+                h("div", { className: "cwb-video-wb-focus-title" }, focusVideo.title || "未命名网课"),
+                h("div", { className: "cwb-video-wb-focus-meta" }, [
+                  focusVideo.category || "未分类",
+                  focusVideo.source === "url" ? "B 站 / 在线课程" : "本地视频",
+                  focusMode === "fresh"
+                    ? videoDurationLabel(Number(focusVideo.duration) || 0)
+                    : `已看 ${Math.round(videoPercent(focusVideo))}% · 还剩 ${videoDurationLabel(videoRemainingSeconds(focusVideo))}`,
+                ].join(" · ")),
+                wbBar(videoPercent(focusVideo), true),
+                h("div", { className: "cwb-video-wb-focus-actions" },
+                  h("button", { type: "button", className: "cwb-btn primary cwb-video-wb-play", onClick: () => openVideo(focusVideo, true) }, focusMode === "finished" ? "↻ 再看一遍" : "▶ 继续播放"),
+                  h("button", { type: "button", className: "cwb-btn cwb-video-wb-outline-btn", onClick: () => openOutline(focusVideo), title: "打开这门课的章节要点" }, "✦ 章节要点"),
+                  h("button", { type: "button", className: "cwb-btn", onClick: () => openExercise(focusVideo), title: "打开这门课的例题练习与批改" }, "✎ 做例题"),
+                  h("button", { type: "button", className: "cwb-btn", onClick: () => { switchWbView("library"); setStatusFilter("all"); setCategory("全部"); setQuery(String(focusVideo.title || "")); }, title: "在课程库中定位这门课" }, "在课程库定位")))
+                : h("div", { className: "cwb-video-wb-empty" },
+                  h("b", null, "网课库还是空的"),
+                  h("span", null, "点下方「✦ AI 找课」输入老师或课程名，或导入本地视频，开始你的第一门课。"),
+                  h("div", { className: "cwb-video-wb-empty-actions" },
+                    h("button", { type: "button", className: "cwb-btn primary", onClick: openFindModal }, "✦ AI 找课"),
+                    h("button", { type: "button", className: "cwb-btn", onClick: () => openImportTab("upload") }, "＋ 导入视频")))),
+            h("section", { className: "cwb-video-wb-card" },
+              h("div", { className: "cwb-video-wb-card-head" }, h("b", null, "最近在学"), h("span", null, recentVideos.length ? `${recentVideos.length} 门` : "还没有观看记录")),
+              wbRowList(recentVideos, "看过的课程会出现在这里；先从上面继续学习，或去课程库挑一门。")),
+            h("section", { className: "cwb-video-wb-card" },
+              h("div", { className: "cwb-video-wb-card-head" },
+                h("b", null, "分类进度"),
+                h("button", { type: "button", className: "cwb-video-wb-link", onClick: () => switchWbView("library") }, "查看全部课程 →")),
+              categoryProgress.length
+                ? h("div", { className: "cwb-video-wb-cats" }, categoryProgress.map((item) => h("button", {
+                  key: item.name, type: "button", className: "cwb-video-wb-cat",
+                  onClick: () => { setCategory(item.name); setStatusFilter("all"); setQuery(""); switchWbView("library"); },
+                  title: `查看「${item.name}」的课程`,
+                },
+                  h("span", { className: "cwb-video-wb-cat-top" }, h("b", null, item.name), h("em", null, `${item.count} 节 · ${item.percent}%`)),
+                  wbBar(item.percent, false),
+                  h("small", null, item.total > 0 ? `已看 ${videoDurationLabel(item.watched)} / 共 ${videoDurationLabel(item.total)}` : "视频时长未知，播放后开始统计"))))
+                : h("div", { className: "cwb-video-wb-empty is-sm" }, h("span", null, "导入课程并分类后，这里会显示每个分类的完成进度。")))) ,
+          h("div", { className: "cwb-video-wb-side" },
+            h("section", { className: "cwb-video-wb-card cwb-video-wb-goal" },
+              h("div", { className: "cwb-video-wb-card-head" },
+                h("b", null, "今日目标"),
+                h("button", { type: "button", className: "cwb-video-wb-link", onClick: () => switchWbView("config") }, "调整目标")),
+              h("div", { className: "cwb-video-wb-goal-num" },
+                h("b", null, String(todayMinutes)),
+                h("span", null, `/ ${goalDaily} 分钟`),
+                h("em", null, dailyGoalPct >= 100 ? "已达标 ✓" : `${dailyGoalPct}%`)),
+              wbBar(dailyGoalPct, true),
+              h("div", { className: "cwb-video-wb-goal-sub" },
+                h("span", null, `本周 ${weekMinutes} / ${goalWeekly} 分钟`),
+                h("span", null, `累计 ${videoDurationLabel(watchSummary.total)}`)),
+              wbBar(weeklyGoalPct, false)),
+            h("section", { className: "cwb-video-wb-card cwb-video-wb-quick" },
+              h("div", { className: "cwb-video-wb-card-head" }, h("b", null, "快捷入口"), h("span", null, "工作台动作")),
+              h("div", { className: "cwb-video-wb-quick-grid" },
+                h("button", { type: "button", className: "cwb-video-wb-quickbtn is-ai", onClick: openFindModal }, h("b", null, "✦ AI 找课"), h("span", null, "按老师 / 课程名找 B 站公开课")),
+                h("button", { type: "button", className: "cwb-video-wb-quickbtn", onClick: focusLibrarySearch }, h("b", null, "⌕ 搜索课程"), h("span", null, "按标题 / 分类 / 笔记查找")),
+                h("button", { type: "button", className: "cwb-video-wb-quickbtn", onClick: () => openImportTab("upload") }, h("b", null, "＋ 导入课程"), h("span", null, "上传本地视频或添加链接")),
+                h("button", { type: "button", className: "cwb-video-wb-quickbtn", onClick: () => switchWbView("records") }, h("b", null, "◷ 学习记录"), h("span", null, "近 7 日观看与在看清单")))),
+            h("section", { className: "cwb-video-wb-card cwb-video-wb-tip" },
+              h("div", { className: "cwb-video-wb-card-head" }, h("b", null, "怎么用这门课"), h("span", null, "3 步")),
+              h("ol", { className: "cwb-video-wb-steps" },
+                h("li", null, h("b", null, "找课 / 排课"), h("span", null, "用 AI 找课或导入课程；收藏和分类方便下一轮直接接着看。")),
+                h("li", null, h("b", null, "边看边记"), h("span", null, "打开播放器后用「✦ 章节要点」看章节框架，视频下方记重点笔记。")),
+                h("li", null, h("b", null, "学后复看"), h("span", null, "在学习记录里找未看完 / 已看完课程，回看要点再自测。")))))));
+
+      const libraryNode = h("div", { className: "cwb-video-wb-view cwb-video-wb-library", "data-view": "library" },
+        h("div", { className: "cwb-video-wb-libhead" },
+          h("div", null, h("b", null, "课程库"), h("span", null, "搜索、筛选、看要点与播放都从这里进")),
+          h("em", null, `${category === "全部" ? "全部分类" : category} · ${filtered.length} / ${videos.length} 门`)),
+        h("div", { className: "cwb-video-meter" },
+          h("div", { className: "cwb-video-meter-head" },
+            h("b", null, `已看 ${videoDurationLabel(libraryStats.watched)}`),
+            h("span", null, `共 ${videoDurationLabel(libraryStats.total)}`),
+            h("em", null, libraryStats.total > 0 ? `还剩 ${videoDurationLabel(libraryStats.remaining)}` : "导入视频后开始统计")),
+          h("div", {
+            className: "cwb-video-meter-bar",
+            role: "progressbar",
+            "aria-label": "整库观看进度",
+            "aria-valuemin": 0,
+            "aria-valuemax": 100,
+            "aria-valuenow": Math.round(libraryStats.percent),
+          }, h("i", { style: { width: `${Math.max(0, Math.min(100, libraryStats.percent))}%` } })),
+          h("div", { className: "cwb-video-meter-chips" },
+            h("span", null, `看过 ${watchedCount} 节`),
+            h("span", null, `看完 ${libraryStats.finished} 节`),
+            h("span", null, `有笔记 ${libraryStats.noted} 节`),
+            h("span", null, `收藏 ${favoriteIds.length} 节`),
+            h("em", null, watchSummary.today > 0 ? `今天已看 ${videoDurationLabel(watchSummary.today)}` : "今天还没开始，挑一节短的先热手"))),
+        resumeVideo ? h("button", {
+          type: "button",
+          className: `cwb-video-resume${resumeMode === "fresh" ? " is-fresh" : ""}`,
+          onClick: () => openVideo(resumeVideo, true),
+          title: resumeMode === "fresh"
+            ? "从这一节开始播"
+            : (resumeMode === "finished"
+              ? "这一节已看完，从头再刷一遍"
+              : `接着上次继续：${videoClock(resumeVideo.history && resumeVideo.history.position)} / ${videoClock(resumeVideo.history && resumeVideo.history.duration)}`),
+        },
+          h("span", null, `${hasActiveFilters ? "当前筛选 · " : ""}${resumeMode === "fresh" ? "从这里开始" : resumeMode === "finished" ? "再看一遍" : "继续上次"}`),
+          h("b", null, resumeVideo.title || "未命名网课"),
+          h("em", null, resumeMode === "fresh"
+            ? `${resumeVideo.category || "未分类"} · ${videoDurationLabel(Number(resumeVideo.duration) || 0)}`
+            : (resumeMode === "finished"
+              ? `已看完 · ${Math.round(videoPercent(resumeVideo))}% · ${resumeVideo.category || "未分类"}`
+              : `${Math.round(videoPercent(resumeVideo))}% · 还剩 ${videoDurationLabel(videoRemainingSeconds(resumeVideo))}`)),
+          resumeMode !== "fresh" ? h("i", { className: "cwb-video-resume-bar" },
+            h("b", { style: { width: `${Math.max(0, Math.min(100, videoPercent(resumeVideo)))}%` } }),
+          ) : null,
+        ) : null,
+        h("div", { className: "cwb-video-toolbar" },
+          h("label", { className: "cwb-video-search" },
+            h("span", null, "⌕"),
+            h("input", {
+              ref: videoSearchRef,
+              value: query,
+              onChange: (event) => setQuery(event.target.value),
+              onKeyDown: (event) => {
+                if (event.key !== "Escape") return;
+                event.preventDefault();
+                if (query) setQuery("");
+                else if (event.currentTarget && typeof event.currentTarget.blur === "function") event.currentTarget.blur();
+              },
+              placeholder: "搜标题 / 分类 / 笔记（按 / 聚焦）",
+              "aria-keyshortcuts": "/",
+              "aria-label": "搜索网课",
+            }),
+          ),
+          h("select", {
+            className: "cwb-video-select",
+            value: sort,
+            onChange: (event) => setSort(event.target.value),
+            "aria-label": "排序",
+          },
+            h("option", { value: "added" }, "最近添加"),
+            h("option", { value: "progress" }, "进度优先"),
+            h("option", { value: "short" }, "时长最短"),
+            h("option", { value: "watched" }, "最近观看"),
+            h("option", { value: "title" }, "按标题"),
+          ),
+          h(TypeMenu, { key: "typemenu" }),
+          h("button", { type: "button", className: "cwb-video-tool is-ai", onClick: openFindModal, title: "输入老师姓名和课程名称，在 B 站公开课中智能找课，可一键加入网课库" }, "✦ AI 找课"),
+          h("button", { type: "button", className: "cwb-video-tool", onClick: openClassifyModal, title: "按标题、笔记和现有分类自动给出分类建议，确认后应用" }, "✦ 自动分类"),
+          h("button", { type: "button", className: "cwb-video-tool", onClick: () => setCategoryOpen(true) }, "分类"),
+          h("button", { type: "button", className: "cwb-video-tool", onClick: () => openImportTab("bili"), title: "粘贴 B 站视频或合集链接，自选课时导入本地" }, "B 站导入"),
+          h("button", { type: "button", className: "cwb-video-tool", onClick: () => openImportTab("upload") }, "＋ 导入"),
+        ),
+        h("div", { className: "cwb-video-statuschips", role: "group", "aria-label": "观看状态筛选" },
+          [
+            ["all", "全部"],
+            ["learning", "在看"],
+            ["fresh", "未开始"],
+            ["done", "已看完"],
+            ["noted", "有笔记"],
+            ["starred", "收藏"],
+          ].map(([id, label]) => h("button", {
+            key: id,
+            type: "button",
+            className: `cwb-video-statuschip${statusFilter === id ? " is-on" : ""}`,
+            "aria-pressed": statusFilter === id ? "true" : "false",
+            onClick: () => setStatusFilter(id),
+          }, label, h("em", null, statusCounts[id]))),
+        ),
+        h("div", { className: "cwb-video-cats" },
+          category === "全部" ? null : h("button", {
+            type: "button",
+            className: "cwb-video-chip cwb-video-chip-clear",
+            onClick: () => setCategory("全部"),
+            title: "清除分类筛选，看全部视频",
+          }, "× 全部分类", h("em", null, videos.length)),
+          categories.filter((name) => (counts.get(name) || 0) > 0 || category === name).map((name) => h("button", {
+            key: name,
+            type: "button",
+            className: `cwb-video-chip${category === name ? " is-on" : ""}`,
+            onClick: () => setCategory(name),
+          }, name, h("em", null, counts.get(name) || 0))),
+        ),
+        hasActiveFilters ? h("div", { className: "cwb-video-filterbar", role: "status", "aria-live": "polite" },
+          h("span", null, "当前结果 ", h("b", null, `${filtered.length} 节`)),
+          h("span", null, filtered.length ? `剩余 ${videoDurationLabel(filteredStats.remaining)}` : "没有匹配课程"),
+          h("button", {
+            type: "button",
+            className: "cwb-video-filterclear",
+            onClick: () => { setQuery(""); setCategory("全部"); setStatusFilter("all"); },
+          }, "清空筛选"),
+        ) : null,
+        filtered.length
+          ? h("div", { className: "cwb-video-list" }, filtered.map(videoItem))
+          : h("div", { className: "cwb-video-empty" },
+            videos.length
+              ? h(react.Fragment, null,
+                activeFilterSummary ? h("span", { className: "cwb-video-empty-why" }, `当前筛选：${activeFilterSummary}`) : null,
+                h("span", { className: "cwb-video-empty-msg" }, statusFilter === "starred" ? "收藏夹里还没有视频。点任意视频右侧的 ☆ 就能收藏到这里。" : "这个筛选下没有视频。"),
+                h("div", { className: "cwb-video-empty-actions" },
+                  h("button", {
+                    type: "button",
+                    className: "cwb-video-tool",
+                    onClick: () => { setQuery(""); setCategory("全部"); setStatusFilter("all"); },
+                  }, "清空筛选"),
+                  statusFilter === "starred" ? h("button", {
+                    type: "button",
+                    className: "cwb-video-tool",
+                    onClick: () => setStatusFilter("all"),
+                  }, "看全部视频") : null,
+                ),
+              )
+              : "网课库还是空的。点上方「✦ AI 找课」按老师与课程名找课，或点「＋ 导入」上传视频、添加链接，也可以把视频放进 06-笔记\\网课 后点「扫描目录」。",
+          ));
+
+      const recordsNode = h("div", { className: "cwb-video-wb-view cwb-video-wb-records", "data-view": "records" },
+        h("div", { className: "cwb-video-wb-statgrid" },
+          h("div", { className: "cwb-video-wb-stat" }, h("span", null, "累计观看"), h("b", null, videoDurationLabel(watchSummary.total)), h("em", null, "只统计真正播放的时长")),
+          h("div", { className: "cwb-video-wb-stat" }, h("span", null, "本周观看"), h("b", null, `${weekMinutes} 分钟`), h("em", null, `目标 ${goalWeekly} 分钟 · ${weeklyGoalPct}%`)),
+          h("div", { className: "cwb-video-wb-stat" }, h("span", null, "今日观看"), h("b", null, `${todayMinutes} 分钟`), h("em", null, `目标 ${goalDaily} 分钟 · ${dailyGoalPct}%`)),
+          h("div", { className: "cwb-video-wb-stat" }, h("span", null, "课程状态"), h("b", null, `${learningVideos.length} 在看 · ${finishedVideos.length} 看完`), h("em", null, `共 ${videos.length} 门 · 有笔记 ${libraryStats.noted} 门`))),
+        h("section", { className: "cwb-video-wb-card" },
+          h("div", { className: "cwb-video-wb-card-head" },
+            h("b", null, "近 7 日观看"),
+            h("span", null, `峰值 ${videoDurationLabel(Math.max(...weekDays.map((item) => item.seconds)))}`)),
+          h("div", { className: "cwb-video-wb-chart", role: "img", "aria-label": "近 7 日观看时长柱状图" },
+            weekDays.map((item, index) => {
+              const height = item.seconds > 0 ? Math.max(6, Math.round(item.seconds / weekMaxSeconds * 100)) : 0;
+              const short = item.seconds <= 0 ? "0" : (item.seconds < 60 ? `${item.seconds}s` : `${Math.round(item.seconds / 60)}m`);
+              return h("div", { key: item.day, className: `cwb-video-wb-chart-col${item.seconds > 0 ? " is-active" : ""}${index === weekDays.length - 1 ? " is-today" : ""}`, title: `${item.day} · ${videoDurationLabel(item.seconds)}` },
+                h("span", { className: "cwb-video-wb-chart-val" }, short),
+                h("div", { className: "cwb-video-wb-chart-track" }, h("i", { style: { height: `${height}%` } })),
+                h("span", { className: "cwb-video-wb-chart-day" }, item.label));
+            })),
+          h("div", { className: "cwb-video-wb-chart-foot" }, "柱高按真实播放时长累计；拖进度条、后台挂机不会增加时长。")),
+        h("div", { className: "cwb-video-wb-two" },
+          h("section", { className: "cwb-video-wb-card" },
+            h("div", { className: "cwb-video-wb-card-head" },
+              h("b", null, "在看课程"),
+              h("button", { type: "button", className: "cwb-video-wb-link", onClick: () => { setStatusFilter("learning"); setCategory("全部"); setQuery(""); switchWbView("library"); } }, "去课程库筛选 →")),
+            wbRowList(learningVideos, "没有正在看的课程。去课程库选一门开始，播放几秒后就会出现在这里。")),
+          h("section", { className: "cwb-video-wb-card" },
+            h("div", { className: "cwb-video-wb-card-head" },
+              h("b", null, "已看完"),
+              h("button", { type: "button", className: "cwb-video-wb-link", onClick: () => { setStatusFilter("done"); setCategory("全部"); setQuery(""); switchWbView("library"); } }, "去课程库筛选 →")),
+            wbRowList(finishedVideos.slice(0, 6), "还没有标记为看完的课程；看到 95% 以上会自动归到这里，方便回看要点。"))),
+        h("section", { className: "cwb-video-wb-card" },
+          h("div", { className: "cwb-video-wb-card-head" },
+            h("b", null, "有重点笔记的课程"),
+            h("button", { type: "button", className: "cwb-video-wb-link", onClick: () => { setStatusFilter("noted"); setCategory("全部"); setQuery(""); switchWbView("library"); } }, "去课程库筛选 →")),
+          wbRowList(notedVideos, "还没有课程写过重点笔记。播放时在视频下方点「编辑笔记」，或先用「✦ 章节要点」生成框架。")));
+
+      const configNode = h("div", { className: "cwb-video-wb-view cwb-video-wb-config", "data-view": "config" },
+        h("div", { className: "cwb-video-wb-two" },
+          h("section", { className: "cwb-video-wb-card" },
+            h("div", { className: "cwb-video-wb-card-head" }, h("b", null, "观看目标"), h("span", null, "只存本机，不改打卡")),
+            h("p", { className: "cwb-video-wb-note" }, "目标用于在「学习概览」里提醒自己；未达标也不会写进打卡或学习台账。"),
+            h("div", { className: "cwb-video-wb-field" },
+              h("div", { className: "cwb-video-wb-field-head" }, h("b", null, "每日观看目标"), h("span", null, `${goalDaily} 分钟`)),
+              h("input", {
+                type: "range", className: "cwb-video-wb-range", min: 5, max: 180, step: 5, value: goalDaily,
+                "aria-label": "每日观看目标（分钟）",
+                onChange: (event) => updateVideoGoal({ dailyMinutes: event.target.value }),
+              }),
+              h("div", { className: "cwb-video-wb-chips" }, [15, 30, 45, 60, 90].map((minutes) => h("button", {
+                key: `d-${minutes}`, type: "button", className: `cwb-video-wb-chip${goalDaily === minutes ? " is-on" : ""}`,
+                onClick: () => updateVideoGoal({ dailyMinutes: minutes }),
+              }, `${minutes} 分`)))),
+            h("div", { className: "cwb-video-wb-field" },
+              h("div", { className: "cwb-video-wb-field-head" }, h("b", null, "每周观看目标"), h("span", null, `${goalWeekly} 分钟`)),
+              h("input", {
+                type: "range", className: "cwb-video-wb-range", min: 30, max: 840, step: 30, value: goalWeekly,
+                "aria-label": "每周观看目标（分钟）",
+                onChange: (event) => updateVideoGoal({ weeklyMinutes: event.target.value }),
+              }),
+              h("div", { className: "cwb-video-wb-chips" }, [90, 180, 300, 420, 600].map((minutes) => h("button", {
+                key: `w-${minutes}`, type: "button", className: `cwb-video-wb-chip${goalWeekly === minutes ? " is-on" : ""}`,
+                onClick: () => updateVideoGoal({ weeklyMinutes: minutes }),
+              }, `${minutes} 分`)))),
+            h("div", { className: "cwb-video-wb-goal-line" },
+              h("span", null, `今天 ${todayMinutes} / ${goalDaily} 分钟`), wbBar(dailyGoalPct, false), h("em", null, `${dailyGoalPct}%`)),
+            h("div", { className: "cwb-video-wb-goal-line" },
+              h("span", null, `本周 ${weekMinutes} / ${goalWeekly} 分钟`), wbBar(weeklyGoalPct, false), h("em", null, `${weeklyGoalPct}%`))),
+          h("section", { className: "cwb-video-wb-card" },
+            h("div", { className: "cwb-video-wb-card-head" }, h("b", null, "播放偏好"), h("span", null, "保存到播放器")),
+            h("div", { className: "cwb-video-wb-pref" },
+              h("div", null, h("b", null, "默认倍速"), h("span", null, "打开新视频时使用")),
+              h("select", { className: "cwb-video-select", value: String(rate), "aria-label": "默认倍速", onChange: (event) => changeRate(event.target.value) },
+                VIDEO_RATES.map((value) => h("option", { key: value, value: String(value) }, `${value}x`)))),
+            h("div", { className: "cwb-video-wb-pref" },
+              h("div", null, h("b", null, "自动连播"), h("span", null, "播完接当前列表下一节（与循环互斥）")),
+              h("button", { type: "button", className: `cwb-video-wb-toggle${autoplayNext ? " is-on" : ""}`, "aria-pressed": autoplayNext ? "true" : "false", onClick: toggleAutoplayNext }, autoplayNext ? "已开启" : "已关闭")),
+            h("div", { className: "cwb-video-wb-pref" },
+              h("div", null, h("b", null, "循环播放"), h("span", null, "播完自动重播当前视频")),
+              h("button", { type: "button", className: `cwb-video-wb-toggle${loop ? " is-on" : ""}`, "aria-pressed": loop ? "true" : "false", onClick: toggleLoop }, loop ? "已开启" : "已关闭")),
+            h("div", { className: "cwb-video-wb-pref" },
+              h("div", null, h("b", null, "默认显示字幕"), h("span", null, "有同名字幕 / 已上传字幕时自动显示")),
+              h("button", { type: "button", className: `cwb-video-wb-toggle${subtitleOn ? " is-on" : ""}`, "aria-pressed": subtitleOn ? "true" : "false", onClick: toggleSubtitleDefault }, subtitleOn ? "已开启" : "已关闭")),
+            h("p", { className: "cwb-video-wb-note" }, "这些开关与播放器内的倍速、连播、循环、字幕控制共用同一份本机偏好。"))),
+        h("section", { className: "cwb-video-wb-card" },
+          h("div", { className: "cwb-video-wb-card-head" }, h("b", null, "分类管理"), h("span", null, `${categories.length} 个分类 · 删除分类不删视频`)),
+          h("div", { className: "cwb-video-wb-catadd" },
+            h("input", {
+              value: categoryDraft,
+              onChange: (event) => setCategoryDraft(event.target.value),
+              onKeyDown: (event) => { if (event.key === "Enter") { event.preventDefault(); void createCategory(); } },
+              placeholder: "新分类名，例如：自动控制原理",
+              "aria-label": "新分类名（课程配置）",
+            }),
+            h("button", { type: "button", className: "cwb-btn primary", disabled: categoryBusy || !categoryDraft.trim(), onClick: () => void createCategory() }, categoryBusy ? "处理中…" : "新建分类")),
+          h("div", { className: "cwb-video-wb-catlist" }, categories.map((name) => {
+            const count = counts.get(name) || 0;
+            const editing = categoryEdit && categoryEdit.from === name;
+            const fixed = name === "未分类";
+            return h("div", { key: name, className: "cwb-video-wb-catrow" },
+              h("div", { className: "cwb-video-wb-catname" },
+                editing
+                  ? h("input", {
+                    autoFocus: true,
+                    value: categoryEdit.to,
+                    onChange: (event) => setCategoryEdit((prev) => prev ? { ...prev, to: event.target.value } : prev),
+                    onKeyDown: (event) => {
+                      if (event.key === "Enter") { event.preventDefault(); void renameCategory(); }
+                      if (event.key === "Escape") setCategoryEdit(null);
+                    },
+                    "aria-label": "分类新名称（课程配置）",
+                  })
+                  : h("b", null, name),
+                h("span", null, `${fixed ? "系统兜底 · " : ""}${count} 个视频`)),
+              h("div", { className: "cwb-video-category-actions" },
+                editing
+                  ? h(react.Fragment, null,
+                    h("button", { type: "button", className: "cwb-video-mini", disabled: categoryBusy, onClick: () => void renameCategory() }, "保存"),
+                    h("button", { type: "button", className: "cwb-video-mini", disabled: categoryBusy, onClick: () => setCategoryEdit(null) }, "取消"))
+                  : h(react.Fragment, null,
+                    h("button", { type: "button", className: "cwb-video-mini", disabled: fixed || categoryBusy, onClick: () => setCategoryEdit({ from: name, to: name }) }, "改名"),
+                    h("button", { type: "button", className: "cwb-video-mini is-danger", disabled: fixed || categoryBusy, onClick: () => void deleteCategory(name) }, "删除"))));
+          }))),
+        h("section", { className: "cwb-video-wb-card" },
+          h("div", { className: "cwb-video-wb-card-head" }, h("b", null, "导入与存储"), h("span", null, "本地优先")),
+          h("p", { className: "cwb-video-wb-note" }, "本地视频与字幕放在 06-笔记\\网课 目录，索引保存在 05-工具\\网课库.json；删除本地视频会同时移除对应文件与字幕。在线课程（B 站链接）不下载视频，点卡片用系统浏览器打开。"),
+          h("div", { className: "cwb-video-wb-importactions" },
+            h("button", { type: "button", className: "cwb-btn primary", onClick: () => openImportTab("upload") }, "＋ 上传本地视频"),
+            h("button", { type: "button", className: "cwb-btn", onClick: () => openImportTab("link") }, "添加链接"),
+            h("button", { type: "button", className: "cwb-btn", onClick: () => openImportTab("bili") }, "B 站自选导入"),
+            h("button", { type: "button", className: "cwb-btn", onClick: () => openImportTab("scan") }, "扫描目录"),
+            h("button", { type: "button", className: "cwb-btn", onClick: openClassifyModal }, "✦ 自动分类"),
+            h("button", { type: "button", className: "cwb-btn", onClick: openFindModal }, "✦ AI 找课"))));
+
+      const activeWbNode = wbView === "library" ? libraryNode : wbView === "records" ? recordsNode : wbView === "config" ? configNode : overviewNode;
+      const wbTabs = VIDEO_WB_TABS;
+      const wbTabsNode = h("nav", { className: "cwb-video-wb-nav", role: "tablist", "aria-label": "网课工作台分区", "aria-orientation": "vertical" },
+        wbTabs.map((tab) => {
+          const badge = tab.id === "library" ? `${videos.length} 门` : tab.id === "records" ? `${learningVideos.length} 门在看` : tab.id === "config" ? `${goalDaily} 分 / 天` : (todayMinutes > 0 ? `今日 ${todayMinutes} 分` : "今日未开始");
+          return h("button", {
+            key: tab.id,
+            id: `cwb-video-wb-tab-${tab.id}`,
+            type: "button",
+            role: "tab",
+            "aria-selected": wbView === tab.id ? "true" : "false",
+            "aria-controls": `cwb-video-wb-${tab.id}`,
+            className: `cwb-video-wb-tab${wbView === tab.id ? " is-on" : ""}`,
+            title: tab.desc,
+            onClick: () => switchWbView(tab.id),
+          },
+            h("span", { className: "cwb-video-wb-tab-glyph", "aria-hidden": "true" }, tab.glyph),
+            h("span", { className: "cwb-video-wb-tab-text" }, h("b", null, tab.label), h("em", null, badge)));
+        }));
+
+      const videoWorkbenchNode = h("div", { className: "cwb-board cwb-video-board", ...typeRootAttrs(typePrefs) },
         h("div", { className: "cwb-video-page" },
           h("section", { className: "cwb-card cwb-page-dark" },
             h(WbRelatedLinks, {
@@ -31687,9 +38503,9 @@ window.__ModuleLoader__.load({
             }),
             h("div", { className: "cwb-video-hero" },
               h("div", null,
-                h("span", { className: "cwb-video-kicker" }, "VIDEO LIBRARY"),
-                h("h3", null, "网课"),
-                h("p", null, "按分类整理课程视频，接着上次的位置看；视频下方固定放本节重点笔记。"),
+                h("span", { className: "cwb-video-kicker" }, "VIDEO WORKBENCH"),
+                h("h3", null, "网课工作台"),
+                h("p", null, "学习概览、课程库、学习记录、课程配置四个分区：接着上次看、按分类推进、回看章节要点、定下每周目标。"),
               ),
               h("div", { className: "cwb-video-stats" },
                 statNode(videos.length, "视频"),
@@ -31698,141 +38514,41 @@ window.__ModuleLoader__.load({
                 statNode((watchSummary.week / 3600).toFixed(1), "本周小时"),
               ),
             ),
-            h("div", { className: "cwb-video-meter" },
-              h("div", { className: "cwb-video-meter-head" },
-                h("b", null, `已看 ${videoDurationLabel(libraryStats.watched)}`),
-                h("span", null, `共 ${videoDurationLabel(libraryStats.total)}`),
-                h("em", null, libraryStats.total > 0 ? `还剩 ${videoDurationLabel(libraryStats.remaining)}` : "导入视频后开始统计"),
-              ),
-              h("div", {
-                className: "cwb-video-meter-bar",
-                role: "progressbar",
-                "aria-label": "整库观看进度",
-                "aria-valuemin": 0,
-                "aria-valuemax": 100,
-                "aria-valuenow": Math.round(libraryStats.percent),
-              }, h("i", { style: { width: `${Math.max(0, Math.min(100, libraryStats.percent))}%` } })),
-              h("div", { className: "cwb-video-meter-chips" },
-                h("span", null, `看过 ${watchedCount} 节`),
-                h("span", null, `看完 ${libraryStats.finished} 节`),
-                h("span", null, `有笔记 ${libraryStats.noted} 节`),
-                h("span", null, `收藏 ${favoriteIds.length} 节`),
-                h("em", null, watchSummary.today > 0 ? `今天已看 ${videoDurationLabel(watchSummary.today)}` : "今天还没开始，挑一节短的先热手"),
-              ),
-            ),
-            resumeVideo ? h("button", {
-              type: "button",
-              className: `cwb-video-resume${resumeIsFresh ? " is-fresh" : ""}`,
-              onClick: () => openVideo(resumeVideo, true),
-              title: resumeIsFresh
-                ? "从这一节开始播"
-                : `接着上次继续：${videoClock(resumeVideo.history && resumeVideo.history.position)} / ${videoClock(resumeVideo.history && resumeVideo.history.duration)}`,
-            },
-              h("span", null, resumeIsFresh ? "从这里开始" : "继续上次"),
-              h("b", null, resumeVideo.title || "未命名网课"),
-              h("em", null, resumeIsFresh
-                ? `${resumeVideo.category || "未分类"} · ${videoDurationLabel(Number(resumeVideo.duration) || 0)}`
-                : `${Math.round(videoPercent(resumeVideo))}% · 还剩 ${videoDurationLabel(videoRemainingSeconds(resumeVideo))}`),
-              !resumeIsFresh ? h("i", { className: "cwb-video-resume-bar" },
-                h("b", { style: { width: `${Math.max(0, Math.min(100, videoPercent(resumeVideo)))}%` } }),
-              ) : null,
-            ) : null,
             state.error ? h("div", { className: "cwb-warn" }, state.error) : null,
-            notice ? h("div", { className: "cwb-video-toast" }, notice) : null,
-            h("div", { className: "cwb-video-toolbar" },
-              h("label", { className: "cwb-video-search" },
-                h("span", null, "⌕"),
-                h("input", {
-                  ref: videoSearchRef,
-                  value: query,
-                  onChange: (event) => setQuery(event.target.value),
-                  onKeyDown: (event) => {
-                    if (event.key !== "Escape") return;
-                    event.preventDefault();
-                    if (query) setQuery("");
-                    else if (event.currentTarget && typeof event.currentTarget.blur === "function") event.currentTarget.blur();
-                  },
-                  placeholder: "搜标题 / 分类 / 笔记（按 / 聚焦）",
-                  "aria-keyshortcuts": "/",
-                  "aria-label": "搜索网课",
-                }),
-              ),
-              h("select", {
-                className: "cwb-video-select",
-                value: sort,
-                onChange: (event) => setSort(event.target.value),
-                "aria-label": "排序",
-              },
-                h("option", { value: "added" }, "最近添加"),
-                h("option", { value: "progress" }, "进度优先"),
-                h("option", { value: "short" }, "时长最短"),
-                h("option", { value: "watched" }, "最近观看"),
-                h("option", { value: "title" }, "按标题"),
-              ),
-              h(TypeMenu, { key: "typemenu" }),
-              h("button", { type: "button", className: "cwb-video-tool", onClick: () => setCategoryOpen(true) }, "分类"),
-              h("button", { type: "button", className: "cwb-video-tool", onClick: () => { setImportError(null); setImportOpen(true); } }, "＋ 导入"),
-            ),
-            h("div", { className: "cwb-video-statuschips", role: "group", "aria-label": "观看状态筛选" },
-              [
-                ["all", "全部"],
-                ["learning", "在看"],
-                ["fresh", "未开始"],
-                ["done", "已看完"],
-                ["noted", "有笔记"],
-                ["starred", "收藏"],
-              ].map(([id, label]) => h("button", {
-                key: id,
-                type: "button",
-                className: `cwb-video-statuschip${statusFilter === id ? " is-on" : ""}`,
-                "aria-pressed": statusFilter === id ? "true" : "false",
-                onClick: () => setStatusFilter(id),
-              }, label, h("em", null, statusCounts[id]))),
-            ),
-            h("div", { className: "cwb-video-cats" },
-              category === "全部" ? null : h("button", {
-                type: "button",
-                className: "cwb-video-chip cwb-video-chip-clear",
-                onClick: () => setCategory("全部"),
-                title: "清除分类筛选，看全部视频",
-              }, "× 全部分类", h("em", null, videos.length)),
-              categories.filter((name) => (counts.get(name) || 0) > 0 || category === name).map((name) => h("button", {
-                key: name,
-                type: "button",
-                className: `cwb-video-chip${category === name ? " is-on" : ""}`,
-                onClick: () => setCategory(name),
-              }, name, h("em", null, counts.get(name) || 0))),
-            ),
-            filtered.length
-              ? h("div", { className: "cwb-video-list" }, filtered.map(videoItem))
-              : h("div", { className: "cwb-video-empty" },
-                videos.length
-                  ? h(react.Fragment, null,
-                    activeFilterSummary ? h("span", { className: "cwb-video-empty-why" }, `当前筛选：${activeFilterSummary}`) : null,
-                    h("span", { className: "cwb-video-empty-msg" }, statusFilter === "starred" ? "收藏夹里还没有视频。点任意视频右侧的 ☆ 就能收藏到这里。" : "这个筛选下没有视频。"),
-                    h("div", { className: "cwb-video-empty-actions" },
-                      h("button", {
-                        type: "button",
-                        className: "cwb-video-tool",
-                        onClick: () => { setQuery(""); setCategory("全部"); setStatusFilter("all"); },
-                      }, "清空筛选"),
-                      statusFilter === "starred" ? h("button", {
-                        type: "button",
-                        className: "cwb-video-tool",
-                        onClick: () => setStatusFilter("all"),
-                      }, "看全部视频") : null,
-                    ),
-                  )
-                  : "网课库还是空的。点右上角「＋ 导入」上传视频、添加链接，或把视频放进 06-笔记\\网课 后点「扫描目录」。",
-              ),
+            notice ? h("div", { className: "cwb-video-toast", role: "status", "aria-live": "polite" }, notice) : null,
+            h("div", { className: "cwb-video-wb-shell" },
+              wbTabsNode,
+              h("div", {
+                key: wbView,
+                className: "cwb-video-wb-panel",
+                id: `cwb-video-wb-${wbView}`,
+                role: "tabpanel",
+                "aria-labelledby": `cwb-video-wb-tab-${wbView}`,
+              }, activeWbNode)),
           ),
         ),
         playerModal,
         categoryModal,
         importModal,
+        findModal,
+        exerciseModal,
+        classifyModal,
       );
+      // 章节要点与配图放大层通过 Portal 挂到 document.body：不受右侧栏 / 浮窗 / 独立窗口的 overflow、transform、层叠上下文影响，
+      // 始终按整个视口居中显示，关闭按钮、底部「关闭章节要点」按钮与遮罩点击都稳定可点。
+      const outlineOverlay = outlineModal || outlineLightboxModal ? h(react.Fragment, null, outlineModal, outlineLightboxModal) : null;
+      if (!outlineOverlay) return videoWorkbenchNode;
+      if (reactDom && typeof reactDom.createPortal === "function" && typeof document !== "undefined" && document.body) {
+        return h(react.Fragment, null,
+          videoWorkbenchNode,
+          reactDom.createPortal(
+            h("div", { className: "cwb-board cwb-video-portal", ...typeRootAttrs(typePrefs) }, outlineOverlay),
+            document.body,
+          ),
+        );
+      }
+      return h(react.Fragment, null, videoWorkbenchNode, outlineOverlay);
     }
-
     function vibeReadProgress() {
       try {
         const value = JSON.parse(window.localStorage.getItem(VIBE_PROGRESS_KEY) || "{}");
@@ -32004,6 +38720,701 @@ window.__ModuleLoader__.load({
       return h("div", { className: "cwb-vibe-visual" }, content, caption, note);
     }
 
+    // ── 英语学习模块：词汇 / 长难句 / 写作 / 训练计划（全部本机存储，不伪造题库与答案） ──
+    const ENGLISH_STORE_KEY = "dsh-control-workbench.english.v1";
+    const ENGLISH_WORD_STATUS = { new: "未学", learning: "模糊", mastered: "已掌握" };
+    function englishText(value, max) {
+      const text = String(value === undefined || value === null ? "" : value).replace(/\s+/g, " ").trim();
+      return max ? text.slice(0, max) : text;
+    }
+    function englishCountWords(text) {
+      const matches = String(text || "").match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g);
+      return matches ? matches.length : 0;
+    }
+    function englishId(prefix) {
+      return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+    }
+    function englishDateKeyOffset(offset) {
+      const d = new Date();
+      d.setHours(12, 0, 0, 0);
+      d.setDate(d.getDate() + Math.round(Number(offset) || 0));
+      return vibeLocalDateKey(d);
+    }
+    function englishShortDate(iso) {
+      const d = iso ? new Date(iso) : null;
+      if (!d || Number.isNaN(d.getTime())) return "";
+      return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+    function englishAnalyzeSentence(text) {
+      const raw = String(text || "").replace(/\s+/g, " ").trim();
+      if (!raw) return { text: "", wordCount: 0, clauses: [], connectors: [] };
+      const breakers = new Set([
+        "which", "that", "who", "whom", "whose", "where", "when", "while", "whereas",
+        "although", "though", "because", "since", "unless", "until", "before", "after",
+        "if", "whether", "but", "yet", "and", "or", "so", "nor", "for", "as",
+      ]);
+      const chunks = [];
+      const connectors = [];
+      let current = [];
+      const push = () => {
+        const value = current.join(" ").replace(/^[,;:\s]+|[,;:\s]+$/g, "").trim();
+        if (value) chunks.push(value);
+        current = [];
+      };
+      const tokens = raw.split(/\s+/);
+      tokens.forEach((token, index) => {
+        const clean = token.toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g, "");
+        const previous = current.length ? current[current.length - 1] : "";
+        const startsConnector = current.length > 0 && breakers.has(clean);
+        const afterPunctuation = current.length > 0 && /[,;:]$/.test(previous);
+        const punctuationToken = /^[,;:]/.test(token);
+        if (startsConnector || afterPunctuation || punctuationToken) {
+          if (startsConnector && !connectors.includes(clean)) connectors.push(clean);
+          push();
+        }
+        current.push(token);
+        if (index === tokens.length - 1) push();
+      });
+      return {
+        text: raw,
+        wordCount: englishCountWords(raw),
+        clauses: chunks.map((chunk) => ({ text: chunk, words: englishCountWords(chunk) })),
+        connectors,
+      };
+    }
+    function englishDayMet(plan, activity) {
+      const p = plan && typeof plan === "object" ? plan : {};
+      const a = activity && typeof activity === "object" ? activity : {};
+      const needWords = Math.max(1, Number(p.dailyWords) || 20);
+      const needSentences = Math.max(0, Number(p.dailySentences) || 0);
+      const needEssays = Math.max(0, Number(p.dailyEssays) || 0);
+      return (Number(a.words) || 0) >= needWords && (Number(a.sentences) || 0) >= needSentences && (Number(a.essays) || 0) >= needEssays;
+    }
+    function englishDefaultStore() {
+      return {
+        version: 1,
+        words: [], sentences: [], essays: [],
+        plan: { dailyWords: 20, dailySentences: 1, dailyEssays: 0 },
+        activity: {},
+      };
+    }
+    function englishNormalizeStore(raw) {
+      const base = englishDefaultStore();
+      const src = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+      const words = (Array.isArray(src.words) ? src.words : [])
+        .map((item) => {
+          if (!item || typeof item !== "object") return null;
+          const word = englishText(item.word, 60);
+          const meaning = englishText(item.meaning, 180);
+          if (!word || !meaning) return null;
+          return {
+            id: englishText(item.id, 50) || englishId("w"),
+            word,
+            phonetic: englishText(item.phonetic, 60),
+            meaning,
+            example: englishText(item.example, 260),
+            status: ["new", "learning", "mastered"].includes(item.status) ? item.status : "new",
+            createdAt: String(item.createdAt || new Date().toISOString()),
+            reviewedAt: String(item.reviewedAt || ""),
+          };
+        })
+        .filter(Boolean)
+        .slice(0, 1200);
+      const sentences = (Array.isArray(src.sentences) ? src.sentences : [])
+        .map((item) => {
+          if (!item || typeof item !== "object") return null;
+          const text = englishText(item.text, 1200);
+          if (!text) return null;
+          const analyzed = englishAnalyzeSentence(text);
+          const clauses = Array.isArray(item.clauses) && item.clauses.length
+            ? item.clauses.map((clause) => {
+              const value = typeof clause === "string" ? clause : (clause && clause.text);
+              return englishText(value, 500);
+            }).filter(Boolean).slice(0, 20)
+            : analyzed.clauses.map((clause) => clause.text);
+          return { id: englishText(item.id, 50) || englishId("s"), text, clauses, createdAt: String(item.createdAt || new Date().toISOString()) };
+        })
+        .filter(Boolean)
+        .slice(0, 300);
+      const essays = (Array.isArray(src.essays) ? src.essays : [])
+        .map((item) => {
+          if (!item || typeof item !== "object") return null;
+          const text = String(item.text === undefined || item.text === null ? "" : item.text).trim().slice(0, 12000);
+          if (!text) return null;
+          return {
+            id: englishText(item.id, 50) || englishId("e"),
+            title: englishText(item.title, 80) || "未命名作文",
+            prompt: englishText(item.prompt, 400),
+            text,
+            words: englishCountWords(text),
+            createdAt: String(item.createdAt || new Date().toISOString()),
+            updatedAt: String(item.updatedAt || item.createdAt || new Date().toISOString()),
+          };
+        })
+        .filter(Boolean)
+        .slice(0, 200);
+      const rawPlan = src.plan && typeof src.plan === "object" ? src.plan : {};
+      const plan = {
+        dailyWords: Math.max(1, Math.min(200, Math.round(Number(rawPlan.dailyWords) || base.plan.dailyWords))),
+        dailySentences: Math.max(0, Math.min(20, Math.round(Number(rawPlan.dailySentences) || 0))),
+        dailyEssays: Math.max(0, Math.min(10, Math.round(Number(rawPlan.dailyEssays) || 0))),
+      };
+      const activity = {};
+      if (src.activity && typeof src.activity === "object") {
+        for (const key of Object.keys(src.activity).slice(-120)) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) continue;
+          const a = src.activity[key] && typeof src.activity[key] === "object" ? src.activity[key] : {};
+          activity[key] = {
+            words: Math.max(0, Math.round(Number(a.words) || 0)),
+            sentences: Math.max(0, Math.round(Number(a.sentences) || 0)),
+            essays: Math.max(0, Math.round(Number(a.essays) || 0)),
+          };
+        }
+      }
+      return { version: 1, words, sentences, essays, plan, activity };
+    }
+    function englishReadStore() {
+      try {
+        if (typeof window === "undefined") return englishDefaultStore();
+        return englishNormalizeStore(JSON.parse(window.localStorage.getItem(ENGLISH_STORE_KEY) || "null"));
+      } catch {
+        return englishDefaultStore();
+      }
+    }
+    function englishWriteStore(store) {
+      try {
+        if (typeof window !== "undefined") window.localStorage.setItem(ENGLISH_STORE_KEY, JSON.stringify(store));
+      } catch { /* 隐私模式下仅保留当前会话状态 */ }
+    }
+    function englishBumpActivity(prev, today, key, delta) {
+      const current = (prev.activity && prev.activity[today]) || {};
+      return {
+        ...(prev.activity || {}),
+        [today]: {
+          words: Math.max(0, Number(current.words) || 0),
+          sentences: Math.max(0, Number(current.sentences) || 0),
+          essays: Math.max(0, Number(current.essays) || 0),
+          [key]: Math.max(0, (Number(current[key]) || 0) + (delta === undefined ? 1 : delta)),
+        },
+      };
+    }
+
+    function EnglishLearningPanel(props) {
+      const onAskAI = props && props.onAskAI;
+      const onOpenBranch = props && props.onOpenBranch;
+      const [typePrefs] = useTypePrefs();
+      const [store, setStore] = react.useState(() => englishReadStore());
+      const [tab, setTab] = react.useState("words");
+      const [notice, setNotice] = react.useState("");
+      const today = vibeLocalDateKey();
+      const todayAct = (store.activity && store.activity[today]) || {};
+      const daily = store.plan;
+      const todayMet = englishDayMet(daily, todayAct);
+
+      react.useEffect(() => {
+        if (!notice) return undefined;
+        const timer = window.setTimeout(() => setNotice(""), 5200);
+        return () => window.clearTimeout(timer);
+      }, [notice]);
+      const updateStore = (updater) => {
+        setStore((prev) => {
+          const next = englishNormalizeStore(typeof updater === "function" ? updater(prev) : updater);
+          englishWriteStore(next);
+          return next;
+        });
+      };
+
+      // 词汇
+      const [wordForm, setWordForm] = react.useState({ word: "", phonetic: "", meaning: "", example: "" });
+      const [wordQuery, setWordQuery] = react.useState("");
+      const [wordFilter, setWordFilter] = react.useState("all");
+      const [review, setReview] = react.useState(null);
+      const submitWord = (event) => {
+        if (event && typeof event.preventDefault === "function") event.preventDefault();
+        const word = englishText(wordForm.word, 60);
+        const meaning = englishText(wordForm.meaning, 180);
+        if (!word || !meaning) { setNotice("请至少填写英文单词和中文释义。"); return; }
+        if (store.words.some((item) => item.word.toLowerCase() === word.toLowerCase())) {
+          setNotice(`「${word}」已经在词汇本里了，可直接在下方调整掌握状态。`);
+          return;
+        }
+        const entry = {
+          id: englishId("w"), word, phonetic: englishText(wordForm.phonetic, 60), meaning,
+          example: englishText(wordForm.example, 260), status: "new", createdAt: new Date().toISOString(), reviewedAt: "",
+        };
+        updateStore((prev) => ({ ...prev, words: [entry, ...prev.words].slice(0, 1200) }));
+        setWordForm({ word: "", phonetic: "", meaning: "", example: "" });
+        setNotice(`已加入词汇本：${word}。点「开始闪卡复习」即可自测。`);
+      };
+      const deleteWord = (id) => {
+        const hit = store.words.find((item) => item.id === id);
+        if (!hit) return;
+        if (typeof window.confirm === "function" && !window.confirm(`从词汇本删除「${hit.word}」？`)) return;
+        updateStore((prev) => ({ ...prev, words: prev.words.filter((item) => item.id !== id) }));
+        if (review && review.ids.includes(id)) setReview((prev) => prev ? { ...prev, ids: prev.ids.filter((item) => item !== id) } : prev);
+      };
+      const setWordStatus = (id, status) => {
+        updateStore((prev) => ({
+          ...prev,
+          words: prev.words.map((item) => item.id === id ? { ...item, status, reviewedAt: new Date().toISOString() } : item),
+        }));
+      };
+      const startReview = () => {
+        if (!store.words.length) { setNotice("词汇本还是空的，先添加几个单词再开始闪卡复习。"); return; }
+        const fresh = store.words.filter((item) => item.status !== "mastered").map((item) => item.id);
+        const ids = fresh.length ? fresh : store.words.map((item) => item.id);
+        setReview({ ids, index: 0, revealed: false });
+        setNotice(`开始闪卡复习：本轮 ${ids.length} 个词；先回忆，再点「显示释义」核对。`);
+        setTab("words");
+      };
+      const gradeReview = (status) => {
+        if (!review) return;
+        const active = store.words.find((item) => item.id === review.ids[review.index]);
+        if (!active) { setReview(null); return; }
+        updateStore((prev) => ({
+          ...prev,
+          words: prev.words.map((item) => item.id === active.id ? { ...item, status, reviewedAt: new Date().toISOString() } : item),
+          activity: englishBumpActivity(prev, today, "words"),
+        }));
+        const nextIndex = review.index + 1;
+        if (nextIndex >= review.ids.length) {
+          setReview(null);
+          setNotice(`本轮闪卡复习完成：共 ${review.ids.length} 个词，已计入今日词汇练习。`);
+        } else {
+          setReview({ ...review, index: nextIndex, revealed: false });
+        }
+      };
+      const filteredWords = store.words.filter((item) => {
+        if (wordFilter !== "all" && item.status !== wordFilter) return false;
+        if (!wordQuery.trim()) return true;
+        const q = wordQuery.trim().toLowerCase();
+        return item.word.toLowerCase().includes(q) || item.meaning.toLowerCase().includes(q) || item.example.toLowerCase().includes(q);
+      });
+      const reviewWord = review ? store.words.find((item) => item.id === review.ids[review.index]) : null;
+
+      // 长难句
+      const [sentenceInput, setSentenceInput] = react.useState("");
+      const sentenceAnalysis = react.useMemo(() => englishAnalyzeSentence(sentenceInput), [sentenceInput]);
+      const saveSentence = () => {
+        const text = englishText(sentenceInput, 1200);
+        if (!text) { setNotice("先粘贴或输入一句英文长难句。"); return; }
+        if (store.sentences.some((item) => item.text.toLowerCase() === text.toLowerCase())) {
+          setNotice("这句话已经在长难句本里了。");
+          return;
+        }
+        const entry = {
+          id: englishId("s"), text,
+          clauses: sentenceAnalysis.clauses.map((clause) => clause.text),
+          createdAt: new Date().toISOString(),
+        };
+        updateStore((prev) => ({
+          ...prev,
+          sentences: [entry, ...prev.sentences].slice(0, 300),
+          activity: englishBumpActivity(prev, today, "sentences"),
+        }));
+        setSentenceInput("");
+        setNotice("已保存到长难句本，并计入今日长难句练习。");
+      };
+      const deleteSentence = (id) => {
+        if (typeof window.confirm === "function" && !window.confirm("删除这条长难句记录？")) return;
+        updateStore((prev) => ({ ...prev, sentences: prev.sentences.filter((item) => item.id !== id) }));
+      };
+      const askSentenceAI = (item) => {
+        if (!item) return;
+        if (!onAskAI) { setNotice("当前对话输入框不可用，无法发送 AI 精析请求。"); return; }
+        const prompt = [
+          "请帮我精析下面这句英语长难句：",
+          item.text,
+          "",
+          "请按以下结构回答，只分析这一句，不要扩展到无关内容：",
+          "1）句子主干（主语 / 谓语 / 宾语或表语）；",
+          "2）从句与修饰成分：逐个指出从句类型、引导词、修饰对象；",
+          "3）关键短语与生词（结合语境释义）；",
+          "4）自然通顺的中文翻译；",
+          "5）写作迁移：提炼 1 个可复用的句型，并给 1 个新的例句。",
+          "如果句子本身有歧义或拼写问题，请先指出，不要凭空补全。",
+        ].join("\n");
+        const ok = onAskAI({ prompt, source: "english-sentence" });
+        setNotice(ok ? "已把长难句发到对话，等 AI 精析；也可先看下方本地切分提示。" : "发送失败，请先在对话里发一条消息。");
+      };
+
+      // 写作
+      const [essayDraft, setEssayDraft] = react.useState({ id: "", title: "", prompt: "", text: "" });
+      const essayWords = englishCountWords(essayDraft.text);
+      const saveEssay = () => {
+        const text = String(essayDraft.text || "").trim().slice(0, 12000);
+        if (!text) { setNotice("先写下作文正文，再保存草稿。"); return; }
+        const title = englishText(essayDraft.title, 80) || "未命名作文";
+        const requirement = englishText(essayDraft.prompt, 400);
+        const now = new Date().toISOString();
+        const editing = essayDraft.id && store.essays.some((item) => item.id === essayDraft.id);
+        if (editing) {
+          updateStore((prev) => ({
+            ...prev,
+            essays: prev.essays.map((item) => item.id === essayDraft.id ? { ...item, title, prompt: requirement, text, words: essayWords, updatedAt: now } : item),
+          }));
+          setNotice("已更新作文草稿。");
+        } else {
+          const entry = { id: englishId("e"), title, prompt: requirement, text, words: essayWords, createdAt: now, updatedAt: now };
+          updateStore((prev) => ({
+            ...prev,
+            essays: [entry, ...prev.essays].slice(0, 200),
+            activity: englishBumpActivity(prev, today, "essays"),
+          }));
+          setEssayDraft((prev) => ({ ...prev, id: entry.id, title }));
+          setNotice("已保存作文草稿，并计入今日写作练习。");
+        }
+      };
+      const loadEssay = (item) => {
+        setEssayDraft({ id: item.id, title: item.title || "", prompt: item.prompt || "", text: item.text || "" });
+        setNotice(`已载入「${item.title || "未命名作文"}」到编辑器，可继续修改。`);
+      };
+      const deleteEssay = (id) => {
+        if (typeof window.confirm === "function" && !window.confirm("删除这篇作文草稿？")) return;
+        updateStore((prev) => ({ ...prev, essays: prev.essays.filter((item) => item.id !== id) }));
+        if (essayDraft.id === id) setEssayDraft({ id: "", title: "", prompt: "", text: "" });
+      };
+      const askEssayAI = () => {
+        const text = String(essayDraft.text || "").trim();
+        if (!text) { setNotice("先写下作文正文，再发给 AI 批改。"); return; }
+        if (!onAskAI) { setNotice("当前对话输入框不可用，无法发送 AI 批改请求。"); return; }
+        const prompt = [
+          "请批改我下面的英语作文，按英语写作考试（如四六级 / 考研 / 雅思写作）通用标准评价，只依据我写的正文：",
+          `题目：${englishText(essayDraft.title, 80) || "未填写"}`,
+          `题目要求：${englishText(essayDraft.prompt, 400) || "未填写"}`,
+          "",
+          "我的作文：",
+          text.slice(0, 5000),
+          "",
+          "请按以下结构批改：",
+          "1）总体评价与估分（写清满分标准和我的档位，不要虚假精确）；",
+          "2）内容与结构：是否切题、段落逻辑、论点与支撑；",
+          "3）语言问题：逐条列出原句 → 修改句 → 原因（语法、拼写、搭配、时态）；",
+          "4）词汇与句式升级建议（保留我的原意）；",
+          "5）给出一版修改后的参考作文，并标注最主要的学习点。",
+        ].join("\n");
+        const ok = onAskAI({ prompt, source: "english-essay" });
+        setNotice(ok ? "已把作文发到对话，等 AI 批改。" : "发送失败，请先在对话里发一条消息。");
+      };
+
+      // 训练计划
+      const setPlanValue = (field, value, min, max) => {
+        const n = Math.max(min, Math.min(max, Math.round(Number(value) || 0)));
+        updateStore((prev) => ({ ...prev, plan: { ...prev.plan, [field]: n } }));
+      };
+      const streak = (() => {
+        let count = 0;
+        const start = todayMet ? 0 : -1;
+        for (let i = start; i > -366; i -= 1) {
+          const key = englishDateKeyOffset(i);
+          if (!englishDayMet(daily, store.activity && store.activity[key])) break;
+          count += 1;
+        }
+        return count;
+      })();
+      const weekDays = Array.from({ length: 7 }, (_, index) => {
+        const d = new Date();
+        d.setHours(12, 0, 0, 0);
+        d.setDate(d.getDate() - (6 - index));
+        const key = vibeLocalDateKey(d);
+        const act = (store.activity && store.activity[key]) || {};
+        const total = (Number(act.words) || 0) + (Number(act.sentences) || 0) + (Number(act.essays) || 0);
+        return { key, weekday: "日一二三四五六"[d.getDay()], date: d.getDate(), today: key === today, done: englishDayMet(daily, act), total };
+      });
+      const masteredCount = store.words.filter((item) => item.status === "mastered").length;
+      const tabItems = [
+        ["words", "词汇本", store.words.length],
+        ["sentences", "长难句", store.sentences.length],
+        ["writing", "写作批改", store.essays.length],
+        ["plan", "训练计划", `${todayMet ? "✓" : "…"}`],
+      ];
+      const progressPct = Math.min(100, Math.round((Number(todayAct.words) || 0) / Math.max(1, daily.dailyWords) * 100));
+
+      const renderWords = () => h("div", { className: "cwb-en-grid" },
+        h("section", { className: "cwb-en-card" },
+          h("div", { className: "cwb-en-card-head" },
+            h("div", null, h("h4", null, "＋ 添加词汇"), h("small", null, "从网课、阅读或试卷里遇到生词就记下来；填写中文释义后进入闪卡自测。")),
+            h("span", { className: "cwb-en-planval" }, `今日词汇 ${Number(todayAct.words) || 0} / ${daily.dailyWords}`),
+          ),
+          h("form", { className: "cwb-en-form", onSubmit: submitWord },
+            h("label", { className: "cwb-en-field" }, h("span", null, "英文单词 / 短语 *"),
+              h("input", { className: "cwb-en-input", value: wordForm.word, placeholder: "例如：sustainable", onChange: (event) => setWordForm((prev) => ({ ...prev, word: event.target.value })) }),
+            ),
+            h("label", { className: "cwb-en-field" }, h("span", null, "音标（可选）"),
+              h("input", { className: "cwb-en-input", value: wordForm.phonetic, placeholder: "例如：/səˈsteɪnəbl/", onChange: (event) => setWordForm((prev) => ({ ...prev, phonetic: event.target.value })) }),
+            ),
+            h("label", { className: "cwb-en-field is-wide" }, h("span", null, "中文释义 *"),
+              h("input", { className: "cwb-en-input", value: wordForm.meaning, placeholder: "例如：可持续的；能长期维持的", onChange: (event) => setWordForm((prev) => ({ ...prev, meaning: event.target.value })) }),
+            ),
+            h("label", { className: "cwb-en-field is-wide" }, h("span", null, "例句（可选，推荐写自己的例句）"),
+              h("textarea", { className: "cwb-en-textarea", rows: 2, value: wordForm.example, placeholder: "例如：We need a sustainable study plan. 我们需要一个能长期坚持的学习计划。", onChange: (event) => setWordForm((prev) => ({ ...prev, example: event.target.value })) }),
+            ),
+            h("div", { className: "cwb-en-actions cwb-en-field is-wide" },
+              h("button", { type: "submit", className: "cwb-en-btn primary" }, "＋ 加入词汇本"),
+              h("button", { type: "button", className: "cwb-en-btn soft", onClick: startReview }, `▶ 开始闪卡复习${store.words.filter((item) => item.status !== "mastered").length ? `（${store.words.filter((item) => item.status !== "mastered").length} 词待掌握）` : ""}`),
+              h("span", { className: "cwb-en-foot" }, `已掌握 ${masteredCount} / ${store.words.length}`),
+            ),
+          ),
+        ),
+        review && reviewWord ? h("section", { className: "cwb-en-flash" },
+          h("div", { className: "cwb-en-flash-top" },
+            h("span", null, `闪卡复习 · ${review.index + 1} / ${review.ids.length}`),
+            h("button", { type: "button", className: "cwb-en-btn sm", onClick: () => { setReview(null); setNotice("已结束本轮闪卡复习。"); } }, "结束本轮"),
+          ),
+          h("div", { className: "cwb-en-progress", style: { width: "100%" } }, h("i", { style: { width: `${Math.round((review.index + 1) / Math.max(1, review.ids.length) * 100)}%` } })),
+          h("div", { className: "cwb-en-flash-word" }, reviewWord.word),
+          reviewWord.phonetic ? h("div", { className: "cwb-en-flash-phon" }, reviewWord.phonetic) : null,
+          !review.revealed
+            ? h(react.Fragment, null,
+              h("div", { className: "cwb-en-flash-hint" }, "先在脑子里回忆它的中文意思和用法，再核对答案。"),
+              h("button", { type: "button", className: "cwb-en-btn primary", onClick: () => setReview((prev) => ({ ...prev, revealed: true })) }, "显示释义与例句"),
+            )
+            : h(react.Fragment, null,
+              h("div", { className: "cwb-en-flash-answer" },
+                h("b", null, reviewWord.meaning),
+                reviewWord.example ? h("p", null, `例句：${reviewWord.example}`) : null,
+              ),
+              h("div", { className: "cwb-en-actions" },
+                h("button", { type: "button", className: "cwb-en-btn soft", onClick: () => gradeReview("new") }, "不认识 · 继续练"),
+                h("button", { type: "button", className: "cwb-en-btn", onClick: () => gradeReview("learning") }, "模糊 · 再复习"),
+                h("button", { type: "button", className: "cwb-en-btn primary", onClick: () => gradeReview("mastered") }, "认识 · 已掌握"),
+              ),
+            ),
+        ) : null,
+        h("section", { className: "cwb-en-card" },
+          h("div", { className: "cwb-en-card-head" },
+            h("div", null, h("h4", null, "词汇本"), h("small", null, "按掌握状态筛选、搜索或调整标记；本轮闪卡结果会自动保存到本机。")),
+            h("div", { className: "cwb-en-actions" },
+              h("input", { className: "cwb-en-input cwb-en-search", value: wordQuery, placeholder: "搜索单词 / 释义 / 例句", "aria-label": "搜索词汇本", onChange: (event) => setWordQuery(event.target.value) }),
+              h("button", { type: "button", className: "cwb-en-btn sm", disabled: !store.words.length, onClick: startReview }, "▶ 开始闪卡复习"),
+            ),
+          ),
+          h("div", { className: "cwb-en-chips" },
+            [["all", `全部 ${store.words.length}`], ["new", `未学 ${store.words.filter((item) => item.status === "new").length}`], ["learning", `模糊 ${store.words.filter((item) => item.status === "learning").length}`], ["mastered", `已掌握 ${masteredCount}`]].map(([id, label]) =>
+              h("button", { key: id, type: "button", className: `cwb-en-chip${wordFilter === id ? " is-on" : ""}`, "aria-pressed": wordFilter === id, onClick: () => setWordFilter(id) }, label),
+            ),
+          ),
+          store.words.length
+            ? (filteredWords.length ? h("div", { className: "cwb-en-wordlist", style: { marginTop: "9px" } },
+              filteredWords.map((item) => h("div", { key: item.id, className: "cwb-en-wordrow" },
+                h("div", { className: "cwb-en-wordmain" },
+                  h("div", null,
+                    h("b", null, item.word),
+                    item.phonetic ? h("em", null, item.phonetic) : null,
+                    h("span", { className: `cwb-en-status ${item.status}` }, ENGLISH_WORD_STATUS[item.status] || "未学"),
+                  ),
+                  h("p", null, item.meaning),
+                  item.example ? h("small", null, `例：${item.example}`) : null,
+                ),
+                h("div", { className: "cwb-en-actions" },
+                  item.status !== "mastered" ? h("button", { type: "button", className: "cwb-en-btn sm", onClick: () => setWordStatus(item.id, "mastered") }, "标为已掌握") : h("button", { type: "button", className: "cwb-en-btn sm", onClick: () => setWordStatus(item.id, "learning") }, "重新复习"),
+                  h("button", { type: "button", className: "cwb-en-btn sm danger", onClick: () => deleteWord(item.id) }, "删除"),
+                ),
+              )),
+            ) : h("div", { className: "cwb-en-empty", style: { marginTop: "9px" } }, "没有符合条件的单词，换个关键词或筛选状态试试。"))
+            : h("div", { className: "cwb-en-empty", style: { marginTop: "9px" } }, "词汇本还是空的。先在上方添加单词，或从学习资源里的试卷、网课笔记里收集生词。"),
+        ),
+      );
+
+      const renderSentences = () => h("div", { className: "cwb-en-grid" },
+        h("section", { className: "cwb-en-card" },
+          h("div", { className: "cwb-en-card-head" },
+            h("div", null, h("h4", null, "长难句拆解"), h("small", null, "本地按标点和连接词做参考切分（不是语法定论）；需要语法定论、翻译或写作迁移时，点句子上的「AI 精析」。")),
+            h("span", { className: "cwb-en-planval" }, `今日长难句 ${Number(todayAct.sentences) || 0} / ${daily.dailySentences}`),
+          ),
+          h("label", { className: "cwb-en-field" }, h("span", null, "英文句子"),
+            h("textarea", { className: "cwb-en-textarea", rows: 4, value: sentenceInput, placeholder: "粘贴一句英文长难句，例如：What matters is not how much you read, but how deeply you think about what you have read.", onChange: (event) => setSentenceInput(event.target.value) }),
+          ),
+          sentenceAnalysis.text ? h("div", { className: "cwb-en-clauses" },
+            h("div", { className: "cwb-en-foot" }, `本地切分参考：${sentenceAnalysis.clauses.length} 个片段 · ${sentenceAnalysis.wordCount} 个单词${sentenceAnalysis.connectors.length ? ` · 检测到连接词 ${sentenceAnalysis.connectors.join(" / ")}` : ""}`),
+            sentenceAnalysis.clauses.map((clause, index) => h("div", { key: `clause-${index}`, className: "cwb-en-clause" },
+              h("b", null, index + 1),
+              h("span", null, clause.text),
+              h("em", null, `${clause.words} 词`),
+            )),
+          ) : null,
+          h("div", { className: "cwb-en-actions", style: { marginTop: "9px" } },
+            h("button", { type: "button", className: "cwb-en-btn primary", disabled: !sentenceInput.trim(), onClick: saveSentence }, "＋ 保存到长难句本"),
+            sentenceInput.trim() && onAskAI ? h("button", { type: "button", className: "cwb-en-btn soft", onClick: () => askSentenceAI({ text: sentenceAnalysis.text || sentenceInput }) }, "✦ AI 精析这句") : null,
+            h("button", { type: "button", className: "cwb-en-btn", disabled: !sentenceInput, onClick: () => setSentenceInput("") }, "清空"),
+          ),
+        ),
+        h("section", { className: "cwb-en-card" },
+          h("div", { className: "cwb-en-card-head" },
+            h("div", null, h("h4", null, `长难句本（${store.sentences.length}）`), h("small", null, "保存自己的句子；点「AI 精析」会把该句发到对话，按主干、从句、翻译、写作迁移四部分分析。")),
+          ),
+          store.sentences.length ? h("div", { className: "cwb-en-sentlist" },
+            store.sentences.map((item) => h("details", { key: item.id, className: "cwb-en-sentitem" },
+              h("summary", null, item.text),
+              h("div", { className: "cwb-en-sentitem-body" },
+                (() => {
+                  const analyzed = englishAnalyzeSentence(item.text);
+                  return analyzed.clauses.length ? h("div", { className: "cwb-en-clauses" },
+                    analyzed.clauses.map((clause, index) => h("div", { key: `s-${index}`, className: "cwb-en-clause" },
+                      h("b", null, index + 1), h("span", null, clause.text), h("em", null, `${clause.words} 词`),
+                    )),
+                  ) : null;
+                })(),
+                h("div", { className: "cwb-en-actions", style: { marginTop: "8px" } },
+                  h("button", { type: "button", className: "cwb-en-btn sm soft", disabled: !onAskAI, title: onAskAI ? "把这句话发到对话让 AI 精析" : "当前对话输入框不可用", onClick: () => askSentenceAI(item) }, "✦ AI 精析"),
+                  h("span", { className: "cwb-en-foot" }, englishShortDate(item.createdAt)),
+                  h("button", { type: "button", className: "cwb-en-btn sm danger", onClick: () => deleteSentence(item.id) }, "删除"),
+                ),
+              ),
+            )),
+          ) : h("div", { className: "cwb-en-empty" }, "还没有保存的长难句。上方输入一句、先看本地切分，再保存用于二刷。"),
+        ),
+      );
+
+      const renderWriting = () => h("div", { className: "cwb-en-grid" },
+        h("section", { className: "cwb-en-card" },
+          h("div", { className: "cwb-en-card-head" },
+            h("div", null, h("h4", null, essayDraft.id ? "编辑作文草稿" : "写作练习"), h("small", null, "支持四六级、考研、雅思等英语写作：先写自己的版本，再让 AI 逐句批改；草稿只保存在本机。")),
+            h("span", { className: "cwb-en-planval" }, `${essayWords} 词 · 今日写作 ${Number(todayAct.essays) || 0} / ${daily.dailyEssays}`),
+          ),
+          h("div", { className: "cwb-en-form" },
+            h("label", { className: "cwb-en-field" }, h("span", null, "题目"),
+              h("input", { className: "cwb-en-input", value: essayDraft.title, placeholder: "例如：On the Importance of Lifelong Learning", onChange: (event) => setEssayDraft((prev) => ({ ...prev, title: event.target.value })) }),
+            ),
+            h("label", { className: "cwb-en-field" }, h("span", null, "题目要求 / 字数要求（可选）"),
+              h("input", { className: "cwb-en-input", value: essayDraft.prompt, placeholder: "例如：Write an essay of 160–200 words.", onChange: (event) => setEssayDraft((prev) => ({ ...prev, prompt: event.target.value })) }),
+            ),
+            h("label", { className: "cwb-en-field is-wide" }, h("span", null, "作文正文"),
+              h("textarea", { className: "cwb-en-textarea", rows: 10, value: essayDraft.text, placeholder: "在这里写英文作文，或粘贴已经写好的作文……", onChange: (event) => setEssayDraft((prev) => ({ ...prev, text: event.target.value })) }),
+            ),
+          ),
+          h("div", { className: "cwb-en-actions", style: { marginTop: "9px" } },
+            h("button", { type: "button", className: "cwb-en-btn primary", disabled: !essayDraft.text.trim(), onClick: saveEssay }, essayDraft.id ? "保存修改" : "保存作文草稿"),
+            h("button", { type: "button", className: "cwb-en-btn soft", disabled: !essayDraft.text.trim() || !onAskAI, title: onAskAI ? "把作文发到对话让 AI 批改" : "当前对话输入框不可用", onClick: askEssayAI }, "✦ AI 批改"),
+            h("button", { type: "button", className: "cwb-en-btn", disabled: !essayDraft.title && !essayDraft.prompt && !essayDraft.text, onClick: () => setEssayDraft({ id: "", title: "", prompt: "", text: "" }) }, "新建空白"),
+            !essayDraft.id && essayDraft.text.trim() ? h("span", { className: "cwb-en-foot" }, "还未保存到下方草稿列表。") : null,
+          ),
+        ),
+        h("section", { className: "cwb-en-card" },
+          h("div", { className: "cwb-en-card-head" },
+            h("div", null, h("h4", null, `作文草稿（${store.essays.length}）`), h("small", null, "每次保存新作文会计入今日写作；修改旧稿不重复计数。")),
+          ),
+          store.essays.length ? h("div", { className: "cwb-en-essaylist" },
+            store.essays.map((item) => h("div", { key: item.id, className: "cwb-en-essayitem" },
+              h("div", { className: "cwb-en-essaymain" },
+                h("b", null, item.title),
+                h("small", null, `${item.words} 词 · ${englishShortDate(item.updatedAt || item.createdAt)}`),
+                h("p", null, `${item.text.replace(/\s+/g, " ").slice(0, 150)}${item.text.length > 150 ? "…" : ""}`),
+              ),
+              h("div", { className: "cwb-en-actions" },
+                h("button", { type: "button", className: "cwb-en-btn sm", onClick: () => loadEssay(item) }, "载入编辑"),
+                h("button", { type: "button", className: "cwb-en-btn sm danger", onClick: () => deleteEssay(item.id) }, "删除"),
+              ),
+            )),
+          ) : h("div", { className: "cwb-en-empty" }, "还没有作文草稿。写完后点「保存作文草稿」，之后可以载入继续修改或发给 AI 批改。"),
+        ),
+      );
+
+      const renderPlan = () => h("div", { className: "cwb-en-grid" },
+        h("section", { className: "cwb-en-card" },
+          h("div", { className: "cwb-en-card-head" },
+            h("div", null, h("h4", null, "每日训练目标"), h("small", null, "目标保存在本机；把词汇、长难句、写作拆成每天能完成的小任务，今日达标会自动记入下方 7 天记录。")),
+            h("span", { className: `cwb-en-status ${todayMet ? "mastered" : "learning"}` }, todayMet ? "今日已达标" : "今日进行中"),
+          ),
+          h("div", { className: "cwb-en-form" },
+            h("label", { className: "cwb-en-field" }, h("span", null, "每日词汇练习（闪卡复习计 1 词 / 次）"),
+              h("input", { type: "number", min: 1, max: 200, className: "cwb-en-input", value: daily.dailyWords, onChange: (event) => setPlanValue("dailyWords", event.target.value, 1, 200) }),
+            ),
+            h("label", { className: "cwb-en-field" }, h("span", null, "每日长难句（保存 1 句计 1 次，可设 0 表示不要求）"),
+              h("input", { type: "number", min: 0, max: 20, className: "cwb-en-input", value: daily.dailySentences, onChange: (event) => setPlanValue("dailySentences", event.target.value, 0, 20) }),
+            ),
+            h("label", { className: "cwb-en-field" }, h("span", null, "每日写作（保存新作文计 1 次，可设 0 表示不要求）"),
+              h("input", { type: "number", min: 0, max: 10, className: "cwb-en-input", value: daily.dailyEssays, onChange: (event) => setPlanValue("dailyEssays", event.target.value, 0, 10) }),
+            ),
+          ),
+          h("div", { className: "cwb-en-progress" }, h("i", { style: { width: `${progressPct}%` } })),
+          h("div", { className: "cwb-en-foot", style: { marginTop: "5px" } }, "今日词汇进度：复习闪卡或调整词汇掌握状态时自动计数；长难句与写作在保存时计数。"),
+        ),
+        h("section", { className: "cwb-en-card" },
+          h("div", { className: "cwb-en-card-head" },
+            h("div", null, h("h4", null, "今日进度"), h("small", null, `连续达标 ${streak} 天 · 达标 = 同时完成上方三个目标`)),
+          ),
+          h("div", { className: "cwb-en-planrow" },
+            h("div", null, h("b", null, "词汇闪卡"), h("small", null, `今日 ${Number(todayAct.words) || 0} 次 / 目标 ${daily.dailyWords}`)),
+            h("span", { className: "cwb-en-planval" }, Number(todayAct.words) >= daily.dailyWords ? "✓ 已完成" : `还差 ${Math.max(0, daily.dailyWords - (Number(todayAct.words) || 0))} 次`),
+          ),
+          h("div", { className: "cwb-en-planrow", style: { marginTop: "7px" } },
+            h("div", null, h("b", null, "长难句"), h("small", null, `今日 ${Number(todayAct.sentences) || 0} 句 / 目标 ${daily.dailySentences}`)),
+            h("span", { className: "cwb-en-planval" }, daily.dailySentences === 0 ? "不要求" : (Number(todayAct.sentences) >= daily.dailySentences ? "✓ 已完成" : `还差 ${Math.max(0, daily.dailySentences - (Number(todayAct.sentences) || 0))} 句`)),
+          ),
+          h("div", { className: "cwb-en-planrow", style: { marginTop: "7px" } },
+            h("div", null, h("b", null, "写作"), h("small", null, `今日 ${Number(todayAct.essays) || 0} 篇 / 目标 ${daily.dailyEssays}`)),
+            h("span", { className: "cwb-en-planval" }, daily.dailyEssays === 0 ? "不要求" : (Number(todayAct.essays) >= daily.dailyEssays ? "✓ 已完成" : `还差 ${Math.max(0, daily.dailyEssays - (Number(todayAct.essays) || 0))} 篇`)),
+          ),
+        ),
+        h("section", { className: "cwb-en-card" },
+          h("div", { className: "cwb-en-card-head" },
+            h("div", null, h("h4", null, "最近 7 天"), h("small", null, "只显示本机真实练习计数；绿色表示当天达标。")),
+          ),
+          h("div", { className: "cwb-en-week" },
+            weekDays.map((day) => h("div", { key: day.key, className: `cwb-en-day${day.today ? " is-today" : ""}${day.done ? " is-done" : ""}`, title: `${day.key} · 共 ${day.total} 次练习` },
+              h("span", null, `周${day.weekday}`),
+              h("b", null, day.date),
+              h("em", null, day.total ? `${day.total} 次` : "—"),
+            )),
+          ),
+        ),
+        h("section", { className: "cwb-en-card" },
+          h("div", { className: "cwb-en-card-head" },
+            h("div", null, h("h4", null, "和网课、试卷串起来"), h("small", null, "英语提分不靠孤立刷页：从网课学长难句与写作、到试卷里做真题并生成解析，再回到这里记录词汇与作文。")),
+          ),
+          h("div", { className: "cwb-en-actions" },
+            h("button", { type: "button", className: "cwb-en-btn primary", onClick: () => { if (onOpenBranch) onOpenBranch("resources", { view: "papers" }); } }, "打开试卷与真题 →"),
+            h("button", { type: "button", className: "cwb-en-btn", onClick: () => { if (onOpenBranch) onOpenBranch("videos", null); } }, "去网课模块"),
+            h("button", { type: "button", className: "cwb-en-btn", onClick: () => { if (onOpenBranch) onOpenBranch("daily", null); } }, "看今日学习计划"),
+          ),
+        ),
+      );
+
+      return h("div", { className: "cwb-en-page", ...typeRootAttrs(typePrefs) },
+        h("div", { className: "cwb-en-inner" },
+          h("div", { className: "cwb-en-hero" },
+            h("div", { className: "cwb-en-hero-main" },
+              h("div", { className: "cwb-en-kicker" }, "ENGLISH STUDIO · 英语学习"),
+              h("h3", null, "词汇、长难句、写作，一块一块练扎实"),
+              h("p", null, "把生词收进闪卡、把读不懂的句子存进长难句本、把作文写成可批改的草稿；每天按目标完成，练习记录与达标情况自动保存在本机。"),
+              h("div", { className: "cwb-en-statrow" },
+                h("span", null, h("b", null, store.words.length), "个词汇"),
+                h("span", null, h("b", null, masteredCount), "已掌握"),
+                h("span", null, h("b", null, store.sentences.length), "句长难句"),
+                h("span", null, h("b", null, store.essays.length), "篇作文"),
+                h("span", null, h("b", null, streak), "天连续达标"),
+                h("span", null, h("b", null, todayMet ? "✓" : `${Number(todayAct.words) || 0}/${daily.dailyWords}`), "今日词汇"),
+              ),
+            ),
+            h("div", { className: "cwb-en-mark", "aria-hidden": "true" }, h("b", null, "EN"), h("span", null, "STUDIO")),
+          ),
+          h(WbRelatedLinks, {
+            title: "相关模块", onOpenBranch,
+            links: [
+              { label: "网课视频", branch: "videos" },
+              { label: "学习资源 · 试卷与真题", branch: "resources", intent: { view: "papers" } },
+              { label: "每日学习计划", branch: "daily" },
+              { label: "Vibe 可视化微课", branch: "vibe" },
+            ],
+          }),
+          h("div", { className: "cwb-en-tabs", role: "tablist", "aria-label": "英语学习模块" },
+            tabItems.map(([id, label, count]) => h("button", {
+              key: id, type: "button", role: "tab", "aria-selected": tab === id,
+              className: `cwb-en-tab${tab === id ? " is-on" : ""}`,
+              onClick: () => setTab(id),
+            }, label, h("em", null, String(count)))),
+          ),
+          notice ? h("div", { className: "cwb-en-notice", role: "status" }, notice) : null,
+          tab === "words" ? renderWords() : null,
+          tab === "sentences" ? renderSentences() : null,
+          tab === "writing" ? renderWriting() : null,
+          tab === "plan" ? renderPlan() : null,
+          h("div", { className: "cwb-en-foot" }, "所有词汇、长难句、作文草稿与训练记录只保存在本机浏览器（localStorage），不会上传或改动学习台账；AI 精析与批改只在点击时把对应文本发到对话。"),
+        ),
+      );
+    }
+
     function VibeLearningPanel(props) {
       const vibeIntent = props && props.intent ? props.intent : null;
       const vibeIntentId = vibeIntent && vibeIntent.id ? vibeIntent.id : null;
@@ -32016,6 +39427,7 @@ window.__ModuleLoader__.load({
       const [lessonId, setLessonId] = react.useState("");
       const [step, setStep] = react.useState(0);
       const [progress, setProgress] = react.useState(() => vibeReadProgress());
+      const [vibePrefs, setVibePrefs] = react.useState(() => vibeReadPrefs());
       const [teachText, setTeachText] = react.useState("");
       const [teachResult, setTeachResult] = react.useState(null);
       const [selection, setSelection] = react.useState(null);
@@ -32097,6 +39509,16 @@ window.__ModuleLoader__.load({
       }, []);
 
       react.useEffect(() => {
+        const refreshPrefs = () => setVibePrefs(vibeReadPrefs());
+        window.addEventListener("cwb-vibe-prefs-updated", refreshPrefs);
+        window.addEventListener("storage", refreshPrefs);
+        return () => {
+          window.removeEventListener("cwb-vibe-prefs-updated", refreshPrefs);
+          window.removeEventListener("storage", refreshPrefs);
+        };
+      }, []);
+
+      react.useEffect(() => {
         if (!notice) return undefined;
         const timer = window.setTimeout(() => setNotice(""), 6500);
         return () => window.clearTimeout(timer);
@@ -32122,6 +39544,12 @@ window.__ModuleLoader__.load({
       }, [lessonId]);
 
       const completedCount = lessons.filter((item) => progress.completed && progress.completed[item.id]).length;
+      const todayKey = vibeLocalDateKey();
+      // 只有该课确实有 completedAt 时间戳才计入今日；缺失时间戳不能按「现在」计入。
+      const todayDoneCount = lessons.filter((item) => {
+        const stamp = progress.completedAt && progress.completedAt[item.id];
+        return Boolean(stamp) && vibeLocalDateKey(stamp) === todayKey;
+      }).length;
       const totalSteps = lessons.reduce((sum, item) => sum + (Array.isArray(item.steps) ? item.steps.length : 0), 0);
 
       const goLesson = (nextId) => {
@@ -32284,8 +39712,42 @@ window.__ModuleLoader__.load({
 
       const markComplete = () => {
         if (!lesson) return;
+        const points = Array.isArray(lesson.keyPoints) ? lesson.keyPoints : [];
+        if (vibePrefs.requireTeach && points.length) {
+          const drafted = String(teachText || (progress.teach && progress.teach[lesson.id]) || "").trim();
+          if (!drafted) {
+            setNotice("已开启「先复述达标再完成」：请先在下方「换我讲」用自己的话讲一遍，覆盖率 ≥ 80% 后再完成。");
+            if (teachRef.current && typeof teachRef.current.scrollIntoView === "function") teachRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+          const covered = points.filter((point) => vibeMatches(drafted, point.words));
+          const coverage = Math.round(covered.length / points.length * 100);
+          if (coverage < 80) {
+            setNotice(`已开启「先复述达标再完成」：当前复述覆盖 ${coverage}%，请先补上漏掉的关键点（达到 80%）再完成。`);
+            if (teachRef.current && typeof teachRef.current.scrollIntoView === "function") teachRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+        }
         const completed = { ...(progress.completed || {}), [lesson.id]: true };
-        commitProgress({ ...progress, last: lesson.id, completed });
+        const completedAt = { ...(progress.completedAt || {}), [lesson.id]: new Date().toISOString() };
+        if (vibePrefs.autoNext && lessons.length > 1) {
+          const index = lessons.findIndex((item) => item.id === lesson.id);
+          const next = lessons[(index + 1) % lessons.length];
+          if (next) {
+            const nextStep = Math.max(0, Math.min(
+              progress.positions && Number.isFinite(Number(progress.positions[next.id])) ? Number(progress.positions[next.id]) : 0,
+              next.steps.length - 1,
+            ));
+            commitProgress({ ...progress, last: next.id, completed, completedAt });
+            setLessonId(next.id);
+            setStep(nextStep);
+            setSelection(null);
+            setTeachResult(null);
+            setNotice(`已完成「${lesson.title}」，已自动进入下一课「${next.title}」。`);
+            return;
+          }
+        }
+        commitProgress({ ...progress, last: lesson.id, completed, completedAt });
         setNotice("这一课已标记完成。");
       };
 
@@ -32294,11 +39756,13 @@ window.__ModuleLoader__.load({
         if (typeof window.confirm === "function" && !window.confirm("重学这一课？只清空本机这节课的步骤进度、复述草稿和完成标记，不影响其他课。")) return;
         const completed = { ...(progress.completed || {}) };
         delete completed[lesson.id];
+        const completedAt = { ...(progress.completedAt || {}) };
+        delete completedAt[lesson.id];
         const positions = { ...(progress.positions || {}) };
         delete positions[lesson.id];
         const teach = { ...(progress.teach || {}) };
         delete teach[lesson.id];
-        commitProgress({ ...progress, last: lesson.id, completed, positions, teach });
+        commitProgress({ ...progress, last: lesson.id, completed, completedAt, positions, teach });
         setTeachText("");
         setTeachResult(null);
         setStep(0);
@@ -32337,7 +39801,7 @@ window.__ModuleLoader__.load({
           "请按 Vibe Learning 的「可视化微步骤」方式，为我备一节新的微课。",
           `主题：${subject}`,
           "先不要直接开讲；先用一句话确认我的基础和目标。",
-          "确认后，把课程写成 JSON 文件：05-工具\\可视化课程\\<slug>.json（相对工作台根目录）",
+          "确认后，把课程写成 JSON 文件：工作台目录\\05-工具\\可视化课程\\<slug>.json",
           "结构：{ format:'control-workbench-vibe-lessons', version:1, lessons:[{ id, subject, title, subtitle, accent:'#8b7cff', goal, steps:[{ kicker, title, body, aside, takeaway, visual }], keyPoints:[{ label, words, hint }] }] }",
           "每步只讲一个概念，body 控制在 80-120 字；建议 4-6 步。",
           "visual 只能用这几种：flow（nodes）、formula（formula/sub）、compare（columns）、table（headers/rows）、curve（d/markers）、diagram（nodes/edges）、pole（points）。",
@@ -32431,6 +39895,10 @@ window.__ModuleLoader__.load({
                 h("span", null, h("b", null, lessons.length), "节微课"),
                 h("span", null, h("b", null, totalSteps), "个微步骤"),
                 h("span", null, h("b", null, completedCount), "节已完成"),
+                h("span", { className: `cwb-vibe-today${todayDoneCount >= vibePrefs.dailyGoal ? " is-done" : ""}`, title: "今日已完成微课 / 一键配置设定的每日微课目标" },
+                  h("b", null, todayDoneCount), ` / ${vibePrefs.dailyGoal} 节今日目标`),
+                h("span", { className: "cwb-vibe-prefbadge", title: "一键配置写入的本机 Vibe 偏好" },
+                  `${vibePrefs.requireTeach ? "先复述再完成" : "可直接完成"} · ${vibePrefs.autoNext ? "自动下一课" : "手动下一课"}`),
               ),
             ),
             h("div", { className: "cwb-vibe-hero-mark", "aria-hidden": "true" },
@@ -34004,7 +41472,7 @@ window.__ModuleLoader__.load({
           },
             `第 ${phase.day || 0}/${phase.total || 0} 天 · ${phase.pct || 0}%`,
             phase.next ? ` · 下一阶段 ${phase.next.in_days} 天后` : "",
-            dash.exam ? ` · 距初试 ${dash.exam.days} 天` : "",
+            dash.exam ? ` · ${examKindLabel(dash.exam)} ${dash.exam.days} 天` : "",
             dash.review ? ` · 到期复习 ${dash.review.due || 0}` : "",
             dash.wrong ? ` · 到期错题 ${dash.wrong.due || 0}` : "",
           ),
@@ -34115,7 +41583,7 @@ window.__ModuleLoader__.load({
           base,
           "我接下来会在这个对话里上传题目截图。请先等我发图，不要先给答案。",
           "收到图后：先用一句话确认题目考什么；再问我“第一步会怎么做”；等我回答后再找最早出错的一步。",
-          "诊断完成后，把这道题追加到 主科目的错题本 的「## 记录表」（7 列，不抄整题），并运行：",
+          "诊断完成后，把这道题追加到 01-自动控制原理/错题本.md 的「## 记录表」（7 列，不抄整题），并运行：",
           "python 05-工具/薄弱点.py --out 05-工具/薄弱点清单.md",
           "最后告诉我写了哪一行、薄弱点清单更新了什么。",
         ].join("\n");
@@ -34124,7 +41592,7 @@ window.__ModuleLoader__.load({
         return [
           base,
           "现在做「复盘已有错题」，不是讲新知识。",
-          "先读 主科目的错题本，并运行 python 05-工具/错题重做.py due 取今天到期的题。",
+          "先读 01-自动控制原理/错题本.md，并运行 python 05-工具/错题重做.py due 取今天到期的题。",
           "一次只问一道：先让我重做，不要先给答案；我答完再指出第一处错误、给一句提醒。",
           "做对后运行 python 05-工具/错题重做.py tick <序号>；做错就保留队列并补记错因。",
           "复盘结束运行 python 05-工具/薄弱点.py --out 05-工具/薄弱点清单.md，用三行话说清最该补哪章、为什么、下一步做什么。",
@@ -34134,7 +41602,7 @@ window.__ModuleLoader__.load({
         return [
           "请使用 control-study-coach 技能，按工作台真实台账给我今天的学习安排。",
           "先运行 python 05-工具/规划.py list --json：如果没有进行中的计划（has_active=false），不要生成三件事，也不要运行动态规划.py，只告诉我先去右侧栏「学习计划」开启一个计划。",
-          "有进行中计划时，读 00-规划/动态周计划.md、主科目的知识地图.md、主科目的错题本，并运行 python 05-工具/科目.py list、python 05-工具/复习调度.py due、python 05-工具/错题重做.py due。",
+          "有进行中计划时，读 00-规划/动态周计划.md、01-自动控制原理/知识地图.md、01-自动控制原理/错题本.md，并运行 python 05-工具/科目.py list、python 05-工具/复习调度.py due、python 05-工具/错题重做.py due。",
           "只给「进行中」计划分别三件事（复习 / 新学 / 输出），每个计划合计不超过 90 分钟，按动态周计划的分配取舍；每件事带验收标准。",
           "不要按理想六小时排，不要把长期和冲刺混成一张清单；暂停/结束/未开启的计划不要排。",
         ].join("\n");
@@ -34146,7 +41614,7 @@ window.__ModuleLoader__.load({
           "把题目整理成规范 Markdown：## 题 N：标题；### 题干；### 选项（每个选项单独一行）；### 答案；### 解题步骤（1. 2. 3. 每步独立）；### 图示；### 易错；### 考点。",
           "公式用 LaTeX；有原题图就写 ![](相对路径) 或让我补图，没有图就由脚本自动生成解题路径图，不要伪造学科示意图。",
           "把 Markdown 写到 06-笔记/详解源/<简短英文或拼音 slug>.md；如果同名文件已存在，先读再决定追加或换名，不要覆盖旧文件。",
-          "然后运行：python \"$env:STUDY_WORKBENCH_ROOT\\05-工具\\详解.py\" \"$env:STUDY_WORKBENCH_ROOT\\06-笔记\\详解源\\<slug>.md\" --out \"$env:STUDY_WORKBENCH_ROOT\\06-笔记\\详解\\<slug>-详解.html\" --title \"页面标题\" --subject \"科目\" --json",
+          "然后运行：python 05-工具\\详解.py 06-笔记\\详解源\\<slug>.md --out \"工作台目录\\06-笔记\\详解\\<slug>-详解.html\" --title \"页面标题\" --subject \"科目\" --json",
           "最后只报告：生成了几题、HTML 路径、有没有缺图/缺答案；不要粘贴整页 HTML。",
           "",
           "题目 / 现有解析：",
@@ -34173,7 +41641,7 @@ window.__ModuleLoader__.load({
         base,
         "请按这个顺序带我：先让我说思路；我只说“不会”时给一个最小入口提示；我作答后找出最早出错的一步；按 C/M/J/A/R/T 归一个主因；再做七段诊断。",
         "七段：考点 → 入口 → 标准解法（关键步骤）→ 关键变形 → 易错点 → 迁移信号 → 一道变式（先不给答案）。",
-        "诊断完成后，把这道题追加到 主科目的错题本 的「## 记录表」（7 列，不抄整题），并运行：",
+        "诊断完成后，把这道题追加到 01-自动控制原理/错题本.md 的「## 记录表」（7 列，不抄整题），并运行：",
         "python 05-工具/薄弱点.py --out 05-工具/薄弱点清单.md",
         "最后告诉我写了哪一行、薄弱点清单更新了什么。",
         "",
@@ -34264,6 +41732,8 @@ window.__ModuleLoader__.load({
     const IMMERSIVE_THEME_KEY = "dsh-control-workbench.immersive-theme.v1";
     const IMMERSIVE_AUTO_KEY = "dsh-control-workbench.immersive-auto.v1";
     const IMMERSIVE_FOCUS_KEY = "dsh-control-workbench.immersive-focus.v1";
+    const IMMERSIVE_GOAL_KEY = "dsh-control-workbench.immersive-goal.v1";
+    const IMMERSIVE_GOAL_MAX = 60;
     const IMMERSIVE_FOCUS_MIN = 1;
     const IMMERSIVE_FOCUS_MAX = 180;
     const IMMERSIVE_THEMES = [
@@ -34345,6 +41815,29 @@ window.__ModuleLoader__.load({
       return minutes;
     }
 
+    function normalizeImmersiveGoal(value) {
+      return String(value || "").replace(/\s+/g, " ").trim().slice(0, IMMERSIVE_GOAL_MAX);
+    }
+
+    function readImmersiveGoal() {
+      try {
+        return normalizeImmersiveGoal(window.localStorage.getItem(IMMERSIVE_GOAL_KEY));
+      } catch {
+        return "";
+      }
+    }
+
+    function writeImmersiveGoal(value) {
+      const goal = normalizeImmersiveGoal(value);
+      try {
+        if (goal) window.localStorage.setItem(IMMERSIVE_GOAL_KEY, goal);
+        else window.localStorage.removeItem(IMMERSIVE_GOAL_KEY);
+      } catch {
+        /* 本地存储不可用时，本轮目标仍然有效 */
+      }
+      return goal;
+    }
+
     function readImmersiveFocus() {
       try {
         const saved = parseImmersiveFocus(window.localStorage.getItem(IMMERSIVE_FOCUS_KEY));
@@ -34399,6 +41892,9 @@ window.__ModuleLoader__.load({
       const [customOpen, setCustomOpen] = react.useState(false);
       const [customDraft, setCustomDraft] = react.useState(() => String(Math.round(focusTotal / 60)));
       const [customError, setCustomError] = react.useState("");
+      const [focusGoal, setFocusGoal] = react.useState(readImmersiveGoal);
+      const [goalDraft, setGoalDraft] = react.useState(focusGoal);
+      const [goalOpen, setGoalOpen] = react.useState(false);
       // v75 动态壁纸层状态：loading（海报 + 视频缓冲中）/ ready（视频播放中）/ still（仅静态海报，减弱动效或超时）/ failed（回退原 CSS 场景）
       // posterOk 记录当前主题海报是否已成功解码；只有壁纸确实有画面可显示时才切到壁纸层，否则原 CSS 场景保持原样不动，避免先隐藏再回退造成闪动。
       const [reducedMotion, setReducedMotion] = react.useState(readImmersiveReducedMotion);
@@ -34411,6 +41907,8 @@ window.__ModuleLoader__.load({
       onExitRef.current = onExit;
       const immRef = react.useRef(null);
       const customButtonRef = react.useRef(null);
+      const goalButtonRef = react.useRef(null);
+      const goalWasOpenRef = react.useRef(false);
       const hadFullscreenRef = react.useRef(typeof document !== "undefined" && !!document.fullscreenElement);
       // 当前主题/偏好对应的壁纸状态：切主题的同一帧立即回到 loading，不等副作用，避免旧状态闪一帧
       const wallSameTheme = wallState.theme === theme;
@@ -34591,6 +42089,23 @@ window.__ModuleLoader__.load({
         return () => document.removeEventListener("fullscreenchange", onChange);
       }, []);
 
+      const closeGoalEditor = () => {
+        setGoalOpen(false);
+      };
+      const openGoalEditor = (seed) => {
+        setGoalDraft(normalizeImmersiveGoal(seed === undefined ? focusGoal : seed));
+        setCustomOpen(false);
+        setCustomError("");
+        goalWasOpenRef.current = true;
+        setGoalOpen(true);
+      };
+
+      react.useEffect(() => {
+        if (goalOpen || !goalWasOpenRef.current) return;
+        goalWasOpenRef.current = false;
+        if (goalButtonRef.current) goalButtonRef.current.focus({ preventScroll: true });
+      }, [goalOpen]);
+
       react.useEffect(() => {
         const onKey = (event) => {
           const target = event.target;
@@ -34599,6 +42114,10 @@ window.__ModuleLoader__.load({
           if (event.key === "Escape") {
             if (typing) return;
             event.preventDefault();
+            if (goalOpen) {
+              closeGoalEditor();
+              return;
+            }
             if (customOpen) {
               setCustomOpen(false);
               setCustomError("");
@@ -34645,6 +42164,12 @@ window.__ModuleLoader__.load({
             });
             return;
           }
+          if (event.key === "g" || event.key === "G") {
+            if (event.repeat) return;
+            event.preventDefault();
+            if (!goalOpen) openGoalEditor();
+            return;
+          }
           if (event.key === "t" || event.key === "T") {
             if (event.repeat) return;
             event.preventDefault();
@@ -34662,7 +42187,7 @@ window.__ModuleLoader__.load({
         };
         window.addEventListener("keydown", onKey);
         return () => window.removeEventListener("keydown", onKey);
-      }, [focusTotal, autoTheme, theme, customOpen]);
+      }, [focusTotal, autoTheme, theme, customOpen, goalOpen, focusGoal]);
 
       react.useEffect(() => {
         if (!focusRunning) return undefined;
@@ -34711,7 +42236,21 @@ window.__ModuleLoader__.load({
       const toggleCustomFocus = () => {
         setCustomDraft(String(Math.round(focusTotal / 60)));
         setCustomError("");
+        goalWasOpenRef.current = false;
+        setGoalOpen(false);
         setCustomOpen((value) => !value);
+      };
+
+      const applyImmersiveGoal = () => {
+        setFocusGoal(writeImmersiveGoal(goalDraft));
+        closeGoalEditor();
+      };
+
+      const restartFocus = () => {
+        setFocusLeft(focusTotal);
+        setFocusRunning(true);
+        setFocusDone(false);
+        setCelebrate(false);
       };
 
       const applyCustomFocus = () => {
@@ -34762,6 +42301,7 @@ window.__ModuleLoader__.load({
       const weak = d.weak_points && Array.isArray(d.weak_points.top) ? d.weak_points.top[0] : null;
       const weakTitle = weak ? String(weak.name || weak.chapter || weak.title || "").trim() : "";
       const weakAction = weak ? String(weak.action || "").trim() : "";
+      const currentGoal = focusGoal || weakTitle;
       const recentDays = immersiveRecentDays(ck.weeks, now);
       const rawGoal = Number(ck.goal);
       const goal = Number.isFinite(rawGoal) && rawGoal > 0 ? rawGoal : 60;
@@ -34992,8 +42532,39 @@ window.__ModuleLoader__.load({
               h("b", null, clock),
               h("span", null, padClock(now.getSeconds())),
             ),
-            h("div", { className: "cwb-imm-date" }, formatImmersiveDate(now)),
-            h("div", { className: "cwb-imm-focus-shell" },
+              h("div", { className: "cwb-imm-date" }, formatImmersiveDate(now)),
+              goalOpen ? h("div", { className: "cwb-imm-goal-editor", id: "cwb-imm-goal-editor", role: "group", "aria-label": "设置本轮专注目标" },
+                h("input", {
+                  className: "cwb-imm-goal-input",
+                  value: goalDraft,
+                  maxLength: IMMERSIVE_GOAL_MAX,
+                  autoFocus: true,
+                  placeholder: weakTitle || "例如：看完第 3 节并整理 2 道错题",
+                  "aria-label": `本轮专注目标，最多 ${IMMERSIVE_GOAL_MAX} 字`,
+                  title: "留空保存可恢复为系统推荐；不会写入学习台账",
+                  onChange: (event) => setGoalDraft(event.target.value),
+                  onKeyDown: (event) => {
+                    if (event.key === "Enter") { event.preventDefault(); event.stopPropagation(); applyImmersiveGoal(); }
+                    if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); closeGoalEditor(); }
+                  },
+                }),
+                h("button", { type: "button", className: "cwb-imm-goal-save", onClick: applyImmersiveGoal }, "保存目标"),
+                h("button", { type: "button", className: "cwb-imm-goal-cancel", onClick: closeGoalEditor }, "取消"),
+              ) : h("button", {
+                ref: goalButtonRef,
+                type: "button",
+                className: `cwb-imm-goal${focusGoal ? " is-custom" : ""}`,
+                title: "设置本轮只做的一件事（快捷键 G）；仅保存到本机浏览器，不写学习台账",
+                "aria-label": `本轮目标：${currentGoal || "未设置"}；按 G 修改`,
+                "aria-expanded": goalOpen,
+                "aria-controls": goalOpen ? "cwb-imm-goal-editor" : undefined,
+                onClick: () => openGoalEditor(currentGoal),
+              },
+                h("span", null, "本轮目标"),
+                h("b", null, currentGoal || "写下这一轮只做的一件事"),
+                h("kbd", null, "G"),
+              ),
+              h("div", { className: "cwb-imm-focus-shell" },
               h("div", { className: "cwb-imm-ring" },
                 h("svg", { viewBox: "0 0 260 260", "aria-hidden": "true" },
                   h("defs", null,
@@ -35074,7 +42645,11 @@ window.__ModuleLoader__.load({
                 h("button", { type: "button", className: "cwb-imm-ghost", onClick: (event) => { resetFocus(); releasePointerFocus(event); } }, "重置"),
               ),
             ),
-            h("div", { className: "cwb-imm-quote" }, quote),
+            focusDone ? h("div", { className: "cwb-imm-complete", role: "status", "aria-live": "polite" },
+              h("span", null, `本轮 ${focusMinutes} 分钟已完成${currentGoal ? ` · ${currentGoal}` : ""}`),
+              h("button", { type: "button", className: "cwb-imm-complete-again", onClick: restartFocus }, "再来一轮"),
+              h("button", { type: "button", className: "cwb-imm-complete-exit", onClick: () => onExitRef.current() }, "结束并退出"),
+            ) : h("div", { className: "cwb-imm-quote" }, quote),
           ),
           h("aside", { className: "cwb-imm-side is-right" },
             h("section", { className: "cwb-imm-card cwb-imm-today" },
@@ -35113,19 +42688,19 @@ window.__ModuleLoader__.load({
                 h("b", null, examDays === null ? "—" : examDays),
                 h("span", null, "DAYS"),
               ),
-              h("div", { className: "cwb-imm-exam-date" }, `${exam.date || "未设置日期"} · 初试`),
+              h("div", { className: "cwb-imm-exam-date" }, `${exam.date || "未设置日期"} · ${examKindLabel(exam)}`),
             ),
             h("section", { className: "cwb-imm-card cwb-imm-next" },
               h("div", { className: "cwb-imm-card-label" }, "NEXT UP"),
-              h("div", { className: "cwb-imm-next-title" }, weakTitle || "从这一轮专注开始"),
+              h("div", { className: "cwb-imm-next-title" }, currentGoal || "从这一轮专注开始"),
               h("div", { className: "cwb-imm-next-action" },
-                weak ? `${weak.status || "待学"} · ${weakAction || (weak.status === "薄弱" ? "先定位这一章最容易出错的一步，再做一轮基础题" : "继续下一轮练习，保持当前节奏")}` : `按下空格，先做 ${focusMinutes} 分钟。`,
+                focusGoal ? `本轮已锁定 · ${focusMinutes} 分钟 · 按 G 修改` : weak ? `${weak.status || "待学"} · ${weakAction || (weak.status === "薄弱" ? "先定位这一章最容易出错的一步，再做一轮基础题" : "继续下一轮练习，保持当前节奏")}` : `按下空格，先做 ${focusMinutes} 分钟。`,
               ),
             ),
           ),
         ),
         celebrate ? h("div", { className: "cwb-imm-toast", "aria-hidden": "true" }, "这一轮完成了 · 起来活动一下") : null,
-        h("div", { className: "cwb-imm-hint" }, "空格 开始 / 暂停 · ← / → 切换主题 · T 自动轮换 · Esc 退出 · 自定义 1–180 分钟 · 鼠标移动唤出信息"),
+        h("div", { className: "cwb-imm-hint" }, "空格 开始 / 暂停 · G 本轮目标 · ← / → 切换主题 · T 自动轮换 · Esc 退出 · 自定义 1–180 分钟 · 鼠标移动唤出信息"),
       );
     }
 
@@ -35789,7 +43364,7 @@ window.__ModuleLoader__.load({
           h("div", { className: "cwb-board-inner" },
             h("div", { className: "cwb-board-head" },
               h("div", null,
-                h("h1", { className: "cwb-board-title" }, "学习 · 今日看板"),
+                h("h1", { className: "cwb-board-title" }, "控制学习 · 今日看板"),
                 h("p", { className: "cwb-board-sub" }, "长期靠间隔重复，冲刺靠每日配额。"),
               ),
               h("div", { className: "cwb-board-actions" },
@@ -35801,7 +43376,7 @@ window.__ModuleLoader__.load({
               h("div", null, "看板数据读不到：", state.error || "未知错误"),
               h("div", { style: { marginTop: 8 } }, "先在 PowerShell 跑一次："),
               h("div", { style: { marginTop: 6 } },
-                h("code", null, "python \"$env:STUDY_WORKBENCH_ROOT\\05-工具\\看板数据.py\" --out \"$env:STUDY_WORKBENCH_ROOT\\05-工具\\看板数据.json\""),
+                h("code", null, "python 05-工具\\看板数据.py --out 05-工具\\看板数据.json"),
               ),
               h("div", { style: { marginTop: 8 } }, "如果是插件刚更新：完全退出 DSH（窗口 + 托盘）再启动。"),
             ),
@@ -36053,7 +43628,7 @@ window.__ModuleLoader__.load({
         h("div", { className: "cwb-board-inner" },
           h("div", { className: "cwb-board-head" },
             h("div", null,
-              h("h1", { className: "cwb-board-title" }, learnMode === "free" ? "学习 · 自由学习" : "学习 · 今日看板"),
+              h("h1", { className: "cwb-board-title" }, learnMode === "free" ? "控制学习 · 自由学习" : "控制学习 · 今日看板"),
               h("p", { className: "cwb-board-sub" }, learnMode === "free"
                 ? "不排计划，不催进度；你说学什么，就学什么。"
                 : "长期靠间隔重复，冲刺靠每日配额；数据直接来自 05-工具 台账。"),
@@ -36152,7 +43727,7 @@ window.__ModuleLoader__.load({
               ),
               h("div", { className: "cwb-hero-exam" },
                 h("b", null, String((d.exam || {}).days ?? "—")),
-                h("span", null, `距初试 · 基准 ${(d.exam || {}).date || "未设置"}`),
+                h("span", null, `距${examKindLabel(d.exam)} · 基准 ${(d.exam || {}).date || "未设置"}`),
                 h("button", {
                   type: "button",
                   className: `cwb-mini cwb-hero-copy${briefState === "ok" ? " is-done" : ""}`,
@@ -36403,7 +43978,7 @@ window.__ModuleLoader__.load({
               ),
               wr.empty
                 ? h("div", { className: "cwb-empty" },
-                  "错题本记录表为空。做题错了就在主科目的错题本「## 记录表」添一行。")
+                  "错题本记录表为空。做题错了就在 01-自动控制原理\\错题本.md 的「## 记录表」添一行。")
                 : (wrongRows.length ? wrongRows : h("div", { className: "cwb-empty" }, "今天没有要重做的错题。")),
               !wr.empty && wr.more ? h("div", { className: "cwb-row-sub", style: { marginTop: 6 } }, `还有 ${wr.more} 道未显示`) : null,
               wr.next ? h("div", { className: "cwb-row-sub", style: { marginTop: 6 } },
@@ -36429,16 +44004,29 @@ window.__ModuleLoader__.load({
           h("div", {
             className: "cwb-notes-wrap",
             "data-layout-id": "notes-panel",
-            "data-layout-label": "笔记",
-          }, h(NotesPanel)),
+            "data-layout-label": "笔记（已移至学习资源）",
+          }, h(Card, {
+            title: "笔记",
+            meta: "已移至「学习资源」模块",
+          },
+            h("div", { className: "cwb-note-moved" },
+              h("div", null,
+                h("b", null, "笔记汇总现在在学习资源里"),
+                h("span", null, "支持按科目 / 类型筛选、搜索、新建 Markdown 笔记与阅读正文；控制学习这边不再重复显示，避免两处数据看起来不一致。"),
+              ),
+              h("button", {
+                className: "cwb-btn primary", type: "button",
+                onClick: () => {
+                  if (props && typeof props.onOpenBranch === "function") props.onOpenBranch("resources", { view: "notes" });
+                  else if (props && typeof props.onOpenResources === "function") props.onOpenResources();
+                },
+              }, "打开学习资源 · 笔记 →"),
+            ),
+          )),
           ),
 
           wrongBookOpen ? h(NoteReader, {
-            note: (() => {
-                const subject = (d.workbench && d.workbench.subjects && d.workbench.subjects[0]) || {};
-                const id = subject.wrong_book || "01-专业课/错题本.md";
-                return { id, title: "错题本", subject: subject.name || "专业课", type: "错题", path: id };
-              })(),
+            note: { id: WRONG_BOOK_ID, title: "错题本", subject: "自动控制原理", type: "错题", path: WRONG_BOOK_ID },
             editable: true,
             startEditing: wrongBookEdit,
             onSaved: async () => { await load(true); },
@@ -36535,6 +44123,19 @@ window.__ModuleLoader__.load({
       );
     }
 
+    function EnglishIcon(props) {
+      const size = props && props.size ? props.size : 18;
+      return h("svg", {
+        width: size, height: size, viewBox: "0 0 24 24", fill: "none",
+        stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round",
+        "aria-hidden": "true",
+      },
+        h("path", { d: "M4 5.5h7M7.5 4v1.5c0 4.2-1.3 7.1-4 9.2" }),
+        h("path", { d: "M5.5 9.5c1.2 2.1 2.9 3.8 5 5" }),
+        h("path", { d: "M13 19.5 16.5 10l3.5 9.5M14.4 16.3h4.3" }),
+      );
+    }
+
     function WorkbenchIcon(props) {
       const size = props && props.size ? props.size : 18;
       return h("svg", {
@@ -36549,12 +44150,12 @@ window.__ModuleLoader__.load({
       );
     }
 
-    // ── v0.39.0：统一学习工作台（五个分支收进一个入口，按需独立打开） ──
+    // ── v0.39.0：统一学习工作台（各学习分支收进一个入口，按需独立打开） ──
     const WB_BRANCH_KEY = "dsh-control-workbench.workbench-branch.v1";
     const WB_LAST_BRANCH_KEY = "dsh-control-workbench.last-branch.v1";
     const WB_BRANCHES = [
       {
-        id: "dashboard", label: "学习", kicker: "DASHBOARD", icon: BoardIcon,
+        id: "dashboard", label: "控制学习", kicker: "DASHBOARD", icon: BoardIcon,
         desc: "今日看板、打卡与复习队列、错题本、科目配额、学习计划与赛博数据舱。",
         tags: ["看板", "计划", "错题", "图表"],
       },
@@ -36578,12 +44179,17 @@ window.__ModuleLoader__.load({
         desc: "一次只讲一步的可视化微课、划词追问、复述关键词检查与本地学习进度。",
         tags: ["微课", "可视化", "复述", "追问"],
       },
+      {
+        id: "english", label: "英语学习", kicker: "ENGLISH STUDIO", icon: EnglishIcon,
+        desc: "词汇闪卡与掌握状态、长难句本地切分与 AI 精析、作文草稿与 AI 批改、每日训练目标与 7 天达标记录。",
+        tags: ["词汇闪卡", "长难句", "写作批改", "每日目标"],
+      },
     ];
 
     function readWorkbenchBranch() {
       try {
         const raw = window.localStorage.getItem(WB_BRANCH_KEY);
-        if (raw === "home" || raw === "schedule" || WB_BRANCHES.some((item) => item.id === raw)) return raw;
+        if (raw === "home" || raw === "schedule" || raw === "studyhub" || WB_BRANCHES.some((item) => item.id === raw)) return raw;
       } catch { /* 本机不可写时退回总览 */ }
       return "home";
     }
@@ -36594,7 +44200,7 @@ window.__ModuleLoader__.load({
     const WB_CHAT_DOCK_LEGACY_KEY = "dsh-control-workbench.chatdock-collapsed.v1";
     const WB_CHAT_QUICK = [
       { label: "总结当前进度", text: "请结合学习工作台当前数据，总结我的学习进度，并指出今天最值得推进的一件事。" },
-      { label: "出 3 道题", text: "请根据我当前学习的专业课进度，出 3 道由易到难的练习题，先不要给答案。" },
+      { label: "出 3 道题", text: "请根据我当前学习的自动控制原理进度，出 3 道由易到难的练习题，先不要给答案。" },
       { label: "规划今日复习", text: "请结合我的学习计划、错题和复习队列，帮我安排今天的复习顺序与时间。" },
       { label: "复盘错题", text: "请结合我的错题本与最近复习记录，归纳最需要回看的 3 个薄弱点，并给出针对性练习。" },
     ];
@@ -36996,33 +44602,60 @@ window.__ModuleLoader__.load({
     }
 
 /* ── v0.52.0 今日快照：首页实时学习概览 ── */
+    function examKindLabel(exam) {
+      const e = exam && typeof exam === "object" ? exam : {};
+      const raw = String(e.name || e.type_label || e.label || "").trim();
+      return raw || "考试";
+    }
+
     function readTodayMetrics(data) {
       const d = data && typeof data === "object" ? data : null;
+      const truth = (d && d.today && typeof d.today === "object") ? d.today : null;
       const checkin = (d && d.checkin) || {};
       const review = (d && d.review) || {};
       const wrong = (d && d.wrong) || {};
-      const phase = (d && d.phase) || {};
-      const exam = (d && d.exam) || {};
-      const weakTop = d && d.weak_points && Array.isArray(d.weak_points.top) ? d.weak_points.top : [];
+      const phase = (truth && truth.phase) || (d && d.phase) || {};
+      const exam = (truth && truth.exam) || (d && d.exam) || {};
+      const weakBlock = (d && d.weak_points) || {};
+      const weakTop = Array.isArray(weakBlock.top) ? weakBlock.top : [];
       const mins = Math.max(0, Number(checkin.today_minutes) || 0);
-      const goal = Math.max(1, Number(checkin.goal) || 60);
+      const truthGoal = truth && truth.goal && Number(truth.goal.minutes);
+      const goal = Math.max(1, Number(truthGoal) || Number(checkin.goal) || 60);
       const streak = Math.max(0, Number(checkin.streak) || 0);
       const best = Math.max(streak, Number(checkin.best) || 0);
-      const reviewDue = Math.max(0, Number(review.due) || 0);
-      const wrongDue = Math.max(0, Number(wrong.due) || 0);
+      const truthReview = (truth && truth.review) || {};
+      const truthWrong = (truth && truth.wrong) || {};
+      const reviewDue = Math.max(0, Number(truthReview.due !== undefined ? truthReview.due : review.due) || 0);
+      const wrongDue = Math.max(0, Number(truthWrong.due !== undefined ? truthWrong.due : wrong.due) || 0);
       const phasePct = Math.max(0, Math.min(100, Math.round(Number(phase.pct) || 0)));
       const phaseDay = Math.max(0, Number(phase.day) || 0);
       const phaseTotal = Math.max(0, Number(phase.total) || 0);
       const rawExamDays = exam.days;
       const examDays = rawExamDays === null || rawExamDays === undefined || rawExamDays === "" || !Number.isFinite(Number(rawExamDays))
         ? null : Math.max(0, Math.round(Number(rawExamDays)));
+      const examLabelRaw = String(exam.name || exam.type_label || exam.label || "").trim() || "考试";
+      const reviewStatus = String(truthReview.status || review.status || (Array.isArray(d && d.review && d.review.all) && d.review.all.length ? (reviewDue ? "due" : "cleared") : "empty"));
+      const wrongStatus = String(truthWrong.status || wrong.status || (Array.isArray(d && d.wrong && d.wrong.all) && d.wrong.all.length ? (wrongDue ? "due" : "cleared") : "empty"));
       return {
         ready: !!d,
         mins, goal, focusPct: Math.round((mins / goal) * 100), focusLeft: Math.max(0, goal - mins),
+        goalSource: String((truth && truth.goal && truth.goal.source) || checkin.goal_source || "看板数据"),
         streak, best, reviewDue, wrongDue, weakTop, weakCount: weakTop.length,
-        weakName: weakTop[0] ? (weakTop[0].name || weakTop[0].chapter || "薄弱章节") : "",
+        weakName: weakTop[0] ? (weakTop[0].chapter || weakTop[0].name || "薄弱章节") : "",
+        weakAligned: weakBlock.aligned !== false,
+        activeSubject: String((truth && truth.active_subject) || weakBlock.active_subject || ""),
         phaseId: phase.id || "", phaseName: phase.name || "", phaseDay, phaseTotal, phasePct,
-        examDays, isRest: !!checkin.is_rest,
+        examDays, examLabel: examLabelRaw, examTime: String(exam.time || ""),
+        examTitle: examLabelRaw + " " + (examDays === null ? "" : `${examDays} 天`),
+        isRest: !!checkin.is_rest,
+        reviewStatus, wrongStatus,
+        reviewReason: String(truthReview.reason || review.empty_reason || (reviewStatus === "empty" ? "还没有复习记录" : reviewStatus === "cleared" ? "今日到期复习已全部完成" : "有到期复习待完成")),
+        wrongReason: String(truthWrong.reason || wrong.empty_reason || (wrongStatus === "empty" ? "还没有错题记录" : wrongStatus === "cleared" ? "今日到期错题已全部重做" : "有到期错题待重做")),
+        evidence: (truth && truth.evidence) || null,
+        secondary: (truth && truth.secondary) || null,
+        nextAction: (truth && truth.next_action) || null,
+        generatedAt: String((truth && truth.generated_at) || (d && d.generated_at) || ""),
+        examType: String(exam.type || ""),
       };
     }
 
@@ -37035,10 +44668,10 @@ window.__ModuleLoader__.load({
         return { label: "正在同步", text: "正在读取今日看板，也可以直接进入任一分支。", branch: "daily", action: "打开每日学习" };
       }
       if (m.wrongDue > 0) {
-        return { label: "先清错题", text: `有 ${m.wrongDue} 道错题到期，先重做再刷新题更划算。`, branch: "dashboard", action: "去学习" };
+        return { label: "先清错题", text: `有 ${m.wrongDue} 道错题到期，先重做再刷新题更划算。`, branch: "dashboard", action: "去控制学习" };
       }
       if (m.reviewDue > 0) {
-        return { label: "先清复习", text: `有 ${m.reviewDue} 项复习到期，先巩固再推进新内容。`, branch: "dashboard", action: "去学习" };
+        return { label: "先清复习", text: `有 ${m.reviewDue} 项复习到期，先巩固再推进新内容。`, branch: "dashboard", action: "去控制学习" };
       }
       if (m.isRest) {
         return { label: "休息日轻学", text: "今天是休息日，保持轻量回顾即可，不必冲时长。", branch: "daily", action: "查看今日安排" };
@@ -37067,6 +44700,12 @@ window.__ModuleLoader__.load({
       }
       if (id === "resources") {
         return m.weakCount > 0 ? { text: `薄弱 ${m.weakCount} 项`, tone: "warn" } : null;
+      }
+      if (id === "english") {
+        const store = englishReadStore();
+        const todayAct = (store.activity && store.activity[vibeLocalDateKey()]) || {};
+        const done = englishDayMet(store.plan, todayAct);
+        return { text: `词汇 ${Number(todayAct.words) || 0}/${store.plan.dailyWords}${done ? " · 今日达标" : ""}`, tone: done ? "ok" : "idle" };
       }
       return null;
     }
@@ -37329,7 +44968,7 @@ window.__ModuleLoader__.load({
               "aria-label": `阶段进度 ${metrics.phasePct}%`,
               title: `阶段进度 ${metrics.phasePct}%`,
             }, h("i", { style: { width: `${metrics.phasePct}%` } })) : null,
-            metrics.examDays !== null ? h("span", { className: "cwb-wb-today-exam" }, `距初试 ${metrics.examDays} 天`) : null,
+            metrics.examDays !== null ? h("span", { className: "cwb-wb-today-exam", title: `考试类型：${metrics.examType || "exam"} · 日期 ${(data && data.exam && data.exam.date) || "未设置"}` }, `距${metrics.examLabel} ${metrics.examDays} 天`) : null,
           ) : null,
           h("div", { className: "cwb-wb-today-actions" },
             ready ? h("button", {
@@ -37351,10 +44990,10 @@ window.__ModuleLoader__.load({
         ),
         h("div", { className: "cwb-wb-today-body" },
           h("div", { className: "cwb-wb-today-grid" },
-            metric("focus", "今日专注", metrics.mins, "分钟", `目标 ${metrics.goal} 分钟 · ${metrics.focusPct}%`, "daily"),
-            metric("streak", "连续打卡", metrics.streak, "天", metrics.best > 0 ? `最佳 ${metrics.best} 天` : "从今天开始", "daily"),
-            metric("review", "到期复习", metrics.reviewDue, "项", metrics.reviewDue > 0 ? "建议先清复习队列" : "复习队列已清空", "dashboard"),
-            metric("wrong", "到期错题", metrics.wrongDue, "道", metrics.wrongDue > 0 ? "建议先重做到期错题" : "错题重做已清空", "dashboard"),
+            metric("focus", "今日专注", metrics.mins, "分钟", `目标 ${metrics.goal} 分钟 · ${metrics.focusPct}% · ${metrics.goalSource}`, "daily"),
+            metric("streak", "连续打卡", metrics.streak, "天", `${metrics.secondary ? `共 ${metrics.secondary.days_total || 0} 个学习日` : "仅作次要参考"} · 最佳 ${metrics.best} 天`, "daily"),
+            metric("review", "到期复习", metrics.reviewDue, "项", metrics.reviewReason, "dashboard"),
+            metric("wrong", "到期错题", metrics.wrongDue, "道", metrics.wrongReason, "dashboard"),
           ),
           h("div", { className: "cwb-wb-today-advice" },
             h("div", { className: "cwb-wb-today-advice-main" },
@@ -37641,9 +45280,8 @@ window.__ModuleLoader__.load({
       const [confirmDeleteId, setConfirmDeleteId] = react.useState(null);
       const [clearArmed, setClearArmed] = react.useState(false);
 
-      const allowAuto = props && props.auto === false
-        ? false
-        : !(typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      const allowAuto = props && props.auto === true
+        && !(typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
       const timerPaused = paused || wallOpen;
 
       const syncPause = () => {
@@ -38028,11 +45666,11 @@ window.__ModuleLoader__.load({
         id: "compass",
         label: "阶段罗盘",
         branch: "dashboard",
-        action: "打开学习",
+        action: "打开控制学习",
         body: h("div", { className: "cwb-wb-stack-card-inner" },
           h("div", { className: "cwb-wb-stack-top" },
             h("span", { className: "cwb-wb-stack-kicker" }, h(WbStackIcon, { type: "compass", size: 12 }), "阶段罗盘"),
-            h("span", { className: "cwb-wb-stack-jump" }, "学习 ", h("i", { className: "cwb-wb-stack-arrow", "aria-hidden": "true" }, "↗")),
+            h("span", { className: "cwb-wb-stack-jump" }, "控制学习 ", h("i", { className: "cwb-wb-stack-arrow", "aria-hidden": "true" }, "↗")),
           ),
           h("div", { className: "cwb-wb-stack-compass" },
             h("div", { className: "cwb-wb-stack-ring" },
@@ -38871,7 +46509,7 @@ window.__ModuleLoader__.load({
         const startSlotIdx = Math.max(0, Math.min(11, Math.floor(Number(startPeriod) || 1) - 1));
         const endSlotIdx = Math.max(0, Math.min(11, Math.floor(Number(endPeriod) || 1) - 1));
         body = h(react.Fragment, null,
-          field("课程名称", h("input", { type: "text", value: name, maxLength: 60, autoFocus: true, placeholder: "例如：高等数学", onChange: (event) => setName(event.target.value) }), true),
+          field("课程名称", h("input", { type: "text", value: name, maxLength: 60, autoFocus: true, placeholder: "例如：自动控制原理", onChange: (event) => setName(event.target.value) }), true),
           h("div", { className: "cwb-sch-form-row is-three" },
             field("星期", h("select", { value: String(weekday), onChange: (event) => setWeekday(Number(event.target.value)) },
               WB_SCHEDULE_WEEKDAYS.map((w, i) => h("option", { key: w, value: String(i + 1) }, `周${w}`)))),
@@ -39785,6 +47423,1965 @@ window.__ModuleLoader__.load({
       );
     }
 
+    // ── v82：开始学习 · 跟着今日计划自动打开各模块 ───────────────────────────────
+    const V85_STUDY_FLOW_KEY = "dsh-control-workbench.study-flow.v1";
+    const V85_STUDY_FLOW_MAX = 16;
+    const V85_STUDY_MODULES = {
+      daily: { label: "每日学习", glyph: "▦", order: 10 },
+      schedule: { label: "课表日历", glyph: "◷", order: 20 },
+      videos: { label: "网课", glyph: "▶", order: 30 },
+      vibe: { label: "Vibe 学习", glyph: "✦", order: 40 },
+      resources: { label: "学习资源", glyph: "◈", order: 50 },
+      dashboard: { label: "控制学习", glyph: "◉", order: 60 },
+    };
+    function v85StudyModuleMeta(branch) {
+      return V85_STUDY_MODULES[String(branch || "")] || { label: "学习工作台", glyph: "→", order: 99 };
+    }
+    function v85StudyToday() {
+      return v86StudyDayIso();
+    }
+    const V85_STUDY_DONE_CURSOR = "__flow_done__";
+    const V86_STUDY_MODE_KEY = "dsh-control-workbench.study-mode.v1";
+    const V86_STUDY_LOAD_KEY = "dsh-control-workbench.study-load.v1";
+    const V86_DAY_BOUNDARY_HOUR = 4;
+    function v86StudyDayIso(now) {
+      const base = now instanceof Date ? now : new Date();
+      const shifted = new Date(base.getTime() - V86_DAY_BOUNDARY_HOUR * 3600 * 1000);
+      return `${shifted.getFullYear()}-${String(shifted.getMonth() + 1).padStart(2, "0")}-${String(shifted.getDate()).padStart(2, "0")}`;
+    }
+    function v86ReadStudyMode() {
+      try {
+        const raw = JSON.parse(window.localStorage.getItem(V86_STUDY_MODE_KEY) || "null");
+        if (raw && ["fast", "standard", "deep", "auto"].includes(raw.mode)) return raw;
+      } catch { /* ignore */ }
+      return { mode: "auto" };
+    }
+    function v86WriteStudyMode(mode) {
+      const next = { mode: ["fast", "standard", "deep", "auto"].includes(mode) ? mode : "auto", updatedAt: new Date().toISOString() };
+      try { window.localStorage.setItem(V86_STUDY_MODE_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    }
+    function v86ResolveStudyMode(saved, examDays) {
+      const raw = saved && saved.mode ? saved.mode : "auto";
+      if (raw !== "auto") return raw;
+      const days = Number(examDays);
+      if (Number.isFinite(days) && days <= 14 && days >= 0) return "fast";
+      return "standard";
+    }
+    function v86ReadLoadState() {
+      try {
+        const raw = JSON.parse(window.localStorage.getItem(V86_STUDY_LOAD_KEY) || "null");
+        if (raw && typeof raw === "object" && raw.date === v86StudyDayIso()) return raw;
+      } catch { /* ignore */ }
+      return null;
+    }
+    function v86WriteLoadState(reduced) {
+      const state = reduced ? { date: v86StudyDayIso(), reduced: true, kind: "half", updatedAt: new Date().toISOString() } : null;
+      try {
+        if (state) window.localStorage.setItem(V86_STUDY_LOAD_KEY, JSON.stringify(state));
+        else window.localStorage.removeItem(V86_STUDY_LOAD_KEY);
+      } catch { /* ignore */ }
+      return state;
+    }
+    function v85NormalizeStudyProgress(raw, todayIso, options) {
+      const day = /^\d{4}-\d{2}-\d{2}$/.test(String(todayIso || "")) ? String(todayIso) : v85StudyToday();
+      const obj = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+      const carry = Boolean(options && options.carry);
+      const priorDone = Array.isArray(obj.doneIds) ? obj.doneIds : [];
+      const priorCursor = typeof obj.cursorId === "string" ? obj.cursorId : "";
+      const priorActive = obj.started === true || priorDone.length > 0 || (priorCursor && priorCursor !== V85_STUDY_DONE_CURSOR);
+      if (String(obj.date || "") !== day) {
+        if (!(carry && priorActive)) return { date: day, started: false, doneIds: [] };
+        const carried = { date: day, started: true, doneIds: [] };
+        priorDone.forEach((id) => {
+          const text = String(id || "");
+          if (text && !carried.doneIds.includes(text)) carried.doneIds.push(text);
+        });
+        carried.doneIds = carried.doneIds.slice(0, 60);
+        if (priorCursor && priorCursor !== V85_STUDY_DONE_CURSOR) carried.cursorId = priorCursor.slice(0, 120);
+        if (obj.skipped && typeof obj.skipped === "object" && !Array.isArray(obj.skipped)) {
+          const carriedSkipped = {};
+          Object.keys(obj.skipped).slice(0, 40).forEach((id) => { carriedSkipped[id] = String(obj.skipped[id] || "").slice(0, 200); });
+          if (Object.keys(carriedSkipped).length) carried.skipped = carriedSkipped;
+        }
+        const reflections = v85NormalizeStudyReflections(obj.reflections);
+        if (Object.keys(reflections).length) carried.reflections = reflections;
+        carried.carriedFrom = String(obj.date || "").slice(0, 10);
+        return carried;
+      }
+      const doneIds = [];
+      (Array.isArray(obj.doneIds) ? obj.doneIds : []).forEach((id) => {
+        const text = String(id || "");
+        if (text && !doneIds.includes(text)) doneIds.push(text);
+      });
+      const result = { date: day, started: obj.started === true, doneIds: doneIds.slice(0, 60) };
+      // cursorId 记录“现在学到哪一步”：允许从中间步骤开始而不伪造前面已完成。
+      const cursor = typeof obj.cursorId === "string" ? obj.cursorId.slice(0, 120) : "";
+      if (cursor) result.cursorId = cursor;
+      if (obj.skipped && typeof obj.skipped === "object" && !Array.isArray(obj.skipped)) {
+        const skipped = {};
+        Object.keys(obj.skipped).slice(0, 40).forEach((id) => { skipped[id] = String(obj.skipped[id] || "").slice(0, 200); });
+        if (Object.keys(skipped).length) result.skipped = skipped;
+      }
+      if (obj.carriedFrom) result.carriedFrom = String(obj.carriedFrom).slice(0, 10);
+      const reflections = v85NormalizeStudyReflections(obj.reflections);
+      if (Object.keys(reflections).length) result.reflections = reflections;
+      return result;
+    }
+    function v85SkipStudyStep(steps, progress, currentIndex, reason) {
+      const list = Array.isArray(steps) ? steps : [];
+      const prog = progress && typeof progress === "object" ? progress : {};
+      const doneIds = Array.isArray(prog.doneIds) ? prog.doneIds.slice() : [];
+      const skipped = { ...(prog.skipped && typeof prog.skipped === "object" ? prog.skipped : {}) };
+      const index = currentIndex != null ? Number(currentIndex) : v85StudyCurrentIndex(list, prog);
+      if (!(index >= 0) || !list[index]) return { doneIds, skipped, cursorId: V85_STUDY_DONE_CURSOR, nextIndex: -1 };
+      skipped[list[index].id] = String(reason || "时间不够，先跳过").slice(0, 200);
+      let nextIndex = -1;
+      for (let i = index + 1; i < list.length; i += 1) {
+        if (list[i] && !doneIds.includes(list[i].id)) { nextIndex = i; break; }
+      }
+      return { doneIds, skipped, cursorId: nextIndex >= 0 ? list[nextIndex].id : V85_STUDY_DONE_CURSOR, nextIndex };
+    }
+    // 返回当前应学步骤的下标；-1 表示已完成或无步骤。没有 cursorId 的旧进度按“首个未完成”兼容。
+    function v85StudyCurrentIndex(steps, progress) {
+      const list = Array.isArray(steps) ? steps : [];
+      const prog = progress && typeof progress === "object" ? progress : {};
+      const doneIds = Array.isArray(prog.doneIds) ? prog.doneIds : [];
+      const cursor = typeof prog.cursorId === "string" ? prog.cursorId : "";
+      if (cursor === V85_STUDY_DONE_CURSOR) return -1;
+      if (cursor) {
+        const index = list.findIndex((step) => step && step.id === cursor);
+        if (index >= 0) {
+          if (!doneIds.includes(list[index].id)) return index;
+          for (let i = index + 1; i < list.length; i += 1) {
+            if (list[i] && !doneIds.includes(list[i].id)) return i;
+          }
+          return -1;
+        }
+      }
+      return list.findIndex((step) => step && !doneIds.includes(step.id));
+    }
+    // 完成当前步后游标只前进到“紧邻的下一步”，不会跳回第 1 步；全部完成写哨兵值。
+    function v85AdvanceStudyProgress(steps, progress, currentIndex) {
+      const list = Array.isArray(steps) ? steps : [];
+      const prog = progress && typeof progress === "object" ? progress : {};
+      const doneIds = Array.isArray(prog.doneIds) ? prog.doneIds.slice() : [];
+      const index = currentIndex != null ? Number(currentIndex) : v85StudyCurrentIndex(list, prog);
+      if (!(index >= 0) || !list[index]) return { doneIds, cursorId: V85_STUDY_DONE_CURSOR, nextIndex: -1 };
+      if (!doneIds.includes(list[index].id)) doneIds.push(list[index].id);
+      let nextIndex = -1;
+      for (let i = index + 1; i < list.length; i += 1) {
+        if (list[i] && !doneIds.includes(list[i].id)) { nextIndex = i; break; }
+      }
+      return { doneIds, cursorId: nextIndex >= 0 ? list[nextIndex].id : V85_STUDY_DONE_CURSOR, nextIndex };
+    }
+    const V85_STUDY_PROTOCOLS = {
+      import: {
+        label: "目标定位", minutes: 5, minChars: 8,
+        goal: "锁定本次只学的一门课 / 一个主题，并写清学到什么程度。",
+        evidenceLabel: "本次目标卡",
+        evidencePrompt: "例：今天学二阶系统阶跃响应，能说清 ζ、ωn 对响应的影响，并独立做 1 道基础题。",
+        success: "目标包含具体主题与可观察结果，而不是“看完一节课”。",
+      },
+      foundation: {
+        label: "理解建构", minutes: 20, minChars: 12,
+        goal: "先看 / 读真实材料，辨清核心概念、公式含义与适用条件。",
+        evidenceLabel: "理解证据",
+        evidencePrompt: "合上资料写出：2 条核心结论 + 1 个适用条件或仍然不懂的地方。",
+        success: "能用自己的话解释，而不是只复制讲义原句。",
+      },
+      recall: {
+        label: "主动回忆", minutes: 8, minChars: 12,
+        goal: "先不看视频、笔记和导图，从记忆中提取刚才学过的内容。",
+        evidenceLabel: "脱稿复述",
+        evidencePrompt: "不看资料，写出 2–3 条核心结论；再打开原资料核对，补记遗漏或误解。",
+        success: "先复述再核对；想不起来的地方就是下一轮回补点。",
+      },
+      consolidation: {
+        label: "练习反馈", minutes: 20, minChars: 8,
+        goal: "独立完成例题或题目，再对照批改结果定位错误原因。",
+        evidenceLabel: "练习证据",
+        evidencePrompt: "记录实际练习：做了几题、答对几题；错在概念、条件、计算还是步骤。",
+        success: "至少留下真实作答与错因；正确率以练习模块统计为准。",
+      },
+      reinforcement: {
+        label: "查漏迁移", minutes: 15, minChars: 8,
+        goal: "用导图或综合题检查知识联系，并针对薄弱点回到原材料补强。",
+        evidenceLabel: "查漏证据",
+        evidencePrompt: "写下 1 个仍易错点及修正规则；若已掌握，写一道能独立讲清的题。",
+        success: "能说清“为什么这样做、什么条件下这样做”，而不只是认出答案。",
+      },
+      review: {
+        label: "复盘复习", minutes: 8, minChars: 8,
+        goal: "汇总本轮证据与待巩固点，并在复习队列中安排后续提取练习。",
+        evidenceLabel: "本轮复盘",
+        evidencePrompt: "写下本轮真正学会的 1 点、仍需复习的 1 点，以及下次回看时要先做什么。",
+        success: "按真实回忆情况在复习模块评分；本流程不会自动写学习台账。",
+      },
+    };
+    function v85StudyProtocolFor(step) {
+      const key = String(step && step.protocol || "");
+      if (key && V85_STUDY_PROTOCOLS[key]) return { key, required: true, ...V85_STUDY_PROTOCOLS[key] };
+      return { key: "", required: false, label: "任务执行", minutes: 0, minChars: 0, goal: "", evidenceLabel: "完成记录", evidencePrompt: "", success: "" };
+    }
+    function v85MergeStudyReflection(prev, incoming) {
+      const base = prev && typeof prev === "object" && !Array.isArray(prev) ? prev : {};
+      const next = incoming && typeof incoming === "object" && !Array.isArray(incoming) ? incoming : {};
+      const text = String((next.text !== undefined ? next.text : base.text) || "").replace(/\r/g, "").slice(0, 1200);
+      const rawRating = next.rating !== undefined ? next.rating : base.rating;
+      const rating = ["again", "hard", "good"].includes(rawRating) ? rawRating : "";
+      const revisitsRaw = Math.max(Number(base.revisits) || 0, Number(next.revisits) || 0);
+      const revisits = Math.max(0, Math.min(20, Math.floor(revisitsRaw)));
+      const gap = String((next.gap !== undefined ? next.gap : base.gap) || "").replace(/\r/g, "").slice(0, 600);
+      const record = { text, rating };
+      if (revisits > 0) record.revisits = revisits;
+      if (revisits > 0 && gap.trim()) record.gap = gap;
+      return record;
+    }
+    function v85NormalizeStudyReflections(raw) {
+      const source = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+      const result = {};
+      Object.keys(source).slice(0, 60).forEach((rawId) => {
+        const id = String(rawId || "").slice(0, 120);
+        const entry = source[rawId];
+        if (!id || !entry || typeof entry !== "object" || Array.isArray(entry)) return;
+        const merged = v85MergeStudyReflection(null, entry);
+        if (merged.text.trim() || merged.rating) result[id] = merged;
+      });
+      return result;
+    }
+    // 点「带着卡点回资料补学」时调用：记下这次的卡点原文并累加补学轮次，自评保持「还没理解」。
+    function v85StudyRevisit(prev, incoming) {
+      const base = v85MergeStudyReflection(prev, incoming);
+      const gapText = String(incoming && incoming.text !== undefined ? incoming.text : base.text || "").replace(/\r/g, "").slice(0, 600);
+      const next = { ...base, rating: "again" };
+      next.revisits = Math.max(1, Math.min(20, (Number(base.revisits) || 0) + 1));
+      const gap = gapText.trim() ? gapText : String(base.gap || "");
+      if (gap.trim()) next.gap = gap;
+      else delete next.gap;
+      return next;
+    }
+    // 解释一条复述记录处于补学回环的哪一步：none 未补学 / open 待补学（自评仍为 again）/ retested 已补学后再次自评。
+    function v85StudyRemediation(step, reflection) {
+      const protocol = v85StudyProtocolFor(step);
+      const record = v85MergeStudyReflection(null, reflection);
+      const revisits = Number(record.revisits) || 0;
+      if (!protocol.required || (!revisits && record.rating !== "again")) return { status: "none", revisits: 0, gap: "", verdict: "", label: "" };
+      const gap = String(record.gap || record.text || "").trim();
+      if (record.rating === "again") {
+        return { status: "open", revisits, gap, verdict: "again", label: revisits ? `补学中 · 第 ${revisits} 次` : "还没理解 · 待补学" };
+      }
+      if (record.rating === "hard") return { status: "retested", revisits: Math.max(1, revisits), gap, verdict: "hard", label: `补学 ${Math.max(1, revisits)} 次后再测 · 还不稳` };
+      if (record.rating === "good") return { status: "retested", revisits: Math.max(1, revisits), gap, verdict: "good", label: `补学 ${Math.max(1, revisits)} 次后再测 · 通过` };
+      return { status: "open", revisits, gap, verdict: "", label: `已补学 ${revisits} 次 · 等待再测自评` };
+    }
+    function v85StudyReflectionState(step, reflection, practiceEvidence) {
+      const protocol = v85StudyProtocolFor(step);
+      const text = String(reflection && reflection.text || "").trim();
+      const compact = text.replace(/\s+/g, "");
+      const rating = reflection && ["again", "hard", "good"].includes(reflection.rating) ? reflection.rating : "";
+      if (!protocol.required) return { canAdvance: true, ready: true, needsReview: false, text, rating, protocol, error: "" };
+      const generic = /^(完成了?|学完了?|学会了|好了?|懂了|已掌握|ok|done)[。！!.\s]*$/i.test(compact);
+      let error = "";
+      if (compact.length < protocol.minChars || generic) error = `请先写下至少 ${protocol.minChars} 个字的具体${protocol.evidenceLabel}，不要只写“完成了”。`;
+      else if (!rating) error = "请选择本次掌握状态：还没理解 / 还不稳 / 能独立回忆或解题。";
+      else if (rating === "again") error = "已保留你的卡点，但本步暂不标记完成；先返回资料补学或让 AI 针对复述查漏。";
+      else if (protocol.key === "consolidation" && practiceEvidence && practiceEvidence.status === "ready") {
+        const questions = Math.max(0, Number(practiceEvidence.stats && practiceEvidence.stats.questions) || 0);
+        const attempted = Math.max(0, Number(practiceEvidence.stats && practiceEvidence.stats.attempted) || 0);
+        if (!questions) error = "本课还没有例题。请先在「例题练习」中自动识别或新建题目，并完成至少 1 次真实作答。";
+        else if (!attempted) error = `本课已有 ${questions} 题，但还没有真实作答记录；请至少完成 1 题批改后再进入下一步。`;
+      }
+      return { canAdvance: !error, ready: !error, needsReview: rating === "hard" || rating === "again", text, rating, protocol, error };
+    }
+    function v85StudyPracticeForStep(step, evidence) {
+      const videoId = step && step.protocol === "consolidation" && step.intent ? String(step.intent.videoId || "") : "";
+      if (!videoId) return { key: "", status: "idle", stats: null, error: "" };
+      const key = `${step.id}:${videoId}`;
+      if (evidence && evidence.key === key) return evidence;
+      return { key, status: "loading", stats: null, error: "" };
+    }
+    function v85StudyRecapMarkdown(steps, progress, summary) {
+      const list = Array.isArray(steps) ? steps : [];
+      const reflections = v85NormalizeStudyReflections(progress && progress.reflections);
+      const done = new Set(Array.isArray(progress && progress.doneIds) ? progress.doneIds : []);
+      const ratingLabel = { again: "还没理解", hard: "待巩固", good: "能独立回忆 / 解题" };
+      const weak = [];
+      const lines = [
+        `# ${String(summary && summary.primarySubject || "学科").trim() || "学科"} · 本轮学习复盘`,
+        `日期：${String(summary && summary.date || progress && progress.date || v85StudyToday())}`,
+        "说明：掌握状态来自本人自评，不等同于测验成绩；练习正确率以各练习模块记录为准。",
+      ];
+      list.filter((step) => step && step.kind === "stage").forEach((step) => {
+        const protocol = v85StudyProtocolFor(step);
+        const reflection = reflections[step.id] || { text: "", rating: "" };
+        const revisits = Number(reflection.revisits) || 0;
+        lines.push("", `## ${step.stage || protocol.label} · ${step.title}`, `状态：${done.has(step.id) ? "已完成本步" : "未完成"}${reflection.rating ? ` · ${ratingLabel[reflection.rating]}` : ""}${revisits ? ` · 经 ${revisits} 次补学后再测` : ""}`, `${protocol.evidenceLabel}：${reflection.text.trim() || "未填写"}`);
+        if (revisits && reflection.gap) lines.push(`上次卡点：${String(reflection.gap).trim() || "未填写"}`);
+        if (["again", "hard"].includes(reflection.rating)) {
+          const weakText = String(reflection.gap || reflection.text || "").trim();
+          weak.push(`- [${reflection.rating === "again" ? "待补学" : "待巩固"}] ${step.stage || protocol.label} · ${step.title}${revisits ? `（已补学 ${revisits} 次）` : ""}：${weakText ? weakText.slice(0, 160) : "未留下具体卡点"}`);
+        }
+      });
+      if (weak.length) lines.push("", "## 下轮优先回补", ...weak);
+      lines.push("", "---", "> 本复盘只汇总你亲自写下的学习证据与自评，不自动写入学习台账、错题本或复习记录。");
+      return lines.join("\n");
+    }
+    function v85ReadStudyProgress(todayIso, options) {
+      const day = /^\d{4}-\d{2}-\d{2}$/.test(String(todayIso || "")) ? String(todayIso) : v85StudyToday();
+      try { return v85NormalizeStudyProgress(JSON.parse(window.localStorage.getItem(V85_STUDY_FLOW_KEY) || "{}"), day, options); }
+      catch { return v85NormalizeStudyProgress(null, day, options); }
+    }
+    function v85WriteStudyProgress(progress, todayIso, options) {
+      const day = /^\d{4}-\d{2}-\d{2}$/.test(String(todayIso || "")) ? String(todayIso) : v85StudyToday();
+      const norm = v85NormalizeStudyProgress(progress, day, options);
+      try { window.localStorage.setItem(V85_STUDY_FLOW_KEY, JSON.stringify(norm)); } catch { /* 忽略本机存储失败 */ }
+      return norm;
+    }
+    // ── 掌握档案：跨天保留每天最完整的一轮（当天进度仍按天重置，不互相污染）──
+    const V85_STUDY_HISTORY_KEY = "dsh-control-workbench.study-flow.history.v1";
+    const V85_STUDY_HISTORY_MAX = 14;
+    function v85NormalizeStudyHistory(raw) {
+      const list = Array.isArray(raw) ? raw : [];
+      const seen = new Set();
+      const result = [];
+      list.forEach((entry) => {
+        if (!entry || typeof entry !== "object" || Array.isArray(entry)) return;
+        const date = String(entry.date || "").slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || seen.has(date)) return;
+        seen.add(date);
+        const items = [];
+        (Array.isArray(entry.items) ? entry.items : []).slice(0, 12).forEach((item) => {
+          if (!item || typeof item !== "object" || Array.isArray(item)) return;
+          const id = String(item.id || "").slice(0, 120);
+          if (!id) return;
+          const rating = ["again", "hard", "good"].includes(item.rating) ? item.rating : "";
+          const revisits = Math.max(0, Math.min(20, Math.floor(Number(item.revisits) || 0)));
+          const rec = { id, stage: String(item.stage || "").slice(0, 40), title: String(item.title || "").slice(0, 120), rating, done: item.done === true };
+          if (revisits) rec.revisits = revisits;
+          const text = String(item.text || "").replace(/\r/g, "").slice(0, 400);
+          if (text.trim()) rec.text = text;
+          const gap = String(item.gap || "").replace(/\r/g, "").slice(0, 200);
+          if (gap.trim() && revisits) rec.gap = gap;
+          items.push(rec);
+        });
+        const count = (key) => Math.max(0, Math.min(12, Math.floor(Number(entry[key]) || 0)));
+        result.push({
+          date,
+          subject: String(entry.subject || "学科").trim().slice(0, 40) || "学科",
+          total: count("total"),
+          done: count("done"),
+          good: count("good"),
+          hard: count("hard"),
+          again: count("again"),
+          items,
+        });
+      });
+      return result.sort((a, b) => b.date.localeCompare(a.date)).slice(0, V85_STUDY_HISTORY_MAX);
+    }
+    function v85BuildStudyHistoryRecord(progress, steps, summary) {
+      const list = (Array.isArray(steps) ? steps : []).filter((step) => step && step.kind === "stage");
+      const doneIds = new Set(Array.isArray(progress && progress.doneIds) ? progress.doneIds : []);
+      const reflections = v85NormalizeStudyReflections(progress && progress.reflections);
+      const items = [];
+      let done = 0, good = 0, hard = 0, again = 0;
+      list.forEach((step) => {
+        const ref = reflections[step.id] || null;
+        const isDone = doneIds.has(step.id);
+        if (isDone) done += 1;
+        if (ref && ref.rating === "good") good += 1;
+        if (ref && ref.rating === "hard") hard += 1;
+        if (ref && ref.rating === "again") again += 1;
+        if (!ref && !isDone) return;
+        const item = {
+          id: step.id,
+          stage: step.stage || v85StudyProtocolFor(step).label || "",
+          title: String(step.title || "学习阶段").slice(0, 120),
+          rating: ref && ref.rating || "",
+          done: isDone,
+        };
+        if (ref && ref.revisits) item.revisits = ref.revisits;
+        if (ref && ref.text) item.text = String(ref.text).slice(0, 400);
+        if (ref && ref.gap && ref.revisits) item.gap = String(ref.gap).slice(0, 200);
+        items.push(item);
+      });
+      const hasContent = done > 0 || (good + hard + again) > 0;
+      if (!list.length || !hasContent) return null;
+      const day = /^\d{4}-\d{2}-\d{2}$/.test(String(progress && progress.date || "")) ? progress.date : v85StudyToday();
+      return {
+        date: day,
+        subject: String(summary && summary.primarySubject || "学科").trim().slice(0, 40) || "学科",
+        total: list.length, done, good, hard, again, items,
+      };
+    }
+    // 同一天只保留更完整的一轮：重新开始一轮后，旧的已完成记录不会被空进度覆盖。
+    function v85MergeStudyRecord(list, record) {
+      const arr = v85NormalizeStudyHistory(list);
+      if (!record || typeof record !== "object" || Array.isArray(record)) return arr;
+      const normalized = v85NormalizeStudyHistory([record])[0];
+      if (!normalized) return arr;
+      const prev = arr.find((entry) => entry.date === normalized.date) || null;
+      if (!prev) return v85NormalizeStudyHistory([normalized, ...arr]);
+      const score = (entry) => (Number(entry.done) || 0) * 100 + ((Number(entry.good) || 0) + (Number(entry.hard) || 0) + (Number(entry.again) || 0)) * 10 + (Array.isArray(entry.items) ? entry.items.length : 0);
+      const keep = score(prev) > score(normalized) ? prev : normalized;
+      return v85NormalizeStudyHistory([keep, ...arr.filter((entry) => entry.date !== normalized.date)]);
+    }
+    function v85ReadStudyHistory() {
+      try { return v85NormalizeStudyHistory(JSON.parse(window.localStorage.getItem(V85_STUDY_HISTORY_KEY) || "[]")); }
+      catch { return []; }
+    }
+    function v85WriteStudyHistory(list) {
+      const norm = v85NormalizeStudyHistory(list);
+      try { window.localStorage.setItem(V85_STUDY_HISTORY_KEY, JSON.stringify(norm)); } catch { /* 忽略本机存储失败 */ }
+      return norm;
+    }
+    // 汇总跨天仍未解决的点（待补学 / 待巩固），按日期从近到远。
+    function v85StudyHistoryWeak(history) {
+      const result = [];
+      v85NormalizeStudyHistory(history).forEach((day) => {
+        (day.items || []).forEach((item) => {
+          if (!["again", "hard"].includes(item.rating)) return;
+          result.push({
+            date: day.date, subject: day.subject, stage: item.stage, title: item.title,
+            rating: item.rating, revisits: Number(item.revisits) || 0,
+            note: String(item.gap || item.text || "").trim(),
+          });
+        });
+      });
+      return result;
+    }
+    function v85StudyRecapNoteDraft(steps, progress, summary) {
+      const subject = String(summary && summary.primarySubject || "学科").trim() || "学科";
+      const date = String(summary && summary.date || progress && progress.date || v85StudyToday());
+      return {
+        title: `${subject} · 学习复盘 · ${date}`,
+        subject,
+        type: "学科笔记",
+        tags: `学习复盘, ${subject}`,
+        content: v85StudyRecapMarkdown(steps, progress, { ...(summary || {}), date }),
+      };
+    }
+    function v85PickStudyLink(task) {
+      const links = (task && Array.isArray(task.links) ? task.links : []).filter((link) => link && link.branch);
+      if (!links.length) {
+        if (task && task.auto) return null;
+        return { branch: "daily", intent: { planner: true } };
+      }
+      const id = String(task && task.id || "");
+      let link = null;
+      if (id === "auto-today-study") link = links.find((item) => item.branch === "daily" && item.intent && item.intent.planner) || links[0];
+      else if (id.startsWith("auto-subject-")) link = links.find((item) => item.branch === "daily") || links[0];
+      else if (id.startsWith("auto-weak-")) link = links.find((item) => item.branch === "resources" && item.intent && item.intent.view === "maps") || links[0];
+      else link = links[0];
+      let intent = null;
+      if (link.intent && typeof link.intent === "object") {
+        try { intent = JSON.parse(JSON.stringify(link.intent)); } catch { intent = null; }
+      }
+      return { branch: String(link.branch), intent };
+    }
+    function v85CollectStudyTaskSteps(taskBoard, todayIso) {
+      const board = taskBoard && typeof taskBoard === "object" ? taskBoard : {};
+      const today = /^\d{4}-\d{2}-\d{2}$/.test(String(todayIso || "")) ? String(todayIso) : v85StudyToday();
+      const actions = []
+        .concat(Array.isArray(board.doing) ? board.doing : [], Array.isArray(board.todo) ? board.todo : [])
+        .filter((task) => task && task.kind !== "meta" && task.column !== "done")
+        .filter((task) => !task.date || String(task.date) <= today);
+      const steps = [];
+      actions.forEach((task) => {
+        const link = v85PickStudyLink(task);
+        if (!link) return;
+        const meta = v85StudyModuleMeta(link.branch);
+        steps.push({
+          id: `flow-task-${String(task.id || "task")}`,
+          taskId: String(task.id || ""),
+          branch: link.branch,
+          intent: link.intent,
+          title: String(task.title || "学习任务").trim() || "学习任务",
+          note: String(task.note || "").trim(),
+          tag: String(task.tag || "计划任务"),
+          source: String(task.source || (task.auto ? "计划任务" : "本机任务")),
+          moduleLabel: meta.label,
+          moduleGlyph: meta.glyph,
+          order: meta.order,
+          kind: "task",
+          auto: Boolean(task.auto),
+          _seq: steps.length,
+        });
+      });
+      return steps;
+    }
+    function v85StudyVideoProgress(item) {
+      const history = item && item.history && typeof item.history === "object" ? item.history : {};
+      const duration = Math.max(0, Number(history.duration) || Number(item && item.duration) || 0);
+      const position = Math.max(0, Number(history.position) || 0);
+      const rawPercent = Number(history.percent);
+      const percent = history.percent != null && Number.isFinite(rawPercent)
+        ? rawPercent
+        : (duration > 0 ? (Math.min(position, duration) / duration) * 100 : 0);
+      return { position, percent: Math.max(0, Math.min(100, percent)), updatedAt: history.updated_at || (item && item.updated_at) || "" };
+    }
+    function v85PickVideoStep(videos, primarySubject) {
+      const list = (Array.isArray(videos) ? videos : [])
+        .filter((item) => item && item.id && item.title)
+        .map((item) => ({ item, progress: v85StudyVideoProgress(item) }));
+      if (!list.length) return null;
+      let chosen = list.filter((x) => x.progress.position > 0 && x.progress.percent < 95)
+        .sort((a, b) => Date.parse(b.progress.updatedAt || 0) - Date.parse(a.progress.updatedAt || 0))[0] || null;
+      let reason = "续接上次播放";
+      if (!chosen) {
+        const pending = list.filter((x) => x.progress.percent < 95);
+        const subject = String(primarySubject || "").toLowerCase();
+        const matched = subject ? pending.find((x) => {
+          const cat = String(x.item.category || "").toLowerCase();
+          return cat && (cat.includes(subject) || subject.includes(cat));
+        }) : null;
+        chosen = matched || pending[0] || null;
+        reason = "下一门未完成课程";
+      }
+      if (!chosen) return null;
+      const meta = v85StudyModuleMeta("videos");
+      const percent = Math.round(chosen.progress.percent);
+      const started = chosen.progress.position > 0;
+      return {
+        id: `flow-video-${chosen.item.id}`, branch: "videos",
+        intent: { videoId: String(chosen.item.id), autoplay: false, openModal: false },
+        title: `${started ? "继续网课" : "开始网课"}：${chosen.item.title}`,
+        note: `${chosen.item.category || "未分类"} · ${percent > 0 ? `已看 ${percent}%` : "尚未开始"} · ${reason}`,
+        tag: "网课进度", source: "网课进度",
+        moduleLabel: meta.label, moduleGlyph: meta.glyph, order: meta.order, kind: "progress", _seq: 1000,
+      };
+    }
+    function v85PickVibeStep(lessons, progress) {
+      const list = (Array.isArray(lessons) ? lessons : []).filter((item) => item && item.id && item.title);
+      if (!list.length) return null;
+      const prog = progress && typeof progress === "object" ? progress : {};
+      let target = list.find((item) => item.id === prog.last) || null;
+      let reason = target ? "续接上次微课" : "";
+      if (!target) {
+        target = list.find((item) => !(prog.completed && prog.completed[item.id])) || null;
+        reason = "待完成微课";
+      }
+      if (!target) { target = list[0]; reason = "复习微课"; }
+      if (!target) return null;
+      const steps = Array.isArray(target.steps) ? target.steps : [];
+      const done = Boolean(prog.completed && prog.completed[target.id]);
+      const current = Math.max(0, Math.min(Math.max(0, steps.length - 1), Number(prog.positions && prog.positions[target.id]) || 0));
+      const meta = v85StudyModuleMeta("vibe");
+      return {
+        id: `flow-vibe-${target.id}`, branch: "vibe",
+        intent: { lessonId: String(target.id) },
+        title: `${done ? "复习微课" : "继续微课"}：${target.title}`,
+        note: `${target.subject || "未分类"} · ${done ? "已完成 · 可复习" : `第 ${current + 1}/${Math.max(1, steps.length)} 步`} · ${reason}`,
+        tag: "微课进度", source: "微课进度",
+        moduleLabel: meta.label, moduleGlyph: meta.glyph, order: meta.order, kind: "progress", _seq: 1001,
+      };
+    }
+    function v85PickMapStep(mindmaps, resourceMeta, weakPoints, primarySubject) {
+      const list = (Array.isArray(mindmaps) ? mindmaps : []).filter((item) => item && (item.path || item.id) && (item.title || item.name));
+      if (!list.length) return null;
+      const norm = (value) => String(value || "").trim().toLowerCase();
+      const haystack = (item) => norm([item.title, item.name, item.category, item.group, item.path, item.chapter].filter(Boolean).join(" "));
+      const titleOf = (item) => String(item.title || item.name || "知识地图").trim();
+      const weakList = (Array.isArray(weakPoints) ? weakPoints : [])
+        .map((w) => norm(w && (w.chapter || w.name || w.title) || ""))
+        .filter(Boolean);
+      let chosen = null;
+      let reason = "";
+      for (const word of weakList) {
+        chosen = list.find((item) => haystack(item).includes(word) || (norm(titleOf(item)) && word.includes(norm(titleOf(item))))) || null;
+        if (chosen) { reason = "对应薄弱点"; break; }
+      }
+      if (!chosen) {
+        const subject = norm(primarySubject);
+        if (subject) {
+          chosen = list.find((item) => haystack(item).includes(subject)) || null;
+          if (chosen) reason = "主攻科目";
+        }
+      }
+      if (!chosen) {
+        const recent = resourceMeta && resourceMeta.recent && typeof resourceMeta.recent === "object" ? resourceMeta.recent : {};
+        chosen = list.filter((item) => recent[item.path]).sort((a, b) => Number(recent[b.path]) - Number(recent[a.path]))[0] || null;
+        if (chosen) reason = "最近浏览";
+      }
+      // 没有薄弱点 / 主攻科目 / 浏览记录时，也应使用真实存在的导图，而不是空转退化成通用题库。
+      if (!chosen) { chosen = list[0]; reason = "本机可用导图"; }
+      if (!chosen) return null;
+      const meta = v85StudyModuleMeta("resources");
+      const title = titleOf(chosen);
+      const key = String(chosen.path || chosen.id);
+      return {
+        id: `flow-map-${key}`, branch: "resources",
+        intent: { view: "maps", query: title, resourceKey: key, resetFilters: true },
+        title: `回看导图：${title}`,
+        note: `${chosen.category || chosen.group || "知识地图"} · ${reason}`,
+        tag: "导图进度", source: "知识导图",
+        moduleLabel: meta.label, moduleGlyph: meta.glyph, order: meta.order, kind: "progress", _seq: 1002,
+      };
+    }
+    function v85BuildStudyFlow(sources, buildTaskBoard) {
+      const src = sources && typeof sources === "object" ? sources : {};
+      const data = src.data && typeof src.data === "object" ? src.data : {};
+      const todayIso = /^\d{4}-\d{2}-\d{2}$/.test(String(src.todayIso || "")) ? String(src.todayIso)
+        : (/^\d{4}-\d{2}-\d{2}$/.test(String(data.date || "")) ? String(data.date) : v85StudyToday());
+      let board = { todo: [], doing: [], done: [], plans: {} };
+      const builder = typeof buildTaskBoard === "function" ? buildTaskBoard
+        : (typeof v65BuildTaskBoard === "function" ? v65BuildTaskBoard : null);
+      if (builder) {
+        try { board = builder(data, Array.isArray(src.manualTasks) ? src.manualTasks : [], todayIso) || board; }
+        catch { board = { todo: [], doing: [], done: [], plans: {} }; }
+      }
+      const trustAuto = Boolean(src.data && typeof src.data === "object" && Object.keys(src.data).length > 0);
+      const taskSteps = v85CollectStudyTaskSteps(board, todayIso).filter((step) => trustAuto || !step.auto);
+      const plans = board.plans && typeof board.plans === "object" ? board.plans : {};
+      const quick = plans.quick && typeof plans.quick === "object" ? plans.quick : {};
+      const phase = plans.phase && typeof plans.phase === "object" ? plans.phase : {};
+      const activePlan = Array.isArray(plans.activePlans) && plans.activePlans[0] ? plans.activePlans[0] : {};
+      const checkin = data.checkin && typeof data.checkin === "object" ? data.checkin : {};
+      const goalMinutes = Math.max(0, Number(quick.dailyMinutes) || Number(checkin.goal) || 0);
+      const todayMinutes = Math.max(0, Number(checkin.today_minutes) || 0);
+      const primarySubject = String(quick.primarySubject || (Array.isArray(activePlan.subjects) && activePlan.subjects[0]) || "").trim();
+      const weakPoints = Array.isArray(data.weak_points) ? data.weak_points
+        : (data.weak_points && Array.isArray(data.weak_points.top) ? data.weak_points.top : (Array.isArray(src.weakPoints) ? src.weakPoints : []));
+      const allVideos = (Array.isArray(src.videos) ? src.videos : []).filter((item) => item && item.id && item.title);
+      const allNotes = (Array.isArray(src.notes) ? src.notes : []).filter((item) => item && item.id && item.title);
+      const allMaps = (Array.isArray(src.mindmaps) ? src.mindmaps : []).filter((item) => item && (item.path || item.id) && (item.title || item.name));
+      const videoStep = v85PickVideoStep(allVideos, primarySubject);
+      const vibeStep = v85PickVibeStep(src.vibeLessons, src.vibeProgress);
+      const mapStep = v85PickMapStep(allMaps, src.resourceMeta, weakPoints, primarySubject);
+      const focusVideo = videoStep ? allVideos.find((item) => String(item.id) === String(videoStep.intent && videoStep.intent.videoId)) || null : null;
+      const subjectNorm = (value) => String(value || "").trim().toLowerCase();
+      const primaryNorm = subjectNorm(primarySubject);
+      const focusNote = (primaryNorm ? allNotes.find((item) => subjectNorm(item.subject).includes(primaryNorm) || primaryNorm.includes(subjectNorm(item.subject))) : null)
+        || (focusVideo ? allNotes.find((item) => subjectNorm(item.subject) && subjectNorm(item.subject) === subjectNorm(focusVideo.category)) : null)
+        || allNotes[0] || null;
+      const subjectLabel = [primarySubject, focusVideo && focusVideo.category, focusNote && focusNote.subject]
+        .map((value) => String(value || "").trim())
+        .find((value) => value && value !== "未分类" && value !== "全部") || "";
+      const materialCount = allVideos.length + allNotes.length + allMaps.length;
+      let merged = [];
+      if (materialCount > 0) {
+        //  scientifique path: 学科导入 → 基础（看课/读讲义）→ 巩固（练例题/微课/自测）→ 强化（导图/题库查漏）
+        const stageSteps = [];
+        const countText = [
+          allVideos.length ? `${allVideos.length} 门网课` : "",
+          allNotes.length ? `${allNotes.length} 篇笔记` : "",
+          allMaps.length ? `${allMaps.length} 张导图` : "",
+        ].filter(Boolean).join(" / ");
+        stageSteps.push({
+          id: "flow-stage-import", branch: "videos", intent: { wbView: "overview" },
+          title: `学科导入 · ${subjectLabel || "确认今日学科与课程"}`,
+          note: `先确认今天的主攻学科${focusVideo ? `与课程《${focusVideo.title}》` : ""}；本机可用资料：${countText || "暂无"}。缺课程或笔记可在这里补齐，再进入基础阶段。`,
+          tag: "阶段 1 · 学科导入", source: "学科导入", stage: "学科导入", protocol: "import",
+          moduleLabel: "网课", moduleGlyph: "▶", order: 10, kind: "stage", _seq: 10,
+        });
+        if (focusVideo) {
+          const percent = Math.round(v85StudyVideoProgress(focusVideo).percent);
+          stageSteps.push({
+            id: "flow-stage-foundation", branch: "videos",
+            intent: { videoId: String(focusVideo.id), openModal: false, autoplay: false, playerTab: "outline" },
+            title: `基础阶段 · 读懂《${focusVideo.title}》章节考点`,
+            note: `${focusVideo.category || "未分类"} · ${percent > 0 ? `已看 ${percent}%` : "尚未开始"} · 先看视频，再对照下方章节考点精讲与配图建立概念框架，可把要点导入学科笔记`,
+            tag: "阶段 2 · 基础", source: "学科课程", stage: "基础", protocol: "foundation",
+            moduleLabel: "网课", moduleGlyph: "▶", order: 20, kind: "stage", _seq: 20,
+          });
+        } else if (focusNote) {
+          stageSteps.push({
+            id: "flow-stage-foundation", branch: "daily",
+            intent: { noteId: String(focusNote.id), subject: String(focusNote.subject || ""), mode: "note" },
+            title: `基础阶段 · 精读《${focusNote.title}》`,
+            note: `${focusNote.subject || "未分类"} · 先通读原文并圈出定义、公式与适用条件，再进入巩固阶段`,
+            tag: "阶段 2 · 基础", source: "学科笔记", stage: "基础", protocol: "foundation",
+            moduleLabel: "每日学习", moduleGlyph: "▦", order: 20, kind: "stage", _seq: 20,
+          });
+        } else if (mapStep) {
+          stageSteps.push({
+            id: "flow-stage-foundation", branch: "resources", intent: { ...mapStep.intent },
+            title: `基础阶段 · 用导图建立框架：${String(mapStep.title || "").replace(/^回看导图：/, "")}`,
+            note: "本机暂无对应网课或笔记；先用真实导图辨认主干与分支，遇到解释不清的概念可让 AI 结合该分支讲解，再进入主动回忆",
+            tag: "阶段 2 · 基础", source: "知识导图", stage: "基础", protocol: "foundation",
+            moduleLabel: "学习资源", moduleGlyph: "◈", order: 20, kind: "stage", _seq: 20,
+          });
+        }
+        // 科学学习闭环：主动回忆必须在练习之前；计划任务只作补充，不插入核心阶段。
+        const recallTitle = focusVideo ? String(focusVideo.title || "")
+          : (focusNote ? String(focusNote.title || "")
+            : (mapStep ? String(mapStep.title || "").replace(/^回看导图：/, "") : ""));
+        if (recallTitle) {
+          const sourceLink = focusVideo
+            ? { label: "回忆后打开原课程核对", branch: "videos", intent: { videoId: String(focusVideo.id), openModal: false, autoplay: false, playerTab: "outline" } }
+            : (focusNote
+              ? { label: "回忆后打开原笔记核对", branch: "daily", intent: { noteId: String(focusNote.id), subject: String(focusNote.subject || ""), mode: "note" } }
+              : { label: "回忆后打开原导图核对", branch: "resources", intent: { ...mapStep.intent } });
+          stageSteps.push({
+            id: "flow-stage-recall", branch: sourceLink.branch, intent: sourceLink.intent, flowOnly: true, sourceLink,
+            title: `主动回忆 · 合上资料复述「${recallTitle}」`,
+            note: "先不翻资料，在下方写出记得的 2–3 条结论，再打开原资料核对；想不起来不是失败，而是找到了下一步回补点",
+            tag: "阶段 3 · 主动回忆", source: "提取练习", stage: "主动回忆", protocol: "recall",
+            moduleLabel: "掌握检查", moduleGlyph: "✎", order: 30, kind: "stage", _seq: 30,
+          });
+        }
+        if (focusVideo) {
+          stageSteps.push({
+            id: "flow-stage-consolidation", branch: "videos",
+            intent: { videoId: String(focusVideo.id), openModal: false, autoplay: false, playerTab: "exercise" },
+            title: `巩固阶段 · 练习《${focusVideo.title}》例题`,
+            note: `在播放器下方「例题练习」点「自动识别课程例题」，逐题作答与批改；错题回到章节考点重看对应片段`,
+            tag: "阶段 4 · 巩固", source: "学科课程", stage: "巩固", protocol: "consolidation",
+            moduleLabel: "网课", moduleGlyph: "▶", order: 40, kind: "stage", _seq: 40,
+          });
+        } else if (vibeStep) {
+          stageSteps.push({
+            id: "flow-stage-consolidation", branch: "vibe", intent: vibeStep.intent,
+            title: `巩固阶段 · ${vibeStep.title}`,
+            note: `${vibeStep.note} · 看完基础笔记后立刻用微课自测，把刚学的概念用起来`,
+            tag: "阶段 4 · 巩固", source: "微课进度", stage: "巩固", protocol: "consolidation",
+            moduleLabel: vibeStep.moduleLabel, moduleGlyph: vibeStep.moduleGlyph, order: 40, kind: "stage", _seq: 40,
+          });
+        } else if (focusNote) {
+          stageSteps.push({
+            id: "flow-stage-consolidation", branch: "daily", intent: { noteId: String(focusNote.id), subject: String(focusNote.subject || ""), mode: "note" },
+            title: `巩固阶段 · 合上笔记复述《${focusNote.title}》`,
+            note: `先不看原文写出 3 条核心结论，再打开笔记核对遗漏；随后进入强化阶段做自测`,
+            tag: "阶段 4 · 巩固", source: "学科笔记", stage: "巩固", protocol: "consolidation",
+            moduleLabel: "每日学习", moduleGlyph: "▦", order: 40, kind: "stage", _seq: 40,
+          });
+        } else {
+          stageSteps.push({
+            id: "flow-stage-consolidation", branch: "resources", intent: { view: "quiz", resetFilters: true },
+            title: "巩固阶段 · 题库自测",
+            note: "先做一组基础题，把不会的题目标记出来，再进入强化阶段查漏",
+            tag: "阶段 4 · 巩固", source: "学习资源", stage: "巩固", protocol: "consolidation",
+            moduleLabel: "学习资源", moduleGlyph: "◈", order: 40, kind: "stage", _seq: 40,
+          });
+        }
+        if (mapStep) {
+          stageSteps.push({
+            id: "flow-stage-reinforcement", branch: "resources", intent: { ...mapStep.intent },
+            title: `强化阶段 · 回看导图并查漏：${String(mapStep.title || "").replace(/^回看导图：/, "")}`,
+            note: `${mapStep.note} · 合上讲义复述 3 条结论，对照导图找缺口；薄弱点回到基础阶段对应章节重看`,
+            tag: "阶段 5 · 强化", source: "知识导图", stage: "强化", protocol: "reinforcement",
+            moduleLabel: "学习资源", moduleGlyph: "◈", order: 50, kind: "stage", _seq: 50,
+          });
+        } else {
+          stageSteps.push({
+            id: "flow-stage-reinforcement", branch: "resources", intent: { view: "quiz", resetFilters: true },
+            title: "强化阶段 · 题库自测与查漏",
+            note: "在题库里做一组综合题，把错题和薄弱点记下来，回到学科导入选下一轮重点",
+            tag: "阶段 5 · 强化", source: "学习资源", stage: "强化", protocol: "reinforcement",
+            moduleLabel: "学习资源", moduleGlyph: "◈", order: 50, kind: "stage", _seq: 50,
+          });
+        }
+        stageSteps.push({
+          id: "flow-stage-review", branch: "dashboard", intent: { target: "grid-ledger" },
+          title: `复盘复习 · 汇总证据并安排下次回看${subjectLabel ? `（${subjectLabel}）` : ""}`,
+          note: "先在复习队列按真实回忆情况完成评分，再记录本轮学会点与待巩固点；本流程只保存本机复盘，不会自动改复习台账",
+          tag: "阶段 6 · 复盘复习", source: "控制学习", stage: "复盘复习", protocol: "review",
+          moduleLabel: "控制学习", moduleGlyph: "↻", order: 60, kind: "stage", _seq: 60,
+        });
+        const supplement = taskSteps.map((step, index) => ({
+          ...step, order: 100 + index, _seq: 100 + index, stage: "计划补充",
+        }));
+        merged = stageSteps.concat(supplement);
+      } else {
+        const branches = new Set(taskSteps.map((step) => step.branch));
+        const extra = [];
+        if (!branches.has("videos") && videoStep) extra.push(videoStep);
+        if (!branches.has("vibe") && vibeStep) extra.push(vibeStep);
+        if (!branches.has("resources") && mapStep) extra.push(mapStep);
+        merged = taskSteps.concat(extra);
+      }
+      const seen = new Set();
+      merged = merged.filter((step) => {
+        if (!step || !step.id || seen.has(step.id)) return false;
+        seen.add(step.id);
+        return true;
+      });
+      merged.sort((a, b) => (a.order - b.order) || ((a._seq || 0) - (b._seq || 0)));
+      const steps = merged.slice(0, V85_STUDY_FLOW_MAX).map((step) => {
+        const { _seq, ...rest } = step;
+        return rest;
+      }).map((step) => {
+        if (!Object.prototype.hasOwnProperty.call(step, "auto")) return step;
+        const { auto, ...rest } = step;
+        return rest;
+      });
+      return {
+        steps,
+        summary: {
+          date: todayIso,
+          stepCount: steps.length,
+          taskCount: steps.filter((step) => step.kind === "task").length,
+          progressCount: steps.filter((step) => step.kind === "progress").length,
+          stageCount: steps.filter((step) => step.kind === "stage").length,
+          recommendedMinutes: steps.reduce((sum, step) => sum + (step.kind === "stage" ? v85StudyProtocolFor(step).minutes : 0), 0),
+          todayMinutes,
+          goalMinutes,
+          todayDone: goalMinutes > 0 && todayMinutes >= goalMinutes,
+          primarySubject,
+          phaseName: String(phase.name || (data.phase && data.phase.name) || "").trim(),
+          planName: String(activePlan.name || quick.goalName || quick.goalLabel || "").trim(),
+        },
+      };
+    }
+    // ── 流程讲义：只从本机已有的微课/笔记/网课要点里挑真实内容，不编造知识点 ────────────────
+    function v85TeachNorm(value) {
+      return String(value || "").toLowerCase().replace(/[\s\p{P}\p{S}]+/gu, "");
+    }
+    function v85TeachGrams(value) {
+      const text = String(value || "").toLowerCase().replace(/[\s\p{P}\p{S}]+/gu, "");
+      const stop = new Set(["自动", "控制", "原理", "系统", "学习", "课程", "任务", "复习", "完成", "作业", "章节", "笔记", "今日", "计划", "一个", "这个", "什么", "怎么", "我们", "可以", "以及", "进行"]);
+      const grams = new Set();
+      for (let size = 2; size <= 4; size += 1) {
+        for (let i = 0; i + size <= text.length; i += 1) {
+          const piece = text.slice(i, i + size);
+          if (stop.has(piece)) continue;
+          if (/^[0-9]+$/.test(piece)) continue;
+          grams.add(piece);
+        }
+      }
+      return grams;
+    }
+    function v85TeachOverlap(textA, textB) {
+      if (!textA || !textB) return 0;
+      const a = v85TeachGrams(textA);
+      const b = v85TeachGrams(textB);
+      let count = 0;
+      a.forEach((gram) => { if (b.has(gram)) count += 1; });
+      return count;
+    }
+    function v85TeachLatinTokens(value) {
+      const tokens = String(value || "").toLowerCase().match(/[a-z]{2,}/g) || [];
+      return Array.from(new Set(tokens.filter((token) => token.length >= 2 && !["the", "and", "for"].includes(token))));
+    }
+    function v85TeachLessonText(lesson) {
+      const steps = Array.isArray(lesson && lesson.steps) ? lesson.steps : [];
+      const points = Array.isArray(lesson && lesson.keyPoints) ? lesson.keyPoints : [];
+      return [
+        lesson && lesson.title, lesson && lesson.subtitle, lesson && lesson.goal,
+        ...steps.map((st) => [st && st.kicker, st && st.title, st && st.body, st && st.aside, st && st.takeaway].filter(Boolean).join(" ")),
+        ...points.map((kp) => [kp && kp.label, kp && kp.words, kp && kp.hint].filter(Boolean).join(" ")),
+      ].filter(Boolean).join(" ");
+    }
+    function v85TeachLessonScore(text, lesson) {
+      if (!text || !lesson) return 0;
+      const normText = v85TeachNorm(text);
+      if (!normText) return 0;
+      let score = 0;
+      const topic = String(lesson.title || "").split(/[：:·—\-（(]/)[0].trim();
+      const normTopic = v85TeachNorm(topic);
+      if (normTopic.length >= 2 && normText.includes(normTopic)) score += 14;
+      const hay = v85TeachLessonText(lesson);
+      const overlap = v85TeachOverlap(text, hay);
+      if (overlap >= 4) score += Math.min(12, overlap);
+      const tokens = v85TeachLatinTokens(`${lesson.title || ""} ${pointsOfLesson(lesson)}`);
+      tokens.forEach((token) => { if (normText.includes(token)) score += 6; });
+      return score;
+    }
+    function pointsOfLesson(lesson) {
+      const points = Array.isArray(lesson && lesson.keyPoints) ? lesson.keyPoints : [];
+      return points.map((kp) => [kp && kp.label, kp && kp.words].filter(Boolean).join(" ")).join(" ");
+    }
+    function v85TeachMatchVibeLesson(text, lessons) {
+      const list = Array.isArray(lessons) ? lessons.filter((item) => item && item.id && item.title) : [];
+      let best = null;
+      let bestScore = 0;
+      list.forEach((lesson) => {
+        const score = v85TeachLessonScore(text, lesson);
+        if (score > bestScore) { best = lesson; bestScore = score; }
+      });
+      return bestScore >= 6 ? { lesson: best, score: bestScore } : null;
+    }
+    function v85TeachPickVibeStep(text, lesson) {
+      const steps = Array.isArray(lesson && lesson.steps) ? lesson.steps : [];
+      if (!steps.length) return 0;
+      let bestIndex = 0;
+      let bestScore = 0;
+      steps.forEach((st, index) => {
+        const body = [st && st.kicker, st && st.title, st && st.body, st && st.aside, st && st.takeaway].filter(Boolean).join(" ");
+        const score = v85TeachOverlap(text, body) + (String(text || "").includes(String(st && st.kicker || "")) && st && st.kicker ? 2 : 0);
+        if (score > bestScore) { bestScore = score; bestIndex = index; }
+      });
+      return bestIndex;
+    }
+    function v85TeachFromVibe(lesson, stepIndex, matchedFromTask) {
+      const steps = Array.isArray(lesson.steps) ? lesson.steps : [];
+      const idx = Math.max(0, Math.min(Math.max(0, steps.length - 1), Number(stepIndex) || 0));
+      const st = steps[idx] || {};
+      const points = (Array.isArray(lesson.keyPoints) ? lesson.keyPoints : []).filter((kp) => kp && kp.label).slice(0, 4);
+      return {
+        kind: "vibe", state: "ready", hasContent: true,
+        badge: matchedFromTask ? "Vibe 微课 · 关联讲义" : "Vibe 微课 · 原文讲义",
+        title: lesson.title || "控制微课",
+        subtitle: [st.kicker || `第 ${idx + 1} 步`, lesson.subject || ""].filter(Boolean).join(" · "),
+        lead: String(lesson.goal || lesson.subtitle || "").trim(),
+        body: [st.title, st.body, st.aside ? `补充：${st.aside}` : ""].filter(Boolean),
+        points: points.map((kp) => `${kp.label}${kp.words ? `：${kp.words}` : ""}${kp.hint ? `（${kp.hint}）` : ""}`),
+        takeaway: String(st.takeaway || "").trim(),
+        check: points[0]
+          ? `合上讲义，用自己的话说说「${points[0].label}」是什么、有什么用。提示：${points[0].hint || points[0].words || "先讲定义，再说用途"}。`
+          : (st.takeaway ? `用一句话复述：${st.takeaway}` : ""),
+        lessonId: String(lesson.id || ""), stepIndex: idx,
+        link: { label: matchedFromTask ? `打开微课《${lesson.title}》` : `打开微课 · 第 ${idx + 1} 步`, branch: "vibe", intent: { lessonId: String(lesson.id) } },
+      };
+    }
+    function v85TeachPlainLines(markdown) {
+      const paragraphs = [];
+      const bullets = [];
+      String(markdown || "").replace(/\r/g, "").split("\n").forEach((raw) => {
+        const trimmed = raw.trim();
+        if (!trimmed || trimmed === "---" || trimmed.startsWith("<!--") || trimmed.startsWith("-->") || trimmed.startsWith("```")) return;
+        if (/^\|.*\|$/.test(trimmed)) {
+          const cells = trimmed.replace(/^\|/, "").replace(/\|$/, "").split("|").map((cell) => cell.trim()).filter(Boolean);
+          if (!cells.length || cells.every((cell) => /^:?-{2,}:?$/.test(cell))) return;
+          const row = cells.map((cell) => cell.replace(/\*\*(.+?)\*\*/g, "$1").replace(/`([^`]+)`/g, "$1")).join("：").replace(/\s+/g, " ").trim();
+          if (row.length >= 4 && !bullets.includes(row.slice(0, 180))) bullets.push(row.slice(0, 180));
+          return;
+        }
+        const isList = /^([-*+]\s+|\d+[.、)]\s+)/.test(trimmed);
+        const isHeading = /^#{1,6}\s+/.test(trimmed);
+        const clean = trimmed
+          .replace(/^#{1,6}\s+/, "")
+          .replace(/^([-*+]\s+|\d+[.、)]\s+)/, "")
+          .replace(/\*\*(.+?)\*\*/g, "$1")
+          .replace(/`([^`]+)`/g, "$1")
+          .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+          .replace(/\|/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (clean.length < 4) return;
+        if (isHeading) return;
+        if (isList) {
+          if (!bullets.includes(clean.slice(0, 180))) bullets.push(clean.slice(0, 180));
+        } else if (!paragraphs.includes(clean.slice(0, 320))) {
+          paragraphs.push(clean.slice(0, 320));
+        }
+      });
+      return { paragraphs: paragraphs.slice(0, 3), bullets: bullets.slice(0, 5) };
+    }
+    function v85TeachNoteScore(text, note) {
+      if (!text || !note) return 0;
+      const normText = v85TeachNorm(text);
+      let score = 0;
+      String(note.title || "").split(/[·：:—\-|｜\s]+/).forEach((segment) => {
+        const piece = v85TeachNorm(segment);
+        if (piece.length >= 3 && normText.includes(piece)) score += 8;
+        else if (piece.length === 2 && normText.includes(piece)) score += 3;
+      });
+      const overlap = v85TeachOverlap(text, `${note.title || ""} ${note.excerpt || ""}`);
+      if (overlap >= 4) score += Math.min(8, overlap);
+      return score;
+    }
+    function v85TeachMatchNote(text, notes) {
+      const list = Array.isArray(notes) ? notes.filter((note) => note && note.id && note.title) : [];
+      let best = null;
+      let bestScore = 0;
+      list.forEach((note) => {
+        const score = v85TeachNoteScore(text, note);
+        if (score > bestScore) { best = note; bestScore = score; }
+      });
+      return bestScore >= 6 ? { note: best, score: bestScore } : null;
+    }
+    function v85TeachFromNote(note, cache) {
+      const base = {
+        kind: "note", badge: "你的笔记 · 原文讲义", state: "loading", hasContent: true,
+        title: String(note.title || "笔记"), subtitle: [note.subject, note.type, note.updated ? String(note.updated).slice(0, 10) : ""].filter(Boolean).join(" · "),
+        lead: String(note.excerpt || "").trim(), body: [], points: [], takeaway: "", check: "",
+        noteId: String(note.id || ""), link: null,
+      };
+      if (!cache || cache.status === "loading") return base;
+      if (cache.status === "error") {
+        return { ...base, state: "error", error: cache.error || "无法读取笔记正文", body: [note.excerpt ? `笔记摘要：${note.excerpt}` : "笔记正文读取失败，可直接打开原笔记查看。"] };
+      }
+      const parsed = v85TeachPlainLines(cache.content);
+      if (!parsed.paragraphs.length && !parsed.bullets.length) {
+        return { ...base, state: "ready", lead: "", body: [note.excerpt ? `笔记摘要：${note.excerpt}` : "这篇笔记正文为空。"] };
+      }
+      const body = parsed.paragraphs.length >= 3 ? parsed.paragraphs.slice(0, 2) : parsed.paragraphs.slice(0, 1);
+      const lead = body.length ? "" : (note.excerpt || "");
+      const points = parsed.bullets.slice(0, 5);
+      const takeaway = parsed.paragraphs.length >= 3 ? parsed.paragraphs[2] : (parsed.paragraphs.length === 2 ? parsed.paragraphs[1] : "");
+      return {
+        ...base, state: "ready", lead, body, points, takeaway,
+        check: "读完后，用自己的话把这页笔记压成 3 条结论，再对照原文查漏；有不懂的地方点「让 AI 老师讲这一步」。",
+      };
+    }
+    function v85TeachFromVideo(video, outline) {
+      const title = String(video && video.title || "网课");
+      const notes = String(video && video.notes || "").trim();
+      const markers = Array.isArray(video && video.markers) ? video.markers : [];
+      const parsed = notes ? v85TeachPlainLines(notes) : { paragraphs: [], bullets: [] };
+      const chs = outline && Array.isArray(outline.chapters) ? outline.chapters : [];
+      const outlinePoints = [];
+      chs.slice(0, 3).forEach((ch) => {
+        const pts = Array.isArray(ch && ch.points) ? ch.points.slice(0, 2) : [];
+        if (ch && ch.title) outlinePoints.push(`${ch.title}${pts.length ? `：${pts.join("；")}` : ""}`);
+      });
+      const hasNotes = parsed.paragraphs.length > 0 || parsed.bullets.length > 0;
+      const hasMarkers = markers.length > 0;
+      const hasOutline = Boolean(outline && (chs.length || outline.summary || (Array.isArray(outline.terms) && outline.terms.length)));
+      const linkOutline = { label: "打开网课 · 查看章节要点", branch: "videos", intent: { videoId: String(video && video.id || ""), outline: true } };
+      if (!hasNotes && !hasMarkers && !hasOutline) {
+        return {
+          kind: "video", state: "ready", hasContent: false, badge: "网课 · 暂无要点缓存",
+          title, subtitle: [video && video.category, "尚未生成要点"].filter(Boolean).join(" · "),
+          lead: "这节网课还没有重点笔记，也没有已缓存的章节要点。先打开播放器观看，在「✦ 章节要点」里按公开字幕/分 P 目录整理，或边看边记重点笔记。",
+          body: [], points: [], takeaway: "",
+          check: "观看时先记下 1 个没听懂的地方，播完立刻写进视频下方的「重点笔记」。",
+          videoId: String(video && video.id || ""), link: linkOutline,
+        };
+      }
+      const body = [];
+      const points = [];
+      let lead = "";
+      let badge = "网课重点笔记 · 原文";
+      if (hasNotes) {
+        if (parsed.paragraphs.length) body.push(...parsed.paragraphs.slice(0, 2));
+        else lead = parsed.bullets[0] || "";
+        parsed.bullets.slice(0, 3).forEach((line) => points.push(line));
+      } else if (hasOutline) {
+        badge = "章节要点 · 缓存讲义";
+        lead = String(outline.summary || "").trim();
+        outlinePoints.forEach((line) => body.push(line));
+        (Array.isArray(outline.terms) ? outline.terms : []).slice(0, 6).forEach((term) => points.push(String(term)));
+      } else {
+        badge = "网课节点 · 重点标记";
+      }
+      if (hasMarkers) {
+        badge = hasNotes || hasOutline ? `${badge} + 节点` : badge;
+        markers.slice(0, 4).forEach((marker) => points.push(`${videoClock(marker.time)} · ${marker.label || "重点节点"}`));
+      }
+      return {
+        kind: "video", state: "ready", hasContent: true, badge, title,
+        subtitle: [video && video.category, hasOutline ? (outline.source_label || "章节要点") : "重点笔记"].filter(Boolean).join(" · "),
+        lead, body, points: points.slice(0, 4), takeaway: "",
+        check: "看完这一节后，合上笔记复述上面的要点；卡住的地方回到对应时间点重看或直接问 AI。",
+        videoId: String(video && video.id || ""), link: linkOutline,
+      };
+    }
+    function v85ResolveStudyTeach(step, ctx) {
+      const s = step && typeof step === "object" ? step : null;
+      const c = ctx && typeof ctx === "object" ? ctx : {};
+      const stepText = s ? `${s.title || ""} ${s.note || ""}` : "";
+      const fallback = {
+        kind: "empty", state: "ready", hasContent: false, badge: "本步 · 暂无匹配讲义",
+        title: s ? String(s.title || "学习步骤") : "学习步骤",
+        subtitle: s ? [s.moduleLabel, s.source || s.tag].filter(Boolean).join(" · ") : "",
+        lead: s && s.note ? `计划备注：${s.note}` : "这一步还没有匹配到本机微课、笔记或课程要点；打开对应模块后，讲义会随本机内容自动补上。",
+        body: [], points: [], takeaway: "",
+        check: s ? `先打开「${s.moduleLabel || "对应模块"}」完成这一步；遇到卡点直接点「让 AI 老师讲这一步」。` : "",
+        link: s && s.branch ? { label: `打开${s.moduleLabel || "学习"}模块`, branch: s.branch, intent: s.intent || null } : null,
+      };
+      if (!s) return fallback;
+      if (s.protocol === "recall") {
+        const topic = String(s.title || "").replace(/^主动回忆\s*·\s*合上资料复述[「\"]/, "").replace(/[」\"]$/, "");
+        return {
+          kind: "recall", state: "ready", hasContent: true, badge: "主动回忆 · 先别看答案",
+          title: topic || "合上资料，主动回忆",
+          subtitle: "提取练习 · 不是再读一遍",
+          lead: "现在先不要打开原视频、笔记或导图。直接在下方写出还记得的概念、公式、适用条件和它们之间的关系；写完后可打开原资料逐项核对。",
+          body: [
+            "第一遍只写记得的，不追求句子漂亮；空白的部分先做标记。",
+            "第二遍对照原资料：哪些写对了、哪些漏了、哪些其实理解错了？把差异写进掌握检查。",
+          ],
+          points: ["至少写 2 条核心结论", "写 1 个适用条件或易错点", "先回忆，后核对，不直接复制原文"],
+          takeaway: "回忆费力但提取成功，通常比重复阅读更能暴露真实掌握情况。",
+          check: "如果几乎写不出来，选择“还没理解”并回到基础材料；如果能写但不完整，选择“还不稳”，在后续强化阶段回补。",
+          link: s.sourceLink || null,
+        };
+      }
+      if (s.protocol === "review") {
+        return {
+          kind: "review", state: "ready", hasContent: true, badge: "复盘复习 · 依据本轮真实表现",
+          title: "把“学过”转成下一次可执行的复习",
+          subtitle: "控制学习 · 复习队列",
+          lead: "先处理已有到期复习，再按刚才的真实回忆情况选择复习评分。不要用“看过了”代替“能回忆”；本流程不会自动添加或修改台账。",
+          body: ["回看下方每一步留下的复述与练习证据，汇总最能独立讲清的内容和仍不稳的地方。", "下一次学习先从待巩固点开始，而不是从第一节重新播放。"],
+          points: ["没想起 = again", "想起但费劲 = hard", "正常回忆 = good", "轻松且完整 = easy（在复习模块中评分）"],
+          takeaway: "本页的掌握自评只用于本轮反馈；长期复习记录仍以你在复习模块中的明确操作为准。",
+          check: "写下本轮学会的 1 点、待巩固的 1 点，以及下次先做哪道题或先复述哪个概念。",
+          link: { label: "打开复习队列（不自动写入）", branch: "dashboard", intent: { target: "grid-ledger" } },
+        };
+      }
+      const vibeLessons = Array.isArray(c.vibeLessons) ? c.vibeLessons : [];
+      // 1) 微课步骤：直接取对应微课当前一步的原文讲义。
+      if (s.branch === "vibe" && s.intent && s.intent.lessonId) {
+        const lesson = vibeLessons.find((item) => item && String(item.id) === String(s.intent.lessonId));
+        if (lesson) {
+          const match = /第\s*(\d+)\s*\/\s*\d+\s*步/.exec(String(s.note || ""));
+          let idx = match ? Math.max(0, Number(match[1]) - 1) : 0;
+          const progress = c.vibeProgress && c.vibeProgress.positions && c.vibeProgress.positions[lesson.id] != null ? Number(c.vibeProgress.positions[lesson.id]) : NaN;
+          if (!match && Number.isFinite(progress)) idx = Math.max(0, progress);
+          return v85TeachFromVibe(lesson, idx, false);
+        }
+      }
+      // 2) 网课步骤：优先用视频自己的重点笔记、节点或已缓存的章节要点；
+      //    视频暂无资料时再往下找关联微课/笔记，最后仍无则如实提示。
+      let videoFallback = null;
+      if (s.branch === "videos" && s.intent && s.intent.videoId) {
+        const vid = String(s.intent.videoId);
+        const video = (Array.isArray(c.videos) ? c.videos : []).find((item) => item && String(item.id) === vid);
+        if (video) {
+          const outline = c.outlines && typeof c.outlines === "object" ? c.outlines[vid] : null;
+          const videoTeach = v85TeachFromVideo(video, outline);
+          if (videoTeach.hasContent) return videoTeach;
+          videoFallback = videoTeach;
+        }
+      }
+      // 3) 任务/其他步骤：先按标题与备注匹配相关微课，再按命中步骤取原文。
+      const vibeMatch = v85TeachMatchVibeLesson(stepText, vibeLessons);
+      if (vibeMatch && vibeMatch.lesson) {
+        const idx = v85TeachPickVibeStep(stepText, vibeMatch.lesson);
+        return v85TeachFromVibe(vibeMatch.lesson, idx, true);
+      }
+      // 4) 匹配本机笔记，并在上层按需读取正文。
+      const noteMatch = v85TeachMatchNote(stepText, c.notes);
+      if (noteMatch && noteMatch.note) {
+        const id = String(noteMatch.note.id || "");
+        const cache = c.noteContents && typeof c.noteContents === "object" ? c.noteContents[id] : null;
+        return v85TeachFromNote(noteMatch.note, cache);
+      }
+      if (videoFallback) return videoFallback;
+      // 5) 导图步骤：若已有笔记匹配则已命中；否则给出基于本机导图结构的操作讲义。
+      if (s.branch === "resources") {
+        return {
+          ...fallback, badge: "知识地图 · 回看讲义",
+          lead: s.note ? `当前导图：${String(s.title || "").replace(/^回看导图：/, "")} · ${s.note}` : String(s.title || "").replace(/^回看导图：/, ""),
+          points: [
+            "先看全图主干：合上分支，说出这张图分成哪几块、每块解决什么问题。",
+            "再挑一条最不熟的分支，用自己的话讲出它和主干的关系，并回到对应章节补一遍。",
+            "最后离开导图默写 3 个关键词，对照原图检查漏掉的分支。",
+          ],
+          check: "不看导图，用 3 句话讲清这张图的主干与两条分支；讲不出来的地方就是今天的补强点。",
+        };
+      }
+      return fallback;
+    }
+    function v85TeachAskPrompt(step, teach, index, total) {
+      const t = teach && typeof teach === "object" ? teach : {};
+      const label = step && step.moduleLabel ? step.moduleLabel : "学习";
+      const lines = [
+        `我正在「开始学习」流程的第 ${(Number(index) || 0) + 1}/${Math.max(1, Number(total) || 1)} 步（${label}）：${step && step.title || t.title || ""}。`,
+        "请当我的老师，围绕这一步的实际内容讲清楚，不要只列计划：",
+        "1) 先用一句话说本质，再解释关键概念和适用条件；",
+        "2) 给一个可以手算/手推的小例子，带我从头到尾走一遍；",
+        "3) 最后出 1 道自测题，先不要给答案，等我回答后再批改。",
+      ];
+      if (t.badge || t.title) lines.push("", `本步本地讲义来源：${t.badge || "本机资料"}${t.title ? ` · ${t.title}` : ""}`);
+      if (t.lead) lines.push(`要点：${t.lead}`);
+      if (Array.isArray(t.body) && t.body.length) lines.push(...t.body.slice(0, 3).map((line) => `- ${line}`));
+      if (Array.isArray(t.points) && t.points.length) lines.push(...t.points.slice(0, 4).map((line) => `- ${line}`));
+      if (t.takeaway) lines.push(`结论：${t.takeaway}`);
+      return lines.join("\n");
+    }
+    function v85StudyReflectionPrompt(step, teach, reflection, index, total) {
+      const protocol = v85StudyProtocolFor(step);
+      const ratingText = { again: "还没理解", hard: "还不稳", good: "我认为能独立回忆或解题" }[reflection && reflection.rating] || "尚未自评";
+      const record = v85MergeStudyReflection(null, reflection);
+      const revisitNote = (record.revisits || record.gap)
+        ? `补学情况：已带着卡点返回资料补学 ${Number(record.revisits) || 0} 次${record.gap ? `；上次留下的卡点是：「${String(record.gap).slice(0, 300)}」` : ""}。请对照卡点判断这次是否真的修正了，没修正就直说。`
+        : "";
+      const lines = [
+        `我在「开始学习」第 ${(Number(index) || 0) + 1}/${Math.max(1, Number(total) || 1)} 步：${step && step.title || "学科学习"}。`,
+        `本步目标：${protocol.goal || step && step.note || "理解并应用本步内容"}`,
+        `我的掌握自评：${ratingText}（自评不是成绩，请依据下面的内容判断证据是否充分）。`,
+        ...(revisitNote ? [revisitNote] : []),
+        "", "我的脱稿复述 / 练习记录：", String(reflection && reflection.text || "").trim() || "（我暂时写不出来，请从最基础的概念开始引导我。）",
+        "", "请依据我给出的复述与本步材料做一次针对性反馈：",
+        "1) 先指出我复述中已经正确的关键点，再指出遗漏、混淆或缺少适用条件的地方；证据不足就明确说无法判断，不要替我编造掌握程度。",
+        "2) 只针对最重要的 1 个缺口，用一个简短例子带我修正；不要重讲整门课。",
+        "3) 最后出 1 道能检验这个缺口的小题，先不要给答案，等我回答后再批改。",
+      ];
+      const t = teach && typeof teach === "object" ? teach : {};
+      const sourceLines = [t.lead, ...(Array.isArray(t.body) ? t.body : []), ...(Array.isArray(t.points) ? t.points : []), t.takeaway].filter(Boolean).slice(0, 8);
+      if (t.badge || sourceLines.length) lines.push("", `本步材料来源：${t.badge || "本机资料"}`, ...sourceLines.map((line) => `- ${String(line).slice(0, 500)}`));
+      return lines.join("\n");
+    }
+    function WbStudyMasteryPanel(props) {
+      const p = props || {};
+      const step = p.step || null;
+      const protocol = v85StudyProtocolFor(step);
+      const saved = p.reflection && typeof p.reflection === "object" ? p.reflection : {};
+      const [text, setText] = react.useState(String(saved.text || ""));
+      const [rating, setRating] = react.useState(["again", "hard", "good"].includes(saved.rating) ? saved.rating : "");
+      const [error, setError] = react.useState("");
+      const stepId = String(step && step.id || "");
+      react.useEffect(() => {
+        setText(String(saved.text || ""));
+        setRating(["again", "hard", "good"].includes(saved.rating) ? saved.rating : "");
+        setError("");
+        // saved 只用于切换步骤时初始化；输入过程中不被父层重渲染覆盖。
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+      }, [stepId]);
+      if (!step || !protocol.required) return null;
+      const payload = (nextRating) => ({ text: String(text || "").slice(0, 1200), rating: nextRating === undefined ? rating : nextRating });
+      const save = (nextRating) => {
+        const value = payload(nextRating);
+        if (typeof p.onSave === "function") p.onSave(step.id, value);
+        return value;
+      };
+      const choose = (value) => {
+        setRating(value);
+        setError("");
+        save(value);
+      };
+      const assess = () => {
+        const value = save();
+        if (value.text.replace(/\s+/g, "").length < 4) {
+          setError("先写几句自己的理解或具体卡点，再让 AI 针对你的复述反馈。若没有可写内容，可直接点「让 AI 老师讲这一步」。");
+          return;
+        }
+        if (typeof p.onAssess === "function") p.onAssess(step, value);
+      };
+      const revisit = () => {
+        const value = payload("again");
+        if (typeof p.onRevisit === "function") p.onRevisit(step, value);
+        else if (typeof p.onSave === "function") p.onSave(step.id, value);
+        if (p.link && typeof p.onOpenLink === "function") p.onOpenLink(p.link);
+      };
+      const openMaterial = () => {
+        if (rating === "again") { revisit(); return; }
+        save();
+        if (p.link && typeof p.onOpenLink === "function") p.onOpenLink(p.link);
+      };
+      const complete = () => {
+        const value = save();
+        const state = v85StudyReflectionState(step, value, p.practiceEvidence);
+        if (!state.canAdvance) { setError(state.error); return; }
+        setError("");
+        if (typeof p.onComplete === "function") p.onComplete(value);
+      };
+      const needsReview = rating === "again" || rating === "hard";
+      const revisits = Math.max(0, Number(saved.revisits) || 0);
+      const gapText = String(saved.gap || "").trim();
+      const showOpenRevisit = rating === "again" || (revisits > 0 && !rating);
+      const showPassedRevisit = revisits > 0 && (rating === "hard" || rating === "good");
+      return h("section", { className: `cwb-sf-mastery${needsReview ? " needs-review" : ""}${revisits ? " has-revisit" : ""}`, "data-protocol": protocol.key, "aria-label": "本步掌握检查" },
+        h("div", { className: "cwb-sf-mastery-head" },
+          h("div", null,
+            h("span", { className: "cwb-sf-mastery-kicker" }, `✓ 掌握检查 · ${protocol.label}${revisits ? ` · 补学 ${revisits} 次` : ""}`),
+            h("strong", null, protocol.goal)),
+          h("span", { className: "cwb-sf-mastery-time" }, `建议 ${protocol.minutes} 分钟`)),
+        h("label", { className: "cwb-sf-reflection-label", htmlFor: `cwb-sf-reflection-${stepId}` },
+          h("b", null, protocol.evidenceLabel), h("span", null, protocol.success)),
+        h("textarea", {
+          id: `cwb-sf-reflection-${stepId}`, className: "cwb-sf-reflection-input", value: text, rows: 4, maxLength: 1200,
+          placeholder: protocol.evidencePrompt,
+          onChange: (event) => { setText(event.target.value); if (error) setError(""); },
+          onBlur: () => save(),
+        }),
+        protocol.key === "consolidation" && p.practiceEvidence && p.practiceEvidence.status !== "idle" ? h("div", { className: `cwb-sf-practice-evidence is-${p.practiceEvidence.status}`, role: "status" },
+          h("b", null, "本课累计练习记录"),
+          p.practiceEvidence.status === "loading" ? h("span", null, "正在读取例题模块…")
+            : p.practiceEvidence.status === "error" ? h("span", null, `暂时读取失败：${p.practiceEvidence.error || "未知错误"}；仍可手动填写实际练习情况。`)
+              : h("span", null, `共 ${Number(p.practiceEvidence.stats && p.practiceEvidence.stats.questions) || 0} 题 · 已练 ${Number(p.practiceEvidence.stats && p.practiceEvidence.stats.attempted) || 0} 题 · 掌握 ${Number(p.practiceEvidence.stats && p.practiceEvidence.stats.mastered) || 0} 题 · 正确率 ${Number(p.practiceEvidence.stats && p.practiceEvidence.stats.accuracy) || 0}%`),
+          h("small", null, "这是本课累计数据，不单独代表本轮成绩；请在上方记录本轮真实作答与错因。")) : null,
+        showOpenRevisit ? h("div", { className: "cwb-sf-revisit is-open", role: "note", "aria-label": "补学再测指引" },
+          h("div", { className: "cwb-sf-revisit-head" },
+            h("b", null, revisits ? `↻ 第 ${Math.max(1, revisits)} 次补学中：只补这一个卡点` : "↻ 还没理解：先回资料补这一个卡点，再回来重测"),
+            h("span", null, revisits ? `已补学 ${revisits} 次 · 再测通过前不标记完成` : "补学后回到这里重新自评")),
+          gapText ? h("p", { className: "cwb-sf-revisit-gap" }, `上次卡点：${gapText}`) : null,
+          h("ol", { className: "cwb-sf-revisit-steps" },
+            h("li", null, "只回看与卡点直接相关的片段（对照章节要点、原视频或教材），不从头重看整节课。"),
+            h("li", null, "合上资料，把刚才卡住的那一步用自己的话重写一遍。"),
+            h("li", null, "回到这里改写复述，把自评改成「还不稳」或「能独立回忆 / 解题」完成再测。"))) : null,
+        showPassedRevisit ? h("div", { className: `cwb-sf-revisit is-passed is-${rating}`, role: "note", "aria-label": "补学再测结果" },
+          h("div", { className: "cwb-sf-revisit-head" },
+            h("b", null, rating === "good" ? "↻ 补学后再测：已通过" : "↻ 补学后再测：还不稳，已列入待巩固"),
+            h("span", null, `共补学 ${revisits} 次`)),
+          gapText ? h("p", { className: "cwb-sf-revisit-gap" }, `原来卡点：${gapText}`) : null) : null,
+        h("div", { className: "cwb-sf-rating", role: "group", "aria-label": "本次掌握自评" },
+          h("span", null, "本次掌握自评"),
+          [
+            { id: "again", label: "还没理解", hint: "留下补学，不标记完成" },
+            { id: "hard", label: "还不稳", hint: "可继续，列入待巩固" },
+            { id: "good", label: "能独立回忆 / 解题", hint: "完成本步" },
+          ].map((item) => h("button", {
+            key: item.id, type: "button", className: `is-${item.id}${rating === item.id ? " is-on" : ""}`,
+            "aria-pressed": rating === item.id ? "true" : "false", title: item.hint, onClick: () => choose(item.id),
+          }, item.label))),
+        h("div", { className: "cwb-sf-mastery-meta" },
+          h("span", null, "自评只用于本轮反馈，不替代真实测验成绩"),
+          h("span", null, `${text.replace(/\s+/g, "").length}/${protocol.minChars} 字起`)),
+        error ? h("div", { className: "cwb-sf-mastery-error", role: "alert" }, error) : null,
+        h("div", { className: "cwb-sf-mastery-actions" },
+          typeof p.onAssess === "function" ? h("button", { type: "button", className: "cwb-sf-teach-btn", onClick: assess }, "✦ 让 AI 评估我的复述") : null,
+          p.link && typeof p.onOpenLink === "function" ? h("button", {
+            type: "button", className: "cwb-sf-teach-btn", onClick: openMaterial,
+          }, rating === "again" ? `↩ 带着卡点返回资料补学（第 ${revisits + 1} 次）` : "↩ 返回资料再看一遍") : null,
+          h("button", { type: "button", className: "cwb-sf-btn is-primary", onClick: complete }, rating === "hard" ? "标记待巩固并进入下一步 →" : "完成本步并进入下一步 →")),
+        h("p", { className: "cwb-sf-mastery-note" }, "不想标记完成时，可点底部「暂停，稍后继续」；复述、补学卡点与当前步骤会保留在本机。"));
+    }
+    function WbStudyFlowEntry(props) {
+      const opts = props || {};
+      const meta = opts.meta || "理解 · 回忆 · 练习 · 复习";
+      return h("button", {
+        type: "button",
+        className: `cwb-sf-entry${opts.active ? " is-active" : ""}`,
+        onClick: opts.onClick,
+        title: "开始学习：按目标、理解、回忆、练习、反馈和复习推进",
+      },
+      h("span", { className: "cwb-sf-entry-icon", "aria-hidden": "true" }, "▶"),
+      h("span", null, "开始学习", h("small", null, meta)));
+    }
+    function WbStudyFlowDialog(props) {
+      const p = props || {};
+      const steps = Array.isArray(p.steps) ? p.steps : [];
+      const summary = p.summary && typeof p.summary === "object" ? p.summary : {};
+      const doneIds = Array.isArray(p.doneIds) ? p.doneIds : [];
+      const doneSet = new Set(doneIds);
+      const total = steps.length;
+      const doneCount = steps.filter((step) => doneSet.has(step.id)).length;
+      const currentIndex = p.currentIndex != null ? Number(p.currentIndex) : -1;
+      const started = Boolean(p.started);
+      const active = started && Boolean(p.currentStep);
+      const finished = total > 0 && doneCount === total;
+      const allDone = started && total > 0 && !p.currentStep;
+      const canResume = Boolean(p.canResume && p.currentStep);
+      const reflections = v85NormalizeStudyReflections(p.reflections);
+      const currentReflection = p.currentStep ? reflections[p.currentStep.id] || null : null;
+      const reviewCount = steps.filter((step) => step && step.kind === "stage" && ["again", "hard"].includes(reflections[step.id] && reflections[step.id].rating)).length;
+      const doneSetTeach = new Set(Array.isArray(p.teachIds) ? p.teachIds : []);
+      const teach = p.teach && typeof p.teach === "object" && total ? p.teach : null;
+      const teachStep = p.currentStep || steps[0] || null;
+      const teachIndex = p.currentStep && currentIndex >= 0 ? currentIndex : 0;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      const rootRef = react.useRef(null);
+      react.useEffect(() => {
+        const node = rootRef.current;
+        if (node && typeof node.focus === "function") node.focus();
+      }, []);
+      react.useEffect(() => {
+        const onKey = (event) => {
+          if (event.key === "Escape") { event.preventDefault(); if (typeof p.onClose === "function") p.onClose(); }
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+      }, [p.onClose]);
+      const [recapNote, setRecapNote] = react.useState({ kind: "idle", text: "" });
+      const [recapCopied, setRecapCopied] = react.useState(false);
+      const [recapBusy, setRecapBusy] = react.useState(false);
+      const recapTimer = react.useRef(null);
+      react.useEffect(() => () => { if (recapTimer.current) window.clearTimeout(recapTimer.current); }, []);
+      react.useEffect(() => {
+        if (!finished) {
+          setRecapNote({ kind: "idle", text: "" });
+          setRecapCopied(false);
+          setRecapBusy(false);
+        }
+      }, [finished]);
+      const historyList = v85NormalizeStudyHistory(p.history);
+      const historyWeak = v85StudyHistoryWeak(historyList);
+      const recapWeak = steps.filter((step) => step && step.kind === "stage" && ["again", "hard"].includes(reflections[step.id] && reflections[step.id].rating))
+        .map((step) => ({ step, rating: reflections[step.id].rating }));
+      const recapMarkdown = finished ? v85StudyRecapMarkdown(steps, { doneIds, reflections, date: summary.date }, summary) : "";
+      const saveRecapNote = async () => {
+        if (recapBusy || recapNote.kind === "ok" || typeof p.onSaveRecapNote !== "function") return;
+        setRecapBusy(true);
+        setRecapNote({ kind: "idle", text: "" });
+        try {
+          const result = await p.onSaveRecapNote(recapMarkdown);
+          const ok = Boolean(result && result.ok);
+          setRecapNote({ kind: ok ? "ok" : "error", text: String(result && result.message || (ok ? "已存入学科笔记" : "保存失败")) });
+        } catch (error) {
+          setRecapNote({ kind: "error", text: `保存失败：${error && error.message ? error.message : String(error)}` });
+        } finally {
+          setRecapBusy(false);
+        }
+      };
+      const copyRecap = async () => {
+        try {
+          if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") throw new Error("当前环境不支持剪贴板");
+          await navigator.clipboard.writeText(recapMarkdown);
+          setRecapCopied(true);
+          if (recapTimer.current) window.clearTimeout(recapTimer.current);
+          recapTimer.current = window.setTimeout(() => { setRecapCopied(false); }, 2400);
+        } catch (error) {
+          setRecapNote({ kind: "error", text: `复制失败：${error && error.message ? error.message : String(error)}；可改用「把复盘存入学科笔记」。` });
+        }
+      };
+      const pills = [];
+      if (summary.planName) pills.push({ key: "plan", accent: true, text: `计划 · ${summary.planName}` });
+      if (summary.phaseName) pills.push({ key: "phase", text: `阶段 · ${summary.phaseName}` });
+      if (summary.goalMinutes) pills.push({ key: "today", text: `今日 ${summary.todayMinutes}/${summary.goalMinutes} 分钟` });
+      if (summary.primarySubject) pills.push({ key: "subject", text: `主攻 · ${summary.primarySubject}` });
+      if (summary.recommendedMinutes) pills.push({ key: "recommended", text: `核心闭环建议 ${summary.recommendedMinutes} 分钟` });
+      if (reviewCount) pills.push({ key: "review", text: `待巩固 ${reviewCount} 步` });
+      if (total) pills.push({ key: "done", accent: active || allDone, text: `已完成 ${doneCount}/${total} 步` });
+      const emptyButtons = [
+        { key: "daily", label: "打开今日排程" },
+        { key: "plans", label: "打开学习计划" },
+        { key: "setup", label: "打开一键配置" },
+      ];
+      const body = [];
+      const skippedCount = p.skipped && typeof p.skipped === "object" ? Object.keys(p.skipped).length : 0;
+      if (total) {
+        body.push(h("section", { key: "modes", className: "cwb-sf-modes", "aria-label": "学习流程档位" },
+          h("div", { className: "cwb-sf-modes-head" },
+            h("b", null, `流程档位 · 当前：${p.mode === "fast" ? "极速" : p.mode === "deep" ? "深度" : "标准"}${p.modeAuto ? "（按考前 14 天自动选择）" : ""}`),
+            h("span", null, "每步都可跳过并写明原因，不扣分、不惩罚；跨零点按学习日（凌晨 4 点前算前一天）顺延")),
+          h("div", { className: "cwb-sf-modes-row", role: "group", "aria-label": "切换流程档位" },
+            [["fast", "⚡ 极速", "直接做题 / 复习，无仪式"], ["standard", "标准", "目标 → 学习 → 小测 → 复盘"], ["deep", "深度", "六阶段完整闭环"]].map(([id, label, hint]) => h("button", {
+              key: id, type: "button",
+              className: `cwb-sf-mode${p.mode === id ? " is-on" : ""}`,
+              "aria-pressed": p.mode === id ? "true" : "false",
+              onClick: () => { if (typeof p.onModeChange === "function") p.onModeChange(id); },
+            }, h("b", null, label), h("small", null, hint))),
+            typeof p.onFastStart === "function" ? h("button", { type: "button", className: "cwb-sf-mode is-direct", onClick: p.onFastStart },
+              h("b", null, "⚡ 直接开始做题 / 复习"), h("small", null, "跳过铺垫，1 次点击进入当前最小任务")) : null,
+          ),
+          skippedCount ? h("p", { className: "cwb-sf-modes-skip" }, `已掠过 ${skippedCount} 步（不记完成、不扣分）：${Object.keys(p.skipped || {}).slice(0, 3).map((id) => String(p.skipped[id] || "")).join("；")}`) : null,
+        ));
+      }
+      if (p.error) {
+        body.push(h("div", { key: "error", className: "cwb-sf-error", role: "alert" },
+          `读取今日数据失败：${p.error}${p.hasData ? "（仍显示上次缓存）" : ""}`));
+      }
+      if (finished) {
+        body.push(h("section", { key: "recap", className: "cwb-sf-recap", "aria-label": "本轮学习复盘" },
+          h("div", { className: "cwb-sf-recap-head" },
+            h("div", null, h("span", { className: "cwb-sf-mastery-kicker" }, "本轮学习复盘"), h("strong", null, reviewCount ? `流程已完成，仍有 ${reviewCount} 步需要后续巩固` : "本轮流程已完成，可按复盘安排后续复习")),
+            h("span", { className: "cwb-sf-mastery-time" }, `${doneCount}/${total} 步`)),
+          h("p", null, "完成流程不等于整门课已经掌握。下面只汇总你亲自写下的学习证据；自评不代替真实测验成绩，练习正确率仍以例题、题库和复习模块为准。"),
+          recapWeak.length ? h("p", { className: "cwb-sf-recap-next" }, `下轮优先回补：${recapWeak.map((item) => `${item.step.stage || v85StudyProtocolFor(item.step).label} · ${item.step.title}（${item.rating === "again" ? "待补学" : "待巩固"}）`).join("；")}`) : null,
+          h("div", { className: "cwb-sf-recap-list" }, steps.filter((step) => step && step.kind === "stage").map((step) => {
+            const reflection = reflections[step.id] || {};
+            const ratingText = { again: "还没理解", hard: "待巩固", good: "能独立回忆 / 解题" }[reflection.rating] || "未自评";
+            const revisits = Number(reflection.revisits) || 0;
+            return h("details", { key: step.id, className: `cwb-sf-recap-item${["again", "hard"].includes(reflection.rating) ? " needs-review" : ""}` },
+              h("summary", null, h("span", null, step.stage || "学习阶段"), h("b", null, step.title), h("em", null, `${ratingText}${revisits ? ` · 补学 ${revisits} 次` : ""}`)),
+              h("p", null, String(reflection.text || "本步没有留下复述记录。")),
+              revisits && reflection.gap ? h("p", { className: "cwb-sf-recap-gap" }, `上次卡点：${String(reflection.gap)}`) : null);
+          })),
+          h("div", { className: "cwb-sf-recap-actions" },
+            typeof p.onSaveRecapNote === "function" ? h("button", {
+              type: "button", className: "cwb-sf-btn is-primary", disabled: recapBusy || recapNote.kind === "ok", onClick: () => { void saveRecapNote(); },
+            }, recapBusy ? "正在存入学科笔记…" : recapNote.kind === "ok" ? "✓ 已存入学科笔记" : "📥 把复盘存入学科笔记") : null,
+            h("button", { type: "button", className: "cwb-sf-btn", onClick: () => { void copyRecap(); } }, recapCopied ? "✓ 已复制复盘 Markdown" : "⧉ 复制复盘 Markdown")),
+          recapNote.kind !== "idle" ? h("p", { className: `cwb-sf-recap-msg is-${recapNote.kind}`, role: "status" }, recapNote.text) : null));
+      }
+      if (teach && teachStep) {
+        const teachBody = Array.isArray(teach.body) ? teach.body.filter(Boolean) : [];
+        const teachPoints = Array.isArray(teach.points) ? teach.points.filter(Boolean) : [];
+        body.push(h("section", {
+          key: "teach",
+          className: `cwb-sf-teach is-${teach.state || "ready"}${teach.hasContent ? " has-content" : ""}`,
+          "data-kind": teach.kind || "empty",
+          "data-teach-step": teachStep.id,
+          "aria-label": "本步讲义",
+        },
+          h("div", { className: "cwb-sf-teach-head" },
+            h("div", { className: "cwb-sf-teach-head-main" },
+              h("span", { className: "cwb-sf-teach-kicker" }, "📖 本步讲义"),
+              h("span", { className: "cwb-sf-teach-src" }, teach.badge || "本机资料")),
+            h("span", { className: "cwb-sf-teach-for" }, `第 ${teachIndex + 1} 步 · ${teachStep.title}`)),
+          h("div", { className: "cwb-sf-teach-title" }, teach.title || teachStep.title),
+          teach.subtitle ? h("div", { className: "cwb-sf-teach-sub" }, teach.subtitle) : null,
+          teach.lead ? h("p", { className: "cwb-sf-teach-lead" }, teach.lead) : null,
+          teachBody.length ? h("div", { className: "cwb-sf-teach-body" }, teachBody.map((line, index) => h("p", { key: index }, line))) : null,
+          teach.state === "loading" ? h("div", { className: "cwb-sf-teach-loading", role: "status" },
+            h("span", { className: "cwb-sf-spinner", "aria-hidden": "true" }), "正在读取笔记原文…") : null,
+          teach.state === "error" ? h("div", { className: "cwb-sf-teach-warn", role: "alert" }, `笔记正文读取失败：${teach.error || "未知错误"}`) : null,
+          teachPoints.length ? h("div", { className: "cwb-sf-teach-points-wrap" },
+            h("b", null, "这一步要抓住"),
+            h("ul", { className: "cwb-sf-teach-points" }, teachPoints.map((line, index) => h("li", { key: index }, line)))) : null,
+          teach.takeaway ? h("div", { className: "cwb-sf-teach-takeaway" },
+            h("b", null, "一句话结论"), h("span", null, teach.takeaway)) : null,
+          teach.check ? h("div", { className: "cwb-sf-teach-check" },
+            h("b", null, "学完自测"), h("span", null, teach.check)) : null,
+          h("div", { className: "cwb-sf-teach-actions" },
+            teach.link && typeof p.onOpenTeachLink === "function"
+              ? h("button", { type: "button", className: "cwb-sf-teach-btn", onClick: () => p.onOpenTeachLink(teach.link) }, teach.link.label || "打开对应模块")
+              : null,
+            typeof p.onAskTeach === "function"
+              ? h("button", { type: "button", className: "cwb-sf-teach-btn is-primary", onClick: p.onAskTeach, title: "把这一步的讲义和追问发给 AI 老师" }, "✦ 让 AI 老师讲这一步")
+              : null,
+            !teach.link && typeof p.onStartAt === "function"
+              ? h("button", { type: "button", className: "cwb-sf-teach-btn", onClick: () => p.onStartAt(teachIndex) }, `打开${teachStep.moduleLabel || "对应"}模块开始`)
+              : null,
+            !teach.hasContent ? h("span", { className: "cwb-sf-teach-hint" }, "未匹配到本地讲义，不编造知识点") : null)));
+      }
+      if (active && teachStep && teachStep.kind === "stage") {
+        body.push(h(WbStudyMasteryPanel, {
+          key: `mastery-${teachStep.id}`,
+          step: teachStep,
+          reflection: currentReflection,
+          practiceEvidence: p.practiceEvidence || null,
+          link: teach && teach.link ? teach.link : null,
+          onSave: p.onSaveReflection,
+          onComplete: p.onCompleteReflection,
+          onAssess: p.onAssessReflection,
+          onRevisit: p.onRevisit,
+          onOpenLink: p.onOpenTeachLink,
+        }));
+      }
+      if (total) {
+        body.push(h("ol", { key: "steps", className: "cwb-sf-steps", "aria-label": "今日学习流程" }, steps.map((step, index) => {
+          const done = doneSet.has(step.id);
+          const protocol = v85StudyProtocolFor(step);
+          const reflection = reflections[step.id] || null;
+          const current = active && index === currentIndex && !done;
+          return h("li", { key: step.id, className: `cwb-sf-step${done ? " is-done" : ""}${current ? " is-current" : ""}`, "data-branch": step.branch, "data-step-id": step.id },
+            h("span", { className: "cwb-sf-step-no", "aria-hidden": "true" }, done ? "✓" : String(index + 1)),
+            h("div", { className: "cwb-sf-step-main" },
+              h("div", { className: "cwb-sf-step-top" },
+                h("span", { className: "cwb-sf-mod" }, `${step.moduleGlyph || "→"} ${step.moduleLabel || "学习"}`),
+                step.stage ? h("span", { className: `cwb-sf-stage${step.kind === "stage" ? " is-stage" : ""}` }, step.stage) : null,
+                h("span", { className: "cwb-sf-src" }, `来自 ${step.source || step.tag || "今日计划"}`),
+                doneSetTeach.has(step.id) ? h("span", { className: "cwb-sf-has-teach" }, "📖 有讲义") : null,
+                reflection && reflection.text ? h("span", { className: `cwb-sf-evidence-badge${["again", "hard"].includes(reflection.rating) ? " is-review" : ""}` }, reflection.rating === "hard" ? "待巩固" : reflection.rating === "again" ? "待补学" : reflection.rating === "good" ? "有复述证据" : "已写复述") : null,
+                reflection && reflection.revisits ? h("span", { className: "cwb-sf-revisit-badge" }, `↻ 补学 ${reflection.revisits} 次`) : null,
+                current ? h("span", { className: "cwb-sf-src" }, "· 当前步骤") : null),
+              h("div", { className: "cwb-sf-step-title" }, step.title),
+              step.note ? h("div", { className: "cwb-sf-step-note" }, step.note) : null,
+              protocol.required ? h("div", { className: "cwb-sf-step-protocol" }, `建议 ${protocol.minutes} 分钟 · 完成证据：${protocol.evidenceLabel}`) : null),
+            h("button", {
+              type: "button",
+              className: `cwb-sf-go${current ? " is-primary" : ""}`,
+              disabled: done,
+              title: done ? "本步已完成" : `打开${step.moduleLabel || "学习"}模块`,
+              onClick: () => { if (!done && typeof p.onStartAt === "function") p.onStartAt(index); },
+            }, done ? "已完成" : current ? "继续打开" : "从这里开始"));
+        })));
+      } else if (p.loading) {
+        body.push(h("div", { key: "loading", className: "cwb-sf-state", role: "status" },
+          h("span", { className: "cwb-sf-spinner", "aria-hidden": "true" }),
+          h("b", null, "正在读取今日计划与学习进度…"),
+          h("span", null, "会从今日计划、任务看板和各模块真实进度中排出学习顺序。")));
+      } else {
+        body.push(h("div", { key: "empty", className: "cwb-sf-state" },
+          h("b", null, p.error && !p.hasData ? "暂时无法读取今日计划" : "今日还没有可执行的计划步骤"),
+          h("span", null, p.error && !p.hasData ? "可以重试读取；不会编造任务或进度。" : "当前计划里没有待执行任务，也没有可续接的网课、微课或导图。可以先去排程、检查学习计划，或配置方案。"),
+          h("div", { className: "cwb-sf-empty-actions" },
+            p.error && !p.hasData
+              ? h("button", { type: "button", className: "cwb-sf-btn is-primary", onClick: p.onRetry }, "重试读取")
+              : emptyButtons.map((item) => h("button", {
+                type: "button", key: item.key, className: `cwb-sf-btn${item.key === "daily" ? " is-primary" : ""}`,
+                onClick: () => { if (typeof p.onEmptyAction === "function") p.onEmptyAction(item.key); },
+              }, item.label)))));
+      }
+      let historyNode = null;
+      if (historyList.length) {
+        const days = historyList.map((day) => {
+          const weakItems = (day.items || []).filter((item) => ["again", "hard"].includes(item.rating));
+          const weakNode = weakItems.length
+            ? h("div", { className: "cwb-sf-history-weak" }, weakItems.map((item) => {
+              const verdict = `${item.rating === "again" ? "待补学" : "待巩固"}${item.revisits ? ` · 补学 ${item.revisits} 次` : ""}`;
+              const gapLine = item.gap ? `：${String(item.gap).slice(0, 60)}` : "";
+              return h("span", { key: item.id }, `↻ ${item.stage || "学习阶段"} · ${item.title}（${verdict}）${gapLine}`);
+            }))
+            : null;
+          return h("li", { key: day.date, className: "cwb-sf-history-day", "data-date": day.date },
+            h("div", { className: "cwb-sf-history-head" },
+              h("b", null, `${day.date} · ${day.subject}`),
+              h("span", null, `完成 ${day.done}/${day.total} 阶段 · 通过 ${day.good} · 待巩固 ${day.hard} · 待补学 ${day.again}`)),
+            weakNode);
+        });
+        historyNode = h("details", { key: "history", className: "cwb-sf-history" },
+          h("summary", null,
+            h("b", null, "🗂 掌握档案 · 近 14 天"),
+            h("em", null, `已记录 ${historyList.length} 天${historyWeak.length ? ` · 待回补 ${historyWeak.length} 点` : " · 无待回补"}`)),
+          h("p", { className: "cwb-sf-history-note" }, "跨天保留每天最完整的一轮记录与待巩固 / 待补学卡点；掌握状态来自本人自评，不替代测验成绩。"),
+          h("ol", { className: "cwb-sf-history-list" }, days));
+      }
+      if (historyNode) body.push(historyNode);
+      const footActions = [];
+      if (total && finished) {
+        footActions.push(h("button", { key: "restart", type: "button", className: "cwb-sf-btn is-primary", onClick: p.onRestart }, "↻ 明确重新开始一轮"));
+      } else if (active) {
+        footActions.push(h("button", { key: "stop", type: "button", className: "cwb-sf-btn", onClick: p.onStop, title: "保留当前步骤、复述与完成记录" }, "暂停，稍后继续"));
+        if (typeof p.onSkip === "function") {
+          footActions.push(h("button", { key: "skip", type: "button", className: "cwb-sf-btn", onClick: () => {
+            let reason = "";
+            try { reason = window.prompt("跳过这一步的原因（可留空；只记录原因，不扣分，之后可随时回来）", "") || ""; } catch { reason = ""; }
+            p.onSkip(reason.trim() || "时间不够，先跳过");
+          }, title: "跳过当前步骤并记录原因，不记为完成" }, "跳过此步"));
+        }
+        footActions.push(h("button", { key: "continue", type: "button", className: "cwb-sf-btn is-primary", onClick: p.onContinue }, `继续当前第 ${currentIndex + 1} 步 →`));
+      } else if (total) {
+        const resumeIndex = canResume && currentIndex >= 0 ? currentIndex : 0;
+        footActions.push(h("button", { key: "start", type: "button", className: "cwb-sf-btn is-primary", onClick: () => { if (typeof p.onStartAt === "function") p.onStartAt(resumeIndex); } }, canResume ? `▶ 从上次第 ${resumeIndex + 1} 步继续` : "▶ 从第 1 步开始"));
+      }
+      const footNote = total
+        ? (finished ? "本轮流程已完成；复盘只汇总你写下的证据与自评，不代替测验成绩，也不自动写台账。" : active ? `当前第 ${currentIndex + 1}/${total} 步 · 核心阶段须先完成掌握检查，再进入下一步` : canResume ? `已保留上次第 ${currentIndex + 1} 步与复述记录；继续后从当前步骤开始。` : "开始后会按顺序打开对应模块；主动回忆在流程内完成，核心阶段须留下学习证据。")
+        : "引导进度只存在本机，不改学习台账、打卡与任务状态。";
+      const panel = h("section", {
+        className: "cwb-sf",
+        role: "dialog",
+        "aria-modal": "true",
+        "aria-labelledby": "cwb-sf-title",
+        tabIndex: -1,
+        ref: rootRef,
+        onClick: (event) => event.stopPropagation(),
+      },
+      h("header", { className: "cwb-sf-head" },
+        h("div", { className: "cwb-sf-head-main" },
+          h("div", { className: "cwb-sf-kicker" }, h("span", null, "Study Flow"), h("span", { className: "cwb-sf-badge" }, "今日计划")),
+          h("h2", { className: "cwb-sf-title", id: "cwb-sf-title" }, "开始学习 · 学科导入到强化"),
+          h("p", { className: "cwb-sf-sub" }, "按「目标定位 → 基础精学 → 主动回忆 → 巩固练习 → 强化查漏 → 复盘复习」推进。每一步都有真实材料、建议时间与完成证据；先脱稿复述再练习，没理解就回补，不把“打开过页面”当成“已经学会”。")),
+        h("button", { type: "button", className: "cwb-sf-close", "aria-label": "关闭开始学习", title: "关闭", onClick: p.onClose }, "×")),
+      pills.length ? h("div", { className: "cwb-sf-summary" }, pills.map((pill) => h("span", { key: pill.key, className: `cwb-sf-pill${pill.accent ? " is-accent" : ""}` }, pill.text))) : null,
+      total ? h("div", { className: "cwb-sf-progress", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": total, "aria-valuenow": doneCount }, h("i", { style: { width: `${pct}%` } })) : null,
+      h("div", { className: "cwb-sf-body" }, body),
+      h("footer", { className: "cwb-sf-foot" },
+        h("div", { className: "cwb-sf-foot-note" }, footNote),
+        footActions.length ? h("div", { className: "cwb-sf-foot-actions" }, footActions) : null));
+      return reactDom.createPortal(h("div", {
+        className: "cwb-sf-mask",
+        "data-cw-style": p.styleName || "claude",
+        "data-cw-typeface": p.typeface || "sans",
+        onClick: (event) => { if (event.target === event.currentTarget && typeof p.onClose === "function") p.onClose(); },
+      }, panel), document.body);
+    }
+    function WbStudyFlowBar(props) {
+      const p = props || {};
+      if (!p.started) return null;
+      const total = Number(p.total) || 0;
+      const doneCount = Number(p.doneCount) || 0;
+      const currentStep = p.currentStep || null;
+      const currentIndex = Number(p.currentIndex) || 0;
+      const completed = Boolean(p.completed) || !currentStep;
+      const pct = total ? Math.round((doneCount / total) * 100) : 100;
+      if (completed) {
+        return h("div", { className: "cwb-sf-bar-wrap" },
+          h("div", { className: "cwb-sf-bar is-done", role: "status", "aria-live": "polite" },
+            h("div", { className: "cwb-sf-bar-progress" }, h("i", { style: { width: "100%" } })),
+            h("div", { className: "cwb-sf-bar-main" },
+              h("div", { className: "cwb-sf-bar-top" },
+                h("span", { className: "cwb-sf-bar-kicker" }, "STUDY FLOW · 闭环完成"),
+                h("span", { className: "cwb-sf-bar-count" }, `${doneCount}/${total} 步`)),
+              h("strong", { className: "cwb-sf-bar-title" }, "本轮学习流程已完成"),
+              h("span", { className: "cwb-sf-bar-note" }, "可查看真实复述与待巩固点；自评不代替测验成绩，也不自动写台账。")),
+            h("div", { className: "cwb-sf-bar-actions" },
+              h("button", { type: "button", onClick: p.onOpenList, title: "查看完整学习流程" }, "☰ 流程"),
+              h("button", { type: "button", onClick: p.onRestart }, "↻ 再来一轮"),
+              h("button", { type: "button", className: "is-primary", onClick: p.onStop }, "✓ 关闭引导条"))));
+      }
+      return h("div", { className: "cwb-sf-bar-wrap" },
+        h("div", { className: "cwb-sf-bar", role: "status", "aria-live": "polite", "data-branch": currentStep.branch },
+          h("div", { className: "cwb-sf-bar-progress" }, h("i", { style: { width: `${pct}%` } })),
+          h("div", { className: "cwb-sf-bar-main" },
+            h("div", { className: "cwb-sf-bar-top" },
+              h("span", { className: "cwb-sf-bar-kicker" }, "▶ 学习中"),
+              h("span", { className: "cwb-sf-bar-module" }, `${currentStep.moduleGlyph || "→"} ${currentStep.moduleLabel || "学习"}`),
+              h("span", { className: "cwb-sf-bar-count" }, `第 ${currentIndex + 1}/${total} 步 · 已完成 ${doneCount}/${total}`)),
+            h("strong", { className: "cwb-sf-bar-title" }, currentStep.title),
+            h("span", { className: "cwb-sf-bar-note" }, currentStep.note || "完成后点「完成并下一步」，自动打开下一模块。"),
+            p.teachTeaser ? h("span", { className: "cwb-sf-bar-teach" }, `📖 ${p.teachTeaser}`) : null),
+          h("div", { className: "cwb-sf-bar-actions" },
+            h("button", { type: "button", onClick: p.onOpenList, title: "查看本步讲义与完整学习流程" }, "☰ 流程"),
+            h("button", { type: "button", onClick: p.onOpenCurrent, title: `重新打开${currentStep.moduleLabel || "当前"}模块` }, "↪ 打开当前"),
+            p.onSkip ? h("button", { type: "button", onClick: () => {
+              let reason = "";
+              try { reason = window.prompt("跳过这一步的原因（可留空；不扣分，只记录原因）", "") || ""; } catch { reason = ""; }
+              p.onSkip(reason.trim() || "时间不够，先跳过");
+            }, title: "跳过当前步骤并记录原因，不记为完成" }, "跳过") : null,
+            h("button", { type: "button", className: "is-primary", onClick: p.onAdvance }, currentStep.kind === "stage" ? "掌握检查 / 下一步 →" : (currentIndex + 1 >= total ? "✓ 完成本轮" : "完成并下一步 →")),
+            h("button", { type: "button", className: "is-quiet", onClick: p.onStop, title: "暂停并保留进度", "aria-label": "暂停并保留进度" }, "×"))));
+    }
+
+    function v86CockpitPlan(input) {
+      const p = input || {};
+      const metrics = p.metrics || {};
+      const study = p.study || {};
+      const summary = study.summary || {};
+      const steps = Array.isArray(study.steps) ? study.steps : [];
+      const examPart = metrics.examDays !== null && metrics.examDays !== undefined && metrics.examDays <= 14
+        ? `距${metrics.examLabel || "考试"} ${metrics.examDays} 天` : "";
+      const subjectPart = metrics.activeSubject ? `主攻 ${metrics.activeSubject}` : (summary.primarySubject ? `主攻 ${summary.primarySubject}` : "");
+      const stepMinutes = (step) => {
+        if (!step) return 15;
+        const proto = step.protocol ? v85StudyProtocolFor(step) : {};
+        return Math.max(1, Math.round(Number(step.minutes || proto.minutes || 15) || 15));
+      };
+      const stepEvidence = (step) => {
+        if (!step) return "留下一条可核对的学习证据";
+        const proto = step.protocol ? v85StudyProtocolFor(step) : {};
+        if (step.kind === "stage") return `掌握检查通过（${proto.evidenceLabel || "自评 + 证据"}）`;
+        return String(step.note || proto.success || "完成当前步骤并留下记录").slice(0, 48);
+      };
+      if (study.active && study.step) {
+        const idx = Math.max(0, Number(study.index) || 0);
+        return {
+          kind: "current",
+          title: String(study.step.title || "继续当前学习步骤"),
+          reason: [examPart || "当前学习流程进行中", subjectPart, `第 ${idx + 1}/${Math.max(1, steps.length || study.total || 1)} 步`].filter(Boolean).join(" · "),
+          minutes: stepMinutes(study.step),
+          evidence: stepEvidence(study.step),
+          primaryLabel: "继续当前步骤",
+        };
+      }
+      if (metrics.wrongDue > 0) {
+        return {
+          kind: "wrong",
+          title: `重做 ${metrics.wrongDue} 道到期错题`,
+          reason: [examPart, "错题重做到期队列", metrics.wrongReason].filter(Boolean).join(" · "),
+          minutes: Math.min(30, Math.max(10, metrics.wrongDue * 4)),
+          evidence: `重做后标记对错，错题二次正确率计入学习证据`,
+          primaryLabel: "开始重做错题",
+        };
+      }
+      if (metrics.reviewDue > 0) {
+        return {
+          kind: "review",
+          title: `复习 ${metrics.reviewDue} 个到期项`,
+          reason: [examPart, "间隔复习到期", metrics.reviewReason].filter(Boolean).join(" · "),
+          minutes: Math.min(30, Math.max(10, metrics.reviewDue * 3)),
+          evidence: "完成到期闪卡并按 again / hard / good / easy 如实评档",
+          primaryLabel: "开始到期复习",
+        };
+      }
+      const practiceIdx = steps.findIndex((step) => step && step.protocol === "consolidation");
+      if (practiceIdx >= 0 && steps[practiceIdx]) {
+        const step = steps[practiceIdx];
+        return {
+          kind: "practice",
+          title: String(step.title || "做一组巩固练习"),
+          reason: [examPart, subjectPart, `学习流程第 ${practiceIdx + 1}/${steps.length} 步 · 直接练习，无仪式`].filter(Boolean).join(" · "),
+          minutes: stepMinutes(step),
+          evidence: stepEvidence(step),
+          primaryLabel: "直接开始做题",
+          hasPractice: true,
+          practiceIndex: practiceIdx,
+        };
+      }
+      const next = metrics.nextAction;
+      if (next && next.kind && next.kind !== "empty" && next.label) {
+        return {
+          kind: next.kind === "wrong" ? "wrong" : next.kind === "review" ? "review" : "practice",
+          title: String(next.label),
+          reason: [examPart, String(next.reason || "")].filter(Boolean).join(" · "),
+          minutes: 15, evidence: "留下可核对的学习记录", primaryLabel: next.kind === "wrong" ? "开始重做错题" : next.kind === "review" ? "开始复习" : "开始学习",
+        };
+      }
+      return {
+        kind: "empty",
+        title: "今天还没有可执行任务",
+        reason: [examPart, next && next.reason ? String(next.reason) : "先定计划、导入课程或从 5 分钟闪卡开始；没有记录时不会编造任务。"].filter(Boolean).join(" · "),
+        minutes: 5, evidence: "先建立一个真实任务或完成 5 分钟闪卡", primaryLabel: "打开学习计划",
+      };
+    }
+
+    function WbKnowledgeHub(props) {
+      const p = props || {};
+      const catalog = p.catalog || {};
+      const resources = catalog.resources || {};
+      const videos = Array.isArray(catalog.videos && catalog.videos.videos) ? catalog.videos.videos : [];
+      const notes = Array.isArray(catalog.notes && catalog.notes.notes) ? catalog.notes.notes : [];
+      const mindmaps = Array.isArray(resources.mindmaps) ? resources.mindmaps : [];
+      const vibeLessons = v65MergeVibeLessons(catalog.vibe && Array.isArray(catalog.vibe.lessons) ? catalog.vibe.lessons : [], v65ReadVibeStudio());
+      const progress = vibeReadProgress();
+      const weakTop = Array.isArray(p.weakPoints) ? p.weakPoints : [];
+      const points = [];
+      const pushPoint = (title, subject, kind, extra) => {
+        const name = String(title || "").trim();
+        if (!name) return;
+        const key = `${kind}:${name}`;
+        if (points.some((item) => item.key === key)) return;
+        points.push({ key, title: name, subject: String(subject || p.activeSubject || "未分类"), kind, ...(extra || {}) });
+      };
+      weakTop.slice(0, 6).forEach((item) => pushPoint(item.chapter || item.name, "自动控制原理", "薄弱点", { status: item.status || "未学", action: item.action || "" }));
+      vibeLessons.forEach((lesson) => pushPoint(lesson.title, lesson.subject || lesson.category || "控制", "vibe", { lesson }));
+      videos.slice(0, 12).forEach((video) => pushPoint(video.title, video.category || video.subject || "网课", "video", { video }));
+      mindmaps.slice(0, 12).forEach((map) => pushPoint(map.title || map.name || map.id, map.subject || map.category || "导图", "map", { map }));
+      notes.slice(0, 12).forEach((note) => pushPoint(note.title, note.subject || "笔记", "note", { note }));
+      const [query, setQuery] = react.useState("");
+      const [selectedKey, setSelectedKey] = react.useState("");
+      const q = query.trim().toLowerCase();
+      const filtered = points.filter((item) => !q || `${item.title} ${item.subject} ${item.kind}`.toLowerCase().includes(q)).slice(0, 24);
+      const selected = points.find((item) => item.key === selectedKey) || filtered[0] || null;
+      const relatedVideos = selected ? videos.filter((v) => String(v.title || "").includes(selected.title.slice(0, 4)) || String(v.category || "").includes(selected.subject)).slice(0, 4) : [];
+      const relatedNotes = selected ? notes.filter((n) => String(n.title || "").includes(selected.title.slice(0, 4)) || String(n.subject || "").includes(selected.subject)).slice(0, 4) : [];
+      const relatedMaps = selected ? mindmaps.filter((m) => String(m.title || m.name || "").includes(selected.title.slice(0, 4)) || String(m.subject || "").includes(selected.subject)).slice(0, 4) : [];
+      const lessonSteps = selected && selected.lesson && Array.isArray(selected.lesson.steps) ? selected.lesson.steps : (selected && selected.lesson && Array.isArray(selected.lesson.sections) ? selected.lesson.sections : []);
+      const mastery = selected ? (selected.kind === "薄弱点" ? selected.status : (selected.lesson && progress && progress.completedAt && progress.completedAt[selected.lesson.id] ? "已完成微课" : "未测 / 无练习记录")) : "";
+      const openIntent = (id, intent) => { if (typeof p.onOpenBranch === "function") p.onOpenBranch(id, intent || null); };
+      return h("section", { className: "cwb-v86-hub", "aria-label": "知识点中心" },
+        h("header", { className: "cwb-v86-hub-head" },
+          h("div", null,
+            h("span", { className: "cwb-v86-kicker" }, "学习 · 任务型入口"),
+            h("h2", null, "知识点中心"),
+            h("p", null, "按知识点聚合真实资料：讲解 / 网课 / 导图 / 例题 / 错题 / 笔记与掌握状态；资料形态只作为来源标签，不编造未匹配内容。"),
+          ),
+          h("input", {
+            type: "search", className: "cwb-v86-hub-search", value: query, placeholder: "搜索知识点、科目或来源…",
+            "aria-label": "搜索知识点", onChange: (event) => setQuery(event.target.value),
+          }),
+        ),
+        filtered.length ? h("div", { className: "cwb-v86-hub-layout" },
+          h("div", { className: "cwb-v86-hub-list", role: "list" },
+            filtered.map((item) => h("button", {
+              key: item.key, type: "button", role: "listitem",
+              className: `cwb-v86-hub-card${selected && selected.key === item.key ? " is-on" : ""}`,
+              onClick: () => setSelectedKey(item.key),
+            },
+              h("b", null, item.title),
+              h("span", null, `${item.subject} · ${item.kind === "vibe" ? "微课" : item.kind === "video" ? "网课" : item.kind === "map" ? "导图" : item.kind === "note" ? "笔记" : "薄弱点"}`),
+            )),
+          ),
+          selected ? h("article", { className: "cwb-v86-hub-detail", "data-point": selected.key },
+            h("span", { className: "cwb-v86-kicker" }, `${selected.subject} · ${selected.kind === "vibe" ? "微课" : selected.kind === "video" ? "网课" : selected.kind === "map" ? "导图" : selected.kind === "note" ? "笔记" : "薄弱点"}`),
+            h("h3", null, selected.title),
+            h("p", { className: "cwb-v86-hub-mastery" }, `掌握状态：${mastery}`),
+            h("div", { className: "cwb-v86-hub-sections" },
+              h("div", null, h("b", null, "讲解"), lessonSteps.length
+                ? h("ul", null, lessonSteps.slice(0, 5).map((step, idx) => h("li", { key: idx }, String(step.title || step.name || step || "").slice(0, 100))))
+                : h("p", null, "暂无匹配的微课讲解；不会把目录标题冒充正文。"),
+                selected.kind === "vibe" || selected.kind === "video" ? h("button", { type: "button", onClick: () => openIntent(selected.kind === "vibe" ? "vibe" : "videos") }, selected.kind === "vibe" ? "打开 Vibe 微课 →" : "打开网课 →") : null),
+              h("div", null, h("b", null, "网课与时间点"), relatedVideos.length
+                ? h("ul", null, relatedVideos.map((v, idx) => h("li", { key: idx }, String(v.title || "").slice(0, 80), v.progress ? ` · 进度 ${v.progress}%` : "")))
+                : h("p", null, "暂无匹配的网课条目。"),
+                h("button", { type: "button", onClick: () => openIntent("videos") }, "打开网课库 →")),
+              h("div", null, h("b", null, "导图"), relatedMaps.length
+                ? h("ul", null, relatedMaps.map((m, idx) => h("li", { key: idx }, String(m.title || m.name || m.id || "").slice(0, 80))))
+                : h("p", null, "暂无匹配的思维导图。"),
+                h("button", { type: "button", onClick: () => openIntent("resources", { view: "maps" }) }, "打开导图 →")),
+              h("div", null, h("b", null, "例题与错题"), h("p", null, "例题练习与错题重做只在真实题库 / 错题本 / 课程例题中存在时计入，没有记录时显示空态。"),
+                h("button", { type: "button", onClick: () => openIntent("resources", { view: "quiz" }) }, "做题 / 自测 →"),
+                h("button", { type: "button", onClick: () => openIntent("dashboard", { target: "grid-subjects" }) }, "看错题 →")),
+              h("div", null, h("b", null, "笔记"), relatedNotes.length
+                ? h("ul", null, relatedNotes.map((n, idx) => h("li", { key: idx }, String(n.title || "").slice(0, 80))))
+                : h("p", null, "暂无匹配的学科笔记。"),
+                h("button", { type: "button", onClick: () => openIntent("resources", { view: "notes" }) }, "打开笔记 →")),
+            ),
+            selected.kind === "薄弱点" ? h("div", { className: "cwb-v86-hub-actions" },
+              h("button", { type: "button", className: "cwb-v86-primary", onClick: () => openIntent("resources", { view: "maps" }) }, "从导图回看这一章 →"),
+              h("button", { type: "button", className: "cwb-v86-secondary", onClick: () => openIntent("vibe") }, "打开微课学习"),
+            ) : null,
+          ) : null,
+        ) : h("div", { className: "cwb-v86-hub-empty" },
+          h("b", null, "还没有可聚合的知识点"),
+          h("p", null, "导入网课、笔记、导图或微课后，这里会按知识点聚合；也可先去「资料」或设置里的「一键配置」建立学习内容。"),
+          h("button", { type: "button", className: "cwb-v86-primary", onClick: () => openIntent("resources") }, "打开资料中心 →"),
+        ),
+      );
+    }
+
+    function WbCockpit(props) {
+      const p = props || {};
+      const state = p.state || { status: "loading", data: null };
+      const status = state.status || "loading";
+      const data = state.data || null;
+      const metrics = readTodayMetrics(data);
+      const ready = status === "ready" && metrics.ready;
+      const plan = ready ? v86CockpitPlan({ metrics, study: p.study || {} }) : {
+        kind: "loading",
+        title: status === "error" ? "今日数据暂时离线" : "正在读取今日任务…",
+        reason: status === "error" ? "可点刷新重试；不影响直接打开复习队列或错题本。" : "只读取真实台账与计划，不编造任务。",
+        minutes: 0, evidence: "", primaryLabel: "刷新今日数据",
+      };
+      const [detailOpen, setDetailOpen] = react.useState(false);
+      const updatedAt = Number(state.updatedAt) || 0;
+      const updatedDate = updatedAt ? new Date(updatedAt) : null;
+      const updatedTime = updatedDate && !isNaN(updatedDate.getTime())
+        ? `${String(updatedDate.getHours()).padStart(2, "0")}:${String(updatedDate.getMinutes()).padStart(2, "0")}` : "";
+      const stale = ready && Boolean(state.error);
+      const dateText = ready && data && data.date ? `${dateLabel(data.date)} · 周${weekdayLabel(data.date)}` : (status === "error" ? "离线" : "读取中");
+      const reduced = Boolean(p.loadReduced);
+      const baseGoal = metrics.goal || 60;
+      const targetGoal = reduced ? Math.max(1, Math.round(baseGoal / 2)) : baseGoal;
+      const evidence = metrics.evidence || {};
+      const evKeys = ["mastery", "review_completion", "wrong_pass_rate", "coverage"];
+      const evLabel = { mastery: "复习掌握项", review_completion: "复习完成率", wrong_pass_rate: "错题过关率", coverage: "考纲覆盖率" };
+      const evValue = (key) => {
+        const item = evidence[key];
+        if (item && item.value !== null && item.value !== undefined) {
+          if (key === "mastery") return `${item.value}/${item.total || 0}`;
+          return `${item.value}%`;
+        }
+        if (key === "mastery") return "—";
+        return "—";
+      };
+      const evNote = (key) => {
+        const item = evidence[key];
+        if (item && item.note) return item.note;
+        if (key === "coverage") return "尚未建立考纲章节映射";
+        if (key === "review_completion") return metrics.reviewStatus === "empty" ? "还没有复习记录" : metrics.reviewReason;
+        if (key === "wrong_pass_rate") return metrics.wrongStatus === "empty" ? "还没有错题记录" : metrics.wrongReason;
+        return "样本不足";
+      };
+      const startPrimary = () => {
+        if (!ready) { if (typeof p.onRefresh === "function") p.onRefresh(); return; }
+        if (typeof p.onStart === "function") p.onStart(plan.kind);
+      };
+      const openQueue = (kind) => { if (typeof p.onQueue === "function") p.onQueue(kind); };
+      const secondary = metrics.secondary || {};
+      const phaseText = metrics.phaseId ? `${metrics.phaseName || metrics.phaseId}` : "未设阶段";
+      return h("section", { className: "cwb-v86-cockpit", "data-status": status, "aria-label": "今日驾驶舱" },
+        h("div", { className: "cwb-v86-topline" },
+          h("span", { className: "cwb-v86-date" }, "今日驾驶舱 · ", dateText),
+          h("span", { className: "cwb-v86-updated" }, updatedTime ? (stale ? `离线 · 上次 ${updatedTime}` : `更新于 ${updatedTime}`) : "等待数据"),
+          h("button", {
+            type: "button", className: "cwb-v86-refresh", disabled: p.refreshing || status === "loading",
+            onClick: () => { if (typeof p.onRefresh === "function") p.onRefresh(); },
+            title: "刷新今日数据",
+          }, p.refreshing ? "刷新中…" : "↻ 刷新"),
+        ),
+        h("div", { className: "cwb-v86-focus" },
+          h("div", { className: "cwb-v86-focus-main" },
+            h("div", { className: "cwb-v86-focus-copy" },
+              h("span", { className: "cwb-v86-kicker" }, "今天最重要的一件事"),
+              h("h1", { className: "cwb-v86-title" }, plan.title),
+              h("p", { className: "cwb-v86-reason" }, plan.reason),
+              h("div", { className: "cwb-v86-meta" },
+                plan.minutes ? h("span", { className: "cwb-v86-chip is-time" }, `约 ${plan.minutes} 分钟`) : null,
+                plan.evidence ? h("span", { className: "cwb-v86-chip" }, `完成证据：${plan.evidence}`) : null,
+                h("span", { className: "cwb-v86-chip" }, `今日目标 ${targetGoal} 分钟${reduced ? `（已降载 · 原 ${baseGoal}）` : ""}`),
+                metrics.examDays !== null ? h("span", { className: "cwb-v86-chip is-exam" }, `距${metrics.examLabel} ${metrics.examDays} 天`) : null,
+                h("span", { className: "cwb-v86-chip" }, `阶段：${phaseText}`),
+              ),
+            ),
+            h("div", { className: "cwb-v86-actions" },
+              h("button", { type: "button", className: "cwb-v86-primary", onClick: startPrimary, "data-primary-action": plan.kind },
+                `${plan.primaryLabel || "开始学习"} →`),
+              h("button", { type: "button", className: "cwb-v86-secondary", onClick: () => { if (typeof p.onOpenFlow === "function") p.onOpenFlow(); } }, "查看计划与取舍"),
+              h("button", { type: "button", className: "cwb-v86-secondary", onClick: () => { if (typeof p.onOpenSettings === "function") p.onOpenSettings(); } }, "设置 · 一键配置"),
+            ),
+          ),
+          h("div", { className: "cwb-v86-queues" },
+            h("button", {
+              type: "button", className: `cwb-v86-queue${metrics.reviewStatus === "due" ? " is-due" : ""}`,
+              "data-queue": "review", title: "打开复习队列", onClick: () => openQueue("review"),
+            }, h("span", null, "到期复习"), h("b", null, ready ? String(metrics.reviewDue) : "—"), h("small", null, ready ? metrics.reviewReason : "读取中")),
+            h("button", {
+              type: "button", className: `cwb-v86-queue${metrics.wrongStatus === "due" ? " is-due" : ""}`,
+              "data-queue": "wrong", title: "打开错题重做队列", onClick: () => openQueue("wrong"),
+            }, h("span", null, "到期错题"), h("b", null, ready ? String(metrics.wrongDue) : "—"), h("small", null, ready ? metrics.wrongReason : "读取中")),
+          ),
+        ),
+        h("div", { className: "cwb-v86-quickmodes", role: "group", "aria-label": "快速开始" },
+          h("span", { className: "cwb-v86-quick-label" }, "状态不好也能 1 次点击开始："),
+          h("button", { type: "button", onClick: () => { if (typeof p.onQuickMode === "function") p.onQuickMode("five"); }, title: "5 分钟复习：到期闪卡或错题" }, "⏱ 只有 5 分钟"),
+          h("button", { type: "button", onClick: () => { if (typeof p.onQuickMode === "function") p.onQuickMode("tired"); }, title: "疲惫模式：目标自动减半，只做低负担复习" }, "🌙 今天很累"),
+          h("button", { type: "button", onClick: () => { if (typeof p.onQuickMode === "function") p.onQuickMode("exam"); }, title: "考前模式：只刷错题与公式卡" }, "🎯 考前只刷错题"),
+          h("button", { type: "button", className: `cwb-v86-loadbtn${reduced ? " is-on" : ""}`, onClick: () => { if (typeof p.onToggleLoad === "function") p.onToggleLoad(); } },
+            reduced ? `↩ 取消降载（当前目标 ${targetGoal} 分钟）` : "⇩ 今天只做一半"),
+        ),
+        h("div", { className: "cwb-v86-evidence", "aria-label": "学习证据指标" },
+          evKeys.map((key) => {
+            const raw = evidence[key];
+            const value = evValue(key);
+            const sample = raw && raw.sample !== undefined ? raw.sample : 0;
+            return h("div", { key, className: "cwb-v86-ev", "data-evidence": key, title: evNote(key) },
+              h("span", null, evLabel[key]),
+              h("b", null, ready ? value : "—"),
+              h("small", null, ready ? `${evNote(key)}${sample ? ` · 样本 ${sample}` : ""}` : "读取中"),
+            );
+          }),
+        ),
+        h("details", { className: "cwb-v86-detail", open: detailOpen, onToggle: (event) => setDetailOpen(Boolean(event.currentTarget.open)) },
+          h("summary", null, "查看今日口径、来源与次要统计"),
+          h("div", { className: "cwb-v86-detail-body" },
+            h("p", null, `今日目标 ${baseGoal} 分钟 · 来源：${metrics.goalSource || "看板数据"}${reduced ? ` · 已降载为 ${targetGoal} 分钟` : ""}`),
+            h("p", null, `考试：${metrics.examLabel || "未设置"}${metrics.examDays !== null ? ` · 剩 ${metrics.examDays} 天` : ""}${metrics.examTime ? ` · ${metrics.examTime}` : ""} · 类型：${metrics.examType || "exam"}`),
+            h("p", null, `阶段：${phaseText}${metrics.phaseTotal ? ` · 第 ${metrics.phaseDay}/${metrics.phaseTotal} 天` : ""} · 薄弱点 ${metrics.weakAligned ? `${metrics.weakTop.length} 项` : "来自自动控制原理，与当前主攻科目不一致，暂不参与排序"}`),
+            h("p", null, `次要统计（仅参考，不惩罚）：今日已学 ${metrics.mins}/${baseGoal} 分钟 · 连续打卡 ${metrics.streak} 天 · 学习日累计 ${secondary.days_total || 0} 天 · 最佳 ${metrics.best} 天`),
+            h("p", null, `学习流程：${p.study && p.study.steps ? p.study.steps.length : 0} 步 · 档位 ${p.study && p.study.mode === "fast" ? "极速" : p.study && p.study.mode === "deep" ? "深度" : "标准"}${p.study && p.study.modeAuto ? "（考前 14 天自动）" : ""} · 学习日边界 04:00`),
+            h("p", null, "数据来源：看板数据.json（打卡/复习/错题/规划/一键配置）与本机学习目录；所有数字只读自真实台账，样本不足时显示 — 并说明原因。"),
+          ),
+        ),
+      );
+    }
+
     function WorkbenchShell(props) {
       const onStartTutor = props && props.onStartTutor;
       const onAskAI = props && props.onAskAI;
@@ -39796,6 +49393,7 @@ window.__ModuleLoader__.load({
       if (initialRef.current === null) initialRef.current = readWorkbenchBranch();
       const [active, setActive] = react.useState(initialRef.current);
       const shellRef = react.useRef(null);
+      const wbTabsRef = react.useRef(null);
       const activeRef = react.useRef(active);
       const branchScrollPositions = react.useRef({});
       activeRef.current = active;
@@ -39823,9 +49421,35 @@ window.__ModuleLoader__.load({
       const [visited, setVisited] = react.useState(() => (initialRef.current === "home" || initialRef.current === "schedule" ? [] : [initialRef.current]));
       const [scheduleVisited, setScheduleVisited] = react.useState(initialRef.current === "schedule");
       const [solo, setSolo] = react.useState(false);
+      // 窄容器下顶栏分两行，标签横向滚动：切分支或进入独立窗口后把当前标签滚进可视区，避免顶部模块被挡住。
+      react.useEffect(() => {
+        const frame = window.requestAnimationFrame(() => {
+          const nav = wbTabsRef.current;
+          if (!nav) return;
+          const selected = nav.querySelector('[role="tab"][aria-selected="true"]');
+          if (!selected) return;
+          const navRect = nav.getBoundingClientRect();
+          const tabRect = selected.getBoundingClientRect();
+          if (tabRect.left < navRect.left) nav.scrollLeft -= (navRect.left - tabRect.left) + 8;
+          else if (tabRect.right > navRect.right) nav.scrollLeft += (tabRect.right - navRect.right) + 8;
+        });
+        return () => window.cancelAnimationFrame(frame);
+      }, [active, solo]);
       const [settingsOpen, setSettingsOpen] = react.useState(false);
       const [setupOpen, setSetupOpen] = react.useState(false);
       const [paletteOpen, setPaletteOpen] = react.useState(false);
+      const [studyFlowOpen, setStudyFlowOpen] = react.useState(false);
+      const [studyModeSaved, setStudyModeSaved] = react.useState(() => v86ReadStudyMode());
+      const [loadState, setLoadState] = react.useState(() => v86ReadLoadState());
+      const [studyProgress, setStudyProgress] = react.useState(() => v85ReadStudyProgress(v86StudyDayIso(), { carry: true }));
+      const [showLegacyHome, setShowLegacyHome] = react.useState(false);
+      const [studyHistory, setStudyHistory] = react.useState(() => v85ReadStudyHistory());
+      const [studyPracticeEvidence, setStudyPracticeEvidence] = react.useState({ key: "", status: "idle", stats: null, error: "" });
+      react.useEffect(() => {
+        if (studyFlowOpen) setStudyHistory(v85ReadStudyHistory());
+      }, [studyFlowOpen]);
+      const [studyNoteContents, setStudyNoteContents] = react.useState({});
+      const [studyOutlines, setStudyOutlines] = react.useState({});
       const [todayState, setTodayState] = react.useState({ status: "loading", data: null, error: null, updatedAt: 0 });
       const [todayRefreshing, setTodayRefreshing] = react.useState(false);
       const [branchIntents, setBranchIntents] = react.useState({});
@@ -39882,7 +49506,7 @@ window.__ModuleLoader__.load({
           const typing = Boolean(target && (target.isContentEditable || tag === "input" || tag === "textarea" || tag === "select"));
           const insidePalette = Boolean(target && typeof target.closest === "function" && target.closest(".cwb-cmdk"));
           if (typing && !insidePalette) return;
-          if (document.querySelector(".cwb-note-dialog-mask") || document.querySelector(".cwb-imm") || document.querySelector(".cwb-sch-modal-layer")) return;
+          if (document.querySelector(".cwb-note-dialog-mask") || document.querySelector(".cwb-imm") || document.querySelector(".cwb-sch-modal-layer") || document.querySelector(".cwb-sf-mask")) return;
           event.preventDefault();
           setPaletteOpen((value) => !value);
         };
@@ -40010,6 +49634,130 @@ window.__ModuleLoader__.load({
         const index = v69BuildLearningSearchIndex(sources).map((item) => ({ ...item, run: () => openCapsule(item) }));
         return { index, relay: v69BuildLearningRelay(sources, 4) };
       }, [learningCatalogState.data, active, paletteOpen, localDataRevision]);
+      const studyFlow = react.useMemo(() => {
+        const catalog = learningCatalogState.data || {};
+        const vibeLessons = v65MergeVibeLessons(catalog.vibe && Array.isArray(catalog.vibe.lessons) ? catalog.vibe.lessons : [], v65ReadVibeStudio());
+        return v85BuildStudyFlow({
+          data: todayState.data,
+          manualTasks: v65ReadTaskBoard().tasks,
+          videos: catalog.videos && Array.isArray(catalog.videos.videos) ? catalog.videos.videos : [],
+          notes: catalog.notes && Array.isArray(catalog.notes.notes) ? catalog.notes.notes : [],
+          vibeLessons,
+          vibeProgress: vibeReadProgress(),
+          mindmaps: catalog.resources && Array.isArray(catalog.resources.mindmaps) ? catalog.resources.mindmaps : [],
+          resourceMeta: readMapMeta(),
+          todayIso: todayState.data && todayState.data.date,
+        }, v65BuildTaskBoard);
+      }, [todayState.data, learningCatalogState.data, localDataRevision]);
+      const studyDay = v86StudyDayIso();
+      react.useEffect(() => {
+        setStudyProgress((prev) => (prev && prev.date === studyDay ? prev : v85ReadStudyProgress(studyDay, { carry: true })));
+      }, [studyDay]);
+      const studySteps = Array.isArray(studyFlow.steps) ? studyFlow.steps : [];
+      const studyDoneIds = Array.isArray(studyProgress.doneIds) ? studyProgress.doneIds : [];
+      const studyCurrentIndex = v85StudyCurrentIndex(studySteps, studyProgress);
+      const studyCurrentStep = studyCurrentIndex >= 0 ? studySteps[studyCurrentIndex] : null;
+      const studyDoneCount = studySteps.filter((step) => studyDoneIds.includes(step.id)).length;
+      const studyStarted = Boolean(studyProgress.started);
+      const studyCompleted = studyStarted && !studyCurrentStep;
+      const studyActive = studyStarted && !studyCompleted;
+      const currentMetrics = readTodayMetrics(todayState.data);
+      const studyMode = v86ResolveStudyMode(studyModeSaved, currentMetrics.examDays);
+      const isLoadReduced = Boolean(loadState && loadState.reduced);
+      const studyHasResume = Boolean(studyCurrentStep && studyProgress.cursorId);
+      const studyTeachStep = studyActive ? studyCurrentStep : (studyFlowOpen && studyHasResume ? studyCurrentStep : (studyFlowOpen && studyStarted ? null : (studyFlowOpen && !studyStarted && studySteps[0] ? studySteps[0] : null)));
+      const studyTeachIndex = studyTeachStep && studyActive ? Math.max(0, studyCurrentIndex) : 0;
+      const studyTeachVibeLessons = react.useMemo(() => {
+        const catalog = learningCatalogState.data || {};
+        return v65MergeVibeLessons(catalog.vibe && Array.isArray(catalog.vibe.lessons) ? catalog.vibe.lessons : [], v65ReadVibeStudio());
+      }, [learningCatalogState.data, localDataRevision]);
+      const studyTeachData = react.useMemo(() => {
+        if (!studyTeachStep) return null;
+        const catalog = learningCatalogState.data || {};
+        return v85ResolveStudyTeach(studyTeachStep, {
+          vibeLessons: studyTeachVibeLessons,
+          vibeProgress: vibeReadProgress(),
+          notes: catalog.notes && Array.isArray(catalog.notes.notes) ? catalog.notes.notes : [],
+          noteContents: studyNoteContents,
+          videos: catalog.videos && Array.isArray(catalog.videos.videos) ? catalog.videos.videos : [],
+          outlines: studyOutlines,
+        });
+      }, [studyTeachStep && studyTeachStep.id, studyTeachStep && studyTeachStep.title, studyFlowOpen, studyActive, learningCatalogState.data, studyTeachVibeLessons, studyNoteContents, studyOutlines, localDataRevision]);
+      const studyTeachIds = react.useMemo(() => {
+        const catalog = learningCatalogState.data || {};
+        const baseCtx = {
+          vibeLessons: studyTeachVibeLessons,
+          vibeProgress: vibeReadProgress(),
+          notes: catalog.notes && Array.isArray(catalog.notes.notes) ? catalog.notes.notes : [],
+          noteContents: {},
+          videos: catalog.videos && Array.isArray(catalog.videos.videos) ? catalog.videos.videos : [],
+          outlines: studyOutlines,
+        };
+        return studySteps.filter((step) => {
+          const teach = v85ResolveStudyTeach(step, baseCtx);
+          return Boolean(teach && teach.hasContent);
+        }).map((step) => step.id);
+      }, [studySteps, learningCatalogState.data, studyTeachVibeLessons, studyOutlines, localDataRevision]);
+      react.useEffect(() => {
+        const step = studyTeachStep;
+        const videoId = step && step.protocol === "consolidation" && step.intent ? String(step.intent.videoId || "") : "";
+        if (!videoId) return undefined;
+        let current = true;
+        const requestKey = `${step.id}:${videoId}`;
+        setStudyPracticeEvidence({ key: requestKey, status: "loading", stats: null, error: "" });
+        const practiceUrl = new URL(VIDEO_EXERCISE_URL, document.baseURI);
+        practiceUrl.searchParams.set("video_id", videoId);
+        fetch(practiceUrl.href, { credentials: "include", cache: "no-store" })
+          .then(async (response) => {
+            const json = await response.json().catch(() => null);
+            if (!response.ok || !json || json.ok !== true) throw new Error(String(json && json.error || `HTTP ${response.status}`));
+            return json;
+          })
+          .then((json) => {
+            if (current) setStudyPracticeEvidence({ key: requestKey, status: "ready", stats: json.stats || {}, error: "" });
+          })
+          .catch((error) => {
+            if (current) setStudyPracticeEvidence({ key: requestKey, status: "error", stats: null, error: String(error && error.message || error || "读取失败") });
+          });
+        return () => { current = false; };
+        // 打开掌握检查时重新读取一次，确保刚刚作答的统计能回流到本步。
+      }, [studyTeachStep && studyTeachStep.id, studyTeachStep && studyTeachStep.intent && studyTeachStep.intent.videoId, studyFlowOpen]);
+      react.useEffect(() => {
+        if (!studyTeachStep || !studyTeachData || studyTeachData.kind !== "note" || studyTeachData.state !== "loading") return undefined;
+        const id = String(studyTeachData.noteId || "");
+        if (!id) return undefined;
+        let alive = true;
+        (async () => {
+          try {
+            const url = new URL(`${NOTE_CONTENT_URL}?id=${encodeURIComponent(id)}`, document.baseURI).href;
+            const res = await fetch(url, { credentials: "include", cache: "no-store" });
+            const json = await res.json().catch(() => null);
+            if (!json) throw new Error(`HTTP ${res.status}：正文接口返回的不是 JSON`);
+            if (!res.ok || json.ok === false) throw new Error(json.error || `HTTP ${res.status}`);
+            if (alive) setStudyNoteContents((prev) => ({ ...prev, [id]: { status: "ready", content: json.content || "" } }));
+          } catch (error) {
+            if (alive) setStudyNoteContents((prev) => ({ ...prev, [id]: { status: "error", error: error && error.message ? error.message : String(error) } }));
+          }
+        })();
+        return () => { alive = false; };
+      }, [studyTeachStep && studyTeachStep.id, studyTeachData && studyTeachData.kind, studyTeachData && studyTeachData.noteId, studyTeachData && studyTeachData.state]);
+      react.useEffect(() => {
+        if (!studyTeachStep || studyTeachStep.branch !== "videos") return undefined;
+        const vid = String(studyTeachStep.intent && studyTeachStep.intent.videoId || "");
+        if (!vid || Object.prototype.hasOwnProperty.call(studyOutlines, vid)) return undefined;
+        let alive = true;
+        (async () => {
+          let outline = null;
+          try {
+            const url = new URL(`${VIDEO_OUTLINE_URL}?id=${encodeURIComponent(vid)}`, document.baseURI).href;
+            const res = await fetch(url, { credentials: "include", cache: "no-store" });
+            const json = await res.json().catch(() => null);
+            if (json && json.ok !== false && json.outline) outline = json.outline;
+          } catch { outline = null; }
+          if (alive) setStudyOutlines((prev) => ({ ...prev, [vid]: outline }));
+        })();
+        return () => { alive = false; };
+      }, [studyTeachStep && studyTeachStep.id, studyTeachStep && studyTeachStep.branch, studyOutlines]);
       const learningPathPlan = todayState.data && todayState.data.plan_center && typeof todayState.data.plan_center === "object" ? todayState.data.plan_center : {};
       const learningPathQuick = learningPathPlan.quick_setup && typeof learningPathPlan.quick_setup === "object" ? learningPathPlan.quick_setup : {};
       const learningPathActivePlan = Array.isArray(learningPathPlan.active_plans) ? learningPathPlan.active_plans[0] || {} : {};
@@ -40034,6 +49782,13 @@ window.__ModuleLoader__.load({
         setActive("home");
         setSolo(false);
       };
+      const openStudyFlow = react.useCallback(() => {
+        setStudyFlowOpen(true);
+        if (!todayState.data) void loadToday(false);
+        if (learningCatalogState.status === "error" || !learningCatalogState.updatedAt || Date.now() - learningCatalogState.updatedAt > 30000) {
+          void loadLearningCatalog();
+        }
+      }, [todayState.data, learningCatalogState.status, learningCatalogState.updatedAt, loadToday, loadLearningCatalog]);
       const globalCommands = [
         { id: "go-home", group: "跳转", label: "总览", hint: "工作台首页：今日快照与分支入口", key: "Alt+0", keywords: "home 首页 总览 返回", run: goHome },
         ...WB_BRANCHES.map((branch, index) => ({
@@ -40043,6 +49798,7 @@ window.__ModuleLoader__.load({
           run: () => openBranch(branch.id, false),
         })),
         { id: "go-schedule", group: "跳转", label: "课表日历", hint: "学期课表 · 考试倒数 · 日历待办", keywords: "课表 日历 schedule timetable 考试", run: openSchedule },
+        { id: "start-study", group: "动作", label: "开始学习", hint: "目标 → 精学 → 回忆 → 练习 → 复习", keywords: "start study 开始学习 流程 计划 自动打开 模块", run: openStudyFlow },
         { id: "open-learning-paths", group: "动作", label: "打开学习路径", hint: "把任务、资源、网课、微课和笔记串成有序路线", keywords: "path 学习路径 路线 目标 串联", run: requestLearningPaths },
         { id: "open-settings", group: "动作", label: "打开工作台设置", hint: "风格、布局、灯光、阅读与偏好备份", keywords: "settings 设置 偏好 风格 布局", run: () => setSettingsOpen(true) },
         { id: "open-setup", group: "动作", label: "打开一键配置", hint: "按方案快速配置科目、网课与学习资源", keywords: "setup 一键配置 向导", run: () => setSetupOpen(true) },
@@ -40062,10 +49818,10 @@ window.__ModuleLoader__.load({
           const target = event.target;
           if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
           if (target && target.closest && target.closest("[role=\"dialog\"]")) return;
-          if (document.querySelector(".cwb-sch-modal-layer") || document.querySelector(".cwb-cmdk")) return;
+          if (document.querySelector(".cwb-sch-modal-layer") || document.querySelector(".cwb-cmdk") || document.querySelector(".cwb-sf-mask") || document.querySelector(".cwb-video-modal, .cwb-video-lightbox")) return;
           if (event.key === "0") { event.preventDefault(); goHome(); return; }
-          const index = "12345".indexOf(event.key);
-          if (index >= 0) {
+          const index = "123456".indexOf(event.key);
+          if (index >= 0 && WB_BRANCHES[index]) {
             event.preventDefault();
             openBranch(WB_BRANCHES[index].id, false);
           }
@@ -40074,7 +49830,7 @@ window.__ModuleLoader__.load({
         return () => window.removeEventListener("keydown", onKey);
       }, []);
 
-      const current = WB_BRANCHES.find((item) => item.id === active) || (active === "schedule" ? { id: "schedule", label: "课表日历" } : null);
+      const current = WB_BRANCHES.find((item) => item.id === active) || (active === "schedule" ? { id: "schedule", label: "课表日历" } : (active === "studyhub" ? { id: "studyhub", label: "学习" } : null));
       const openBranchWithIntent = (id, intent) => {
         if (id === "schedule") {
           if (intent) {
@@ -40097,13 +49853,203 @@ window.__ModuleLoader__.load({
           openBranch(id, false, false);
         }
       };
+      const openStudyStep = (step) => {
+        if (!step || !step.branch) return;
+        if (step.flowOnly) {
+          // 主动回忆在流程弹层内完成，避免再次打开资料把“回忆”变成“重读”。
+          setStudyFlowOpen(true);
+          return;
+        }
+        setStudyFlowOpen(false);
+        openBranchWithIntent(step.branch, step.intent || null);
+      };
+      const saveStudyProgress = (next) => {
+        const saved = v85WriteStudyProgress(next, studyDay, { carry: true });
+        setStudyProgress(saved);
+        // 每次落盘同步刷新「掌握档案」：跨天后当天流程仍会重置，但历史记录与卡点不会丢。
+        const record = v85BuildStudyHistoryRecord(saved, studySteps, studyFlow.summary);
+        if (record) {
+          const merged = v85MergeStudyRecord(v85ReadStudyHistory(), record);
+          v85WriteStudyHistory(merged);
+          setStudyHistory(merged);
+        }
+        return saved;
+      };
+      const startStudyAt = (index) => {
+        if (!studySteps.length) return;
+        const targetIndex = Math.max(0, Math.min(studySteps.length - 1, Number(index) || 0));
+        const target = studySteps[targetIndex];
+        // 只把游标移到所选步骤；不把前面没学的步骤伪造成已完成，也保留已有复述。
+        const doneIds = studyDoneIds.filter((id) => id !== target.id);
+        saveStudyProgress({ ...studyProgress, date: studyDay, started: true, doneIds, cursorId: target.id });
+        openStudyStep(target);
+      };
+      const openCurrentStudyStep = () => {
+        if (!studyCurrentStep) return;
+        if (!studyStarted) saveStudyProgress({ ...studyProgress, date: studyDay, started: true, cursorId: studyCurrentStep.id });
+        openStudyStep(studyCurrentStep);
+      };
+      const saveStudyReflection = (stepId, reflection) => {
+        const id = String(stepId || "");
+        if (!id) return studyProgress;
+        const prev = (studyProgress.reflections || {})[id] || null;
+        // 普通保存只更新复述与自评，保留已记录的补学次数和上次卡点。
+        const merged = v85MergeStudyReflection(prev, reflection);
+        const reflections = { ...(studyProgress.reflections || {}), [id]: merged };
+        return saveStudyProgress({ ...studyProgress, date: studyDay, reflections });
+      };
+      const revisitStudyStep = (step, reflection) => {
+        const id = String(step && step.id || "");
+        if (!id) return studyProgress;
+        const prev = (studyProgress.reflections || {})[id] || null;
+        const next = v85StudyRevisit(prev, reflection);
+        const reflections = { ...(studyProgress.reflections || {}), [id]: next };
+        return saveStudyProgress({ ...studyProgress, date: studyDay, reflections });
+      };
+      const advanceStudyStep = (reflection) => {
+        if (!studyCurrentStep) return;
+        let progress = studyProgress;
+        if (reflection && studyCurrentStep.kind === "stage") progress = saveStudyReflection(studyCurrentStep.id, reflection);
+        if (studyCurrentStep.kind === "stage") {
+          const savedReflection = reflection || (progress.reflections && progress.reflections[studyCurrentStep.id]) || null;
+          const mastery = v85StudyReflectionState(studyCurrentStep, savedReflection, v85StudyPracticeForStep(studyCurrentStep, studyPracticeEvidence));
+          if (!mastery.canAdvance) {
+            // 底部引导条不直接“点完”核心阶段，先回到本步讲义与掌握检查。
+            setStudyFlowOpen(true);
+            return;
+          }
+        }
+        const advance = v85AdvanceStudyProgress(studySteps, progress, studyCurrentIndex);
+        saveStudyProgress({ ...progress, date: studyDay, started: true, doneIds: advance.doneIds, cursorId: advance.cursorId });
+        if (advance.nextIndex >= 0 && studySteps[advance.nextIndex]) openStudyStep(studySteps[advance.nextIndex]);
+        else setStudyFlowOpen(true);
+      };
+      const restartStudyFlow = () => {
+        const firstId = studySteps[0] ? studySteps[0].id : V85_STUDY_DONE_CURSOR;
+        // 只有用户明确点“重新开始一轮”才清空本机完成记录与复述。
+        saveStudyProgress({ date: studyDay, started: true, doneIds: [], cursorId: firstId });
+        if (studySteps[0]) openStudyStep(studySteps[0]);
+        else setStudyFlowOpen(false);
+      };
+      const stopStudyFlow = () => {
+        // 暂停不是删除：保留游标、完成步骤和复述，下次可从当前步继续。
+        saveStudyProgress({ ...studyProgress, date: studyDay, started: false, cursorId: studyCurrentStep ? studyCurrentStep.id : studyProgress.cursorId });
+        setStudyFlowOpen(false);
+      };
+      const skipStudyStep = (reason) => {
+        if (!studyCurrentStep) return;
+        const advance = v85SkipStudyStep(studySteps, studyProgress, studyCurrentIndex, reason);
+        saveStudyProgress({ ...studyProgress, date: studyDay, started: true, doneIds: advance.doneIds, skipped: advance.skipped, cursorId: advance.cursorId });
+        if (advance.nextIndex >= 0 && studySteps[advance.nextIndex]) openStudyStep(studySteps[advance.nextIndex]);
+        else setStudyFlowOpen(true);
+      };
+      const changeStudyMode = (mode) => {
+        const saved = v86WriteStudyMode(mode);
+        setStudyModeSaved(saved);
+      };
+      const fastStudyStep = () => {
+        if (!studySteps.length) return null;
+        if (studyActive && studyCurrentStep) {
+          if (studyCurrentStep.protocol === "consolidation" || studyCurrentStep.kind !== "stage") return { step: studyCurrentStep, index: studyCurrentIndex };
+        }
+        const practiceIndex = studySteps.findIndex((step) => step && step.protocol === "consolidation");
+        if (practiceIndex >= 0) return { step: studySteps[practiceIndex], index: practiceIndex };
+        const directIndex = studySteps.findIndex((step) => step && !step.flowOnly && step.branch);
+        if (directIndex >= 0) return { step: studySteps[directIndex], index: directIndex };
+        return { step: studySteps[0], index: 0 };
+      };
+      const startFastStudy = () => {
+        const metrics = readTodayMetrics(todayState.data);
+        if (metrics.wrongDue > 0) { openBranchWithIntent("dashboard", { target: "grid-subjects" }); return; }
+        if (metrics.reviewDue > 0) { openBranchWithIntent("dashboard", { target: "grid-ledger" }); return; }
+        const picked = fastStudyStep();
+        if (picked && picked.step) {
+          setStudyFlowOpen(false);
+          startStudyAt(picked.index);
+          return;
+        }
+        setStudyFlowOpen(true);
+        if (!todayState.data) void loadToday(false);
+        if (learningCatalogState.status === "error" || !learningCatalogState.updatedAt || Date.now() - learningCatalogState.updatedAt > 30000) void loadLearningCatalog();
+      };
+      const startQuickMode = (kind) => {
+        const metrics = readTodayMetrics(todayState.data);
+        if (kind === "tired") {
+          const nextLoad = v86WriteLoadState(true);
+          setLoadState(nextLoad);
+        }
+        if (kind === "exam") {
+          if (metrics.wrongDue > 0) { openBranchWithIntent("dashboard", { target: "grid-subjects" }); return; }
+          if (metrics.reviewDue > 0) { openBranchWithIntent("dashboard", { target: "grid-ledger" }); return; }
+          openBranchWithIntent("resources", { view: "formula" });
+          return;
+        }
+        if (metrics.wrongDue > 0) { openBranchWithIntent("dashboard", { target: "grid-subjects" }); return; }
+        if (metrics.reviewDue > 0) { openBranchWithIntent("dashboard", { target: "grid-ledger" }); return; }
+        startFastStudy();
+      };
+      const toggleLoadState = () => {
+        const next = v86WriteLoadState(!(loadState && loadState.reduced));
+        setLoadState(next);
+      };
+      const openStudyTeachLink = (link) => {
+        if (!link || !link.branch) return;
+        setStudyFlowOpen(false);
+        openBranchWithIntent(link.branch, link.intent || null);
+      };
+      const askStudyTeach = () => {
+        if (!studyTeachStep || !studyTeachData || typeof onAskAI !== "function") return;
+        const prompt = v85TeachAskPrompt(studyTeachStep, studyTeachData, studyTeachIndex, studySteps.length);
+        const ok = onAskAI({ prompt, source: "study-flow" });
+        if (ok) setStudyFlowOpen(false);
+      };
+      const askStudyReflection = (step, reflection) => {
+        if (!step || typeof onAskAI !== "function") return;
+        const saved = saveStudyReflection(step.id, reflection);
+        // 主动回忆界面先隐藏原文；请求 AI 评估时再解析对应真实资料，避免只拿“回忆说明”来批改。
+        const sourceStep = step.protocol === "recall" ? { ...step, protocol: "" } : step;
+        const sourceTeach = step.protocol === "recall" ? v85ResolveStudyTeach(sourceStep, learningCatalogState.data || {}) : studyTeachData;
+        // 用合并后的记录（含补学次数与上次卡点）生成反馈请求，而不是只用面板本次传出的 text/rating。
+        const mergedReflection = (saved && saved.reflections && saved.reflections[step.id]) || reflection;
+        const prompt = v85StudyReflectionPrompt(step, sourceTeach, mergedReflection, studyTeachIndex, studySteps.length);
+        const ok = onAskAI({ prompt, source: "study-reflection" });
+        if (ok) setStudyFlowOpen(false);
+      };
+      const saveStudyRecapNote = react.useCallback(async (markdown) => {
+        const draft = v85StudyRecapNoteDraft(studySteps, studyProgress, { ...(studyFlow.summary || {}), date: studyDay });
+        const content = String(markdown || draft.content || "").trim();
+        if (!content) return { ok: false, message: "还没有可保存的复盘内容" };
+        try {
+          const res = await fetch(new URL(NOTES_URL, document.baseURI).href, {
+            method: "POST",
+            credentials: "include",
+            cache: "no-store",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ action: "add", ...draft, content }),
+          });
+          const json = await res.json().catch(() => null);
+          if (!json) throw new Error(`HTTP ${res.status}：笔记接口返回的不是 JSON`);
+          if (!res.ok || json.ok === false) throw new Error(json.error || `HTTP ${res.status}`);
+          void loadLearningCatalog();
+          return { ok: true, message: `已存入学科笔记 · ${draft.subject}：《${draft.title}》，可到「每日学习 → 学科笔记」查看。` };
+        } catch (error) {
+          return { ok: false, message: `保存失败：${error && error.message ? error.message : String(error)}` };
+        }
+      }, [studySteps, studyProgress, studyFlow.summary, studyDay, loadLearningCatalog]);
+      const handleStudyEmpty = (kind) => {
+        setStudyFlowOpen(false);
+        if (kind === "daily") openBranchWithIntent("daily", { planner: true });
+        else if (kind === "plans") openBranchWithIntent("dashboard", { target: "plans" });
+        else if (kind === "setup") setSetupOpen(true);
+      };
       const renderBranch = (id) => {
         const onOpenBranch = openBranchWithIntent;
         if (id === "dashboard") return h(Dashboard, { onOpenResources: () => openBranch("resources", false), onOpenBranch, onStartTutor, intent: branchIntents.dashboard || null, paletteActive: active === "dashboard", styleName: typePrefs.style });
         if (id === "daily") return h(DailyTimeline, { onOpenBranch, intent: branchIntents.daily || null });
         if (id === "resources") return h(ResourcePanel, { intent: branchIntents.resources || null, onOpenBranch, styleName: typePrefs.style });
-        if (id === "videos") return h(VideoPanel, { onAskAI, onOpenBranch, intent: branchIntents.videos || null });
+        if (id === "videos") return h(VideoPanel, { onAskAI, onOpenBranch, intent: branchIntents.videos || null, visible: active === "videos" });
         if (id === "vibe") return h(VibeLearningPanel, { onAskAI, onOpenBranch, intent: branchIntents.vibe || null, styleName: typePrefs.style });
+        if (id === "english") return h(EnglishLearningPanel, { onAskAI, onOpenBranch, styleName: typePrefs.style });
         return null;
       };
 
@@ -40158,8 +50104,7 @@ window.__ModuleLoader__.load({
       };
 
       const seasonInfo = currentSeasonInfo();
-      const homeNode = h("div", { className: "cwb-wb-home" },
-        h("div", { className: "cwb-wb-home-inner" },
+      const legacyHome = h(react.Fragment, null,
           h("div", { className: "cwb-wb-home-head" },
             h(WbSeasonWeather, { style: typePrefs.style, season: seasonInfo }),
             h("div", { className: "cwb-wb-home-copy" },
@@ -40172,8 +50117,14 @@ window.__ModuleLoader__.load({
               ),
 
               h("h1", { className: "cwb-wb-home-title" }, "学习工作台"),
-              h("p", { className: "cwb-wb-home-sub" }, "学习看板、每日学习、学习资源、网课与 Vibe 学习收进同一个入口。首页「学习接力」直接续上各模块进度；按 Ctrl/⌘+K 可搜索任务、笔记、导图、网课和微课，并定位到具体内容。"),
-              h(WbQuickSetupEntry, { prefs: typePrefs, onClick: () => setSetupOpen(true) }),
+              h("p", { className: "cwb-wb-home-sub" }, "控制学习、每日学习、学习资源、网课、Vibe 学习与英语学习共用今日学习证据；首页先给一件可立即开始的任务与理由，完整模块与旧版总览收进下方折叠区。按 Ctrl/⌘+K 可搜索任务、笔记、导图、网课、微课和英语词汇。"),
+              h("div", { className: "cwb-wb-home-cta" },
+                h(WbStudyFlowEntry, {
+                  active: studyActive,
+                  meta: studyActive ? `进行中 ${studyDoneCount}/${studySteps.length} 步` : (studyCompleted ? "本轮已完成 · 点击查看" : "目标 · 回忆 · 练习 · 复习"),
+                  onClick: openStudyFlow,
+                }),
+              ),
             ),
             typePrefs.quickBar === false ? null : h("div", { className: "cwb-wb-home-side" },
               lastBranchInfo
@@ -40185,16 +50136,16 @@ window.__ModuleLoader__.load({
                 }, h("span", { className: "cwb-wb-resume-arrow", "aria-hidden": "true" }, "↪"), `继续上次 · ${lastBranchInfo.label}`)
                 : null,
               h("div", { className: "cwb-wb-home-badges" },
-                h("span", { className: "cwb-tag blue" }, "5 个分支"),
-                h("span", { className: "cwb-tag" }, "Alt + 1–5 切换"),
-                h("span", { className: "cwb-tag" }, "Alt + 0 总览"),
+                h("span", { className: "cwb-tag blue" }, `${WB_BRANCHES.length} 个学习分支`),
+                h("span", { className: "cwb-tag" }, "Alt + 1–6 切换"),
+                h("span", { className: "cwb-tag" }, "Alt + 0 今日"),
                 h("span", { className: "cwb-tag" }, "Ctrl / ⌘ + K 全局搜索"),
               ),
             ),
             typePrefs.stackBoard === false ? null : h(WbStackBoard, {
               state: todayState,
               season: seasonInfo,
-              auto: typePrefs.motion !== false,
+              auto: false,
               style: typePrefs.style,
               onOpen: (id) => openBranch(id, false),
             }),
@@ -40313,7 +50264,47 @@ window.__ModuleLoader__.load({
             restBranches.map((branch, index) => renderBranchCard(branch, index)),
           ),
           h("div", { className: "cwb-wb-home-foot" },
-            h("span", null, "已打开 ", h("b", null, `${visited.length}/5`), " 个分支 · 切换隐藏不卸载 · 右上角「⧉ 独立」可随时进入全屏独立窗口"),
+            h("span", null, `已打开 ${visited.length}/${WB_BRANCHES.length} 个分支 · 切换隐藏不卸载 · 右上角「⧉ 独立」可随时进入全屏独立窗口`),
+          ),
+        );
+      const homeNode = h("div", { className: "cwb-wb-home is-cockpit" },
+        h("div", { className: "cwb-wb-home-inner" },
+          h(WbCockpit, {
+            state: todayState,
+            refreshing: todayRefreshing,
+            onRefresh: () => { void loadToday(true); },
+            study: {
+              active: studyActive,
+              step: studyCurrentStep,
+              index: studyCurrentIndex,
+              total: studySteps.length,
+              doneCount: studyDoneCount,
+              steps: studySteps,
+              summary: studyFlow.summary || {},
+              mode: studyMode,
+              modeAuto: studyModeSaved.mode === "auto",
+            },
+            loadReduced: isLoadReduced,
+            onStart: (kind) => {
+              if (kind === "current") openCurrentStudyStep();
+              else if (kind === "wrong") openBranchWithIntent("dashboard", { target: "grid-subjects" });
+              else if (kind === "review") openBranchWithIntent("dashboard", { target: "grid-ledger" });
+              else if (kind === "practice") startFastStudy();
+              else openStudyFlow();
+            },
+            onQueue: (kind) => openBranchWithIntent("dashboard", { target: kind === "wrong" ? "grid-subjects" : "grid-ledger" }),
+            onOpenFlow: openStudyFlow,
+            onOpenSettings: () => setSettingsOpen(true),
+            onQuickMode: startQuickMode,
+            onToggleLoad: toggleLoadState,
+          }),
+          h("details", {
+            className: "cwb-wb-legacy",
+            open: showLegacyHome,
+            onToggle: (event) => setShowLegacyHome(Boolean(event.currentTarget.open)),
+          },
+            h("summary", null, "展开完整看板与模块入口（旧版总览，默认收起）"),
+            h("div", { className: "cwb-wb-legacy-body" }, legacyHome),
           ),
         ),
       );
@@ -40349,6 +50340,27 @@ window.__ModuleLoader__.load({
           hidden: active !== "schedule",
         }, h(WbScheduleCalendarPage, { style: typePrefs.style, intent: branchIntents.schedule || null }))
         : null;
+      const studyHubPane = active === "studyhub"
+        ? h("div", { key: "studyhub", id: "cwb-wb-panel-studyhub", className: "cwb-wb-pane cwb-v86-hub-pane", role: "tabpanel", "aria-label": "学习" },
+          h(CwbErrorBoundary, { label: "知识点中心" }, h(WbKnowledgeHub, {
+            catalog: learningCatalogState.data || {},
+            weakPoints: currentMetrics.weakAligned ? currentMetrics.weakTop : [],
+            activeSubject: currentMetrics.activeSubject,
+            onOpenBranch: openBranchWithIntent,
+          })))
+        : null;
+      const openStudyHub = () => {
+        rememberBranchScroll();
+        setActive("studyhub");
+        setSolo(false);
+      };
+      const primaryNavItems = [
+        { id: "today", label: "今日", icon: "◉", active: active === "home", run: goHome },
+        { id: "study", label: "学习", icon: "✦", active: active === "studyhub" || ["daily", "vibe", "videos", "english"].includes(active), run: openStudyHub },
+        { id: "review", label: "复习", icon: "↻", active: active === "dashboard", run: () => openBranchWithIntent("dashboard", { target: "grid-ledger" }) },
+        { id: "materials", label: "资料", icon: "◈", active: active === "resources", run: () => openBranch("resources", false) },
+        { id: "plan", label: "计划", icon: "◷", active: active === "schedule", run: openSchedule },
+      ];
 
       return h("div", {
         ref: shellRef,
@@ -40356,12 +50368,22 @@ window.__ModuleLoader__.load({
         ...typeRootAttrs(typePrefs),
       },
         h("div", { className: "cwb-wb-top" },
-          h("div", { className: "cwb-wb-brand", title: "学习工作台" },
+          h("div", { className: "cwb-wb-brand", title: "控制学习工作台" },
             h("span", { className: "cwb-wb-brand-mark" }, h(WorkbenchIcon, { size: 14 })),
             h("span", { className: "cwb-wb-brand-label" }, "学习工作台"),
             h("span", { className: "cwb-wb-brand-style" }, styleProfile.short),
           ),
-          h("nav", { className: "cwb-wb-tabs", role: "tablist", "aria-label": "工作台分支" },
+          h("nav", { className: "cwb-v86-nav", "aria-label": "任务导航" },
+            primaryNavItems.map((item) => h("button", {
+              key: item.id, type: "button", id: `cwb-v86-nav-${item.id}`,
+              className: `cwb-v86-nav-btn${item.active ? " is-active" : ""}`,
+              "aria-current": item.active ? "page" : undefined,
+              onClick: item.run,
+            }, h("span", { "aria-hidden": "true" }, item.icon), h("span", null, item.label))),
+          ),
+          h("details", { className: "cwb-v86-more" },
+            h("summary", { title: "全部模块与快捷入口" }, "全部模块"),
+            h("nav", { className: "cwb-wb-tabs", role: "tablist", "aria-label": "全部模块", ref: wbTabsRef },
             h("button", {
               type: "button",
               className: `cwb-wb-tab cwb-wb-homebtn${active === "home" ? " is-active" : ""}`,
@@ -40383,6 +50405,20 @@ window.__ModuleLoader__.load({
               onClick: openSchedule,
             }, h(WbScheduleIcon, { type: "calendar", size: 14 }), h("span", null, "课表日历")),
             WB_BRANCHES.slice(2).map(renderBranchTab),
+          ),
+          ),
+          h("button", {
+            type: "button",
+            className: `cwb-wb-study-btn${studyActive ? " is-active" : ""}`,
+            title: studyActive
+              ? `学习流程进行中：第 ${studyCurrentIndex + 1}/${studySteps.length} 步 · ${studyCurrentStep ? studyCurrentStep.title : ""}`
+              : (studyCompleted ? "本轮学习流程已完成" : "开始学习：目标、精学、回忆、练习、查漏与复习"),
+            "aria-haspopup": "dialog",
+            "aria-expanded": studyFlowOpen ? "true" : "false",
+            onClick: openStudyFlow,
+          },
+            h("span", { className: "cwb-wb-study-icon", "aria-hidden": "true" }, "▶"),
+            h("span", { className: "cwb-wb-study-btn-label" }, studyActive ? `学习中 ${studyDoneCount}/${studySteps.length}` : (studyCompleted ? "本轮已完成" : "开始学习")),
           ),
           h("button", {
             type: "button",
@@ -40430,6 +50466,24 @@ window.__ModuleLoader__.load({
           active === "home" ? homeNode : null,
           panes,
           schedulePane,
+          studyHubPane,
+          studyStarted ? h(WbStudyFlowBar, {
+            started: studyStarted,
+            completed: studyCompleted,
+            currentStep: studyCurrentStep,
+            currentIndex: studyCurrentIndex >= 0 ? studyCurrentIndex : 0,
+            total: studySteps.length,
+            doneCount: studyDoneCount,
+            onOpenCurrent: openCurrentStudyStep,
+            onAdvance: advanceStudyStep,
+            onOpenList: () => setStudyFlowOpen(true),
+            onStop: stopStudyFlow,
+            onRestart: restartStudyFlow,
+            onSkip: skipStudyStep,
+            teachTeaser: studyTeachData && studyTeachData.hasContent
+              ? String(studyTeachData.takeaway || studyTeachData.lead || (Array.isArray(studyTeachData.body) && studyTeachData.body[0]) || studyTeachData.check || "").slice(0, 140)
+              : "",
+          }) : null,
         ),
         typePrefs.chatFloat !== false ? h(WorkbenchChatDock, { chat }) : null,
         settingsOpen ? h(WorkbenchSettingsDialog, { prefs: typePrefs, updatePrefs: updateTypePrefs, onClose: closeSettings }) : null,
@@ -40439,6 +50493,46 @@ window.__ModuleLoader__.load({
           onClose: () => setSetupOpen(false),
           onApplied: () => { void loadToday(true); void loadLearningCatalog(); },
         })) : null,
+        studyFlowOpen ? h(WbStudyFlowDialog, {
+          styleName: typePrefs.style,
+          typeface: typePrefs.typeface || "sans",
+          steps: studySteps,
+          summary: studyFlow.summary || {},
+          loading: (todayState.status === "loading" && !todayState.data) || (learningCatalogState.status === "loading" && !studySteps.length),
+          error: todayState.error || null,
+          hasData: Boolean(todayState.data),
+          doneIds: studyDoneIds,
+          started: studyStarted,
+          canResume: studyHasResume,
+          currentStep: studyCurrentStep,
+          currentIndex: studyCurrentIndex,
+          doneCount: studyDoneCount,
+          reflections: studyProgress.reflections || {},
+          skipped: studyProgress.skipped || {},
+          mode: studyMode,
+          modeAuto: studyModeSaved.mode === "auto",
+          onModeChange: changeStudyMode,
+          onFastStart: startFastStudy,
+          onSkip: skipStudyStep,
+          history: studyHistory,
+          practiceEvidence: v85StudyPracticeForStep(studyCurrentStep, studyPracticeEvidence),
+          teach: studyTeachData,
+          teachIds: studyTeachIds,
+          onAskTeach: typeof onAskAI === "function" ? askStudyTeach : null,
+          onOpenTeachLink: openStudyTeachLink,
+          onClose: () => setStudyFlowOpen(false),
+          onStartAt: startStudyAt,
+          onContinue: openCurrentStudyStep,
+          onSaveReflection: saveStudyReflection,
+          onCompleteReflection: advanceStudyStep,
+          onAssessReflection: typeof onAskAI === "function" ? askStudyReflection : null,
+          onRevisit: revisitStudyStep,
+          onSaveRecapNote: saveStudyRecapNote,
+          onStop: stopStudyFlow,
+          onRestart: restartStudyFlow,
+          onRetry: () => { void loadToday(true); void loadLearningCatalog(); },
+          onEmptyAction: handleStudyEmpty,
+        }) : null,
         paletteOpen ? reactDom.createPortal(h(CommandPalette, {
           open: true,
           commands: globalCommands,
@@ -40479,7 +50573,7 @@ window.__ModuleLoader__.load({
         console.warn("[dsh-control-workbench] 设置分区注册失败：", error);
       }
 
-      // 右侧栏只注册一个「学习工作台」入口；五个分支在 WorkbenchShell 内部按需打开。
+      // 右侧栏只注册一个「学习工作台」入口；各学习分支在 WorkbenchShell 内部按需打开。
       // 首次进入时打开工作台一次；用户关掉后不再抢焦点，可从引导页重开。
       const startTutor = (request) => {
         const prompt = buildTutorPrompt(request);
@@ -40677,7 +50771,7 @@ window.__ModuleLoader__.load({
             id: "workbench",
             order: 20,
             title: () => "学习工作台",
-            description: () => "学习 / 每日学习 / 学习资源 / 网课 / Vibe 学习，一个入口按分支打开",
+            description: () => "控制学习 / 每日学习 / 学习资源 / 网课 / Vibe 学习，一个入口按分支打开",
             icon: WorkbenchIcon,
           }],
         }), "control-workbench: unified workbench tab type");

@@ -1,17 +1,14 @@
-// dsh-control-workbench —— 学习工作台插件（功能开关中枢）
+// dsh-control-workbench —— 控制学习工作台插件（功能开关中枢）
 //
 // 职责（全部是文件级副作用，不注入任何 DSH 服务，绝不因出错影响宿主启动）：
 //   1. 把 Config 导出成 DSH 设置页里的 15 个功能开关（每个字段 volatile）；
-//   2. DSH 启动 / 设置变更时，按开关状态把 8 个通用技能目录在
+//   2. DSH 启动 / 设置变更时，按开关状态把 7 个自有技能目录在
 //      $DSH_HOME/skills（启用）与 $DSH_HOME/skills-off（停用）之间搬移；
-//   3. 把当前开关状态写进工作台 `05-工具\插件开关.yaml`，供「学习工作台教练」
+//   3. 把当前开关状态写进工作台 `05-工具\插件开关.yaml`，供「控制学习教练」
 //      人设读取并遵守（off 的功能不启用）。
 //
-// 这个包名保留 dsh-control-workbench 以兼容旧安装；产品层已通用化：
-// 科目、错题本、导图目录都从 `05-工具/工作台配置.json` 读取，不再写死某个专业。
-//
 // 开关分两类：
-//   · skill（8 个）—— 硬开关：技能目录搬移，会话的 skill 目录里直接看不到；
+//   · skill（7 个）—— 硬开关：技能目录搬移，会话的 skill 目录里直接看不到；
 //   · behavior（7 个）—— 软开关：写进状态文件，由人设遵守（web/schedule/ask/todo
 //     等工具行由宿主提供，插件不动宿主组合，避免影响其他会话）。
 import fs from 'node:fs'
@@ -19,6 +16,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { Readable } from 'node:stream'
 import { execFile } from 'node:child_process'
+import { Worker } from 'node:worker_threads'
 import { promisify } from 'node:util'
 import { fileURLToPath } from 'node:url'
 
@@ -143,6 +141,10 @@ const IMPORT_ROUTE = '/api/control-workbench/import'
 const ASSET_ROUTE = '/api/control-workbench/asset'
 const RESOURCES_ROUTE = '/api/control-workbench/resources'
 const RESOURCE_ROUTE = '/api/control-workbench/resource'
+const PAPERS_ROUTE = '/api/control-workbench/papers'
+const PAPERS_FILE = path.join(TOOLS_DIR, '试卷库.json')
+const PAPERS_DIR = path.join(WORKBENCH_ROOT, '06-笔记', '试卷')
+const PAPERS_ANALYSIS_DIR = path.join(PAPERS_DIR, '解析')
 const EXPLAIN_SCRIPT = path.join(TOOLS_DIR, '详解.py')
 const EXPLAIN_ROUTE = '/api/control-workbench/explain'
 const EXPLAIN_DIR = path.join(WORKBENCH_ROOT, '06-笔记', '详解')
@@ -156,7 +158,16 @@ const VIDEO_ROUTE = '/api/control-workbench/videos'
 const VIDEO_IMPORT_ROUTE = '/api/control-workbench/video-import'
 const VIDEO_STREAM_ROUTE = '/api/control-workbench/video-stream'
 const VIDEO_SUBTITLE_ROUTE = '/api/control-workbench/video-subtitle'
+const VIDEO_FIND_ROUTE = '/api/control-workbench/video-find'
+const VIDEO_EXERCISE_FILE = path.join(TOOLS_DIR, '网课例题.json')
+const VIDEO_EXERCISE_ROUTE = '/api/control-workbench/video-exercises'
 const VIDEO_SUBTITLE_DIR = path.join(VIDEO_DIR, '字幕')
+// 本地字幕生成：任务常驻内存（只读网课库与本地视频，不写台账）；完成后写入 VTT 并挂到视频记录。
+const videoSubtitleJobs = new Map()
+let videoSubtitleChain = Promise.resolve()
+const VIDEO_SUBTITLE_JOB_TTL_MS = 60 * 60 * 1000
+const VIDEO_SUBTITLE_MAX_SEGMENT_SECONDS = 9
+let videoFfmpegPathCache = ''
 const VIBE_DIR = path.join(TOOLS_DIR, '可视化课程')
 const VIBE_ROUTE = '/api/control-workbench/vibe-lessons'
 const STICKY_NOTES_FILE = path.join(TOOLS_DIR, '工作台便签.json')
@@ -214,26 +225,24 @@ const IMMERSIVE_WALLPAPER_THEMES = new Set([
   'seaside-town', 'water-train', 'aurora-snow', 'wheat-dusk',
 ])
 
-
 export const name = 'control-workbench'
 export const inject = []
 
-/** 15 个功能开关的元数据；folder 只出现在 skill 型开关上（对应 $DSH_HOME/skills 里的目录名）。
- *  通用技能与专业包技能可以并存；这里只登记通用技能，控制包额外技能不占开关。 */
+/** 15 个功能开关的元数据；folder 只出现在 skill 型开关上（对应 $DSH_HOME/skills 里的目录名）。 */
 export const FEATURES = {
-  coach:       { label: '学习流程教练',       type: 'skill',    folder: 'study-coach',        hint: '今日三件事/复习调度/周复盘' },
-  theory:      { label: '概念讲解与解题批改', type: 'skill',    folder: 'concept-tutor',      hint: '按科目讲解概念、推导与批改' },
-  tutor:       { label: '追问讲解与诊断补强', type: 'skill',    folder: 'socratic-tutor',     hint: '六段讲解/主动提问/掌握诊断' },
-  simlab:      { label: '仿真实验',           type: 'skill',    folder: 'sim-lab',            hint: 'Python/数值实验与出图' },
-  model:       { label: '三维建模',           type: 'skill',    folder: 'blender-modeling',   hint: 'Blender 白模/曲面/装配/导出' },
-  pack:        { label: '专业包构建',         type: 'skill',    folder: 'major-pack-builder', hint: '把任意专业接进工作台' },
-  kaoyan:      { label: '考试规划与择校',     type: 'skill',    folder: 'exam-roadmap',       hint: '时间轴/择校/真题策略' },
-  research:    { label: '科研入门',           type: 'skill',    folder: 'research-entry',     hint: '文献/复现/联系导师' },
+  coach:       { label: '学习流程教练',       type: 'skill',    folder: 'control-study-coach',        hint: '今日三件事/复习调度/周复盘' },
+  theory:      { label: '概念讲解与解题批改', type: 'skill',    folder: 'auto-control-theory',        hint: '自控原理推导与批改' },
+  tutor:       { label: '追问讲解与诊断补强', type: 'skill',    folder: 'control-socratic-tutor',     hint: '六段讲解/主动提问/掌握诊断' },
+  simlab:      { label: '仿真实验',           type: 'skill',    folder: 'control-sim-lab',            hint: 'python-control 仿真与出图' },
+  model:       { label: '三维建模',           type: 'skill',    folder: 'blender-modeling',           hint: 'Blender 白模/曲面/装配/导出' },
+  measurement: { label: '测控基础',           type: 'skill',    folder: 'measurement-signal-foundation', hint: '误差/传感器/信号采集' },
+  kaoyan:      { label: '考研规划与择校',     type: 'skill',    folder: 'control-kaoyan-roadmap',     hint: '时间轴/择校/真题策略' },
+  research:    { label: '科研入门',           type: 'skill',    folder: 'control-research-entry',     hint: '文献/复现/联系导师' },
   web:         { label: '联网检索',           type: 'behavior', hint: 'off 时人设不使用联网检索' },
   schedule:    { label: '定时提醒',           type: 'behavior', hint: 'off 时人设不创建定时任务' },
   ask:         { label: '主动提问与追问',     type: 'behavior', hint: 'off 时不用 ask_user，改为正文轻提问' },
   todo:        { label: '任务清单',           type: 'behavior', hint: 'off 时不用 todo_write' },
-  cockpit:     { label: '看板数据与诊断',     type: 'behavior', hint: 'off 时不引用看板数据/诊断.py/学习档案' },
+  cockpit:     { label: '驾驶舱与诊断脚本',   type: 'behavior', hint: 'off 时不引用驾驶舱/诊断.py/学习档案' },
   quiz:        { label: '抽测自测',           type: 'behavior', hint: 'off 时不主动抽题考问' },
   mindmap:     { label: '思维导图',           type: 'behavior', hint: 'off 时不引用/不重建导图' },
 }
@@ -241,7 +250,7 @@ export const FEATURES = {
 /** 拿不到 schemastery 就降级为无设置页（插件本体照常工作）。
  *  ⚠️ 不能裸 `await import('@deepseek-ai/schemastery')`：
  *  桌面版 profile `autoInstallPeers:false` 不装 optional peer，且插件模块在宿主里
- *  是按真实路径装载的，裸 import 从工作台目录向上找不到 node_modules，
+ *  是按真实路径装载的，裸 import 从 D:\学习工作台 向上找不到 node_modules，
  *  会静默拿到 null ⇒ Config=undefined ⇒ 条目进不了设置 describe（实测如此）。
  *  正确做法（同 dsh-bili-scroll 的 hostdeps 模式）：按文件 URL 从宿主树解析。 */
 async function loadSchemastery() {
@@ -367,13 +376,13 @@ function syncSkillFolders(state) {
 /** 把开关状态写成工作台里的状态文件，供人设读取；内容没变就不重写（避免每次启动都改 mtime）。 */
 function writeStateFile(state, health) {
   const lines = [
-    '# 学习工作台 · 功能开关状态',
+    '# 控制学习工作台 · 功能开关状态',
     '# 由插件 dsh-control-workbench（DSH 启动时同步）与 05-工具\\toggle_workbench.mjs（手动切换时）共同维护。',
     '# 人设规则：先读本文件；off 的功能不使用其技能/工具/脚本；技能开关改动后重启 DSH 生效。',
-    'format: study-workbench-switches',
+    'format: control-workbench-switches',
     'version: 2',
     `updated_at: ${new Date().toISOString()}`,
-    `workbench_root: ${WORKBENCH_ROOT}`,
+    'workbench_root: ' + WORKBENCH_ROOT,
     'master: on',
     'features:',
   ]
@@ -1464,6 +1473,8 @@ const QUICK_SETUP_FOCUS_MAX = 180
 const QUICK_SETUP_URL_MAX_PARTS = 12
 const QUICK_SETUP_URL_MAX = 10
 const QUICK_SETUP_URL_FILE_MAX = 240
+// AI 找课选入方案的在线 B 站课程上限
+const QUICK_SETUP_ONLINE_MAX = 20
 const QUICK_SETUP_GOALS = ['kaoyan', 'final', 'cert', 'self']
 const QUICK_SETUP_GOAL_LABELS = { kaoyan: '考研', final: '期末', cert: '证书', self: '自学' }
 // 自定义学习目标：id 由客户端生成（custom-xxxx），阶段名回退到通用四段
@@ -1494,11 +1505,12 @@ const QUICK_SETUP_MODULES = [
   { id: 'daily', cat: 'core', label: '每日学习', hint: '每日目标分钟、每周容量与学习模式' },
   { id: 'schedule', cat: 'core', label: '课表日历 · 考试与阶段待办', hint: '写入考试日与阶段切换待办；学期课表与已有课程保持不动' },
   { id: 'resources', cat: 'content', label: '学习资源', hint: '科目清单、每周时长与资源面板默认分类' },
-  { id: 'course', cat: 'content', label: '网课', hint: '按科目重建分类，可从本机文件夹或 B 站等网址导入网课' },
+  { id: 'course', cat: 'content', label: '网课', hint: '按科目重建分类，可从本机文件夹、B 站等网址导入，或用 AI 找课选入在线课程' },
+  { id: 'vibe', cat: 'content', label: 'Vibe 学习', hint: '设置每日微课目标、先复述再完成与自动下一节（进度与偏好保存在本机）' },
   { id: 'sticky', cat: 'habit', label: '便签墙', hint: '生成 3 张起步便签' },
   { id: 'immersive', cat: 'habit', label: '沉浸学习', hint: '默认专注时长与自动轮换' },
 ]
-const QUICK_SETUP_RESOURCE_VIEWS = ['maps', 'sims', 'quiz', 'calc', 'formula', 'tools']
+const QUICK_SETUP_RESOURCE_VIEWS = ['maps', 'sims', 'quiz', 'calc', 'formula', 'tools', 'notes', 'papers']
 const QUICK_SETUP_RESOURCE_MODES = ['grid', 'list', 'graph']
 const QUICK_SETUP_RESOURCE_SORTS = ['recommended', 'recent', 'title']
 const QUICK_SETUP_VIDEO_RATES = [1, 1.25, 1.5, 1.75, 2]
@@ -1529,6 +1541,21 @@ const QUICK_SETUP_SKIP_DIRS = new Set(['字幕', 'subtitles', 'subtitle', 'node_
 function quickSetupText(value, max) {
   const text = String(value === undefined || value === null ? '' : value).replace(/\s+/g, ' ').trim()
   return text.slice(0, max)
+}
+
+/** 从 B 站链接 / bvid 里取标准 BV 号；取不到返回空串。 */
+function quickSetupBiliBvid(value) {
+  const m = String(value === undefined || value === null ? '' : value).match(/BV[0-9A-Za-z]{10}/)
+  return m ? m[0] : ''
+}
+
+/** 网课条目的去重身份：优先 BV 号，其次规范化后的在线链接。 */
+function quickSetupVideoIdentityKey(item) {
+  if (!item || typeof item !== 'object') return ''
+  const bvid = quickSetupBiliBvid(item.bvid || item.url || '')
+  if (bvid) return `bv:${bvid.toLowerCase()}`
+  const url = String(item.url || '').trim().replace(/\/+$/, '').toLowerCase()
+  return url ? `url:${url}` : ''
 }
 
 function quickSetupIsoDate(value) {
@@ -1898,8 +1925,39 @@ function normalizeQuickSetupProfile(raw) {
       if (videoUrlOwnedFiles.length >= 300) break
     }
   }
+  // AI 找课选入方案的在线 B 站课程：只接受标准 BV 号，统一成 bilibili 视频链接；不下载本地文件
+  const videoOnlineVideos = []
+  if (Array.isArray(videoSrc.onlineVideos)) {
+    const seenOnline = new Set()
+    for (const item of videoSrc.onlineVideos) {
+      if (videoOnlineVideos.length >= QUICK_SETUP_ONLINE_MAX) break
+      if (!item || typeof item !== 'object') continue
+      const bvid = quickSetupBiliBvid(item.bvid || item.url || '')
+      if (!bvid) continue
+      const key = `bv:${bvid.toLowerCase()}`
+      if (seenOnline.has(key)) continue
+      seenOnline.add(key)
+      const url = `https://www.bilibili.com/video/${bvid}`
+      const title = quickSetupText(String(item.title || '').replace(/<[^>]*>/g, ''), 120).replace(/[<>]/g, '') || `B 站网课 ${bvid}`
+      const author = quickSetupText(String(item.author || '').replace(/<[^>]*>/g, ''), 60).replace(/[<>]/g, '')
+      const onlineCategory = quickSetupText(item.category, 20)
+      const durationSeconds = Math.max(0, Math.round(Number(item.duration_seconds) || 0))
+      const play = Math.max(0, Math.round(Number(item.play) || 0))
+      videoOnlineVideos.push({
+        bvid,
+        url,
+        title,
+        author,
+        category: onlineCategory === '全部' ? '' : onlineCategory,
+        duration_seconds: durationSeconds,
+        play,
+      })
+    }
+  }
   const video = {
     rate: QUICK_SETUP_VIDEO_RATES.includes(Number(videoSrc.rate)) ? Number(videoSrc.rate) : 1,
+    dailyMinutes: quickSetupVideoGoalMinutes(videoSrc.dailyMinutes, 5, 360, 30),
+    weeklyMinutes: quickSetupVideoGoalMinutes(videoSrc.weeklyMinutes, 20, 2520, 180),
     subtitle: videoSrc.subtitle !== false,
     autoplay: videoSrc.autoplay !== false,
     background: videoSrc.background === true,
@@ -1909,6 +1967,7 @@ function normalizeQuickSetupProfile(raw) {
     categoryAliases: videoCategoryAliases,
     urlFiles: videoUrlFiles,
     urlOwnedFiles: videoUrlOwnedFiles,
+    onlineVideos: videoOnlineVideos,
   }
   const phases = quickSetupPhases({ goal, today, examDate, segments })
   const inquiry = normalizeQuickSetupInquiry(src.inquiry)
@@ -2001,6 +2060,7 @@ function quickSetupSnapshot() {
     : 180
   const videoLibrary = readVideoLibrary()
   const videoCategories = (videoLibrary.categories || []).filter((item) => item && item !== '未分类')
+  const videoExistingKeys = [...new Set((videoLibrary.videos || []).map(quickSetupVideoIdentityKey).filter(Boolean))]
 
   let current
   if (planDoc) {
@@ -2038,6 +2098,8 @@ function quickSetupSnapshot() {
       resourceMode: QUICK_SETUP_RESOURCE_MODES.includes(String(p.resources && p.resources.mode)) ? String(p.resources.mode) : 'grid',
       resourceSort: QUICK_SETUP_RESOURCE_SORTS.includes(String(p.resources && p.resources.sort)) ? String(p.resources.sort) : 'recommended',
       videoRate: QUICK_SETUP_VIDEO_RATES.includes(Number(p.video && p.video.rate)) ? Number(p.video.rate) : 1,
+      videoDailyMinutes: quickSetupVideoGoalMinutes(p.video && p.video.dailyMinutes, 5, 360, 30),
+      videoWeeklyMinutes: quickSetupVideoGoalMinutes(p.video && p.video.weeklyMinutes, 20, 2520, 180),
       videoSubtitle: !(p.video && p.video.subtitle === false),
       videoAutoplay: !(p.video && p.video.autoplay === false),
       videoBackground: Boolean(p.video && p.video.background === true),
@@ -2046,6 +2108,18 @@ function quickSetupSnapshot() {
       videoHiddenCategories: (p.video && Array.isArray(p.video.hiddenCategories) ? p.video.hiddenCategories : []).map((x) => String(x || '')).filter(Boolean),
       videoCategoryAliases: p.video && p.video.categoryAliases && typeof p.video.categoryAliases === 'object' && !Array.isArray(p.video.categoryAliases) ? p.video.categoryAliases : {},
       videoCategories,
+      videoExistingKeys,
+      videoOnline: (p.video && Array.isArray(p.video.onlineVideos) ? p.video.onlineVideos : [])
+        .map((item) => ({
+          bvid: quickSetupBiliBvid(item && item.bvid) || quickSetupBiliBvid(item && item.url),
+          url: quickSetupText(item && item.url, 200),
+          title: quickSetupText(item && item.title, 120),
+          author: quickSetupText(item && item.author, 60),
+          category: quickSetupText(item && item.category, 20),
+          duration_seconds: Math.max(0, Math.round(Number(item && item.duration_seconds) || 0)),
+          play: Math.max(0, Math.round(Number(item && item.play) || 0)),
+        }))
+        .filter((item) => item.bvid),
       inquiry: normalizeQuickSetupInquiry(p.inquiry),
     }
   } else {
@@ -2072,6 +2146,8 @@ function quickSetupSnapshot() {
       videoFolder: '',
       videoCategory: '',
       videoCategories,
+      videoExistingKeys,
+      videoOnline: [],
       inquiry: normalizeQuickSetupInquiry(null),
     }
   }
@@ -2096,6 +2172,7 @@ function quickSetupSnapshot() {
       added: Number(importedInfo.added) || 0,
       skipped: Number(importedInfo.skipped) || 0,
       copies: Array.isArray(importedInfo.copies) ? importedInfo.copies.length : 0,
+      online: Number(importedInfo.online) || 0,
     } : null,
   } : null
 
@@ -2134,6 +2211,7 @@ function quickSetupSnapshot() {
       weekMax: SCHEDULE_WEEK_MAX,
       urlMax: QUICK_SETUP_URL_MAX,
       urlMaxParts: QUICK_SETUP_URL_MAX_PARTS,
+      onlineMax: QUICK_SETUP_ONLINE_MAX,
       videoScanMax: QUICK_SETUP_VIDEO_SCAN_MAX,
     },
   }
@@ -2403,11 +2481,84 @@ function buildQuickSetupVideoLibrary(existing, profile) {
   }
 }
 
+/** 把一键配置里「AI 找课」选中的 B 站课程登记为网课库在线条目（不下载文件；清除方案按基线还原时一并移除）。 */
+function quickSetupAddOnlineVideos(lib, profile) {
+  const cfg = profile && profile.video && typeof profile.video === 'object' ? profile.video : {}
+  const list = Array.isArray(cfg.onlineVideos) ? cfg.onlineVideos : []
+  if (!list.length) return { added: 0, titles: [], ids: [], categories: [] }
+  if (!Array.isArray(lib.videos)) lib.videos = []
+  if (!Array.isArray(lib.categories)) lib.categories = []
+  const aliases = cfg.categoryAliases && typeof cfg.categoryAliases === 'object' ? cfg.categoryAliases : {}
+  const hidden = new Set(Array.isArray(cfg.hiddenCategories) ? cfg.hiddenCategories : [])
+  const rename = (name) => {
+    let cur = String(name || '')
+    for (let i = 0; i < 4 && aliases[cur] && aliases[cur] !== cur; i += 1) cur = String(aliases[cur])
+    return cur
+  }
+  const fallbackRaw = cfg.category || profile.primarySubject || '未分类'
+  let fallback = quickSetupSanitizeCategoryName(rename(fallbackRaw)) || '未分类'
+  if (fallback === '全部' || hidden.has(fallback)) {
+    const subjectFallback = quickSetupSanitizeCategoryName(rename(profile.primarySubject || '')) || ''
+    fallback = subjectFallback && subjectFallback !== '全部' && !hidden.has(subjectFallback) ? subjectFallback : '未分类'
+  }
+  const known = new Set()
+  for (const video of lib.videos) {
+    const key = quickSetupVideoIdentityKey(video)
+    if (key) known.add(key)
+  }
+  const added = []
+  const now = new Date().toISOString()
+  for (const raw of list) {
+    const bvid = quickSetupBiliBvid(raw && (raw.bvid || raw.url))
+    if (!bvid) continue
+    const key = `bv:${bvid.toLowerCase()}`
+    if (known.has(key)) continue
+    known.add(key)
+    const url = `https://www.bilibili.com/video/${bvid}`
+    let category = quickSetupSanitizeCategoryName(rename(raw.category || '')) || fallback
+    if (category === '全部' || hidden.has(category)) category = fallback
+    if (!category) category = '未分类'
+    const title = quickSetupText(String(raw.title || '').replace(/<[^>]*>/g, ''), 120).replace(/[<>]/g, '') || `B 站网课 ${bvid}`
+    const record = normalizeVideoRecord({
+      id: newVideoId(),
+      title,
+      category,
+      source: 'url',
+      url,
+      notes: '',
+      created_at: now,
+      updated_at: now,
+    })
+    if (!record) continue
+    lib.videos.push(record)
+    added.push({ id: record.id, title: record.title, category })
+  }
+  for (const item of added) {
+    if (item.category === '未分类') continue
+    if (!lib.categories.includes(item.category)) {
+      lib.categories = [...lib.categories.filter((x) => x !== '未分类'), item.category, '未分类']
+    }
+  }
+  return {
+    added: added.length,
+    titles: added.map((item) => item.title),
+    ids: added.map((item) => item.id),
+    categories: [...new Set(added.map((item) => item.category))],
+  }
+}
+
 // ── 网课文件夹导入 ──
 
 function quickSetupSanitizeCategoryName(name) {
   const cleaned = String(name || '').replace(/[\\/:*?"<>|\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 20)
   return cleaned === '全部' ? '未分类' : cleaned
+}
+
+function quickSetupVideoGoalMinutes(value, min, max, fallback) {
+  if (value === '' || value === null || value === undefined) return fallback
+  const n = Math.round(Number(value))
+  if (!Number.isFinite(n)) return fallback
+  return Math.max(min, Math.min(max, n))
 }
 
 function quickSetupResolveVideoFolder(input) {
@@ -3153,6 +3304,9 @@ function applyQuickSetup(profile, options) {
   const schedule = wants.schedule ? buildQuickSetupSchedule(baseSchedule.value, profile) : null
   const sticky = wants.sticky ? buildQuickSetupNotes(baseNotes.value, profile) : null
   const videoLibrary = wants.course ? buildQuickSetupVideoLibrary(baseVideo.value, profile) : null
+  const onlineResult = wants.course && videoLibrary
+    ? quickSetupAddOnlineVideos(videoLibrary, profile)
+    : { added: 0, titles: [], ids: [], categories: [] }
   const mode = profile.mode
 
   // 拷贝归属：本方案导入并拷贝进网课库的文件（清除方案时一并删除）；重跑换文件夹时旧拷贝变孤儿，写成功后清掉
@@ -3196,16 +3350,19 @@ function applyQuickSetup(profile, options) {
     ])]
     staleCopies = previousCopies.filter((rel) => !keepPrevious(rel))
     const prevImported = importedBlock && typeof importedBlock === 'object' ? importedBlock : {}
-    importedBlock = (importResult || urlPaths.length) ? {
+    importedBlock = (importResult || urlPaths.length || onlineResult.added) ? {
       folder: importResult ? importResult.folder : (prevImported.folder || ''),
       inside_library: importResult ? importResult.insideLibrary === true : prevImported.inside_library === true,
       category: importResult ? importResult.category : (prevImported.category || ''),
       found: importResult ? importResult.found : (Number(prevImported.found) || 0),
       truncated: importResult ? importResult.truncated === true : prevImported.truncated === true,
-      added: (importResult ? importResult.added : 0) + urlRegistered.added,
+      added: (importResult ? importResult.added : 0) + urlRegistered.added + onlineResult.added,
       skipped: importResult ? importResult.skipped : 0,
       url_files: urlPaths,
       copies: ownedCopies,
+      online: onlineResult.added,
+      online_ids: onlineResult.ids,
+      online_titles: onlineResult.titles,
     } : null
   }
 
@@ -3222,13 +3379,15 @@ function applyQuickSetup(profile, options) {
       folder: importResult.folder,
       category: importResult.category,
       found: importResult.found,
-      added: importResult.added,
+      added: importResult.added + onlineResult.added,
       skipped: importResult.skipped,
       truncated: importResult.truncated === true,
       urlFiles: urlRegistered.added,
-      titles: importResult.titles,
-    } : (urlRegistered.added > 0 ? { folder: '', category: '', found: urlRegistered.added, added: urlRegistered.added, skipped: 0, truncated: false, urlFiles: urlRegistered.added, titles: [] } : null),
+      online: onlineResult.added,
+      titles: importResult.titles.concat(onlineResult.titles),
+    } : ((urlRegistered.added > 0 || onlineResult.added > 0) ? { folder: '', category: '', found: urlRegistered.added + onlineResult.added, added: urlRegistered.added + onlineResult.added, skipped: 0, truncated: false, urlFiles: urlRegistered.added, online: onlineResult.added, titles: onlineResult.titles } : null),
     urlFiles: urlRegistered.added,
+    onlineVideos: onlineResult.added,
   }
   const files = []
   if (wants.resource) files.push({ key: 'subject', file: SUBJECT_CONFIG_FILE, label: '科目配置.json', data: subjectConfig })
@@ -3269,15 +3428,17 @@ function applyQuickSetup(profile, options) {
     notes: wants.sticky ? 3 : 0,
     videoCategories: wants.course && videoLibrary ? videoLibrary.categories.length : 0,
     urlFiles: wants.course ? urlRegistered.added : 0,
+    onlineVideos: wants.course ? onlineResult.added : 0,
     imported: importResult ? {
       folder: importResult.folder,
       category: importResult.category,
       found: importResult.found,
-      added: importResult.added,
+      added: importResult.added + onlineResult.added,
       skipped: importResult.skipped,
       truncated: importResult.truncated === true,
       urlFiles: urlRegistered.added,
-    } : (urlRegistered.added > 0 ? { folder: '', category: '', found: urlRegistered.added, added: urlRegistered.added, skipped: 0, truncated: false, urlFiles: urlRegistered.added } : null),
+      online: onlineResult.added,
+    } : ((urlRegistered.added > 0 || onlineResult.added > 0) ? { folder: '', category: '', found: urlRegistered.added + onlineResult.added, added: urlRegistered.added + onlineResult.added, skipped: 0, truncated: false, urlFiles: urlRegistered.added, online: onlineResult.added } : null),
     resources: profile.resources,
     video: profile.video,
     modules: profile.modules,
@@ -3359,11 +3520,12 @@ function applyQuickSetup(profile, options) {
       folder: importResult.folder,
       category: importResult.category,
       found: importResult.found,
-      added: importResult.added,
+      added: importResult.added + onlineResult.added,
       skipped: importResult.skipped,
       truncated: importResult.truncated === true,
       urlFiles: urlRegistered.added,
-    } : (urlRegistered.added > 0 ? { folder: '', category: '', found: urlRegistered.added, added: urlRegistered.added, skipped: 0, truncated: false, urlFiles: urlRegistered.added } : null),
+      online: onlineResult.added,
+    } : ((urlRegistered.added > 0 || onlineResult.added > 0) ? { folder: '', category: '', found: urlRegistered.added + onlineResult.added, added: urlRegistered.added + onlineResult.added, skipped: 0, truncated: false, urlFiles: urlRegistered.added, online: onlineResult.added } : null),
     preview,
   }
 }
@@ -3835,21 +3997,21 @@ function normalizeScheduleCalendar(raw) {
 function defaultScheduleCalendar() {
   const semester = defaultScheduleSemester()
   const courses = [
-    { id: 'demo_c1', name: '专业导论', weekday: 1, start_period: 1, end_period: 2, location: '教二楼 302', teacher: '张老师', week_start: 1, week_end: 16, week_parity: 'all', note: '第一章 课程导论 · 提前 10 分钟到教室', demo: true },
+    { id: 'demo_c1', name: '自动控制原理', weekday: 1, start_period: 1, end_period: 2, location: '教二楼 302', teacher: '张老师', week_start: 1, week_end: 16, week_parity: 'all', note: '第三章 根轨迹 · 提前 10 分钟到教室', demo: true },
     { id: 'demo_c2', name: '高等数学', weekday: 2, start_period: 3, end_period: 4, location: '阶梯教室 101', teacher: '李老师', week_start: 1, week_end: 16, week_parity: 'all', note: '带好习题册与计算器', demo: true },
     { id: 'demo_c3', name: '大学英语', weekday: 3, start_period: 3, end_period: 4, location: '南教 201', teacher: '王老师', week_start: 1, week_end: 16, week_parity: 'all', note: '', demo: true },
-    { id: 'demo_c4', name: '大学物理', weekday: 4, start_period: 5, end_period: 6, location: '实验楼 B204', teacher: '陈老师', week_start: 1, week_end: 16, week_parity: 'all', note: '实验课 · 预习实验指导书', demo: true },
-    { id: 'demo_c5', name: '线性代数', weekday: 5, start_period: 3, end_period: 4, location: '教三楼 105', teacher: '周老师', week_start: 1, week_end: 16, week_parity: 'all', note: '第三章 线性方程组', demo: true },
-    { id: 'demo_c6', name: '程序设计基础', weekday: 5, start_period: 7, end_period: 8, location: '计算机楼 205', teacher: '赵老师', week_start: 1, week_end: 16, week_parity: 'all', note: '上机课 · 带好笔记本', demo: true },
+    { id: 'demo_c4', name: '模拟电子技术', weekday: 4, start_period: 5, end_period: 6, location: '实验楼 B204', teacher: '陈老师', week_start: 1, week_end: 16, week_parity: 'all', note: '实验课 · 预习共射放大电路', demo: true },
+    { id: 'demo_c5', name: '信号与系统', weekday: 5, start_period: 3, end_period: 4, location: '教三楼 105', teacher: '周老师', week_start: 1, week_end: 16, week_parity: 'all', note: '第四章 傅里叶变换', demo: true },
+    { id: 'demo_c6', name: '工程力学', weekday: 5, start_period: 7, end_period: 8, location: '教一楼 208', teacher: '赵老师', week_start: 1, week_end: 16, week_parity: 'all', note: '习题课 · 带直尺', demo: true },
   ]
   const events = [
-    { id: 'demo_e1', title: '周五复盘：整理线性代数第 3 章公式', date: '2026-12-18', time: '19:30', type: 'note', note: '把矩阵初等变换整理成一张思维导图，顺手过一遍本周错题。', done: false, demo: true },
-    { id: 'demo_e2', title: '交大学物理实验报告', date: '2026-12-21', time: '20:00', type: 'todo', note: '整理实验数据与误差分析两部分，附实验记录。', done: false, demo: true },
-    { id: 'demo_e3', title: '高等数学阶段自测', date: '2026-12-24', time: '09:00', type: 'exam', note: '第三章至第五章，限时 2 小时，做完先对答案标记薄弱点。', done: false, demo: true },
+    { id: 'demo_e1', title: '周五复盘：整理信号与系统第 4 章公式', date: '2026-12-18', time: '19:30', type: 'note', note: '把傅里叶变换性质画成一张思维导图，顺手过一遍本周错题。', done: false, demo: true },
+    { id: 'demo_e2', title: '交自动控制原理实验报告', date: '2026-12-21', time: '20:00', type: 'todo', note: '整理根轨迹与频域分析两部分，附仿真截图。', done: false, demo: true },
+    { id: 'demo_e3', title: '自动控制原理模拟自测', date: '2026-12-24', time: '09:00', type: 'exam', note: '第三章至第五章，限时 2 小时，做完先对答案标记薄弱点。', done: false, demo: true },
     { id: 'demo_e4', title: '期末考试周开始', date: '2027-01-11', time: '09:00', type: 'exam', note: '各科具体安排以教务处通知为准。', done: false, demo: true },
     { id: 'demo_e5', title: '寒假开始', date: '2027-02-01', time: '', type: 'event', note: '2027-02-01 至 2027-02-28。', done: false, demo: true },
     { id: 'demo_e6', title: '第二学期开课', date: '2027-03-01', time: '08:00', type: 'event', note: '2 月 27–28 日报到，3 月 1 日正式上课。', done: false, demo: true },
-    { id: 'demo_e7', title: '研究生考试初试', date: '2028-12-23', time: '08:30', type: 'exam', note: '以官方公告为准，按阶段稳步推进。', done: false, demo: true },
+    { id: 'demo_e7', title: '考研初试', date: '2028-12-23', time: '08:30', type: 'exam', note: '以官方公告为准，按阶段稳步推进。', done: false, demo: true },
   ]
   return { semester, ...normalizeScheduleCalendar({ courses, events }) }
 }
@@ -4114,6 +4276,10 @@ function videoPublic(record, history) {
     subtitle_url: record.subtitle
       ? `${VIDEO_SUBTITLE_ROUTE}?id=${encodeURIComponent(record.id)}`
       : '',
+    subtitle_job: (() => {
+      const job = videoSubtitleActiveJob(record.id)
+      return job ? videoSubtitleJobPublic(job) : null
+    })(),
     history: history.items[record.id] || null,
   }
 }
@@ -4430,6 +4596,880 @@ function handleImmersiveWallpaperRequest(request) {
 
 let videoWrite = Promise.resolve()
 
+// ── 网课内例题练习与自动批改（独立文件 05-工具/网课例题.json，不改网课库与学习台账） ──
+const VIDEO_EXERCISE_TYPES = new Set(['choice', 'fill', 'judge', 'short'])
+const VIDEO_EXERCISE_MAX_PER_VIDEO = 100
+const VIDEO_EXERCISE_MAX_ATTEMPTS = 3000
+let videoExerciseWrite = Promise.resolve()
+
+function videoExerciseId(prefix) {
+  return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(16).slice(2, 8)}`
+}
+
+function videoExerciseClean(value, max) {
+  return String(value === undefined || value === null ? '' : value)
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, max)
+}
+
+function videoExerciseNorm(value) {
+  return String(value === undefined || value === null ? '' : value)
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[×✕]/g, '*')
+    .replace(/[÷]/g, '/')
+    .replace(/[−–—]/g, '-')
+    .replace(/、/g, ',')
+    .replace(/\s+/g, '')
+    .replace(/[。；;]+$/g, '')
+}
+
+function videoExerciseNumber(value) {
+  const text = String(value === undefined || value === null ? '' : value).trim().replace(/^\+/, '')
+  if (!/^-?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(text)) return null
+  const n = Number(text)
+  return Number.isFinite(n) ? n : null
+}
+
+function videoExerciseJudge(value) {
+  const text = String(value === undefined || value === null ? '' : value).trim().normalize('NFKC').toLowerCase()
+  if (['true', 't', '1', '对', '正确', '是', '√', '✓'].includes(text)) return 'true'
+  if (['false', 'f', '0', '错', '错误', '否', '×', '✗'].includes(text)) return 'false'
+  return ''
+}
+
+function videoExerciseSplitList(value, maxItems, maxLen) {
+  const raw = Array.isArray(value) ? value : String(value === undefined || value === null ? '' : value).split(/[|\n]+/)
+  const out = []
+  for (const item of raw) {
+    const text = videoExerciseClean(item, maxLen || 180)
+    if (text && !out.includes(text)) out.push(text)
+    if (out.length >= (maxItems || 12)) break
+  }
+  return out
+}
+
+function videoExerciseKeywords(value) {
+  const raw = Array.isArray(value) ? value : String(value === undefined || value === null ? '' : value).split(/[|\n,，;；、]+/)
+  const out = []
+  for (const item of raw) {
+    const text = videoExerciseClean(item, 60)
+    if (text && !out.includes(text)) out.push(text)
+    if (out.length >= 12) break
+  }
+  return out
+}
+
+function videoExerciseOptionLetter(index) {
+  return String.fromCharCode(65 + Math.max(0, Math.min(5, Number(index) || 0)))
+}
+
+function videoExerciseAnswerDisplay(question) {
+  if (question.type === 'choice') {
+    const idx = Math.max(0, question.answer.charCodeAt(0) - 65)
+    const opt = question.options[idx] || ''
+    return `${question.answer}. ${opt}`.trim()
+  }
+  if (question.type === 'judge') return question.answer === 'true' ? '正确' : '错误'
+  if (question.type === 'fill') return (question.accepted && question.accepted.length ? question.accepted : [question.answer]).join(' / ')
+  if (question.keywords && question.keywords.length) {
+    return `${question.answer || '（按关键词批改）'} · 关键词：${question.keywords.join('、')}`
+  }
+  return question.answer || ''
+}
+
+function videoExerciseGrade(question, answer) {
+  const rawAnswer = String(answer === undefined || answer === null ? '' : answer).trim()
+  if (!rawAnswer) return { error: '请先作答再提交批改' }
+  const normAnswer = videoExerciseNorm(rawAnswer)
+  const base = {
+    correct: false,
+    score: 0,
+    matched_keywords: [],
+    total_keywords: 0,
+    correct_answer: videoExerciseAnswerDisplay(question),
+  }
+  if (question.type === 'choice') {
+    let picked = rawAnswer.normalize('NFKC').trim().toUpperCase()
+    if (/^[1-6]$/.test(picked)) picked = videoExerciseOptionLetter(Number(picked) - 1)
+    const letter = /^[A-F]$/.test(picked) ? picked : ''
+    const correct = Boolean(letter && letter === question.answer)
+    return { ...base, correct, score: correct ? 100 : 0 }
+  }
+  if (question.type === 'judge') {
+    const picked = videoExerciseJudge(rawAnswer)
+    const correct = Boolean(picked && picked === question.answer)
+    return { ...base, correct, score: correct ? 100 : 0 }
+  }
+  if (question.type === 'fill') {
+    const accepted = Array.isArray(question.accepted) && question.accepted.length ? question.accepted : [question.answer]
+    const answerNum = videoExerciseNumber(normAnswer)
+    let correct = false
+    for (const item of accepted) {
+      const needle = videoExerciseNorm(item)
+      if (!needle) continue
+      if (normAnswer && normAnswer === needle) { correct = true; break }
+      const targetNum = videoExerciseNumber(needle)
+      if (answerNum !== null && targetNum !== null) {
+        const diff = Math.abs(answerNum - targetNum)
+        if (diff <= 1e-6 * Math.max(1, Math.abs(answerNum), Math.abs(targetNum))) { correct = true; break }
+      }
+    }
+    return { ...base, correct, score: correct ? 100 : 0 }
+  }
+  // 简答：有批改关键词时按命中比例给分（≥60% 且至少命中 1 个算正确）；没填关键词则按参考答案精确匹配。
+  const keywords = Array.isArray(question.keywords) ? question.keywords.filter(Boolean) : []
+  if (keywords.length) {
+    const matched = keywords.filter((word) => {
+      const needle = videoExerciseNorm(word)
+      return needle && normAnswer.includes(needle)
+    })
+    const ratio = matched.length / keywords.length
+    const correct = matched.length > 0 && ratio >= 0.6
+    return {
+      ...base,
+      correct,
+      score: Math.round(ratio * 100),
+      matched_keywords: matched,
+      total_keywords: keywords.length,
+    }
+  }
+  const correct = Boolean(normAnswer && normAnswer === videoExerciseNorm(question.answer))
+  return { ...base, correct, score: correct ? 100 : 0 }
+}
+
+function normalizeVideoExerciseQuestion(raw) {
+  if (!raw || typeof raw !== 'object') return { ok: false, error: '例题内容格式不正确' }
+  const videoId = videoExerciseClean(raw.video_id, 100)
+  if (!videoId) return { ok: false, error: '缺少网课 ID' }
+  const type = String(raw.type || '')
+  if (!VIDEO_EXERCISE_TYPES.has(type)) return { ok: false, error: '题型只能是单选、填空、判断或简答' }
+  const stem = videoExerciseClean(raw.stem, 1000)
+  if (!stem) return { ok: false, error: '题干不能为空' }
+  const explanation = videoExerciseClean(raw.explanation, 1200)
+  const now = new Date().toISOString()
+  const existingId = videoExerciseClean(raw.id, 80)
+  const base = {
+    id: existingId && /^[a-zA-Z0-9_-]{4,80}$/.test(existingId) ? existingId : videoExerciseId('q'),
+    video_id: videoId,
+    type,
+    stem,
+    explanation,
+    created_at: String(raw.created_at || now),
+    updated_at: now,
+  }
+  if (type === 'choice') {
+    const rawOptions = Array.isArray(raw.options) ? raw.options : []
+    const options = []
+    for (const item of rawOptions.slice(0, 6)) {
+      const text = videoExerciseClean(item, 240)
+      if (text) options.push(text)
+    }
+    if (options.length < 2) return { ok: false, error: '单选题至少需要 2 个选项' }
+    let letter = String(raw.answer || 'A').trim().normalize('NFKC').toUpperCase()
+    if (/^[1-6]$/.test(letter)) letter = videoExerciseOptionLetter(Number(letter) - 1)
+    if (!/^[A-F]$/.test(letter)) return { ok: false, error: '请选择单选题的正确答案选项' }
+    if (letter.charCodeAt(0) - 65 >= options.length) return { ok: false, error: '正确答案选项超出了选项数量' }
+    return { ok: true, value: { ...base, options, answer: letter, accepted: [letter], keywords: [] } }
+  }
+  if (type === 'judge') {
+    const answer = videoExerciseJudge(raw.answer)
+    if (!answer) return { ok: false, error: '判断题答案只能选正确或错误' }
+    return { ok: true, value: { ...base, options: ['正确', '错误'], answer, accepted: [answer], keywords: [] } }
+  }
+  if (type === 'fill') {
+    const accepted = videoExerciseSplitList(Array.isArray(raw.accepted) ? raw.accepted : raw.answer, 12, 180)
+    if (!accepted.length) return { ok: false, error: '填空题至少填写一个正确答案' }
+    return { ok: true, value: { ...base, options: [], answer: accepted[0], accepted, keywords: [] } }
+  }
+  const answer = videoExerciseClean(raw.answer, 1000)
+  const keywords = videoExerciseKeywords(raw.keywords)
+  if (!answer && !keywords.length) return { ok: false, error: '简答题需要填写参考答案或批改关键词' }
+  return { ok: true, value: { ...base, options: [], answer, accepted: answer ? [answer] : [], keywords } }
+}
+
+function readVideoExerciseStore() {
+  let raw = {}
+  try {
+    raw = JSON.parse(fs.readFileSync(VIDEO_EXERCISE_FILE, 'utf8'))
+  } catch (error) {
+    if (error && error.code !== 'ENOENT') console.warn('[control-workbench] 读取网课例题失败：', error)
+  }
+  const questions = []
+  const seen = new Set()
+  for (const item of Array.isArray(raw.questions) ? raw.questions : []) {
+    const checked = normalizeVideoExerciseQuestion(item)
+    if (!checked.ok || seen.has(checked.value.id)) continue
+    seen.add(checked.value.id)
+    questions.push(checked.value)
+  }
+  const attempts = []
+  for (const item of Array.isArray(raw.attempts) ? raw.attempts : []) {
+    if (!item || typeof item !== 'object') continue
+    const questionId = videoExerciseClean(item.question_id, 80)
+    const videoId = videoExerciseClean(item.video_id, 100)
+    if (!questionId || !videoId) continue
+    attempts.push({
+      id: videoExerciseClean(item.id, 80) || videoExerciseId('a'),
+      question_id: questionId,
+      video_id: videoId,
+      answer: String(item.answer === undefined || item.answer === null ? '' : item.answer).slice(0, 1200),
+      correct: item.correct === true,
+      score: Math.max(0, Math.min(100, Math.round(Number(item.score) || 0))),
+      matched_keywords: Array.isArray(item.matched_keywords) ? item.matched_keywords.map((x) => String(x || '')).filter(Boolean).slice(0, 12) : [],
+      total_keywords: Math.max(0, Math.round(Number(item.total_keywords) || 0)),
+      created_at: String(item.created_at || ''),
+    })
+  }
+  return { version: 1, updated_at: raw.updated_at || null, questions, attempts }
+}
+
+function saveVideoExerciseStore(store) {
+  const next = {
+    version: 1,
+    updated_at: new Date().toISOString(),
+    questions: Array.isArray(store.questions) ? store.questions : [],
+    attempts: Array.isArray(store.attempts) ? store.attempts.slice(-VIDEO_EXERCISE_MAX_ATTEMPTS) : [],
+  }
+  writeJsonAtomic(VIDEO_EXERCISE_FILE, next)
+  return next
+}
+
+function videoExercisePayload(store, videoId) {
+  const id = String(videoId || '').trim()
+  const questions = store.questions.filter((item) => item.video_id === id)
+  const questionIds = new Set(questions.map((item) => item.id))
+  const attempts = store.attempts
+    .filter((item) => item.video_id === id || questionIds.has(item.question_id))
+    .slice()
+    .sort((a, b) => String(a.created_at || '').localeCompare(String(b.created_at || '')))
+  const attempted = new Set(attempts.map((item) => item.question_id))
+  const latest = new Map()
+  for (const item of attempts) latest.set(item.question_id, item)
+  const mastered = questions.filter((q) => {
+    const last = latest.get(q.id)
+    return Boolean(last && last.correct)
+  }).length
+  const correctCount = attempts.filter((item) => item.correct).length
+  return {
+    ok: true,
+    video_id: id,
+    questions,
+    attempts,
+    stats: {
+      questions: questions.length,
+      attempted: attempted.size,
+      mastered,
+      attempts: attempts.length,
+      accuracy: attempts.length ? Math.round((correctCount / attempts.length) * 100) : 0,
+    },
+  }
+}
+
+// ── 网课例题自动识别：只从课程真实字幕 / 章节要点 / 笔记里提取「有明确答案」的例题，不编造题目 ──
+function videoExerciseStemKey(value) {
+  return String(value || '').toLowerCase().replace(/[\s\p{P}\p{S}]+/gu, '');
+}
+
+function videoExerciseSameQuestion(a, b) {
+  const stemA = videoExerciseStemKey(a && a.stem)
+  const stemB = videoExerciseStemKey(b && b.stem)
+  if (!stemA || !stemB) return false
+  if (stemA === stemB) return true
+  // 同一例题可能同时出现在字幕与章节要点中，摘要会截短题干；只在题型、
+  // 答案和完整选项都一致，且题干互为包含关系时去重，避免误删不同题。
+  if (String(a && a.type || '') !== String(b && b.type || '')) return false
+  const answerA = String(a && (a.answer || (Array.isArray(a.accepted) ? a.accepted[0] : '')) || '').trim().toLowerCase()
+  const answerB = String(b && (b.answer || (Array.isArray(b.accepted) ? b.accepted[0] : '')) || '').trim().toLowerCase()
+  if (!answerA || answerA !== answerB) return false
+  const optionsA = (Array.isArray(a && a.options) ? a.options : []).map(videoExerciseStemKey).filter(Boolean).join('|')
+  const optionsB = (Array.isArray(b && b.options) ? b.options : []).map(videoExerciseStemKey).filter(Boolean).join('|')
+  if (!optionsA || optionsA !== optionsB || Math.min(stemA.length, stemB.length) < 6) return false
+  return stemA.includes(stemB) || stemB.includes(stemA)
+}
+
+function videoExerciseOutlineText(outline) {
+  if (!outline || typeof outline !== 'object') return '';
+  const lines = [];
+  if (outline.summary) lines.push(String(outline.summary));
+  if (Array.isArray(outline.terms) && outline.terms.length) lines.push(outline.terms.join(' '));
+  for (const chapter of Array.isArray(outline.chapters) ? outline.chapters : []) {
+    if (!chapter) continue;
+    if (chapter.title) lines.push(String(chapter.title));
+    if (chapter.summary) lines.push(String(chapter.summary));
+    for (const detail of Array.isArray(chapter.details) ? chapter.details : []) {
+      if (detail && detail.text) lines.push(String(detail.text));
+    }
+    for (const point of Array.isArray(chapter.points) ? chapter.points : []) lines.push(String(point));
+    for (const key of Array.isArray(chapter.keys) ? chapter.keys : []) lines.push(String(key));
+    if (chapter.hint) lines.push(String(chapter.hint));
+  }
+  return lines.filter(Boolean).join('\n');
+}
+
+function videoExerciseParseExamples(rawText) {
+  const text = String(rawText || '').replace(/\r/g, '\n').replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ').trim();
+  const result = { candidates: [], skippedNoAnswer: 0, markers: 0 };
+  if (!text) return result;
+  const markerRe = /(?:【\s*例题?\s*(?:\d+|[一二三四五六七八九十]+)?\s*】|例\s*(?:\d+|[一二三四五六七八九十]+)\s*[：:.、．]|例题\s*(?:\d+|[一二三四五六七八九十]+)?\s*[：:.、．]?)/g;
+  const marks = [];
+  let hit;
+  while ((hit = markerRe.exec(text)) && marks.length < 240) {
+    marks.push({ index: hit.index, end: markerRe.lastIndex, marker: hit[0] });
+  }
+  result.markers = marks.length;
+  if (!marks.length) return result;
+  const cleanLine = (value, maxLen) => String(value || '').replace(/\s+/g, ' ').replace(/^[\s，,。；;：:、．.]+|[\s，,。；;：:、．.]+$/g, '').trim().slice(0, maxLen);
+  const answerIndexRe = /(?:参考\s*答案|正确\s*答案|答案|故选|解析|解\s*[：:])/;
+  for (let i = 0; i < marks.length && result.candidates.length < 12; i += 1) {
+    const rawBlock = text.slice(marks[i].end, i + 1 < marks.length ? marks[i + 1].index : text.length);
+    const block = String(rawBlock || '').replace(/^[\s：:.、．]+/, '').replace(/[ \t]+/g, ' ').trim().slice(0, 2400);
+    if (block.length < 10) continue;
+    const answerMark = block.match(answerIndexRe);
+    const answerStart = answerMark ? answerMark.index : block.length;
+    const beforeAnswer = block.slice(0, answerStart);
+    // 找出 A/B/C/D 选项位置，要求从 A 开始且连续，避免把公式或英文缩写误认成选项
+    const optionRe = /(?:^|(?<=[\s，,。；;：:、]))([A-F])\s*[\.．、:：)）]\s*/g;
+    const optionHits = [];
+    let om;
+    while ((om = optionRe.exec(beforeAnswer))) {
+      optionHits.push({ letter: om[1], start: om.index, contentStart: om.index + om[0].length });
+    }
+    const seq = [];
+    let expected = 'A';
+    for (const opt of optionHits) {
+      if (opt.letter !== expected) continue;
+      seq.push(opt);
+      expected = String.fromCharCode(expected.charCodeAt(0) + 1);
+      if (seq.length >= 4) break;
+    }
+    const explicitChoice = block.match(/(?:参考\s*答案|正确\s*答案|答案)\s*[：:]?\s*[（(]?\s*([A-F])\s*[）)]?(?![A-Za-z])/) || block.match(/故\s*选\s*[：:]?\s*([A-F])(?![A-Za-z])/);
+    if (seq.length >= 2 && seq[0].letter === 'A') {
+      const stem = cleanLine(beforeAnswer.slice(0, seq[0].start), 600);
+      const options = [];
+      for (let oi = 0; oi < seq.length; oi += 1) {
+        const end = oi + 1 < seq.length ? seq[oi + 1].start : beforeAnswer.length;
+        options.push(cleanLine(beforeAnswer.slice(seq[oi].contentStart, end), 180));
+      }
+      if (stem.length >= 6 && options.every((item) => item.length >= 1)) {
+        const chosen = explicitChoice ? String(explicitChoice[1] || '').toUpperCase() : '';
+        if (chosen && chosen.charCodeAt(0) - 65 < options.length) {
+          const explanation = answerMark ? cleanLine(block.slice(answerMark.index).replace(/^(?:参考\s*答案|正确\s*答案|答案)\s*[：:]?\s*\(?[A-F]\)?\s*[。；;，,]?\s*/, '').slice(0, 700), 600) : '';
+          result.candidates.push({ type: 'choice', stem, options, answer: chosen, explanation });
+          continue;
+        }
+      }
+    }
+    const answerMatch = block.match(/(?:参考\s*答案|正确\s*答案|答案)\s*[：:]\s*([^\n]{1,220})/);
+    if (seq.length >= 2) {
+      // 有选项但没有明确答案的题不降级成填空，避免把选项串当答案
+      result.skippedNoAnswer += 1;
+      continue;
+    }
+    if (!answerMatch) {
+      if (seq.length >= 2 || /例题?/.test(marks[i].marker)) result.skippedNoAnswer += 1;
+      continue;
+    }
+    const answerLine = cleanLine(answerMatch[1], 180);
+    const stemOnly = cleanLine(block.slice(0, answerMatch.index), 600);
+    if (!answerLine || stemOnly.length < 6) { result.skippedNoAnswer += 1; continue; }
+    const judgeValue = answerLine.replace(/[。；;，,\s]/g, '');
+    const judgeMap = { '正确': 'true', '对': 'true', '√': 'true', 'T': 'true', 'true': 'true', '错误': 'false', '错': 'false', '×': 'false', 'F': 'false', 'false': 'false' };
+    if (Object.prototype.hasOwnProperty.call(judgeMap, judgeValue)) {
+      const explanation = cleanLine(block.slice(answerMatch.index + answerMatch[0].length).replace(/^[。；;，,\s]+/, ''), 500);
+      result.candidates.push({ type: 'judge', stem: stemOnly, answer: judgeMap[judgeValue], explanation });
+      continue;
+    }
+    // 填空：答案行只接受短答案，过长或包含多句的视为解答题，不自动导入以免误判
+    if (answerLine.length <= 60 && !/[。！？!?]/.test(answerLine)) {
+      const accepted = answerLine.split(/[；;]|或|\//).map((part) => cleanLine(part, 60)).filter(Boolean).slice(0, 4);
+      if (accepted.length) {
+        result.candidates.push({ type: 'fill', stem: stemOnly, answer: accepted[0], accepted, explanation: '' });
+        continue;
+      }
+    }
+    result.skippedNoAnswer += 1;
+  }
+  return result;
+}
+
+function handleVideoExerciseRequest(request) {
+  if (request.method === 'GET') {
+    let videoId = ''
+    try {
+      const url = new URL(request.url || '')
+      videoId = String(url.searchParams.get('video_id') || '').trim()
+    } catch { /* ignore */ }
+    if (!videoId) return jsonResponse({ ok: false, error: '缺少 video_id' }, 400)
+    const lib = readVideoLibrary()
+    if (!lib.videos.some((item) => item.id === videoId)) return jsonResponse({ ok: false, error: '找不到这节网课' }, 404)
+    return jsonResponse(videoExercisePayload(readVideoExerciseStore(), videoId))
+  }
+  const task = videoExerciseWrite.then(async () => {
+    let body
+    try { body = await request.json() } catch { return jsonResponse({ ok: false, error: '请求体不是 JSON' }, 400) }
+    const action = String(body && body.action || '')
+    const store = readVideoExerciseStore()
+    const lib = readVideoLibrary()
+    if (action === 'extract') {
+      const videoId = videoExerciseClean(body.video_id, 100)
+      const record = lib.videos.find((item) => item.id === videoId)
+      if (!record) return jsonResponse({ ok: false, error: '找不到这节网课' }, 404)
+      const outlines = readVideoOutlines()
+      let outline = outlines.items[videoId] || null
+      const subtitleText = record.source === 'local' ? readVideoSubtitle(record) : ''
+      let outlineError = ''
+      if (!outline && (record.source === 'url' || !subtitleText)) {
+        try {
+          outline = await videoOutlineBuildForRecord(record)
+          outlines.items[videoId] = outline
+          saveVideoOutlines(outlines)
+        } catch (error) {
+          outlineError = error && error.message ? error.message : String(error)
+        }
+      }
+      const cueText = subtitleText ? videoOutlineParseCues(subtitleText).map((cue) => cue.text).join('\n') : ''
+      const outlineText = videoExerciseOutlineText(outline)
+      const notesText = record.notes ? String(record.notes) : ''
+      const markerText = (Array.isArray(record.markers) ? record.markers : []).map((item) => item && item.label ? String(item.label) : '').filter(Boolean).join('\n')
+      const text = [cueText, outlineText, notesText, markerText].filter(Boolean).join('\n')
+      const sourceLabel = cueText ? '课程字幕' : (outlineText ? '章节要点 / 课程目录' : (notesText ? '重点笔记' : (markerText ? '时间节点' : '')))
+      if (!text.trim()) {
+        return jsonResponse({
+          ...videoExercisePayload(store, videoId),
+          extracted: 0, added: 0, skipped_duplicate: 0, skipped_no_answer: 0, source: '',
+          message: outlineError ? `读取课程内容失败：${outlineError}` : '这节网课还没有字幕、章节要点或重点笔记，暂时没有可识别的例题来源。先上传字幕 / 生成章节要点后再试。',
+        })
+      }
+      const parsed = videoExerciseParseExamples(text)
+      const existingKeys = new Set(store.questions.filter((item) => item.video_id === videoId).map((item) => videoExerciseStemKey(item.stem)))
+      const existingCount = store.questions.filter((item) => item.video_id === videoId).length
+      let remaining = Math.max(0, VIDEO_EXERCISE_MAX_PER_VIDEO - existingCount)
+      const added = []
+      let skippedDuplicate = 0
+      for (const candidate of parsed.candidates) {
+        if (remaining <= 0) break
+        const key = videoExerciseStemKey(candidate.stem)
+        const nearDuplicate = store.questions.some((item) => item.video_id === videoId && videoExerciseSameQuestion(item, candidate))
+        if (!key || existingKeys.has(key) || nearDuplicate) { skippedDuplicate += 1; continue }
+        const checked = normalizeVideoExerciseQuestion({ ...candidate, video_id: videoId, id: '', explanation: candidate.explanation || `自动识别来源：${sourceLabel}` })
+        if (!checked.ok) continue
+        store.questions.push(checked.value)
+        existingKeys.add(key)
+        added.push(checked.value)
+        remaining -= 1
+      }
+      if (added.length) saveVideoExerciseStore(store)
+      const parts = []
+      parts.push(added.length ? `已从${sourceLabel || '课程内容'}识别并导入 ${added.length} 道例题` : `已扫描${sourceLabel || '课程内容'}，没有新增例题`)
+      if (skippedDuplicate) parts.push(`跳过重复 ${skippedDuplicate} 道`)
+      if (parsed.skippedNoAnswer) parts.push(`另有 ${parsed.skippedNoAnswer} 个例题片段缺少明确答案，未自动导入`)
+      if (!added.length && !parsed.candidates.length) parts.push('自动识别只导入题干、选项与明确答案都出现的例题，不会编造答案')
+      if (outlineError) parts.push(`章节要点读取提示：${outlineError}`)
+      return jsonResponse({
+        ...videoExercisePayload(store, videoId),
+        extracted: parsed.candidates.length,
+        added: added.length,
+        skipped_duplicate: skippedDuplicate,
+        skipped_no_answer: parsed.skippedNoAnswer,
+        source: sourceLabel,
+        message: `${parts.join('；')}。`,
+      })
+    }
+    if (action === 'create') {
+      const videoId = videoExerciseClean(body.video_id, 100)
+      if (!lib.videos.some((item) => item.id === videoId)) return jsonResponse({ ok: false, error: '找不到这节网课' }, 404)
+      const count = store.questions.filter((item) => item.video_id === videoId).length
+      if (count >= VIDEO_EXERCISE_MAX_PER_VIDEO) return jsonResponse({ ok: false, error: `每节网课最多保存 ${VIDEO_EXERCISE_MAX_PER_VIDEO} 道例题` }, 400)
+      const checked = normalizeVideoExerciseQuestion({ ...body, video_id: videoId, id: '' })
+      if (!checked.ok) return jsonResponse({ ok: false, error: checked.error }, 400)
+      store.questions.push(checked.value)
+      saveVideoExerciseStore(store)
+      return jsonResponse({ ...videoExercisePayload(store, videoId), question: checked.value, message: '例题已保存' })
+    }
+    if (action === 'delete') {
+      const id = videoExerciseClean(body.id, 80)
+      const target = store.questions.find((item) => item.id === id)
+      if (!target) return jsonResponse({ ok: false, error: '找不到这道例题' }, 404)
+      store.questions = store.questions.filter((item) => item.id !== id)
+      store.attempts = store.attempts.filter((item) => item.question_id !== id)
+      saveVideoExerciseStore(store)
+      return jsonResponse({ ...videoExercisePayload(store, target.video_id), message: '例题已删除' })
+    }
+    if (action === 'attempt') {
+      const questionId = videoExerciseClean(body.question_id, 80)
+      const question = store.questions.find((item) => item.id === questionId)
+      if (!question) return jsonResponse({ ok: false, error: '找不到这道例题' }, 404)
+      const answer = String(body.answer === undefined || body.answer === null ? '' : body.answer).slice(0, 1200)
+      const result = videoExerciseGrade(question, answer)
+      if (result.error) return jsonResponse({ ok: false, error: result.error }, 400)
+      const attempt = {
+        id: videoExerciseId('a'),
+        question_id: question.id,
+        video_id: question.video_id,
+        answer: answer.slice(0, 1200),
+        correct: result.correct === true,
+        score: Number(result.score) || 0,
+        matched_keywords: Array.isArray(result.matched_keywords) ? result.matched_keywords : [],
+        total_keywords: Number(result.total_keywords) || 0,
+        created_at: new Date().toISOString(),
+      }
+      store.attempts.push(attempt)
+      saveVideoExerciseStore(store)
+      return jsonResponse({ ...videoExercisePayload(store, question.video_id), result, attempt, question })
+    }
+    return jsonResponse({ ok: false, error: `不支持的例题操作：${action || '空'}` }, 400)
+  })
+  videoExerciseWrite = task.catch(() => {})
+  return task
+}
+
+// ── 网课自动分类（本地规则匹配现有分类，只给建议；应用时由客户端逐条确认） ──
+const VIDEO_CLASSIFY_RULES = [
+  { key: 'auto-control', names: ['自动控制原理', '自动控制', '控制理论', '控制工程', '自控'], keywords: ['自动控制', '自控', '根轨迹', '伯德图', '奈奎斯特', '传递函数', '梅森', '劳斯', '稳态误差', '频域', '时域', '校正', '开环', '闭环', '控制系统'] },
+  { key: 'modern-control', names: ['现代控制理论', '现代控制', '状态空间'], keywords: ['状态空间', '能控性', '能观性', '李雅普诺夫', '状态反馈', '状态观测器', '最优控制'] },
+  { key: 'calculus', names: ['高等数学', '高数', '微积分'], keywords: ['高等数学', '高数', '微积分', '导数', '微分', '积分', '极限', '级数', '微分方程', '中值定理', '定积分', '不定积分'] },
+  { key: 'linear-algebra', names: ['线性代数', '线代'], keywords: ['线性代数', '线代', '矩阵', '行列式', '特征值', '特征向量', '线性方程组', '二次型'] },
+  { key: 'probability', names: ['概率论与数理统计', '概率论', '概率统计', '数理统计', '概率'], keywords: ['概率', '随机变量', '分布函数', '数学期望', '方差', '大数定律', '中心极限定理', '参数估计', '假设检验'] },
+  { key: 'circuits', names: ['电路原理', '电路分析', '电路基础', '电路'], keywords: ['电路', '电阻', '电容', '电感', '基尔霍夫', 'KCL', 'KVL', '戴维南', '诺顿', '节点电压', '回路电流', '正弦稳态', '三相电路', '一阶电路', '耦合电感'] },
+  { key: 'analog-electronics', names: ['模拟电子技术', '模拟电子', '模电'], keywords: ['模拟电子', '模电', '二极管', '三极管', '场效应管', '运算放大器', '运放', '放大电路', '负反馈', '功放'] },
+  { key: 'digital-electronics', names: ['数字电子技术', '数字电子', '数电'], keywords: ['数字电子', '数电', '逻辑门', '真值表', '卡诺图', '触发器', '时序逻辑', '组合逻辑', '计数器', '寄存器'] },
+  { key: 'signals', names: ['信号与系统', '信号系统', '信号'], keywords: ['信号与系统', '卷积', '傅里叶', '拉普拉斯变换', 'z变换', '采样定理', '冲激响应', '阶跃响应', '频谱'] },
+  { key: 'physics', names: ['大学物理', '物理'], keywords: ['大学物理', '物理', '质点', '牛顿定律', '动量', '电磁感应', '麦克斯韦', '热力学', '简谐振动', '波动光学'] },
+  { key: 'english', names: ['大学英语', '英语', '四六级', '考研英语'], keywords: ['大学英语', '英语', '四六级', '词汇', '阅读理解', '完形填空', '长难句', '听力', '作文'] },
+  { key: 'politics', names: ['思想政治', '政治', '马原', '毛概', '思修', '史纲'], keywords: ['思想政治', '马原', '毛概', '思修', '史纲', '马克思主义', '毛泽东', '思想道德', '中国近现代史'] },
+  { key: 'data-structure', names: ['数据结构'], keywords: ['数据结构', '链表', '栈', '队列', '二叉树', '图论', '排序算法', '哈希表', '时间复杂度'] },
+  { key: 'computer-organization', names: ['计算机组成原理', '计组'], keywords: ['计算机组成原理', '计组', '指令集', '流水线', '存储器', '总线', 'Cache'] },
+  { key: 'operating-system', names: ['操作系统'], keywords: ['操作系统', '进程', '线程', '死锁', '调度算法', '虚拟内存', '文件系统', '页表'] },
+  { key: 'computer-network', names: ['计算机网络', '计网'], keywords: ['计算机网络', '计网', 'TCP', 'UDP', 'HTTP', 'IP地址', '子网', '路由', '局域网', 'OSI'] },
+]
+
+function videoClassifyRuleFor(category) {
+  const cat = videoFindCompact(category)
+  if (!cat) return null
+  for (const rule of VIDEO_CLASSIFY_RULES) {
+    for (const name of rule.names) {
+      const short = videoFindCompact(name)
+      if (!short) continue
+      if (cat.includes(short) || (short.includes(cat) && cat.length >= 2)) return rule
+    }
+  }
+  return null
+}
+
+function videoClassifySuggestionFor(video, categories) {
+  const title = videoFindCompact(video && video.title)
+  const notes = videoFindCompact(video && video.notes)
+  if (!title && !notes) return null
+  let best = null
+  for (const category of categories) {
+    const name = String(category || '').trim()
+    if (!name || name === '未分类' || name === '全部') continue
+    const compact = videoFindCompact(name)
+    if (!compact) continue
+    let score = 0
+    const reasons = []
+    let titleDirect = false
+    if (title && compact.length >= 2 && title.includes(compact)) {
+      score += 8
+      titleDirect = true
+      reasons.push(`标题命中分类名「${name}」`)
+    } else if (notes && compact.length >= 2 && notes.includes(compact)) {
+      score += 3
+      reasons.push(`笔记命中分类名「${name}」`)
+    }
+    let short = compact
+    for (const suffix of ['原理', '理论', '概论', '基础', '教程', '技术', '分析', '导论', '方法']) {
+      if (short.endsWith(suffix) && short.length - suffix.length >= 2) {
+        short = short.slice(0, short.length - suffix.length)
+        break
+      }
+    }
+    if (short !== compact && short.length >= 2) {
+      if (title && title.includes(short)) {
+        score += 4
+        reasons.push(`标题命中关键词「${short}」`)
+      } else if (notes && notes.includes(short)) {
+        score += 2
+        reasons.push(`笔记命中关键词「${short}」`)
+      }
+    }
+    const rule = videoClassifyRuleFor(name)
+    if (rule) {
+      const hits = []
+      for (const keyword of rule.keywords) {
+        const needle = videoFindCompact(keyword)
+        if (!needle || needle.length < 2) continue
+        if ((title && title.includes(needle)) || (notes && notes.includes(needle))) hits.push(keyword)
+      }
+      if (hits.length) {
+        score += Math.min(8, hits.length * 2)
+        reasons.push(`匹配关键词：${hits.slice(0, 3).join('、')}`)
+      }
+    }
+    if (score <= 0) continue
+    const confidence = score >= 8 || (titleDirect && score >= 6) ? 'high' : score >= 4 ? 'medium' : 'low'
+    const candidate = {
+      video_id: video.id,
+      title: video.title || '未命名网课',
+      current_category: video.category || '未分类',
+      suggested_category: name,
+      score: Math.min(99, score),
+      confidence,
+      reasons: reasons.slice(0, 3),
+    }
+    if (!best || candidate.score > best.score) best = candidate
+  }
+  if (!best || best.suggested_category === (video.category || '未分类')) return null
+  return best
+}
+
+function videoClassifySuggestions(lib) {
+  const categories = Array.isArray(lib.categories) ? lib.categories : []
+  const out = []
+  for (const video of Array.isArray(lib.videos) ? lib.videos : []) {
+    const hit = videoClassifySuggestionFor(video, categories)
+    if (hit) out.push(hit)
+  }
+  out.sort((a, b) => {
+    const au = a.current_category === '未分类' ? 0 : 1
+    const bu = b.current_category === '未分类' ? 0 : 1
+    if (au !== bu) return au - bu
+    if (b.score !== a.score) return b.score - a.score
+    return String(a.title).localeCompare(String(b.title), 'zh-CN')
+  })
+  return out
+}
+
+function videoClassifyApply(lib, rawItems) {
+  const items = Array.isArray(rawItems) ? rawItems.slice(0, 500) : []
+  const validCats = new Set((lib.categories || []).filter((name) => name && name !== '全部'))
+  const byId = new Map((lib.videos || []).map((item) => [item.id, item]))
+  const updated = []
+  const skipped = []
+  const now = new Date().toISOString()
+  for (const raw of items) {
+    const id = String(raw && raw.id || '').trim()
+    const category = String(raw && raw.category || '').trim()
+    const video = byId.get(id)
+    if (!video) { skipped.push({ id, reason: '找不到这节网课' }); continue }
+    if (!category || !validCats.has(category)) { skipped.push({ id, reason: `目标分类「${category || '空'}」不存在` }); continue }
+    if (video.category === category) continue
+    video.category = category
+    video.updated_at = now
+    updated.push({ id: video.id, title: video.title, category })
+  }
+  return { updated, skipped }
+}
+
+// ── B 站课程列表解析与自选导入本地（复用一键配置的公开视频解析与下载能力） ──
+function videoBiliCollectItems(data, fallbackBvid) {
+  const baseBvid = String(data && data.bvid || fallbackBvid || '').trim()
+  const cleanTitle = (value, fallback) => videoFindCleanText(value).slice(0, 120) || fallback
+  const season = data && data.ugc_season && Array.isArray(data.ugc_season.sections) ? data.ugc_season.sections : []
+  const episodes = []
+  const seen = new Set()
+  for (const section of season) {
+    for (const episode of Array.isArray(section && section.episodes) ? section.episodes : []) {
+      const arc = episode && episode.arc && typeof episode.arc === 'object' ? episode.arc : (episode || {})
+      const bvid = String(episode && episode.bvid || arc.bvid || '').trim()
+      if (!/^BV[0-9A-Za-z]{10}$/.test(bvid)) continue
+      const cid = Number(episode && episode.cid || arc.cid) || 0
+      const key = `ep-${bvid}-${cid || episodes.length + 1}`
+      if (seen.has(key)) continue
+      seen.add(key)
+      const title = cleanTitle(episode && episode.title || arc.title, `第 ${episodes.length + 1} 讲`)
+      episodes.push({
+        key,
+        bvid,
+        cid,
+        page: 1,
+        title,
+        part: title,
+        duration: Number(episode && episode.duration || arc.duration) || 0,
+        url: `https://www.bilibili.com/video/${bvid}`,
+        kind: 'episode',
+      })
+    }
+  }
+  if (episodes.length > 1) return episodes
+  const pages = Array.isArray(data && data.pages) && data.pages.length
+    ? data.pages
+    : [{ page: 1, cid: data && data.cid, part: data && data.title, duration: data && data.duration }]
+  const items = []
+  for (let i = 0; i < pages.length; i += 1) {
+    const page = pages[i] || {}
+    const pageNo = Math.max(1, Math.round(Number(page.page) || i + 1))
+    const title = pages.length > 1
+      ? cleanTitle(page.part || (data && data.title), `第 ${pageNo} 讲`)
+      : cleanTitle(data && data.title, `B 站网课 ${baseBvid || ''}`.trim())
+    items.push({
+      key: `p-${baseBvid}-${pageNo}`,
+      bvid: baseBvid,
+      cid: Number(page.cid) || 0,
+      page: pageNo,
+      title,
+      part: title,
+      duration: Number(page.duration) || (pages.length === 1 ? Number(data && data.duration) || 0 : 0),
+      url: `https://www.bilibili.com/video/${baseBvid}${pageNo > 1 ? `?p=${pageNo}` : ''}`,
+      kind: pages.length > 1 ? 'page' : 'single',
+    })
+  }
+  return items
+}
+
+async function videoBiliPreview(rawUrl) {
+  const first = quickSetupParseVideoUrl(String(rawUrl || '').trim())
+  if (!first.ok) return { ok: false, status: 400, error: first.error }
+  if (first.kind !== 'bilibili') {
+    return { ok: false, status: 400, error: '目前只支持 B 站视频链接（含多 P 分集或视频合集），不支持直链 mp4' }
+  }
+  let target = first
+  let sourceUrl = first.url
+  if (!target.bvid && !target.aid) {
+    const hop = await quickSetupFollowShortLink(target.url)
+    if (!hop.ok) return { ok: false, status: 502, error: hop.error }
+    const next = quickSetupParseVideoUrl(hop.url)
+    if (!next.ok || next.kind !== 'bilibili' || (!next.bvid && !next.aid)) {
+      return { ok: false, status: 400, error: '短链没有跳转到 B 站视频页，请复制完整视频链接' }
+    }
+    target = next
+    sourceUrl = hop.url
+  }
+  const query = target.bvid ? `bvid=${encodeURIComponent(target.bvid)}` : `aid=${encodeURIComponent(target.aid)}`
+  let view
+  try {
+    view = await videoOutlineFetchBiliJson(`https://api.bilibili.com/x/web-interface/view?${query}`, 9000, '读取 B 站课程目录')
+  } catch (error) {
+    return { ok: false, status: 502, error: error && error.message ? error.message : String(error) }
+  }
+  if (!view || view.code !== 0 || !view.data) {
+    return { ok: false, status: 502, error: `读取 B 站课程目录失败：${(view && view.message) || '无返回数据'}` }
+  }
+  const data = view.data
+  const allItems = videoBiliCollectItems(data, target.bvid)
+  if (!allItems.length) return { ok: false, status: 422, error: '这个链接里没有可导入的 B 站视频' }
+  const items = allItems.slice(0, 120)
+  return {
+    ok: true,
+    kind: 'bilibili',
+    title: videoFindCleanText(data.title).slice(0, 120) || `B 站网课 ${target.bvid || target.aid || ''}`.trim(),
+    bvid: String(data.bvid || target.bvid || ''),
+    owner: videoFindCleanText(data.owner && data.owner.name).slice(0, 60),
+    desc: videoFindCleanText(data.desc).slice(0, 300),
+    source_url: sourceUrl,
+    initial_page: target.page || 0,
+    collection: Boolean(data.ugc_season && allItems[0] && allItems[0].kind === 'episode'),
+    items,
+    total: allItems.length,
+    truncated: allItems.length > items.length,
+  }
+}
+
+function videoBiliRecordKey(record) {
+  const bvid = videoOutlineBvidFromUrl(record && (record.url || record.bvid || ''))
+  if (!bvid) return ''
+  const match = String(record && record.url || '').match(/[?&]p=(\d+)/i)
+  const page = Math.max(1, Math.round(Number(match && match[1]) || 1))
+  return `bv:${bvid.toLowerCase()}:p${page}`
+}
+
+async function videoBiliImportSelected(body) {
+  const rawItems = Array.isArray(body && body.items) ? body.items.slice(0, 20) : []
+  if (!rawItems.length) return { ok: false, status: 400, error: '先在列表里勾选要导入的课程' }
+  const mode = body && body.mode === 'online' ? 'online' : 'local'
+  const categoryRaw = quickSetupSanitizeCategoryName(body && body.category || '') || '未分类'
+  const category = categoryRaw === '全部' ? '未分类' : categoryRaw
+  const imported = []
+  const skipped = []
+  for (const raw of rawItems) {
+    const item = raw && typeof raw === 'object' ? raw : {}
+    const bvid = videoOutlineBvidFromUrl(item.bvid || item.url)
+    if (!bvid) { skipped.push({ title: videoExerciseClean(item.title, 120) || '未命名课程', reason: '缺少有效的 BV 号' }); continue }
+    const page = Math.max(1, Math.min(999, Math.round(Number(item.page) || 1)))
+    const targetUrl = `https://www.bilibili.com/video/${bvid}${page > 1 ? `?p=${page}` : ''}`
+    const title = videoExerciseClean(item.title, 120) || `B 站网课 ${bvid}${page > 1 ? ` P${page}` : ''}`
+    const key = `bv:${bvid.toLowerCase()}:p${page}`
+    let lib = readVideoLibrary()
+    if (lib.videos.some((record) => videoBiliRecordKey(record) === key)) {
+      skipped.push({ title, reason: '已在网课库' })
+      continue
+    }
+    const now = new Date().toISOString()
+    let record = null
+    if (mode === 'online') {
+      record = normalizeVideoRecord({
+        id: newVideoId(),
+        title,
+        category,
+        source: 'url',
+        url: targetUrl,
+        notes: '',
+        duration: Math.max(0, Math.round(Number(item.duration) || 0)),
+        created_at: now,
+        updated_at: now,
+      })
+    } else {
+      let got
+      try {
+        got = await quickSetupImportVideoUrl(targetUrl, { category, maxParts: 1 })
+      } catch (error) {
+        skipped.push({ title, reason: error && error.message ? error.message : String(error) })
+        continue
+      }
+      if (!got || !got.ok) {
+        skipped.push({ title, reason: (got && got.error) || '下载失败' })
+        continue
+      }
+      const file = Array.isArray(got.files) && got.files.length ? got.files[0] : null
+      if (!file || !file.path) { skipped.push({ title, reason: '下载完成但没有返回视频文件' }); continue }
+      const abs = path.resolve(WORKBENCH_ROOT, file.path)
+      if (!isVideoPathSafe(abs)) { skipped.push({ title, reason: '保存路径不在网课目录内，已跳过' }); continue }
+      const sidecar = findSidecarSubtitle(abs)
+      record = normalizeVideoRecord({
+        id: newVideoId(),
+        title,
+        category,
+        source: 'local',
+        path: file.path,
+        url: targetUrl,
+        notes: '',
+        subtitle: sidecar,
+        subtitle_name: sidecar ? path.basename(sidecar) : '',
+        duration: Math.max(0, Math.round(Number(item.duration) || 0)),
+        created_at: now,
+        updated_at: now,
+      })
+    }
+    if (!record) { skipped.push({ title, reason: '课程记录不完整' }); continue }
+    lib = readVideoLibrary()
+    if (lib.videos.some((entry) => videoBiliRecordKey(entry) === key)) {
+      skipped.push({ title, reason: '已在网课库' })
+      continue
+    }
+    lib.videos.push(record)
+    if (!lib.categories.includes(category)) {
+      lib.categories = [...lib.categories.filter((name) => name !== '未分类'), category, '未分类']
+    }
+    saveVideoLibrary(lib)
+    imported.push({
+      id: record.id,
+      title: record.title,
+      category: record.category,
+      source: record.source,
+      path: record.path,
+      subtitle: record.subtitle,
+    })
+  }
+  const word = mode === 'local' ? '下载并导入本地网课库' : '加入在线网课库'
+  const message = imported.length
+    ? `已${word} ${imported.length} 节${skipped.length ? `，跳过 ${skipped.length} 节` : ''}`
+    : (skipped.length ? `没有导入新课程：${skipped[0].reason}` : '没有导入新课程')
+  return { ok: true, mode, category, imported: imported.length, skipped: skipped.length, items: imported, failures: skipped, message }
+}
+
 function handleVideoRequest(request) {
   if (request.method === 'GET') return jsonResponse(videoLibraryPayload())
   const task = videoWrite.then(async () => {
@@ -4443,6 +5483,36 @@ function handleVideoRequest(request) {
     const lib = readVideoLibrary()
     const history = readVideoHistory()
     const now = new Date().toISOString()
+
+    if (action === 'classify') {
+      const suggestions = videoClassifySuggestions(lib)
+      return jsonResponse({
+        ok: true,
+        suggestions,
+        categories: lib.categories,
+        total: lib.videos.length,
+        unclassified: lib.videos.filter((item) => !item.category || item.category === '未分类').length,
+      })
+    }
+
+    if (action === 'classify-apply') {
+      const result = videoClassifyApply(lib, body?.items)
+      if (result.updated.length) saveVideoLibrary(lib)
+      const message = result.updated.length
+        ? `已自动分类 ${result.updated.length} 门课程${result.skipped.length ? `，${result.skipped.length} 条跳过` : ''}`
+        : (result.skipped.length ? `没有可应用的分类：${result.skipped[0].reason}` : '没有需要修改的课程')
+      return jsonResponse({ ok: true, updated: result.updated.length, skipped: result.skipped, items: result.updated, message })
+    }
+
+    if (action === 'bili-preview') {
+      const result = await videoBiliPreview(body?.url || '')
+      return jsonResponse(result, result.ok ? 200 : (result.status || 400))
+    }
+
+    if (action === 'bili-import') {
+      const result = await videoBiliImportSelected(body)
+      return jsonResponse(result, result.ok ? 200 : (result.status || 400))
+    }
 
     if (action === 'add-url') {
       const rawUrl = String(body?.url || '').trim()
@@ -4513,6 +5583,7 @@ function handleVideoRequest(request) {
       const id = String(body?.id || '')
       const record = lib.videos.find((item) => item.id === id)
       if (!record) return jsonResponse({ ok: false, error: '找不到这个视频' }, 404)
+      const outlineTracked = `${record.title}\u0000${record.notes || ''}\u0000${JSON.stringify(record.markers || [])}`
       if (body.title !== undefined) record.title = String(body.title || '').trim() || record.title
       if (body.category !== undefined) {
         const category = String(body.category || '').trim() || '未分类'
@@ -4523,6 +5594,7 @@ function handleVideoRequest(request) {
       if (body.markers !== undefined) record.markers = normalizeVideoMarkers(body.markers)
       record.updated_at = now
       saveVideoLibrary(lib)
+      if (`${record.title}\u0000${record.notes || ''}\u0000${JSON.stringify(record.markers || [])}` !== outlineTracked) removeVideoOutline(id)
       return jsonResponse({ ok: true, video: videoPublic(record, history), message: '已保存' })
     }
 
@@ -4535,6 +5607,7 @@ function handleVideoRequest(request) {
       record.subtitle_name = ''
       record.updated_at = now
       saveVideoLibrary(lib)
+      removeVideoOutline(id)
       return jsonResponse({ ok: true, video: videoPublic(record, history), message: '已移除字幕' })
     }
 
@@ -4549,6 +5622,7 @@ function handleVideoRequest(request) {
       delete history.items[id]
       saveVideoLibrary(lib)
       saveVideoHistory(history)
+      removeVideoOutline(id)
       const message = cleanup.skipped
         ? '已移除在线链接'
         : cleanup.deleted
@@ -4569,8 +5643,10 @@ function handleVideoRequest(request) {
       const id = String(body?.id || '')
       if (!lib.videos.some((item) => item.id === id)) return jsonResponse({ ok: false, error: '找不到这个视频' }, 404)
       const position = Math.max(0, Number(body?.position) || 0)
-      const duration = Math.max(0, Number(body?.duration) || 0)
+      const rawDuration = Math.max(0, Number(body?.duration) || 0)
       const old = history.items[id] || {}
+      const savedDuration = Math.max(0, Number(old.duration) || 0)
+      const duration = rawDuration > 0 ? rawDuration : savedDuration
       history.items[id] = {
         position,
         duration,
@@ -4656,14 +5732,678 @@ async function handleVideoImportRequest(request) {
 }
 
 
+
+// ── 网课 AI 找课（B 站公开视频搜索 + 本地相关度排序，只读网络、不写用户台账） ──
+const VIDEO_FIND_MAX_RESULTS = 12
+const VIDEO_FIND_CACHE_TTL_MS = 5 * 60 * 1000
+const VIDEO_FIND_CACHE_MAX = 24
+const videoFindCache = new Map()
+const VIDEO_FIND_SPAM_WORDS = ['加微信', '加v', 'vx', 'v信', 'qq群', '网盘', '拼课', '低价', '出售', '代购', '代找', '资料包', '付费']
+
+function videoFindCleanText(value) {
+  return String(value === undefined || value === null ? '' : value)
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+      try { return String.fromCodePoint(parseInt(hex, 16)) } catch { return ' ' }
+    })
+    .replace(/&#(\d+);/g, (_, dec) => {
+      try { return String.fromCodePoint(parseInt(dec, 10)) } catch { return ' ' }
+    })
+    .replace(/&amp;/gi, '&')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function videoFindCompact(value) {
+  return videoFindCleanText(value).toLowerCase().replace(/[\s\-_·•:：,，。.!！?？/\\()（）【】\[\]《》<>“”"'‘’、|]+/g, '')
+}
+
+function videoFindNumber(value) {
+  const digits = String(value === undefined || value === null ? '' : value).replace(/[^\d]/g, '')
+  if (!digits) return 0
+  const n = Number(digits)
+  return Number.isFinite(n) && n > 0 ? n : 0
+}
+
+function videoFindDurationSeconds(value) {
+  const text = String(value === undefined || value === null ? '' : value).trim()
+  if (!text) return 0
+  const parts = text.split(':').map((part) => Number(part))
+  if (parts.length < 2 || parts.length > 3 || parts.some((part) => !Number.isFinite(part) || part < 0)) return 0
+  if (parts.length === 3) return Math.round(parts[0] * 3600 + parts[1] * 60 + parts[2])
+  return Math.round(parts[0] * 60 + parts[1])
+}
+
+function videoFindSplitTokens(text) {
+  return videoFindCleanText(text)
+    .toLowerCase()
+    .split(/[\s,，。、;；/|+＋&＆·•\-_]+/)
+    .map((token) => token.trim())
+    .filter((token) => token.length >= 2)
+}
+
+function videoFindBigrams(text) {
+  const chars = Array.from(videoFindCompact(text))
+  const grams = new Set()
+  for (let i = 0; i < chars.length - 1; i += 1) grams.add(chars[i] + chars[i + 1])
+  return grams
+}
+
+function videoFindBigramOverlap(needle, haystack) {
+  const want = videoFindBigrams(needle)
+  if (!want.size) return 0
+  const have = videoFindBigrams(haystack)
+  let hit = 0
+  for (const gram of want) if (have.has(gram)) hit += 1
+  return hit / want.size
+}
+
+/** 纯函数：为单条 B 站搜索结果计算老师 / 课程相关度与匹配原因。 */
+function videoFindScoreItem(item, teacher, course) {
+  const title = videoFindCleanText(item && item.title)
+  const author = videoFindCleanText(item && item.author)
+  const description = videoFindCleanText(item && item.description)
+  const tag = videoFindCleanText(item && item.tag)
+  const titleC = videoFindCompact(title)
+  const authorC = videoFindCompact(author)
+  const descC = videoFindCompact(description)
+  const tagC = videoFindCompact(tag)
+  const teacherC = videoFindCompact(teacher)
+  const courseC = videoFindCompact(course)
+  const reasons = []
+  let score = 0
+  let teacherHit = false
+  let courseHit = false
+
+  if (teacherC) {
+    if (titleC.includes(teacherC)) {
+      score += 38
+      teacherHit = true
+      reasons.push('老师命中标题')
+    } else if (authorC.includes(teacherC)) {
+      score += 34
+      teacherHit = true
+      reasons.push('UP 主命中老师')
+    } else if (descC.includes(teacherC) || tagC.includes(teacherC)) {
+      score += 14
+      teacherHit = true
+      reasons.push('简介提到老师')
+    }
+  }
+
+  if (courseC) {
+    if (titleC.includes(courseC)) {
+      score += 46
+      courseHit = true
+      reasons.push('课程命中标题')
+    } else {
+      const ratio = videoFindBigramOverlap(course, title)
+      if (ratio >= 0.6) {
+        score += Math.round(26 * ratio)
+        courseHit = true
+        reasons.push('课程高度相关')
+      } else if (ratio >= 0.34) {
+        score += Math.round(12 * ratio)
+        reasons.push('课程部分相关')
+      }
+      if (descC.includes(courseC) || tagC.includes(courseC)) {
+        score += 14
+        courseHit = true
+        if (!reasons.includes('课程命中简介')) reasons.push('课程命中简介')
+      }
+    }
+    const tokens = videoFindSplitTokens(course).filter((token) => {
+      const compact = videoFindCompact(token)
+      return compact && compact !== courseC
+    })
+    let tokenHit = 0
+    for (const token of tokens) {
+      const compact = videoFindCompact(token)
+      if (titleC.includes(compact)) {
+        score += 10
+        tokenHit += 1
+        courseHit = true
+      } else if (descC.includes(compact) || tagC.includes(compact)) {
+        score += 4
+        tokenHit += 1
+        courseHit = true
+      }
+    }
+    if (tokenHit > 0) reasons.push('课程关键词命中')
+  }
+
+  if (teacherHit && courseHit) {
+    score += 28
+    reasons.unshift('老师 + 课程双命中')
+  }
+
+  const play = videoFindNumber(item && item.play)
+  score += Math.min(18, Math.log10(play + 1) * 3)
+
+  const durationSeconds = videoFindDurationSeconds(item && item.duration)
+  if (durationSeconds >= 1800) score += 5
+  else if (durationSeconds >= 600) score += 3
+  else if (durationSeconds > 0 && durationSeconds < 90) score -= 4
+
+  const spamText = `${title} ${description}`.toLowerCase()
+  let spamHits = 0
+  for (const word of VIDEO_FIND_SPAM_WORDS) if (spamText.includes(word)) spamHits += 1
+  if (spamHits > 0) score -= Math.min(30, spamHits * 14)
+
+  if (!reasons.length) reasons.push('相关结果')
+  return { score, teacherHit, courseHit, reasons: Array.from(new Set(reasons)) }
+}
+
+/** 纯函数：清洗 + 打分 + 去重排序，输出给客户端的公开结果。 */
+function videoFindRank(rawItems, teacher, course) {
+  const source = Array.isArray(rawItems) ? rawItems : []
+  const byBvid = new Map()
+  for (const raw of source) {
+    if (!raw || typeof raw !== 'object') continue
+    const bvid = String(raw.bvid || '').trim()
+    if (!/^BV[0-9A-Za-z]{10}$/.test(bvid)) continue
+    const title = quickSetupText(videoFindCleanText(raw.title), 140)
+    if (!title) continue
+    const author = quickSetupText(videoFindCleanText(raw.author), 40) || '未知 UP 主'
+    const description = quickSetupText(videoFindCleanText(raw.description), 140)
+    const duration = quickSetupText(videoFindCleanText(raw.duration), 20) || '时长未知'
+    const durationSeconds = videoFindDurationSeconds(raw.duration)
+    const play = videoFindNumber(raw.play)
+    const pubRaw = Number(raw.pubdate)
+    const pubdate = Number.isFinite(pubRaw) && pubRaw > 0
+      ? new Date(pubRaw > 1e12 ? pubRaw : pubRaw * 1000).toISOString()
+      : ''
+    const scored = videoFindScoreItem(raw, teacher, course)
+    const prepared = {
+      bvid,
+      url: `https://www.bilibili.com/video/${bvid}`,
+      title,
+      author,
+      description,
+      duration,
+      duration_seconds: durationSeconds,
+      play,
+      pubdate,
+      score: Math.round(scored.score * 10) / 10,
+      match_reasons: scored.reasons.slice(0, 4),
+      teacher_matched: scored.teacherHit,
+      course_matched: scored.courseHit,
+      _score: scored.score,
+      _play: play,
+    }
+    const prev = byBvid.get(bvid)
+    if (!prev || prepared._score > prev._score) byBvid.set(bvid, prepared)
+  }
+  return Array.from(byBvid.values())
+    .sort((a, b) => (b._score - a._score) || (b._play - a._play) || String(b.pubdate).localeCompare(String(a.pubdate)))
+    .slice(0, VIDEO_FIND_MAX_RESULTS)
+    .map(({ _score, _play, ...rest }) => rest)
+}
+
+let videoFindCookieCache = { value: '', until: 0, attemptedAt: 0 }
+
+async function videoFindGetCookie(forceRefresh) {
+  const now = Date.now()
+  if (!forceRefresh && videoFindCookieCache.value && videoFindCookieCache.until > now) return videoFindCookieCache.value
+  if (!forceRefresh && now - videoFindCookieCache.attemptedAt < 60000) return videoFindCookieCache.value
+  videoFindCookieCache.attemptedAt = now
+  try {
+    const res = await quickSetupFetch('https://api.bilibili.com/x/frontend/finger/spi', {
+      headers: {
+        'User-Agent': QUICK_SETUP_URL_UA,
+        'Referer': 'https://www.bilibili.com/',
+        'Accept': 'application/json, text/plain, */*',
+      },
+    }, 8000)
+    if (!res.ok) return videoFindCookieCache.value
+    const json = await res.json()
+    const b3 = json && json.data && typeof json.data.b_3 === 'string' ? json.data.b_3 : ''
+    const b4 = json && json.data && typeof json.data.b_4 === 'string' ? json.data.b_4 : ''
+    if (b3) {
+      videoFindCookieCache = {
+        value: `buvid3=${b3}${b4 ? `; buvid4=${b4}` : ''}`,
+        until: Date.now() + 30 * 60 * 1000,
+        attemptedAt: now,
+      }
+    }
+  } catch { /* 拿不到指纹 cookie 时退化为无 cookie 请求 */ }
+  return videoFindCookieCache.value
+}
+
+async function videoFindSearchBili(keyword, attempt) {
+  const retry = Number(attempt) || 0
+  const cookie = await videoFindGetCookie(retry > 0)
+  const api = new URL('https://api.bilibili.com/x/web-interface/search/type')
+  api.searchParams.set('search_type', 'video')
+  api.searchParams.set('keyword', keyword)
+  api.searchParams.set('page', '1')
+  api.searchParams.set('page_size', cookie ? '20' : '5')
+  let res
+  try {
+    res = await quickSetupFetch(api.toString(), {
+      headers: {
+        'User-Agent': QUICK_SETUP_URL_UA,
+        'Referer': 'https://search.bilibili.com/',
+        'Accept': 'application/json, text/plain, */*',
+        'Accept-Language': 'zh-CN,zh;q=0.9',
+        ...(cookie ? { 'Cookie': cookie } : {}),
+      },
+    }, 12000)
+  } catch (error) {
+    const reason = error && error.name === 'AbortError' ? '请求超时' : (error && error.message ? error.message : String(error))
+    return { ok: false, error: `网络请求失败：${reason}` }
+  }
+  if (res.status === 412 && retry === 0) return videoFindSearchBili(keyword, 1)
+  if (!res.ok) {
+    if (res.status === 412) return { ok: false, error: 'B 站找课接口暂时不可用：HTTP 412（请求被限制，请稍后重试）' }
+    return { ok: false, error: `B 站找课接口暂时不可用：HTTP ${res.status}` }
+  }
+  let json
+  try {
+    json = await res.json()
+  } catch {
+    return { ok: false, error: 'B 站找课接口暂时不可用：返回的不是合法 JSON' }
+  }
+  if (json && typeof json.code === 'number' && json.code !== 0) {
+    if (json.code === -412 && retry === 0) return videoFindSearchBili(keyword, 1)
+    return { ok: false, error: `B 站找课接口暂时不可用（${json.code}）：${json.message || '未知原因'}` }
+  }
+  const list = json && json.data && Array.isArray(json.data.result) ? json.data.result : []
+  return { ok: true, results: list }
+}
+
+async function handleVideoFindRequest(request) {
+  if (request.method !== 'POST') return jsonResponse({ ok: false, error: '只支持 POST' }, 405)
+  let body
+  try {
+    body = await request.json()
+  } catch {
+    return jsonResponse({ ok: false, error: '请求体不是 JSON' }, 400)
+  }
+  const teacher = quickSetupText(body && body.teacher, 40)
+  const course = quickSetupText(body && body.course, 80)
+  if (!teacher && !course) return jsonResponse({ ok: false, error: '请填写老师姓名或课程名称' }, 400)
+
+  const keyword = [teacher, course].filter(Boolean).join(' ')
+  const cacheKey = `${teacher}\u0000${course}`
+  const cached = videoFindCache.get(cacheKey)
+  if (cached && Date.now() - cached.at < VIDEO_FIND_CACHE_TTL_MS) {
+    return jsonResponse({ ...cached.payload, cached: true })
+  }
+
+  const queries = [keyword]
+  const entries = []
+  const first = await videoFindSearchBili(keyword)
+  if (first.ok) entries.push(first)
+  const rateLimited = !first.ok && /412|请求被限制/.test(first.error || '')
+  if (teacher && course && !rateLimited && (!first.ok || first.results.length < 6)) {
+    const second = await videoFindSearchBili(course)
+    if (second.ok) {
+      queries.push(course)
+      entries.push(second)
+    } else if (!entries.length) {
+      first.error = second.error || first.error
+    }
+  }
+  const okResults = entries.filter((entry) => entry && entry.ok)
+  if (!okResults.length) {
+    const reason = first.error || '未知原因'
+    return jsonResponse({ ok: false, error: reason }, 502)
+  }
+  const raw = []
+  for (const entry of okResults) raw.push(...entry.results)
+  const results = videoFindRank(raw, teacher, course)
+  const payload = {
+    ok: true,
+    teacher,
+    course,
+    keyword,
+    queries,
+    count: results.length,
+    results,
+    source: 'bilibili',
+    note: results.length
+      ? '结果来自 B 站公开视频搜索，按老师 / 课程命中与播放热度综合排序。'
+      : '没有找到匹配的公开课程，可以换一个更短的课程名或只填课程名再试。',
+  }
+  videoFindCache.set(cacheKey, { at: Date.now(), payload })
+  if (videoFindCache.size > VIDEO_FIND_CACHE_MAX) {
+    const oldest = videoFindCache.keys().next().value
+    if (oldest !== undefined) videoFindCache.delete(oldest)
+  }
+  return jsonResponse(payload)
+}
+
+function videoSubtitleVttTime(seconds) {
+  const totalMs = Math.max(0, Math.round(Number(seconds) * 1000))
+  const ms = totalMs % 1000
+  const totalSec = Math.floor(totalMs / 1000)
+  const s = totalSec % 60
+  const m = Math.floor(totalSec / 60) % 60
+  const h = Math.floor(totalSec / 3600)
+  const p = (value, width = 2) => String(value).padStart(width, '0')
+  return `${p(h)}:${p(m)}:${p(s)}.${p(ms, 3)}`
+}
+
+function videoSubtitleCuesToVtt(cues) {
+  const lines = ['WEBVTT', '']
+  const list = Array.isArray(cues) ? cues : []
+  list.forEach((cue, index) => {
+    const text = String(cue && cue.text ? cue.text : '').replace(/\s+/g, ' ').trim()
+    if (!text) return
+    lines.push(String(index + 1))
+    lines.push(`${videoSubtitleVttTime(cue.start)} --> ${videoSubtitleVttTime(cue.end)}`)
+    lines.push(text)
+    lines.push('')
+  })
+  return lines.join('\n')
+}
+
+function pruneVideoSubtitleJobs() {
+  const now = Date.now()
+  for (const [id, job] of videoSubtitleJobs) {
+    if ((job.status === 'done' || job.status === 'error') && now - Number(job.finished_at || job.created_at || 0) > VIDEO_SUBTITLE_JOB_TTL_MS) {
+      videoSubtitleJobs.delete(id)
+    }
+  }
+}
+
+function videoSubtitleActiveJob(videoId) {
+  pruneVideoSubtitleJobs()
+  for (const job of videoSubtitleJobs.values()) {
+    if (job.video_id === videoId && (job.status === 'queued' || job.status === 'running')) return job
+  }
+  return null
+}
+
+function videoSubtitleJobPublic(job) {
+  if (!job) return null
+  const now = Date.now()
+  const elapsedMs = job.status === 'done' || job.status === 'error'
+    ? Number(job.elapsed_ms) || Math.max(0, Number(job.finished_at || now) - Number(job.started_at || job.created_at || now))
+    : Math.max(0, now - Number(job.started_at || job.created_at || now))
+  return {
+    id: job.id,
+    video_id: job.video_id,
+    status: job.status,
+    stage: job.stage,
+    progress: Math.max(0, Math.min(1, Number(job.progress) || 0)),
+    message: job.message || '',
+    done_segments: Number(job.done_segments) || 0,
+    total_segments: Number(job.total_segments) || 0,
+    elapsed_ms: elapsedMs,
+    eta_ms: Number(job.eta_ms) || 0,
+    error: job.error || '',
+    created_at: job.created_at,
+    started_at: job.started_at || null,
+    finished_at: job.finished_at || null,
+    result: job.result || null,
+  }
+}
+
+function resolveSherpaNodeModule() {
+  const candidates = [String(process.env.CONTROL_WORKBENCH_SHERPA_MODULE || '').trim()].filter(Boolean)
+  try {
+    const profiles = path.join(DSH_HOME, 'profiles')
+    for (const name of fs.readdirSync(profiles)) {
+      candidates.push(path.join(profiles, name, 'node_modules', 'sherpa-onnx-node', 'sherpa-onnx.js'))
+      candidates.push(path.join(profiles, name, 'node_modules', 'dsh-voice-mode', 'node_modules', 'sherpa-onnx-node', 'sherpa-onnx.js'))
+    }
+  } catch { /* 没有 profiles 目录时继续尝试显式配置 */ }
+  return candidates.find((item) => item && fs.existsSync(item)) || ''
+}
+
+function resolveSenseVoiceModelDir() {
+  const candidates = [
+    String(process.env.CONTROL_WORKBENCH_ASR_MODEL || '').trim(),
+    path.join(DSH_HOME, 'speech-to-text', 'sensevoice', 'models', 'sensevoice-onnx'),
+    path.join(DSH_HOME, 'models', 'sensevoice-onnx'),
+  ]
+  try {
+    const profiles = path.join(DSH_HOME, 'profiles')
+    for (const name of fs.readdirSync(profiles)) {
+      candidates.push(path.join(profiles, name, 'node_modules', 'dsh-voice-mode', 'models', 'sensevoice-onnx'))
+    }
+  } catch { /* ignore */ }
+  return candidates.find((dir) => dir
+    && fs.existsSync(path.join(dir, 'model.int8.onnx'))
+    && fs.existsSync(path.join(dir, 'tokens.txt'))) || ''
+}
+
+async function resolveVideoFfmpeg() {
+  if (videoFfmpegPathCache) return videoFfmpegPathCache
+  const candidates = []
+  const envPath = String(process.env.CONTROL_WORKBENCH_FFMPEG || '').trim()
+  if (envPath) candidates.push(envPath)
+  candidates.push('ffmpeg')
+  for (const cmd of candidates) {
+    try {
+      await execFileAsync(cmd, ['-version'], { timeout: 5000, windowsHide: true, maxBuffer: 1024 * 1024 })
+      videoFfmpegPathCache = cmd
+      return cmd
+    } catch { /* 尝试下一个 */ }
+  }
+  const pythons = [
+    String(process.env.CONTROL_WORKBENCH_PYTHON || '').trim(),
+    'python',
+    'py',
+  ].filter(Boolean)
+  for (const py of pythons) {
+    const args = py === 'py'
+      ? ['-3', '-c', 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())']
+      : ['-c', 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())']
+    try {
+      const { stdout } = await execFileAsync(py, args, { timeout: 8000, windowsHide: true, maxBuffer: 1024 * 1024 })
+      const found = String(stdout || '').trim().split(/\r?\n/).pop() || ''
+      if (found && fs.existsSync(found)) {
+        videoFfmpegPathCache = found
+        return found
+      }
+    } catch { /* 继续尝试 */ }
+  }
+  throw new Error('未找到 ffmpeg：请安装 ffmpeg 并加入 PATH，或安装 Python 的 imageio-ffmpeg 包')
+}
+
+function runVideoSubtitleWorker(job, wavPath, sherpaModule, modelDir, workerFile) {
+  return new Promise((resolve, reject) => {
+    let settled = false
+    const worker = new Worker(workerFile, {
+      workerData: {
+        wavPath,
+        sherpaModule,
+        modelDir,
+        language: 'zh',
+        maxSeconds: VIDEO_SUBTITLE_MAX_SEGMENT_SECONDS,
+      },
+    })
+    const finish = (fn, value) => {
+      if (settled) return
+      settled = true
+      try { void worker.terminate() } catch { /* ignore */ }
+      fn(value)
+    }
+    worker.on('message', (message) => {
+      if (!message || typeof message !== 'object') return
+      if (message.type === 'stage') {
+        if (message.stage === 'transcribing') {
+          job.total_segments = Number(message.total) || 0
+          job.message = job.total_segments
+            ? `正在本地识别语音（共 ${job.total_segments} 段）…`
+            : '正在本地识别语音…'
+          if (job.progress < 0.12) job.progress = 0.12
+        }
+      } else if (message.type === 'progress') {
+        const total = Number(message.total) || job.total_segments || 0
+        const done = Number(message.done) || 0
+        job.done_segments = done
+        job.total_segments = total
+        const percent = Math.max(0, Math.min(1, Number(message.percent) || 0))
+        job.progress = Math.max(job.progress, 0.12 + percent * 0.8)
+        const elapsed = Number(message.elapsed_ms) || 0
+        job.eta_ms = done > 0 && total > done ? Math.round((elapsed / done) * (total - done)) : 0
+        job.message = total ? `正在本地识别 ${done} / ${total} 段…` : '正在本地识别语音…'
+      } else if (message.type === 'done') {
+        finish(resolve, message)
+      } else if (message.type === 'error') {
+        finish(reject, new Error(message.error || '本地字幕识别失败'))
+      }
+    })
+    worker.on('error', (error) => finish(reject, error instanceof Error ? error : new Error(String(error))))
+    worker.on('exit', (code) => {
+      if (!settled && code !== 0) finish(reject, new Error(`本地字幕识别进程退出（code ${code}）`))
+      else if (!settled) finish(reject, new Error('本地字幕识别进程未返回结果'))
+    })
+  })
+}
+
+async function runVideoSubtitleJob(job, recordId) {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cwb-subtitle-'))
+  const wavPath = path.join(tmpDir, 'audio.wav')
+  try {
+    const lib = readVideoLibrary()
+    const record = lib.videos.find((item) => item.id === recordId)
+    if (!record) throw new Error('找不到这个视频')
+    if (record.source !== 'local' || !record.path) throw new Error('只有本地视频支持本地生成字幕')
+    const abs = path.resolve(WORKBENCH_ROOT, record.path)
+    if (!isVideoPathSafe(abs) || !fs.existsSync(abs)) throw new Error('本地视频文件不存在')
+    const ffmpeg = await resolveVideoFfmpeg()
+    job.status = 'running'
+    job.started_at = Date.now()
+    job.stage = 'extracting'
+    job.progress = 0.05
+    job.message = '正在从本地视频抽取音频…'
+    await execFileAsync(ffmpeg, [
+      '-hide_banner', '-loglevel', 'error', '-y',
+      '-i', abs, '-vn', '-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le', wavPath,
+    ], { timeout: 30 * 60 * 1000, windowsHide: true, maxBuffer: 4 * 1024 * 1024 })
+    if (!fs.existsSync(wavPath) || fs.statSync(wavPath).size <= 44) throw new Error('视频中没有可提取的音轨')
+    const workerFile = fileURLToPath(new URL('./subtitle-worker.mjs', import.meta.url))
+    const result = await runVideoSubtitleWorker(job, wavPath, job.sherpa_module, job.model_dir, workerFile)
+    const cues = Array.isArray(result.cues) ? result.cues : []
+    if (!cues.length) throw new Error('没有识别到有效语音，请确认视频包含清晰人声')
+    job.stage = 'saving'
+    job.progress = 0.97
+    job.message = '正在写入字幕文件并挂到课程…'
+    const fresh = readVideoLibrary()
+    const freshRecord = fresh.videos.find((item) => item.id === recordId)
+    if (!freshRecord) throw new Error('视频记录已被删除，字幕未保存')
+    fs.mkdirSync(VIDEO_SUBTITLE_DIR, { recursive: true })
+    const fileName = `${freshRecord.id}-${stampNow()}-local.vtt`
+    const absSub = path.join(VIDEO_SUBTITLE_DIR, fileName)
+    fs.writeFileSync(absSub, videoSubtitleCuesToVtt(cues), 'utf8')
+    removeVideoSubtitleFile(freshRecord)
+    freshRecord.subtitle = path.relative(WORKBENCH_ROOT, absSub).replace(/\\/g, '/')
+    freshRecord.subtitle_name = '本地生成字幕.vtt'
+    freshRecord.updated_at = new Date().toISOString()
+    saveVideoLibrary(fresh)
+    try { removeVideoOutline(freshRecord.id) } catch { /* 缓存清理失败不阻断字幕挂载 */ }
+    const history = readVideoHistory()
+    job.result = {
+      video: videoPublic(freshRecord, history),
+      cues: cues.length,
+      chars: Number(result.chars) || cues.reduce((sum, cue) => sum + String(cue && cue.text ? cue.text : '').length, 0),
+      duration: Number(result.duration) || 0,
+      elapsed_ms: Date.now() - Number(job.started_at || Date.now()),
+    }
+    job.status = 'done'
+    job.stage = 'done'
+    job.progress = 1
+    job.eta_ms = 0
+    job.message = `本地字幕已生成（${cues.length} 条）并自动挂上`
+    job.finished_at = Date.now()
+  } catch (error) {
+    job.status = 'error'
+    job.stage = 'error'
+    job.error = error && error.message ? error.message : String(error)
+    job.message = `本地字幕生成失败：${job.error}`
+    job.finished_at = Date.now()
+  } finally {
+    try { fs.rmSync(tmpDir, { recursive: true, force: true }) } catch { /* ignore */ }
+  }
+}
+
+function startVideoSubtitleJob(record) {
+  pruneVideoSubtitleJobs()
+  const existing = videoSubtitleActiveJob(record.id)
+  if (existing) return existing
+  const job = {
+    id: `sub-${Date.now().toString(36)}-${Math.random().toString(16).slice(2, 8)}`,
+    video_id: record.id,
+    status: 'queued',
+    stage: 'queued',
+    progress: 0,
+    message: '已加入本地字幕生成队列…',
+    done_segments: 0,
+    total_segments: 0,
+    elapsed_ms: 0,
+    eta_ms: 0,
+    error: '',
+    created_at: Date.now(),
+    started_at: 0,
+    finished_at: 0,
+    result: null,
+    sherpa_module: resolveSherpaNodeModule(),
+    model_dir: resolveSenseVoiceModelDir(),
+  }
+  videoSubtitleJobs.set(job.id, job)
+  job.promise = videoSubtitleChain.then(() => runVideoSubtitleJob(job, record.id))
+  videoSubtitleChain = job.promise.catch(() => {})
+  return job
+}
+
 async function handleVideoSubtitleRequest(request) {
   let url
   try { url = new URL(request.url) } catch {
     return jsonResponse({ ok: false, error: '请求 URL 无效' }, 400)
   }
+  if (request.method === 'GET') {
+    const jobId = String(url.searchParams.get('job') || '').trim()
+    if (jobId) {
+      pruneVideoSubtitleJobs()
+      const job = videoSubtitleJobs.get(jobId)
+      if (!job) return jsonResponse({ ok: false, error: '找不到这个字幕生成任务（可能已过期）' }, 404)
+      return jsonResponse({ ok: true, job: videoSubtitleJobPublic(job) })
+    }
+  }
   const id = String(url.searchParams.get('id') || '')
   const lib = readVideoLibrary()
   const record = lib.videos.find((item) => item.id === id)
+  let jsonBody = null
+  if (request.method === 'POST') {
+    const type = String(request.headers.get('content-type') || '').toLowerCase()
+    if (type.includes('application/json')) {
+      try { jsonBody = await request.json() } catch {
+        return jsonResponse({ ok: false, error: '请求体不是 JSON' }, 400)
+      }
+    }
+  }
+  if (jsonBody && jsonBody.action === 'generate') {
+    const targetId = String(jsonBody.id || id || '').trim()
+    const target = lib.videos.find((item) => item.id === targetId)
+    if (!target) return jsonResponse({ ok: false, error: '找不到这个视频' }, 404)
+    if (target.source !== 'local' || !target.path) {
+      return jsonResponse({ ok: false, error: '在线课程没有本地视频文件，只有本地视频支持本地生成字幕' }, 400)
+    }
+    const targetAbs = path.resolve(WORKBENCH_ROOT, target.path)
+    if (!isVideoPathSafe(targetAbs) || !fs.existsSync(targetAbs)) {
+      return jsonResponse({ ok: false, error: '本地视频文件不存在或不在网课目录内' }, 404)
+    }
+    if (!resolveSherpaNodeModule() || !resolveSenseVoiceModelDir()) {
+      return jsonResponse({ ok: false, error: '未找到本地语音识别模型（SenseVoice）或运行时，请确认 DSH 语音模式已安装模型' }, 503)
+    }
+    try {
+      await resolveVideoFfmpeg()
+    } catch (error) {
+      return jsonResponse({ ok: false, error: error && error.message ? error.message : String(error) }, 503)
+    }
+    const job = startVideoSubtitleJob(target)
+    return jsonResponse({ ok: true, job: videoSubtitleJobPublic(job), message: '已开始在本地生成字幕，可继续播放或做其他事情' })
+  }
   if (!record) return jsonResponse({ ok: false, error: '找不到这个视频' }, 404)
 
   if (request.method === 'GET') {
@@ -4707,8 +6447,2570 @@ async function handleVideoSubtitleRequest(request) {
   record.subtitle_name = safe
   record.updated_at = new Date().toISOString()
   saveVideoLibrary(lib)
+  removeVideoOutline(record.id)
   const history = readVideoHistory()
   return jsonResponse({ ok: true, video: videoPublic(record, history), message: `已挂上字幕 ${safe}` })
+}
+
+
+// ── 网课章节课件：从 B 站公开目录 / 字幕 / 重点笔记 / 节点自动提炼知识点与重点（只读真实资料，不编造内容） ──
+const VIDEO_OUTLINE_ROUTE = '/api/control-workbench/video-outline'
+const VIDEO_OUTLINE_FILE = path.join(TOOLS_DIR, '网课章节大纲.json')
+const VIDEO_OUTLINE_MAX_CHAPTERS = 40
+const VIDEO_OUTLINE_MAX_POINTS = 6
+const VIDEO_OUTLINE_MAX_KEYS = 3
+const VIDEO_OUTLINE_MAX_TERMS = 8
+const VIDEO_OUTLINE_MAX_DETAIL_SECTIONS = 6
+const VIDEO_OUTLINE_MAX_DETAIL_SENTENCES = 24
+const VIDEO_OUTLINE_MAX_SUMMARY_SENTENCES = 10
+const VIDEO_OUTLINE_MAX_NOTE_SENTENCES = 400
+const VIDEO_OUTLINE_MAX_NOTE_CHARS = 24000
+const VIDEO_OUTLINE_SHOTS_MAX_PAGES = 24
+const VIDEO_OUTLINE_MAX_FIGURES = 6
+// AI 知识点总结：概念 / 公式 / 解题步骤（严格依据章节已有资料，不编造）
+const VIDEO_OUTLINE_AI_MAX_CONCEPTS = 6
+const VIDEO_OUTLINE_AI_MAX_FORMULAS = 5
+const VIDEO_OUTLINE_AI_MAX_STEPS = 6
+const VIDEO_OUTLINE_AI_MAX_PITFALLS = 4
+const VIDEO_OUTLINE_AI_SOURCE_CHARS = 6000
+const VIDEO_OUTLINE_AI_TIMEOUT_MS = 30000
+const VIDEO_OUTLINE_AI_BUDGET_MS = 75000
+const VIDEO_OUTLINE_AI_CONCURRENCY = 2
+// 由 apply() 注入宿主 Context；请求时再取 ctx.get('llm')，避免服务尚未挂载时拿不到。
+let videoOutlineHostContext = null
+/** 供 apply() 与隔离测试注入宿主 Context（只读取 llm 流式服务，不落盘任何模型凭据）。 */
+export function setVideoOutlineHostContext(ctx) {
+  videoOutlineHostContext = ctx || null
+}
+const VIDEO_OUTLINE_SCHEMA_VERSION = 5
+const VIDEO_OUTLINE_SUBTITLE_DEEP_MAX_PAGES = 24
+const VIDEO_OUTLINE_DETAIL_RULES = [
+  { key: 'caution', label: '易错与注意', order: 4, re: /注意|易错|容易错|误区|不要|不能|必须|关键|重点|易混|区别|切记|一定要|常考|容易忽略/ },
+  { key: 'concept', label: '核心概念', order: 1, re: /定义|称为|叫做|是指|指的是|本质|概念|含义|特征|组成|结构|包括|分为/ },
+  { key: 'principle', label: '原理与推导', order: 2, re: /定理|定律|公式|方程|推导|证明|等于|满足|关系|条件|适用|性质|特点|因为|所以|因此|由于|成反比|成正比|为零|电压|电流|电阻|电容|电感|功率|阻抗|导纳|增益|频率|信号|电路|回路|节点|支路/ },
+  { key: 'method', label: '方法与步骤', order: 3, re: /步骤|方法|首先|其次|最后|先.{0,12}再|列写|求解|计算|分析|判断|画出|等效|变换|化简|整理|代入/ },
+  { key: 'example', label: '例题与结论', order: 5, re: /例题|题目|总结|结论|记住|结果|可知|得到|综上|回顾|练习/ },
+  { key: 'content', label: '内容梳理', order: 6, re: /$^/ },
+]
+const VIDEO_OUTLINE_STOP_CHARS = new Set('的了是在和与及这那我你他它也就都很把被让给对从到中上下里外着过吗呢啊吧嘛呀哦于而且所为之以并或但还再又更最一二三四五六七八九十第讲节章课'.split(''))
+const VIDEO_OUTLINE_STOP_WORDS = new Set([
+  '我们', '你们', '他们', '这个', '那个', '这些', '那些', '就是', '然后', '那么', '一个', '一些', '可以',
+  '什么', '怎么', '这里', '大家', '今天', '这节课', '这个课', '接下来', '比如说', '比如', '对吧', '是不是',
+  '所以', '因为', '但是', '如果', '这样', '一下', '知道', '看到', '来看', '注意', '重点', '问题', '时候',
+  '部分', '内容', '东西', '地方', '同学', '老师', '我们来看', '来看一下', '大家看', '首先', '其次', '最后',
+  '其实', '当然', '可能', '应该', '需要', '进行', '通过', '关于', '对于', '以及', '或者', '还是', '已经',
+  '现在', '开始', '一下儿', '一点点', '这种', '那种', '一种', '怎么样', '为什么', '是不是啊', '对不对',
+  'the', 'and', 'this', 'that', 'with', 'for', 'you', 'can', 'are', 'was', 'were', 'have', 'has', 'not',
+  'but', 'from', 'they', 'them', 'then', 'than', 'what', 'when', 'where', 'which', 'will', 'would', 'there',
+  'their', 'about', 'into', 'your', 'just', 'like', 'some', 'more', 'very', 'also', 'ok', 'okay',
+  '路电', '电电', '压电', '流电', '的电', '和电', '在电', '是电', '路电', '个电', '一电',
+])
+const VIDEO_OUTLINE_GLOSSARY = [
+  '基尔霍夫电流定律', '基尔霍夫电压定律', '最大功率传输定理', '理想运算放大器', '一阶电路', '二阶电路', '动态电路',
+  '暂态分析', '稳态分析', '正弦稳态', '相量法', '频率响应', '传递函数', '拉普拉斯变换', '状态空间', '能控性',
+  '能观性', '稳定性分析', '根轨迹', '伯德图', '奈奎斯特', '超前校正', '滞后校正', '离散系统', '非线性系统',
+  '微分方程', '差分方程', '梅森公式', '方框图', '戴维南定理', '诺顿定理', '叠加定理', '叠加原理', '特勒根定理',
+  '互易定理', '运算放大器', '等效电阻', '等效电路', '等效变换', '参考方向', '节点电压', '回路电流', '网孔电流',
+  '受控源', '独立源', '正弦量', '阻抗', '导纳', '功率因数', '谐振电路', '双口网络', '傅里叶级数', '采样定理',
+  '共射放大电路', '共集放大电路', '共基放大电路', '放大电路', '静态工作点', '直流负载线', '交流通路', '小信号模型',
+  '输入电阻', '输出电阻', '电压增益', '电流增益', '负反馈', '正反馈', '截止区', '饱和区', '放大区', '耦合电容',
+  '旁路电容', '频率特性', '深度负反馈', '反馈网络', '虚短', '虚断', '线性代数', '特征值', '特征向量', '正定矩阵',
+  '相似矩阵', '二次型', '概率分布', '随机变量', '数学期望', '大数定律', '中心极限定理', '泰勒公式', '幂级数',
+  '定积分', '不定积分', '偏导数', '全微分', '长难句', '定语从句', '状语从句', '虚拟语气', '非谓语动词', '阅读理解',
+  '完形填空', '英译汉', '汉译英', '作文模板', '基本元件', '电阻元件', '电容元件', '电感元件', '理想电源', '独立电源',
+  '串联', '并联', '电阻', '电容', '电感', '电压', '电流', '功率', '节点', '回路', '支路', '网孔', '方程', '定理',
+  '定律', '公式', '概念', '函数', '极限', '导数', '积分', '矩阵', '向量', '分布', '电路', '模型', '系统',
+]
+
+function videoOutlineSanitizeText(value) {
+  const raw = String(value === undefined || value === null ? '' : value)
+  const math = []
+  // 先保护行内/块级公式，再清 Markdown 标记；避免把 x_1、R_th 或不等号当作格式/标签删除。
+  const protectedText = raw.replace(/\$\$[\s\S]+?\$\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$[^$\r\n]+\$/g, (match) => {
+    const index = math.push(match) - 1
+    return `\uE000${index}\uE001`
+  })
+  const text = protectedText
+    .replace(/<\/?[A-Za-z][^>]*>/g, ' ')
+    .replace(/\[(\d{1,2}:\d{2}(?::\d{2})?)\]/g, ' ')
+    .replace(/\*\*([^*\n]+)\*\*/g, '$1')
+    .replace(/__([^_\n]+)__/g, '$1')
+    .replace(/(^|[\s(（【])_([^_\n]+)_(?=$|[\s).。，,；;）】])/g, '$1$2')
+    .replace(/(^|\s)\*([^*\n]+)\*(?=\s|$)/g, '$1$2')
+    .replace(/[`>#~]+/g, ' ')
+    .replace(/[ \t]+/g, ' ')
+  return text.replace(/\uE000(\d+)\uE001/g, (_, index) => math[Number(index)] || '')
+}
+
+function videoOutlineClean(value, maxLen) {
+  const text = videoOutlineSanitizeText(value)
+    .replace(/\s+/g, ' ')
+    .trim()
+  if (!maxLen || text.length <= maxLen) return text
+  return `${text.slice(0, Math.max(1, maxLen - 1)).trim()}…`
+}
+
+function videoOutlineSeconds(value) {
+  const n = Number(value)
+  return Number.isFinite(n) && n > 0 ? n : 0
+}
+
+function videoOutlineDurationLabel(seconds) {
+  const total = Math.round(videoOutlineSeconds(seconds))
+  if (total <= 0) return '时长未知'
+  const h = Math.floor(total / 3600)
+  const m = Math.floor((total % 3600) / 60)
+  const s = total % 60
+  if (h > 0) return `${h} 小时 ${m} 分`
+  if (m > 0) return `${m} 分 ${s} 秒`
+  return `${s} 秒`
+}
+
+function videoOutlineTimeLabel(seconds) {
+  const total = Math.max(0, Math.round(videoOutlineSeconds(seconds)))
+  const h = Math.floor(total / 3600)
+  const m = Math.floor((total % 3600) / 60)
+  const s = total % 60
+  const mm = String(m).padStart(2, '0')
+  const ss = String(s).padStart(2, '0')
+  return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`
+}
+
+function videoOutlineParseCues(text) {
+  const raw = String(text || '').replace(/\r/g, '').replace(/^\uFEFF/, '')
+  if (!raw.trim()) return []
+  const cues = []
+  const blocks = raw.split(/\n{2,}/)
+  const timeRe = /^\s*(?:(\d{1,2}):)?(\d{2}):(\d{2})[.,](\d{3})\s*-->\s*(?:(\d{1,2}):)?(\d{2}):(\d{2})[.,](\d{3})/
+  for (const block of blocks) {
+    const lines = block.split('\n').map((line) => line.trim()).filter(Boolean)
+    if (!lines.length) continue
+    if (/^WEBVTT\b/i.test(lines[0]) && lines.length === 1) continue
+    let timeIndex = -1
+    let match = null
+    for (let i = 0; i < lines.length; i += 1) {
+      const m = timeRe.exec(lines[i])
+      if (m) { timeIndex = i; match = m; break }
+    }
+    if (!match) continue
+    const toSec = (h, m, s, ms) => (Number(h || 0) * 3600) + (Number(m) * 60) + Number(s) + (Number(ms) / 1000)
+    const start = toSec(match[1], match[2], match[3], match[4])
+    const end = toSec(match[5], match[6], match[7], match[8])
+    const textParts = lines.slice(timeIndex + 1)
+      .map((line) => line.replace(/<[^>]*>/g, ' ').replace(/\{\\[^}]*\}/g, ' ').replace(/^>>\s*/, '').replace(/<[^>]*$/g, '').replace(/\s+/g, ' ').trim())
+      .filter(Boolean)
+    const content = textParts.join(' ').trim()
+    if (!content) continue
+    const prev = cues[cues.length - 1]
+    if (prev && prev.text === content && start - prev.end < 1.2) {
+      prev.end = Math.max(prev.end, end)
+      continue
+    }
+    cues.push({ start: Math.max(0, start), end: Math.max(start, end), text: content })
+  }
+  return cues
+}
+
+function videoOutlineCuesText(cues) {
+  const list = Array.isArray(cues) ? cues : []
+  let out = ''
+  for (const cue of list) {
+    const piece = String(cue && cue.text ? cue.text : '').trim()
+    if (!piece) continue
+    if (!out) out = piece
+    else if (/[。！？!?；;，,、：:]$/.test(out)) out += piece
+    else if (/^[A-Za-z0-9]/.test(piece) && /[A-Za-z0-9]$/.test(out)) out += ` ${piece}`
+    else out += `，${piece}`
+  }
+  return out
+}
+
+function videoOutlineStripFiller(text) {
+  return String(text || '')
+    .replace(/^(?:那么|好(?:的)?[，,]?|接下来(?:呢)?[，,]?|然后(?:呢)?[，,]?|呃+|嗯+|啊+|对吧[，,]?|对不对[，,]?|今天(?:我们)?来(?:学习|看)[一下]*[，,]?|我们(?:今天)?来(?:学习|看)[一下]*[，,]?|我们来看(?:一下)?[，,]?|来看(?:一下)?[，,]?|大家看(?:一下)?[，,]?|注意[，,])+/g, '')
+    .replace(/[，,、\s]+$/g, '')
+    .trim()
+}
+
+const VIDEO_OUTLINE_SHORT_KNOWLEDGE_RE = /[=＝<>≤≥∑∫√Δαβγπωζ]|[A-Za-z]{2,}|等于|为零|称为|叫做|是指|指的是|本质|定义|定理|定律|公式|条件|步骤|注意|关键|结论|反比|正比/
+
+function videoOutlineSplitSentences(text) {
+  const value = videoOutlineSanitizeText(String(text || '').replace(/\r/g, '\n')).trim()
+  if (!value) return []
+  const primary = value.split(/[。！？!?；;\n]+/).map((s) => s.trim()).filter(Boolean)
+  const clauses = []
+  for (const part of primary) {
+    const units = part.split(/[，,]+/).map((s) => s.trim()).filter(Boolean)
+    let buf = ''
+    for (const unit of units) {
+      if (!buf) { buf = unit; continue }
+      if (buf.length < 10 || buf.length + unit.length + 1 <= 34) buf = `${buf}，${unit}`
+      else { clauses.push(buf); buf = unit }
+    }
+    if (buf) clauses.push(buf)
+  }
+  const result = []
+  for (const seg of clauses) {
+    const cleaned = videoOutlineStripFiller(seg).replace(/[，,、；;：:]\s*$/, '').trim()
+    // 无标点 ASR 常把公式/结论切成短句（如「电压为零」「即 U=0」）：长度不足 8 但含公式或知识谓词时保留，避免误删真实知识点。
+    if (cleaned.length < 8) {
+      const keepShort = cleaned.length >= 4
+        && VIDEO_OUTLINE_SHORT_KNOWLEDGE_RE.test(cleaned)
+        && !/^(?:那么|然后|接下来|我们|大家|好|谢谢|感谢|对吧|是不是|同学们)/.test(cleaned)
+      if (!keepShort) continue
+    }
+    if (cleaned.length > 96) continue
+    if (/^(?:谢谢|感谢|再见|拜拜|下节课见|同学们再见)/.test(cleaned)) continue
+    if (/^(?:那么|然后|接下来|我们|大家|好)/.test(cleaned) && cleaned.length < 12) continue
+    if (!result.includes(cleaned)) result.push(cleaned)
+  }
+  return videoOutlineDedupeSentences(result)
+}
+
+function videoOutlineNgrams(text) {
+  const value = String(text || '').replace(/[A-Za-z0-9]+/g, ' ').replace(/[^\u4e00-\u9fa5]+/g, ' ')
+  const runs = value.split(/\s+/).filter(Boolean)
+  const counts = new Map()
+  for (const run of runs) {
+    if (run.length < 2) continue
+    for (let size = 2; size <= 4; size += 1) {
+      for (let i = 0; i + size <= run.length; i += 1) {
+        const gram = run.slice(i, i + size)
+        if (VIDEO_OUTLINE_STOP_WORDS.has(gram)) continue
+        const first = gram[0]
+        const last = gram[gram.length - 1]
+        if (VIDEO_OUTLINE_STOP_CHARS.has(first) || VIDEO_OUTLINE_STOP_CHARS.has(last)) continue
+        if (size === 2 && /^\d+$/.test(gram)) continue
+        counts.set(gram, (counts.get(gram) || 0) + 1)
+      }
+    }
+  }
+  return counts
+}
+
+function videoOutlineSentenceTokens(text) {
+  const normalized = videoOutlineClean(text, 260).toLowerCase()
+    .replace(/也就是说|换句话说|大家知道|我们知道|可以看到|一起来|那么|这个|那个/g, '')
+  const tokens = new Set((normalized.match(/[a-z][a-z0-9_+-]{1,}|\d+(?:\.\d+)?/g) || []))
+  const chinese = (normalized.match(/[一-龥]+/g) || []).join('')
+  for (let i = 0; i < chinese.length - 1; i += 1) tokens.add(chinese.slice(i, i + 2))
+  return tokens
+}
+
+function videoOutlineHasContrast(a, b) {
+  const groups = [
+    ['串联', '并联'], ['增大', '减小'], ['升高', '降低'], ['正向', '反向'],
+    ['开路', '短路'], ['直流', '交流'], ['输入', '输出'], ['充电', '放电'],
+    ['最大值', '最小值'], ['正比', '反比'], ['饱和', '截止'], ['高压', '低压'],
+  ]
+  return groups.some((pair) => pair.some((word) => a.includes(word) && !b.includes(word))
+    && pair.some((word) => b.includes(word) && !a.includes(word)))
+}
+
+function videoOutlineNearDuplicate(a, b) {
+  const left = videoOutlineClean(a, 240).replace(/[\s，。；：、！？,.!?;:（）()「」『』“”‘’]/g, '').toLowerCase()
+  const right = videoOutlineClean(b, 240).replace(/[\s，。；：、！？,.!?;:（）()「」『』“”‘’]/g, '').toLowerCase()
+  if (!left || !right || Math.min(left.length, right.length) < 6) return false
+  if (left === right) return true
+  if (videoOutlineHasContrast(left, right)) return false
+  // 数字 / 编号不同（如「第1条」「第2条」、R1 与 R2）说明是不同知识条目，不按近重复合并；真正的重复句数字与措辞通常一致。
+  const numbersA = new Set(left.match(/\d+(?:\.\d+)?/g) || [])
+  const numbersB = new Set(right.match(/\d+(?:\.\d+)?/g) || [])
+  if (numbersA.size !== numbersB.size || Array.from(numbersA).some((item) => !numbersB.has(item))) return false
+  const ratio = Math.min(left.length, right.length) / Math.max(left.length, right.length)
+  if (ratio >= 0.62 && Math.min(left.length, right.length) >= 10 && (left.includes(right) || right.includes(left))) return true
+  const aa = videoOutlineSentenceTokens(left)
+  const bb = videoOutlineSentenceTokens(right)
+  if (!aa.size || !bb.size) return false
+  let shared = 0
+  aa.forEach((token) => { if (bb.has(token)) shared += 1 })
+  return ratio >= 0.55 && shared / Math.max(1, Math.min(aa.size, bb.size)) >= 0.76
+}
+
+function videoOutlineDedupeSentences(sentences) {
+  const out = []
+  ;(Array.isArray(sentences) ? sentences : []).forEach((item) => {
+    const sentence = videoOutlineClean(item, 240).replace(/[。！？!?；;]+$/g, '').trim()
+    if (!sentence) return
+    if (out.some((existing) => videoOutlineNearDuplicate(existing, sentence))) return
+    out.push(sentence)
+  })
+  return out
+}
+
+function videoOutlineExtractTerms(text, extraText, limit) {
+  const max = Math.max(1, Number(limit) || VIDEO_OUTLINE_MAX_TERMS)
+  const source = String(text || '')
+  const extra = String(extraText || '')
+  const found = []
+  const add = (term) => {
+    const clean = videoOutlineClean(term, 16)
+    if (clean.length < 2 || clean.length > 16) return
+    if (VIDEO_OUTLINE_STOP_WORDS.has(clean.toLowerCase())) return
+    if (VIDEO_OUTLINE_STOP_CHARS.has(clean[0]) || VIDEO_OUTLINE_STOP_CHARS.has(clean[clean.length - 1])) return
+    if (!found.includes(clean)) found.push(clean)
+  }
+  // 显式强调的术语：加粗 / 行内代码 / 引号 / 小标题
+  for (const m of extra.matchAll(/\*\*([^*]{2,16})\*\*|`([^`]{2,16})`|「([^」]{2,16})」|“([^”]{2,16})”/g)) add(m[1] || m[2] || m[3] || m[4])
+  for (const m of extra.matchAll(/^#{1,4}\s+(.{2,16})$/gm)) add(m[1])
+  // 领域术语词典命中（按出现位置加入，避免把整句拆成伪术语）
+  const haystack = `${source}\n${extra}`
+  const hits = []
+  for (const term of VIDEO_OUTLINE_GLOSSARY) {
+    const at = haystack.indexOf(term)
+    if (at >= 0) hits.push({ term, at })
+  }
+  hits.sort((a, b) => a.at - b.at)
+  for (const hit of hits) {
+    if (found.some((item) => item.includes(hit.term))) continue
+    add(hit.term)
+    if (found.length >= max) return found.slice(0, max)
+  }
+  // 英文缩写 / 术语
+  const english = new Map()
+  for (const m of source.matchAll(/[A-Za-z][A-Za-z0-9_+\-]{2,18}/g)) {
+    const token = m[0]
+    if (VIDEO_OUTLINE_STOP_WORDS.has(token.toLowerCase())) continue
+    if (!/[A-Z]/.test(token) && !/\d/.test(token)) continue
+    english.set(token, (english.get(token) || 0) + 1)
+  }
+  for (const [token, count] of Array.from(english.entries()).sort((a, b) => b[1] - a[1])) {
+    if (count >= 2 || /[A-Z]{2,}/.test(token)) add(token)
+  }
+  // 高频 2–4 字 n-gram（至少出现 2 次，避免生造词组）
+  const counts = videoOutlineNgrams(source)
+  const ranked = Array.from(counts.entries())
+    .filter(([gram, count]) => count >= 2)
+    .map(([gram, count]) => ({ gram, count, score: count * (gram.length + 0.5) - Math.abs(gram.length - 3.5) * 0.25 }))
+    .sort((a, b) => (b.score - a.score) || (b.gram.length - a.gram.length))
+  for (const item of ranked) {
+    if (found.some((term) => term.includes(item.gram) || item.gram.includes(term))) continue
+    add(item.gram)
+    if (found.length >= max) break
+  }
+  return found.slice(0, max)
+}
+
+function videoOutlineExtractPoints(text, limit) {
+  const max = Math.max(1, Number(limit) || VIDEO_OUTLINE_MAX_POINTS)
+  const sentences = videoOutlineSplitSentences(text)
+  if (!sentences.length) return []
+  const signalRe = /定义|称为|叫做|是指|指的是|本质|核心|关键|结论|定理|定律|公式|方程|条件|适用|性质|特点|步骤|方法|注意|区别|联系|因为|所以|首先|其次|最后|总结|记住|重点是|相当于|等于|表示为|满足|推导|证明/
+  const fillerRe = /^(?:嗯|啊|呃|然后|那么|这个|那个|好的|OK|ok)/
+  const scored = sentences.map((sentence, index) => {
+    let score = 0
+    const len = sentence.length
+    if (len >= 14 && len <= 64) score += 4
+    else if (len <= 84) score += 2
+    if (signalRe.test(sentence)) score += 4
+    if (/[=＝<>≤≥∑∫√Δαβγπωζ]|[A-Za-z]{2,}/.test(sentence)) score += 2
+    if (/[0-9]+/.test(sentence)) score += 1
+    if (/\?|？$/.test(sentence)) score -= 2
+    if (fillerRe.test(sentence)) score -= 2
+    if (index < Math.max(2, Math.floor(sentences.length * 0.35))) score += 1
+    return { sentence, index, score }
+  }).sort((a, b) => (b.score - a.score) || (a.index - b.index))
+  const picked = scored.slice(0, max).sort((a, b) => a.index - b.index).map((item) => videoOutlineClean(item.sentence, 96))
+  return videoOutlineDedupeSentences(picked)
+}
+
+function videoOutlineExtractKeys(text, points, topic) {
+  const all = videoOutlineSplitSentences(text)
+  const emphasisRe = /重点|注意|关键|必考|常考|容易错|易错|误区|一定要|必须|记住|总结|核心|本质|结论|适用条件|成立条件|不要|不能|切记/
+  const keys = videoOutlineDedupeSentences(all.filter((sentence) => emphasisRe.test(sentence))).slice(0, VIDEO_OUTLINE_MAX_KEYS).map((s) => videoOutlineClean(s, 96))
+  if (keys.length) return keys
+  // 没有显式强调句时，只从已提炼的真实知识点里挑结论/公式句，不再用主题模板伪造「学习目标」当重点。
+  const conclusionRe = /定义|称为|叫做|是指|定理|定律|公式|等于|条件|结论|为零|反比|成正比|表示为|满足/
+  return videoOutlineDedupeSentences((Array.isArray(points) ? points : [])
+    .map((p) => videoOutlineClean(p, 96))
+    .filter((p) => conclusionRe.test(p)))
+    .slice(0, Math.min(2, VIDEO_OUTLINE_MAX_KEYS))
+}
+
+function videoOutlineStripSpokenFiller(text) {
+  return String(text || '')
+    .replace(/^(?:那么|好(?:的)?[，,]?|接下来(?:呢)?[，,]?|然后(?:呢)?[，,]?|呃+|嗯+|啊+|对吧[，,]?|对不对[，,]?|今天(?:我们)?来(?:学习|看)[一下]*[，,]?|我们(?:今天)?来(?:学习|看)[一下]*[，,]?|我们来看(?:一下)?[，,]?|来看(?:一下)?[，,]?|大家看(?:一下)?[，,]?)+/g, '')
+    .replace(/[，,、\s]+$/g, '')
+    .trim()
+}
+
+function videoOutlineDetailSentences(text) {
+  const raw = videoOutlineSanitizeText(String(text || '').replace(/\r/g, '\n')).trim()
+  if (!raw) return []
+  const result = []
+  const add = (value) => {
+    const cleaned = videoOutlineStripSpokenFiller(String(value || '').replace(/[，,、；;：:]\s*$/, '').trim())
+    if (!cleaned || cleaned.length < 6) return
+    if (/^(?:谢谢|感谢|再见|拜拜|下节课见|同学们再见)/.test(cleaned)) return
+    if (cleaned.length > 120) {
+      let rest = cleaned
+      while (rest.length > 120) {
+        let cut = -1
+        for (const mark of ['；', ';', '、', '：', ' ']) {
+          const at = rest.lastIndexOf(mark, 112)
+          if (at >= 40) { cut = at; break }
+        }
+        if (cut < 0) cut = 112
+        const piece = rest.slice(0, cut).trim()
+        if (piece.length >= 6 && !result.includes(piece)) result.push(piece)
+        rest = rest.slice(cut + (/[；;、：\s]/.test(rest[cut] || '') ? 1 : 0)).trim()
+      }
+      if (rest.length >= 6 && !result.includes(rest)) result.push(rest)
+      return
+    }
+    if (!result.includes(cleaned)) result.push(cleaned)
+  }
+  const primary = raw.split(/[。！？!?；;\n]+/).map((s) => s.trim()).filter(Boolean)
+  for (const part of primary) {
+    if (part.length <= 116) {
+      add(part)
+      continue
+    }
+    const units = part.split(/[，,]+/).map((s) => s.trim()).filter(Boolean)
+    let buf = ''
+    const flush = () => {
+      if (buf) { add(buf); buf = '' }
+    }
+    for (const unit of units) {
+      if (!unit) continue
+      if (unit.length > 108) { flush(); add(unit); continue }
+      if (!buf) { buf = unit; continue }
+      if (buf.length + unit.length + 1 <= 104) buf = `${buf}，${unit}`
+      else { flush(); buf = unit }
+    }
+    flush()
+  }
+  return result
+}
+
+function videoOutlineScoreDetailSentence(sentence, index, total) {
+  let score = 0
+  const length = sentence.length
+  if (length >= 16 && length <= 72) score += 4
+  else if (length <= 110) score += 2
+  if (/定义|称为|叫做|是指|定理|定律|公式|方程|条件|适用|性质|特点|结论|总结|关键|注意|重点|易错|误区|步骤|方法|例题|等于|成反比|成正比|为零|守恒/.test(sentence)) score += 4
+  if (/[=＝<>≤≥∑∫√Δαβγπωζ]|[A-Za-z]{2,}/.test(sentence)) score += 2
+  if (/[0-9]+/.test(sentence)) score += 1
+  if (/[？?]$/.test(sentence)) score -= 2
+  if (/^(?:那么|然后|这个|那个|好的|OK|ok)/.test(sentence)) score -= 2
+  if (index < Math.max(2, Math.ceil(total * 0.12))) score += 1
+  return score
+}
+
+function videoOutlineSelectDetailSentences(sentences) {
+  const total = sentences.length
+  if (!total) return []
+  const scored = sentences.map((sentence, index) => ({
+    sentence,
+    index,
+    score: videoOutlineScoreDetailSentence(sentence, index, total),
+  }))
+  if (total <= VIDEO_OUTLINE_MAX_DETAIL_SENTENCES) return scored.map((item) => item.sentence)
+  const picked = new Map()
+  const bucketCount = VIDEO_OUTLINE_MAX_DETAIL_SENTENCES
+  for (let bucket = 0; bucket < bucketCount; bucket += 1) {
+    const from = Math.floor((bucket * total) / bucketCount)
+    const to = Math.max(from + 1, Math.floor(((bucket + 1) * total) / bucketCount))
+    const candidates = scored.slice(from, to).sort((a, b) => (b.score - a.score) || (a.index - b.index))
+    if (candidates[0]) picked.set(candidates[0].index, candidates[0])
+  }
+  const byScore = [...scored].sort((a, b) => (b.score - a.score) || (a.index - b.index))
+  for (const item of byScore) {
+    if (picked.size >= bucketCount) break
+    if (!picked.has(item.index)) picked.set(item.index, item)
+  }
+  return [...picked.values()].sort((a, b) => a.index - b.index).map((item) => item.sentence)
+}
+
+function videoOutlineDetailRuleFor(sentence) {
+  for (const rule of VIDEO_OUTLINE_DETAIL_RULES) {
+    if (rule.key === 'content') continue
+    if (rule.re.test(sentence)) return rule
+  }
+  return VIDEO_OUTLINE_DETAIL_RULES[VIDEO_OUTLINE_DETAIL_RULES.length - 1]
+}
+
+function videoOutlineJoinSentences(sentences, maxLen) {
+  const text = (Array.isArray(sentences) ? sentences : [])
+    .map((item) => String(item || '').replace(/[。！？!?；;，,、：:\s]+$/g, '').trim())
+    .filter(Boolean)
+    .join('；')
+  return videoOutlineClean(text, maxLen || 520)
+}
+
+function videoOutlinePolishProse(text) {
+  const clauses = String(text || '').split(/[，,]+/).map((item) => item.trim()).filter(Boolean)
+    .filter((item) => !/^(?:那么|好的?|接下来(?:我们)?(?:来看|看|学习|讲)?|然后|大家?一定要记住|一定要记住|注意|这是常考重点|对吧|是不是|好吗)$/.test(item))
+  return clauses.join('，')
+}
+
+function videoOutlineDetailClauses(sentence) {
+  return String(sentence || '')
+    .split(/[，,]+/)
+    .map((item) => item.trim())
+    .filter((item) => item.length >= 6)
+    .filter((item) => !/^(?:那么|好的?|接下来(?:我们)?(?:来看|看|学习|讲)?|然后|大家?一定要记住|一定要记住|注意|对吧|是不是|好吗)$/.test(item))
+}
+
+function videoOutlineDetailFromText(text, topic) {
+  const sentences = videoOutlineDedupeSentences(videoOutlineDetailSentences(text))
+  const selected = videoOutlineSelectDetailSentences(sentences)
+  if (!selected.length) {
+    return { summary: '', details: [], coverage: { sentences: sentences.length, covered: 0, ratio: 0 } }
+  }
+  const label = videoOutlineClean(topic, 40) || '本讲内容'
+  const scored = selected.map((sentence, index) => ({
+    sentence,
+    index,
+    score: videoOutlineScoreDetailSentence(sentence, index, selected.length),
+  }))
+  const summaryPicks = [...scored]
+    .sort((a, b) => (b.score - a.score) || (a.index - b.index))
+    .slice(0, VIDEO_OUTLINE_MAX_SUMMARY_SENTENCES)
+    .sort((a, b) => a.index - b.index)
+  const parts = []
+  let usedChars = 0
+  for (const item of summaryPicks) {
+    const piece = videoOutlinePolishProse(videoOutlineClean(item.sentence, 132)).replace(/[。！？!?；;]+$/g, '').trim()
+    if (!piece) continue
+    if (parts.length && usedChars + piece.length > 430) break
+    if (parts[parts.length - 1] === piece) continue
+    parts.push(piece)
+    usedChars += piece.length
+  }
+  let summary = ''
+  if (parts.length === 1) summary = `本讲核心知识点：${parts[0]}。`
+  else if (parts.length > 1) summary = `本讲核心知识点：${parts.join('；')}。`
+  const cautionRule = VIDEO_OUTLINE_DETAIL_RULES.find((rule) => rule.key === 'caution')
+  const cautionClause = selected
+    .flatMap((sentence) => videoOutlineDetailClauses(sentence))
+    .find((clause) => cautionRule && cautionRule.re.test(clause))
+  if (cautionClause && parts.length && !parts.some((piece) => piece.includes(cautionClause.slice(0, 12)))) {
+    const extra = videoOutlinePolishProse(videoOutlineClean(cautionClause, 110)).replace(/[。！？!?；;]+$/g, '').trim()
+    if (extra && summary.length + extra.length < 580) summary += `尤其要注意：${extra}。`
+  }
+  const groups = new Map()
+  for (const sentence of selected) {
+    for (const clause of videoOutlineDetailClauses(sentence)) {
+      const rule = videoOutlineDetailRuleFor(clause)
+      const group = groups.get(rule.key) || { rule, clauses: [] }
+      if (!group.clauses.includes(clause)) group.clauses.push(clause)
+      groups.set(rule.key, group)
+    }
+  }
+  const details = [...groups.values()]
+    .sort((a, b) => a.rule.order - b.rule.order)
+    .slice(0, VIDEO_OUTLINE_MAX_DETAIL_SECTIONS)
+    .map((group) => ({
+      label: group.rule.label,
+      text: videoOutlineJoinSentences(group.clauses, 520),
+    }))
+    .filter((item) => item.text)
+  return {
+    summary: videoOutlineClean(summary, 620),
+    details,
+    coverage: {
+      sentences: sentences.length,
+      covered: selected.length,
+      ratio: sentences.length ? Math.round((selected.length / sentences.length) * 100) / 100 : 0,
+    },
+  }
+}
+
+function videoOutlineEmptyCompleteNotes(basis) {
+  return {
+    basis: String(basis || 'empty'),
+    sentence_count: 0,
+    included_sentence_count: 0,
+    paragraph_count: 0,
+    complete: false,
+    sections: [],
+  }
+}
+
+function videoOutlineCompleteNoteUnits(text) {
+  const sentences = videoOutlineDetailSentences(text)
+  const units = []
+  for (const sentence of sentences) {
+    const clauses = sentence.split(/[，,]+/).map((item) => videoOutlineStripSpokenFiller(item.trim())).filter(Boolean)
+    const parts = clauses.length > 1 ? clauses : [sentence]
+    for (const part of parts) {
+      const clean = String(part || '').trim()
+      if (!clean || /^(?:那么|然后|接下来|好的?|注意|对吧|是不是|好吗)$/.test(clean)) continue
+      units.push(clean)
+    }
+  }
+  return units
+}
+
+function videoOutlineCompleteNoteFromText(text, topic, basis) {
+  const sentences = videoOutlineCompleteNoteUnits(text)
+  if (!sentences.length) return videoOutlineEmptyCompleteNotes(basis)
+  const groups = new Map()
+  let included = 0
+  let usedChars = 0
+  let limited = false
+  for (const sentence of sentences) {
+    if (included >= VIDEO_OUTLINE_MAX_NOTE_SENTENCES || usedChars + sentence.length > VIDEO_OUTLINE_MAX_NOTE_CHARS) {
+      limited = true
+      break
+    }
+    const rule = videoOutlineDetailRuleFor(sentence)
+    const group = groups.get(rule.key) || { rule, sentences: [] }
+    group.sentences.push(sentence)
+    groups.set(rule.key, group)
+    included += 1
+    usedChars += sentence.length
+  }
+  const sections = [...groups.values()]
+    .sort((a, b) => a.rule.order - b.rule.order)
+    .map((group) => {
+      const paragraphs = []
+      let buffer = []
+      let length = 0
+      const flush = () => {
+        if (!buffer.length) return
+        paragraphs.push(buffer.map((sentence) => {
+          const clean = videoOutlineClean(sentence, 180).replace(/[。！？!?；;]+$/g, '').trim()
+          return /[？?]$/.test(clean) ? clean : `${clean}。`
+        }).filter(Boolean).join(''))
+        buffer = []
+        length = 0
+      }
+      for (const sentence of group.sentences) {
+        if (buffer.length && (buffer.length >= 3 || length + sentence.length > 320)) flush()
+        buffer.push(sentence)
+        length += sentence.length
+      }
+      flush()
+      return { label: group.rule.label, paragraphs: paragraphs.filter(Boolean) }
+    })
+    .filter((section) => section.paragraphs.length)
+  const paragraphCount = sections.reduce((sum, section) => sum + section.paragraphs.length, 0)
+  return {
+    basis: String(basis || 'subtitles'),
+    topic: videoOutlineClean(topic, 60),
+    sentence_count: sentences.length,
+    included_sentence_count: included,
+    paragraph_count: paragraphCount,
+    complete: !limited && included === sentences.length && paragraphCount > 0,
+    sections,
+  }
+}
+
+function videoOutlineNormalizeCompleteNotes(note) {
+  if (!note || typeof note !== 'object') return videoOutlineEmptyCompleteNotes('empty')
+  const sections = (Array.isArray(note.sections) ? note.sections : [])
+    .map((section) => ({
+      label: videoOutlineClean(section && section.label, 24) || '内容梳理',
+      paragraphs: (Array.isArray(section && section.paragraphs) ? section.paragraphs : [])
+        .map((paragraph) => videoOutlineClean(paragraph, 1600))
+        .filter(Boolean),
+    }))
+    .filter((section) => section.paragraphs.length)
+  const included = sections.reduce((sum, section) => sum + section.paragraphs
+    .reduce((inner, paragraph) => inner + paragraph.split(/[。！？!?]+/).filter((item) => item.trim().length >= 4).length, 0), 0)
+  const sentenceCount = Math.max(0, Math.round(Number(note.sentence_count) || 0))
+  const includedCount = Math.max(0, Math.round(Number(note.included_sentence_count) || 0))
+  const paragraphCount = sections.reduce((sum, section) => sum + section.paragraphs.length, 0)
+  return {
+    basis: String(note.basis || 'subtitles'),
+    topic: videoOutlineClean(note.topic, 60),
+    sentence_count: sentenceCount,
+    included_sentence_count: includedCount || included,
+    paragraph_count: paragraphCount,
+    complete: Boolean(note.complete) && sentenceCount > 0 && includedCount === sentenceCount && paragraphCount > 0,
+    sections,
+  }
+}
+
+function videoOutlineComposeOverview(options) {
+  const chapters = Array.isArray(options && options.chapters) ? options.chapters : []
+  const terms = Array.isArray(options && options.terms) ? options.terms.filter(Boolean).slice(0, 8) : []
+  const intro = videoOutlineClean(options && options.intro, 180)
+  const countLabel = String(options && options.countLabel || '').trim() || `共 ${chapters.length} 节`
+  const totalDuration = videoOutlineSeconds(options && options.total_duration)
+  const extraLabel = videoOutlineClean(options && options.extra_label, 30)
+  const meta = `${countLabel}，合计 ${videoOutlineDurationLabel(totalDuration)}${extraLabel ? ` · ${extraLabel}` : ''}`
+  const topics = chapters
+    .map((chapter) => videoOutlineClean(chapter && (chapter.topic || chapter.title), 24))
+    .filter(Boolean)
+  const topicLine = topics.length
+    ? `内容依次覆盖：${topics.slice(0, 8).map((topic) => `「${topic}」`).join('、')}${topics.length > 8 ? ` 等 ${topics.length} 个部分` : ''}。`
+    : ''
+  const termLine = terms.length ? `全课反复出现的关键词包括 ${terms.join('、')}。` : ''
+  // 全课总结不只罗列章标题：从有真实内容依据的章节里抽取核心知识点句（目录导学/空章节不参与），去重后放进总结。
+  const knowledge = []
+  for (const chapter of chapters) {
+    if (!chapter || chapter.summary_kind === 'catalog' || chapter.summary_kind === 'none') continue
+    const points = Array.isArray(chapter.points) ? chapter.points : []
+    for (const point of points) {
+      const clean = videoOutlineClean(point, 40).replace(/[。；;，,]+$/g, '').trim()
+      if (clean.length < 6) continue
+      if (knowledge.some((item) => videoOutlineNearDuplicate(item, clean) || item.includes(clean) || clean.includes(item))) continue
+      knowledge.push(clean)
+      if (knowledge.length >= 6) break
+    }
+    if (knowledge.length >= 6) break
+  }
+  const fixed = `${intro ? `${intro} ` : ''}${meta}。${topicLine}`
+  const budget = 640 - fixed.length - termLine.length - 2
+  let knowledgeLine = ''
+  if (knowledge.length && budget >= 40) {
+    const picked = []
+    let used = 12
+    for (const item of knowledge) {
+      if (picked.length >= 4) break
+      if (used + item.length + 1 > budget) break
+      picked.push(item)
+      used += item.length + 1
+    }
+    if (picked.length) knowledgeLine = `提炼出的核心知识点：${picked.join('；')}。`
+  }
+  return videoOutlineClean(`${fixed}${knowledgeLine}${termLine}`, 640)
+}
+
+function videoOutlineCatalogDetail(topic, rawPart, extras) {
+  const label = videoOutlineClean(topic, 40) || '本讲内容'
+  const terms = videoOutlineTitleTerms(topic)
+  const termText = terms.join('、') || label
+  const page = Number(extras && extras.page) || 0
+  const duration = videoOutlineSeconds(extras && extras.duration)
+  const viewPoints = (Array.isArray(extras && extras.viewPoints) ? extras.viewPoints : [])
+    .map((point) => videoOutlineClean(point && point.content || point, 120))
+    .filter(Boolean)
+  if (viewPoints.length) {
+    const vpText = viewPoints.join('。')
+    const detail = videoOutlineDetailFromText(vpText, label)
+    if (detail.summary) {
+      const points = videoOutlineExtractPoints(vpText, VIDEO_OUTLINE_MAX_POINTS)
+      const keys = videoOutlineExtractKeys(vpText, points, label)
+      return {
+        summary: videoOutlineClean(`${detail.summary}${page ? `（P${page}）` : ''}`, 620),
+        details: [
+          { label: '公开看点', text: videoOutlineJoinSentences(viewPoints, 360) },
+          ...detail.details.filter((item) => item.label !== '公开看点'),
+        ].slice(0, VIDEO_OUTLINE_MAX_DETAIL_SECTIONS),
+        coverage: detail.coverage,
+        points: points.length ? points : viewPoints.map((item) => videoOutlineClean(item, 96)).slice(0, 2),
+        keys,
+        summary_kind: 'content',
+      }
+    }
+  }
+  const meta = `${page ? `P${page}` : ''}${duration > 0 ? `${page ? ' · ' : ''}时长 ${videoOutlineDurationLabel(duration)}` : ''}`
+  // 只有目录标题时不再假装「内容总结」：明确标注为目录导学，不生成模板化的伪知识点/伪重点。
+  const summary = `本讲公开标题为「${rawPart}」，主题聚焦「${label}」，标题关键词包括 ${termText}。${meta ? `${meta}；` : ''}当前未提供公开字幕或公开看点，以下是目录导学（不是课程内容总结）：先按标题判断这一讲讲什么、带着问题去看，观看时把板书结论与公式记进「重点笔记」，再重新生成即可得到基于真实内容的知识点总结。`
+  const details = [
+    { label: '标题拆解', text: `目录导学：只从标题「${rawPart}」拆出 ${termText} 等关键词；标题只能说明主题范围，不能推断具体公式、定理或结论。` },
+    { label: '学习重点', text: `目录导学：当前资料只有标题，没有可核实的内容知识点。建议带着问题看这一讲——「${label}」的定义是什么、成立条件有哪些、典型例题怎么解？看完把答案写进重点笔记再重新生成。` },
+    { label: '观看建议', text: `本讲${duration > 0 ? `约 ${videoOutlineDurationLabel(duration)}` : '时长未知'}${page ? `（P${page}）` : ''}；可边看边记关键时间点与板书结论；也可点「⌕ 深度查找公开字幕」逐讲检查，或在「重点笔记」补充内容后重新生成。` },
+  ]
+  return {
+    summary: videoOutlineClean(summary, 620),
+    details,
+    coverage: { sentences: 0, covered: 0, ratio: 0 },
+    points: [],
+    keys: [],
+    summary_kind: 'catalog',
+  }
+}
+
+function videoOutlineNormalizeAssetUrl(raw) {
+  let url = String(raw || '').trim()
+  if (!url) return ''
+  if (url.startsWith('//')) url = `https:${url}`
+  if (url.startsWith('http://')) url = `https://${url.slice(7)}`
+  return /^https:\/\//i.test(url) ? url : ''
+}
+
+function videoOutlineNormalizeFigure(figure) {
+  if (!figure || typeof figure !== 'object') return null
+  const kind = String(figure.kind || '')
+  const alt = videoOutlineClean(figure.alt, 80)
+  const caption = videoOutlineClean(figure.caption, 90)
+  if (kind === 'bili-sprite') {
+    const url = videoOutlineNormalizeAssetUrl(figure.url)
+    if (!url) {
+      return { kind: 'concept', alt, caption: caption || '知识结构示意图', source: 'generated' }
+    }
+    const cols = Math.max(1, Math.min(20, Number(figure.sheet_cols) || 10))
+    const rows = Math.max(1, Math.min(20, Number(figure.sheet_rows) || 10))
+    const cellW = Math.max(80, Math.min(960, Number(figure.cell_w) || 160))
+    const cellH = Math.max(45, Math.min(540, Number(figure.cell_h) || 90))
+    const col = Math.max(0, Math.min(cols - 1, Number(figure.col) || 0))
+    const row = Math.max(0, Math.min(rows - 1, Number(figure.row) || 0))
+    return {
+      kind: 'bili-sprite',
+      url,
+      alt,
+      caption: caption || '视频画面',
+      time: Math.round(videoOutlineSeconds(figure.time) * 10) / 10,
+      sheet_cols: cols,
+      sheet_rows: rows,
+      cell_w: cellW,
+      cell_h: cellH,
+      col,
+      row,
+      sheet_w: cols * cellW,
+      sheet_h: rows * cellH,
+      source: 'bilibili',
+    }
+  }
+  if (kind === 'local-frame') {
+    return {
+      kind: 'local-frame',
+      alt,
+      caption: caption || '视频画面',
+      time: Math.round(videoOutlineSeconds(figure.time) * 10) / 10,
+      source: 'local',
+    }
+  }
+  if (kind === 'image') {
+    const url = videoOutlineNormalizeAssetUrl(figure.url)
+    if (!url) return null
+    return { kind: 'image', url, alt, caption, source: videoOutlineClean(figure.source, 20) || 'image' }
+  }
+  return {
+    kind: 'concept',
+    alt: alt || (caption ? `${caption}` : '知识结构示意图'),
+    caption: caption || '知识结构示意图',
+    source: 'generated',
+  }
+}
+
+function videoOutlineLocalFigureTimes(start, duration) {
+  const base = Math.max(0, videoOutlineSeconds(start))
+  const dur = Math.max(0, videoOutlineSeconds(duration))
+  const times = []
+  const push = (value) => {
+    const t = Math.round(Math.max(0, value) * 10) / 10
+    if (!times.some((item) => Math.abs(item - t) < 0.8)) times.push(t)
+  }
+  if (dur > 0) {
+    const fractions = dur >= 60 ? [0.12, 0.3, 0.48, 0.66, 0.84] : (dur >= 20 ? [0.15, 0.5, 0.85] : [0.3, 0.75])
+    for (const fraction of fractions) {
+      const offset = Math.max(0, Math.min(Math.max(0, dur - 0.4), dur * fraction))
+      push(base + offset)
+    }
+  } else {
+    push(base)
+  }
+  return times.slice(0, VIDEO_OUTLINE_MAX_FIGURES)
+}
+
+function videoOutlineLocalFigures(start, duration, caption) {
+  return videoOutlineLocalFigureTimes(start, duration).map((time) => ({
+    kind: 'local-frame',
+    time,
+    alt: `${caption || '本讲'} 视频画面`,
+    caption: caption ? `${caption} · ${videoOutlineTimeLabel(time)}` : `视频画面 · ${videoOutlineTimeLabel(time)}`,
+    source: 'local',
+  }))
+}
+
+function videoOutlineLocalFigure(start, duration, caption) {
+  return videoOutlineLocalFigures(start, duration, caption)[0]
+}
+
+function videoOutlineConceptFigure(topic, caption) {
+  const title = videoOutlineClean(topic, 40) || '本讲内容'
+  return {
+    kind: 'concept',
+    alt: `${title} 知识结构示意图`,
+    caption: caption || '知识结构示意图',
+    source: 'generated',
+  }
+}
+
+function videoOutlineParseBilibiliShot(shot, job) {
+  if (!shot || typeof shot !== 'object') return null
+  const images = (Array.isArray(shot.image) ? shot.image : [])
+    .map((item) => videoOutlineNormalizeAssetUrl(item))
+    .filter(Boolean)
+  if (!images.length) return null
+  const cols = Math.max(1, Math.min(20, Number(shot.img_x_len) || 10))
+  const rows = Math.max(1, Math.min(20, Number(shot.img_y_len) || 10))
+  const cellW = Math.max(80, Math.min(960, Number(shot.img_x_size) || 160))
+  const cellH = Math.max(45, Math.min(540, Number(shot.img_y_size) || 90))
+  const rawIndex = (Array.isArray(shot.index) ? shot.index : [])
+    .map((value) => Number(value))
+    .filter((value) => Number.isFinite(value) && value >= 0)
+  const maxCells = images.length * cols * rows
+  const indexes = rawIndex.slice(0, maxCells)
+  const duration = videoOutlineSeconds(job && job.duration)
+  const targetTime = duration > 0 ? Math.min(Math.max(duration * 0.12, 1), Math.max(0, duration - 1)) : 0
+  return { images, cols, rows, cellW, cellH, indexes, duration, targetTime }
+}
+
+function videoOutlineFigureAtBilibiliThumb(info, job, thumbIndex) {
+  const { images, cols, rows, cellW, cellH, indexes } = info
+  const thumb = Math.max(0, Math.min(images.length * cols * rows - 1, thumbIndex))
+  const time = indexes.length ? indexes[Math.min(thumb, indexes.length - 1)] : info.targetTime
+  const cell = thumb % (cols * rows)
+  const sheetIndex = Math.min(images.length - 1, Math.floor(thumb / (cols * rows)))
+  const col = cell % cols
+  const row = Math.floor(cell / cols)
+  return {
+    kind: 'bili-sprite',
+    url: images[sheetIndex],
+    alt: `${videoOutlineClean(job && job.part, 60) || '本讲'} 视频画面`,
+    caption: `第 ${job && job.page ? job.page : 1} 讲视频画面 · ${videoOutlineTimeLabel(time)}`,
+    time: Math.round(time * 10) / 10,
+    sheet_cols: cols,
+    sheet_rows: rows,
+    cell_w: cellW,
+    cell_h: cellH,
+    col,
+    row,
+    sheet_w: cols * cellW,
+    sheet_h: rows * cellH,
+    source: 'bilibili',
+  }
+}
+
+function videoOutlinePrimaryBilibiliThumb(info) {
+  const { indexes, targetTime } = info
+  let thumb = 0
+  if (indexes.length) {
+    let bestDiff = Infinity
+    for (let i = 0; i < indexes.length; i += 1) {
+      const diff = Math.abs(indexes[i] - targetTime)
+      if (diff < bestDiff) { bestDiff = diff; thumb = i }
+    }
+    // 开场第一帧常常是黑屏或标题页，尽量取目标时间附近的下一帧。
+    if (thumb === 0 && indexes.length > 1 && indexes[1] <= targetTime + 10) thumb = 1
+  }
+  return thumb
+}
+
+function videoOutlineFigureFromBilibiliShot(shot, job) {
+  const info = videoOutlineParseBilibiliShot(shot, job)
+  if (!info) return null
+  return videoOutlineFigureAtBilibiliThumb(info, job, videoOutlinePrimaryBilibiliThumb(info))
+}
+
+function videoOutlineFigureTargets(duration, extraTimes) {
+  const dur = Math.max(0, videoOutlineSeconds(duration))
+  const targets = []
+  const push = (value) => {
+    const t = Math.round(Math.max(0, value) * 10) / 10
+    const gap = dur > 0 ? Math.max(1.5, dur * 0.025) : 0.8
+    if (!targets.some((item) => Math.abs(item - t) < gap)) targets.push(t)
+  }
+  if (dur > 0) {
+    push(Math.min(Math.max(dur * 0.12, 1), Math.max(0, dur - 1)))
+    for (const extra of (Array.isArray(extraTimes) ? extraTimes : [])) {
+      const t = videoOutlineSeconds(extra)
+      if (Number.isFinite(t) && t >= 0 && t <= dur) push(t)
+    }
+    for (const fraction of [0.3, 0.48, 0.66, 0.84]) {
+      push(Math.min(Math.max(0.4, dur - 0.5), Math.max(0.4, dur * fraction)))
+    }
+  } else {
+    for (const extra of (Array.isArray(extraTimes) ? extraTimes : [])) {
+      const t = videoOutlineSeconds(extra)
+      if (Number.isFinite(t) && t >= 0) push(t)
+    }
+    if (!targets.length) push(0)
+  }
+  return targets.slice(0, VIDEO_OUTLINE_MAX_FIGURES)
+}
+
+function videoOutlineFiguresFromBilibiliShot(shot, job, extraTimes) {
+  const info = videoOutlineParseBilibiliShot(shot, job)
+  if (!info) return []
+  const { indexes } = info
+  const targets = videoOutlineFigureTargets(info.duration, extraTimes)
+  const maxTime = info.duration > 0 ? info.duration + 1 : Infinity
+  const validThumb = (i) => indexes.length === 0 || indexes[i] <= maxTime
+  const used = new Set()
+  const picked = []
+  const seen = new Set()
+  const add = (fig) => {
+    const key = `${fig.url}|${fig.col}|${fig.row}`
+    if (seen.has(key)) return
+    seen.add(key)
+    picked.push(fig)
+  }
+  if (indexes.length) {
+    const primary = videoOutlinePrimaryBilibiliThumb(info)
+    if (validThumb(primary)) {
+      used.add(primary)
+      add(videoOutlineFigureAtBilibiliThumb(info, job, primary))
+    }
+  }
+  const restTargets = info.duration > 0 ? targets.slice(1) : targets
+  for (const target of restTargets) {
+    if (picked.length >= VIDEO_OUTLINE_MAX_FIGURES) break
+    if (!indexes.length) {
+      used.add(0)
+      add(videoOutlineFigureAtBilibiliThumb(info, job, 0))
+      break
+    }
+    const order = indexes
+      .map((time, i) => ({ i, time, diff: Math.abs(time - target) }))
+      .filter((item) => validThumb(item.i) && !used.has(item.i))
+      .sort((a, b) => a.diff - b.diff || a.time - b.time)
+    if (!order.length) continue
+    used.add(order[0].i)
+    add(videoOutlineFigureAtBilibiliThumb(info, job, order[0].i))
+  }
+  // 主图（12% 目标帧）固定第一张并作为 figure 旧字段；其余按时间升序排列，便于按课程进度浏览。
+  if (picked.length <= 1) return picked
+  const [primaryFig, ...restFigs] = picked
+  restFigs.sort((a, b) => a.time - b.time)
+  return [primaryFig, ...restFigs]
+}
+
+async function videoOutlineFetchBilibiliShots(data, bvid) {
+  const result = new Map()
+  const pages = (Array.isArray(data && data.pages) ? data.pages : []).slice(0, VIDEO_OUTLINE_SHOTS_MAX_PAGES)
+  if (!bvid || !pages.length || !videoOutlineNormalizeAssetUrl(data && data.pic)) return result
+  let pageStart = 0
+  const jobs = pages.map((pg, index) => {
+    const duration = videoOutlineSeconds(pg && pg.duration)
+    const job = {
+      cid: Number(pg && pg.cid) || 0,
+      page: Number(pg && pg.page) || index + 1,
+      part: videoOutlineClean(pg && pg.part, 80),
+      duration,
+      start: pageStart,
+    }
+    pageStart += duration
+    return job
+  }).filter((job) => job.cid > 0)
+  if (!jobs.length) return result
+  let cursor = 0
+  const worker = async () => {
+    while (cursor < jobs.length) {
+      const job = jobs[cursor]
+      cursor += 1
+      try {
+        const target = `https://api.bilibili.com/x/player/videoshot?bvid=${encodeURIComponent(bvid)}&cid=${encodeURIComponent(job.cid)}&index=1`
+        const json = await videoOutlineFetchBiliJson(target, 4500, '读取 B 站公开视频截图')
+        if (!json || json.code !== 0) continue
+        // 公开看点（若 B 站返回）对应的时间点优先作为重点配图候选，其余按章节时间均匀取帧。
+        const viewPoints = (Array.isArray(data && data.view_points) ? data.view_points : [])
+          .map((vp) => ({ from: videoOutlineSeconds(vp && vp.from), to: videoOutlineSeconds(vp && vp.to) }))
+          .filter((vp) => vp.from >= job.start - 1 && vp.to <= job.start + job.duration + 1)
+          .map((vp) => Math.max(0, (vp.from + vp.to) / 2 - job.start))
+        const figures = videoOutlineFiguresFromBilibiliShot(json.data, job, viewPoints)
+        if (figures.length) result.set(job.page, { ...figures[0], figures })
+      } catch { /* 截图读取失败时由前端回退为知识结构示意图 */ }
+    }
+  }
+  await Promise.all([worker(), worker(), worker(), worker()])
+  return result
+}
+
+function videoOutlineTopicFromPart(part, fallback) {
+  let topic = videoOutlineClean(part, 60)
+  topic = topic.replace(/^第\s*[一二三四五六七八九十百零〇0-9]+\s*[讲章节节课时单元专题]\s*[：:、.\-—]?\s*/i, '')
+  topic = topic.replace(/^(?:课时|课程|专题|单元)\s*[一二三四五六七八九十百零〇0-9]+\s*[：:、.\-—]?\s*/i, '')
+  topic = topic.replace(/^\d+\s*[.、：:\-—]\s*/, '').trim()
+  return topic || videoOutlineClean(fallback, 60) || '本讲内容'
+}
+
+function videoOutlineTitleTerms(topic) {
+  const title = videoOutlineClean(topic, 40)
+  const parts = title.split(/[及与和、，,／/\s]+/).map((s) => s.trim()).filter((s) => s.length >= 2)
+  const terms = []
+  for (const part of parts) {
+    if (part.length <= 8 && !terms.includes(part)) terms.push(part)
+    else {
+      const mined = videoOutlineExtractTerms(part, '', 4)
+      for (const item of mined) if (!terms.includes(item)) terms.push(item)
+    }
+  }
+  if (!terms.length && title) terms.push(videoOutlineClean(title, 12))
+  return terms.slice(0, 5)
+}
+
+function videoOutlineTitlePoints(topic) {
+  const title = videoOutlineClean(topic, 40) || '本讲内容'
+  return [
+    `明确「${title}」的核心概念与基本定义`,
+    `掌握「${title}」相关的分析思路与典型应用`,
+    `能区分「${title}」中的常见类型、适用条件与易错点`,
+  ]
+}
+
+// 从当前章节的真实正文回填知识点，兼容 v5 及更早缓存里 points 被清空/漏存的情况。
+// 只重排已有句子，不根据目录标题推断课程结论；目录章与无资料章始终保持为空。
+function videoOutlineKnowledgeSource(chapter) {
+  if (!chapter || typeof chapter !== 'object') return ''
+  const note = chapter.complete_notes
+  const paragraphs = note && Array.isArray(note.sections)
+    ? note.sections.flatMap((section) => Array.isArray(section && section.paragraphs) ? section.paragraphs : [])
+      .map((text) => videoOutlineClean(text, 24000)).filter(Boolean)
+    : []
+  if (paragraphs.length) return paragraphs.join('\n')
+  const details = (Array.isArray(chapter.details) ? chapter.details : [])
+    .map((item) => videoOutlineClean(item && item.text, 560)).filter(Boolean)
+  if (details.length) return details.join('\n')
+  return videoOutlineClean(chapter.summary, 640).replace(/^本讲核心知识点[：:]/, '').trim()
+}
+
+function videoOutlineAiText(value, maxLen) {
+  const raw = String(value === undefined || value === null ? '' : value)
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ' ')
+    .replace(/\r\n/g, '\n')
+    .replace(/[ \t]+/g, ' ')
+    .trim()
+  return maxLen && raw.length > maxLen ? `${raw.slice(0, Math.max(1, maxLen - 1)).trim()}…` : raw
+}
+
+function videoOutlineAiFormulaText(value, maxLen) {
+  // 公式保留 LaTeX 原样（包括 $、\frac、下标等），只清控制字符与首尾空白。
+  const raw = String(value === undefined || value === null ? '' : value)
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ' ')
+    .trim()
+  return maxLen && raw.length > maxLen ? raw.slice(0, maxLen) : raw
+}
+
+/** AI 知识点结构：缺省/旧缓存返回 none，不伪造任何概念、公式或步骤。 */
+function videoOutlineNormalizeAiKnowledge(raw) {
+  const src = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : null
+  if (!src) {
+    return { status: 'none', model: '', generated_at: '', error: '', overview: '', concepts: [], formulas: [], steps: [], pitfalls: [] }
+  }
+  const allowed = ['ok', 'unavailable', 'error', 'skipped', 'none']
+  const status = allowed.includes(String(src.status || '')) ? String(src.status) : 'none'
+  const concepts = (Array.isArray(src.concepts) ? src.concepts : [])
+    .map((item) => {
+      if (!item || typeof item !== 'object') return null
+      const name = videoOutlineAiText(item.name, 60)
+      const explanation = videoOutlineAiText(item.explanation || item.detail || item.text, 520)
+      return name && explanation ? { name, explanation } : null
+    })
+    .filter(Boolean)
+    .slice(0, VIDEO_OUTLINE_AI_MAX_CONCEPTS)
+  const formulas = (Array.isArray(src.formulas) ? src.formulas : [])
+    .map((item) => {
+      if (typeof item === 'string') {
+        const latex = videoOutlineAiFormulaText(item, 220)
+        return latex ? { latex, meaning: '', condition: '' } : null
+      }
+      if (!item || typeof item !== 'object') return null
+      const latex = videoOutlineAiFormulaText(item.latex || item.formula || item.expression, 220)
+      const meaning = videoOutlineAiText(item.meaning || item.explanation || '', 260)
+      const condition = videoOutlineAiText(item.condition || item.when || '', 180)
+      return latex ? { latex, meaning, condition } : null
+    })
+    .filter(Boolean)
+    .slice(0, VIDEO_OUTLINE_AI_MAX_FORMULAS)
+  const steps = (Array.isArray(src.steps) ? src.steps : [])
+    .map((item, index) => {
+      if (typeof item === 'string') {
+        const detail = videoOutlineAiText(item, 520)
+        return detail ? { title: `第 ${index + 1} 步`, detail } : null
+      }
+      if (!item || typeof item !== 'object') return null
+      const title = videoOutlineAiText(item.title || item.name || '', 70) || `第 ${index + 1} 步`
+      const detail = videoOutlineAiText(item.detail || item.text || item.description || '', 520)
+      return detail ? { title, detail } : null
+    })
+    .filter(Boolean)
+    .slice(0, VIDEO_OUTLINE_AI_MAX_STEPS)
+  const pitfalls = (Array.isArray(src.pitfalls) ? src.pitfalls : Array.isArray(src.cautions) ? src.cautions : [])
+    .map((item) => videoOutlineAiText(typeof item === 'string' ? item : (item && (item.text || item.detail)) || '', 260))
+    .filter(Boolean)
+    .slice(0, VIDEO_OUTLINE_AI_MAX_PITFALLS)
+  const overview = videoOutlineAiText(src.overview || src.summary || '', 900)
+  const hasContent = Boolean(overview || concepts.length || formulas.length || steps.length || pitfalls.length)
+  if (status === 'ok' && !hasContent) {
+    return { status: 'error', model: videoOutlineAiText(src.model, 120), generated_at: String(src.generated_at || ''), error: 'AI 返回内容为空', overview: '', concepts: [], formulas: [], steps: [], pitfalls: [] }
+  }
+  return {
+    status,
+    model: videoOutlineAiText(src.model, 120),
+    generated_at: String(src.generated_at || ''),
+    error: videoOutlineAiText(src.error, 260),
+    overview,
+    concepts,
+    formulas,
+    steps,
+    pitfalls,
+  }
+}
+
+/** 全课 AI 汇总由各章状态派生，避免缓存里出现「汇总说成功、章节其实空的」不一致。 */
+function videoOutlineNormalizeAiSummary(raw, chapters) {
+  const list = Array.isArray(chapters) ? chapters : []
+  const contentChapters = list.filter((chapter) => chapter && chapter.summary_kind === 'content')
+  const okChapters = contentChapters.filter((chapter) => chapter.ai_knowledge && chapter.ai_knowledge.status === 'ok')
+  const errorChapters = contentChapters.filter((chapter) => chapter.ai_knowledge && chapter.ai_knowledge.status === 'error')
+  const unavailableChapters = contentChapters.filter((chapter) => chapter.ai_knowledge && chapter.ai_knowledge.status === 'unavailable')
+  let status = 'none'
+  if (okChapters.length) status = okChapters.length === contentChapters.length ? 'ok' : 'partial'
+  else if (errorChapters.length) status = 'error'
+  else if (unavailableChapters.length) status = 'unavailable'
+  const firstOk = okChapters[0] && okChapters[0].ai_knowledge
+  const rawObj = raw && typeof raw === 'object' ? raw : {}
+  const lastError = errorChapters.length
+    ? (errorChapters[errorChapters.length - 1].ai_knowledge.error || '')
+    : (unavailableChapters.length ? (unavailableChapters[0].ai_knowledge.error || '') : '')
+  return {
+    status,
+    model: firstOk && firstOk.model ? firstOk.model : videoOutlineAiText(rawObj.model, 120),
+    generated_at: firstOk && firstOk.generated_at ? firstOk.generated_at : String(rawObj.generated_at || ''),
+    chapters_total: contentChapters.length,
+    chapters_ok: okChapters.length,
+    error: videoOutlineAiText(lastError || rawObj.error, 260),
+  }
+}
+
+function videoOutlineChapterKnowledgePoints(chapter) {
+  if (!chapter || chapter.summary_kind === 'catalog' || chapter.summary_kind === 'none') return []
+  const existing = videoOutlineDedupeSentences(Array.isArray(chapter.points) ? chapter.points : [])
+    .slice(0, VIDEO_OUTLINE_MAX_POINTS)
+  if (existing.length) return existing
+  const source = videoOutlineKnowledgeSource(chapter)
+  if (!source) return []
+  const extracted = videoOutlineExtractPoints(source, VIDEO_OUTLINE_MAX_POINTS)
+  if (extracted.length) return extracted
+  // 极端断句/无标点文本的兜底仍只截取原文，不添加任何新知识。
+  return videoOutlineDedupeSentences(videoOutlineDetailSentences(source)).slice(0, VIDEO_OUTLINE_MAX_POINTS)
+}
+
+function videoOutlineNormalizeChapter(chapter, index) {
+  const sourceText = String(chapter && chapter.source || '')
+  const points = (Array.isArray(chapter && chapter.points) ? chapter.points : [])
+    .map((p) => videoOutlineClean(p, 120))
+    .filter(Boolean)
+  const keys = (Array.isArray(chapter && chapter.keys) ? chapter.keys : [])
+    .map((p) => videoOutlineClean(p, 120))
+    .filter(Boolean)
+  const terms = (Array.isArray(chapter && chapter.terms) ? chapter.terms : [])
+    .map((p) => videoOutlineClean(p, 16))
+    .filter((p) => p.length >= 2)
+  const details = (Array.isArray(chapter && chapter.details) ? chapter.details : [])
+    .map((item) => ({
+      label: videoOutlineClean(item && item.label, 20) || '内容梳理',
+      text: videoOutlineClean(item && item.text, 560),
+    }))
+    .filter((item) => item.text)
+    .slice(0, VIDEO_OUTLINE_MAX_DETAIL_SECTIONS)
+  const start = videoOutlineSeconds(chapter && chapter.start)
+  const duration = videoOutlineSeconds(chapter && chapter.duration)
+  const end = videoOutlineSeconds(chapter && chapter.end) || (duration > 0 ? start + duration : start)
+  const title = videoOutlineClean(chapter && chapter.title, 60) || `第 ${index + 1} 讲`
+  const topic = videoOutlineClean(chapter && chapter.topic, 60)
+  const rawCoverage = chapter && chapter.coverage && typeof chapter.coverage === 'object' ? chapter.coverage : null
+  const coverage = rawCoverage ? {
+    sentences: Math.max(0, Math.round(Number(rawCoverage.sentences) || 0)),
+    covered: Math.max(0, Math.round(Number(rawCoverage.covered) || 0)),
+    ratio: Math.max(0, Math.min(1, Number(rawCoverage.ratio) || 0)),
+  } : { sentences: 0, covered: 0, ratio: 0 }
+  const figures = []
+  const seenFigures = new Set()
+  const rawFigures = Array.isArray(chapter && chapter.figures) ? chapter.figures.slice(0, VIDEO_OUTLINE_MAX_FIGURES + 2) : []
+  for (const raw of rawFigures) {
+    const fig = videoOutlineNormalizeFigure(raw)
+    if (!fig) continue
+    const key = fig.kind === 'bili-sprite'
+      ? `${fig.kind}|${fig.url}|${fig.col}|${fig.row}`
+      : fig.kind === 'local-frame' ? `${fig.kind}|${fig.time}` : `${fig.kind}|${fig.url || fig.caption || ''}`
+    if (seenFigures.has(key)) continue
+    seenFigures.add(key)
+    figures.push(fig)
+    if (figures.length >= VIDEO_OUTLINE_MAX_FIGURES) break
+  }
+  if (!figures.length) {
+    const single = videoOutlineNormalizeFigure(chapter && chapter.figure)
+    if (single) figures.push(single)
+  }
+  if (!figures.length) figures.push(videoOutlineConceptFigure(topic || title))
+  // 总结类型：content = 有字幕/笔记/公开看点等真实内容依据；catalog = 只有目录标题的导学；none = 暂无资料。
+  // 旧缓存或旧调用没有显式声明时按来源与内容保守推断，catalog 一律清空模板化的 points/keys。
+  const rawSummaryKind = String(chapter && chapter.summary_kind || '')
+  let summaryKind = ''
+  if (rawSummaryKind === 'content' || rawSummaryKind === 'catalog' || rawSummaryKind === 'none') summaryKind = rawSummaryKind
+  else if (Boolean(chapter && chapter.has_transcript)) summaryKind = 'content'
+  else if (sourceText === 'notes') summaryKind = 'content'
+  else if (chapter && chapter.complete_notes && chapter.complete_notes.basis === 'view-points') summaryKind = 'content'
+  else if (sourceText === 'catalog') summaryKind = 'catalog'
+  else if (videoOutlineClean(chapter && chapter.summary, 640)) summaryKind = 'content'
+  else summaryKind = 'none'
+  const isCatalogKind = summaryKind === 'catalog'
+  const normalizedCompleteNotes = videoOutlineNormalizeCompleteNotes(chapter && chapter.complete_notes)
+  const normalizedSummary = videoOutlineClean(chapter && chapter.summary, 640)
+  const normalizedPoints = isCatalogKind ? [] : videoOutlineChapterKnowledgePoints({
+    ...chapter,
+    summary: normalizedSummary,
+    summary_kind: summaryKind,
+    details,
+    complete_notes: normalizedCompleteNotes,
+  })
+  const normalizedAiKnowledge = summaryKind === 'catalog' || summaryKind === 'none'
+    ? videoOutlineNormalizeAiKnowledge(null)
+    : videoOutlineNormalizeAiKnowledge(chapter && chapter.ai_knowledge)
+  return {
+    id: String(chapter && chapter.id || `ch-${index + 1}`),
+    index: index + 1,
+    title,
+    topic,
+    start,
+    end,
+    duration: duration > 0 ? Math.round(duration) : Math.max(0, Math.round(end - start)),
+    page: Number(chapter && chapter.page) || 0,
+    url: String(chapter && chapter.url || ''),
+    source: sourceText || 'catalog',
+    source_label: String(chapter && chapter.source_label || ''),
+    has_transcript: Boolean(chapter && chapter.has_transcript),
+    summary: normalizedSummary,
+    summary_kind: summaryKind,
+    details,
+    complete_notes: normalizedCompleteNotes,
+    coverage,
+    points: normalizedPoints,
+    ai_knowledge: normalizedAiKnowledge,
+    keys: isCatalogKind ? [] : Array.from(new Set(keys)).slice(0, VIDEO_OUTLINE_MAX_KEYS),
+    terms: Array.from(new Set(terms)).slice(0, VIDEO_OUTLINE_MAX_TERMS),
+    figure: figures[0],
+    figures,
+    hint: String(chapter && chapter.hint || ''),
+  }
+}
+
+function videoOutlineNormalize(raw) {
+  const chapters = (Array.isArray(raw && raw.chapters) ? raw.chapters : [])
+    .slice(0, VIDEO_OUTLINE_MAX_CHAPTERS)
+    .map((chapter, index) => videoOutlineNormalizeChapter(chapter, index))
+  const allTerms = []
+  for (const chapter of chapters) for (const term of chapter.terms) if (!allTerms.includes(term)) allTerms.push(term)
+  const keys = []
+  for (const chapter of chapters) {
+    for (const key of chapter.keys) {
+      if (keys.length < 4 && !keys.includes(key)) keys.push(key)
+    }
+  }
+  const terms = []
+  for (const term of [...(Array.isArray(raw && raw.terms) ? raw.terms : []), ...allTerms]) {
+    const clean = videoOutlineClean(term, 16)
+    if (clean.length >= 2 && !terms.includes(clean)) terms.push(clean)
+  }
+  const noteChapters = chapters.filter((chapter) => chapter.complete_notes && chapter.complete_notes.sentence_count > 0)
+  const noteStats = {
+    chapters_with_notes: noteChapters.length,
+    sentence_count: noteChapters.reduce((sum, chapter) => sum + chapter.complete_notes.sentence_count, 0),
+    included_sentence_count: noteChapters.reduce((sum, chapter) => sum + chapter.complete_notes.included_sentence_count, 0),
+    paragraph_count: noteChapters.reduce((sum, chapter) => sum + chapter.complete_notes.paragraph_count, 0),
+    complete: noteChapters.length > 0 && noteChapters.every((chapter) => chapter.complete_notes.complete),
+  }
+  const rawScan = raw && raw.subtitle_scan && typeof raw.subtitle_scan === 'object' ? raw.subtitle_scan : null
+  const subtitleScan = rawScan
+    ? {
+        deep: Boolean(rawScan.deep),
+        checked_pages: Math.max(0, Math.round(Number(rawScan.checked_pages) || 0)),
+        transcript_pages: Math.max(0, Math.round(Number(rawScan.transcript_pages) || 0)),
+      }
+    : { deep: false, checked_pages: 0, transcript_pages: 0 }
+  return {
+    video_id: String(raw && raw.video_id || ''),
+    schema_version: VIDEO_OUTLINE_SCHEMA_VERSION,
+    title: videoOutlineClean(raw && raw.title, 100) || '网课章节要点',
+    mode: String(raw && raw.mode || 'local'),
+    generator: 'local-extract',
+    source_label: String(raw && raw.source_label || ''),
+    video_updated_at: String(raw && raw.video_updated_at || ''),
+    generated_at: String(raw && raw.generated_at || ''),
+    has_transcript: Boolean(raw && raw.has_transcript),
+    page_count: Number(raw && raw.page_count) || chapters.length,
+    total_duration: Math.round(videoOutlineSeconds(raw && raw.total_duration) || chapters.reduce((sum, c) => sum + (c.duration || 0), 0)),
+    summary: videoOutlineClean(raw && raw.summary, 640),
+    note_stats: noteStats,
+    warning: videoOutlineClean(raw && raw.warning, 320),
+    cover: videoOutlineNormalizeFigure(raw && raw.cover),
+    terms: terms.slice(0, 12),
+    key_points: keys,
+    subtitle_scan: subtitleScan,
+    ai_summary: videoOutlineNormalizeAiSummary(raw && raw.ai_summary, chapters),
+    chapters,
+  }
+}
+
+function videoOutlineChapterFromText(title, text, extras) {
+  const source = extras && extras.source ? extras.source : 'subtitles'
+  const topic = videoOutlineClean(extras && extras.topic || title, 60)
+  const points = videoOutlineExtractPoints(text, VIDEO_OUTLINE_MAX_POINTS)
+  const keys = videoOutlineExtractKeys(text, points, topic)
+  const terms = videoOutlineExtractTerms(text, topic, VIDEO_OUTLINE_MAX_TERMS)
+  const detail = videoOutlineDetailFromText(text, topic)
+  const displayTitle = videoOutlineClean(title, 60) || `第 ${extras && extras.index ? extras.index + 1 : 1} 讲`
+  const localFigures = videoOutlineLocalFigures(extras && extras.start, extras && extras.duration, displayTitle)
+  return {
+    title: displayTitle,
+    topic,
+    start: videoOutlineSeconds(extras && extras.start),
+    end: videoOutlineSeconds(extras && extras.end),
+    duration: videoOutlineSeconds(extras && extras.duration),
+    page: Number(extras && extras.page) || 0,
+    url: String(extras && extras.url || ''),
+    source,
+    source_label: source === 'subtitles' ? '字幕提炼' : source === 'notes' ? '笔记提炼' : '目录提炼',
+    has_transcript: source === 'subtitles',
+    summary: detail.summary,
+    summary_kind: 'content',
+    details: detail.details,
+    complete_notes: videoOutlineCompleteNoteFromText(text, topic, source === 'notes' ? 'notes' : source === 'subtitles' ? 'subtitles' : 'catalog'),
+    coverage: detail.coverage,
+    figure: localFigures[0],
+    figures: localFigures,
+    points,
+    keys,
+    terms,
+    hint: '',
+  }
+}
+
+function videoOutlineCuesTitle(cues, fallbackIndex) {
+  const text = videoOutlineCuesText(cues)
+  const sentences = videoOutlineSplitSentences(text)
+  const terms = videoOutlineExtractTerms(text, '', 4).filter((term) => /[\u4e00-\u9fa5]/.test(term) && term.length <= 10)
+  if (terms.length) return `第 ${fallbackIndex + 1} 讲 · ${terms[0]}`
+  const first = sentences[0] || ''
+  if (first) return `第 ${fallbackIndex + 1} 讲 · ${videoOutlineClean(first, 18)}`
+  return `第 ${fallbackIndex + 1} 讲`
+}
+
+function videoOutlineFromSubtitleCues(cues, options) {
+  const list = Array.isArray(cues) ? cues.filter((c) => c && c.text) : []
+  if (!list.length) return []
+  const total = Math.max(videoOutlineSeconds(options && options.duration), list[list.length - 1].end || 0)
+  const markers = (Array.isArray(options && options.markers) ? options.markers : [])
+    .map((m) => ({ time: videoOutlineSeconds(m && m.time), label: videoOutlineClean(m && m.label, 40) }))
+    .filter((m) => m.time >= 0 && m.time < total)
+    .sort((a, b) => a.time - b.time)
+  const chapters = []
+  if (markers.length) {
+    const boundaries = [{ time: 0, label: '' }]
+    for (const marker of markers) {
+      if (marker.time > 2 && !boundaries.some((b) => Math.abs(b.time - marker.time) < 2)) boundaries.push(marker)
+    }
+    boundaries.sort((a, b) => a.time - b.time)
+    for (let i = 0; i < boundaries.length; i += 1) {
+      const start = boundaries[i].time
+      const end = i + 1 < boundaries.length ? boundaries[i + 1].time : total
+      const segCues = list.filter((cue) => cue.start >= start - 0.5 && cue.start < end - 0.25)
+      if (!segCues.length && i > 0) continue
+      if (!segCues.length) continue
+      const text = videoOutlineCuesText(segCues)
+      const label = boundaries[i].label || videoOutlineCuesTitle(segCues, chapters.length)
+      const chapter = videoOutlineChapterFromText(label, text, {
+        index: chapters.length,
+        topic: boundaries[i].label || label,
+        start,
+        end,
+        duration: Math.max(0, end - start),
+        source: 'subtitles',
+      })
+      if (chapter.points.length) {
+        chapter.title = label.startsWith('第 ') ? label : `第 ${chapters.length + 1} 讲 · ${label}`
+        chapter.source = 'subtitles'
+        chapter.source_label = '字幕提炼'
+        chapters.push(chapter)
+      }
+    }
+    if (chapters.length) return chapters
+  }
+  const minutes = total / 60
+  const target = Math.max(2, Math.min(8, Math.round(minutes / 8) || 2, Math.max(2, Math.ceil(list.length / 3))))
+  const segmentDuration = total > 0 ? total / target : Math.max(1, list.length / target)
+  let index = 0
+  let cursor = 0
+  while (cursor < list.length && chapters.length < target) {
+    const segStart = list[cursor].start
+    const limit = segStart + segmentDuration
+    const seg = []
+    let probe = cursor
+    while (probe < list.length) {
+      seg.push(list[probe])
+      probe += 1
+      if (list[probe - 1].end >= limit && seg.length >= 2) break
+    }
+    if (probe >= list.length) seg.push(...list.slice(probe))
+    const last = seg[seg.length - 1]
+    const text = videoOutlineCuesText(seg)
+    const autoTitle = videoOutlineCuesTitle(seg, chapters.length)
+    const chapter = videoOutlineChapterFromText(autoTitle, text, {
+      index: chapters.length,
+      topic: autoTitle.replace(/^第 \d+ 讲(?: · )?/, ''),
+      start: seg[0].start,
+      end: last.end,
+      duration: Math.max(0, (last.end || 0) - (seg[0].start || 0)),
+      source: 'subtitles',
+    })
+    if (chapter.points.length) chapters.push(chapter)
+    cursor = probe >= list.length ? list.length : probe
+    index += 1
+    if (index > 30) break
+  }
+  return chapters
+}
+
+function videoOutlineFromNotes(record, markers) {
+  const notes = String(record && record.notes || '')
+  if (!notes.trim()) return []
+  const lines = notes.replace(/\r/g, '').split('\n')
+  const sections = []
+  let current = { title: '', lines: [], start: 0 }
+  const flush = () => {
+    if (current.lines.some((line) => videoOutlineClean(line, 120))) sections.push(current)
+    current = { title: '', lines: [], start: 0 }
+  }
+  for (const rawLine of lines) {
+    const line = rawLine.trim()
+    if (!line) continue
+    const heading = line.match(/^#{1,4}\s+(.+)$/) || line.match(/^【(.+)】$/)
+    if (heading) {
+      flush()
+      current.title = videoOutlineClean(heading[1], 50)
+      continue
+    }
+    if (/^[-*_]{3,}$/.test(line)) continue
+    const stampMatch = line.match(/^[-*+>]?\s*\[(\d{1,2}):(\d{2})(?::(\d{2}))?\]/)
+    if (stampMatch && !current.start) {
+      const a = Number(stampMatch[1])
+      const b = Number(stampMatch[2])
+      const c = stampMatch[3] !== undefined ? Number(stampMatch[3]) : null
+      current.start = c === null ? a * 60 + b : a * 3600 + b * 60 + c
+    }
+    current.lines.push(line.replace(/^[-*+>]\s+/, '').replace(/^\d+[.、)]\s+/, '').replace(/^\[(\d{1,2}:\d{2}(?::\d{2})?)\]\s*/, ''))
+  }
+  flush()
+  if (!sections.length) return []
+  const baseTitle = videoOutlineClean(record && record.title, 40) || '整节要点'
+  const chapters = []
+  sections.forEach((section, index) => {
+    const text = section.lines.join('\n')
+    const allPoints = section.lines.map((line) => videoOutlineClean(line, 110)).filter((line) => line.length >= 4)
+    if (!allPoints.length) return
+    const points = allPoints.filter((line) => !/^(本节重点|关键公式|没听懂|重点笔记)/.test(line)).slice(0, VIDEO_OUTLINE_MAX_POINTS)
+    const emphasis = allPoints.filter((line) => /重点|注意|关键|公式|结论|易错|必考|记住|定义|定理/.test(line)).slice(0, VIDEO_OUTLINE_MAX_KEYS)
+    const title = section.title || (sections.length === 1 ? baseTitle : `第 ${index + 1} 部分`)
+    const detail = videoOutlineDetailFromText(text, section.title || baseTitle)
+    const startSec = videoOutlineSeconds(section.start)
+    let chapterDuration = 0
+    if (record && record.source !== 'url') {
+      const totalDuration = videoOutlineSeconds(record && record.duration)
+      let nextStart = totalDuration
+      for (let j = index + 1; j < sections.length; j += 1) {
+        const candidate = videoOutlineSeconds(sections[j] && sections[j].start)
+        if (candidate > startSec + 0.5) { nextStart = candidate; break }
+      }
+      if (nextStart > startSec) chapterDuration = nextStart - startSec
+    }
+    const noteFigures = record && record.source === 'url'
+      ? [videoOutlineConceptFigure(section.title || baseTitle)]
+      : videoOutlineLocalFigures(startSec, chapterDuration, title)
+    const chapter = {
+      title,
+      topic: section.title || baseTitle,
+      start: section.start || 0,
+      end: 0,
+      duration: 0,
+      page: 0,
+      url: '',
+      source: 'notes',
+      source_label: '笔记提炼',
+      has_transcript: false,
+      summary: detail.summary,
+      summary_kind: 'content',
+      details: detail.details,
+      complete_notes: videoOutlineCompleteNoteFromText(text, section.title || baseTitle, 'notes'),
+      coverage: detail.coverage,
+      points: points.length ? points : allPoints.slice(0, VIDEO_OUTLINE_MAX_POINTS),
+      keys: emphasis.length ? emphasis : videoOutlineExtractKeys(text, points, section.title || baseTitle),
+      terms: videoOutlineExtractTerms(text, `${section.title || ''}\n${section.lines.join('\n')}`, VIDEO_OUTLINE_MAX_TERMS),
+      figure: noteFigures[0],
+      figures: noteFigures,
+      hint: '',
+    }
+    chapters.push(chapter)
+  })
+  return chapters
+}
+
+function videoOutlineFromMarkers(record, markers) {
+  const list = (Array.isArray(markers) ? markers : [])
+    .map((m) => ({ time: videoOutlineSeconds(m && m.time), label: videoOutlineClean(m && m.label, 40) }))
+    .filter((m) => m.label)
+    .sort((a, b) => a.time - b.time)
+  if (!list.length) return []
+  const total = videoOutlineSeconds(record && record.duration)
+  return list.map((marker, index) => {
+    const next = index + 1 < list.length ? list[index + 1].time : (total > marker.time ? total : marker.time)
+    return {
+      title: `第 ${index + 1} 节 · ${marker.label}`,
+      topic: marker.label,
+      start: marker.time,
+      end: next,
+      duration: Math.max(0, next - marker.time),
+      page: 0,
+      url: '',
+      source: 'markers',
+      source_label: '手动节点',
+      has_transcript: false,
+      summary: '',
+      summary_kind: 'none',
+      details: [],
+      coverage: { sentences: 0, covered: 0, ratio: 0 },
+      points: [],
+      keys: [],
+      terms: videoOutlineTitleTerms(marker.label),
+      figure: videoOutlineConceptFigure(marker.label),
+      hint: '这一节还没有字幕或重点笔记，先按你标记的时间节点生成章节；补充字幕后可重新生成知识点。',
+    }
+  })
+}
+
+function videoOutlineFromLocal(record, subtitleText) {
+  const cues = videoOutlineParseCues(subtitleText || '')
+  const markers = Array.isArray(record && record.markers) ? record.markers : []
+  const duration = videoOutlineSeconds(record && record.duration) || (cues.length ? cues[cues.length - 1].end : 0)
+  if (cues.length) {
+    const chapters = videoOutlineFromSubtitleCues(cues, { duration, markers })
+    if (chapters.length) {
+      const overviewTerms = []
+      for (const chapter of chapters) {
+        for (const term of chapter.terms || []) if (!overviewTerms.includes(term)) overviewTerms.push(term)
+      }
+      return videoOutlineNormalize({
+        video_id: record.id,
+        title: record.title,
+        mode: 'local',
+        source_label: '字幕提炼 + 节点对齐',
+        video_updated_at: record.updated_at || '',
+        has_transcript: true,
+        page_count: chapters.length,
+        total_duration: duration,
+        summary: videoOutlineComposeOverview({
+          intro: `由本机字幕按时间轴自动分段并逐节提炼详细内容${String(record.notes || '').trim() ? '；重点笔记已作为辅助资料' : ''}`,
+          chapters,
+          terms: overviewTerms,
+          total_duration: duration,
+        }),
+        warning: '',
+        terms: [],
+        chapters,
+      })
+    }
+  }
+  const noteChapters = videoOutlineFromNotes(record, markers)
+  if (noteChapters.length) {
+    for (const chapter of noteChapters) {
+      const nearest = markers.find((m) => Math.abs(videoOutlineSeconds(m && m.time) - chapter.start) < 2)
+      if (nearest) chapter.title = videoOutlineClean(nearest.label, 60) || chapter.title
+    }
+    const notes = String(record && record.notes || '')
+    const noteTerms = videoOutlineExtractTerms(notes, '', 10)
+    return videoOutlineNormalize({
+      video_id: record.id,
+      title: record.title,
+      mode: 'local',
+      source_label: '重点笔记提炼',
+      video_updated_at: record.updated_at || '',
+      has_transcript: false,
+      page_count: noteChapters.length,
+      total_duration: duration,
+      summary: videoOutlineComposeOverview({
+        intro: '由你写的重点笔记按段落自动整理，没有改动笔记原文',
+        chapters: noteChapters,
+        terms: noteTerms,
+        total_duration: duration,
+      }),
+      warning: '本节还没有可用字幕，知识点来自你写的重点笔记；上传 .srt / .vtt 字幕或补充笔记后可重新生成更完整的内容。',
+      terms: noteTerms,
+      chapters: noteChapters,
+    })
+  }
+  const markerChapters = videoOutlineFromMarkers(record, markers)
+  if (markerChapters.length) {
+    return videoOutlineNormalize({
+      video_id: record.id,
+      title: record.title,
+      mode: 'local',
+      source_label: '手动节点',
+      video_updated_at: record.updated_at || '',
+      has_transcript: false,
+      page_count: markerChapters.length,
+      total_duration: duration,
+      summary: `共 ${markerChapters.length} 个时间节点，已整理为章节骨架。`,
+      warning: '本节还没有字幕或重点笔记，暂时无法从真实内容提炼知识点；先按你的节点划分章节，补充字幕后可重新生成。',
+      terms: videoOutlineTitleTerms(record.title),
+      chapters: markerChapters,
+    })
+  }
+  return videoOutlineNormalize({
+    video_id: record.id,
+    title: record.title,
+    mode: 'local',
+    source_label: '待补充资料',
+    video_updated_at: record.updated_at || '',
+    has_transcript: false,
+    page_count: 1,
+    total_duration: duration,
+    summary: '这一节还没有字幕、重点笔记或时间节点，暂时没有可提炼的真实资料。',
+    warning: '上传 .srt / .vtt 字幕、写几句重点笔记或添加时间节点后，再点「重新生成」即可自动整理章节知识点与重点。',
+    terms: videoOutlineTitleTerms(record.title),
+    chapters: [{
+      title: videoOutlineClean(record.title, 60) || '本节内容',
+      topic: videoOutlineClean(record.title, 60) || '本节内容',
+      start: 0,
+      end: duration,
+      duration,
+      source: 'empty',
+      source_label: '待补充',
+      has_transcript: false,
+      summary: '',
+      summary_kind: 'none',
+      details: [],
+      coverage: { sentences: 0, covered: 0, ratio: 0 },
+      points: [],
+      keys: [],
+      terms: videoOutlineTitleTerms(record.title),
+      figure: videoOutlineConceptFigure(record.title || '本节内容', '知识结构示意图'),
+      hint: '还没有可提炼的资料：请先上传字幕或写重点笔记。',
+    }],
+  })
+}
+
+function videoOutlineFromBilibili(viewData, subtitleCuesByPage, record, shotsByPage, subtitleScan) {
+  const data = viewData && typeof viewData === 'object' ? viewData : {}
+  const rawPages = (Array.isArray(data.pages) ? data.pages : []).slice(0, VIDEO_OUTLINE_MAX_CHAPTERS)
+  const bvidMatch = String(record && record.url || '').match(/BV[0-9A-Za-z]{10}/)
+  const bvid = bvidMatch ? bvidMatch[0] : ''
+  const fallbackTitle = videoOutlineClean(record && record.title, 100) || 'B 站课程'
+  const pages = rawPages.length ? rawPages : [{
+    page: 1,
+    part: data.title || fallbackTitle,
+    duration: Number(data.duration) || videoOutlineSeconds(record && record.duration),
+  }]
+  const viewPoints = (Array.isArray(data.view_points) ? data.view_points : [])
+    .map((p) => ({
+      from: videoOutlineSeconds(p && p.from),
+      to: videoOutlineSeconds(p && p.to),
+      content: videoOutlineClean(p && p.content, 120),
+    }))
+    .filter((p) => p.content)
+  const chapters = []
+  let cursor = 0
+  let transcriptPages = 0
+  pages.forEach((pg, index) => {
+    const duration = videoOutlineSeconds(pg && pg.duration)
+    const start = cursor
+    const end = start + duration
+    cursor = end
+    const pageNumber = Number(pg && pg.page) || index + 1
+    const rawPart = videoOutlineClean(pg && pg.part, 80) || `${fallbackTitle} · 第 ${pageNumber} 讲`
+    const topic = videoOutlineTopicFromPart(rawPart, fallbackTitle)
+    const chapterViewPoints = viewPoints.filter((vp) => vp.from >= start - 1 && vp.to <= end + 1)
+    const shot = shotsByPage && shotsByPage.get ? shotsByPage.get(pageNumber) : null
+    // 每讲可以带多张公开视频截图（公开看点 + 章节内均匀取帧）；兼容旧缓存里只有单张 figure 的 shot 对象。
+    const shotFigures = shot
+      ? (Array.isArray(shot.figures) && shot.figures.length ? shot.figures : [shot])
+        .slice(0, VIDEO_OUTLINE_MAX_FIGURES)
+        .map((fig) => ({ ...fig, alt: `${rawPart} 视频画面` }))
+      : null
+    const chapterFigures = shotFigures && shotFigures.length ? shotFigures : null
+    const figure = chapterFigures ? chapterFigures[0] : videoOutlineConceptFigure(topic || rawPart)
+    const cues = subtitleCuesByPage && subtitleCuesByPage.get ? subtitleCuesByPage.get(pageNumber) : null
+    let chapter
+    if (cues && cues.length) {
+      const text = videoOutlineCuesText(cues)
+      const points = videoOutlineExtractPoints(text, VIDEO_OUTLINE_MAX_POINTS)
+      if (points.length) {
+        transcriptPages += 1
+        const detail = videoOutlineDetailFromText(text, topic)
+        const details = chapterViewPoints.length
+          ? [{ label: '公开看点', text: videoOutlineJoinSentences(chapterViewPoints.map((vp) => vp.content), 360) }, ...detail.details]
+            .slice(0, VIDEO_OUTLINE_MAX_DETAIL_SECTIONS)
+          : detail.details
+        chapter = {
+          title: rawPart,
+          topic,
+          start,
+          end,
+          duration,
+          page: pageNumber,
+          url: bvid ? `https://www.bilibili.com/video/${bvid}?p=${pageNumber}` : '',
+          source: 'subtitles',
+          source_label: '字幕提炼',
+          has_transcript: true,
+          summary: detail.summary,
+          summary_kind: 'content',
+          details,
+          complete_notes: videoOutlineCompleteNoteFromText(text, topic, 'subtitles'),
+          coverage: detail.coverage,
+          figure,
+          figures: chapterFigures,
+          points,
+          keys: videoOutlineExtractKeys(text, points, topic),
+          terms: videoOutlineExtractTerms(text, topic, VIDEO_OUTLINE_MAX_TERMS),
+          hint: '',
+        }
+      }
+    }
+    if (!chapter) {
+      const titleTerms = videoOutlineTitleTerms(topic)
+      const catalogDetail = videoOutlineCatalogDetail(topic, rawPart, { page: pageNumber, duration, viewPoints: chapterViewPoints })
+      const hasViewPointContent = chapterViewPoints.length > 0 && catalogDetail.summary_kind === 'content'
+      chapter = {
+        title: rawPart,
+        topic,
+        start,
+        end,
+        duration,
+        page: pageNumber,
+        url: bvid ? `https://www.bilibili.com/video/${bvid}?p=${pageNumber}` : '',
+        source: 'catalog',
+        source_label: hasViewPointContent ? '公开看点提炼' : '目录提炼',
+        has_transcript: false,
+        summary: catalogDetail.summary,
+        summary_kind: hasViewPointContent ? 'content' : 'catalog',
+        details: catalogDetail.details,
+        complete_notes: chapterViewPoints.length
+          ? videoOutlineCompleteNoteFromText(chapterViewPoints.map((vp) => vp.content).join('。'), topic, 'view-points')
+          : videoOutlineEmptyCompleteNotes('catalog'),
+        coverage: catalogDetail.coverage,
+        figure,
+        figures: chapterFigures,
+        // 目录导学不再塞模板化的「伪知识点 / 伪重点」；只有公开看点时才保留真实要点。
+        points: hasViewPointContent ? (catalogDetail.points || []) : [],
+        keys: hasViewPointContent ? (catalogDetail.keys || []) : [],
+        terms: titleTerms,
+        hint: hasViewPointContent
+          ? '本讲暂无公开字幕，内容要点来自 B 站公开看点（真实看点，不是目录标题模板）。'
+          : '本讲暂无公开字幕：以上为目录导学（不是内容总结），不伪造知识点与重点；可点「⌕ 深度查找公开字幕」逐讲检查，或在「重点笔记」补充内容后重新生成。',
+      }
+    }
+    for (const vp of chapterViewPoints) {
+      if (!chapter.points.some((p) => p === vp.content || p.includes(vp.content) || vp.content.includes(p))) {
+        chapter.points = [vp.content, ...chapter.points].slice(0, VIDEO_OUTLINE_MAX_POINTS)
+        if (chapter.source === 'catalog' && chapter.summary_kind === 'catalog') chapter.source_label = '看点 + 目录提炼'
+      }
+    }
+    chapters.push(chapter)
+  })
+  const totalDuration = cursor || videoOutlineSeconds(data.duration) || videoOutlineSeconds(record && record.duration)
+  const rawDesc = videoOutlineClean(data.desc, 200)
+  const titleText = videoOutlineClean(data.title, 100) || fallbackTitle
+  const contentPages = chapters.filter((chapter) => chapter.summary_kind === 'content').length
+  const allTerms = []
+  for (const chapter of chapters) for (const term of chapter.terms) if (!allTerms.includes(term)) allTerms.push(term)
+  const catalogNote = contentPages === 0 ? '当前未读取到公开字幕或公开看点，以下为目录导学（不是课程内容总结）。' : ''
+  const summary = videoOutlineComposeOverview({
+    intro: `${rawDesc ? `课程简介：${rawDesc}` : ''}${rawDesc && catalogNote ? ' ' : ''}${catalogNote}`,
+    chapters,
+    terms: allTerms,
+    total_duration: totalDuration,
+    countLabel: `共 ${chapters.length} 讲`,
+    extra_label: data.tname ? `分区：${videoOutlineClean(data.tname, 20)}` : '',
+  })
+  const coverUrl = videoOutlineNormalizeAssetUrl(data.pic)
+  const cover = coverUrl ? {
+    kind: 'image',
+    url: coverUrl,
+    alt: `${titleText} 课程封面`,
+    caption: '课程封面',
+    source: 'bilibili',
+  } : null
+  return videoOutlineNormalize({
+    video_id: record && record.id || '',
+    title: titleText,
+    mode: 'bilibili',
+    source_label: transcriptPages > 0
+      ? `B 站公开目录 + ${transcriptPages} 讲字幕提炼`
+      : (contentPages > 0 ? `B 站公开目录 + ${contentPages} 讲公开看点` : 'B 站公开目录（暂无公开字幕）'),
+    video_updated_at: record && record.updated_at || '',
+    has_transcript: transcriptPages > 0,
+    page_count: chapters.length,
+    total_duration: totalDuration,
+    summary,
+    warning: transcriptPages > 0
+      ? ''
+      : (contentPages > 0
+        ? `该课程未提供公开字幕，但已读取到 ${contentPages} 讲公开看点并据此整理内容总结；其余章节为目录导学（不含伪造知识点），可点「⌕ 深度查找公开字幕」逐讲检查。`
+        : 'B 站该课程未提供公开字幕或公开看点：当前只按公开分 P 目录给出目录导学与公开视频画面，不伪造知识点与重点。可点「⌕ 深度查找公开字幕」逐讲检查，或在「重点笔记」补充内容后重新生成。'),
+    cover,
+    terms: allTerms.slice(0, 12),
+    subtitle_scan: subtitleScan || { deep: false, checked_pages: 0, transcript_pages: transcriptPages },
+    chapters,
+  })
+}
+
+function videoOutlineCompleteNoteMarkdown(outline, record) {
+  if (!outline || typeof outline !== 'object') return ''
+  const courseTitle = videoOutlineClean(record && record.title || outline.title || '未命名网课', 100)
+  const title = `网课完整笔记 · ${courseTitle}`
+  const lines = [`# ${title}`, '']
+  lines.push(`> 来源：网课《${courseTitle}》 · 分类：${videoOutlineClean(record && record.category || '未分类', 40)}${outline.source_label ? ` · ${outline.source_label}` : ''}`)
+  if (outline.generated_at) lines.push(`> 生成时间：${outline.generated_at}`)
+  if (outline.note_stats && outline.note_stats.included_sentence_count > 0) {
+    lines.push(`> 完整笔记：${outline.note_stats.chapters_with_notes} 章 · ${outline.note_stats.included_sentence_count}/${outline.note_stats.sentence_count} 个有效内容句 · ${outline.note_stats.paragraph_count} 段`)
+  }
+  lines.push('')
+  if (outline.warning) lines.push(`> 资料限制：${outline.warning}`, '')
+  if (outline.summary) lines.push('## 全课总结', '', String(outline.summary), '')
+  if (Array.isArray(outline.terms) && outline.terms.length) {
+    lines.push('## 全课核心关键词', '', outline.terms.map((term) => `- ${term}`).join('\n'), '')
+  }
+  for (const [index, chapter] of (Array.isArray(outline.chapters) ? outline.chapters : []).entries()) {
+    if (!chapter) continue
+    const start = Math.max(0, Number(chapter.start) || 0)
+    const dur = Math.max(0, Number(chapter.duration) || 0)
+    const range = dur > 0 ? `（${videoOutlineTimeLabel(start)}–${videoOutlineTimeLabel(start + dur)}）` : ''
+    lines.push(`## ${String(Number(chapter.index) || index + 1).padStart(2, '0')} · ${chapter.title || `第 ${index + 1} 讲`}${range}`, '')
+    if (chapter.source_label || chapter.page) {
+      lines.push(`> ${[chapter.source_label, chapter.page ? `P${chapter.page}` : ''].filter(Boolean).join(' · ')}`, '')
+    }
+    if (chapter.url) lines.push(`> 本讲链接：${chapter.url}`, '')
+    const isCatalogChapter = chapter.summary_kind === 'catalog'
+    if (chapter.summary) lines.push(isCatalogChapter ? '### 目录导学（非内容总结）' : '### 本章精讲', '', String(chapter.summary), '')
+    const details = (Array.isArray(chapter.details) ? chapter.details : []).filter((item) => item && item.text)
+    if (details.length) {
+      lines.push(isCatalogChapter ? '### 目录导学提示（非内容总结）' : '### 分主题提炼', '')
+      for (const detail of details) lines.push(`#### ${detail.label || '内容梳理'}`, '', String(detail.text), '')
+    }
+    const completeNotes = chapter.complete_notes
+    const noteSections = completeNotes && Array.isArray(completeNotes.sections) ? completeNotes.sections : []
+    if (noteSections.length) {
+      const basisLabel = completeNotes.basis === 'notes' ? '依据重点笔记' : completeNotes.basis === 'view-points' ? '依据公开看点' : '依据课程字幕'
+      lines.push(`### 完整笔记（${basisLabel}）`, '')
+      if (!completeNotes.complete) lines.push(`> 本章仅整理已读取内容；有效内容句覆盖 ${completeNotes.included_sentence_count}/${completeNotes.sentence_count}，请补充资料后重新生成。`, '')
+      for (const section of noteSections) {
+        lines.push(`#### ${section.label || '内容梳理'}`, '')
+        for (const paragraph of section.paragraphs || []) lines.push(String(paragraph), '')
+      }
+    } else if (chapter.hint) {
+      lines.push('### 完整笔记资料说明', '', `> ${chapter.hint}`, '')
+    }
+    const aiKnowledge = videoOutlineNormalizeAiKnowledge(chapter.ai_knowledge)
+    if (aiKnowledge.status === 'ok') {
+      lines.push('### AI 知识点总结', '')
+      if (aiKnowledge.overview) lines.push(aiKnowledge.overview, '')
+      if (aiKnowledge.concepts.length) {
+        lines.push('#### 重要概念', '')
+        for (const item of aiKnowledge.concepts) lines.push(`- **${item.name}**：${item.explanation}`)
+        lines.push('')
+      }
+      if (aiKnowledge.formulas.length) {
+        lines.push('#### 重要公式', '')
+        for (const item of aiKnowledge.formulas) {
+          lines.push(`- \\(${item.latex}\\)${item.meaning ? `：${item.meaning}` : ''}${item.condition ? `（适用条件：${item.condition}）` : ''}`)
+        }
+        lines.push('')
+      }
+      if (aiKnowledge.steps.length) {
+        lines.push('#### 解题步骤', '')
+        aiKnowledge.steps.forEach((item, stepIndex) => lines.push(`${stepIndex + 1}. **${item.title}**：${item.detail}`))
+        lines.push('')
+      }
+      if (aiKnowledge.pitfalls.length) {
+        lines.push('#### 易错提醒', '')
+        for (const item of aiKnowledge.pitfalls) lines.push(`- ${item}`)
+        lines.push('')
+      }
+    }
+    const points = videoOutlineChapterKnowledgePoints(chapter)
+    if (points.length) lines.push('### 本地提炼要点（原文关键句）', '', ...points.map((point) => `- ${point}`), '')
+    else if (aiKnowledge.status !== 'ok') lines.push('### 本节知识点', '', '> 当前章节只有目录或时间节点，未读取到可用字幕、公开看点或重点笔记，无法核实课程知识点；这里不编造内容。请补充资料或执行「深度查找公开字幕」后重新生成。', '')
+    const keys = chapter.summary_kind === 'catalog' || chapter.summary_kind === 'none' ? [] : (Array.isArray(chapter.keys) ? chapter.keys.filter(Boolean) : [])
+    if (keys.length) lines.push('### 本章重点', '', ...keys.map((key) => `- ${key}`), '')
+    if (chapter.hint && noteSections.length) lines.push(`> 提示：${chapter.hint}`, '')
+  }
+  lines.push('---', '', '> 本笔记由网课章节要点自动整理导入；正文只来自课程字幕、公开看点或你的重点笔记，AI 知识点总结仅依据同章资料提炼概念、公式与步骤，失败时保留本地内容；可在笔记模块继续编辑。导入不会改动原网课库与台账。')
+  return lines.join('\n').replace(/\n{4,}/g, '\n\n\n').trim()
+}
+
+function readVideoOutlines() {
+  let raw = {}
+  try {
+    raw = JSON.parse(fs.readFileSync(VIDEO_OUTLINE_FILE, 'utf8'))
+  } catch (error) {
+    if (error && error.code !== 'ENOENT') console.warn('[control-workbench] 读取网课章节大纲失败：', error)
+  }
+  const items = raw && typeof raw.items === 'object' && raw.items ? raw.items : {}
+  return { version: 1, updated_at: raw.updated_at || null, items }
+}
+
+function saveVideoOutlines(store) {
+  const next = {
+    version: 1,
+    updated_at: new Date().toISOString(),
+    items: store && store.items && typeof store.items === 'object' ? store.items : {},
+  }
+  writeJsonAtomic(VIDEO_OUTLINE_FILE, next)
+  return next
+}
+
+function removeVideoOutline(videoId) {
+  const id = String(videoId || '')
+  if (!id) return false
+  const store = readVideoOutlines()
+  if (!Object.prototype.hasOwnProperty.call(store.items, id)) return false
+  delete store.items[id]
+  saveVideoOutlines(store)
+  return true
+}
+
+function videoOutlineBvidFromUrl(rawUrl) {
+  const match = String(rawUrl || '').match(/BV[0-9A-Za-z]{10}/)
+  return match ? match[0] : ''
+}
+
+async function videoOutlineFetchJson(target, timeoutMs, cookie) {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), Math.max(1000, Number(timeoutMs) || 8000))
+  try {
+    const res = await fetch(target, {
+      headers: {
+        'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36',
+        'referer': 'https://www.bilibili.com/',
+        'accept': 'application/json, text/plain, */*',
+        'accept-language': 'zh-CN,zh;q=0.9',
+        ...(cookie ? { 'cookie': cookie } : {}),
+      },
+      signal: controller.signal,
+    })
+    if (!res.ok) {
+      const error = new Error(`HTTP ${res.status}`)
+      error.status = res.status
+      throw error
+    }
+    return await res.json()
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+// B 站公开接口偶尔会按 IP/频次触发 412 风控；与 AI 找课一致，拿到 buvid 指纹 cookie 后重试一次。
+async function videoOutlineFetchBiliJson(target, timeoutMs, label, cookie) {
+  const usedCookie = cookie || ''
+  let json = null
+  let failure = null
+  try {
+    json = await videoOutlineFetchJson(target, timeoutMs, usedCookie)
+  } catch (error) {
+    failure = error
+  }
+  const rateLimited = Boolean((failure && failure.status === 412) || (json && json.code === -412))
+  if (rateLimited) {
+    if (!usedCookie) {
+      const fresh = await videoFindGetCookie(true)
+      if (fresh) return await videoOutlineFetchBiliJson(target, timeoutMs, label, fresh)
+    }
+    throw new Error(failure && failure.status === 412
+      ? `${label}失败：HTTP 412（B 站请求被限制，请稍后重试）`
+      : `${label}失败：B 站请求被限制（-412），请稍后重试`)
+  }
+  if (failure) {
+    const reason = failure.name === 'AbortError'
+      ? '请求超时'
+      : (failure.status ? `HTTP ${failure.status}` : (failure.message || String(failure)))
+    throw new Error(`${label}失败：${reason}`)
+  }
+  return json
+}
+
+async function videoOutlineGenerateBilibili(record, options) {
+  const deep = Boolean(options && options.deep)
+  const bvid = videoOutlineBvidFromUrl(record && record.url)
+  if (!bvid) throw new Error('不是有效的 B 站视频链接')
+  const view = await videoOutlineFetchBiliJson(`https://api.bilibili.com/x/web-interface/view?bvid=${encodeURIComponent(bvid)}`, 8000, '读取 B 站公开课程目录')
+  if (!view || view.code !== 0 || !view.data) {
+    throw new Error(`读取 B 站公开课程目录失败：${(view && view.message) || '无返回数据'}`)
+  }
+  const pages = Array.isArray(view.data.pages) ? view.data.pages : []
+  const subtitles = new Map()
+  let checkedPages = 0
+  const loadSubtitles = async () => {
+    if (!pages.length) return
+    // 默认保持轻量：仅分 P <= 3 时逐讲查公开字幕；显式 deep 时最多检查 24 讲（并发 6，单讲超时缩短）。
+    if (!deep && pages.length > 3) return
+    const targets = pages.slice(0, deep ? VIDEO_OUTLINE_SUBTITLE_DEEP_MAX_PAGES : 3)
+    const timeoutMs = deep ? 3000 : 4500
+    let cursor = 0
+    const worker = async () => {
+      while (cursor < targets.length) {
+        const index = cursor
+        cursor += 1
+        const pg = targets[index]
+        if (!pg || !pg.cid) continue
+        const pageNumber = Number(pg.page) || index + 1
+        checkedPages += 1
+        try {
+          const player = await videoOutlineFetchBiliJson(`https://api.bilibili.com/x/player/v2?bvid=${encodeURIComponent(bvid)}&cid=${encodeURIComponent(pg.cid)}`, timeoutMs, '读取 B 站公开字幕目录')
+          const subs = player && player.data && player.data.subtitle && Array.isArray(player.data.subtitle.subtitles)
+            ? player.data.subtitle.subtitles
+            : []
+          const pick = subs.find((s) => /zh|中文/i.test(`${s && s.lan || ''} ${s && s.lan_doc || ''}`)) || subs[0]
+          if (!pick || !pick.subtitle_url) continue
+          let subUrl = String(pick.subtitle_url)
+          if (subUrl.startsWith('//')) subUrl = `https:${subUrl}`
+          const json = await videoOutlineFetchBiliJson(subUrl, 5000, '读取 B 站公开字幕内容')
+          const body = Array.isArray(json && json.body) ? json.body : []
+          const cues = body.map((item) => ({
+            start: videoOutlineSeconds(item && item.from),
+            end: videoOutlineSeconds(item && item.to),
+            text: videoFindCleanText(item && item.content),
+          })).filter((item) => item.text)
+          if (cues.length) subtitles.set(pageNumber, cues)
+        } catch { /* 单个分P无公开字幕或超时时跳过，继续检查其余分P */ }
+      }
+    }
+    const workers = Math.max(1, Math.min(deep ? 6 : targets.length, targets.length))
+    await Promise.all(Array.from({ length: workers }, () => worker()))
+  }
+  const [shots] = await Promise.all([videoOutlineFetchBilibiliShots(view.data, bvid), loadSubtitles()])
+  const outline = videoOutlineFromBilibili(view.data, subtitles, record, shots, {
+    deep,
+    checked_pages: checkedPages,
+    transcript_pages: subtitles.size,
+  })
+  outline.generated_at = new Date().toISOString()
+  return outline
+}
+
+async function videoOutlineBuildForRecord(record, options) {
+  if (record && record.source === 'url') {
+    if (videoOutlineBvidFromUrl(record.url)) return videoOutlineGenerateBilibili(record, options)
+    const noteChapters = videoOutlineFromNotes({
+      ...record,
+      notes: record.notes || '',
+    }, Array.isArray(record.markers) ? record.markers : [])
+    const duration = videoOutlineSeconds(record.duration)
+    const outline = videoOutlineNormalize({
+      video_id: record.id,
+      title: record.title,
+      mode: 'url',
+      source_label: noteChapters.length ? '重点笔记提炼' : '待补充资料',
+      video_updated_at: record.updated_at || '',
+      has_transcript: false,
+      page_count: noteChapters.length || 1,
+      total_duration: duration,
+      summary: noteChapters.length
+        ? videoOutlineComposeOverview({
+          intro: '由你写的重点笔记自动整理，没有改动笔记原文',
+          chapters: noteChapters,
+          terms: videoOutlineExtractTerms(record.notes || '', record.title, 10),
+          total_duration: duration,
+        })
+        : '该在线链接不是 B 站课程，无法读取公开目录。',
+      warning: noteChapters.length ? '' : '该在线链接无法读取公开目录；在重点笔记里写要点后重新生成，可自动整理章节课件。',
+      terms: videoOutlineExtractTerms(record.notes || '', record.title, 10),
+      chapters: noteChapters.length ? noteChapters : [{
+        title: videoOutlineClean(record.title, 60) || '在线课程',
+        topic: videoOutlineClean(record.title, 60) || '在线课程',
+        source: 'empty',
+        source_label: '待补充',
+        points: [],
+        keys: [],
+        terms: videoOutlineTitleTerms(record.title),
+        hint: '该链接不是 B 站课程，请在网页观看后把要点写进「重点笔记」，再重新生成。',
+      }],
+    })
+    outline.generated_at = new Date().toISOString()
+    return outline
+  }
+  const subtitleText = readVideoSubtitle(record)
+  const outline = videoOutlineFromLocal(record, subtitleText)
+  outline.generated_at = new Date().toISOString()
+  return outline
+}
+
+function videoOutlineResolveLlmRuntime() {
+  const ctx = videoOutlineHostContext
+  if (!ctx) return null
+  try {
+    const runtime = typeof ctx.get === 'function' ? ctx.get('llm') : ctx.llm
+    if (runtime && typeof runtime.stream === 'function') return runtime
+  } catch { /* 宿主未提供 llm 服务 */ }
+  return null
+}
+
+async function videoOutlineAiModelList(runtime, provider) {
+  try {
+    const proposed = runtime.listModels(provider)
+    const models = await Promise.race([
+      Promise.resolve(proposed),
+      new Promise((resolve) => setTimeout(() => resolve(null), 4000)),
+    ])
+    return Array.isArray(models) ? models : []
+  } catch {
+    return []
+  }
+}
+
+/** 按常见宿主默认模型优先尝试；只使用已注册且有模型目录的 provider，不读取任何凭据。 */
+async function videoOutlineResolveLlmCandidates(runtime) {
+  let providers = []
+  try { providers = runtime.listProviders() || [] } catch { providers = [] }
+  const ids = providers.map((item) => String(item && item.id || '')).filter(Boolean)
+  const preferred = ['workbuddy-global', 'deepseek-official', 'deepseek', 'qwen-token-plan', 'openai', 'anthropic', 'google']
+  const ordered = []
+  for (const id of preferred) if (ids.includes(id)) ordered.push(id)
+  for (const id of ids) if (!ordered.includes(id)) ordered.push(id)
+  const candidates = []
+  for (const provider of ordered.slice(0, 4)) {
+    const models = await videoOutlineAiModelList(runtime, provider)
+    const first = models.find((item) => item && item.id)
+    if (first) candidates.push({ provider, model: String(first.id) })
+    if (candidates.length >= 3) break
+  }
+  return candidates
+}
+
+function videoOutlineAiSource(chapter) {
+  const sections = []
+  const note = chapter && chapter.complete_notes
+  if (note && Array.isArray(note.sections)) {
+    for (const section of note.sections) {
+      const paragraphs = (Array.isArray(section && section.paragraphs) ? section.paragraphs : [])
+        .map((item) => videoOutlineClean(item, 4000)).filter(Boolean)
+      if (paragraphs.length) sections.push(`【${section.label || '完整笔记'}】${paragraphs.join(' ')}`)
+    }
+  }
+  if (!sections.length) {
+    const details = Array.isArray(chapter && chapter.details) ? chapter.details : []
+    for (const item of details) {
+      const text = videoOutlineClean(item && item.text, 3000)
+      if (text) sections.push(`【${item.label || '内容'}】${text}`)
+    }
+  }
+  if (!sections.length) {
+    const summary = videoOutlineClean(chapter && chapter.summary, 4000).replace(/^本讲核心知识点[：:]/, '')
+    if (summary) sections.push(`【章节摘要】${summary}`)
+  }
+  return sections.join('\n').slice(0, VIDEO_OUTLINE_AI_SOURCE_CHARS)
+}
+
+function videoOutlineAiPrompt(record, chapter, source) {
+  const course = videoOutlineClean(record && record.title, 100) || '未命名网课'
+  const title = videoOutlineClean(chapter && chapter.title, 80) || '本节'
+  const topic = videoOutlineClean(chapter && chapter.topic, 60)
+  return [
+    `课程：《${course}》`,
+    `章节：${title}${topic && topic !== title ? `（主题：${topic}）` : ''}`,
+    '',
+    '以下是本节课已经读取到的字幕 / 笔记资料：',
+    source,
+    '',
+    '请把资料整理成「可直接用于复习」的详细知识点总结，严格只依据上面的资料：',
+    '1. overview：120–260 字的整体讲解，串联本节逻辑，不要只列标题。',
+    '2. concepts：4–6 条重要概念；每条 name 写概念名，explanation 写定义、关键特征、易混点（2–4 句）。',
+    '3. formulas：资料中出现或明确推导出的重要公式（最多 5 条）；latex 用标准 LaTeX（不含 $ 包裹），meaning 说明各符号含义，condition 写适用条件。资料没有公式就返回空数组，禁止硬编。',
+    '4. steps：资料中讲到的解题/分析/计算步骤（最多 6 步）；title 写步骤名，detail 写具体做法和判断依据。资料没有步骤就返回空数组，禁止编造。',
+    '5. pitfalls：资料强调的易错点（最多 4 条，可为空数组）。',
+    '禁止输出资料中没有的结论。只输出一个合法 JSON 对象，不要 Markdown 代码块、不要额外说明。',
+    'JSON 结构：{"overview":"...","concepts":[{"name":"...","explanation":"..."}],"formulas":[{"latex":"...","meaning":"...","condition":"..."}],"steps":[{"title":"...","detail":"..."}],"pitfalls":["..."]}',
+  ].join('\n')
+}
+
+function videoOutlineParseAiJson(text) {
+  let raw = String(text || '').trim()
+  if (!raw) throw new Error('AI 没有返回内容')
+  raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim()
+  const start = raw.indexOf('{')
+  const end = raw.lastIndexOf('}')
+  if (start < 0 || end <= start) throw new Error('AI 返回的不是 JSON')
+  try {
+    return JSON.parse(raw.slice(start, end + 1))
+  } catch {
+    throw new Error('AI 返回的 JSON 无法解析')
+  }
+}
+
+function videoOutlineAiFailureText(failure) {
+  if (!failure) return '模型调用失败'
+  if (typeof failure === 'string') return failure.slice(0, 200)
+  const code = failure.code ? String(failure.code) : ''
+  const message = failure.message ? String(failure.message) : ''
+  return (message || code || JSON.stringify(failure)).slice(0, 200)
+}
+
+async function videoOutlineAskLlmForChapter(runtime, target, record, chapter, timeoutMs) {
+  const source = videoOutlineAiSource(chapter)
+  if (source.length < 20) throw new Error('本章资料不足，无法进行 AI 总结')
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), Math.max(3000, timeoutMs))
+  let text = ''
+  let finishFailure = null
+  try {
+    for await (const chunk of runtime.stream({
+      provider: target.provider,
+      model: target.model,
+      system: '你是一名严谨的学科老师，擅长把课程内容总结成便于复习的概念、公式与解题步骤。你只能依据用户提供的课程资料作答，不补写资料中没有的结论；所有输出必须是合法 JSON。',
+      messages: [{ role: 'user', content: [{ type: 'text', text: videoOutlineAiPrompt(record, chapter, source) }] }],
+      temperature: 0.2,
+      maxTokens: 2200,
+      signal: controller.signal,
+    })) {
+      if (!chunk || typeof chunk !== 'object') continue
+      if (chunk.type === 'text-delta' && typeof chunk.text === 'string') text += chunk.text
+      else if (chunk.type === 'finish') {
+        const reason = chunk.reason || chunk.finish || null
+        const kind = reason && (reason.kind || reason.type)
+        if (kind === 'error' || kind === 'aborted') finishFailure = reason.failure || reason
+      }
+    }
+  } catch (error) {
+    if (controller.signal.aborted) throw new Error(`AI 总结超时（${Math.round(timeoutMs / 1000)} 秒）`)
+    throw error
+  } finally {
+    clearTimeout(timer)
+  }
+  if (finishFailure) throw new Error(`模型调用失败：${videoOutlineAiFailureText(finishFailure)}`)
+  const parsed = videoOutlineParseAiJson(text)
+  const normalized = videoOutlineNormalizeAiKnowledge({
+    status: 'ok',
+    model: `${target.provider}/${target.model}`,
+    generated_at: new Date().toISOString(),
+    overview: parsed.overview,
+    concepts: parsed.concepts,
+    formulas: parsed.formulas,
+    steps: parsed.steps,
+    pitfalls: parsed.pitfalls,
+  })
+  if (normalized.status !== 'ok') throw new Error(normalized.error || 'AI 没有提炼出有效知识点')
+  return normalized
+}
+
+/**
+ * 为有真实内容依据的章节补上 AI 知识点总结（概念 / 公式 / 步骤）。
+ * 只改 outline 的 ai_knowledge 与 ai_summary；模型不可用、超时或输出不合法时写入状态并保留本地提炼结果。
+ */
+async function videoOutlineEnrichWithAI(outline, record, options) {
+  if (!outline || typeof outline !== 'object' || !Array.isArray(outline.chapters)) return outline
+  const opts = options && typeof options === 'object' ? options : {}
+  const targets = outline.chapters.filter((chapter) => chapter && chapter.summary_kind === 'content')
+  if (!targets.length) {
+    outline.ai_summary = videoOutlineNormalizeAiSummary(null, outline.chapters)
+    return outline
+  }
+  const runtime = videoOutlineResolveLlmRuntime()
+  if (!runtime) {
+    let keptPrevious = false
+    for (const chapter of targets) {
+      // 模型服务暂时不可用时，已有成功 AI 结果的章节保留旧结果，不能被 unavailable 覆盖。
+      if (chapter.ai_knowledge && chapter.ai_knowledge.status === 'ok') { keptPrevious = true; continue }
+      chapter.ai_knowledge = videoOutlineNormalizeAiKnowledge({
+        status: 'unavailable',
+        error: '当前宿主未提供可用的 AI 模型服务',
+      })
+    }
+    if (keptPrevious) outline.ai_refresh_error = '当前宿主未提供可用的 AI 模型服务'
+    outline.ai_summary = videoOutlineNormalizeAiSummary(null, outline.chapters)
+    return outline
+  }
+  let candidates = []
+  try { candidates = await videoOutlineResolveLlmCandidates(runtime) } catch { candidates = [] }
+  if (!candidates.length) {
+    let keptPrevious = false
+    for (const chapter of targets) {
+      if (chapter.ai_knowledge && chapter.ai_knowledge.status === 'ok') { keptPrevious = true; continue }
+      chapter.ai_knowledge = videoOutlineNormalizeAiKnowledge({
+        status: 'unavailable',
+        error: '没有找到已配置的 AI 模型，请检查 DSH 模型设置',
+      })
+    }
+    if (keptPrevious) outline.ai_refresh_error = '没有找到已配置的 AI 模型，请检查 DSH 模型设置'
+    outline.ai_summary = videoOutlineNormalizeAiSummary(null, outline.chapters)
+    return outline
+  }
+  const deadline = Date.now() + Math.max(10000, Number(opts.budgetMs) || VIDEO_OUTLINE_AI_BUDGET_MS)
+  const state = { locked: null, refreshFailure: '' }
+  const queue = targets.slice()
+  const worker = async () => {
+    while (queue.length) {
+      const chapter = queue.shift()
+      if (!chapter) continue
+      // 重跑全课时全部重新总结；自动补齐时已有 ok 的章节保留原结果。
+      if (!opts.force && chapter.ai_knowledge && chapter.ai_knowledge.status === 'ok') continue
+      const remaining = deadline - Date.now()
+      if (remaining < 3000) {
+        if (chapter.ai_knowledge && chapter.ai_knowledge.status === 'ok') {
+          state.refreshFailure = 'AI 总结总时长已到上限，请点「AI 重新总结」重试未完成章节'
+          continue
+        }
+        chapter.ai_knowledge = videoOutlineNormalizeAiKnowledge({
+          status: 'error',
+          error: 'AI 总结总时长已到上限，请点「AI 重新总结」重试未完成章节',
+        })
+        continue
+      }
+      const attempts = state.locked
+        ? [state.locked, ...candidates.filter((item) => item.provider !== state.locked.provider || item.model !== state.locked.model)]
+        : candidates.slice()
+      const previousOk = chapter.ai_knowledge && chapter.ai_knowledge.status === 'ok' ? chapter.ai_knowledge : null
+      let lastError = null
+      let done = false
+      for (const target of attempts) {
+        try {
+          const knowledge = await videoOutlineAskLlmForChapter(runtime, target, record, chapter, Math.min(VIDEO_OUTLINE_AI_TIMEOUT_MS, remaining))
+          chapter.ai_knowledge = knowledge
+          state.locked = target
+          done = true
+          break
+        } catch (error) {
+          lastError = error
+          if (state.locked && target === state.locked) state.locked = null
+        }
+      }
+      if (!done) {
+        const reason = lastError && lastError.message ? lastError.message : 'AI 总结失败'
+        if (previousOk) {
+          // 重新总结失败时保留上一次成功的 AI 结果，不用错误状态覆盖可用内容。
+          chapter.ai_knowledge = previousOk
+          state.refreshFailure = reason
+        } else {
+          chapter.ai_knowledge = videoOutlineNormalizeAiKnowledge({
+            status: 'error',
+            error: reason,
+          })
+        }
+      }
+    }
+  }
+  const workers = Math.max(1, Math.min(VIDEO_OUTLINE_AI_CONCURRENCY, targets.length))
+  await Promise.all(Array.from({ length: workers }, () => worker()))
+  if (state.refreshFailure) outline.ai_refresh_error = state.refreshFailure
+  outline.ai_summary = videoOutlineNormalizeAiSummary(null, outline.chapters)
+  return outline
+}
+
+function videoOutlineIsLegacy(outline) {
+  if (!outline || typeof outline !== 'object') return false
+  const version = Number(outline.schema_version)
+  return !Number.isFinite(version) || version < VIDEO_OUTLINE_SCHEMA_VERSION
+}
+
+async function handleVideoOutlineRequest(request) {
+  const method = String(request && request.method || 'GET').toUpperCase()
+  if (method !== 'GET' && method !== 'POST') return jsonResponse({ ok: false, error: '只支持 GET 或 POST' }, 405)
+  if (method === 'GET') {
+    let id = ''
+    try { id = new URL(request.url).searchParams.get('id') || '' } catch { /* 空 id */ }
+    const lib = readVideoLibrary()
+    const record = lib.videos.find((item) => item.id === id)
+    if (!record) return jsonResponse({ ok: false, error: '找不到这个视频' }, 404)
+    const savedRaw = readVideoOutlines().items[id] || null
+    const saved = savedRaw ? videoOutlineNormalize(savedRaw) : null
+    const hasAiContent = Boolean(saved && Array.isArray(saved.chapters) && saved.chapters.some((chapter) => chapter && chapter.summary_kind === 'content'))
+    const aiOutdated = Boolean(hasAiContent && (!saved.ai_summary || saved.ai_summary.status !== 'ok'))
+    return jsonResponse({ ok: true, outline: saved, cached: Boolean(saved), outdated: videoOutlineIsLegacy(savedRaw), ai_outdated: aiOutdated })
+  }
+  let body
+  try {
+    body = await request.json()
+  } catch {
+    return jsonResponse({ ok: false, error: '请求体不是 JSON' }, 400)
+  }
+  const id = String(body && body.id || '').trim()
+  if (!id) return jsonResponse({ ok: false, error: '缺少视频 id' }, 400)
+  const lib = readVideoLibrary()
+  const record = lib.videos.find((item) => item.id === id)
+  if (!record) return jsonResponse({ ok: false, error: '找不到这个视频' }, 404)
+  const store = readVideoOutlines()
+  if (body.action === 'import-note') {
+    let outline = store.items[id] || null
+    if (!outline) return jsonResponse({ ok: false, error: '还没有生成章节要点，请先生成后再导入笔记' }, 400)
+    if (videoOutlineIsLegacy(outline)) {
+      try {
+        outline = await videoOutlineBuildForRecord(record)
+        store.items[id] = outline
+        saveVideoOutlines(store)
+      } catch (error) {
+        return jsonResponse({ ok: false, error: `旧版章节要点升级失败：${error && error.message ? error.message : String(error)}` }, 502)
+      }
+    }
+    const requestedSubject = String(body.subject || '').trim()
+    const fallbackSubject = String(record.category || '').trim()
+    const subject = requestedSubject || (fallbackSubject && fallbackSubject !== '全部' ? fallbackSubject : '未分类')
+    const title = `网课完整笔记 · ${videoOutlineClean(record.title || '未命名网课', 60)}`
+    // 笔记.py add 会根据 title 自动写一级标题；去掉导出正文的首个 H1，避免导入后标题重复。
+    const content = videoOutlineCompleteNoteMarkdown(outline, record).replace(/^# [^\n]+\n+/, '')
+    const tmp = path.join(os.tmpdir(), `cwb-outline-note-${Date.now()}-${Math.random().toString(16).slice(2)}.json`)
+    fs.writeFileSync(tmp, JSON.stringify({
+      title,
+      subject,
+      type: '学科笔记',
+      tags: ['网课完整笔记', '网课章节要点', record.category && record.category !== '全部' ? record.category : '未分类'],
+      content,
+    }), 'utf8')
+    try {
+      const result = await runNotesScript(['add', '--json', tmp])
+      notesCache = { at: 0, data: notesCache.data, error: null }
+      dashCache = { at: 0, data: dashCache.data, error: null }
+      let refreshWarning = ''
+      try {
+        await refreshNotes(true)
+      } catch (error) {
+        refreshWarning = error && error.message ? error.message : String(error)
+      }
+      return jsonResponse({
+        ok: true,
+        message: `已导入到学科笔记 · ${subject}：《${title}》${refreshWarning ? '；笔记已保存，但列表刷新失败，请稍后刷新' : ''}`,
+        note: { title, subject, type: '学科笔记' },
+        detail: result.stdout || '',
+        refresh_warning: refreshWarning || undefined,
+      })
+    } catch (error) {
+      return jsonResponse({ ok: false, error: `导入学科笔记失败：${error && error.message ? error.message : String(error)}` }, 400)
+    } finally {
+      try { fs.unlinkSync(tmp) } catch { /* 临时文件已清理 */ }
+    }
+  }
+  if (!body.force && !body.deep && body.action !== 'ai-summarize' && store.items[id]) {
+    const cachedOutline = videoOutlineNormalize(store.items[id])
+    return jsonResponse({ ok: true, outline: cachedOutline, cached: true, outdated: videoOutlineIsLegacy(store.items[id]), ai_outdated: Boolean(cachedOutline.chapters.some((chapter) => chapter && chapter.summary_kind === 'content') && cachedOutline.ai_summary && cachedOutline.ai_summary.status !== 'ok') })
+  }
+  // 显式 AI 总结：复用已缓存的章节要点，只调用宿主模型补齐/重做概念、公式与步骤；不重新抓字幕。
+  if (body.action === 'ai-summarize') {
+    let outline = store.items[id] ? videoOutlineNormalize(store.items[id]) : null
+    if (!outline) return jsonResponse({ ok: false, error: '还没有生成章节要点，请先生成后再做 AI 总结' }, 400)
+    if (videoOutlineIsLegacy(store.items[id])) {
+      try {
+        outline = await videoOutlineBuildForRecord(record)
+      } catch (error) {
+        return jsonResponse({ ok: false, error: `旧版章节要点升级失败：${error && error.message ? error.message : String(error)}` }, 502)
+      }
+    }
+    const hasContent = outline.chapters.some((chapter) => chapter && chapter.summary_kind === 'content')
+    if (!hasContent) {
+      return jsonResponse({
+        ok: true,
+        outline,
+        cached: false,
+        ai: outline.ai_summary,
+        warning: '当前章节只有目录，没有可用于 AI 总结的字幕或笔记正文；请先补充真实资料后重新生成。',
+      })
+    }
+    await videoOutlineEnrichWithAI(outline, record, { force: true })
+    store.items[id] = outline
+    saveVideoOutlines(store)
+    const ai = outline.ai_summary || videoOutlineNormalizeAiSummary(null, outline.chapters)
+    const warning = ai.status === 'ok'
+      ? (outline.ai_refresh_error ? `AI 重新总结失败，已保留上一次成功的 AI 知识点总结：${outline.ai_refresh_error}` : undefined)
+      : (ai.status === 'unavailable'
+        ? `AI 知识点总结暂不可用：${ai.error || '当前宿主未提供可用的 AI 模型'}；已保留本地提炼内容。`
+        : `AI 知识点总结未全部完成：${ai.error || '部分章节生成失败'}；已保留本地提炼内容。`)
+    return jsonResponse({ ok: true, outline, cached: false, ai, warning })
+  }
+  try {
+    const outline = await videoOutlineBuildForRecord(record, { deep: body.deep === true })
+    await videoOutlineEnrichWithAI(outline, record, { force: true })
+    store.items[id] = outline
+    saveVideoOutlines(store)
+    return jsonResponse({ ok: true, outline, cached: false, outdated: false, ai: outline.ai_summary })
+  } catch (error) {
+    return jsonResponse({
+      ok: false,
+      error: `生成章节要点失败：${error && error.message ? error.message : String(error)}`,
+    }, 502)
+  }
 }
 
 
@@ -4886,21 +9188,31 @@ function resourcePath(abs) {
 function mindmapCategory(group, order, title) {
   if (group === '仿真实验') return '仿真实验'
   if (group === '全流程') return '全流程'
+  if (group === '测控基础') {
+    if (/传感器/.test(title)) return '传感器'
+    if (/误差/.test(title)) return '误差与不确定度'
+    if (/信号/.test(title)) return '信号与采集'
+    return '测控总览'
+  }
   const n = Number.parseInt(order, 10)
   if (!Number.isFinite(n) || n === 0) return '总览'
-  if (n <= 2) return '基础'
-  if (n <= 4) return '进阶'
-  if (n <= 7) return '综合'
-  return '拓展'
+  if (n <= 2) return '基础与建模'
+  if (n <= 4) return '系统分析'
+  if (n <= 7) return '频域与校正'
+  return '离散与非线性'
 }
 
 const MINDMAP_CATEGORY_RANK = {
   全流程: 0,
   总览: 1,
-  基础: 2,
-  进阶: 3,
-  综合: 4,
-  拓展: 5,
+  基础与建模: 2,
+  系统分析: 3,
+  频域与校正: 4,
+  离散与非线性: 5,
+  测控总览: 6,
+  传感器: 7,
+  误差与不确定度: 8,
+  信号与采集: 9,
   仿真实验: 99,
 }
 
@@ -5128,16 +9440,11 @@ function parseQuizBank(toolsDir, quizMdText) {
 }
 
 function handleResourcesRequest() {
-  const cfg = readWorkbenchConfig()
   const maps = []
   const fullMap = path.join(WORKBENCH_ROOT, '00-规划', '全流程思维导图.png')
   if (fs.existsSync(fullMap)) maps.push(chartMeta(fullMap, '全流程'))
-  for (const subjectItem of cfg.subjects) {
-    for (const dir of subjectItem.mindmap_dirs || []) {
-      const abs = path.join(WORKBENCH_ROOT, dir)
-      if (fs.existsSync(abs)) maps.push(...listPngResources(abs, subjectItem.name))
-    }
-  }
+  maps.push(...listPngResources(path.join(WORKBENCH_ROOT, '01-自动控制原理', '思维导图'), '自动控制原理'))
+  maps.push(...listPngResources(path.join(WORKBENCH_ROOT, '03-测控基础'), '测控基础'))
   const simulations = listPngResources(path.join(WORKBENCH_ROOT, '02-仿真实验', 'out'), '仿真实验')
     .map((item) => {
       const names = {
@@ -5150,11 +9457,9 @@ function handleResourcesRequest() {
       }
       return { ...item, title: names[item.path.split('/').pop().replace(/\.png$/i, '')] || item.title }
     })
-  const subject = cfg.subjects[0]
-  const quizPath = path.join(WORKBENCH_ROOT, subject.question_bank || '05-工具/题库.md')
-  const calcPath = path.join(WORKBENCH_ROOT, subject.calc_bank || '05-工具/计算题.md')
+  const quizPath = path.join(WORKBENCH_ROOT, '05-工具', '题库.md')
+  const calcPath = path.join(WORKBENCH_ROOT, '05-工具', '计算题.md')
   const formulaPath = path.join(WORKBENCH_ROOT, '05-工具', '公式卡片.csv')
-  const cockpitPath = path.join(WORKBENCH_ROOT, '05-工具', '学习驾驶舱.html')
   const quizText = readText(quizPath)
   const calcText = readText(calcPath)
   const formulaRows = parseCsv(readText(formulaPath))
@@ -5162,16 +9467,12 @@ function handleResourcesRequest() {
   const calcCount = Number((calcText.match(/共\s*(\d+)\s*道/) || [])[1]) || (calcText.match(/^##\s*题\s*\d+/gm) || []).length
   const quizBank = parseQuizBank(path.join(WORKBENCH_ROOT, '05-工具'), quizText)
   const docBase = [
-    { id: 'quiz', title: `${subject.name} · 自测题库`, kind: 'markdown', path: resourcePath(quizPath), meta: `${quizCount} 题 · 按章分组 · 可在线自测`, hint: '上方直接作答，或看完整题面' },
-    { id: 'calc', title: `${subject.name} · 计算题`, kind: 'markdown', path: resourcePath(calcPath), meta: `${calcCount} 道 · 含详解`, hint: '先手写步骤，再展开答案' },
+    { id: 'quiz', title: '自测题库', kind: 'markdown', path: resourcePath(quizPath), meta: `${quizCount} 题 · 按章分组 · 可在线自测`, hint: '上方直接作答，或看完整题面' },
+    { id: 'calc', title: '计算题', kind: 'markdown', path: resourcePath(calcPath), meta: `${calcCount} 道 · 含详解`, hint: '先手写步骤，再展开答案' },
     { id: 'formula', title: '公式卡片', kind: 'formula', path: resourcePath(formulaPath), meta: `${Math.max(0, formulaRows.length - 1)} 张 · Anki CSV`, hint: '碎片时间背公式' },
+    { id: 'cockpit', title: '学习驾驶舱', kind: 'html', path: resourcePath(path.join(WORKBENCH_ROOT, '05-工具', '学习驾驶舱.html')), meta: '8 页 · 总览/导图/自测/诊断', hint: '完整的手工看板与自测入口' },
+    { id: 'diagnose', title: '学习诊断', kind: 'note', path: '', meta: '读学习档案 → 薄弱章', hint: 'python 05-工具\\诊断.py --file 学习档案.json' },
   ]
-  if (fs.existsSync(cockpitPath)) {
-    docBase.push({ id: 'cockpit', title: '学习驾驶舱', kind: 'html', path: resourcePath(cockpitPath), meta: '总览/导图/自测/诊断', hint: '完整的手工看板与自测入口' })
-  }
-  if (fs.existsSync(path.join(WORKBENCH_ROOT, '05-工具', '诊断.py'))) {
-    docBase.push({ id: 'diagnose', title: '学习诊断', kind: 'note', path: '', meta: '读学习档案 → 薄弱章', hint: 'python 05-工具\\诊断.py --file 学习档案.json' })
-  }
   return jsonResponse({
     ok: true,
     stats: {
@@ -5193,31 +9494,24 @@ function handleResourcesRequest() {
   })
 }
 
-function resourceFiles() {
-  const cfg = readWorkbenchConfig()
-  const subject = cfg.subjects[0]
-  return new Set([
-    '00-规划/全流程思维导图.png',
-    '00-规划/全流程思维导图.md',
-    subject.question_bank || '05-工具/题库.md',
-    subject.calc_bank || '05-工具/计算题.md',
-    '05-工具/公式卡片.csv',
-    '05-工具/学习驾驶舱.html',
-  ])
-}
+const RESOURCE_FILES = new Set([
+  '00-规划/全流程思维导图.png',
+  '00-规划/全流程思维导图.md',
+  '05-工具/题库.md',
+  '05-工具/计算题.md',
+  '05-工具/公式卡片.csv',
+  '05-工具/学习驾驶舱.html',
+])
 
 function isAllowedResource(rel) {
   const p = String(rel || '').replace(/\\/g, '/')
   if (!p || p.startsWith('..') || p.includes('\0')) return false
-  if (resourceFiles().has(p)) return true
-  const cfg = readWorkbenchConfig()
-  for (const subject of cfg.subjects) {
-    for (const dir of subject.mindmap_dirs || []) {
-      if (p.startsWith(dir + '/') && /\.(png|md)$/i.test(p)) return true
-    }
-  }
+  if (RESOURCE_FILES.has(p)) return true
+  if (p.startsWith('01-自动控制原理/思维导图/') && /\.(png|md)$/i.test(p)) return true
+  if (p.startsWith('03-测控基础/') && /(^|\/)思维导图.*\.(png|md)$/i.test(p)) return true
   if (p.startsWith('02-仿真实验/out/') && /\.png$/i.test(p)) return true
   if (p.startsWith('06-笔记/详解/') && /\.(html|png|jpe?g|svg|webp|gif)$/i.test(p)) return true
+  if (p.startsWith('06-笔记/试卷/解析/') && /\.html$/i.test(p)) return true
   return false
 }
 
@@ -5254,6 +9548,664 @@ function handleResourceFileRequest(request) {
   }
 }
 
+const PAPER_MAX_CONTENT = 300000
+const PAPER_SECTION_RE = /(选择题|填空题|判断题|简答题|计算题|分析题|证明题|解答题|综合题|应用题|问答题)/
+const PAPER_QUESTION_TYPES = {
+  选择题: 'choice',
+  填空题: 'fill',
+  判断题: 'judge',
+  简答题: 'short',
+  计算题: 'calculation',
+  分析题: 'analysis',
+  证明题: 'proof',
+  解答题: 'calculation',
+  综合题: 'comprehensive',
+  应用题: 'application',
+  问答题: 'short',
+}
+
+function paperCleanText(value) {
+  return String(value === undefined || value === null ? '' : value)
+    .replace(/^\uFEFF/, '')
+    .replace(/\r\n?/g, '\n')
+    .trim()
+}
+
+function paperShortText(value, max = 80) {
+  const text = String(value || '').replace(/\s+/g, ' ').trim()
+  if (text.length <= max) return text
+  return `${text.slice(0, Math.max(1, max - 1)).trim()}…`
+}
+
+function paperNormTags(value) {
+  const raw = Array.isArray(value) ? value : String(value || '').split(/[,，;；|\n]+/)
+  const out = []
+  for (const item of raw) {
+    const tag = String(item || '').replace(/\s+/g, ' ').trim().slice(0, 24)
+    if (tag && !out.includes(tag)) out.push(tag)
+    if (out.length >= 12) break
+  }
+  return out
+}
+
+function paperNewId() {
+  return `paper-${Date.now().toString(36)}-${Math.random().toString(16).slice(2, 8)}`
+}
+
+function paperSafeId(value) {
+  const id = String(value || '').trim()
+  return /^paper-[a-z0-9-]{6,40}$/.test(id) ? id : ''
+}
+
+function paperQuestionStart(line) {
+  let s = String(line || '').trim()
+  if (!s) return null
+  s = s.replace(/^#{1,6}\s*/, '').trim()
+  s = s.replace(/^\*\*\s*(\d{1,3})\s*[.．、)）:：]\s*\*\*\s*/, '$1. ')
+  s = s.replace(/^(\d{1,3})\s*[.．、)）:：]\s*\*\*\s*/, '$1. ')
+  const hasPrefix = /^\d{1,3}\s*[.．、)）:：]/.test(s) || /^第\s*\d{1,3}\s*题/.test(s) || /^题\s*\d{1,3}\b/.test(s)
+  if (!hasPrefix) return null
+  const match = /^(?:第\s*)?(\d{1,3})\s*(?:题)?\s*[.．、)）:：]?\s*(.*)$/.exec(s)
+  if (!match) return null
+  return { number: Number(match[1]), rest: String(match[2] || '').trim() }
+}
+
+function paperIsSectionHeading(line) {
+  const raw = String(line || '').trim()
+  if (!raw) return false
+  const marked = /^#{1,6}\s*/.test(raw) || /^[一二三四五六七八九十]+\s*[、.．]\s*/.test(raw)
+  if (!marked) return false
+  const text = raw
+    .replace(/^#{1,6}\s*/, '')
+    .replace(/^[一二三四五六七八九十]+\s*[、.．]\s*/, '')
+    .trim()
+  if (!text || text.length > 40) return false
+  return PAPER_SECTION_RE.test(text)
+}
+
+function paperSectionType(text) {
+  const match = PAPER_SECTION_RE.exec(String(text || ''))
+  return match ? (PAPER_QUESTION_TYPES[match[1]] || 'question') : ''
+}
+
+function paperQuestionType(sectionText, options) {
+  if (Array.isArray(options) && options.length >= 2) return 'choice'
+  return paperSectionType(sectionText) || 'question'
+}
+
+function paperAnswerMarker(line) {
+  const match = /^\s*(?:【\s*(答案|参考答案|解析|分析|详解|解|解答|思路)\s*】|(答案|参考答案|解析|分析|详解|解|解答|思路)\s*[:：])\s*(.*)$/.exec(String(line || ''))
+  if (!match) return null
+  const label = match[1] || match[2] || ''
+  const kind = /解析|分析|详解|解答|思路|^解$/.test(label) ? 'analysis' : 'answer'
+  return { kind, text: String(match[3] || '').trim() }
+}
+
+function paperParseOptions(line) {
+  const normalized = String(line || '').trim().replace(/^[-*+]\s+/, '')
+  if (!/^[A-H]\s*[.．、)）]/.test(normalized)) return []
+  const parts = normalized.split(/(?=(?:^|\s)[A-H]\s*[.．、)）])/).map((item) => item.trim()).filter(Boolean)
+  const out = []
+  for (const part of parts) {
+    const match = /^([A-H])\s*[.．、)）]\s*(.*)$/.exec(part)
+    if (match) out.push({ key: match[1], text: match[2].trim() })
+  }
+  return out
+}
+
+function paperSplitMainAndAnswers(content, answerContent) {
+  const lines = paperCleanText(content).split('\n')
+  let cut = -1
+  for (let index = 0; index < lines.length; index += 1) {
+    const stripped = lines[index].trim()
+      .replace(/^#{1,6}\s*/, '')
+      .replace(/\*\*/g, '')
+      .replace(/^[一二三四五六七八九十]+\s*[、.．]\s*/, '')
+      .trim()
+    const isAnswerHeading = /^(?:参考答案|答案与解析|答案及解析|参考答案与解析|答案解析|答案|解析)\s*[:：]?$/.test(stripped)
+      || /^(?:参考答案|答案与解析|答案及解析|参考答案与解析|答案解析)\s*[:：]\s*\S/.test(stripped)
+    if (isAnswerHeading) {
+      cut = index
+      break
+    }
+  }
+  const questionText = cut >= 0 ? lines.slice(0, cut).join('\n') : lines.join('\n')
+  const answerParts = []
+  if (cut >= 0) answerParts.push(lines.slice(cut + 1).join('\n'))
+  const extra = paperCleanText(answerContent)
+  if (extra) answerParts.push(extra)
+  return { questionText, answerText: answerParts.join('\n\n').trim() }
+}
+
+function paperParseAnswerSection(text) {
+  const answerMap = new Map()
+  const analysisMap = new Map()
+  const lines = paperCleanText(text).split('\n')
+  let current = null
+  let targetMap = answerMap
+  let globalMode = 'answer'
+  const markerGlobalRe = /^(?:#{1,6}\s*)?(?:详细解析|答案解析|解析与答案|解析部分|解析)\s*[:：]?\s*$/
+  const startRe = /^(\d{1,3})\s*(?:题)?\s*[.．、)）:：]\s*(.*)$/
+  const looseStartRe = /^(\d{1,3})\s+([A-Ha-h√×✓✗对错正确错误].*)$/
+
+  const pushEntry = (num, text) => {
+    if (!Number.isInteger(num) || num < 1 || num > 999) return
+    const map = globalMode === 'analysis' ? analysisMap : answerMap
+    const entry = { rawLines: [], analysisLines: [], mode: globalMode === 'analysis' ? 'analysis' : 'answer' }
+    if (String(text || '').trim()) entry.rawLines.push(String(text).trim())
+    map.set(num, entry)
+    current = { num, entry, map, mode: entry.mode }
+  }
+
+  for (let rawLine of lines) {
+    let line = String(rawLine || '').trim()
+    if (!line) continue
+    const headingClean = line.replace(/^#{1,6}\s*/, '').replace(/\*\*/g, '').trim()
+    if (markerGlobalRe.test(headingClean)) {
+      globalMode = 'analysis'
+      targetMap = analysisMap
+      current = null
+      continue
+    }
+    // 一行多个答案：1. B 2. C 3. A
+    const multiStarts = line.match(/(?:^|\s)\d{1,3}\s*[.．、)）]\s*/g)
+    if (multiStarts && multiStarts.length > 1 && !/^\d{1,3}\s*[-—~～至]/.test(line)) {
+      const pieces = line.split(/(?=\s*\d{1,3}\s*[.．、)）]\s*)/).map((item) => item.trim()).filter(Boolean)
+      for (const piece of pieces) {
+        const mm = startRe.exec(piece)
+        if (mm) pushEntry(Number(mm[1]), mm[2])
+      }
+      continue
+    }
+    // 1-5 BCDAB 紧凑答案
+    const compact = /^(\d{1,3})\s*[-—~～至]\s*(\d{1,3})\s*[:：]?\s*([A-Ha-h]{2,})$/.exec(line)
+    if (compact) {
+      const from = Number(compact[1])
+      const to = Number(compact[2])
+      const letters = compact[3]
+      if (from >= 1 && from <= to && letters.length === to - from + 1) {
+        for (let i = 0; i < letters.length; i += 1) {
+          const map = globalMode === 'analysis' ? analysisMap : answerMap
+          map.set(from + i, {
+            rawLines: globalMode === 'analysis' ? [] : [letters[i].toUpperCase()],
+            analysisLines: globalMode === 'analysis' ? [letters[i]] : [],
+            mode: 'answer',
+          })
+        }
+        current = null
+        continue
+      }
+    }
+    const marker = paperAnswerMarker(line)
+    if (marker && !startRe.test(line)) {
+      if (current) {
+        current.mode = marker.kind === 'analysis' ? 'analysis' : 'answer'
+        if (marker.text) {
+          if (current.mode === 'analysis') current.entry.analysisLines.push(marker.text)
+          else current.entry.rawLines.push(marker.text)
+        }
+      }
+      continue
+    }
+    let match = startRe.exec(line)
+    if (!match) match = looseStartRe.exec(line)
+    if (match) {
+      const num = Number(match[1])
+      if (num >= 1 && num <= 999) {
+        pushEntry(num, match[2] || '')
+        continue
+      }
+    }
+    if (current) {
+      if (current.mode === 'analysis') current.entry.analysisLines.push(line)
+      else current.entry.rawLines.push(line)
+    }
+  }
+  return { answerMap, analysisMap }
+}
+
+function paperSplitAnswer(rawAnswer, type, explicitAnalysis) {
+  let answer = paperCleanText(rawAnswer)
+  let analysis = paperCleanText(explicitAnalysis)
+  answer = answer.replace(/^(?:答案|参考答案)\s*[:：]\s*/, '').trim()
+  const markerRe = /(?:【\s*(?:解析|分析|详解|解答|思路)\s*】|(?:^|[\n\r]|\s)(?:解析|分析|详解|解答|思路)\s*[:：])/m
+  const inlineMarker = markerRe.exec(answer)
+  if (inlineMarker) {
+    const before = answer.slice(0, inlineMarker.index).trim()
+    const after = answer.slice(inlineMarker.index + inlineMarker[0].length).trim()
+    if (before) answer = before
+    if (after) analysis = analysis ? `${after}\n${analysis}` : after
+  }
+  let lines = answer.split('\n').map((item) => item.trim()).filter(Boolean)
+  if (lines.length > 1) {
+    const first = lines[0]
+    if (/^(?:解|证明|答)\s*[:：]?$/.test(first)) {
+      if (!analysis) analysis = lines.slice(1).join('\n')
+      answer = '见解题步骤'
+    } else if (first.length <= 120 && !/^(?:解|证明|答)\s*[:：]/.test(first)) {
+      answer = first
+      const rest = lines.slice(1).join('\n')
+      if (rest) analysis = analysis ? `${rest}\n${analysis}` : rest
+    }
+  }
+  lines = answer.split('\n').map((item) => item.trim()).filter(Boolean)
+  answer = lines.join('\n').trim()
+  if (type === 'choice') {
+    const letterMatch = /^([A-H])(?=$|[\s,，、.。;；:：)）])([\s\S]*)$/.exec(answer)
+    if (letterMatch) {
+      answer = letterMatch[1]
+      const rest = letterMatch[2].replace(/^[\s,，、.。;；:：)）]+/, '').trim()
+      if (rest) analysis = analysis ? `${rest}\n${analysis}` : rest
+    } else if (/^[A-H]/.test(answer)) {
+      const rest = answer.slice(1).replace(/^[\s,，、.。;；:：)）]+/, '').trim()
+      answer = answer.slice(0, 1)
+      if (rest) analysis = analysis ? `${rest}\n${analysis}` : rest
+    }
+  } else if (type === 'judge') {
+    const judge = answer.replace(/\s+/g, '')
+    if (/^(对|正确|√|✓|true|t)$/i.test(judge)) answer = '正确'
+    else if (/^(错|错误|×|✗|false|f)$/i.test(judge)) answer = '错误'
+  }
+  return { answer: answer.trim(), analysis: analysis.trim() }
+}
+
+function paperParsePaper(content, answerContent = '') {
+  const { questionText, answerText } = paperSplitMainAndAnswers(content, answerContent)
+  const { answerMap, analysisMap } = paperParseAnswerSection(answerText)
+  const rawQuestions = []
+  let sectionTitle = ''
+  let current = null
+  const lines = questionText.split('\n')
+  for (const rawLine of lines) {
+    const line = String(rawLine || '').replace(/\r$/, '')
+    const trimmed = line.trim()
+    if (!trimmed) {
+      if (current && current.mode === 'stem' && current.stemLines.length && current.stemLines[current.stemLines.length - 1] !== '') current.stemLines.push('')
+      continue
+    }
+    if (paperIsSectionHeading(trimmed)) {
+      sectionTitle = trimmed.replace(/^#{1,6}\s*/, '').replace(/^[一二三四五六七八九十]+\s*[、.．]\s*/, '').trim()
+      current = null
+      continue
+    }
+    const start = paperQuestionStart(trimmed)
+    if (start) {
+      current = {
+        number: start.number,
+        section: sectionTitle,
+        stemLines: start.rest ? [start.rest] : [],
+        optionLines: [],
+        answerLines: [],
+        analysisLines: [],
+        mode: start.rest ? 'stem' : 'stem',
+      }
+      rawQuestions.push(current)
+      continue
+    }
+    if (!current) continue
+    const marker = paperAnswerMarker(trimmed)
+    if (marker) {
+      current.mode = marker.kind === 'analysis' ? 'analysis' : 'answer'
+      if (marker.text) {
+        if (marker.kind === 'analysis') current.analysisLines.push(marker.text)
+        else current.answerLines.push(marker.text)
+      }
+      continue
+    }
+    if (current.mode === 'answer') {
+      current.answerLines.push(trimmed)
+      continue
+    }
+    if (current.mode === 'analysis') {
+      current.analysisLines.push(trimmed)
+      continue
+    }
+    const options = paperParseOptions(trimmed)
+    if (options.length) {
+      current.optionLines.push(...options)
+      current.mode = 'options'
+      continue
+    }
+    if (current.mode === 'options' && current.optionLines.length) {
+      const last = current.optionLines[current.optionLines.length - 1]
+      last.text = `${last.text} ${trimmed}`.trim()
+      continue
+    }
+    current.stemLines.push(trimmed)
+  }
+
+  const questions = []
+  for (const raw of rawQuestions) {
+    const options = raw.optionLines.map((item) => ({ key: item.key, text: item.text }))
+    const type = paperQuestionType(raw.section, options)
+    const mapEntry = answerMap.get(raw.number)
+    const analysisEntry = analysisMap.get(raw.number)
+    const rawAnswer = raw.answerLines.length
+      ? raw.answerLines.join('\n')
+      : (mapEntry ? [
+          ...(mapEntry.rawLines || []),
+          ...(mapEntry.analysisLines || []),
+        ].join('\n') : '')
+    const explicitAnalysis = raw.analysisLines.length
+      ? raw.analysisLines.join('\n')
+      : (mapEntry && mapEntry.analysisLines && mapEntry.analysisLines.length
+        ? mapEntry.analysisLines.join('\n')
+        : (analysisEntry ? [...(analysisEntry.rawLines || []), ...(analysisEntry.analysisLines || [])].join('\n') : ''))
+    const split = paperSplitAnswer(rawAnswer, type, explicitAnalysis)
+    const stem = raw.stemLines.join('\n').replace(/\n{3,}/g, '\n\n').trim()
+    questions.push({
+      number: raw.number,
+      section: raw.section,
+      type,
+      stem,
+      options,
+      answer: split.answer,
+      analysis: split.analysis,
+    })
+  }
+  questions.sort((a, b) => a.number - b.number)
+  return { questions, answerText }
+}
+
+function paperStatsFromParsed(parsed) {
+  const questions = Array.isArray(parsed && parsed.questions) ? parsed.questions : []
+  const missing = questions.filter((item) => !String(item.answer || '').trim()).map((item) => item.number)
+  return {
+    question_count: questions.length,
+    answered_count: questions.length - missing.length,
+    analysis_count: questions.filter((item) => String(item.analysis || '').trim()).length,
+    missing_numbers: missing,
+  }
+}
+
+/** 把解析正文整理成详解.py 能识别的编号步骤；已有编号时保持原样。 */
+function paperAnalysisStepText(analysis) {
+  const lines = String(analysis || '').replace(/\r\n/g, '\n').split('\n')
+  if (lines.some((line) => /^\s*(?:\d+\s*[.、）)]|[（(]\s*\d+\s*[）)]|[①-⑳])/.test(line))) return lines.join('\n').trim()
+  const chunks = []
+  let current = []
+  for (const line of lines) {
+    if (!line.trim()) {
+      if (current.length) { chunks.push(current.join('\n').trim()); current = [] }
+      continue
+    }
+    current.push(line.trim())
+  }
+  if (current.length) chunks.push(current.join('\n').trim())
+  return chunks.filter(Boolean).map((chunk, index) => `${index + 1}. ${chunk}`).join('\n')
+}
+
+function paperAnalysisMarkdown(paper, parsed) {
+  const questions = Array.isArray(parsed && parsed.questions) ? parsed.questions : []
+  const stats = paperStatsFromParsed(parsed)
+  const lines = [`# ${paper.title} · 解析`, '']
+  lines.push(`> 科目：${paper.subject || '未分类'} · 生成时间：${new Date().toLocaleString('zh-CN', { hour12: false })} · 共 ${stats.question_count} 题，${stats.answered_count} 题含答案，${stats.analysis_count} 题含解析`)
+  if (!stats.answered_count) lines.push('> 原试卷未提供答案或解析：下面只整理题面与待补充项，不编造答案。')
+  else if (stats.missing_numbers.length) lines.push(`> 第 ${stats.missing_numbers.join('、')} 题在原卷中未找到答案或解析，已标记待补充，不编造。`)
+  if (paper.tags && paper.tags.length) lines.push(`> 标签：${paper.tags.join(' / ')}`)
+  lines.push('')
+  for (const question of questions) {
+    const typeLabels = { choice: '选择题', fill: '填空题', judge: '判断题', short: '简答题', calculation: '计算题', analysis: '分析题', proof: '证明题', comprehensive: '综合题', application: '应用题', question: '题目' }
+    const firstLine = String(question.stem || '').split('\n').map((item) => item.trim()).find(Boolean) || `${typeLabels[question.type] || '题目'} ${question.number}`
+    lines.push(`## 题 ${question.number}：${paperShortText(firstLine, 48)}`)
+    lines.push('')
+    lines.push('### 题干')
+    lines.push(question.stem || '（原卷未识别到题干）')
+    lines.push('')
+    if (question.options && question.options.length) {
+      lines.push('### 选项')
+      for (const option of question.options) lines.push(`- ${option.key}. ${option.text}`)
+      lines.push('')
+    }
+    lines.push('### 答案')
+    lines.push(question.answer || '（原卷未提供答案，待补充）')
+    lines.push('')
+    if (question.analysis) {
+      lines.push('### 解题步骤')
+      // 详解.py 只把带编号的「解题步骤」拆成步骤卡；单句/未编号的解析若原样写入会被当成答案前导而丢弃。
+      lines.push(paperAnalysisStepText(question.analysis))
+      lines.push('')
+    }
+    if (question.section) {
+      lines.push('### 考点')
+      lines.push(question.section)
+      lines.push('')
+    }
+  }
+  return lines.join('\n').trim() + '\n'
+}
+
+function normalizePaperRecord(item) {
+  if (!item || typeof item !== 'object') return null
+  const id = paperSafeId(item.id)
+  if (!id) return null
+  const content = paperCleanText(item.content)
+  if (!content) return null
+  const answerContent = paperCleanText(item.answer_content)
+  const parsed = paperParsePaper(content, answerContent)
+  const stats = paperStatsFromParsed(parsed)
+  let analysis = null
+  if (item.analysis && typeof item.analysis === 'object' && item.analysis.generated_at) {
+    analysis = {
+      generated_at: String(item.analysis.generated_at || ''),
+      md_path: String(item.analysis.md_path || '').replace(/\\/g, '/'),
+      html_path: String(item.analysis.html_path || '').replace(/\\/g, '/'),
+      total: Number(item.analysis.total) || stats.question_count,
+      answered: Number(item.analysis.answered) || stats.answered_count,
+      missing: Array.isArray(item.analysis.missing) ? item.analysis.missing.map((n) => Number(n)).filter((n) => Number.isFinite(n)) : stats.missing_numbers,
+      summary: Array.isArray(item.analysis.summary) ? item.analysis.summary : [],
+      warning: String(item.analysis.warning || ''),
+    }
+  }
+  return {
+    id,
+    title: paperShortText(String(item.title || '').trim() || '未命名试卷', 120),
+    subject: paperShortText(String(item.subject || '').trim() || '未分类', 40),
+    tags: paperNormTags(item.tags),
+    content,
+    answer_content: answerContent,
+    created_at: String(item.created_at || ''),
+    updated_at: String(item.updated_at || ''),
+    stats,
+    analysis,
+  }
+}
+
+function readPaperLibrary() {
+  let raw = {}
+  try {
+    raw = JSON.parse(fs.readFileSync(PAPERS_FILE, 'utf8'))
+  } catch (error) {
+    if (error && error.code !== 'ENOENT') console.warn('[control-workbench] 读取试卷库失败：', error)
+  }
+  const papers = (Array.isArray(raw.papers) ? raw.papers : []).map(normalizePaperRecord).filter(Boolean)
+  return { version: 1, updated_at: raw.updated_at || null, papers }
+}
+
+function savePaperLibrary(lib) {
+  const next = {
+    version: 1,
+    updated_at: new Date().toISOString(),
+    papers: (Array.isArray(lib.papers) ? lib.papers : []).map(normalizePaperRecord).filter(Boolean),
+  }
+  writeJsonAtomic(PAPERS_FILE, next)
+  return next
+}
+
+function paperPublic(record) {
+  if (!record) return null
+  const out = { ...record }
+  if (out.analysis && out.analysis.html_path) {
+    out.analysis = { ...out.analysis, html_url: `${RESOURCE_ROUTE}?path=${encodeURIComponent(out.analysis.html_path)}` }
+  } else if (out.analysis) {
+    out.analysis = { ...out.analysis, html_url: '' }
+  }
+  return out
+}
+
+function paperAnalysisFileBase(id) {
+  const safe = paperSafeId(id)
+  return safe ? path.join(PAPERS_ANALYSIS_DIR, safe) : ''
+}
+
+function paperRemoveAnalysisFiles(record) {
+  if (!record || !record.id) return
+  const base = paperAnalysisFileBase(record.id)
+  if (!base) return
+  for (const ext of ['.html', '.md']) {
+    try { fs.rmSync(`${base}${ext}`, { force: true }) } catch { /* ignore */ }
+  }
+}
+
+async function handlePapersRequest(request) {
+  let url
+  try { url = new URL(request.url) } catch {
+    return jsonResponse({ ok: false, error: '请求 URL 无效' }, 400)
+  }
+  if (request.method === 'GET') {
+    const lib = readPaperLibrary()
+    const id = paperSafeId(url.searchParams.get('id') || '')
+    if (id) {
+      const paper = lib.papers.find((item) => item.id === id)
+      if (!paper) return jsonResponse({ ok: false, error: '找不到这份试卷' }, 404)
+      return jsonResponse({ ok: true, paper: paperPublic(paper) })
+    }
+    return jsonResponse({
+      ok: true,
+      papers: lib.papers.map(paperPublic),
+      storage: '05-工具/试卷库.json',
+      root: '06-笔记/试卷/解析',
+    })
+  }
+  if (request.method !== 'POST') return jsonResponse({ ok: false, error: '只支持 GET / POST' }, 405)
+  let body
+  try { body = await request.json() } catch {
+    return jsonResponse({ ok: false, error: '请求体不是 JSON' }, 400)
+  }
+  const action = String(body && body.action || '')
+  const lib = readPaperLibrary()
+
+  if (action === 'save') {
+    const input = body && body.paper && typeof body.paper === 'object' ? body.paper : body
+    const title = paperShortText(String(input && input.title || '').trim(), 120)
+    const content = paperCleanText(input && input.content)
+    const answerContent = paperCleanText(input && input.answer_content)
+    if (!title) return jsonResponse({ ok: false, error: '请填写试卷标题' }, 400)
+    if (!content) return jsonResponse({ ok: false, error: '请粘贴试卷题目内容' }, 400)
+    if (content.length > PAPER_MAX_CONTENT) return jsonResponse({ ok: false, error: '试卷正文超过 300000 字，未保存' }, 413)
+    const id = paperSafeId(input && input.id)
+    const existing = id ? lib.papers.find((item) => item.id === id) : null
+    if (id && !existing) return jsonResponse({ ok: false, error: '找不到要编辑的试卷' }, 404)
+    const now = new Date().toISOString()
+    const record = normalizePaperRecord({
+      id: existing ? existing.id : paperNewId(),
+      title,
+      subject: paperShortText(String(input && input.subject || '').trim() || '未分类', 40),
+      tags: paperNormTags(input && input.tags),
+      content,
+      answer_content: answerContent,
+      created_at: existing ? existing.created_at : now,
+      updated_at: now,
+      analysis: null,
+    })
+    const changed = !existing || existing.content !== record.content || existing.answer_content !== record.answer_content
+    if (existing && changed) paperRemoveAnalysisFiles(existing)
+    let analysis = existing && !changed ? existing.analysis : null
+    if (analysis && analysis.html_path) {
+      // 解析文件仍然存在时才保留；文件被外部清理时要求重新生成。
+      const htmlAbs = path.resolve(WORKBENCH_ROOT, analysis.html_path)
+      if (!fs.existsSync(htmlAbs)) analysis = null
+    }
+    record.analysis = analysis || null
+    if (existing) lib.papers = lib.papers.map((item) => (item.id === existing.id ? record : item))
+    else lib.papers.unshift(record)
+    savePaperLibrary(lib)
+    return jsonResponse({
+      ok: true,
+      paper: paperPublic(record),
+      message: existing ? '试卷已更新' : '试卷已保存',
+    })
+  }
+
+  if (action === 'delete') {
+    const id = paperSafeId(body && body.id)
+    const existing = id ? lib.papers.find((item) => item.id === id) : null
+    if (!existing) return jsonResponse({ ok: false, error: '找不到要删除的试卷' }, 404)
+    paperRemoveAnalysisFiles(existing)
+    lib.papers = lib.papers.filter((item) => item.id !== id)
+    savePaperLibrary(lib)
+    return jsonResponse({ ok: true, message: '试卷已删除' })
+  }
+
+  if (action === 'analyze') {
+    const id = paperSafeId(body && body.id)
+    const paper = id ? lib.papers.find((item) => item.id === id) : null
+    if (!paper) return jsonResponse({ ok: false, error: '找不到这份试卷' }, 404)
+    const parsed = paperParsePaper(paper.content, paper.answer_content)
+    const stats = paperStatsFromParsed(parsed)
+    if (!parsed.questions.length) {
+      return jsonResponse({
+        ok: false,
+        error: '没有识别到题号。请用「1. 题目」「1、题目」或「## 题 1：标题」按题编号，再重新生成解析。',
+      }, 400)
+    }
+    fs.mkdirSync(PAPERS_ANALYSIS_DIR, { recursive: true })
+    const base = paperAnalysisFileBase(paper.id)
+    const mdAbs = `${base}.md`
+    const htmlAbs = `${base}.html`
+    const markdown = paperAnalysisMarkdown(paper, parsed)
+    fs.writeFileSync(mdAbs, markdown, 'utf8')
+    let htmlPath = ''
+    let warning = ''
+    try {
+      await runPythonScript(EXPLAIN_SCRIPT, [
+        mdAbs,
+        '--out', htmlAbs,
+        '--title', `${paper.title} · 解析`,
+        '--subject', paper.subject || '未分类',
+      ], 8 * 1024 * 1024, 120000)
+      if (fs.existsSync(htmlAbs) && fs.statSync(htmlAbs).size > 0) htmlPath = paperRelPath(htmlAbs)
+      else warning = '解析 Markdown 已生成，但详解 HTML 没有产出文件'
+    } catch (error) {
+      warning = `解析 Markdown 已生成，但详解 HTML 生成失败：${error && error.message ? error.message : String(error)}`
+      try { fs.rmSync(htmlAbs, { force: true }) } catch { /* ignore */ }
+    }
+    const generatedAt = new Date().toISOString()
+    const summary = parsed.questions.map((question) => ({
+      number: question.number,
+      type: question.type,
+      answer: paperShortText(question.answer || '', 120),
+      has_analysis: Boolean(String(question.analysis || '').trim()),
+      has_options: question.options.length > 0,
+    }))
+    const analysis = {
+      generated_at: generatedAt,
+      md_path: paperRelPath(mdAbs),
+      html_path: htmlPath,
+      total: stats.question_count,
+      answered: stats.answered_count,
+      missing: stats.missing_numbers,
+      summary,
+      warning,
+    }
+    paper.analysis = analysis
+    paper.updated_at = generatedAt
+    lib.papers = lib.papers.map((item) => (item.id === paper.id ? paper : item))
+    savePaperLibrary(lib)
+    let message
+    if (!stats.answered_count) message = `已生成解析骨架：原卷未提供答案，${stats.question_count} 题待补充（未编造）`
+    else if (stats.missing_numbers.length) message = `已生成解析：${stats.answered_count}/${stats.question_count} 题找到答案，第 ${stats.missing_numbers.join('、')} 题待补充（未编造）`
+    else message = `已生成解析：${stats.question_count} 题全部找到答案${stats.analysis_count ? `，${stats.analysis_count} 题含解题步骤` : ''}`
+    return jsonResponse({ ok: true, paper: paperPublic(paper), analysis, warning, message })
+  }
+
+  return jsonResponse({ ok: false, error: '不支持的试卷操作' }, 400)
+}
+
+function paperRelPath(abs) {
+  return path.relative(WORKBENCH_ROOT, abs).replace(/\\/g, '/')
+}
+
 /** 按笔记 id 读正文；路径只取自笔记索引，且必须落在工作台目录内。 */
 async function handleNoteContentRequest(request) {
   let id = ''
@@ -5261,18 +10213,16 @@ async function handleNoteContentRequest(request) {
     id = new URL(request.url).searchParams.get('id') || ''
   } catch { /* URL 解析失败按空 id 处理 */ }
   const wanted = String(id).replace(/\\/g, '/')
-  const subject = primarySubject()
-  const wrongId = wrongBookId()
   let note = (notesCache.data?.notes || []).find((item) => String(item.id).replace(/\\/g, '/') === wanted)
   // 错题本已从笔记索引独立出去，但仍允许通过同一个只读正文接口打开。
-  if (!note && wanted === wrongId) {
+  if (!note && wanted === wrongBookId()) {
     note = {
-      id: wrongId,
+      id: wrongBookId(),
       title: '错题本',
-      subject: subject.name,
+      subject: '自动控制原理',
       type: '错题',
       updated: '',
-      path: subject.wrong_book.replace(/\//g, '\\'),
+      path: '01-自动控制原理\\错题本.md',
     }
   }
   // 索引可能比磁盘旧；找不到时强制重扫一次再试。
@@ -5341,7 +10291,7 @@ async function handleWrongBookSaveRequest(request) {
   }
 
   const root = path.resolve(WORKBENCH_ROOT)
-  const abs = path.resolve(root, primarySubject().wrong_book)
+  const abs = path.resolve(root, '01-自动控制原理', '错题本.md')
   const rel = path.relative(root, abs)
   if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) {
     return jsonResponse({ ok: false, error: '错题本路径不在工作台内' }, 400)
@@ -5462,6 +10412,7 @@ function handleNotesRequest(request) {
 }
 
 export function apply(_ctx, config) {
+  videoOutlineHostContext = _ctx || null
   const state = stateOf(config)
   const health = syncSkillFolders(state)
   const write = writeStateFile(state, health)
@@ -5479,19 +10430,6 @@ export function apply(_ctx, config) {
   try {
     if (_ctx && typeof _ctx.inject === 'function') {
       _ctx.inject(['connection'], (ctx) => {
-        try {
-          ctx.effect(() => {
-            const dispose = ctx.connection.fetch.register({
-              path: IMMERSIVE_WALLPAPER_ROUTE,
-              methods: ['GET'],
-              requestBody: 'buffered',
-              fetch: (request) => handleImmersiveWallpaperRequest(request),
-            })
-            return () => { void dispose() }
-          }, 'control-workbench: immersive wallpaper route')
-        } catch (error) {
-          console.warn('[control-workbench] 沉浸壁纸路由注册失败：', error)
-        }
         try {
           ctx.effect(() => {
             const dispose = ctx.connection.fetch.register({
@@ -5664,6 +10602,19 @@ export function apply(_ctx, config) {
         try {
           ctx.effect(() => {
             const dispose = ctx.connection.fetch.register({
+              path: PAPERS_ROUTE,
+              methods: ['GET', 'POST'],
+              requestBody: 'buffered',
+              fetch: (request) => handlePapersRequest(request),
+            })
+            return () => { void dispose() }
+          }, 'control-workbench: papers route')
+        } catch (error) {
+          console.warn('[control-workbench] 试卷路由注册失败：', error)
+        }
+        try {
+          ctx.effect(() => {
+            const dispose = ctx.connection.fetch.register({
               path: VIDEO_ROUTE,
               methods: ['GET', 'POST'],
               requestBody: 'buffered',
@@ -5703,6 +10654,19 @@ export function apply(_ctx, config) {
         try {
           ctx.effect(() => {
             const dispose = ctx.connection.fetch.register({
+              path: IMMERSIVE_WALLPAPER_ROUTE,
+              methods: ['GET'],
+              requestBody: 'buffered',
+              fetch: (request) => handleImmersiveWallpaperRequest(request),
+            })
+            return () => { void dispose() }
+          }, 'control-workbench: immersive wallpaper route')
+        } catch (error) {
+          console.warn('[control-workbench] 沉浸壁纸路由注册失败：', error)
+        }
+        try {
+          ctx.effect(() => {
+            const dispose = ctx.connection.fetch.register({
               path: VIDEO_SUBTITLE_ROUTE,
               methods: ['GET', 'POST'],
               requestBody: 'buffered',
@@ -5712,6 +10676,45 @@ export function apply(_ctx, config) {
           }, 'control-workbench: video subtitle route')
         } catch (error) {
           console.warn('[control-workbench] 网课字幕路由注册失败：', error)
+        }
+        try {
+          ctx.effect(() => {
+            const dispose = ctx.connection.fetch.register({
+              path: VIDEO_FIND_ROUTE,
+              methods: ['POST'],
+              requestBody: 'buffered',
+              fetch: (request) => handleVideoFindRequest(request),
+            })
+            return () => { void dispose() }
+          }, 'control-workbench: video find route')
+        } catch (error) {
+          console.warn('[control-workbench] 网课找课路由注册失败：', error)
+        }
+        try {
+          ctx.effect(() => {
+            const dispose = ctx.connection.fetch.register({
+              path: VIDEO_OUTLINE_ROUTE,
+              methods: ['GET', 'POST'],
+              requestBody: 'buffered',
+              fetch: (request) => handleVideoOutlineRequest(request),
+            })
+            return () => { void dispose() }
+          }, 'control-workbench: video outline route')
+        } catch (error) {
+          console.warn('[control-workbench] 网课章节要点路由注册失败：', error)
+        }
+        try {
+          ctx.effect(() => {
+            const dispose = ctx.connection.fetch.register({
+              path: VIDEO_EXERCISE_ROUTE,
+              methods: ['GET', 'POST'],
+              requestBody: 'buffered',
+              fetch: (request) => handleVideoExerciseRequest(request),
+            })
+            return () => { void dispose() }
+          }, 'control-workbench: video exercise route')
+        } catch (error) {
+          console.warn('[control-workbench] 网课例题路由注册失败：', error)
         }
         try {
           ctx.effect(() => {

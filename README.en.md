@@ -1,3 +1,5 @@
+> **v1.12.0 (2026-12-22)** — syncs local plugin v0.69.0: Today Cockpit landing page with a single primary action, single-source metrics (goal source, exam type/name, empty-state reasons, evidence cards), three-tier study flow (fast / standard / deep) with 04:00 study-day boundary and carry-over, task-based top navigation (Today / Study / Review / Materials / Plan) plus a knowledge-point hub, tiered settings with storage panel, and checksum-verified learning backups with diff preview and undo. Also includes English learning, paper analysis, local subtitle generation, AI chapter summaries, complete chapter notes, multi-figure galleries, and Vibe preferences. Heavy features from the second brief (handwriting grading, mock exams, classroom capture, voice recitation, PDF printing, etc.) are NOT implemented in this release.
+
 <p align="center">
   <img src="assets/banner.svg" alt="DSH Study Workbench" width="100%">
 </p>

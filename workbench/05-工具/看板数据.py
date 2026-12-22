@@ -23,15 +23,42 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
-import 工作台配置 as wbcfg  # noqa: E402
-
-_CFG = wbcfg.load()
 DATA_FILE = HERE / "看板数据.json"
 
-PHASES = _CFG["exam"].get("phases") or []
-EXAM = str(_CFG["exam"].get("date") or "")
-EXAM_NAME = str(_CFG["exam"].get("name") or "目标考试")
 WEEKDAY = "一二三四五六日"
+
+
+def read_json(name: str):
+    path = HERE / name
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def valid_day(text) -> date | None:
+    try:
+        return date.fromisoformat(str(text or "").strip()[:10])
+    except Exception:
+        return None
+
+
+def active_plans(cfg) -> list[dict]:
+    """只把规划配置里 state=active 且起止合法的计划视为当前任务。"""
+    if not isinstance(cfg, dict):
+        return []
+    out = []
+    for raw in cfg.get("plans") or []:
+        if not isinstance(raw, dict) or str(raw.get("state") or "") != "active":
+            continue
+        start = valid_day(raw.get("start"))
+        end = valid_day(raw.get("end"))
+        if start and end and end >= start:
+            out.append({**raw, "_start": start, "_end": end})
+    out.sort(key=lambda p: (int(p.get("priority") or 9), p["_start"]))
+    return out
 
 
 def load_module(filename: str):
@@ -49,28 +76,143 @@ def diff_days(a: str, b: str) -> int:
     return (date.fromisoformat(b) - date.fromisoformat(a)).days
 
 
-def build_phase(today: date) -> dict | None:
+def phase_item(ph: dict, today: date, next_ph: dict | None) -> dict | None:
+    start = valid_day(ph.get("start") or ph.get("from"))
+    end = valid_day(ph.get("end") or ph.get("to"))
+    if not start or not end or end < start:
+        return None
     iso = today.isoformat()
-    for i, p in enumerate(PHASES):
-        if p["from"] <= iso <= p["to"]:
-            total = diff_days(p["from"], p["to"]) + 1
-            done = diff_days(p["from"], iso) + 1
-            nxt = PHASES[i + 1] if i + 1 < len(PHASES) else None
+    total = (end - start).days + 1
+    done = max(0, min(total, (today - start).days + 1))
+    nxt = None
+    if next_ph:
+        nfrom = valid_day(next_ph.get("start") or next_ph.get("from"))
+        if nfrom:
+            nxt = {
+                "id": next_ph.get("id") or "",
+                "name": next_ph.get("name") or "",
+                "from": nfrom.isoformat(),
+                "in_days": (nfrom - today).days,
+            }
+    return {
+        "id": ph.get("id") or "", "name": ph.get("name") or "",
+        "topic": ph.get("topic") or "",
+        "from": start.isoformat(), "to": end.isoformat(),
+        "day": done, "total": total, "pct": round(done / total * 100) if total else 0,
+        "next": nxt,
+    }
+
+
+def build_phase(today: date, plans: list[dict]) -> dict | None:
+    """阶段/倒计时由进行中的计划与一键配置方案驱动；没有任务时返回空。"""
+    iso = today.isoformat()
+    quick_active = any(str(p.get("id") or "").startswith("quick-setup") for p in plans)
+    if quick_active:
+        quick = read_json("一键配置方案.json")
+        profile = quick.get("profile") if isinstance(quick, dict) else None
+        phases = profile.get("phases") if isinstance(profile, dict) else None
+        if isinstance(phases, list):
+            clean = [p for p in phases if isinstance(p, dict)]
+            for i, ph in enumerate(clean):
+                start = valid_day(ph.get("start") or ph.get("from"))
+                end = valid_day(ph.get("end") or ph.get("to"))
+                if start and end and start.isoformat() <= iso <= end.isoformat():
+                    return phase_item(ph, today, clean[i + 1] if i + 1 < len(clean) else None)
+    for plan in plans:
+        if plan["_start"].isoformat() <= iso <= plan["_end"].isoformat():
+            total = (plan["_end"] - plan["_start"]).days + 1
+            done = (today - plan["_start"]).days + 1
             return {
-                "id": p["id"], "name": p["name"], "topic": p["topic"],
-                "from": p["from"], "to": p["to"],
-                "day": done, "total": total, "pct": round(done / total * 100) if total else 0,
-                "next": ({"id": nxt["id"], "name": nxt["name"], "from": nxt["from"],
-                          "in_days": diff_days(iso, nxt["from"])} if nxt else None),
+                "id": plan.get("kind") or plan.get("id") or "plan",
+                "name": plan.get("name") or "当前计划",
+                "topic": "、".join([str(s) for s in (plan.get("subjects") or []) if s]),
+                "from": plan["_start"].isoformat(), "to": plan["_end"].isoformat(),
+                "day": max(0, min(total, done)), "total": total,
+                "pct": round(max(0, min(total, done)) / total * 100) if total else 0,
+                "next": None,
             }
     return None
 
 
-def build_checkin(today: date) -> dict:
+GOAL_LABELS = {"final": "期末", "kaoyan": "考研初试", "certificate": "证书", "self": "自学"}
+
+
+def active_profile(plans: list[dict]) -> dict | None:
+    """当前一键配置方案（仅当进行中计划确实来自一键配置时读取）。"""
+    if not any(str(p.get("id") or "").startswith("quick-setup") for p in plans):
+        return None
+    quick = read_json("一键配置方案.json")
+    profile = quick.get("profile") if isinstance(quick, dict) else None
+    return profile if isinstance(profile, dict) else None
+
+
+def build_exam(today: date, plans: list[dict], profile: dict | None = None) -> dict | None:
+    """返回考试倒计时，同时带类型与名称，避免所有考试都被叫作“初试”。"""
+    candidates = []
+    for plan in plans:
+        d = valid_day(plan.get("exam") or plan.get("end"))
+        if d:
+            candidates.append((d, plan))
+    p_day = valid_day(profile.get("examDate")) if isinstance(profile, dict) else None
+    if p_day:
+        candidates.append((p_day, plans[0] if plans else {}))
+    if not candidates:
+        return None
+    exam, plan = min(candidates, key=lambda pair: pair[0])
+    kind = str((profile or {}).get("goal") or plan.get("kind") or "exam").strip()
+    label = GOAL_LABELS.get(kind) or GOAL_LABELS.get(str(plan.get("kind") or "")) or "考试"
+    name = str((profile or {}).get("goalName") or plan.get("name") or "").strip()
+    if name in ("期末", "考研", "初试", "证书", "自学"):
+        name = ""
+    exam_time = str((profile or {}).get("examTime") or plan.get("time") or "").strip()
+    days = diff_days(today.isoformat(), exam.isoformat())
+    return {
+        "date": exam.isoformat(), "days": days,
+        "type": kind, "type_label": label, "name": name, "time": exam_time,
+        "title": f"{name or label} {days} 天" if days >= 0 else f"{name or label} 已结束 {abs(days)} 天",
+    }
+
+
+def resolve_goal(plans: list[dict], profile: dict | None) -> dict:
+    """今日目标单一口径：用户显式打卡配置 > 一键配置方案 > 活动计划周容量/7 > 60 兜底。"""
+    ck_cfg = read_json("打卡配置.json")
+    if isinstance(ck_cfg, dict):
+        try:
+            raw = int(ck_cfg.get("goal_min") or 0)
+        except Exception:
+            raw = 0
+        if raw > 0:
+            return {"minutes": raw, "source": "打卡配置.json", "explicit": True}
+    if isinstance(profile, dict):
+        try:
+            raw = int(profile.get("dailyMinutes") or 0)
+        except Exception:
+            raw = 0
+        if raw > 0:
+            return {"minutes": raw, "source": "一键配置方案.json · 每天投入", "explicit": False}
+    for plan in plans:
+        for key in ("daily_minutes", "dailyMinutes"):
+            try:
+                raw = int(plan.get(key) or 0)
+            except Exception:
+                raw = 0
+            if raw > 0:
+                return {"minutes": raw, "source": f"规划配置.json · {plan.get('name') or plan.get('id')}", "explicit": False}
+        try:
+            weekly = float(plan.get("weekly_hours") or 0)
+        except Exception:
+            weekly = 0
+        if weekly > 0:
+            return {"minutes": max(1, round(weekly * 60 / 7)), "source": f"规划配置.json · 每周 {weekly:g} 小时 ÷ 7", "explicit": False}
+    return {"minutes": 60, "source": "默认兜底", "explicit": False}
+
+
+def build_checkin(today: date, goal_info: dict | None = None) -> dict:
     ck = load_module("打卡.py")
     rows = ck.load()
     cfg = ck.load_cfg()
-    goal = int(cfg.get("goal_min") or ck.DEFAULT_GOAL)
+    goal = int((goal_info or {}).get("minutes") or cfg.get("goal_min") or ck.DEFAULT_GOAL)
+    goal_source = str((goal_info or {}).get("source") or ("打卡配置.json" if cfg.get("goal_min") else "打卡.py 默认兜底"))
     cur, best, done_today = ck.streak(rows, today)
     today_iso = today.isoformat()
 
@@ -117,6 +259,8 @@ def build_checkin(today: date) -> dict:
     return {
         "streak": cur, "best": best, "done_today": done_today,
         "today_minutes": today_min, "goal": goal,
+        "goal_source": goal_source,
+        "goal_explicit": bool((goal_info or {}).get("explicit")),
         "is_rest": is_rest,
         "day_pct": min(100, round(today_min / goal * 100)) if goal else 100,
         "days_total": len({r["date"] for r in rows.values() if r["kind"] == "study"}),
@@ -179,6 +323,8 @@ def build_review(today: date) -> dict:
         "next": next_item,
         "weak": [{"topic": r["topic"], "lapses": r["lapses"]} for r in weak],
         "empty": not rows,
+        "status": "empty" if not rows else ("cleared" if due_rows == [] else "due"),
+        "empty_reason": "还没有复习记录，先完成一次复习或从闪卡开始" if not rows else ("今日到期复习已全部完成" if not due_rows else ""),
     }
 
 
@@ -223,6 +369,8 @@ def build_wrong(today: date) -> dict:
         "all": all_rows, "all_total": len(all_rows),
         "next": next_item,
         "empty": not items,
+        "status": "empty" if not items else ("cleared" if not dued else "due"),
+        "empty_reason": "还没有错题记录，错题本有内容后才会计入" if not items else ("今日到期错题已全部重做" if not dued else ""),
     }
 
 
@@ -310,28 +458,100 @@ def build_weak_points(today: date) -> dict:
         return {"top": [], "total_errors": 0, "lapses": [], "error": str(exc)}
 
 
+def build_today(snapshot: dict, today: date, plans: list[dict], profile: dict | None, goal_info: dict) -> dict:
+    """单一“今日真相”：所有页面只读这一处，并记录来源、样本量与零值原因。"""
+    checkin = snapshot["checkin"]
+    review = snapshot["review"]
+    wrong = snapshot["wrong"]
+    weak = snapshot["weak_points"]
+    exam = snapshot["exam"]
+    phase = snapshot["phase"]
+    active_subject = ""
+    if isinstance(profile, dict):
+        active_subject = str(profile.get("primarySubject") or "").strip()
+    if not active_subject and plans:
+        subjects = plans[0].get("subjects") or []
+        active_subject = str(subjects[0] if subjects else "").strip()
+
+    review_total = int(review.get("total") or 0)
+    review_due = int(review.get("due") or 0)
+    wrong_total = int(wrong.get("total") or 0)
+    wrong_passed = int(wrong.get("passed") or 0)
+    weak_aligned = bool(weak.get("aligned", True))
+    weak_top = (weak.get("top") or []) if weak_aligned else []
+
+    next_action = {"kind": "empty", "label": "今天还没有可执行任务", "reason": "先在「计划 / 一键配置」里定一个目标，或导入一门课；没有记录时不会编造任务。"}
+    if review_due > 0:
+        next_action = {"kind": "review", "label": f"复习 {review_due} 个到期项", "reason": f"复习队列到期 {review_due} 项，来自复习记录.csv", "count": review_due}
+    elif wrong.get("due", 0) > 0:
+        next_action = {"kind": "wrong", "label": f"重做 {wrong['due']} 道到期错题", "reason": f"错题重做队列到期 {wrong['due']} 道，来自错题复习.json", "count": wrong["due"]}
+    elif weak_top:
+        first = weak_top[0]
+        next_action = {"kind": "weak", "label": f"{first.get('chapter') or first.get('name') or '薄弱章节'}：{first.get('action') or '先补基础'}",
+                       "reason": f"知识地图状态为「{first.get('status') or '未学'}」，{first.get('num') or 1} 号薄弱点", "count": 1}
+    elif review.get("next"):
+        nxt = review["next"]
+        next_action = {"kind": "upcoming", "label": f"预习后 {nxt.get('in_days')} 天到期的复习项", "reason": f"最近到期：{nxt.get('topic')}（{nxt.get('due')}）"}
+    elif wrong.get("next"):
+        nxt = wrong["next"]
+        next_action = {"kind": "upcoming", "label": f"后 {nxt.get('in_days')} 天重做错题", "reason": f"最近到期：{nxt.get('title')}（{nxt.get('due')}）"}
+
+    exam_days = exam.get("days") if isinstance(exam, dict) else None
+    return {
+        "date": today.isoformat(),
+        "generated_at": snapshot.get("generated_at"),
+        "goal": {"minutes": checkin.get("goal"), "source": checkin.get("goal_source"), "explicit": bool(checkin.get("goal_explicit")), "today_minutes": checkin.get("today_minutes", 0)},
+        "exam": exam,
+        "phase": phase,
+        "active_subject": active_subject,
+        "review": {"total": review_total, "due": review_due, "status": review.get("status"), "reason": review.get("empty_reason") or ""},
+        "wrong": {"total": wrong_total, "due": int(wrong.get("due") or 0), "passed": wrong_passed, "status": wrong.get("status"), "reason": wrong.get("empty_reason") or ""},
+        "weak": {"aligned": weak_aligned, "source_subject": weak.get("source_subject") or "", "active_subject": active_subject, "top": len(weak_top)},
+        "next_action": next_action,
+        "evidence": {
+            "mastery": {"value": int(review.get("mastered") or 0), "total": review_total, "sample": review_total,
+                        "label": "复习掌握项", "note": "样本不足" if review_total == 0 else f"{review_total} 个复习项"},
+            "review_completion": {"value": None if review_total == 0 else round((review_total - review_due) / review_total * 100), "sample": review_total,
+                                  "label": "复习完成率", "note": "还没有复习记录" if review_total == 0 else f"已掌握/已过关 {review_total - review_due} / {review_total}"},
+            "wrong_pass_rate": {"value": None if wrong_total == 0 else round(wrong_passed / wrong_total * 100), "sample": wrong_total,
+                                "label": "错题过关率", "note": "还没有错题记录" if wrong_total == 0 else f"已过关 {wrong_passed} / {wrong_total}"},
+            "coverage": {"value": None, "sample": 0, "label": "考纲覆盖率", "note": "尚未建立考纲章节映射"},
+        },
+        "secondary": {
+            "today_minutes": checkin.get("today_minutes", 0), "goal_minutes": checkin.get("goal"),
+            "streak": checkin.get("streak", 0), "best_streak": checkin.get("best", 0),
+            "days_total": checkin.get("days_total", 0), "hit30": checkin.get("hit30", 0),
+        },
+        "exam_days": exam_days,
+    }
+
+
 def build(today: date) -> dict:
-    phase = build_phase(today)
+    plans = active_plans(read_json("规划配置.json"))
+    profile = active_profile(plans)
+    phase = build_phase(today, plans)
+    exam = build_exam(today, plans, profile)
+    goal_info = resolve_goal(plans, profile)
     warnings = []
-    if not phase:
-        warnings.append("没有当前阶段：在 工作台配置.json 的 exam.phases 里填写阶段表，或忽略")
+    if plans and not phase:
+        warnings.append("进行中的计划今天不在起止区间内，规划表可能需要更新")
     if not (HERE / "科目配置.json").exists():
         warnings.append("没有 科目配置.json，先跑 python 05-工具\\科目.py init")
     if not (HERE / "打卡记录.csv").exists():
         warnings.append("还没有打卡记录")
-    return {
+    if not (HERE / "复习记录.csv").exists():
+        warnings.append("还没有复习记录")
+    if not (HERE / "错题复习.json").exists():
+        warnings.append("还没有错题记录")
+    snapshot = {
         "ok": True,
-        "version": 1,
+        "version": 2,
         "generated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "date": today.isoformat(),
         "weekday": WEEKDAY[today.weekday()],
         "phase": phase,
-        "exam": {
-            "name": EXAM_NAME,
-            "date": EXAM,
-            "days": diff_days(today.isoformat(), EXAM) if EXAM else None,
-        },
-        "checkin": build_checkin(today),
+        "exam": exam,
+        "checkin": build_checkin(today, goal_info),
         "review": build_review(today),
         "wrong": build_wrong(today),
         "weak_points": build_weak_points(today),
@@ -339,10 +559,26 @@ def build(today: date) -> dict:
         "switches": build_switches(),
         "warnings": warnings,
     }
+    active_subject = ""
+    if isinstance(profile, dict):
+        active_subject = str(profile.get("primarySubject") or "").strip()
+    if not active_subject and plans:
+        subjects = plans[0].get("subjects") or []
+        active_subject = str(subjects[0] if subjects else "").strip()
+    weak = snapshot["weak_points"]
+    weak["source_subject"] = "自动控制原理" if weak.get("top") else ""
+    weak["active_subject"] = active_subject
+    weak["aligned"] = (not weak.get("top")) or (not active_subject) or ("自动控制" in active_subject) or ("控制" in active_subject and "电路" not in active_subject)
+    if not weak["aligned"]:
+        weak["top"] = []
+        weak["lapses"] = []
+        warnings.append(f"薄弱点台账来自自动控制原理，与当前主攻科目「{active_subject}」不一致，已暂不展示为今日任务")
+    snapshot["today"] = build_today(snapshot, today, plans, profile, goal_info)
+    return snapshot
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="学习工作台 · 看板数据聚合")
+    ap = argparse.ArgumentParser(description="控制学习工作台 · 看板数据聚合")
     ap.add_argument("--out", default=None, help="输出 JSON 文件（默认打印到 stdout）")
     ap.add_argument("--date", default=None, help="按指定日期试算，格式 YYYY-MM-DD")
     ap.add_argument("--quiet", action="store_true", help="写文件时只输出 OK")
