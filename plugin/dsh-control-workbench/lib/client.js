@@ -19202,6 +19202,221 @@ window.__ModuleLoader__.load({
         .cwb-v86-primary, .cwb-v86-queue { transition: none !important; }
       }
 
+      /* ── v88 学习工具箱 ── */
+      .cwb-toolbox { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid var(--cw-line, rgba(127,127,127,.18)); border-radius: 16px; background: var(--cw-surface, transparent); color: var(--cw-ink, inherit); }
+      .cwb-toolbox-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      .cwb-toolbox-head h4 { margin: 0 0 4px; font-size: 16px; }
+      .cwb-toolbox-head p { margin: 0; max-width: 720px; font-size: 12px; line-height: 1.65; color: var(--cw-muted, #667); }
+      .cwb-toolbox-stats { display: flex; gap: 6px; flex-wrap: wrap; }
+      .cwb-toolbox-stats span { padding: 2px 8px; border: 1px solid var(--cw-line, rgba(127,127,127,.2)); border-radius: 999px; font-size: 10.5px; color: var(--cw-muted, #667); }
+      .cwb-toolbox-tabs { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: thin; }
+      .cwb-toolbox-tab { flex: 0 0 auto; border: 1px solid var(--cw-line, rgba(127,127,127,.2)); background: transparent; color: inherit; border-radius: 9px; padding: 6px 11px; font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; }
+      .cwb-toolbox-tab:hover { border-color: var(--cw-clay, #c96442); }
+      .cwb-toolbox-tab.is-on { background: var(--cw-clay, #c96442); border-color: var(--cw-clay, #c96442); color: #fff; font-weight: 650; }
+      .cwb-tool-notice { padding: 8px 11px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--cw-clay, #c96442) 34%, transparent); background: color-mix(in srgb, var(--cw-clay, #c96442) 9%, transparent); font-size: 11.5px; line-height: 1.55; }
+      .cwb-tool-pane { display: flex; flex-direction: column; gap: 11px; min-width: 0; }
+      .cwb-tool-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; align-items: start; }
+      .cwb-tool-card { display: flex; flex-direction: column; gap: 9px; padding: 13px; border: 1px solid var(--cw-line, rgba(127,127,127,.18)); border-radius: 13px; background: color-mix(in srgb, var(--cw-surface, #fff) 86%, transparent); min-width: 0; }
+      .cwb-tool-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+      .cwb-tool-card-head b { font-size: 13px; }
+      .cwb-tool-card-head span { font-size: 10.5px; color: var(--cw-muted, #667); }
+      .cwb-tool-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .cwb-tool-field { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--cw-muted, #667); min-width: 0; }
+      .cwb-tool-field-wide { grid-column: 1 / -1; }
+      .cwb-tool-field input, .cwb-tool-field select, .cwb-tool-field textarea, .cwb-tool-subject-row input {
+        width: 100%; box-sizing: border-box; border: 1px solid var(--cw-line-strong, rgba(127,127,127,.3)); border-radius: 8px;
+        background: var(--cw-surface, #fff); color: var(--cw-ink, inherit); padding: 6px 8px; font: inherit; font-size: 12px;
+      }
+      .cwb-tool-field textarea { resize: vertical; line-height: 1.55; }
+      .cwb-tool-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+      .cwb-tool-btn { border: 1px solid var(--cw-line-strong, rgba(127,127,127,.3)); background: var(--cw-surface, transparent); color: inherit; border-radius: 8px; padding: 6px 11px; font: inherit; font-size: 12px; cursor: pointer; }
+      .cwb-tool-btn:hover { border-color: var(--cw-clay, #c96442); }
+      .cwb-tool-btn:disabled { opacity: .45; cursor: not-allowed; }
+      .cwb-tool-btn.is-primary { background: var(--cw-clay, #c96442); border-color: var(--cw-clay, #c96442); color: #fff; font-weight: 650; }
+      .cwb-tool-btn.is-mini { padding: 3px 7px; font-size: 10.5px; }
+      .cwb-tool-btn.is-danger-ghost { color: var(--cw-red, #c0392b); border-color: color-mix(in srgb, var(--cw-red, #c0392b) 32%, transparent); }
+      .cwb-tool-link { border: 0; background: transparent; color: var(--cw-clay, #c96442); font: inherit; font-size: 11px; cursor: pointer; text-decoration: underline; }
+      .cwb-tool-chip { border: 1px dashed var(--cw-line-strong, rgba(127,127,127,.3)); background: transparent; color: var(--cw-muted, #667); border-radius: 999px; padding: 3px 8px; font: inherit; font-size: 10.5px; cursor: pointer; }
+      .cwb-tool-hint { font-size: 10.5px; line-height: 1.55; color: var(--cw-muted, #667); }
+      .cwb-tool-error { padding: 7px 9px; border-radius: 8px; background: rgba(192,57,43,.1); border: 1px solid rgba(192,57,43,.28); color: #a93226; font-size: 11.5px; line-height: 1.55; }
+      .cwb-tool-empty { padding: 14px; border: 1px dashed var(--cw-line-strong, rgba(127,127,127,.3)); border-radius: 11px; color: var(--cw-muted, #667); font-size: 12px; line-height: 1.65; }
+      .cwb-tool-canvas { width: 100%; max-width: 720px; height: 190px; border: 1px dashed var(--cw-line-strong, rgba(127,127,127,.35)); border-radius: 10px; background: #fff; touch-action: none; cursor: crosshair; }
+      .cwb-tool-hw-preview { max-width: 100%; max-height: 130px; border-radius: 8px; border: 1px solid var(--cw-line, rgba(127,127,127,.2)); object-fit: contain; align-self: flex-start; }
+      .cwb-tool-result { display: flex; flex-direction: column; gap: 8px; padding: 12px 13px; border: 1px solid var(--cw-line, rgba(127,127,127,.2)); border-radius: 12px; background: color-mix(in srgb, var(--cw-surface, #fff) 82%, transparent); }
+      .cwb-tool-result-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+      .cwb-tool-result-head b { font-size: 14px; }
+      .cwb-tool-result-head span { font-size: 10.5px; color: var(--cw-muted, #667); }
+      .cwb-tool-result-block { padding: 8px 10px; border-radius: 9px; background: color-mix(in srgb, currentColor 4%, transparent); font-size: 11.5px; line-height: 1.6; }
+      .cwb-tool-result-block.is-warn { background: rgba(245,158,11,.12); }
+      .cwb-tool-result-block ul { margin: 4px 0 0; padding-left: 17px; }
+      .cwb-tool-pre { margin: 0; padding: 8px 10px; border-radius: 8px; background: rgba(127,127,127,.08); white-space: pre-wrap; font: inherit; font-size: 11.5px; line-height: 1.6; }
+      .cwb-tool-history { display: flex; flex-direction: column; gap: 5px; }
+      .cwb-tool-history > b { font-size: 11.5px; color: var(--cw-muted, #667); }
+      .cwb-tool-history-row { display: flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; padding: 6px 8px; border-radius: 8px; background: color-mix(in srgb, currentColor 3%, transparent); }
+      .cwb-tool-history-row > div { flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+      .cwb-tool-history-row > div b { font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .cwb-tool-history-row > div span { font-size: 10px; color: var(--cw-muted, #667); }
+      .cwb-tool-wrongbox { display: flex; flex-direction: column; gap: 9px; padding: 12px; border-radius: 12px; border: 1px solid color-mix(in srgb, #f59e0b 40%, transparent); background: color-mix(in srgb, #f59e0b 8%, var(--cw-surface, #fff)); }
+      .cwb-tool-wrongbox-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+      .cwb-tool-wrongbox-done { display: flex; flex-direction: column; gap: 7px; font-size: 12px; line-height: 1.6; }
+      .cwb-tool-answer { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border-radius: 9px; background: rgba(46,160,101,.1); font-size: 11.5px; line-height: 1.6; }
+      .cwb-tool-answer p { margin: 0; }
+      .cwb-tool-quiz-item { display: flex; flex-direction: column; gap: 6px; padding: 10px 11px; border-radius: 10px; border: 1px solid var(--cw-line, rgba(127,127,127,.18)); background: color-mix(in srgb, var(--cw-surface, #fff) 84%, transparent); font-size: 12px; line-height: 1.6; }
+      .cwb-tool-quiz-item.is-right { border-color: rgba(46,160,101,.45); }
+      .cwb-tool-quiz-item.is-wrong { border-color: rgba(192,57,43,.45); }
+      .cwb-tool-quiz-item p { margin: 0; }
+      .cwb-tool-options { margin: 0; padding-left: 18px; font-size: 11.5px; line-height: 1.6; }
+      .cwb-tool-exam { display: flex; flex-direction: column; gap: 9px; }
+      .cwb-tool-exam-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 11px; background: color-mix(in srgb, var(--cw-clay, #c96442) 8%, transparent); }
+      .cwb-tool-exam-head > div { display: flex; flex-direction: column; gap: 2px; }
+      .cwb-tool-exam-head span { font-size: 11px; color: var(--cw-muted, #667); }
+      .cwb-tool-exam-timer { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 16px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--cw-line-strong, rgba(127,127,127,.3)); }
+      .cwb-tool-exam-timer.is-urgent { color: #b42318; border-color: rgba(180,35,24,.45); background: rgba(180,35,24,.08); }
+      .cwb-tool-exam-timer.is-done { color: #1f7a4d; border-color: rgba(46,160,101,.4); background: rgba(46,160,101,.1); }
+      .cwb-tool-exam-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .cwb-tool-exam-opt { display: flex; align-items: flex-start; gap: 6px; text-align: left; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--cw-line, rgba(127,127,127,.2)); background: transparent; color: inherit; font: inherit; font-size: 11.5px; line-height: 1.5; cursor: pointer; }
+      .cwb-tool-exam-opt:hover { border-color: var(--cw-clay, #c96442); }
+      .cwb-tool-exam-opt.is-picked { border-color: var(--cw-clay, #c96442); background: color-mix(in srgb, var(--cw-clay, #c96442) 12%, transparent); }
+      .cwb-tool-exam-opt.is-correct { border-color: #2e9a65; background: rgba(46,160,101,.12); }
+      .cwb-tool-subjects { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+      .cwb-tool-subjects-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--cw-muted, #667); }
+      .cwb-tool-subject-row { display: grid; grid-template-columns: minmax(90px, 1.4fr) repeat(3, minmax(64px, 1fr)); gap: 6px; align-items: end; }
+      .cwb-tool-subject-row label { display: flex; flex-direction: column; gap: 2px; font-size: 10px; color: var(--cw-muted, #667); }
+      .cwb-tool-static { padding: 6px 8px; border-radius: 8px; border: 1px dashed var(--cw-line-strong, rgba(127,127,127,.3)); font-size: 12px; font-weight: 650; }
+      .cwb-tool-share-canvas { width: 100%; max-width: 360px; height: auto; border-radius: 12px; border: 1px solid var(--cw-line, rgba(127,127,127,.2)); align-self: center; }
+      .cwb-tool-print-list { display: flex; flex-direction: column; gap: 7px; }
+      .cwb-tool-print-item { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 9px 11px; border: 1px solid var(--cw-line, rgba(127,127,127,.2)); border-radius: 10px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+      .cwb-tool-print-item:hover { border-color: var(--cw-clay, #c96442); }
+      .cwb-tool-print-item b { font-size: 12px; }
+      .cwb-tool-print-item span { font-size: 10.5px; color: var(--cw-muted, #667); line-height: 1.5; }
+      .cwb-tool-cap-row { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; padding: 9px 10px; border-radius: 10px; background: color-mix(in srgb, currentColor 3%, transparent); }
+      .cwb-tool-cap-main { flex: 1 1 220px; min-width: 0; }
+      .cwb-tool-cap-main b { display: block; font-size: 12px; }
+      .cwb-tool-cap-main span { display: block; font-size: 10px; color: var(--cw-muted, #667); margin: 2px 0 4px; }
+      .cwb-tool-cap-main p { margin: 0; font-size: 11.5px; line-height: 1.6; white-space: pre-wrap; }
+      .cwb-tool-points { font-size: 11.5px; color: var(--cw-muted, #667); }
+      .cwb-tool-points summary { cursor: pointer; }
+      .cwb-tool-points ul { margin: 6px 0 0; padding-left: 17px; line-height: 1.6; }
+      .cwb-tool-ai-note { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, #7c3aed 30%, transparent); background: color-mix(in srgb, #7c3aed 7%, transparent); font-size: 11.5px; line-height: 1.65; }
+      .cwb-tool-ai-note p { margin: 0; }
+      @media (max-width: 760px) {
+        .cwb-toolbox { padding: 11px; gap: 9px; }
+        .cwb-tool-two-col, .cwb-tool-form-grid, .cwb-tool-exam-opts { grid-template-columns: 1fr; }
+        .cwb-tool-subject-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .cwb-tool-canvas { height: 150px; }
+      }
+      .cwb-hub-practice { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; padding: 12px; border-radius: 12px; border: 1px solid var(--cw-line, rgba(127,127,127,.2)); background: color-mix(in srgb, var(--cw-surface, #fff) 84%, transparent); }
+      .cwb-hub-practice-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+      .cwb-hub-practice-head b { font-size: 13px; }
+      .cwb-hub-practice-head span { font-size: 10.5px; color: var(--cw-muted, #667); }
+      .cwb-hub-quiz-list { display: flex; flex-direction: column; gap: 9px; }
+      .cwb-hub-quiz-item { display: flex; flex-direction: column; gap: 7px; padding: 10px 11px; border-radius: 10px; border: 1px solid var(--cw-line, rgba(127,127,127,.18)); background: color-mix(in srgb, var(--cw-surface, #fff) 90%, transparent); font-size: 12px; line-height: 1.6; }
+      .cwb-hub-quiz-item.is-right { border-color: rgba(46,160,101,.45); }
+      .cwb-hub-quiz-item.is-wrong { border-color: rgba(192,57,43,.45); }
+      .cwb-hub-quiz-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .cwb-hub-quiz-opt { display: flex; align-items: flex-start; gap: 6px; text-align: left; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--cw-line, rgba(127,127,127,.2)); background: transparent; color: inherit; font: inherit; font-size: 11.5px; line-height: 1.5; cursor: pointer; }
+      .cwb-hub-quiz-opt:hover:not(:disabled) { border-color: var(--cw-clay, #c96442); }
+      .cwb-hub-quiz-opt:disabled { cursor: default; }
+      .cwb-hub-quiz-opt.is-picked { border-color: var(--cw-clay, #c96442); background: color-mix(in srgb, var(--cw-clay, #c96442) 12%, transparent); }
+      .cwb-hub-quiz-opt.is-correct { border-color: #2e9a65; background: rgba(46,160,101,.13); }
+      .cwb-hub-quiz-feedback { display: flex; flex-direction: column; gap: 5px; padding: 8px 10px; border-radius: 8px; font-size: 11.5px; line-height: 1.6; }
+      .cwb-hub-quiz-feedback.is-right { background: rgba(46,160,101,.1); }
+      .cwb-hub-quiz-feedback.is-wrong { background: rgba(192,57,43,.09); }
+      .cwb-hub-quiz-feedback p { margin: 0; }
+      .cwb-hub-quiz-feedback .cwb-tool-btn { align-self: flex-start; }
+      .cwb-hub-practice-note { padding: 6px 9px; border-radius: 8px; background: color-mix(in srgb, var(--cw-clay, #c96442) 9%, transparent); font-size: 11px; line-height: 1.55; }
+      .cwb-hub-wronglist { display: flex; flex-direction: column; gap: 5px; font-size: 11.5px; line-height: 1.6; }
+      .cwb-hub-wronglist b { font-size: 11.5px; }
+      .cwb-hub-wronglist ul { margin: 0; padding-left: 17px; display: flex; flex-direction: column; gap: 4px; }
+      .cwb-hub-wronglist li span { display: block; }
+      .cwb-hub-wronglist li em { display: block; font-style: normal; font-size: 10.5px; color: var(--cw-muted, #667); }
+      .cwb-hub-empty-line { margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--cw-muted, #667); }
+      @media (max-width: 600px) { .cwb-hub-quiz-opts { grid-template-columns: 1fr; } }
+      .cwb-vibe-sim { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; padding: 13px 14px; border-radius: 14px; border: 1px solid var(--cw-line, rgba(127,127,127,.2)); background: color-mix(in srgb, var(--vibe-accent, #8b7cff) 6%, var(--cw-surface, transparent)); }
+      .cwb-vibe-sim-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+      .cwb-vibe-sim-head > div:first-child { display: flex; flex-direction: column; gap: 2px; }
+      .cwb-vibe-sim-head b { font-size: 13px; }
+      .cwb-vibe-sim-head span { font-size: 10.5px; color: var(--cw-muted, #667); }
+      .cwb-vibe-sim-tabs { display: flex; gap: 5px; flex-wrap: wrap; }
+      .cwb-vibe-sim-tab { border: 1px solid var(--cw-line-strong, rgba(127,127,127,.3)); background: transparent; color: inherit; border-radius: 8px; padding: 4px 9px; font: inherit; font-size: 11px; cursor: pointer; }
+      .cwb-vibe-sim-tab.is-on { background: var(--vibe-accent, #8b7cff); border-color: var(--vibe-accent, #8b7cff); color: #fff; font-weight: 650; }
+      .cwb-vibe-sim-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(190px, 1fr); gap: 12px; align-items: start; }
+      .cwb-vibe-sim-plot { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+      .cwb-vibe-sim-plot svg { width: 100%; height: auto; border-radius: 10px; background: color-mix(in srgb, var(--cw-surface, #fff) 78%, transparent); }
+      .cwb-vibe-sim-axis { stroke: color-mix(in srgb, currentColor 35%, transparent); stroke-width: 1; }
+      .cwb-vibe-sim-ref { stroke: color-mix(in srgb, currentColor 30%, transparent); stroke-width: 1; stroke-dasharray: 4 4; }
+      .cwb-vibe-sim-curve { stroke: var(--vibe-accent, #8b7cff); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+      .cwb-vibe-sim-label { font-size: 9px; fill: color-mix(in srgb, currentColor 55%, transparent); }
+      .cwb-vibe-sim-note { margin: 0; font-size: 10.5px; line-height: 1.55; color: var(--cw-muted, #667); }
+      .cwb-vibe-sim-controls { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+      .cwb-vibe-sim-field { display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: var(--cw-muted, #667); }
+      .cwb-vibe-sim-field span { display: flex; justify-content: space-between; gap: 6px; }
+      .cwb-vibe-sim-field b { color: inherit; font-variant-numeric: tabular-nums; }
+      .cwb-vibe-sim-field input[type="range"] { width: 100%; accent-color: var(--vibe-accent, #8b7cff); }
+      .cwb-vibe-sim-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+      .cwb-vibe-sim-stats > div { display: flex; flex-direction: column; gap: 1px; padding: 5px 7px; border-radius: 8px; background: color-mix(in srgb, currentColor 4%, transparent); }
+      .cwb-vibe-sim-stats span { font-size: 9.5px; color: var(--cw-muted, #667); }
+      .cwb-vibe-sim-stats b { font-size: 11.5px; font-variant-numeric: tabular-nums; }
+      .cwb-vibe-sim-controls .cwb-vibe-mini { align-self: flex-start; }
+      @media (max-width: 720px) { .cwb-vibe-sim-body { grid-template-columns: 1fr; } }
+      .cwb-vibe-prep-review { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; padding: 11px 12px; border-radius: 12px; border: 1px solid color-mix(in srgb, #7c3aed 30%, transparent); background: color-mix(in srgb, #7c3aed 7%, transparent); font-size: 11.5px; line-height: 1.6; }
+      .cwb-vibe-prep-review-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .cwb-vibe-prep-review-head b { font-size: 12.5px; }
+      .cwb-vibe-prep-score { padding: 2px 8px; border-radius: 999px; background: #7c3aed; color: #fff; font-weight: 700; font-size: 11.5px; }
+      .cwb-vibe-prep-review-head .cwb-vibe-mini { margin-left: auto; }
+      .cwb-vibe-prep-review p { margin: 0; }
+      .cwb-vibe-prep-err { color: #a93226; }
+      .cwb-vibe-prep-body { display: flex; flex-direction: column; gap: 6px; }
+      .cwb-vibe-prep-body em { font-style: normal; font-weight: 700; font-size: 11px; }
+      .cwb-vibe-prep-body ul { margin: 3px 0 0; padding-left: 17px; }
+      .cwb-mobile-toggle { display: none; border: 1px solid var(--cw-line-strong, rgba(127,127,127,.3)); background: transparent; color: inherit; border-radius: 8px; padding: 4px 8px; font: inherit; font-size: 11px; cursor: pointer; white-space: nowrap; }
+      .cwb-mobile-mini { display: none; }
+      @media (max-width: 640px) {
+        .cwb-mobile-toggle { display: inline-flex; align-items: center; }
+        .cwb-wb-shell.is-mobile-mini .cwb-wb-body > *:not(.cwb-mobile-mini) { display: none !important; }
+        .cwb-wb-shell.is-mobile-mini .cwb-chat-dock { display: none !important; }
+        .cwb-mobile-mini { display: flex; flex-direction: column; gap: 13px; padding: 14px 4px 28px; }
+        .cwb-mobile-mini-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+        .cwb-mobile-mini-head > div { display: flex; flex-direction: column; gap: 3px; }
+        .cwb-mobile-mini-head b { font-size: 15px; }
+        .cwb-mobile-mini-head span { font-size: 11px; line-height: 1.55; color: var(--cw-muted, #667); }
+        .cwb-mobile-mini-card { display: flex; flex-direction: column; gap: 9px; padding: 16px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--cw-clay, #c96442) 36%, transparent); background: color-mix(in srgb, var(--cw-clay, #c96442) 7%, var(--cw-surface, transparent)); }
+        .cwb-mobile-mini-kicker { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; color: var(--cw-clay, #c96442); }
+        .cwb-mobile-mini-card h2 { margin: 0; font-size: 19px; line-height: 1.35; }
+        .cwb-mobile-mini-card p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--cw-muted, #667); }
+        .cwb-mobile-mini-meta { display: flex; flex-wrap: wrap; gap: 5px; }
+        .cwb-mobile-mini-meta span { padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, currentColor 5%, transparent); font-size: 10.5px; line-height: 1.45; color: var(--cw-muted, #667); }
+        .cwb-mobile-mini-primary { width: 100%; min-height: 48px; border: 0; border-radius: 12px; background: var(--cw-clay, #c96442); color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+        .cwb-mobile-mini-primary:disabled { opacity: .45; }
+        .cwb-mobile-mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+        .cwb-mobile-mini-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-height: 64px; padding: 11px 12px; border-radius: 13px; border: 1px solid var(--cw-line, rgba(127,127,127,.2)); background: color-mix(in srgb, var(--cw-surface, #fff) 84%, transparent); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+        .cwb-mobile-mini-cell b { font-size: 13px; }
+        .cwb-mobile-mini-cell span { font-size: 10.5px; line-height: 1.45; color: var(--cw-muted, #667); }
+        .cwb-mobile-mini-foot { margin: 0; font-size: 10.5px; line-height: 1.55; color: var(--cw-muted, #667); }
+      }
+      .cwb-vplayer-bilingual { position: absolute; left: 50%; bottom: 118px; transform: translateX(-50%); z-index: 7; max-width: min(88%, 760px); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 12px; border-radius: 10px; background: rgba(0, 0, 0, .72); color: #fff; text-align: center; pointer-events: none; }
+      .cwb-vplayer-bilingual-orig { font-size: 13px; line-height: 1.55; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
+      .cwb-vplayer-bilingual-trans { font-size: 12px; line-height: 1.55; color: #ffe2a8; }
+      .cwb-vplayer-bilingual-btn { pointer-events: auto; border: 1px solid rgba(255, 255, 255, .42); background: rgba(255, 255, 255, .12); color: #fff; border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 11px; cursor: pointer; }
+      .cwb-vplayer-bilingual-btn:disabled { opacity: .6; }
+      .cwb-vplayer-bilingual-err { pointer-events: auto; font-size: 10.5px; color: #ffc4bd; }
+      .cwb-video-ch-quiz { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; padding: 10px 12px; border-radius: 11px; border: 1px solid color-mix(in srgb, var(--cw-clay, #c96442) 30%, transparent); background: color-mix(in srgb, var(--cw-clay, #c96442) 6%, transparent); font-size: 12px; line-height: 1.6; }
+      .cwb-video-ch-quiz > summary { cursor: pointer; font-weight: 650; }
+      .cwb-video-ch-quiz > summary em { font-style: normal; font-weight: 400; font-size: 10.5px; color: var(--cw-muted, #667); }
+      .cwb-video-ch-quiz.is-empty b { font-size: 12px; }
+      .cwb-video-ch-quiz.is-empty p { margin: 3px 0 0; font-size: 11.5px; color: var(--cw-muted, #667); }
+      .cwb-video-ch-quiz-list { display: flex; flex-direction: column; gap: 8px; }
+      .cwb-video-ch-quiz-item { display: flex; flex-direction: column; gap: 6px; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--cw-line, rgba(127,127,127,.2)); background: color-mix(in srgb, var(--cw-surface, #fff) 86%, transparent); font-size: 11.5px; }
+      .cwb-video-ch-quiz-item.is-right { border-color: rgba(46,160,101,.5); }
+      .cwb-video-ch-quiz-item.is-wrong { border-color: rgba(192,57,43,.5); }
+      .cwb-video-ch-quiz-item input { min-width: 140px; flex: 1 1 160px; border: 1px solid var(--cw-line-strong, rgba(127,127,127,.3)); border-radius: 7px; background: var(--cw-surface, #fff); color: inherit; padding: 5px 8px; font: inherit; font-size: 12px; }
+      .cwb-video-ch-quiz-ans { display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-radius: 7px; background: color-mix(in srgb, currentColor 4%, transparent); font-size: 11px; }
+      .cwb-video-ch-quiz-ans.is-right { background: rgba(46,160,101,.1); }
+      .cwb-video-ch-quiz-ans.is-wrong { background: rgba(192,57,43,.08); }
+      .cwb-video-ch-quiz-ans details summary { cursor: pointer; }
+      .cwb-video-ch-quiz-ans p { margin: 3px 0 0; }
+      @media (max-width: 640px) { .cwb-vplayer-bilingual { bottom: 150px; max-width: 94%; } }
+
     `;
 
     function useSnapshot(form) {
@@ -20216,6 +20431,156 @@ window.__ModuleLoader__.load({
       );
     }
 
+    function v88ParseTimeCode(text) {
+      const parts = String(text || "").trim().replace(",", ".").split(":").map(Number);
+      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      if (parts.length === 2) return parts[0] * 60 + parts[1];
+      return 0;
+    }
+    function v88ParseSubtitleCues(raw) {
+      const lines = String(raw || "").replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").split("\n");
+      const cues = [];
+      let i = 0;
+      while (i < lines.length) {
+        const line = lines[i].trim();
+        const m = line.match(/^((?:\d{1,2}:)?\d{1,2}:\d{2}[.,]\d{1,3})\s*-->\s*((?:\d{1,2}:)?\d{1,2}:\d{2}[.,]\d{1,3})/);
+        if (!m) { i += 1; continue; }
+        const start = v88ParseTimeCode(m[1]);
+        const end = v88ParseTimeCode(m[2]);
+        i += 1;
+        const textLines = [];
+        while (i < lines.length && lines[i].trim() !== "") {
+          textLines.push(lines[i].replace(/<[^>]+>/g, "").trim());
+          i += 1;
+        }
+        const text = textLines.filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
+        if (text && end > start) cues.push({ start, end, text });
+      }
+      return cues.sort((a, b) => a.start - b.start);
+    }
+    function v88ActiveCue(cues, time) {
+      if (!Array.isArray(cues) || !cues.length) return null;
+      const t = Number(time) || 0;
+      for (const cue of cues) {
+        if (t >= cue.start - 0.08 && t <= cue.end + 0.08) return cue;
+      }
+      return null;
+    }
+    function v88SmartRate(baseRate, time, cues, markers) {
+      const base = Math.max(0.5, Math.min(2, Number(baseRate) || 1));
+      const cue = v88ActiveCue(cues, time);
+      const t = Number(time) || 0;
+      const nearMarker = Array.isArray(markers) && markers.some((m) => Math.abs((Number(m.time) || 0) - t) <= 12);
+      const text = cue ? cue.text : "";
+      if (/定义|定理|公式|注意|重点|结论|例题|证明|推导|易错/.test(text) || (nearMarker && cue)) {
+        return Math.max(0.75, Math.round(base * 0.8 * 100) / 100);
+      }
+      if (!cue) return Math.min(2, Math.round(base * 1.25 * 100) / 100);
+      if (text.replace(/\s+/g, "").length <= 6) return Math.min(2, Math.round(base * 1.1 * 100) / 100);
+      return base;
+    }
+
+    function v88QuizNorm(text) {
+      return String(text || "").replace(/[\s$，。；：、,.;:()（）【】\[\]]/g, "").toLowerCase();
+    }
+    function v88ChapterQuizItems(points) {
+      const list = (Array.isArray(points) ? points : []).map((p) => String(p || "").trim()).filter((p) => p.length >= 6).slice(0, 6);
+      const items = [];
+      list.forEach((point, idx) => {
+        const cleanPoint = point.replace(/\s+/g, " ");
+        const patterns = [
+          /(?:称为|叫做|是指|指的是|定义为|记作)\s*([^，。；：、,.;:\s]{2,18})/,
+          /(?:等于|为|是)\s*([^，。；：、,.;:\s]{2,18})/,
+          /(\$[^$]{2,24}\$)/,
+        ];
+        let term = "";
+        for (const re of patterns) {
+          const m = cleanPoint.match(re);
+          if (m && m[1] && m[1].length >= 2 && m[1].length <= 24 && !/^[的了和与及或]/.test(m[1])) { term = m[1]; break; }
+        }
+        if (term) {
+          const blanked = cleanPoint.replace(term, "＿＿＿＿");
+          items.push({ id: `q-${idx}`, kind: "cloze", prompt: blanked, answer: term, source: cleanPoint });
+        } else {
+          const head = cleanPoint.slice(0, 18);
+          items.push({ id: `q-${idx}`, kind: "recall", prompt: `不看原文，复述这条知识点的核心内容（开头：${head}…）`, answer: cleanPoint, source: cleanPoint });
+        }
+      });
+      return items;
+    }
+    function VideoChapterQuiz(props) {
+      const videoId = String(props.videoId || "video");
+      const chapterKey = String(props.chapterKey || "ch");
+      const items = react.useMemo(() => v88ChapterQuizItems(props.points || []), [props.points]);
+      const storageKey = `${videoId}::${chapterKey}`;
+      const [answers, setAnswers] = react.useState({});
+      const [results, setResults] = react.useState({});
+      const [recallOpen, setRecallOpen] = react.useState({});
+      const [saved, setSaved] = react.useState({});
+      const [notice, setNotice] = react.useState("");
+      const record = (right) => {
+        const all = v88ReadJson(STUDY_VIDEO_QUIZ_KEY, {}) || {};
+        const cur = all[storageKey] && typeof all[storageKey] === "object" ? all[storageKey] : { right: 0, wrong: 0 };
+        all[storageKey] = { ...cur, right: (Number(cur.right) || 0) + (right ? 1 : 0), wrong: (Number(cur.wrong) || 0) + (right ? 0 : 1), updatedAt: new Date().toISOString() };
+        v88WriteJson(STUDY_VIDEO_QUIZ_KEY, all);
+        setSaved(all[storageKey]);
+      };
+      const submitCloze = (item) => {
+        if (!answers[item.id] || !answers[item.id].trim() || results[item.id] != null) return;
+        const ok = v88QuizNorm(answers[item.id]) === v88QuizNorm(item.answer);
+        setResults((prev) => ({ ...prev, [item.id]: ok ? "right" : "wrong" }));
+        record(ok);
+      };
+      const selfRecall = (item, ok) => {
+        if (results[item.id] != null) return;
+        setResults((prev) => ({ ...prev, [item.id]: ok ? "right" : "wrong" }));
+        setRecallOpen((prev) => ({ ...prev, [item.id]: true }));
+        record(ok);
+      };
+      const doneCount = Object.keys(results).length;
+      const rightCount = Object.values(results).filter((v) => v === "right").length;
+      if (!items.length) {
+        return h("div", { className: "cwb-video-ch-quiz is-empty" },
+          h("b", null, "章末小测"),
+          h("p", null, "本章还没有真实知识点原文，不能编造小测题；先上传字幕或补重点笔记后重新生成章节考点。"),
+        );
+      }
+      return h("details", { className: "cwb-video-ch-quiz", "data-chapter-quiz": storageKey },
+        h("summary", null, "✦ 章末小测（基于本章真实知识点原文）", saved && (saved.right || saved.wrong) ? h("em", null, ` · 累计对 ${Number(saved.right) || 0} / 错 ${Number(saved.wrong) || 0}`) : null),
+        h("p", { className: "cwb-tool-hint" }, "题目只从本章真实知识点原文挖空或回忆，不调用模型、不编造选项；自测记录只存本机，不等同于掌握度或台账成绩。"),
+        h("div", { className: "cwb-video-ch-quiz-list" },
+          items.map((item, idx) => {
+            const res = results[item.id];
+            return h("div", { key: item.id, className: `cwb-video-ch-quiz-item${res ? ` is-${res}` : ""}`, "data-quiz-kind": item.kind },
+              h("b", null, `${idx + 1}. ${item.prompt}`),
+              item.kind === "cloze" ? h("div", { className: "cwb-tool-row" },
+                h("input", {
+                  type: "text", value: answers[item.id] || "", disabled: Boolean(res),
+                  placeholder: "填写挖空处的词或公式", "aria-label": `第 ${idx + 1} 题答案`,
+                  onChange: (e) => setAnswers((prev) => ({ ...prev, [item.id]: e.target.value })),
+                  onKeyDown: (e) => { if (e.key === "Enter") submitCloze(item); },
+                }),
+                h("button", { type: "button", className: "cwb-tool-btn is-mini", disabled: Boolean(res), onClick: () => submitCloze(item) }, "提交"),
+              ) : h("div", { className: "cwb-tool-row" },
+                h("button", { type: "button", className: "cwb-tool-btn is-mini", disabled: Boolean(res), onClick: () => selfRecall(item, true) }, "想起来了"),
+                h("button", { type: "button", className: "cwb-tool-btn is-mini", disabled: Boolean(res), onClick: () => selfRecall(item, false) }, "还没想起"),
+              ),
+              res ? h("div", { className: `cwb-video-ch-quiz-ans is-${res}` },
+                h("span", null, res === "right" ? "✓ 正确" : "✗ 未答对"),
+                h("span", null, "原文答案：", item.answer),
+                item.kind === "recall" ? h("details", null, h("summary", null, "查看原文"), h("p", null, item.source)) : null,
+              ) : null,
+            );
+          }),
+        ),
+        doneCount ? h("div", { className: "cwb-tool-row" },
+          h("span", { className: "cwb-tool-hint" }, `本次完成 ${doneCount}/${items.length} 题 · 答对 ${rightCount} 题（自测记录）`),
+          h("button", { type: "button", className: "cwb-tool-btn is-mini", onClick: () => { setAnswers({}); setResults({}); setRecallOpen({}); setNotice("已重置本次作答，可重新自测。"); } }, "重新自测"),
+        ) : null,
+        notice ? h("p", { className: "cwb-tool-hint" }, notice) : null,
+      );
+    }
+
     function VideoOutlineCompleteNote(props) {
       const note = props && props.note;
       const sections = note && Array.isArray(note.sections)
@@ -20321,6 +20686,272 @@ window.__ModuleLoader__.load({
           h("span", null, "下方仍显示本地提炼的原文知识点；点击右上角「✦ AI 智能总结」可重试。"),
         ) : null,
       );
+    }
+
+    /* ── v88 学习工具箱：本地存储、AI 文本隧道、错题写入与打印 ───────── */
+    const STUDY_AI_URL = "api/control-workbench/study-ai";
+    const STUDY_TOOLS_KEY = "dsh-control-workbench.study-tools.v1";
+    const STUDY_TRASH_KEY = "dsh-control-workbench.trash.v1";
+    const STUDY_HUB_PRACTICE_KEY = "dsh-control-workbench.hub-practice.v1";
+    const STUDY_VIDEO_QUIZ_KEY = "dsh-control-workbench.video-chapter-quiz.v1";
+    const STUDY_TRANSLATE_KEY = "dsh-control-workbench.subtitle-translations.v1";
+
+    function v88ReadJson(key, fallback) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed == null ? fallback : parsed;
+      } catch { return fallback; }
+    }
+    function v88WriteJson(key, value) {
+      try { window.localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
+    }
+    function v88Id(prefix) {
+      return `${prefix || "id"}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+    function v88TodayIso() {
+      try { return v86StudyDayIso(); } catch { return new Date().toISOString().slice(0, 10); }
+    }
+    function v88EmptyTools() {
+      return { version: 1, handwrites: [], variants: [], exams: [], captures: [], recitations: [], kaoyan: null };
+    }
+    function v88ReadTools() {
+      const raw = v88ReadJson(STUDY_TOOLS_KEY, null);
+      const base = v88EmptyTools();
+      if (!raw || typeof raw !== "object") return base;
+      for (const key of ["handwrites", "variants", "exams", "captures", "recitations"]) {
+        base[key] = Array.isArray(raw[key]) ? raw[key].filter(Boolean) : [];
+      }
+      base.kaoyan = raw.kaoyan && typeof raw.kaoyan === "object" ? raw.kaoyan : null;
+      return base;
+    }
+    function v88WriteTools(next) {
+      const safe = { ...v88EmptyTools(), ...(next || {}) };
+      for (const key of ["handwrites", "variants", "exams", "captures", "recitations"]) {
+        if (Array.isArray(safe[key])) safe[key] = safe[key].slice(0, 40);
+      }
+      const ok = v88WriteJson(STUDY_TOOLS_KEY, safe);
+      if (ok && typeof window !== "undefined") {
+        try { window.dispatchEvent(new CustomEvent("dsh-control-workbench:study-tools-change")); } catch { /* 忽略 */ }
+      }
+      return ok;
+    }
+    function v88UpdateTools(mutator) {
+      const current = v88ReadTools();
+      const next = mutator(current) || current;
+      v88WriteTools(next);
+      return next;
+    }
+
+    function v88ReadTrash() {
+      const list = v88ReadJson(STUDY_TRASH_KEY, []);
+      return Array.isArray(list) ? list.filter((item) => item && item.id).slice(0, 60) : [];
+    }
+    function v88PushTrash(kind, label, payload) {
+      const list = v88ReadTrash();
+      const entry = { id: v88Id("trash"), kind: String(kind || "item"), label: String(label || "未命名").slice(0, 120), at: new Date().toISOString(), payload: payload == null ? null : payload };
+      v88WriteJson(STUDY_TRASH_KEY, [entry, ...list].slice(0, 60));
+      try { window.dispatchEvent(new CustomEvent("dsh-control-workbench:trash-change")); } catch { /* 忽略 */ }
+      return entry;
+    }
+    function v88RemoveTrash(id) {
+      v88WriteJson(STUDY_TRASH_KEY, v88ReadTrash().filter((item) => item.id !== id));
+      try { window.dispatchEvent(new CustomEvent("dsh-control-workbench:trash-change")); } catch { /* 忽略 */ }
+    }
+    function v88RestoreTrash(id) {
+      const entry = v88ReadTrash().find((item) => item.id === id);
+      if (!entry) return { ok: false, message: "回收站里找不到这一项" };
+      const kind = String(entry.kind || "");
+      if (kind.startsWith("tool:")) {
+        const bucket = kind.slice(5);
+        const item = entry.payload && entry.payload.item;
+        if (!bucket || !item || typeof item !== "object") return { ok: false, message: "回收站记录损坏，无法恢复" };
+        const current = v88ReadTools();
+        if (!Array.isArray(current[bucket])) return { ok: false, message: "找不到对应的工具箱分类" };
+        if (current[bucket].some((row) => row && row.id === item.id)) {
+          v88RemoveTrash(id);
+          return { ok: true, message: "该条目已经存在，已从回收站清理" };
+        }
+        current[bucket] = [item, ...current[bucket]].slice(0, 40);
+        v88WriteTools(current);
+      } else if (kind === "hub-note") {
+        try {
+          const key = "dsh-control-workbench.custom-notes.v1";
+          const list = v88ReadJson(key, []);
+          const item = entry.payload && entry.payload.item;
+          if (!item) return { ok: false, message: "回收站记录损坏，无法恢复" };
+          const next = Array.isArray(list) ? [item, ...list.filter((x) => x && x.id !== item.id)] : [item];
+          if (!v88WriteJson(key, next)) return { ok: false, message: "本机存储空间不足，恢复失败" };
+        } catch { return { ok: false, message: "恢复失败" }; }
+      } else {
+        return { ok: false, message: "该类型暂不支持恢复，仅保留原始信息供查看" };
+      }
+      v88RemoveTrash(id);
+      try { window.dispatchEvent(new CustomEvent("dsh-control-workbench:local-data-change")); } catch { /* 忽略 */ }
+      return { ok: true, message: `已恢复「${entry.label}」` };
+    }
+
+    async function v88StudyAi(task, payload, options) {
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), (options && Number(options.timeoutMs)) || 35000);
+      try {
+        const res = await fetch(new URL(STUDY_AI_URL, document.baseURI).href, {
+          method: "POST",
+          credentials: "include",
+          cache: "no-store",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ task, payload: payload || {} }),
+          signal: controller.signal,
+        });
+        const json = await res.json().catch(() => null);
+        if (!json) throw new Error(`HTTP ${res.status}：AI 接口返回的不是 JSON`);
+        if (!res.ok || json.ok === false) {
+          const err = new Error(json.error || `HTTP ${res.status}`);
+          err.unavailable = Boolean(json.unavailable) || res.status === 503;
+          throw err;
+        }
+        return { ok: true, data: json.data || {}, model: json.model || "" };
+      } catch (error) {
+        const aborted = error && error.name === "AbortError";
+        return {
+          ok: false,
+          unavailable: Boolean(error && error.unavailable) || aborted,
+          error: aborted ? "AI 响应超时，请稍后重试或使用本地模式" : (error && error.message ? error.message : String(error)),
+        };
+      } finally {
+        window.clearTimeout(timer);
+      }
+    }
+
+    function v88SplitRubric(text) {
+      return String(text || "").split(/\r?\n|[；;]/).map((line) => line.replace(/^[\s\-•*\d.、)）]+/, "").trim()).filter((line) => line.length >= 2).slice(0, 12);
+    }
+    function v88LocalGrade(answer, rubricText, referenceText) {
+      const normalized = String(answer || "").toLowerCase().replace(/[\s，。；：、,.!?！？:;（）()\[\]【】]/g, "");
+      const points = v88SplitRubric(rubricText || referenceText);
+      if (!points.length) return { score: null, hit_points: [], missed_points: [], note: "还没有填写采分点或参考答案，本地模式无法给出可信分数。请补一行一个采分点，或使用 AI 批改。" };
+      const stop = /(的|了|和|与|以及|或|及|是|在|由|对|为|时|中|要|先|再|然后|并|就|都|可以|需要|能够|应该|必须|通过|进行|一个|一种|这个|那个)/g;
+      const hits = [];
+      const missed = [];
+      for (const point of points) {
+        const terms = String(point).toLowerCase().replace(/[\s，。；：、,.!?！？:;（）()\[\]【】]/g, "").split(stop).filter((part) => part.length >= 2);
+        const hit = terms.some((term) => {
+          if (normalized.includes(term)) return true;
+          if (term.length >= 5) {
+            for (let i = 0; i <= term.length - 3; i += 2) {
+              if (normalized.includes(term.slice(i, i + 3))) return true;
+            }
+          }
+          return false;
+        });
+        if (hit) hits.push(point); else missed.push(point);
+      }
+      const score = Math.round(hits.length / points.length * 100);
+      return {
+        score,
+        hit_points: hits,
+        missed_points: missed,
+        errors: missed.slice(0, 4).map((item) => `可能遗漏：${item}`),
+        suggestion: missed.length ? `优先补上「${missed[0]}」；本地采点只检查关键词覆盖，建议再用 AI 或对照答案核对推导过程。` : "采分点关键词均已覆盖；本地模式不检查推导严谨性，建议再用 AI 或老师核对步骤。",
+        corrected_answer: "",
+        local: true,
+      };
+    }
+
+    function v88EscapeCell(value, max) {
+      return String(value == null ? "" : value).replace(/\|/g, "／").replace(/\r?\n/g, " ").trim().slice(0, max || 80) || "—";
+    }
+    function v88ParseWrongBook(content) {
+      const text = String(content || "");
+      const start = text.indexOf("## 记录表");
+      if (start < 0) return [];
+      const next = text.indexOf("\n## ", start + 4);
+      const section = text.slice(start, next < 0 ? text.length : next);
+      const rows = [];
+      for (const line of section.split(/\r?\n/)) {
+        if (!/^\|/.test(line)) continue;
+        const cells = line.split("|").slice(1, -1).map((c) => c.trim());
+        if (cells.length < 6) continue;
+        if (/^[-: ]+$/.test(cells[0]) || /^日期$/.test(cells[0])) continue;
+        if (!cells.slice(0, 6).some((c) => c && c !== "—")) continue;
+        rows.push({ date: cells[0] || "", source: cells[1] || "", summary: cells[2] || "", reason: cells[3] || "", entry: cells[4] || "", reminder: cells[5] || "", review: cells[6] || "" });
+      }
+      return rows.slice(-80).reverse();
+    }
+    async function v88FetchNoteContent() {
+      const url = new URL(`${NOTE_CONTENT_URL}?id=${encodeURIComponent(WRONG_BOOK_ID)}`, document.baseURI).href;
+      const res = await fetch(url, { credentials: "include", cache: "no-store" });
+      const json = await res.json().catch(() => null);
+      if (!json) throw new Error(`HTTP ${res.status}：错题本接口返回的不是 JSON`);
+      if (!res.ok || json.ok === false) throw new Error(json.error || `HTTP ${res.status}`);
+      return String(json.content || "");
+    }
+    async function v88SaveWrongBookContent(content) {
+      const res = await fetch(new URL(WRONG_BOOK_SAVE_URL, document.baseURI).href, {
+        method: "POST", credentials: "include", cache: "no-store",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ content }),
+      });
+      const json = await res.json().catch(() => null);
+      if (!json) throw new Error(`HTTP ${res.status}：错题本保存接口返回的不是 JSON`);
+      if (!res.ok || json.ok === false) throw new Error(json.error || `HTTP ${res.status}`);
+      return json;
+    }
+    async function v88AppendWrongBook(entry) {
+      const before = await v88FetchNoteContent();
+      const date = v88EscapeCell(entry.date || v88TodayIso(), 12);
+      const row = `| ${date} | ${v88EscapeCell(entry.source || "工作台练习", 40)} | ${v88EscapeCell(entry.summary || "练习题", 70)} | ${v88EscapeCell(entry.reason || "C", 30)} | ${v88EscapeCell(entry.entry || "回看题目与解析", 60)} | ${v88EscapeCell(entry.reminder || "先写关键步骤再计算", 60)} | ☐☐☐☐ |`;
+      const start = before.indexOf("## 记录表");
+      if (start < 0) throw new Error("错题本缺少「## 记录表」小节，未写入");
+      const next = before.indexOf("\n## ", start + 4);
+      const section = before.slice(start, next < 0 ? before.length : next);
+      let updatedSection = section;
+      const emptyRowRe = /^\|\s*\|\s*\|\s*\|\s*\|\s*\|\s*\|\s*☐☐☐☐\s*\|?\s*$/m;
+      if (emptyRowRe.test(section)) updatedSection = section.replace(emptyRowRe, row);
+      else {
+        const lines = section.split(/\r?\n/);
+        let insertAt = lines.length;
+        while (insertAt > 0 && !lines[insertAt - 1].trim()) insertAt -= 1;
+        lines.splice(insertAt, 0, row);
+        updatedSection = lines.join("\n");
+      }
+      const after = before.slice(0, start) + updatedSection + (next < 0 ? "" : before.slice(next));
+      if (after === before) throw new Error("没有找到可写入的空行");
+      const saved = await v88SaveWrongBookContent(after);
+      try { window.dispatchEvent(new CustomEvent("dsh-control-workbench:wrongbook-change")); } catch { /* 忽略 */ }
+      return { ok: true, before, after, message: saved.message || "已追加到错题本记录表", row };
+    }
+    async function v88UndoWrongBook(before) {
+      if (!before) return { ok: false, message: "缺少可撤销的快照" };
+      await v88SaveWrongBookContent(before);
+      try { window.dispatchEvent(new CustomEvent("dsh-control-workbench:wrongbook-change")); } catch { /* 忽略 */ }
+      return { ok: true, message: "已撤销这次错题写入" };
+    }
+
+    function v88PrintHtml(title, bodyHtml) {
+      const safeTitle = String(title || "学习工作台打印").replace(/[<>&]/g, "");
+      const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>${safeTitle}</title><style>
+        body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#111;line-height:1.75;padding:24px 28px;font-size:13px}
+        h1{font-size:20px;margin:0 0 12px} h2{font-size:15px;margin:16px 0 6px} h3{font-size:13px;margin:12px 0 4px}
+        table{border-collapse:collapse;width:100%;font-size:11.5px} th,td{border:1px solid #999;padding:5px 6px;text-align:left;vertical-align:top}
+        .muted{color:#666;font-size:11px} .q{margin:8px 0;padding:8px 10px;border:1px solid #bbb;border-radius:6px;break-inside:avoid}
+        .ans{color:#0a5;font-weight:600} pre{white-space:pre-wrap;font-family:inherit}
+      </style></head><body>${bodyHtml}<script>window&.focus?.();setTimeout(function(){window.print()},120)<\/script></body></html>`;
+      const old = document.getElementById("cwb-print-frame");
+      if (old) old.remove();
+      const frame = document.createElement("iframe");
+      frame.id = "cwb-print-frame";
+      frame.setAttribute("aria-hidden", "true");
+      frame.style.cssText = "position:fixed;right:0;bottom:0;width:1px;height:1px;opacity:0;border:0;pointer-events:none";
+      document.body.appendChild(frame);
+      const doc = frame.contentWindow && frame.contentWindow.document;
+      if (!doc) return false;
+      doc.open(); doc.write(html); doc.close();
+      return true;
+    }
+    function v88HtmlEscape(value) {
+      return String(value == null ? "" : value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     async function captureVideoOutlineLocalFrames(video, outline, isActive, onFrame) {
@@ -20563,6 +21194,1018 @@ window.__ModuleLoader__.load({
       });
       lines.push("", "---", "", "> 正文只来自课程字幕、公开看点或你的重点笔记；AI 知识点总结仅依据同章资料提炼概念、公式与步骤，失败时保留本地内容；复制与导入不会改动网课库和台账。");
       return lines.join("\n").replace(/\n{4,}/g, "\n\n\n").trim();
+    }
+
+    async function v88SaveStudyNote(draft) {
+      try {
+        const res = await fetch(new URL(NOTES_URL, document.baseURI).href, {
+          method: "POST", credentials: "include", cache: "no-store",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ action: "add", ...draft }),
+        });
+        const json = await res.json().catch(() => null);
+        if (!json) throw new Error(`HTTP ${res.status}：笔记接口返回的不是 JSON`);
+        if (!res.ok || json.ok === false) throw new Error(json.error || `HTTP ${res.status}`);
+        return { ok: true, message: `已存入学科笔记 · ${draft.subject || "未分类"}：《${draft.title}》` };
+      } catch (error) {
+        return { ok: false, message: `保存笔记失败：${error && error.message ? error.message : String(error)}` };
+      }
+    }
+
+    function StudyWrongBox(props) {
+      const draft = props && props.draft;
+      const [fields, setFields] = useState({});
+      const [busy, setBusy] = useState(false);
+      const [result, setResult] = useState(null);
+      const [error, setError] = useState("");
+      const key = draft ? JSON.stringify([draft.source, draft.summary, draft.reason, draft.entry, draft.reminder]) : "";
+      react.useEffect(() => {
+        setResult(null); setError("");
+        if (!draft) { setFields({}); return; }
+        setFields({
+          date: draft.date || v88TodayIso(),
+          source: draft.source || "工作台练习",
+          summary: draft.summary || "",
+          reason: draft.reason || "C",
+          entry: draft.entry || "",
+          reminder: draft.reminder || "",
+        });
+      }, [key]);
+      if (!draft) return null;
+      const set = (k, v) => setFields((prev) => ({ ...prev, [k]: v }));
+      const confirm = async () => {
+        if (busy) return;
+        setBusy(true); setError("");
+        try {
+          const saved = await v88AppendWrongBook(fields);
+          setResult(saved);
+          if (props.onDone) props.onDone(saved);
+        } catch (err) {
+          setError(err && err.message ? err.message : String(err));
+        } finally { setBusy(false); }
+      };
+      const undo = async () => {
+        if (busy || !result) return;
+        setBusy(true); setError("");
+        try {
+          const undone = await v88UndoWrongBook(result.before);
+          setResult(null);
+          if (props.onDone) props.onDone({ ...undone, undone: true });
+        } catch (err) {
+          setError(err && err.message ? err.message : String(err));
+        } finally { setBusy(false); }
+      };
+      return h("div", { className: "cwb-tool-wrongbox", role: "group", "aria-label": "错题本写入确认" },
+        h("div", { className: "cwb-tool-wrongbox-head" },
+          h("b", null, result ? "已写入错题本" : "写入错题本前确认"),
+          h("button", { type: "button", className: "cwb-tool-link", onClick: props.onClose }, "收起"),
+        ),
+        result ? h("div", { className: "cwb-tool-wrongbox-done" },
+          h("p", null, result.message || "已追加到「## 记录表」的空行，原笔记其余内容未动。"),
+          h("div", { className: "cwb-tool-row" },
+            h("button", { type: "button", className: "cwb-tool-btn is-danger-ghost", disabled: busy, onClick: undo }, busy ? "撤销中…" : "↶ 撤销这次写入"),
+            h("button", { type: "button", className: "cwb-tool-btn", onClick: props.onClose }, "完成"),
+          ),
+        ) : h(react.Fragment, null,
+          h("div", { className: "cwb-tool-form-grid" },
+            h("label", { className: "cwb-tool-field" }, h("span", null, "日期"), h("input", { type: "date", value: fields.date || "", onChange: (e) => set("date", e.target.value) })),
+            h("label", { className: "cwb-tool-field" }, h("span", null, "来源"), h("input", { value: fields.source || "", onChange: (e) => set("source", e.target.value), placeholder: "章节 / 试卷 / 网课" })),
+            h("label", { className: "cwb-tool-field" }, h("span", null, "错因"), h("select", { value: fields.reason || "C", onChange: (e) => set("reason", e.target.value) },
+              [["C", "C 概念不清"], ["M", "M 模型错"], ["J", "J 判据用错"], ["A", "A 算术/代数"], ["R", "R 审题"], ["T", "T 时间"]].map(([v, label]) => h("option", { key: v, value: v }, label)),
+            )),
+            h("label", { className: "cwb-tool-field cwb-tool-field-wide" }, h("span", null, "题目一句话（不抄整题）"), h("input", { value: fields.summary || "", onChange: (e) => set("summary", e.target.value), maxLength: 70 })),
+            h("label", { className: "cwb-tool-field cwb-tool-field-wide" }, h("span", null, "正确入口（第一件事做什么）"), h("input", { value: fields.entry || "", onChange: (e) => set("entry", e.target.value), maxLength: 60 })),
+            h("label", { className: "cwb-tool-field cwb-tool-field-wide" }, h("span", null, "一句提醒"), h("input", { value: fields.reminder || "", onChange: (e) => set("reminder", e.target.value), maxLength: 60 })),
+          ),
+          error ? h("div", { className: "cwb-tool-error", role: "alert" }, error) : null,
+          h("div", { className: "cwb-tool-row" },
+            h("button", { type: "button", className: "cwb-tool-btn is-primary", disabled: busy || !String(fields.summary || "").trim(), onClick: confirm }, busy ? "写入中…" : "确认追加到错题本"),
+            h("span", { className: "cwb-tool-hint" }, "只替换「## 记录表」中的第一行空行；写入后可立即撤销。"),
+          ),
+        ),
+      );
+    }
+
+    function StudyHandwritePanel(props) {
+      const tools = props.tools || v88EmptyTools();
+      const [subject, setSubject] = useState("自动控制原理");
+      const [question, setQuestion] = useState("");
+      const [answerText, setAnswerText] = useState("");
+      const [reference, setReference] = useState("");
+      const [rubric, setRubric] = useState("");
+      const [image, setImage] = useState("");
+      const [result, setResult] = useState(null);
+      const [modelNote, setModelNote] = useState("");
+      const [busy, setBusy] = useState(false);
+      const [error, setError] = useState("");
+      const [wrongDraft, setWrongDraft] = useState(null);
+      const canvasRef = react.useRef(null);
+      const drawingRef = react.useRef({ active: false, x: 0, y: 0 });
+      const fileRef = react.useRef(null);
+
+      const prepCanvas = () => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.lineWidth = 2.6; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#172033";
+      };
+      react.useEffect(() => { prepCanvas(); }, []);
+      const canvasPoint = (event) => {
+        const canvas = canvasRef.current;
+        const rect = canvas.getBoundingClientRect();
+        return { x: (event.clientX - rect.left) * canvas.width / Math.max(1, rect.width), y: (event.clientY - rect.top) * canvas.height / Math.max(1, rect.height) };
+      };
+      const startDraw = (event) => {
+        const canvas = canvasRef.current; if (!canvas) return;
+        event.preventDefault();
+        try { canvas.setPointerCapture(event.pointerId); } catch { /* 忽略 */ }
+        const pt = canvasPoint(event);
+        drawingRef.current = { active: true, x: pt.x, y: pt.y };
+        const ctx = canvas.getContext("2d");
+        ctx.beginPath(); ctx.moveTo(pt.x, pt.y); ctx.lineTo(pt.x + 0.1, pt.y + 0.1); ctx.stroke();
+      };
+      const moveDraw = (event) => {
+        if (!drawingRef.current.active) return;
+        const canvas = canvasRef.current; if (!canvas) return;
+        event.preventDefault();
+        const pt = canvasPoint(event);
+        const ctx = canvas.getContext("2d");
+        ctx.beginPath(); ctx.moveTo(drawingRef.current.x, drawingRef.current.y); ctx.lineTo(pt.x, pt.y); ctx.stroke();
+        drawingRef.current.x = pt.x; drawingRef.current.y = pt.y;
+      };
+      const endDraw = () => {
+        if (!drawingRef.current.active) return;
+        drawingRef.current.active = false;
+        const canvas = canvasRef.current;
+        if (canvas) setImage(canvas.toDataURL("image/jpeg", 0.86));
+      };
+      const uploadImage = (event) => {
+        const file = event.target.files && event.target.files[0];
+        event.target.value = "";
+        if (!file) return;
+        if (!/^image\//.test(file.type)) { setError("请选择图片文件（可拍照或上传手写答案）"); return; }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 1200;
+            const scale = Math.min(1, maxW / Math.max(1, img.width));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            setImage(canvas.toDataURL("image/jpeg", 0.84));
+            setError("");
+          };
+          img.onerror = () => setError("图片读取失败，请换一张重试");
+          img.src = String(reader.result || "");
+        };
+        reader.readAsDataURL(file);
+      };
+      const grade = async () => {
+        if (busy) return;
+        if (!question.trim()) { setError("请先填写题目（或把题干粘进来）"); return; }
+        if (!answerText.trim()) { setError("请填写「作答 / 手写识别文本」。本地模式不会假装从图片自动识别文字；可先把作答读出来或打字输入。"); return; }
+        setBusy(true); setError(""); setResult(null); setModelNote("");
+        const payload = { subject, question, answer: answerText, reference, rubric };
+        const ai = await v88StudyAi("grade", payload);
+        let final = null; let note = "";
+        if (ai.ok && ai.data) {
+          final = { ...ai.data, local: false };
+          note = `AI 批改 · ${ai.model || "宿主模型"}`;
+        } else {
+          final = v88LocalGrade(answerText, rubric, reference);
+          note = `本地采点（${ai.error || "AI 暂不可用"}）`;
+        }
+        setResult(final); setModelNote(note);
+        v88UpdateTools((cur) => ({
+          ...cur,
+          handwrites: [{
+            id: v88Id("hw"), at: new Date().toISOString(), subject, question, answerText,
+            reference, rubric, image: image ? image.slice(0, 900000) : "", result: final, note,
+          }, ...cur.handwrites].slice(0, 20),
+        }));
+        props.onChanged(v88ReadTools());
+        setBusy(false);
+      };
+      const clearCanvas = () => { prepCanvas(); setImage(""); setResult(null); };
+      const history = tools.handwrites || [];
+      return h("div", { className: "cwb-tool-pane cwb-tool-handwrite" },
+        h("div", { className: "cwb-tool-two-col" },
+          h("div", { className: "cwb-tool-card" },
+            h("div", { className: "cwb-tool-card-head" }, h("b", null, "手写答案 / 拍照"), h("span", null, "本地画布，不上传云端")),
+            h("canvas", {
+              ref: canvasRef, width: 720, height: 260, className: "cwb-tool-canvas",
+              onPointerDown: startDraw, onPointerMove: moveDraw, onPointerUp: endDraw, onPointerCancel: endDraw, onPointerLeave: endDraw,
+              "aria-label": "手写草稿画布",
+            }),
+            image ? h("img", { className: "cwb-tool-hw-preview", src: image, alt: "手写答案预览" }) : null,
+            h("div", { className: "cwb-tool-row" },
+              h("button", { type: "button", className: "cwb-tool-btn", onClick: clearCanvas }, "清空画布"),
+              h("button", { type: "button", className: "cwb-tool-btn", onClick: () => fileRef.current && fileRef.current.click() }, "拍照 / 上传图片"),
+              h("span", { className: "cwb-tool-hint" }, image ? "已保存手写图到本次批改" : "可直接在画布写步骤，也可上传照片"),
+              h("input", { ref: fileRef, type: "file", accept: "image/*", capture: "environment", style: { display: "none" }, onChange: uploadImage }),
+            ),
+          ),
+          h("div", { className: "cwb-tool-card" },
+            h("div", { className: "cwb-tool-card-head" }, h("b", null, "题目与批改依据"), h("span", null, "不编造分数")),
+            h("div", { className: "cwb-tool-form-grid" },
+              h("label", { className: "cwb-tool-field" }, h("span", null, "科目"), h("input", { value: subject, onChange: (e) => setSubject(e.target.value), placeholder: "自动控制原理" })),
+              h("label", { className: "cwb-tool-field cwb-tool-field-wide" }, h("span", null, "题目"), h("textarea", { rows: 2, value: question, onChange: (e) => setQuestion(e.target.value), placeholder: "粘贴题干，或一句话写清已知与所求" })),
+              h("label", { className: "cwb-tool-field cwb-tool-field-wide" }, h("span", null, "作答 / 手写识别文本（必填）"), h("textarea", { rows: 3, value: answerText, onChange: (e) => setAnswerText(e.target.value), placeholder: "把画布/照片里的作答内容打字或听写到这里；本地不伪造 OCR" })),
+              h("label", { className: "cwb-tool-field cwb-tool-field-wide" }, h("span", null, "参考答案（可选）"), h("textarea", { rows: 2, value: reference, onChange: (e) => setReference(e.target.value), placeholder: "有标准答案就粘贴，便于 AI 对照步骤分" })),
+              h("label", { className: "cwb-tool-field cwb-tool-field-wide" }, h("span", null, "采分点（每行一条，本地模式必需其一）"), h("textarea", { rows: 2, value: rubric, onChange: (e) => setRubric(e.target.value), placeholder: "例如：\n写出闭环传递函数\n说明阻尼比与超调量关系\n算出调节时间" })),
+            ),
+          ),
+        ),
+        error ? h("div", { className: "cwb-tool-error", role: "alert" }, error) : null,
+        h("div", { className: "cwb-tool-row" },
+          h("button", { type: "button", className: "cwb-tool-btn is-primary", disabled: busy, onClick: () => void grade() }, busy ? "批改中…" : "开始批改"),
+          h("span", { className: "cwb-tool-hint" }, "有可用模型时走 AI 批改；离线或模型不可用时按采分点做本地关键词覆盖，明确标注为本地采点。"),
+          typeof props.onAskAI === "function" ? h("button", { type: "button", className: "cwb-tool-btn", onClick: () => props.onAskAI({ prompt: `请帮我识别这张手写答案并批改。题目：${question || "（未填）"}\n参考/采分点：${reference || rubric || "（未填）"}\n如果对话里看不到图片，请提示我先把图片上传到对话；不要凭空编造我的作答。`, source: "study-handwrite" }) }, "发给 AI 对话（可带图）") : null,
+        ),
+        result ? h("div", { className: "cwb-tool-result" },
+          h("div", { className: "cwb-tool-result-head" },
+            h("b", null, `批改结果${result.score == null ? "" : ` · ${result.score} 分`}`),
+            h("span", null, modelNote),
+          ),
+          Array.isArray(result.hit_points) && result.hit_points.length ? h("div", { className: "cwb-tool-result-block" }, h("b", null, "已答对 / 命中"), h("ul", null, result.hit_points.map((x, i) => h("li", { key: `h-${i}` }, x)))) : null,
+          Array.isArray(result.missed_points) && result.missed_points.length ? h("div", { className: "cwb-tool-result-block is-warn" }, h("b", null, "遗漏 / 需补"), h("ul", null, result.missed_points.map((x, i) => h("li", { key: `m-${i}` }, x)))) : null,
+          Array.isArray(result.errors) && result.errors.length ? h("div", { className: "cwb-tool-result-block" }, h("b", null, "错因"), h("ul", null, result.errors.map((x, i) => h("li", { key: `e-${i}` }, x)))) : null,
+          result.suggestion ? h("p", null, `建议：${result.suggestion}`) : null,
+          result.corrected_answer ? h("pre", { className: "cwb-tool-pre" }, result.corrected_answer) : null,
+          h("div", { className: "cwb-tool-row" },
+            h("button", { type: "button", className: "cwb-tool-btn", onClick: () => setWrongDraft({
+              source: "手写批改", summary: question.slice(0, 60), reason: "A",
+              entry: (Array.isArray(result.missed_points) && result.missed_points[0]) || "对照参考答案重走关键步骤",
+              reminder: result.suggestion ? result.suggestion.slice(0, 50) : "先写关键步骤再计算",
+            }) }, "＋ 加入错题本"),
+          ),
+        ) : null,
+        wrongDraft ? h(StudyWrongBox, { draft: wrongDraft, onClose: () => setWrongDraft(null), onDone: (saved) => props.onNotice(saved.undone ? saved.message : "已写入错题本，可撤销") }) : null,
+        history.length ? h("div", { className: "cwb-tool-history" },
+          h("b", null, "最近批改"),
+          history.slice(0, 6).map((row) => h("div", { key: row.id, className: "cwb-tool-history-row" },
+            h("div", null, h("b", null, row.question ? row.question.slice(0, 44) : "未命名"), h("span", null, `${(row.at || "").slice(0, 16).replace("T", " ")} · ${row.result && row.result.score != null ? `${row.result.score} 分` : "未评分"}`)),
+            h("button", { type: "button", className: "cwb-tool-btn is-mini", onClick: () => { setQuestion(row.question || ""); setAnswerText(row.answerText || ""); setReference(row.reference || ""); setRubric(row.rubric || ""); setResult(row.result || null); setModelNote(row.note || ""); } }, "载入"),
+            h("button", { type: "button", className: "cwb-tool-btn is-mini is-danger-ghost", onClick: () => { v88PushTrash("tool:handwrites", `手写批改：${row.question || "未命名"}`.slice(0, 80), { item: row }); v88UpdateTools((cur) => ({ ...cur, handwrites: cur.handwrites.filter((x) => x.id !== row.id) })); props.onChanged(v88ReadTools()); props.onNotice("已移入回收站"); } }, "删除"),
+          )),
+        ) : null,
+      );
+    }
+
+    function v88Shuffle(list) {
+      const arr = Array.isArray(list) ? list.slice() : [];
+      for (let i = arr.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function StudyVariantPanel(props) {
+      const tools = props.tools || v88EmptyTools();
+      const questions = props.quizBank && Array.isArray(props.quizBank.questions) ? props.quizBank.questions : [];
+      const [subject, setSubject] = useState("自动控制原理");
+      const [source, setSource] = useState("");
+      const [pickedId, setPickedId] = useState("");
+      const [count, setCount] = useState(3);
+      const [busy, setBusy] = useState(false);
+      const [error, setError] = useState("");
+      const [shown, setShown] = useState({});
+      const [latestId, setLatestId] = useState("");
+      const pickQuestion = (id) => {
+        setPickedId(id);
+        const q = questions.find((item) => item.id === id);
+        if (q) setSource(`${q.question}\n${(q.options || []).map((o) => `${o.key}. ${o.text}`).join("\n")}\n答案：${(q.options || [])[q.answerIndex]?.key || ""}`);
+      };
+      const generate = async () => {
+        if (busy) return;
+        if (source.trim().length < 8) { setError("请先选择一道题库原题，或粘贴原题题干"); return; }
+        setBusy(true); setError("");
+        const res = await v88StudyAi("variant", { question: source, subject, count });
+        if (!res.ok) {
+          setError(`${res.error || "生成失败"}。未生成时不会用模板冒充变式题；请检查 DSH 模型设置后重试。`);
+          setBusy(false);
+          return;
+        }
+        const items = Array.isArray(res.data && res.data.items) ? res.data.items : [];
+        if (!items.length) { setError("AI 没有返回有效变式题，请重试"); setBusy(false); return; }
+        const record = { id: v88Id("var"), at: new Date().toISOString(), subject, source: source.slice(0, 5000), items, model: res.model || "" };
+        v88UpdateTools((cur) => ({ ...cur, variants: [record, ...cur.variants].slice(0, 30) }));
+        props.onChanged(v88ReadTools());
+        setLatestId(record.id); setShown({});
+        setBusy(false);
+      };
+      const history = tools.variants || [];
+      const active = history.find((row) => row.id === latestId) || history[0];
+      return h("div", { className: "cwb-tool-pane" },
+        h("div", { className: "cwb-tool-card" },
+          h("div", { className: "cwb-tool-card-head" }, h("b", null, "变式题"), h("span", null, "AI 只基于原题改写，失败不编题")),
+          h("div", { className: "cwb-tool-form-grid" },
+            h("label", { className: "cwb-tool-field" }, h("span", null, "从题库选原题"), h("select", { value: pickedId, onChange: (e) => pickQuestion(e.target.value) },
+              h("option", { value: "" }, `选择题库原题（${questions.length} 题）`),
+              questions.slice(0, 60).map((q) => h("option", { key: q.id, value: q.id }, `${q.chapterTitle} · ${String(q.question || "").slice(0, 36)}`)),
+            )),
+            h("label", { className: "cwb-tool-field" }, h("span", null, "科目"), h("input", { value: subject, onChange: (e) => setSubject(e.target.value) })),
+            h("label", { className: "cwb-tool-field" }, h("span", null, "生成数量"), h("select", { value: count, onChange: (e) => setCount(Number(e.target.value)) }, [1, 2, 3, 4, 5].map((n) => h("option", { key: n, value: n }, `${n} 道`)))),
+            h("label", { className: "cwb-tool-field cwb-tool-field-wide" }, h("span", null, "原题题干 / 选项 / 答案"), h("textarea", { rows: 4, value: source, onChange: (e) => { setSource(e.target.value); setPickedId(""); }, placeholder: "选择上方题库原题，或直接粘贴原题" })),
+          ),
+          error ? h("div", { className: "cwb-tool-error", role: "alert" }, error) : null,
+          h("div", { className: "cwb-tool-row" },
+            h("button", { type: "button", className: "cwb-tool-btn is-primary", disabled: busy || !source.trim(), onClick: () => void generate() }, busy ? "AI 正在出题…" : "生成变式题"),
+            h("span", { className: "cwb-tool-hint" }, "每道变式题附答案与解析；点击「看答案」自查。"),
+          ),
+        ),
+        active ? h("div", { className: "cwb-tool-result" },
+          h("div", { className: "cwb-tool-result-head" },
+            h("b", null, `变式题 · ${active.items.length} 道`),
+            h("span", null, `${(active.at || "").slice(0, 16).replace("T", " ")}${active.model ? ` · ${active.model}` : ""}`),
+          ),
+          active.items.map((item, index) => h("div", { key: `v-${index}`, className: "cwb-tool-quiz-item" },
+            h("b", null, `变式 ${index + 1} · ${item.difficulty || "中等"}`),
+            h("p", null, item.question),
+            Array.isArray(item.options) && item.options.length ? h("ul", { className: "cwb-tool-options" }, item.options.map((opt, oi) => h("li", { key: oi }, opt))) : null,
+            h("div", { className: "cwb-tool-row" },
+              h("button", { type: "button", className: "cwb-tool-btn is-mini", onClick: () => setShown((p) => ({ ...p, [`${active.id}-${index}`]: !p[`${active.id}-${index}`] })) }, shown[`${active.id}-${index}`] ? "收起答案" : "看答案与解析"),
+              h("button", { type: "button", className: "cwb-tool-btn is-mini is-danger-ghost", onClick: () => { v88PushTrash("tool:variants", `变式题：${String(active.source || "原题").slice(0, 50)}`, { item: active }); v88UpdateTools((cur) => ({ ...cur, variants: cur.variants.filter((x) => x.id !== active.id) })); props.onChanged(v88ReadTools()); setLatestId(""); props.onNotice("已移入回收站"); } }, "删除这组"),
+            ),
+            shown[`${active.id}-${index}`] ? h("div", { className: "cwb-tool-answer" }, h("b", null, `答案：${item.answer}`), item.explanation ? h("p", null, `解析：${item.explanation}`) : null) : null,
+          )),
+        ) : h("div", { className: "cwb-tool-empty" }, "还没有变式题。先选一道做错的题，让 AI 换数值、换情境或换问法，再独立做一遍。"),
+        history.length > 1 ? h("div", { className: "cwb-tool-history" },
+          h("b", null, "历史变式题组"),
+          history.slice(0, 8).map((row) => h("div", { key: row.id, className: "cwb-tool-history-row" },
+            h("div", null, h("b", null, String(row.source || "原题").slice(0, 44)), h("span", null, `${(row.at || "").slice(0, 16).replace("T", " ")} · ${row.items.length} 道`)),
+            h("button", { type: "button", className: "cwb-tool-btn is-mini", onClick: () => setLatestId(row.id) }, "查看"),
+          )),
+        ) : null,
+      );
+    }
+
+    function StudyExamPanel(props) {
+      const tools = props.tools || v88EmptyTools();
+      const questions = props.quizBank && Array.isArray(props.quizBank.questions) ? props.quizBank.questions : [];
+      const chapters = props.quizBank && Array.isArray(props.quizBank.chapters) ? props.quizBank.chapters : [];
+      const [chapter, setChapter] = useState("all");
+      const [count, setCount] = useState(Math.min(10, Math.max(1, questions.length || 10)));
+      const [minutes, setMinutes] = useState(20);
+      const [activeId, setActiveId] = useState(() => {
+        const open = (tools.exams || []).find((item) => item && !item.submittedAt);
+        return open ? open.id : ((tools.exams || [])[0] && tools.exams[0].id) || "";
+      });
+      const [now, setNow] = useState(Date.now());
+      const [error, setError] = useState("");
+      const [wrongDraft, setWrongDraft] = useState(null);
+      const submittingRef = react.useRef(false);
+      const exams = tools.exams || [];
+      const active = exams.find((item) => item.id === activeId) || null;
+      const pool = chapter === "all" ? questions : questions.filter((q) => String(q.chapter) === String(chapter));
+      const remainingSec = active && !active.submittedAt ? Math.max(0, Math.round((Number(active.endsAt || 0) - now) / 1000)) : 0;
+      const revealKey = active ? `cwb-v88-exam-${active.id}` : "";
+
+      react.useEffect(() => {
+        if (!active || active.submittedAt) return undefined;
+        const timer = window.setInterval(() => setNow(Date.now()), 1000);
+        return () => window.clearInterval(timer);
+      }, [active && active.id, active && active.submittedAt]);
+
+      const startExam = () => {
+        if (!pool.length) { setError("当前筛选下没有题库题目，换一个章节或先导入题库"); return; }
+        const picked = v88Shuffle(pool).slice(0, Math.max(1, Math.min(pool.length, Number(count) || 10)));
+        const started = Date.now();
+        const exam = {
+          id: v88Id("exam"), title: `模考 · ${chapter === "all" ? "自动控制原理" : (chapters.find((c) => String(c.chapter) === String(chapter))?.title || `第${chapter}章`)}`,
+          subject: "自动控制原理", durationMin: Math.max(1, Number(minutes) || 20), startedAt: started, endsAt: started + Math.max(1, Number(minutes) || 20) * 60000,
+          questions: picked.map((q) => ({ id: q.id, chapterTitle: q.chapterTitle, question: q.question, options: q.options, answerIndex: q.answerIndex, explanation: q.explanation })),
+          answers: {}, submittedAt: 0, score: null, correctCount: 0,
+        };
+        v88UpdateTools((cur) => ({ ...cur, exams: [exam, ...cur.exams].slice(0, 30) }));
+        props.onChanged(v88ReadTools()); setActiveId(exam.id); setNow(Date.now()); setError("");
+      };
+      const submitExam = (auto) => {
+        const current = v88ReadTools().exams.find((item) => item.id === activeId);
+        if (!current || current.submittedAt || submittingRef.current) return;
+        submittingRef.current = true;
+        let correct = 0;
+        for (const q of current.questions) if (Number(current.answers && current.answers[q.id]) === q.answerIndex) correct += 1;
+        const total = current.questions.length;
+        const updated = { ...current, submittedAt: Date.now(), submittedAuto: Boolean(auto), correctCount: correct, score: Math.round(correct / Math.max(1, total) * 100) };
+        v88UpdateTools((cur) => ({ ...cur, exams: cur.exams.map((item) => item.id === current.id ? updated : item) }));
+        props.onChanged(v88ReadTools());
+        props.onNotice(auto ? "考试时间到，已自动交卷" : "已交卷并出分");
+        submittingRef.current = false;
+      };
+      react.useEffect(() => {
+        if (active && !active.submittedAt && remainingSec <= 0 && now >= Number(active.endsAt || 0)) submitExam(true);
+      }, [active && active.id, active && active.submittedAt, remainingSec]);
+
+      const selectAnswer = (qid, optionIndex) => {
+        if (!active || active.submittedAt) return;
+        v88UpdateTools((cur) => ({
+          ...cur,
+          exams: cur.exams.map((item) => item.id === active.id ? { ...item, answers: { ...(item.answers || {}), [qid]: optionIndex } } : item),
+        }));
+        props.onChanged(v88ReadTools());
+      };
+      const printExam = (withAnswers) => {
+        if (!active) return;
+        const body = `<h1>${v88HtmlEscape(active.title)}</h1><p class="muted">时长 ${active.durationMin} 分钟 · 共 ${active.questions.length} 题${withAnswers && active.submittedAt ? ` · 得分 ${active.score}` : " · 闭卷作答"}</p>` +
+          active.questions.map((q, i) => `<div class="q"><b>${i + 1}. ${v88HtmlEscape(q.question)}</b>${q.options.map((o) => `<div>${v88HtmlEscape(o.key)}. ${v88HtmlEscape(o.text)}</div>`).join("")}${withAnswers ? `<div class="ans">答案：${v88HtmlEscape(q.options[q.answerIndex]?.key || "")} ${v88HtmlEscape(q.options[q.answerIndex]?.text || "")}</div><div>${v88HtmlEscape(q.explanation || "")}</div>` : ""}</div>`).join("");
+        v88PrintHtml(active.title, body);
+      };
+      const fmt = (sec) => `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+      const answeredCount = active ? Object.keys(active.answers || {}).length : 0;
+      return h("div", { className: "cwb-tool-pane" },
+        h("div", { className: "cwb-tool-card" },
+          h("div", { className: "cwb-tool-card-head" }, h("b", null, "限时模考"), h("span", null, `从真实题库抽题 · 共 ${questions.length} 题`)),
+          h("div", { className: "cwb-tool-form-grid" },
+            h("label", { className: "cwb-tool-field" }, h("span", null, "范围"), h("select", { value: chapter, onChange: (e) => { setChapter(e.target.value); const p = e.target.value === "all" ? questions : questions.filter((q) => String(q.chapter) === String(e.target.value)); setCount(Math.min(10, Math.max(1, p.length))); } },
+              h("option", { value: "all" }, `全部章节（${questions.length} 题）`),
+              chapters.map((c) => h("option", { key: c.chapter, value: c.chapter }, `${c.title}（${c.count} 题）`)),
+            )),
+            h("label", { className: "cwb-tool-field" }, h("span", null, "题量"), h("input", { type: "number", min: 1, max: Math.max(1, pool.length), value: count, onChange: (e) => setCount(Number(e.target.value) || 1) })),
+            h("label", { className: "cwb-tool-field" }, h("span", null, "时长（分钟）"), h("input", { type: "number", min: 1, max: 180, value: minutes, onChange: (e) => setMinutes(Number(e.target.value) || 20) })),
+          ),
+          error ? h("div", { className: "cwb-tool-error", role: "alert" }, error) : null,
+          h("div", { className: "cwb-tool-row" },
+            h("button", { type: "button", className: "cwb-tool-btn is-primary", onClick: startExam }, active && !active.submittedAt ? "重新抽题开考（旧卷保留在历史）" : "开始模考"),
+            active ? h("button", { type: "button", className: "cwb-tool-btn", onClick: () => printExam(false) }, "打印当前试卷") : null,
+            h("span", { className: "cwb-tool-hint" }, "交卷后自动计分、逐题看解析，错题可预览确认后写入错题本。"),
+          ),
+        ),
+        active ? h("div", { className: "cwb-tool-exam" },
+          h("div", { className: "cwb-tool-exam-head" },
+            h("div", null, h("b", null, active.title), h("span", null, active.submittedAt ? `已交卷 · ${active.correctCount}/${active.questions.length} 题正确 · ${active.score} 分` : `已答 ${answeredCount}/${active.questions.length} 题`)),
+            active.submittedAt ? h("span", { className: "cwb-tool-exam-timer is-done" }, `${active.score} 分`) : h("span", { className: `cwb-tool-exam-timer${remainingSec <= 60 ? " is-urgent" : ""}`, role: "timer" }, `剩余 ${fmt(remainingSec)}`),
+          ),
+          active.questions.map((q, qi) => {
+            const chosen = active.answers && active.answers[q.id];
+            const isAnswered = chosen != null;
+            const isRight = active.submittedAt && Number(chosen) === q.answerIndex;
+            const cls = `cwb-tool-quiz-item${active.submittedAt ? (isRight ? " is-right" : " is-wrong") : ""}`;
+            return h("div", { key: q.id, className: cls, "data-question": q.id },
+              h("b", null, `${qi + 1}. ${q.chapterTitle || ""}`),
+              h("p", null, q.question),
+              h("div", { className: "cwb-tool-exam-opts" },
+                q.options.map((opt, oi) => h("button", {
+                  key: opt.key, type: "button", disabled: Boolean(active.submittedAt),
+                  className: `cwb-tool-exam-opt${Number(chosen) === oi ? " is-picked" : ""}${active.submittedAt && oi === q.answerIndex ? " is-correct" : ""}`,
+                  onClick: () => selectAnswer(q.id, oi),
+                }, h("b", null, opt.key), h("span", null, opt.text))),
+              ),
+              active.submittedAt ? h("div", { className: "cwb-tool-answer" },
+                h("b", null, `正确答案：${q.options[q.answerIndex]?.key || ""}. ${q.options[q.answerIndex]?.text || ""}${isAnswered ? `（你的选择：${q.options[Number(chosen)]?.key || "未答"}）` : "（未作答）"}`),
+                q.explanation ? h("p", null, `解析：${q.explanation}`) : null,
+                !isRight ? h("button", { type: "button", className: "cwb-tool-btn is-mini", onClick: () => setWrongDraft({
+                  source: `模考 ${active.title}`, summary: String(q.question || "").slice(0, 65), reason: "C",
+                  entry: String(q.explanation || `回到 ${q.chapterTitle || "对应章节"} 重看判定条件`).slice(0, 58),
+                  reminder: "合上解析，独立重做到能讲清这一步",
+                }) }, "＋ 错题入本") : null,
+              ) : null,
+            );
+          }),
+          !active.submittedAt ? h("div", { className: "cwb-tool-row" },
+            h("button", { type: "button", className: "cwb-tool-btn is-primary", onClick: () => submitExam(false) }, answeredCount < active.questions.length ? `交卷（还有 ${active.questions.length - answeredCount} 题未答）` : "交卷并出分"),
+          ) : h("div", { className: "cwb-tool-row" },
+            h("button", { type: "button", className: "cwb-tool-btn", onClick: () => printExam(true) }, "打印试卷与解析"),
+            h("span", { className: "cwb-tool-hint" }, `本卷正确率 ${active.score}%；错题逐题点「错题入本」添加，原文件不改动直到确认。`),
+          ),
+        ) : null,
+        wrongDraft ? h(StudyWrongBox, { draft: wrongDraft, onClose: () => setWrongDraft(null), onDone: (saved) => props.onNotice(saved.undone ? saved.message : "已写入错题本，可撤销") }) : null,
+        exams.length ? h("div", { className: "cwb-tool-history" },
+          h("b", null, "模考记录"),
+          exams.slice(0, 8).map((exam) => h("div", { key: exam.id, className: "cwb-tool-history-row" },
+            h("div", null, h("b", null, exam.title), h("span", null, `${(exam.startedAt ? new Date(exam.startedAt).toISOString().slice(0, 16).replace("T", " ") : "")} · ${exam.submittedAt ? `${exam.score} 分` : "进行中"}`)),
+            h("button", { type: "button", className: "cwb-tool-btn is-mini", onClick: () => { setActiveId(exam.id); setNow(Date.now()); } }, "查看"),
+            h("button", { type: "button", className: "cwb-tool-btn is-mini is-danger-ghost", onClick: () => { v88PushTrash("tool:exams", `模考：${exam.title}`, { item: exam }); v88UpdateTools((cur) => ({ ...cur, exams: cur.exams.filter((x) => x.id !== exam.id) })); props.onChanged(v88ReadTools()); if (activeId === exam.id) setActiveId(""); props.onNotice("已移入回收站"); } }, "删除"),
+          )),
+        ) : null,
+      );
+    }
+
+    function v88LessonKeyPoints(lesson) {
+      const points = [];
+      const push = (value) => {
+        const text = String(value || "").replace(/\s+/g, " ").trim();
+        if (text.length >= 4 && !points.includes(text)) points.push(text.slice(0, 160));
+      };
+      if (lesson && Array.isArray(lesson.keyPoints)) lesson.keyPoints.forEach(push);
+      if (lesson && Array.isArray(lesson.steps)) {
+        lesson.steps.forEach((step) => { if (step) { push(step.takeaway); push(step.title); } });
+      }
+      return points.slice(0, 8);
+    }
+    function v88RecitationScore(transcript, points) {
+      const norm = String(transcript || "").toLowerCase().replace(/[\s，。；：、,.!?！？:;（）()\[\]【】"“”]/g, "");
+      const list = Array.isArray(points) ? points : [];
+      if (!list.length) return { score: null, covered: [], missed: [], note: "这节微课还没有可核对的知识点，无法计算覆盖率。" };
+      const covered = []; const missed = [];
+      for (const point of list) {
+        const text = String(point || "").toLowerCase().replace(/[\s，。；：、,.!?！？:;（）()\[\]【】"“”]/g, "");
+        if (text.length < 2) continue;
+        const chunks = [];
+        for (let i = 0; i + 2 <= text.length; i += 2) chunks.push(text.slice(i, i + 2));
+        const hitCount = chunks.filter((chunk) => norm.includes(chunk)).length;
+        if (norm.includes(text) || (chunks.length > 0 && hitCount / chunks.length >= 0.34)) covered.push(point); else missed.push(point);
+      }
+      const total = covered.length + missed.length;
+      return { score: total ? Math.round(covered.length / total * 100) : null, covered, missed, note: "本地覆盖率按关键词 / 双字片段估算，只作自查，不等同于理解深度评分。" };
+    }
+
+    function StudyCapturePanel(props) {
+      const tools = props.tools || v88EmptyTools();
+      const [title, setTitle] = useState("");
+      const [subject, setSubject] = useState("自动控制原理");
+      const [text, setText] = useState("");
+      const [startedAt, setStartedAt] = useState(0);
+      const [now, setNow] = useState(Date.now());
+      const [savingNote, setSavingNote] = useState(false);
+      const [error, setError] = useState("");
+      react.useEffect(() => {
+        if (!startedAt) return undefined;
+        const timer = window.setInterval(() => setNow(Date.now()), 1000);
+        return () => window.clearInterval(timer);
+      }, [startedAt]);
+      const elapsed = startedAt ? Math.max(0, Math.round((now - startedAt) / 1000)) : 0;
+      const fmt = (sec) => `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+      const quickInsert = (label) => setText((prev) => `${String(prev || "").replace(/\s+$/, "")}${prev ? "\n" : ""}${label} `);
+      const save = () => {
+        if (!text.trim()) { setError("先记下几条课堂要点或疑问再保存"); return; }
+        const record = { id: v88Id("cap"), at: new Date().toISOString(), title: title.trim() || `课堂捕获 ${v88TodayIso()}`, subject: subject.trim() || "未分类", text: text.trim(), durationSec: elapsed };
+        v88UpdateTools((cur) => ({ ...cur, captures: [record, ...cur.captures].slice(0, 30) }));
+        props.onChanged(v88ReadTools());
+        setError(""); props.onNotice("已保存到本机课堂捕获记录");
+        setStartedAt(0);
+      };
+      const saveAsNote = async (record) => {
+        if (savingNote) return;
+        setSavingNote(true);
+        const content = `## 课堂捕获\n\n- 科目：${record.subject}\n- 时间：${(record.at || "").slice(0, 16).replace("T", " ")}\n- 时长：${fmt(record.durationSec || 0)}\n\n${record.text}`;
+        const saved = await v88SaveStudyNote({ title: `课堂捕获 · ${record.title}`, subject: record.subject, type: "学科笔记", tags: ["课堂捕获", record.subject], content });
+        setSavingNote(false);
+        props.onNotice(saved.message);
+      };
+      const history = tools.captures || [];
+      return h("div", { className: "cwb-tool-pane" },
+        h("div", { className: "cwb-tool-card" },
+          h("div", { className: "cwb-tool-card-head" }, h("b", null, "课堂捕获"), h("span", null, "低摩擦记重点 / 疑问 / 作业，只存本机")),
+          h("div", { className: "cwb-tool-form-grid" },
+            h("label", { className: "cwb-tool-field" }, h("span", null, "课堂 / 主题"), h("input", { value: title, onChange: (e) => setTitle(e.target.value), placeholder: "例如 电路 第 6 章 动态电路" })),
+            h("label", { className: "cwb-tool-field" }, h("span", null, "科目"), h("input", { value: subject, onChange: (e) => setSubject(e.target.value) })),
+            h("label", { className: "cwb-tool-field cwb-tool-field-wide" }, h("span", null, "随手记"), h("textarea", { rows: 6, value: text, onChange: (e) => setText(e.target.value), placeholder: "老师强调的、没听懂的、布置的作业……一行一条，不用整理也能先存下来" })),
+          ),
+          h("div", { className: "cwb-tool-row" },
+            ["重点：", "疑问：", "公式：", "作业：", "考点："].map((label) => h("button", { key: label, type: "button", className: "cwb-tool-chip", onClick: () => quickInsert(label) }, `＋ ${label.replace("：", "")}`)),
+          ),
+          error ? h("div", { className: "cwb-tool-error", role: "alert" }, error) : null,
+          h("div", { className: "cwb-tool-row" },
+            h("button", { type: "button", className: `cwb-tool-btn${startedAt ? " is-danger-ghost" : ""}`, onClick: () => { if (startedAt) setStartedAt(0); else { setNow(Date.now()); setStartedAt(Date.now()); } } }, startedAt ? `■ 停止计时 ${fmt(elapsed)}` : "▶ 开始课堂计时"),
+            h("button", { type: "button", className: "cwb-tool-btn is-primary", onClick: save }, "保存这次捕获"),
+            h("span", { className: "cwb-tool-hint" }, "保存后可一键转为学科笔记（新增，不覆盖旧笔记）。"),
+          ),
+        ),
+        history.length ? h("div", { className: "cwb-tool-history" },
+          h("b", null, "最近课堂捕获"),
+          history.slice(0, 8).map((row) => h("div", { key: row.id, className: "cwb-tool-cap-row" },
+            h("div", { className: "cwb-tool-cap-main" },
+              h("b", null, row.title), h("span", null, `${row.subject} · ${(row.at || "").slice(0, 16).replace("T", " ")} · ${fmt(row.durationSec || 0)}`),
+              h("p", null, row.text.slice(0, 180)),
+            ),
+            h("div", { className: "cwb-tool-row" },
+              h("button", { type: "button", className: "cwb-tool-btn is-mini", disabled: savingNote, onClick: () => void saveAsNote(row) }, "转为学科笔记"),
+              h("button", { type: "button", className: "cwb-tool-btn is-mini is-danger-ghost", onClick: () => { v88PushTrash("tool:captures", `课堂捕获：${row.title}`, { item: row }); v88UpdateTools((cur) => ({ ...cur, captures: cur.captures.filter((x) => x.id !== row.id) })); props.onChanged(v88ReadTools()); props.onNotice("已移入回收站"); } }, "删除"),
+            ),
+          )),
+        ) : h("div", { className: "cwb-tool-empty" }, "还没有课堂捕获记录。上课时先按「开始课堂计时」，随手记关键词，课后直接转学科笔记。"),
+      );
+    }
+
+    function StudyRecitePanel(props) {
+      const tools = props.tools || v88EmptyTools();
+      const [lessons, setLessons] = useState([]);
+      const [lessonId, setLessonId] = useState("");
+      const [transcript, setTranscript] = useState("");
+      const [listening, setListening] = useState(false);
+      const [interim, setInterim] = useState("");
+      const [error, setError] = useState("");
+      const [result, setResult] = useState(null);
+      const [ai, setAi] = useState(null);
+      const [aiBusy, setAiBusy] = useState(false);
+      const recognitionRef = react.useRef(null);
+      const finalRef = react.useRef("");
+      react.useEffect(() => {
+        let alive = true;
+        fetch(new URL(VIBE_URL, document.baseURI).href, { credentials: "include", cache: "no-store" })
+          .then((res) => res.json()).then((json) => {
+            if (!alive || !json || json.ok === false) return;
+            const list = Array.isArray(json.lessons) ? json.lessons : [];
+            setLessons(list);
+            if (list.length && !lessonId) setLessonId(list[0].id || "");
+          }).catch(() => {});
+        return () => { alive = false; if (recognitionRef.current) { try { recognitionRef.current.stop(); } catch { /* 忽略 */ } } };
+      }, []);
+      const lesson = lessons.find((item) => item.id === lessonId) || null;
+      const points = v88LessonKeyPoints(lesson);
+      const speechSupported = typeof window !== "undefined" && Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+      const startListen = () => {
+        setError("");
+        const Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!Ctor) { setError("当前浏览器 / 环境没有语音识别接口；可以直接在文本框打字或使用系统听写输入你的复述。"); return; }
+        try {
+          const rec = new Ctor();
+          rec.lang = "zh-CN"; rec.continuous = true; rec.interimResults = true;
+          finalRef.current = transcript ? `${transcript} ` : "";
+          rec.onresult = (event) => {
+            let interimText = "";
+            for (let i = event.resultIndex; i < event.results.length; i += 1) {
+              const piece = event.results[i][0] && event.results[i][0].transcript || "";
+              if (event.results[i].isFinal) finalRef.current += piece; else interimText += piece;
+            }
+            setInterim(interimText);
+            setTranscript(finalRef.current);
+          };
+          rec.onerror = (event) => {
+            const msg = event && event.error === "not-allowed" ? "麦克风权限被拒绝，可直接打字输入复述" : `语音识别不可用（${event && event.error || "未知错误"}），可直接打字`;
+            setError(msg); setListening(false);
+          };
+          rec.onend = () => { setListening(false); setInterim(""); };
+          recognitionRef.current = rec;
+          rec.start(); setListening(true);
+        } catch (err) { setError(`启动语音识别失败：${err && err.message ? err.message : err}；可直接打字`); }
+      };
+      const stopListen = () => { setListening(false); setInterim(""); try { recognitionRef.current && recognitionRef.current.stop(); } catch { /* 忽略 */ } };
+      const evaluate = () => {
+        if (!transcript.trim()) { setError("先输入或录下你的复述，再评估覆盖率"); return; }
+        const scored = v88RecitationScore(transcript, points);
+        const record = { id: v88Id("rec"), at: new Date().toISOString(), lessonId, lessonTitle: lesson ? lesson.title : "自由复述", transcript: transcript.trim(), points, result: scored, ai: null };
+        const local = { ...scored, recordId: record.id };
+        setResult(local); setAi(null); setError("");
+        v88UpdateTools((cur) => ({ ...cur, recitations: [record, ...cur.recitations].slice(0, 30) }));
+        props.onChanged(v88ReadTools());
+      };
+      const askAi = async () => {
+        if (aiBusy || !transcript.trim()) return;
+        setAiBusy(true); setAi(null);
+        const context = `主题：${lesson ? lesson.title : "自由复述"}\n原始知识点：\n${points.map((p, i) => `${i + 1}. ${p}`).join("\n") || "（未提供知识点）"}\n学生复述：\n${transcript.slice(0, 4000)}`;
+        const res = await v88StudyAi("coach", { kind: "recitation", context });
+        setAiBusy(false);
+        if (!res.ok) { setAi({ error: res.error || "AI 点评不可用" }); return; }
+        setAi(res.data || {});
+        const recId = result && result.recordId;
+        if (recId) {
+          v88UpdateTools((cur) => ({ ...cur, recitations: cur.recitations.map((item) => item.id === recId ? { ...item, ai: res.data } : item) }));
+          props.onChanged(v88ReadTools());
+        }
+      };
+      const history = tools.recitations || [];
+      return h("div", { className: "cwb-tool-pane" },
+        h("div", { className: "cwb-tool-card" },
+          h("div", { className: "cwb-tool-card-head" }, h("b", null, "语音复述"), h("span", null, "先脱稿讲出来，再看真正记住了什么")),
+          h("div", { className: "cwb-tool-form-grid" },
+            h("label", { className: "cwb-tool-field cwb-tool-field-wide" }, h("span", null, "选一节 Vibe 微课作为复述主题"), h("select", { value: lessonId, onChange: (e) => { setLessonId(e.target.value); setResult(null); setAi(null); } },
+              lessons.length ? lessons.map((item) => h("option", { key: item.id, value: item.id }, `${item.subject || "微课"} · ${item.title}`)) : h("option", { value: "" }, "微课尚未加载，可直接自由复述"),
+            )),
+            h("label", { className: "cwb-tool-field cwb-tool-field-wide" }, h("span", null, `我的复述（${speechSupported ? "可语音，也可直接打字" : "当前环境不支持语音识别，请打字"}）`), h("textarea", { rows: 5, value: transcript + (interim ? ` ${interim}` : ""), onChange: (e) => { setTranscript(e.target.value); finalRef.current = e.target.value; }, placeholder: "合上资料，用自己的话讲清这节的核心概念、公式条件和例子……" })),
+          ),
+          points.length ? h("details", { className: "cwb-tool-points" }, h("summary", null, `这节原本要覆盖的知识点（${points.length} 条，评估前尽量别展开）`), h("ul", null, points.map((p, i) => h("li", { key: i }, p)))) : null,
+          error ? h("div", { className: "cwb-tool-error", role: "alert" }, error) : null,
+          h("div", { className: "cwb-tool-row" },
+            h("button", { type: "button", className: `cwb-tool-btn${listening ? " is-danger-ghost" : ""}`, onClick: listening ? stopListen : startListen }, listening ? "■ 停止录音" : "● 开始语音复述"),
+            h("button", { type: "button", className: "cwb-tool-btn is-primary", onClick: evaluate }, "评估复述覆盖率"),
+            h("button", { type: "button", className: "cwb-tool-btn", disabled: aiBusy || !transcript.trim(), onClick: () => void askAi() }, aiBusy ? "AI 点评中…" : "让 AI 点评遗漏点"),
+            h("span", { className: "cwb-tool-hint" }, "本地评估只算关键词覆盖，不等于老师评分；录音不落盘，只保存文本。"),
+          ),
+        ),
+        result ? h("div", { className: "cwb-tool-result" },
+          h("div", { className: "cwb-tool-result-head" }, h("b", null, `复述覆盖率${result.score == null ? "" : ` · ${result.score}%`}`), h("span", null, result.note || "")),
+          result.covered.length ? h("div", { className: "cwb-tool-result-block" }, h("b", null, `讲到了（${result.covered.length}）`), h("ul", null, result.covered.map((p, i) => h("li", { key: i }, p)))) : null,
+          result.missed.length ? h("div", { className: "cwb-tool-result-block is-warn" }, h("b", null, `还没讲到（${result.missed.length}）`), h("ul", null, result.missed.map((p, i) => h("li", { key: i }, p)))) : null,
+          ai ? (ai.error ? h("div", { className: "cwb-tool-error" }, `AI 点评不可用：${ai.error}`) : h("div", { className: "cwb-tool-ai-note" },
+            h("b", null, `AI 点评${ai.score != null ? ` · ${ai.score} 分` : ""}`),
+            ai.summary ? h("p", null, ai.summary) : null,
+            Array.isArray(ai.improvements) && ai.improvements.length ? h("ul", null, ai.improvements.map((x, i) => h("li", { key: i }, x))) : null,
+            Array.isArray(ai.next_steps) && ai.next_steps.length ? h("p", null, `下一步：${ai.next_steps.join("；")}`) : null,
+          )) : null,
+        ) : null,
+        history.length ? h("div", { className: "cwb-tool-history" },
+          h("b", null, "最近复述"),
+          history.slice(0, 6).map((row) => h("div", { key: row.id, className: "cwb-tool-history-row" },
+            h("div", null, h("b", null, row.lessonTitle), h("span", null, `${(row.at || "").slice(0, 16).replace("T", " ")} · ${row.result && row.result.score != null ? `${row.result.score}%` : "未评分"}`)),
+            h("button", { type: "button", className: "cwb-tool-btn is-mini is-danger-ghost", onClick: () => { v88PushTrash("tool:recitations", `语音复述：${row.lessonTitle}`, { item: row }); v88UpdateTools((cur) => ({ ...cur, recitations: cur.recitations.filter((x) => x.id !== row.id) })); props.onChanged(v88ReadTools()); props.onNotice("已移入回收站"); } }, "删除"),
+          )),
+        ) : null,
+      );
+    }
+
+    function StudyKaoyanPanel(props) {
+      const tools = props.tools || v88EmptyTools();
+      const defaults = {
+        school: "", major: "控制科学与工程", examDate: "", notes: "",
+        subjects: [
+          { name: "数学一", target: 120, mock: "", hours: "" },
+          { name: "英语一", target: 60, mock: "", hours: "" },
+          { name: "政治", target: 65, mock: "", hours: "" },
+          { name: "专业课", target: 115, mock: "", hours: "" },
+        ],
+      };
+      const [cfg, setCfg] = useState(() => ({ ...defaults, ...(tools.kaoyan || {}), subjects: Array.isArray(tools.kaoyan && tools.kaoyan.subjects) ? tools.kaoyan.subjects : defaults.subjects }));
+      const [saved, setSaved] = useState("");
+      const days = cfg.examDate ? Math.ceil((new Date(`${cfg.examDate}T00:00:00`).getTime() - new Date(`${v88TodayIso()}T00:00:00`).getTime()) / 86400000) : null;
+      const save = () => {
+        v88UpdateTools((cur) => ({ ...cur, kaoyan: cfg }));
+        props.onChanged(v88ReadTools());
+        setSaved("已保存到本机考研专项配置");
+        props.onNotice("考研专项配置已保存（只存本机，不改招生信息与台账）");
+      };
+      const updateSubject = (index, key, value) => setCfg((prev) => ({ ...prev, subjects: prev.subjects.map((row, i) => i === index ? { ...row, [key]: value } : row) }));
+      const exams = (tools.exams || []).filter((item) => item && item.submittedAt);
+      return h("div", { className: "cwb-tool-pane" },
+        h("div", { className: "cwb-tool-card" },
+          h("div", { className: "cwb-tool-card-head" }, h("b", null, "考研专项"), h("span", null, "目标校 / 科目目标 / 倒计时，只存本机")),
+          h("div", { className: "cwb-tool-form-grid" },
+            h("label", { className: "cwb-tool-field" }, h("span", null, "目标院校"), h("input", { value: cfg.school, onChange: (e) => setCfg({ ...cfg, school: e.target.value }), placeholder: "例如 合肥工业大学" })),
+            h("label", { className: "cwb-tool-field" }, h("span", null, "报考专业"), h("input", { value: cfg.major, onChange: (e) => setCfg({ ...cfg, major: e.target.value }) })),
+            h("label", { className: "cwb-tool-field" }, h("span", null, "初试日期（自己确认后填）"), h("input", { type: "date", value: cfg.examDate, onChange: (e) => setCfg({ ...cfg, examDate: e.target.value }) })),
+            h("label", { className: "cwb-tool-field" }, h("span", null, "倒计时"), h("div", { className: "cwb-tool-static" }, days == null ? "未填写考试日期" : days >= 0 ? `${days} 天` : `已过 ${Math.abs(days)} 天`)),
+            h("label", { className: "cwb-tool-field cwb-tool-field-wide" }, h("span", null, "备注（参考书目 / 复试科目等）"), h("textarea", { rows: 2, value: cfg.notes, onChange: (e) => setCfg({ ...cfg, notes: e.target.value }), placeholder: "招生人数、初试科目、复试线以目标校研究生院当年招生目录为准" })),
+          ),
+          h("div", { className: "cwb-tool-subjects" },
+            h("div", { className: "cwb-tool-subjects-head" }, h("b", null, "科目目标与模考"), h("span", null, "目标分为自定；最近模考分请按真实成绩填，留空就是未测")),
+            cfg.subjects.map((row, index) => h("div", { key: row.name || index, className: "cwb-tool-subject-row" },
+              h("input", { value: row.name, onChange: (e) => updateSubject(index, "name", e.target.value), "aria-label": "科目名" }),
+              h("label", null, h("span", null, "目标分"), h("input", { type: "number", min: 0, max: 150, value: row.target, onChange: (e) => updateSubject(index, "target", e.target.value) })),
+              h("label", null, h("span", null, "最近模考"), h("input", { type: "number", min: 0, max: 150, value: row.mock, onChange: (e) => updateSubject(index, "mock", e.target.value) })),
+              h("label", null, h("span", null, "每周 h"), h("input", { type: "number", min: 0, max: 80, value: row.hours, onChange: (e) => updateSubject(index, "hours", e.target.value) })),
+            )),
+          ),
+          saved ? h("div", { className: "cwb-tool-hint" }, saved) : null,
+          h("div", { className: "cwb-tool-row" },
+            h("button", { type: "button", className: "cwb-tool-btn is-primary", onClick: save }, "保存考研目标"),
+            h("span", { className: "cwb-tool-hint" }, "招生人数、科目代码、分数线、复试细则以目标校研究生院当年招生目录为准；这里只记你自己的规划。"),
+          ),
+        ),
+        h("div", { className: "cwb-tool-card" },
+          h("div", { className: "cwb-tool-card-head" }, h("b", null, "已有模考记录"), h("span", null, `${exams.length} 次`)),
+          exams.length ? h("div", { className: "cwb-tool-history" }, exams.slice(0, 6).map((exam) => h("div", { key: exam.id, className: "cwb-tool-history-row" },
+            h("div", null, h("b", null, exam.title), h("span", null, `${exam.correctCount}/${exam.questions.length} 题 · ${exam.score} 分`)),
+          ))) : h("div", { className: "cwb-tool-empty" }, "还没有已交卷的模考记录。到「模考」做完一套后，这里会自动出现真实成绩。"),
+        ),
+      );
+    }
+
+    function StudyPrintPanel(props) {
+      const tools = props.tools || v88EmptyTools();
+      const today = props.todayData || {};
+      const data = props.resourceData || {};
+      const formulaRows = Array.isArray(data.formulaRows) ? data.formulaRows : [];
+      const canvasRef = react.useRef(null);
+      const [notice, setNotice] = useState("");
+      const [ai, setAi] = useState(null);
+      const [aiBusy, setAiBusy] = useState(false);
+      const weekStart = (() => { const d = new Date(`${v88TodayIso()}T00:00:00`); d.setDate(d.getDate() - 6); return d.toISOString().slice(0, 10); })();
+      const recentExams = (tools.exams || []).filter((e) => e && e.submittedAt && Number(e.submittedAt) >= Date.now() - 7 * 86400000);
+      const recentRecites = (tools.recitations || []).filter((r) => r && Number(new Date(r.at || 0).getTime()) >= Date.now() - 7 * 86400000);
+      const evidence = today.evidence || {};
+      const evText = (key) => {
+        const ev = evidence[key];
+        if (!ev) return "—";
+        if (ev.value == null) return "样本不足";
+        return ev.label === "复习掌握项" ? `${ev.value}/${ev.total || 0}` : `${ev.value}%`;
+      };
+      const drawCard = () => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        const W = canvas.width, H = canvas.height;
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, "#1F2937"); grad.addColorStop(0.55, "#2B3A55"); grad.addColorStop(1, "#4A3B34");
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "rgba(255,255,255,0.08)"; ctx.beginPath(); ctx.arc(W - 60, 90, 160, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(231,166,127,0.18)"; ctx.beginPath(); ctx.arc(40, H - 80, 190, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#F4E9DC"; ctx.font = '700 44px "Microsoft YaHei", "PingFang SC", sans-serif';
+        ctx.fillText("本周学习周报", 56, 92);
+        ctx.fillStyle = "#CBB9A8"; ctx.font = '400 21px "Microsoft YaHei", sans-serif';
+        ctx.fillText(`${weekStart} — ${v88TodayIso()} · 真实记录生成`, 58, 132);
+        const examTitle = today.exam && today.exam.title ? today.exam.title : (today.exam && today.exam.date ? `${today.exam.name || "考试"} ${today.exam.days} 天` : "暂未设置考试");
+        ctx.fillStyle = "rgba(255,255,255,0.1)"; ctx.fillRect(56, 164, W - 112, 92);
+        ctx.fillStyle = "#F8EEE3"; ctx.font = '600 26px "Microsoft YaHei", sans-serif';
+        ctx.fillText(`目标：${today.active_subject || "未设置主攻科目"} · ${examTitle}`, 78, 202);
+        ctx.fillStyle = "#D8C7B8"; ctx.font = '400 19px "Microsoft YaHei", sans-serif';
+        ctx.fillText(`今日目标 ${today.goal && today.goal.minutes != null ? today.goal.minutes : 0} 分钟 · 已完成 ${today.secondary && today.secondary.today_minutes != null ? today.secondary.today_minutes : 0} 分钟`, 78, 236);
+        const cards = [
+          ["复习掌握", evText("mastery")],
+          ["复习完成率", evText("review_completion")],
+          ["错题过关率", evText("wrong_pass_rate")],
+          ["考纲覆盖率", evText("coverage")],
+        ];
+        cards.forEach(([label, val], index) => {
+          const x = 56 + (index % 2) * ((W - 112) / 2 + 10);
+          const y = 288 + Math.floor(index / 2) * 146;
+          const cw = (W - 112) / 2 - 10;
+          ctx.fillStyle = "rgba(255,255,255,0.09)"; ctx.fillRect(x, y, cw, 122);
+          ctx.fillStyle = "#D1BFB0"; ctx.font = '400 19px "Microsoft YaHei", sans-serif';
+          ctx.fillText(label, x + 20, y + 38);
+          ctx.fillStyle = "#FFFFFF"; ctx.font = '700 36px "Microsoft YaHei", sans-serif';
+          ctx.fillText(String(val), x + 20, y + 88);
+        });
+        ctx.fillStyle = "rgba(255,255,255,0.08)"; ctx.fillRect(56, 602, W - 112, 136);
+        ctx.fillStyle = "#E7B99D"; ctx.font = '600 21px "Microsoft YaHei", sans-serif';
+        ctx.fillText("本周动作", 78, 638);
+        ctx.fillStyle = "#F4E9DC"; ctx.font = '400 19px "Microsoft YaHei", sans-serif';
+        ctx.fillText(`模考 ${recentExams.length} 次 · 语音复述 ${recentRecites.length} 次 · 课堂捕获 ${(tools.captures || []).filter((c) => new Date(c.at || 0).getTime() >= Date.now() - 7 * 86400000).length} 次`, 78, 674);
+        ctx.fillStyle = "#CBB9A8"; ctx.fillText(today.next_action && today.next_action.label ? `下一步：${String(today.next_action.label).slice(0, 30)}` : "下一步：先完成今天最小的一项任务", 78, 708);
+        ctx.fillStyle = "#A9988C"; ctx.font = '400 17px "Microsoft YaHei", sans-serif';
+        ctx.fillText("DSH 学习工作台 · 数据来自本机看板 / 台账，样本不足处不估算", 58, H - 42);
+      };
+      react.useEffect(() => { drawCard(); }, [today && today.date, today && today.secondary && today.secondary.today_minutes, tools.exams.length, tools.recitations.length]);
+      const downloadCard = () => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        try {
+          canvas.toBlob((blob) => {
+            if (!blob) { setNotice("分享卡导出失败"); return; }
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url; a.download = `学习周报-${v88TodayIso()}.png`;
+            document.body.appendChild(a); a.click(); a.remove();
+            window.setTimeout(() => URL.revokeObjectURL(url), 3000);
+            setNotice("已生成周报分享卡 PNG（只含真实学习记录，不含隐私配置）");
+          }, "image/png");
+        } catch { setNotice("分享卡导出失败，请改用截图"); }
+      };
+      const printWrongBook = async () => {
+        try {
+          const content = await v88FetchNoteContent();
+          v88PrintHtml("错题本", `<h1>错题本</h1>${markdownToHtml(content)}`);
+          setNotice("已打开打印预览，可在系统对话框选择「另存为 PDF」");
+        } catch (err) { setNotice(`读取错题本失败：${err && err.message ? err.message : err}`); }
+      };
+      const printFormulas = () => {
+        if (!formulaRows.length) { setNotice("还没有公式卡片数据"); return; }
+        const html = `<h1>公式卡片</h1><p class="muted">来自 05-工具\\公式卡片.csv · ${formulaRows.length} 张</p>` + formulaRows.map((row, i) => `<div class="q"><b>${i + 1}. ${v88HtmlEscape(row.front)}</b><div class="ans">${v88HtmlEscape(row.back)}</div>${row.tag ? `<div class="muted">${v88HtmlEscape(row.tag)}</div>` : ""}</div>`).join("");
+        v88PrintHtml("公式卡片", html);
+        setNotice("已打开公式卡片打印预览");
+      };
+      const printReport = () => {
+        const html = `<h1>学习周报 · ${v88TodayIso()}</h1><p class="muted">${weekStart} — ${v88TodayIso()} · 数据来自本机真实台账</p>` +
+          `<h2>学习证据</h2><table><tr><th>指标</th><th>数值</th><th>样本 / 说明</th></tr>` +
+          `<tr><td>复习掌握</td><td>${v88HtmlEscape(evText("mastery"))}</td><td>${v88HtmlEscape((evidence.mastery && evidence.mastery.note) || "")}</td></tr>` +
+          `<tr><td>复习完成率</td><td>${v88HtmlEscape(evText("review_completion"))}</td><td>${v88HtmlEscape((evidence.review_completion && evidence.review_completion.note) || "")}</td></tr>` +
+          `<tr><td>错题过关率</td><td>${v88HtmlEscape(evText("wrong_pass_rate"))}</td><td>${v88HtmlEscape((evidence.wrong_pass_rate && evidence.wrong_pass_rate.note) || "")}</td></tr>` +
+          `<tr><td>考纲覆盖率</td><td>${v88HtmlEscape(evText("coverage"))}</td><td>${v88HtmlEscape((evidence.coverage && evidence.coverage.note) || "")}</td></tr></table>` +
+          `<h2>本周动作</h2><p>已交卷模考 ${recentExams.length} 次；语音复述 ${recentRecites.length} 次。</p>` +
+          `<h2>今日重点</h2><p>${v88HtmlEscape(today.next_action && today.next_action.label || "暂无真实任务记录")}</p>`;
+        v88PrintHtml("学习周报", html);
+        setNotice("已打开周报打印预览");
+      };
+      const askWeeklyAi = async () => {
+        if (aiBusy) return;
+        setAiBusy(true); setAi(null);
+        const context = [
+          `周报范围：${weekStart} 至 ${v88TodayIso()}`,
+          `主攻科目：${today.active_subject || "未设置"}`,
+          `考试：${today.exam ? `${today.exam.name || "考试"} ${today.exam.date || ""}（${today.exam.days} 天）` : "未设置"}`,
+          `今日目标：${today.goal && today.goal.minutes || 0} 分钟；今日已完成：${today.secondary && today.secondary.today_minutes || 0} 分钟`,
+          `学习证据：复习掌握 ${evText("mastery")}（样本 ${evidence.mastery && evidence.mastery.sample || 0}）；复习完成率 ${evText("review_completion")}；错题过关率 ${evText("wrong_pass_rate")}；考纲覆盖率 ${evText("coverage")}`,
+          `本周模考 ${recentExams.length} 次；语音复述 ${recentRecites.length} 次。`,
+          "请只依据这些数字点评，样本不足要明说，不要编造学习时长或排名。",
+        ].join("\n");
+        const res = await v88StudyAi("coach", { kind: "weekly", context });
+        setAiBusy(false);
+        if (!res.ok) { setAi({ error: res.error || "AI 点评不可用" }); return; }
+        setAi(res.data || {});
+      };
+      return h("div", { className: "cwb-tool-pane" },
+        h("div", { className: "cwb-tool-two-col" },
+          h("div", { className: "cwb-tool-card" },
+            h("div", { className: "cwb-tool-card-head" }, h("b", null, "周报分享卡"), h("span", null, "真实记录生成 · 本地导出 PNG")),
+            h("canvas", { ref: canvasRef, width: 720, height: 960, className: "cwb-tool-share-canvas", "aria-label": "周报分享卡预览" }),
+            h("div", { className: "cwb-tool-row" },
+              h("button", { type: "button", className: "cwb-tool-btn is-primary", onClick: downloadCard }, "下载周报分享卡 PNG"),
+              h("button", { type: "button", className: "cwb-tool-btn", disabled: aiBusy, onClick: () => void askWeeklyAi() }, aiBusy ? "AI 点评中…" : "AI 周报点评"),
+              h("button", { type: "button", className: "cwb-tool-btn", onClick: printReport }, "打印 / 存 PDF"),
+            ),
+            ai ? (ai.error ? h("div", { className: "cwb-tool-error" }, `AI 点评不可用：${ai.error}`) : h("div", { className: "cwb-tool-ai-note" },
+              h("b", null, "AI 周报点评"), ai.summary ? h("p", null, ai.summary) : null,
+              Array.isArray(ai.strengths) && ai.strengths.length ? h("p", null, `做得好的：${ai.strengths.join("；")}`) : null,
+              Array.isArray(ai.improvements) && ai.improvements.length ? h("p", null, `要补的：${ai.improvements.join("；")}`) : null,
+            )) : null,
+          ),
+          h("div", { className: "cwb-tool-card" },
+            h("div", { className: "cwb-tool-card-head" }, h("b", null, "打印 / 存为 PDF"), h("span", null, "浏览器打印对话框里选「另存为 PDF」")),
+            h("div", { className: "cwb-tool-print-list" },
+              h("button", { type: "button", className: "cwb-tool-print-item", onClick: () => void printWrongBook() }, h("b", null, "错题本"), h("span", null, "读取真实 01-自动控制原理\\错题本.md，原文件不改")),
+              h("button", { type: "button", className: "cwb-tool-print-item", onClick: printFormulas }, h("b", null, `公式卡片（${formulaRows.length} 张）`), h("span", null, "Anki CSV 正面 / 背面，适合考前速览")),
+              h("button", { type: "button", className: "cwb-tool-print-item", onClick: printReport }, h("b", null, "学习周报"), h("span", null, "学习证据 + 本周真实动作")),
+            ),
+            h("div", { className: "cwb-tool-hint" }, "打印内容只包含选中文档，不打印工作台导航；不会自动保存或上传文件。"),
+          ),
+        ),
+        notice || props.notice ? h("div", { className: "cwb-tool-hint" }, notice || props.notice) : null,
+      );
+    }
+
+    function StudyTrashPanel(props) {
+      const [trash, setTrash] = useState(() => v88ReadTrash());
+      const [msg, setMsg] = useState("");
+      react.useEffect(() => {
+        const sync = () => setTrash(v88ReadTrash());
+        window.addEventListener("dsh-control-workbench:trash-change", sync);
+        return () => window.removeEventListener("dsh-control-workbench:trash-change", sync);
+      }, []);
+      const kindLabel = (kind) => {
+        const map = { "tool:handwrites": "手写批改", "tool:variants": "变式题", "tool:exams": "模考", "tool:captures": "课堂捕获", "tool:recitations": "语音复述", "hub-note": "知识点笔记" };
+        return map[kind] || kind || "条目";
+      };
+      const restore = (id) => {
+        const res = v88RestoreTrash(id);
+        setMsg(res.message);
+        setTrash(v88ReadTrash());
+        if (res.ok) { props.onChanged(v88ReadTools()); props.onNotice(res.message); }
+      };
+      return h("div", { className: "cwb-tool-pane" },
+        h("div", { className: "cwb-tool-card" },
+          h("div", { className: "cwb-tool-card-head" }, h("b", null, "回收站"), h("span", null, `${trash.length} 项 · 只保留工作台工具箱产生的本地记录`)),
+          h("div", { className: "cwb-tool-hint" }, "删除的手写批改、变式题、模考、课堂捕获、语音复述会先放在这里，可恢复；不会自动清理你的真实笔记、错题本与台账。"),
+          msg ? h("div", { className: "cwb-tool-hint" }, msg) : null,
+          trash.length ? h("div", { className: "cwb-tool-history" }, trash.map((item) => h("div", { key: item.id, className: "cwb-tool-history-row" },
+            h("div", null, h("b", null, item.label), h("span", null, `${kindLabel(item.kind)} · ${(item.at || "").slice(0, 16).replace("T", " ")}`)),
+            h("button", { type: "button", className: "cwb-tool-btn is-mini", onClick: () => restore(item.id) }, "恢复"),
+            h("button", { type: "button", className: "cwb-tool-btn is-mini is-danger-ghost", onClick: () => { v88RemoveTrash(item.id); setTrash(v88ReadTrash()); setMsg("已永久移除这一项"); } }, "彻底删除"),
+          ))) : h("div", { className: "cwb-tool-empty" }, "回收站是空的。工具箱里删除记录后会先出现在这里。"),
+        ),
+      );
+    }
+
+    function StudyToolbox(props) {
+      const [tab, setTab] = useState(props.initialTab || "handwrite");
+      const [tools, setTools] = useState(() => v88ReadTools());
+      const [notice, setNotice] = useState("");
+      const refresh = (next) => setTools(next || v88ReadTools());
+      const showNotice = (text) => { setNotice(String(text || "")); };
+      const toolIntent = props.intent || null;
+      const toolIntentId = toolIntent && toolIntent.id ? toolIntent.id : null;
+      react.useEffect(() => {
+        if (toolIntent && toolIntent.toolTab && ["handwrite", "variant", "exam", "capture", "recite", "kaoyan", "print", "trash"].includes(toolIntent.toolTab)) {
+          setTab(toolIntent.toolTab);
+          setNotice("");
+        }
+      }, [toolIntentId]);
+      react.useEffect(() => {
+        const sync = () => setTools(v88ReadTools());
+        window.addEventListener("dsh-control-workbench:study-tools-change", sync);
+        window.addEventListener("storage", sync);
+        return () => { window.removeEventListener("dsh-control-workbench:study-tools-change", sync); window.removeEventListener("storage", sync); };
+      }, []);
+      const tabs = [
+        ["handwrite", "✎ 手写批改"],
+        ["variant", "✦ 变式题"],
+        ["exam", "⏱ 模考"],
+        ["capture", "◉ 课堂捕获"],
+        ["recite", "★ 语音复述"],
+        ["kaoyan", "◎ 考研专项"],
+        ["print", "⎙ 打印 / 周报卡"],
+        ["trash", "♻ 回收站"],
+      ];
+      const counts = {
+        handwrite: (tools.handwrites || []).length,
+        variant: (tools.variants || []).length,
+        exam: (tools.exams || []).length,
+        capture: (tools.captures || []).length,
+        recite: (tools.recitations || []).length,
+      };
+      const shared = { tools, onChanged: refresh, onNotice: showNotice, quizBank: props.quizBank, resourceData: props.resourceData, onAskAI: props.onAskAI, todayData: props.todayData };
+      return h("div", { className: "cwb-toolbox", "data-study-toolbox": "true" },
+        h("div", { className: "cwb-toolbox-head" },
+          h("div", null,
+            h("h4", null, "学习工具箱"),
+            h("p", null, "把做题之后真正会用到的事补齐：批改、变式、模考、课堂捕获、复述、打印与备考记录。所有新增记录先存本机，写入错题本 / 笔记前都有确认。"),
+          ),
+          h("div", { className: "cwb-toolbox-stats" }, h("span", null, `批改 ${counts.handwrite}`), h("span", null, `变式 ${counts.variant}`), h("span", null, `模考 ${counts.exam}`), h("span", null, `复述 ${counts.recite}`)),
+        ),
+        h("div", { className: "cwb-toolbox-tabs", role: "tablist", "aria-label": "学习工具箱分类" },
+          tabs.map(([id, label]) => h("button", {
+            key: id, type: "button", role: "tab", "aria-selected": tab === id ? "true" : "false",
+            className: `cwb-toolbox-tab${tab === id ? " is-on" : ""}`, "data-tool-tab": id,
+            onClick: () => { setTab(id); setNotice(""); },
+          }, label)),
+        ),
+        notice ? h("div", { className: "cwb-tool-notice", role: "status" }, notice) : null,
+        tab === "handwrite" ? h(StudyHandwritePanel, shared) : null,
+        tab === "variant" ? h(StudyVariantPanel, shared) : null,
+        tab === "exam" ? h(StudyExamPanel, shared) : null,
+        tab === "capture" ? h(StudyCapturePanel, shared) : null,
+        tab === "recite" ? h(StudyRecitePanel, shared) : null,
+        tab === "kaoyan" ? h(StudyKaoyanPanel, shared) : null,
+        tab === "print" ? h(StudyPrintPanel, shared) : null,
+        tab === "trash" ? h(StudyTrashPanel, shared) : null,
+      );
     }
 
     function VideoBackgroundPlayer() {
@@ -27899,6 +29542,70 @@ window.__ModuleLoader__.load({
           });
         });
       }
+      const hubPoints = Array.isArray(src.hubPoints) ? src.hubPoints : [];
+      hubPoints.forEach((point) => {
+        if (!point || !point.key || !text(point.title)) return;
+        add({
+          id: `hub:${point.key}`, branch: "studyhub", group: "知识点", glyph: "◎",
+          label: text(point.title), hint: join([point.subject || "未分类", point.kind === "vibe" ? "微课" : point.kind === "video" ? "网课" : point.kind === "map" ? "导图" : point.kind === "note" ? "笔记" : "薄弱点", "知识点中心 · 页内做题与错题"]),
+          keywords: join([point.title, point.subject, point.kind, point.action, "知识点 讲解 做题 错题 掌握"]),
+          intent: { pointKey: point.key },
+        });
+      });
+      const toolEntries = [
+        ["handwrite", "手写批改", "拍照或书写后按采分点批改，可入错题本"],
+        ["variant", "变式题", "从原题生成同知识点变式题与解析"],
+        ["exam", "模拟考试", "从真实题库抽题、计时、自动计分与错题入本"],
+        ["capture", "课堂捕获", "课堂中快速记重点、疑问、公式与作业，转学科笔记"],
+        ["recite", "语音复述", "按微课知识点脱稿复述，计算关键词覆盖率并给点评"],
+        ["kaoyan", "考研专项", "目标院校、倒计时、四科目标与模考记录（仅存本机）"],
+        ["print", "打印与周报分享卡", "生成周报分享卡 PNG，打印错题本 / 公式卡片 / 周报"],
+        ["trash", "学习工具回收站", "恢复或彻底删除学习工具箱记录"],
+      ];
+      toolEntries.forEach(([tabId, label, hint]) => add({
+        id: `tool:${tabId}`, branch: "resources", group: "学习工具", glyph: "⚒",
+        label, hint,
+        keywords: join([label, hint, "学习工具 工具箱 批改 变式 模考 课堂 复述 考研 打印 周报 回收站"]),
+        intent: { view: "tools", toolTab: tabId },
+      }));
+      const englishStore = src.english && typeof src.english === "object" ? src.english : {};
+      (Array.isArray(englishStore.words) ? englishStore.words : []).forEach((word) => {
+        if (!word || !text(word.word)) return;
+        add({
+          id: `english-word:${word.word}`, branch: "english", group: "英语学习", glyph: "EN",
+          label: text(word.word), hint: join(["词汇本", word.meaning, word.mastered ? "已掌握" : "学习中"]),
+          keywords: join([word.word, word.phonetic, word.meaning, word.example, "英语 单词 词汇"]),
+          intent: { englishTab: "words", englishQuery: text(word.word) },
+        });
+      });
+      (Array.isArray(englishStore.sentences) ? englishStore.sentences : []).forEach((item) => {
+        if (!item || !text(item.text || item.sentence)) return;
+        add({
+          id: `english-sentence:${item.id || text(item.text || item.sentence).slice(0, 24)}`, branch: "english", group: "英语学习", glyph: "EN",
+          label: text(item.text || item.sentence), hint: join(["长难句", item.analysis ? "已有 AI 精析" : "未精析", String(item.createdAt || "").slice(0, 10)]),
+          keywords: join([item.text, item.sentence, item.analysis, item.translation, "英语 长难句 句子"]),
+          intent: { englishTab: "sentences", englishQuery: text(item.text || item.sentence).slice(0, 60) },
+        });
+      });
+      (Array.isArray(englishStore.essays) ? englishStore.essays : []).forEach((item) => {
+        if (!item || !text(item.title || item.topic)) return;
+        add({
+          id: `english-essay:${item.id || text(item.title || item.topic).slice(0, 24)}`, branch: "english", group: "英语学习", glyph: "EN",
+          label: text(item.title || item.topic), hint: join(["写作批改", String(item.text || "").slice(0, 50), String(item.updatedAt || item.createdAt || "").slice(0, 10)]),
+          keywords: join([item.title, item.topic, item.text, item.feedback, "英语 作文 写作"]),
+          intent: { englishTab: "writing", englishQuery: text(item.title || item.topic).slice(0, 60) },
+        });
+      });
+      const wrongRows = Array.isArray(src.wrongRows) ? src.wrongRows : [];
+      wrongRows.forEach((row, idx) => {
+        if (!row || !text(row.summary)) return;
+        add({
+          id: `wrong:${row.rawIndex != null ? row.rawIndex : idx}:${text(row.summary).slice(0, 20)}`, branch: "dashboard", group: "错题本", glyph: "✗",
+          label: text(row.summary), hint: join([row.date, row.source, row.reminder || row.entry, "错题本 · 错因 " + (row.reason || "未标")]),
+          keywords: join([row.summary, row.source, row.reasonLabel, row.entry, row.reminder, row.date, "错题 错题本 重做"]),
+          intent: { target: "grid-subjects" },
+        });
+      });
       return items;
     }
 
@@ -33677,9 +35384,16 @@ window.__ModuleLoader__.load({
           : null,
       );
 
-      const toolsView = h("div", { className: "cwb-rl-view" },
-        h("div", { className: "cwb-rl-section-head" },
-          h("div", null, h("h4", null, "学习工具"), h("span", null, "学习驾驶舱与诊断脚本等辅助入口")),
+      const toolsView = h("div", { className: "cwb-rl-view cwb-rl-view-tools" },
+        h(StudyToolbox, {
+          quizBank: data.quiz || { questions: [], chapters: [] },
+          resourceData: data || {},
+          onAskAI: props.onAskAI,
+          todayData: props.todayData,
+          intent: props.intent || null,
+        }),
+        h("div", { className: "cwb-rl-section-head", style: { marginTop: "16px" } },
+          h("div", null, h("h4", null, "原有辅助入口"), h("span", null, "学习驾驶舱与诊断脚本等辅助入口")),
           h("div", { className: "cwb-rl-doc-actions" }, h("span", { className: "cwb-rl-section-count" }, `${toolDocs.length} 项`), h("button", { type: "button", className: "cwb-mini", onClick: () => setV65Modal({ view: "tools", editing: null }) }, "＋ 导入/新建")),
         ),
         toolDocs.length ? toolDocs.map(renderDocRow) : h("div", { className: "cwb-empty" }, "暂无学习工具。"),
@@ -33906,6 +35620,16 @@ window.__ModuleLoader__.load({
       const [subtitleError, setSubtitleError] = react.useState("");
       const [subtitleMenu, setSubtitleMenu] = react.useState(false);
       const [subtitleJob, setSubtitleJob] = react.useState(null);
+      const [subtitleCues, setSubtitleCues] = react.useState([]);
+      const [bilingualOn, setBilingualOn] = react.useState(() => readVideoPref("bilingual", "0") === "1");
+      const [translations, setTranslations] = react.useState(() => {
+        const raw = v88ReadJson(STUDY_TRANSLATE_KEY, {});
+        return raw && typeof raw === "object" ? raw : {};
+      });
+      const [translateBusy, setTranslateBusy] = react.useState(false);
+      const [translateError, setTranslateError] = react.useState("");
+      const [smartSpeed, setSmartSpeed] = react.useState(() => readVideoPref("smart", "0") === "1");
+      const [smartEffectiveRate, setSmartEffectiveRate] = react.useState(0);
       const [categoryOpen, setCategoryOpen] = react.useState(false);
       const [categoryDraft, setCategoryDraft] = react.useState("");
       const [categoryEdit, setCategoryEdit] = react.useState(null);
@@ -34268,6 +35992,13 @@ window.__ModuleLoader__.load({
       react.useEffect(() => { writeVideoPref(VIDEO_PREFS.next, autoplayNext ? "1" : "0"); }, [autoplayNext]);
       react.useEffect(() => { writeVideoPref(VIDEO_PREFS.background, background ? "1" : "0"); }, [background]);
       react.useEffect(() => { writeVideoPref(VIDEO_PREFS.subtitle, subtitleOn ? "1" : "0"); }, [subtitleOn]);
+      react.useEffect(() => { writeVideoPref("bilingual", bilingualOn ? "1" : "0"); }, [bilingualOn]);
+      react.useEffect(() => { writeVideoPref("smart", smartSpeed ? "1" : "0"); }, [smartSpeed]);
+      react.useEffect(() => {
+        const player = videoRef.current;
+        if (!player) return;
+        if (!smartSpeed) { player.playbackRate = rate; setSmartEffectiveRate(0); }
+      }, [smartSpeed, rate]);
       react.useEffect(() => { writeVideoPref(VIDEO_PREFS.fav, JSON.stringify(favoriteIds)); }, [favoriteIds]);
 
       react.useEffect(() => {
@@ -34276,6 +36007,8 @@ window.__ModuleLoader__.load({
         setSubtitleUrl("");
         setSubtitleLabel("");
         setSubtitleError("");
+        setSubtitleCues([]);
+        setTranslateError("");
         if (!selected || !selectedSubtitleUrl) {
           setSubtitleBusy(false);
           return undefined;
@@ -34292,6 +36025,7 @@ window.__ModuleLoader__.load({
             objectUrl = URL.createObjectURL(new Blob([vtt], { type: "text/vtt;charset=utf-8" }));
             setSubtitleUrl(objectUrl);
             setSubtitleLabel(selected.subtitle_name || "中文字幕");
+            setSubtitleCues(v88ParseSubtitleCues(raw));
           } catch (error) {
             if (!cancelled) setSubtitleError(`字幕载入失败：${error && error.message ? error.message : error}`);
           } finally {
@@ -34357,12 +36091,12 @@ window.__ModuleLoader__.load({
         if (!player) return undefined;
         const applyMode = () => {
           const tracks = player.textTracks ? Array.from(player.textTracks) : [];
-          for (const track of tracks) track.mode = subtitleOn && subtitleUrl ? "showing" : "hidden";
+          for (const track of tracks) track.mode = subtitleOn && subtitleUrl && !bilingualOn ? "showing" : "hidden";
         };
         applyMode();
         const timer = window.setTimeout(applyMode, 150);
         return () => window.clearTimeout(timer);
-      }, [subtitleOn, subtitleUrl, selectedId]);
+      }, [subtitleOn, subtitleUrl, selectedId, bilingualOn]);
 
       react.useEffect(() => {
         const openFromBackground = (detail) => {
@@ -35737,6 +37471,13 @@ window.__ModuleLoader__.load({
         const player = event.currentTarget;
         accumulateWatch(player);
         setCurrentTime(player.currentTime);
+        if (smartSpeed) {
+          const nextRate = v88SmartRate(rate, player.currentTime, subtitleCues, markers);
+          if (Math.abs((Number(player.playbackRate) || 1) - nextRate) > 0.01) player.playbackRate = nextRate;
+          if (Math.abs((Number(smartEffectiveRate) || 0) - nextRate) > 0.01) setSmartEffectiveRate(nextRate);
+        } else if (Math.abs((Number(player.playbackRate) || 1) - rate) > 0.01) {
+          player.playbackRate = rate;
+        }
         if (Number.isFinite(player.duration) && player.duration > 0) setDuration(player.duration);
         if (now - lastHistoryAt.current < 12000) return;
         lastHistoryAt.current = now;
@@ -36848,6 +38589,27 @@ const outlineZoomProps = (payload) => ({
         onStep: (delta) => setOutlineLightbox((prev) => outlineLightboxStep(prev, delta)),
       }) : null;
 
+      const activeSubtitleCue = bilingualOn && subtitleOn && subtitleUrl ? v88ActiveCue(subtitleCues, currentTime) : null;
+      const subtitleTarget = activeSubtitleCue && /[\u4e00-\u9fff]/.test(activeSubtitleCue.text) ? "en" : "zh";
+      const activeTranslationKey = activeSubtitleCue ? `${subtitleTarget}:${activeSubtitleCue.text}` : "";
+      const activeTranslation = activeTranslationKey ? (translations[activeTranslationKey] || "") : "";
+      const translateCurrentCue = async () => {
+        if (!activeSubtitleCue || !activeTranslationKey || translateBusy) return;
+        if (translations[activeTranslationKey]) return;
+        setTranslateBusy(true); setTranslateError("");
+        const res = await v88StudyAi("translate", { text: activeSubtitleCue.text, target: subtitleTarget }, { timeoutMs: 32000 });
+        if (res.ok && res.data && res.data.translation) {
+          const next = { ...(v88ReadJson(STUDY_TRANSLATE_KEY, {}) || {}), [activeTranslationKey]: String(res.data.translation).slice(0, 600) };
+          // 缓存上限 400 条，避免长期占满 localStorage
+          const keys = Object.keys(next);
+          if (keys.length > 400) keys.slice(0, keys.length - 400).forEach((k) => delete next[k]);
+          setTranslations(next);
+          v88WriteJson(STUDY_TRANSLATE_KEY, next);
+        } else {
+          setTranslateError(res.unavailable ? "AI 模型当前不可用，可先在设置里检查模型；原文与字幕不受影响。" : (res.error || "翻译失败"));
+        }
+        setTranslateBusy(false);
+      };
       const outlineModal = outlineOpen ? h("div", {
         className: "cwb-video-modal cwb-video-outline-mask",
         role: "dialog",
@@ -37063,6 +38825,7 @@ const outlineZoomProps = (payload) => ({
                               points.map((point, pointIndex) => h("li", { key: `p-${pointIndex}` }, point)),
                             ) : h("p", { className: "cwb-video-outline-points-empty" }, outlineKnowledgeEmptyText(chapter)),
                           ),
+                          h(VideoChapterQuiz, { videoId: (outlineState.outline && outlineState.outline.video_id) || "video", chapterKey, points }),
                           keys.length ? h("div", { className: "cwb-video-outline-keys" },
                             h("span", { className: "cwb-video-outline-keys-label" }, "重点"),
                             h("ul", null, keys.map((key, keyIndex) => h("li", { key: `k-${keyIndex}` }, key))),
@@ -37546,6 +39309,7 @@ const outlineZoomProps = (payload) => ({
                         h("div", { className: "cwb-video-outline-sec-label is-sub" }, isCatalog ? "本节知识点（待真实内容）" : (ai.status === "ok" ? "本地提炼要点（原文关键句）" : "本节知识点（本地提炼）")),
                         points.length ? h("ul", { className: "cwb-video-outline-points" }, points.map((point, pointIndex) => h("li", { key: `p-${pointIndex}` }, point))) : h("p", { className: "cwb-video-outline-points-empty" }, outlineKnowledgeEmptyText(chapter)),
                       ),
+                      h(VideoChapterQuiz, { videoId: (outlineTarget && outlineTarget.id) || (selected && selected.id) || "video", chapterKey, points }),
                       keys.length ? h("div", { className: "cwb-video-outline-keys" }, h("span", { className: "cwb-video-outline-keys-label" }, "重点"), h("ul", null, keys.map((key, keyIndex) => h("li", { key: `k-${keyIndex}` }, key)))) : null,
                       chapter.hint ? h("div", { className: "cwb-video-outline-hint" }, chapter.hint) : null,
                     ),
@@ -37752,11 +39516,21 @@ const outlineZoomProps = (payload) => ({
                           const player = videoRef.current;
                           if (!player || !player.textTracks) return;
                           for (const track of Array.from(player.textTracks)) {
-                            track.mode = subtitleOn ? "showing" : "hidden";
+                            track.mode = subtitleOn && !bilingualOn ? "showing" : "hidden";
                           }
                         },
                       }) : null,
                     ),
+                    activeSubtitleCue ? h("div", { className: "cwb-vplayer-bilingual", role: "status", "aria-live": "polite" },
+                      h("div", { className: "cwb-vplayer-bilingual-orig" }, activeSubtitleCue.text),
+                      activeTranslation
+                        ? h("div", { className: "cwb-vplayer-bilingual-trans" }, activeTranslation)
+                        : h("button", {
+                            type: "button", className: "cwb-vplayer-bilingual-btn", disabled: translateBusy,
+                            onClick: (event) => { event.stopPropagation(); void translateCurrentCue(); },
+                          }, translateBusy ? "AI 翻译中…" : `✦ ${subtitleTarget === "en" ? "点句译英" : "点句译中"}`),
+                      translateError ? h("span", { className: "cwb-vplayer-bilingual-err" }, translateError) : null,
+                    ) : null,
                     !playing ? h("button", {
                       type: "button",
                       className: "cwb-vplayer-bigplay",
@@ -37832,15 +39606,30 @@ const outlineZoomProps = (payload) => ({
                         onClick: () => setSubtitleMenu((value) => !value),
                         title: subtitleJobRunning ? "字幕（本地生成中…）" : "字幕",
                       }, "CC"),
+                      h("button", {
+                        type: "button",
+                        className: `cwb-vplayer-btn${bilingualOn ? " is-on" : ""}`,
+                        onClick: () => {
+                          setBilingualOn((value) => {
+                            const next = !value;
+                            setTranslateError("");
+                            if (next && !subtitleOn) setSubtitleOn(true);
+                            return next;
+                          });
+                        },
+                        title: bilingualOn ? "关闭双语点句（原字幕 + AI 点句翻译）" : "双语点句：保留原字幕，点句翻译当前句",
+                        "aria-pressed": bilingualOn ? "true" : "false",
+                      }, "双语"),
                       h("button", { type: "button", className: "cwb-vplayer-btn", onClick: toggleFullscreen, title: "全屏" }, "⛶"),
                     ),
                     h("div", { className: "cwb-vplayer-settings" },
                       h("button", { type: "button", className: "cwb-vplayer-toggle", onClick: resetVideoProgress, title: "清除本视频观看进度并回到开头（不影响笔记和节点）" }, "↺ 重看"),
                       h("button", { type: "button", className: `cwb-vplayer-toggle${loop ? " is-on" : ""}`, onClick: toggleLoop, title: "循环播放" }, "↻ 循环"),
                       h("button", { type: "button", className: `cwb-vplayer-toggle${autoplayNext ? " is-on" : ""}`, onClick: toggleAutoplayNext, title: "自动连播" }, "⏭ 连播"),
+                      h("button", { type: "button", className: `cwb-vplayer-toggle${smartSpeed ? " is-on" : ""}`, onClick: () => setSmartSpeed((value) => !value), title: "智能倍速：重点句 / 节点附近自动放慢，无字幕空档自动加速" }, "⚡ 智能倍速"),
                       h("button", { type: "button", className: `cwb-vplayer-toggle${keysOpen ? " is-on" : ""}`, onClick: () => setKeysOpen((value) => !value), title: "查看全部快捷键（?）" }, "⌨ 快捷键"),
                       h("button", { type: "button", className: `cwb-vplayer-toggle cwb-vplayer-bg${background ? " is-on" : ""}`, onClick: minimizePlayer, title: "后台播放：收起为悬浮音频条，切换标签也会继续" }, "🎧 后台播放"),
-                      h("span", { className: "cwb-vplayer-settings-tip" }, `${rate}x · ${loop ? "循环" : autoplayNext ? "连播" : "单集"} · 空格 播放 · ←→ ±5s · J L ±10s · 0–9 跳转 · S 标记 · ? 快捷键`),
+                      h("span", { className: "cwb-vplayer-settings-tip" }, `${rate}x${smartSpeed ? `（智能 ${smartEffectiveRate ? `${smartEffectiveRate}x` : "待播放"}）` : ""} · ${loop ? "循环" : autoplayNext ? "连播" : "单集"} · 空格 播放 · ←→ ±5s · J L ±10s · 0–9 跳转 · S 标记 · ? 快捷键`),
                     ),
                     h("div", { className: "cwb-vplayer-markrow" },
                       h("span", { className: "cwb-vplayer-marklabel" }, "节点"),
@@ -38906,6 +40695,9 @@ const overviewChoice = videoResumeChoice(videos);
       const [store, setStore] = react.useState(() => englishReadStore());
       const [tab, setTab] = react.useState("words");
       const [notice, setNotice] = react.useState("");
+      const [wordQuery, setWordQuery] = react.useState("");
+      const englishIntent = props && props.intent ? props.intent : null;
+      const englishIntentId = englishIntent && englishIntent.id ? englishIntent.id : null;
       const today = vibeLocalDateKey();
       const todayAct = (store.activity && store.activity[today]) || {};
       const daily = store.plan;
@@ -38926,8 +40718,16 @@ const overviewChoice = videoResumeChoice(videos);
 
       // 词汇
       const [wordForm, setWordForm] = react.useState({ word: "", phonetic: "", meaning: "", example: "" });
-      const [wordQuery, setWordQuery] = react.useState("");
       const [wordFilter, setWordFilter] = react.useState("all");
+      react.useEffect(() => {
+        if (!englishIntent || !englishIntent.englishTab) return;
+        const nextTab = ["words", "sentences", "writing", "plan"].includes(englishIntent.englishTab) ? englishIntent.englishTab : "words";
+        setTab(nextTab);
+        if (englishIntent.englishQuery) {
+          if (nextTab === "words") setWordQuery(String(englishIntent.englishQuery));
+          setNotice(`已定位到英语学习 · ${nextTab === "words" ? "词汇本" : nextTab === "sentences" ? "长难句" : nextTab === "writing" ? "写作批改" : "训练计划"}`);
+        }
+      }, [englishIntentId]);
       const [review, setReview] = react.useState(null);
       const submitWord = (event) => {
         if (event && typeof event.preventDefault === "function") event.preventDefault();
@@ -39415,6 +41215,153 @@ const overviewChoice = videoResumeChoice(videos);
       );
     }
 
+    function v88SimCurve(kind, params) {
+      const N = 240;
+      const points = [];
+      if (kind === "first") {
+        const T = Math.max(0.05, Number(params.T) || 1);
+        const span = Math.max(6, T * 6);
+        for (let i = 0; i <= N; i += 1) {
+          const t = (i / N) * span;
+          points.push([t, 1 - Math.exp(-t / T)]);
+        }
+        return {
+          points, xMax: span, yMax: 1.25,
+          stats: [
+            ["时间常数 T", `${T.toFixed(2)} s`],
+            ["达到 63.2%", `t ≈ ${T.toFixed(2)} s`],
+            ["调节时间（±2%）", `≈ ${(4 * T).toFixed(2)} s`],
+          ],
+          note: "一阶惯性环节 G(s)=1/(Ts+1) 的单位阶跃响应：y(t)=1−e^(−t/T)。T 越大上升越慢。",
+        };
+      }
+      if (kind === "second") {
+        const zeta = Math.max(0.02, Number(params.zeta) || 0.4);
+        const wn = Math.max(0.2, Number(params.wn) || 2);
+        const span = Math.max(4, Math.min(16, 8 / Math.max(0.2, zeta * wn)));
+        let peak = 0;
+        for (let i = 0; i <= N; i += 1) {
+          const t = (i / N) * span;
+          let y;
+          if (Math.abs(zeta - 1) < 0.015) {
+            y = 1 - Math.exp(-wn * t) * (1 + wn * t);
+          } else if (zeta < 1) {
+            const wd = wn * Math.sqrt(1 - zeta * zeta);
+            y = 1 - Math.exp(-zeta * wn * t) * (Math.sin(wd * t + Math.acos(zeta)) / Math.sqrt(1 - zeta * zeta));
+          } else {
+            const root = Math.sqrt(zeta * zeta - 1);
+            const p1 = -zeta * wn + wn * root;
+            const p2 = -zeta * wn - wn * root;
+            y = 1 + (p2 * Math.exp(p1 * t) - p1 * Math.exp(p2 * t)) / (p1 - p2);
+          }
+          if (Number.isFinite(y)) { points.push([t, y]); if (y > peak) peak = y; }
+        }
+        const damp = zeta < 1
+          ? [["阻尼比 ζ", zeta.toFixed(2)], ["自然频率 ωn", `${wn.toFixed(2)} rad/s`], ["超调量", `${Math.max(0, ((peak - 1) * 100)).toFixed(1)}%`], ["峰值时间", `${(Math.PI / (wn * Math.sqrt(1 - zeta * zeta))).toFixed(2)} s`]]
+          : [["阻尼比 ζ", zeta.toFixed(2)], ["自然频率 ωn", `${wn.toFixed(2)} rad/s`], ["超调量", "≈ 0%（过阻尼/临界）"], ["特征", zeta > 1.015 ? "两个负实极点" : "二阶临界阻尼"]];
+        return {
+          points, xMax: span, yMax: Math.max(1.25, Math.min(2.4, peak + 0.15)), stats: damp,
+          note: "标准二阶系统 G(s)=ωn²/(s²+2ζωn·s+ωn²) 的单位阶跃响应。ζ 越小超调越大，ωn 主要影响速度。",
+        };
+      }
+      const Kp = Math.max(0.05, Number(params.Kp) || 1.6);
+      const Ki = Math.max(0.01, Number(params.Ki) || 0.6);
+      const Kd = Math.max(0, Number(params.Kd) || 0.25);
+      const span = 12;
+      const dt = span / N;
+      let x1 = 0, x2 = 0, x3 = 0, peak = 0, unstable = false;
+      const deriv = (a, b, c) => [b, c, Ki * (1 - a) - Kp * b - (1 + Kd) * c];
+      for (let i = 0; i <= N; i += 1) {
+        const t = i * dt;
+        if (!Number.isFinite(x1) || Math.abs(x1) > 50) { unstable = true; break; }
+        points.push([t, x1]);
+        if (x1 > peak) peak = x1;
+        const k1 = deriv(x1, x2, x3);
+        const k2 = deriv(x1 + dt / 2 * k1[0], x2 + dt / 2 * k1[1], x3 + dt / 2 * k1[2]);
+        const k3 = deriv(x1 + dt / 2 * k2[0], x2 + dt / 2 * k2[1], x3 + dt / 2 * k2[2]);
+        const k4 = deriv(x1 + dt * k3[0], x2 + dt * k3[1], x3 + dt * k3[2]);
+        x1 += dt / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);
+        x2 += dt / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
+        x3 += dt / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]);
+      }
+      const stable = !unstable && Kp > Ki / (1 + Kd);
+      let settle = null;
+      if (stable && points.length) {
+        for (let i = 0; i < points.length; i += 1) {
+          const rest = points.slice(i);
+          if (rest.every((p) => Math.abs(p[1] - 1) <= 0.02)) { settle = points[i][0]; break; }
+        }
+      }
+      return {
+        points, xMax: span, yMax: Math.max(1.25, Math.min(2.6, peak + 0.2)), stats: [
+          ["Kp / Ki / Kd", `${Kp.toFixed(2)} / ${Ki.toFixed(2)} / ${Kd.toFixed(2)}`],
+          ["稳定性（Routh）", stable ? "稳定：Kp > Ki / (1+Kd)" : "不稳定：阶跃响应发散"],
+          ["超调量", unstable ? "—" : `${Math.max(0, ((peak - 1) * 100)).toFixed(1)}%`],
+          ["调节时间（±2%）", unstable ? "—" : (settle == null ? "12 s 内未进入 ±2%" : `≈ ${settle.toFixed(2)} s`)],
+        ],
+        note: "示例被控对象 G(s)=1/[s(s+1)]，PID 控制器 C(s)=Kp+Ki/s+Kd·s；闭环特征式 s³+(1+Kd)s²+Kp·s+Ki。仅用于观察参数趋势，不代表具体课程题目的对象。",
+      };
+    }
+
+    function VibeSimLab(props) {
+      const lesson = props.lesson || {};
+      const steps = Array.isArray(props.steps) ? props.steps : [];
+      const text = [lesson.title, lesson.goal, ...steps.map((s) => `${s && s.title ? s.title : ""} ${s && s.body ? s.body : ""}`)].join(" ");
+      const recommended = /PID|比例.*积分.*微分|校正/.test(text) ? "pid" : (/二阶|阻尼|超调|自然频率|ωn/.test(text) ? "second" : "first");
+      const [tab, setTab] = react.useState(recommended);
+      const [params, setParams] = react.useState({ T: 1, zeta: 0.35, wn: 2.4, Kp: 1.6, Ki: 0.6, Kd: 0.25 });
+      const sim = v88SimCurve(tab, params);
+      const W = 480, H = 170, padL = 34, padR = 12, padT = 12, padB = 24;
+      const px = (t) => padL + (t / Math.max(0.001, sim.xMax)) * (W - padL - padR);
+      const py = (y) => H - padB - ((y - Math.min(0, ...sim.points.map((p) => p[1]))) / Math.max(0.1, sim.yMax)) * (H - padT - padB);
+      const poly = sim.points.map((p) => `${px(p[0]).toFixed(1)},${py(p[1]).toFixed(1)}`).join(" ");
+      const yZero = py(0);
+      const yOne = py(1);
+      const field = (key, label, min, max, step) => h("label", { className: "cwb-vibe-sim-field", key },
+        h("span", null, label, h("b", null, Number(params[key]).toFixed(2))),
+        h("input", { type: "range", min, max, step, value: params[key], "data-sim-param": key, onChange: (e) => setParams((prev) => ({ ...prev, [key]: Number(e.target.value) })) }),
+      );
+      const resetSim = () => setParams({ T: 1, zeta: 0.35, wn: 2.4, Kp: 1.6, Ki: 0.6, Kd: 0.25 });
+      return h("div", { className: "cwb-vibe-sim", "data-sim": tab, "aria-label": "可拖参数仿真" },
+        h("div", { className: "cwb-vibe-sim-head" },
+          h("div", null, h("b", null, "可拖参数仿真"), h("span", null, "拖动参数观察真实计算曲线（本机计算，不调用模型）")),
+          h("div", { className: "cwb-vibe-sim-tabs", role: "tablist" },
+            [["first", "一阶 · 时间常数 T"], ["second", "二阶 · ζ / ωn"], ["pid", "PID · Kp/Ki/Kd"]].map(([id, label]) => h("button", {
+              key: id, type: "button", role: "tab", "aria-selected": tab === id,
+              className: `cwb-vibe-sim-tab${tab === id ? " is-on" : ""}`, "data-sim-tab": id,
+              onClick: () => setTab(id),
+            }, label)),
+          ),
+        ),
+        h("div", { className: "cwb-vibe-sim-body" },
+          h("div", { className: "cwb-vibe-sim-plot" },
+            h("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${tab} 阶跃响应曲线` },
+              h("line", { x1: padL, y1: H - padB, x2: W - padR, y2: H - padB, className: "cwb-vibe-sim-axis" }),
+              h("line", { x1: padL, y1: padT, x2: padL, y2: H - padB, className: "cwb-vibe-sim-axis" }),
+              h("line", { x1: padL, y1: yOne, x2: W - padR, y2: yOne, className: "cwb-vibe-sim-ref" }),
+              h("text", { x: W - padR, y: Math.max(padT + 10, yOne - 4), textAnchor: "end", className: "cwb-vibe-sim-label" }, "目标值 1"),
+              h("text", { x: padL, y: H - 7, className: "cwb-vibe-sim-label" }, "0 s"),
+              h("text", { x: W - padR, y: H - 7, textAnchor: "end", className: "cwb-vibe-sim-label" }, `${sim.xMax.toFixed(1)} s`),
+              h("polyline", { points: poly, className: "cwb-vibe-sim-curve", fill: "none" }),
+            ),
+            h("p", { className: "cwb-vibe-sim-note" }, sim.note),
+          ),
+          h("div", { className: "cwb-vibe-sim-controls" },
+            tab === "first" ? field("T", "时间常数 T（s）", 0.1, 3, 0.05) : null,
+            tab === "second" ? field("zeta", "阻尼比 ζ", 0.05, 1.2, 0.01) : null,
+            tab === "second" ? field("wn", "自然频率 ωn（rad/s）", 0.5, 8, 0.1) : null,
+            tab === "pid" ? field("Kp", "比例 Kp", 0.1, 5, 0.05) : null,
+            tab === "pid" ? field("Ki", "积分 Ki", 0.05, 3, 0.05) : null,
+            tab === "pid" ? field("Kd", "微分 Kd", 0, 2, 0.05) : null,
+            h("div", { className: "cwb-vibe-sim-stats" },
+              sim.stats.map(([k, v]) => h("div", { key: k }, h("span", null, k), h("b", null, v))),
+            ),
+            h("button", { type: "button", className: "cwb-vibe-mini", onClick: resetSim }, "恢复默认参数"),
+          ),
+        ),
+      );
+    }
+
     function VibeLearningPanel(props) {
       const vibeIntent = props && props.intent ? props.intent : null;
       const vibeIntentId = vibeIntent && vibeIntent.id ? vibeIntent.id : null;
@@ -39438,6 +41385,7 @@ const overviewChoice = videoResumeChoice(videos);
       const [lessonQuery, setLessonQuery] = react.useState("");
       const [lessonStatus, setLessonStatus] = react.useState("all");
       const [notice, setNotice] = react.useState("");
+      const [prepReview, setPrepReview] = react.useState({ status: "idle", data: null, error: "" });
       const lessonSearchRef = react.useRef(null);
       const bodyRef = react.useRef(null);
       const stageRef = react.useRef(null);
@@ -39541,6 +41489,7 @@ const overviewChoice = videoResumeChoice(videos);
         setSelection(null);
         setAsk(null);
         setAskStatus("idle");
+        setPrepReview({ status: "idle", data: null, error: "" });
       }, [lessonId]);
 
       const completedCount = lessons.filter((item) => progress.completed && progress.completed[item.id]).length;
@@ -39817,6 +41766,22 @@ const overviewChoice = videoResumeChoice(videos);
         setNotice(count ? `课程库已刷新：${count} 节。` : "刷新失败，检查 05-工具\\可视化课程 下的 JSON。");
       };
 
+      const reviewLessonPrep = async () => {
+        if (!lesson || prepReview.status === "loading") return;
+        const context = [
+          `课程标题：${lesson.title || ""}`,
+          `科目：${lesson.subject || ""}`,
+          `本课目标：${lesson.goal || "（未填写）"}`,
+          `步骤数：${steps.length}`,
+          ...steps.map((item, idx) => `第 ${idx + 1} 步：${item.title || ""}｜正文：${String(item.body || "").slice(0, 260)}｜一句话：${item.takeaway || ""}｜配图类型：${item.visual && item.visual.type ? item.visual.type : "未提供"}`),
+          `关键点：${(Array.isArray(lesson.keyPoints) ? lesson.keyPoints : []).map((k) => k.label || "").filter(Boolean).join("；") || "（未填写）"}`,
+        ].join("\n").slice(0, 5200);
+        setPrepReview({ status: "loading", data: null, error: "" });
+        const res = await v88StudyAi("coach", { kind: "prep", context });
+        if (res.ok) setPrepReview({ status: "ok", data: res.data || {}, error: "" });
+        else setPrepReview({ status: "error", data: null, error: res.error || "AI 暂不可用", unavailable: Boolean(res.unavailable) });
+      };
+
       const totalPercent = steps.length ? Math.round((safeStep + 1) / steps.length * 100) : 0;
       const done = Boolean(progress.completed && lesson && progress.completed[lesson.id]);
       const lessonFollowups = lesson && progress.followups && Array.isArray(progress.followups[lesson.id]) ? progress.followups[lesson.id] : [];
@@ -40024,6 +41989,12 @@ const overviewChoice = videoResumeChoice(videos);
                 }, "复制本课要点"),
                 h("button", {
                   type: "button", className: "cwb-vibe-mini",
+                  title: "让 AI 从目标、步骤、配图与关键点给这份备课方案打分",
+                  disabled: prepReview.status === "loading",
+                  onClick: () => { void reviewLessonPrep(); },
+                }, prepReview.status === "loading" ? "AI 评分中…" : "✦ AI 备课评分"),
+                h("button", {
+                  type: "button", className: "cwb-vibe-mini",
                   title: "编辑本课标题、分类、章节、标签或步骤",
                   onClick: () => setV65VibeModal({ editing: lesson.custom ? { mode: "custom", id: lesson.id, item: lesson } : { mode: "override", id: lesson.id, item: lesson } }),
                 }, "✎ 编辑本课"),
@@ -40062,6 +42033,23 @@ const overviewChoice = videoResumeChoice(videos);
               ),
               h(VibeVisual, { visual: current.visual, accent, uid: `${lesson.id}-${safeStep}` }),
             ),
+            h(VibeSimLab, { key: `${lesson.id}-${safeStep}-sim`, lesson, steps, current }),
+            prepReview.status !== "idle" ? h("div", { className: `cwb-vibe-prep-review is-${prepReview.status}`, "data-prep-review": prepReview.status },
+              h("div", { className: "cwb-vibe-prep-review-head" },
+                h("b", null, "AI 备课评分"),
+                prepReview.data && prepReview.data.score != null ? h("span", { className: "cwb-vibe-prep-score" }, `${prepReview.data.score} / 100`) : null,
+                h("button", { type: "button", className: "cwb-vibe-mini", onClick: () => setPrepReview({ status: "idle", data: null, error: "" }) }, "收起"),
+              ),
+              prepReview.status === "loading" ? h("p", null, "正在依据本课目标、步骤、配图与关键点评分…") : null,
+              prepReview.status === "error" ? h("p", { className: "cwb-vibe-prep-err" }, `${prepReview.unavailable ? "AI 模型当前不可用" : "评分失败"}：${prepReview.error}。可继续按结构化标准自查：目标是否可测、每步是否只讲一个概念、是否有例题/检测、内容是否来自真实资料。`) : null,
+              prepReview.status === "ok" ? h("div", { className: "cwb-vibe-prep-body" },
+                prepReview.data.summary ? h("p", null, prepReview.data.summary) : null,
+                Array.isArray(prepReview.data.strengths) && prepReview.data.strengths.length ? h("div", null, h("em", null, "优点"), h("ul", null, prepReview.data.strengths.map((x, i) => h("li", { key: i }, x)))) : null,
+                Array.isArray(prepReview.data.improvements) && prepReview.data.improvements.length ? h("div", null, h("em", null, "可改进"), h("ul", null, prepReview.data.improvements.map((x, i) => h("li", { key: i }, x)))) : null,
+                Array.isArray(prepReview.data.next_steps) && prepReview.data.next_steps.length ? h("div", null, h("em", null, "下一步"), h("ul", null, prepReview.data.next_steps.map((x, i) => h("li", { key: i }, x)))) : null,
+              ) : null,
+              prepReview.status === "ok" ? h("p", { className: "cwb-vibe-sim-note" }, "评分来自 AI 对本课结构的阅读，只作备课参考，不等于教学效果或学习证据。") : null,
+            ) : null,
             h("div", { className: "cwb-vibe-stage-foot" },
               h("button", { type: "button", className: "cwb-vibe-btn ghost", disabled: safeStep === 0, onClick: () => goStep(safeStep - 1) }, "← 上一步"),
               h("span", { className: "cwb-vibe-keys", title: "键盘：← → 切换步骤，数字键 1–9 直达" }, "← → 切步骤 · 1–9 直达"),
@@ -49161,6 +51149,139 @@ const overviewChoice = videoResumeChoice(videos);
       };
     }
 
+    function v88CollectHubPoints(catalog, weakTop, activeSubject) {
+      const raw = catalog || {};
+      const resources = raw.resources || {};
+      const videos = Array.isArray(raw.videos && raw.videos.videos) ? raw.videos.videos : [];
+      const notes = Array.isArray(raw.notes && raw.notes.notes) ? raw.notes.notes : [];
+      const mindmaps = Array.isArray(resources.mindmaps) ? resources.mindmaps : [];
+      const vibeLessons = v65MergeVibeLessons(raw.vibe && Array.isArray(raw.vibe.lessons) ? raw.vibe.lessons : [], v65ReadVibeStudio());
+      const points = [];
+      const pushPoint = (title, subject, kind, extra) => {
+        const name = String(title || "").trim();
+        if (!name) return;
+        const key = `${kind}:${name}`;
+        if (points.some((item) => item.key === key)) return;
+        points.push({ key, title: name, subject: String(subject || activeSubject || "未分类"), kind, ...(extra || {}) });
+      };
+      (Array.isArray(weakTop) ? weakTop : []).slice(0, 6).forEach((item) => pushPoint(item.chapter || item.name, "自动控制原理", "薄弱点", { status: item.status || "未学", action: item.action || "" }));
+      vibeLessons.forEach((lesson) => pushPoint(lesson.title, lesson.subject || lesson.category || "控制", "vibe", { lesson }));
+      videos.slice(0, 12).forEach((video) => pushPoint(video.title, video.category || video.subject || "网课", "video", { video }));
+      mindmaps.slice(0, 12).forEach((map) => pushPoint(map.title || map.name || map.id, map.subject || map.category || "导图", "map", { map }));
+      notes.slice(0, 12).forEach((note) => pushPoint(note.title, note.subject || "笔记", "note", { note }));
+      return points;
+    }
+
+    function v88HubTokens(text) {
+      return String(text || "").replace(/第\s*\d+\s*[章节讲课]?/g, "").replace(/[（）()【】\[\]、，。；：:;,.\s]/g, " ")
+        .split(/\s+/).filter((part) => part.length >= 2).map((part) => part.slice(0, 8)).slice(0, 5);
+    }
+    function v88HubMatchQuestions(questions, selected) {
+      if (!selected || !Array.isArray(questions)) return [];
+      const title = String(selected.title || "");
+      const tokens = v88HubTokens(title);
+      const subjectHit = /自动控制|控制/.test(String(selected.subject || ""));
+      const exact = questions.filter((q) => {
+        const hay = `${q.question || ""} ${q.chapterTitle || ""} ${(q.options || []).map((o) => o.text).join(" ")}`;
+        if (title && hay.includes(title.slice(0, Math.min(6, title.length)))) return true;
+        return tokens.some((t) => t.length >= 2 && hay.includes(t));
+      });
+      if (exact.length) return exact.slice(0, 6);
+      if (subjectHit) {
+        const weak = questions.filter((q) => /稳定|误差|响应|传递函数|根轨迹|频率|裕度|PID|阻尼|超调|离散/.test(`${q.question} ${title}`));
+        return weak.slice(0, 4);
+      }
+      return [];
+    }
+
+    function WbHubPractice(props) {
+      const selected = props.selected;
+      const questions = Array.isArray(props.questions) ? props.questions : [];
+      const wrongRows = Array.isArray(props.wrongRows) ? props.wrongRows : [];
+      const pointKey = selected ? selected.key : "";
+      const [answers, setAnswers] = react.useState({});
+      const [wrongDraft, setWrongDraft] = react.useState(null);
+      const [notice, setNotice] = react.useState("");
+      const storeKey = STUDY_HUB_PRACTICE_KEY;
+      react.useEffect(() => { setAnswers({}); setWrongDraft(null); setNotice(""); }, [pointKey]);
+      const tokens = v88HubTokens(selected && selected.title);
+      const relatedWrong = wrongRows.filter((row) => {
+        const hay = `${row.summary || ""} ${row.source || ""} ${row.reminder || ""}`;
+        if (selected && /自动控制|控制/.test(String(selected.subject || "")) && relatedWrongSubject(row, selected)) return true;
+        return tokens.some((t) => t.length >= 2 && hay.includes(t));
+      }).slice(0, 5);
+      function relatedWrongSubject(row, point) {
+        return tokens.some((t) => String(row.summary || "").includes(t)) || /自动控制/.test(String(row.source || ""));
+      }
+      const attempts = (() => {
+        const all = v88ReadJson(storeKey, {});
+        return all && typeof all === "object" ? all : {};
+      })();
+      const stat = attempts[pointKey] || { right: 0, wrong: 0 };
+      const choose = (q, idx) => {
+        if (Object.prototype.hasOwnProperty.call(answers, q.id)) return;
+        const right = idx === q.answerIndex;
+        setAnswers((prev) => ({ ...prev, [q.id]: { chosen: idx, right } }));
+        const all = v88ReadJson(storeKey, {}) || {};
+        const cur = all[pointKey] && typeof all[pointKey] === "object" ? all[pointKey] : { right: 0, wrong: 0 };
+        all[pointKey] = { ...cur, right: (Number(cur.right) || 0) + (right ? 1 : 0), wrong: (Number(cur.wrong) || 0) + (right ? 0 : 1), lastAt: new Date().toISOString() };
+        v88WriteJson(storeKey, all);
+        if (right) setNotice("答对了：这道题已计入本知识点的页内练习记录。");
+        else setNotice("答错了：可以先把错因预览确认后写入错题本，再继续下一题。");
+      };
+      const reset = () => { setAnswers({}); setNotice(""); };
+      return h("div", { className: "cwb-hub-practice", "data-hub-practice": "true" },
+        h("div", { className: "cwb-hub-practice-head" },
+          h("b", null, "页内练习"),
+          h("span", null, questions.length ? `从真实题库匹配 ${questions.length} 题 · 本知识点已答对 ${Number(stat.right) || 0} / 答错 ${Number(stat.wrong) || 0}` : "题库里暂无直接匹配题"),
+        ),
+        questions.length ? h("div", { className: "cwb-hub-quiz-list" },
+          questions.map((q, qi) => {
+            const picked = answers[q.id];
+            return h("div", { key: q.id, className: `cwb-hub-quiz-item${picked ? (picked.right ? " is-right" : " is-wrong") : ""}` },
+              h("b", null, `${qi + 1}. ${q.chapterTitle || "题库"} · ${String(q.question || "").slice(0, 120)}`),
+              h("div", { className: "cwb-hub-quiz-opts" },
+                (q.options || []).map((opt, oi) => h("button", {
+                  key: opt.key, type: "button", disabled: Boolean(picked),
+                  className: `cwb-hub-quiz-opt${picked && picked.chosen === oi ? " is-picked" : ""}${picked && oi === q.answerIndex ? " is-correct" : ""}`,
+                  onClick: () => choose(q, oi),
+                }, h("b", null, opt.key), h("span", null, opt.text))),
+              ),
+              picked ? h("div", { className: `cwb-hub-quiz-feedback${picked.right ? " is-right" : " is-wrong"}` },
+                h("b", null, picked.right ? "✓ 回答正确" : `✗ 回答错误，正确答案 ${q.options[q.answerIndex]?.key || ""}`),
+                q.explanation ? h("p", null, `解析：${q.explanation}`) : null,
+                !picked.right ? h("button", {
+                  type: "button", className: "cwb-tool-btn is-mini",
+                  onClick: () => setWrongDraft({
+                    source: `知识点练习 · ${selected ? selected.title : ""}`.slice(0, 40),
+                    summary: String(q.question || "").slice(0, 65), reason: "C",
+                    entry: String(q.explanation || `回看「${selected ? selected.title : "本知识点"}」的判定条件`).slice(0, 58),
+                    reminder: "合上解析独立重做，确认错因不是审题",
+                  }),
+                }, "＋ 错题入本（先预览）") : null,
+              ) : null,
+            );
+          }),
+          Object.keys(answers).length ? h("div", { className: "cwb-tool-row" }, h("button", { type: "button", className: "cwb-tool-btn is-mini", onClick: reset }, "重新做这组题")) : null,
+        ) : h("p", { className: "cwb-hub-empty-line" }, "没有把不相关的题硬塞进来：当前题库没有直接匹配本知识点的题，可点下方「自测题库」按章练习。"),
+        notice ? h("div", { className: "cwb-hub-practice-note", role: "status" }, notice) : null,
+        wrongDraft ? h(StudyWrongBox, {
+          draft: wrongDraft,
+          onClose: () => setWrongDraft(null),
+          onDone: (saved) => { setNotice(saved.undone ? saved.message : "已写入错题本；可点「撤销这次写入」恢复原样。"); if (props.onWrongChanged) props.onWrongChanged(); },
+        }) : null,
+        h("div", { className: "cwb-hub-wronglist" },
+          h("b", null, `错题本相关记录（${relatedWrong.length}）`),
+          relatedWrong.length
+            ? h("ul", null, relatedWrong.map((row, idx) => h("li", { key: idx },
+              h("span", null, `${row.date || ""} · ${row.summary || "未命名"}`),
+              row.reminder || row.entry ? h("em", null, `提醒：${row.reminder || row.entry}`) : null,
+            )))
+            : h("p", { className: "cwb-hub-empty-line" }, props.wrongLoading ? "正在读取错题本…" : (props.wrongError ? `错题本读取失败：${props.wrongError}` : "错题本里还没有与本知识点相关的记录（不是 0 道错题，而是尚未记录）。")),
+        ),
+      );
+    }
+
     function WbKnowledgeHub(props) {
       const p = props || {};
       const catalog = p.catalog || {};
@@ -49171,21 +51292,27 @@ const overviewChoice = videoResumeChoice(videos);
       const vibeLessons = v65MergeVibeLessons(catalog.vibe && Array.isArray(catalog.vibe.lessons) ? catalog.vibe.lessons : [], v65ReadVibeStudio());
       const progress = vibeReadProgress();
       const weakTop = Array.isArray(p.weakPoints) ? p.weakPoints : [];
-      const points = [];
-      const pushPoint = (title, subject, kind, extra) => {
-        const name = String(title || "").trim();
-        if (!name) return;
-        const key = `${kind}:${name}`;
-        if (points.some((item) => item.key === key)) return;
-        points.push({ key, title: name, subject: String(subject || p.activeSubject || "未分类"), kind, ...(extra || {}) });
-      };
-      weakTop.slice(0, 6).forEach((item) => pushPoint(item.chapter || item.name, "自动控制原理", "薄弱点", { status: item.status || "未学", action: item.action || "" }));
-      vibeLessons.forEach((lesson) => pushPoint(lesson.title, lesson.subject || lesson.category || "控制", "vibe", { lesson }));
-      videos.slice(0, 12).forEach((video) => pushPoint(video.title, video.category || video.subject || "网课", "video", { video }));
-      mindmaps.slice(0, 12).forEach((map) => pushPoint(map.title || map.name || map.id, map.subject || map.category || "导图", "map", { map }));
-      notes.slice(0, 12).forEach((note) => pushPoint(note.title, note.subject || "笔记", "note", { note }));
+      const points = v88CollectHubPoints(catalog, weakTop, p.activeSubject);
       const [query, setQuery] = react.useState("");
       const [selectedKey, setSelectedKey] = react.useState("");
+      const [wrongContent, setWrongContent] = react.useState("");
+      const [wrongLoading, setWrongLoading] = react.useState(false);
+      const [wrongError, setWrongError] = react.useState("");
+      const [wrongRev, setWrongRev] = react.useState(0);
+      const intentKey = p.intent && p.intent.pointKey ? String(p.intent.pointKey) : "";
+      react.useEffect(() => { if (intentKey) setSelectedKey(intentKey); }, [intentKey, p.intent && p.intent.id]);
+      const loadWrong = react.useCallback(() => {
+        setWrongLoading(true); setWrongError("");
+        v88FetchNoteContent().then((content) => { setWrongContent(content); setWrongLoading(false); })
+          .catch((err) => { setWrongError(err && err.message ? err.message : String(err)); setWrongLoading(false); });
+      }, []);
+      react.useEffect(() => {
+        loadWrong();
+        const sync = () => loadWrong();
+        window.addEventListener("dsh-control-workbench:wrongbook-change", sync);
+        return () => window.removeEventListener("dsh-control-workbench:wrongbook-change", sync);
+      }, [loadWrong, wrongRev]);
+      const wrongRows = react.useMemo(() => v88ParseWrongBook(wrongContent), [wrongContent]);
       const q = query.trim().toLowerCase();
       const filtered = points.filter((item) => !q || `${item.title} ${item.subject} ${item.kind}`.toLowerCase().includes(q)).slice(0, 24);
       const selected = points.find((item) => item.key === selectedKey) || filtered[0] || null;
@@ -49193,14 +51320,18 @@ const overviewChoice = videoResumeChoice(videos);
       const relatedNotes = selected ? notes.filter((n) => String(n.title || "").includes(selected.title.slice(0, 4)) || String(n.subject || "").includes(selected.subject)).slice(0, 4) : [];
       const relatedMaps = selected ? mindmaps.filter((m) => String(m.title || m.name || "").includes(selected.title.slice(0, 4)) || String(m.subject || "").includes(selected.subject)).slice(0, 4) : [];
       const lessonSteps = selected && selected.lesson && Array.isArray(selected.lesson.steps) ? selected.lesson.steps : (selected && selected.lesson && Array.isArray(selected.lesson.sections) ? selected.lesson.sections : []);
-      const mastery = selected ? (selected.kind === "薄弱点" ? selected.status : (selected.lesson && progress && progress.completedAt && progress.completedAt[selected.lesson.id] ? "已完成微课" : "未测 / 无练习记录")) : "";
+      const matchedQuestions = v88HubMatchQuestions(resources.quiz && Array.isArray(resources.quiz.questions) ? resources.quiz.questions : [], selected);
+      const hubAttempts = v88ReadJson(STUDY_HUB_PRACTICE_KEY, {}) || {};
+      const hubStat = selected && hubAttempts[selected.key] ? hubAttempts[selected.key] : null;
+      const hubTested = Boolean(hubStat && ((Number(hubStat.right) || 0) + (Number(hubStat.wrong) || 0)) > 0);
+      const mastery = selected ? (hubTested ? `页内练习已作答：对 ${Number(hubStat.right) || 0} / 错 ${Number(hubStat.wrong) || 0}（自测记录，不等同于掌握）` : (selected.kind === "薄弱点" ? selected.status : (selected.lesson && progress && progress.completedAt && progress.completedAt[selected.lesson.id] ? "已完成微课" : "未测 / 无练习记录"))) : "";
       const openIntent = (id, intent) => { if (typeof p.onOpenBranch === "function") p.onOpenBranch(id, intent || null); };
       return h("section", { className: "cwb-v86-hub", "aria-label": "知识点中心" },
         h("header", { className: "cwb-v86-hub-head" },
           h("div", null,
             h("span", { className: "cwb-v86-kicker" }, "学习 · 任务型入口"),
             h("h2", null, "知识点中心"),
-            h("p", null, "按知识点聚合真实资料：讲解 / 网课 / 导图 / 例题 / 错题 / 笔记与掌握状态；资料形态只作为来源标签，不编造未匹配内容。"),
+            h("p", null, "按知识点聚合真实资料：讲解 / 网课 / 导图 / 例题 / 错题 / 笔记与掌握状态；页内可直接做题、看错题并预览确认写入错题本，资料形态只作为来源标签。"),
           ),
           h("input", {
             type: "search", className: "cwb-v86-hub-search", value: query, placeholder: "搜索知识点、科目或来源…",
@@ -49212,6 +51343,7 @@ const overviewChoice = videoResumeChoice(videos);
             filtered.map((item) => h("button", {
               key: item.key, type: "button", role: "listitem",
               className: `cwb-v86-hub-card${selected && selected.key === item.key ? " is-on" : ""}`,
+              "data-point-key": item.key,
               onClick: () => setSelectedKey(item.key),
             },
               h("b", null, item.title),
@@ -49235,23 +51367,68 @@ const overviewChoice = videoResumeChoice(videos);
                 ? h("ul", null, relatedMaps.map((m, idx) => h("li", { key: idx }, String(m.title || m.name || m.id || "").slice(0, 80))))
                 : h("p", null, "暂无匹配的思维导图。"),
                 h("button", { type: "button", onClick: () => openIntent("resources", { view: "maps" }) }, "打开导图 →")),
-              h("div", null, h("b", null, "例题与错题"), h("p", null, "例题练习与错题重做只在真实题库 / 错题本 / 课程例题中存在时计入，没有记录时显示空态。"),
-                h("button", { type: "button", onClick: () => openIntent("resources", { view: "quiz" }) }, "做题 / 自测 →"),
-                h("button", { type: "button", onClick: () => openIntent("dashboard", { target: "grid-subjects" }) }, "看错题 →")),
               h("div", null, h("b", null, "笔记"), relatedNotes.length
                 ? h("ul", null, relatedNotes.map((n, idx) => h("li", { key: idx }, String(n.title || "").slice(0, 80))))
                 : h("p", null, "暂无匹配的学科笔记。"),
                 h("button", { type: "button", onClick: () => openIntent("resources", { view: "notes" }) }, "打开笔记 →")),
             ),
+            h(WbHubPractice, {
+              key: selected.key,
+              selected,
+              questions: matchedQuestions,
+              wrongRows,
+              wrongLoading,
+              wrongError,
+              onWrongChanged: () => { setWrongRev((v) => v + 1); },
+            }),
             selected.kind === "薄弱点" ? h("div", { className: "cwb-v86-hub-actions" },
               h("button", { type: "button", className: "cwb-v86-primary", onClick: () => openIntent("resources", { view: "maps" }) }, "从导图回看这一章 →"),
               h("button", { type: "button", className: "cwb-v86-secondary", onClick: () => openIntent("vibe") }, "打开微课学习"),
+              h("button", { type: "button", className: "cwb-v86-secondary", onClick: () => openIntent("resources", { view: "quiz" }) }, "打开自测题库"),
             ) : null,
           ) : null,
         ) : h("div", { className: "cwb-v86-hub-empty" },
           h("b", null, "还没有可聚合的知识点"),
           h("p", null, "导入网课、笔记、导图或微课后，这里会按知识点聚合；也可先去「资料」或设置里的「一键配置」建立学习内容。"),
           h("button", { type: "button", className: "cwb-v86-primary", onClick: () => openIntent("resources") }, "打开资料中心 →"),
+        ),
+      );
+    }
+
+    function WbMobileMini(props) {
+      const p = props || {};
+      const plan = p.plan || {};
+      const metrics = p.metrics || {};
+      const items = [
+        ["five", "⏱ 5 分钟", "只做到期闪卡 / 错题", () => p.onQuick && p.onQuick("five")],
+        ["wrong", "✗ 错题", metrics.wrongDue > 0 ? `${metrics.wrongDue} 道到期` : "查看错题本", () => p.onOpen && p.onOpen("dashboard", { target: "grid-subjects" })],
+        ["search", "⌕ 搜知识点", "知识 / 错题 / 工具 / 英语", () => p.onSearch && p.onSearch()],
+        ["hub", "◎ 知识点", "讲解 + 做题 + 错题一页", () => p.onOpen && p.onOpen("studyhub", null)],
+        ["english", "EN 英语", "词汇 / 长难句 / 写作", () => p.onOpen && p.onOpen("english", null)],
+        ["all", "⋯ 全部模块", "返回完整桌面版", () => p.onExit && p.onExit()],
+      ];
+      return h("section", { className: "cwb-mobile-mini", "aria-label": "手机最小版", "data-mobile-mini": "true" },
+        h("div", { className: "cwb-mobile-mini-head" },
+          h("div", null, h("b", null, "手机最小版"), h("span", null, "只保留现在就要开始学习需要的内容；完整功能点「全部模块」。")),
+          h("button", { type: "button", className: "cwb-tool-btn is-mini", onClick: () => p.onExit && p.onExit() }, "完整版"),
+        ),
+        h("div", { className: "cwb-mobile-mini-card" },
+          h("span", { className: "cwb-mobile-mini-kicker" }, metrics.ready ? (plan.kind === "empty" ? "今日 · 暂无任务" : "今天最重要的一件事") : "正在读取今日任务…"),
+          h("h2", null, plan.title || "打开完整版查看今日任务"),
+          plan.reason ? h("p", null, plan.reason) : null,
+          h("div", { className: "cwb-mobile-mini-meta" },
+            plan.minutes ? h("span", null, `约 ${plan.minutes} 分钟`) : null,
+            plan.evidence ? h("span", null, plan.evidence) : null,
+          ),
+          h("button", { type: "button", className: "cwb-mobile-mini-primary", disabled: !metrics.ready, onClick: () => p.onPrimary && p.onPrimary(plan.kind) }, `${plan.primaryLabel || "开始学习"} →`),
+        ),
+        h("div", { className: "cwb-mobile-mini-grid" },
+          items.map(([id, label, hint, run]) => h("button", { key: id, type: "button", className: "cwb-mobile-mini-cell", "data-mobile-action": id, onClick: run },
+            h("b", null, label), h("span", null, hint))),
+        ),
+        h("p", { className: "cwb-mobile-mini-foot" },
+          `到期复习 ${metrics.reviewDue > 0 ? metrics.reviewDue : 0} · 到期错题 ${metrics.wrongDue > 0 ? metrics.wrongDue : 0} · `,
+          "所有数据只来自真实台账，本机未记录时显示 0 或空态。",
         ),
       );
     }
@@ -49443,6 +51620,7 @@ const overviewChoice = videoResumeChoice(videos);
       const [loadState, setLoadState] = react.useState(() => v86ReadLoadState());
       const [studyProgress, setStudyProgress] = react.useState(() => v85ReadStudyProgress(v86StudyDayIso(), { carry: true }));
       const [showLegacyHome, setShowLegacyHome] = react.useState(false);
+      const [mobileMini, setMobileMini] = react.useState(false);
       const [studyHistory, setStudyHistory] = react.useState(() => v85ReadStudyHistory());
       const [studyPracticeEvidence, setStudyPracticeEvidence] = react.useState({ key: "", status: "idle", stats: null, error: "" });
       react.useEffect(() => {
@@ -49454,8 +51632,19 @@ const overviewChoice = videoResumeChoice(videos);
       const [todayRefreshing, setTodayRefreshing] = react.useState(false);
       const [branchIntents, setBranchIntents] = react.useState({});
       const [learningCatalogState, setLearningCatalogState] = react.useState({ status: "loading", data: {}, errors: [], updatedAt: 0 });
-      const [learningPathsSnapshot, setLearningPathsSnapshot] = react.useState(() => v70ReadLearningPaths());
       const [localDataRevision, setLocalDataRevision] = react.useState(0);
+      const [globalWrongRows, setGlobalWrongRows] = react.useState([]);
+      react.useEffect(() => {
+        let alive = true;
+        const loadWrong = () => {
+          v88FetchNoteContent().then((content) => { if (alive) setGlobalWrongRows(v88ParseWrongBook(content)); }).catch(() => {});
+        };
+        loadWrong();
+        const onChange = () => loadWrong();
+        window.addEventListener("dsh-control-workbench:wrongbook-change", onChange);
+        return () => { alive = false; window.removeEventListener("dsh-control-workbench:wrongbook-change", onChange); };
+      }, [localDataRevision]);
+      const [learningPathsSnapshot, setLearningPathsSnapshot] = react.useState(() => v70ReadLearningPaths());
       const learningCatalogRequest = react.useRef(0);
       const closeSettings = react.useCallback(() => setSettingsOpen(false), []);
       const openLearningPaths = react.useCallback(() => {
@@ -49544,7 +51733,7 @@ const overviewChoice = videoResumeChoice(videos);
         setLearningCatalogState({ status: errors.length === endpoints.length ? "error" : "ready", data, errors, updatedAt: Date.now() });
       }, []);
       react.useEffect(() => {
-        if (active === "home" || paletteOpen) void loadLearningCatalog();
+        if (active === "home" || active === "studyhub" || paletteOpen) void loadLearningCatalog();
       }, [active, paletteOpen, loadLearningCatalog]);
 
       const loadToday = react.useCallback(async (force) => {
@@ -49590,6 +51779,7 @@ const overviewChoice = videoResumeChoice(videos);
       const openBranch = (id, independent, keepIntent) => {
         if (!WB_BRANCHES.some((item) => item.id === id)) return;
         rememberBranchScroll();
+        setMobileMini(false);
         if (!keepIntent) setBranchIntents((prev) => (prev[id] ? { ...prev, [id]: null } : prev));
         setActive(id);
         setLastBranch(id);
@@ -49598,11 +51788,21 @@ const overviewChoice = videoResumeChoice(videos);
       };
       const openSchedule = () => {
         rememberBranchScroll();
+        setMobileMini(false);
         setScheduleVisited(true);
         setActive("schedule");
       };
       const openCapsule = (item) => {
         if (!item || !item.branch) return;
+        if (item.branch === "studyhub") {
+          rememberBranchScroll();
+          if (item.intent) {
+            setBranchIntents((prev) => ({ ...prev, studyhub: { ...item.intent, id: ((prev.studyhub && prev.studyhub.id) || 0) + 1 } }));
+          }
+          setActive("studyhub");
+          setSolo(false);
+          return;
+        }
         if (item.intent) {
           setBranchIntents((prev) => ({
             ...prev,
@@ -49630,10 +51830,13 @@ const overviewChoice = videoResumeChoice(videos);
           resourceMeta: readMapMeta(),
           vibeProgress: vibeReadProgress(),
           taskBoard: v65ReadTaskBoard(),
+          hubPoints: v88CollectHubPoints(catalog, readTodayMetrics(todayState.data).weakAligned ? readTodayMetrics(todayState.data).weakTop : [], readTodayMetrics(todayState.data).activeSubject),
+          english: englishReadStore(),
+          wrongRows: globalWrongRows,
         };
         const index = v69BuildLearningSearchIndex(sources).map((item) => ({ ...item, run: () => openCapsule(item) }));
         return { index, relay: v69BuildLearningRelay(sources, 4) };
-      }, [learningCatalogState.data, active, paletteOpen, localDataRevision]);
+      }, [learningCatalogState.data, active, paletteOpen, localDataRevision, todayState.data, globalWrongRows]);
       const studyFlow = react.useMemo(() => {
         const catalog = learningCatalogState.data || {};
         const vibeLessons = v65MergeVibeLessons(catalog.vibe && Array.isArray(catalog.vibe.lessons) ? catalog.vibe.lessons : [], v65ReadVibeStudio());
@@ -50046,10 +52249,10 @@ const overviewChoice = videoResumeChoice(videos);
         const onOpenBranch = openBranchWithIntent;
         if (id === "dashboard") return h(Dashboard, { onOpenResources: () => openBranch("resources", false), onOpenBranch, onStartTutor, intent: branchIntents.dashboard || null, paletteActive: active === "dashboard", styleName: typePrefs.style });
         if (id === "daily") return h(DailyTimeline, { onOpenBranch, intent: branchIntents.daily || null });
-        if (id === "resources") return h(ResourcePanel, { intent: branchIntents.resources || null, onOpenBranch, styleName: typePrefs.style });
+        if (id === "resources") return h(ResourcePanel, { intent: branchIntents.resources || null, onOpenBranch, styleName: typePrefs.style, onAskAI, todayData: todayState.data });
         if (id === "videos") return h(VideoPanel, { onAskAI, onOpenBranch, intent: branchIntents.videos || null, visible: active === "videos" });
         if (id === "vibe") return h(VibeLearningPanel, { onAskAI, onOpenBranch, intent: branchIntents.vibe || null, styleName: typePrefs.style });
-        if (id === "english") return h(EnglishLearningPanel, { onAskAI, onOpenBranch, styleName: typePrefs.style });
+        if (id === "english") return h(EnglishLearningPanel, { onAskAI, onOpenBranch, styleName: typePrefs.style, intent: branchIntents.english || null });
         return null;
       };
 
@@ -50267,31 +52470,34 @@ const overviewChoice = videoResumeChoice(videos);
             h("span", null, `已打开 ${visited.length}/${WB_BRANCHES.length} 个分支 · 切换隐藏不卸载 · 右上角「⧉ 独立」可随时进入全屏独立窗口`),
           ),
         );
+      const startCockpitKind = (kind) => {
+        if (kind === "current") openCurrentStudyStep();
+        else if (kind === "wrong") openBranchWithIntent("dashboard", { target: "grid-subjects" });
+        else if (kind === "review") openBranchWithIntent("dashboard", { target: "grid-ledger" });
+        else if (kind === "practice") startFastStudy();
+        else openStudyFlow();
+      };
+      const mobileCockpitStudy = {
+        active: studyActive,
+        step: studyCurrentStep,
+        index: studyCurrentIndex,
+        total: studySteps.length,
+        doneCount: studyDoneCount,
+        steps: studySteps,
+        summary: studyFlow.summary || {},
+        mode: studyMode,
+        modeAuto: studyModeSaved.mode === "auto",
+      };
+      const mobilePlan = v86CockpitPlan({ metrics: currentMetrics, study: mobileCockpitStudy });
       const homeNode = h("div", { className: "cwb-wb-home is-cockpit" },
         h("div", { className: "cwb-wb-home-inner" },
           h(WbCockpit, {
             state: todayState,
             refreshing: todayRefreshing,
             onRefresh: () => { void loadToday(true); },
-            study: {
-              active: studyActive,
-              step: studyCurrentStep,
-              index: studyCurrentIndex,
-              total: studySteps.length,
-              doneCount: studyDoneCount,
-              steps: studySteps,
-              summary: studyFlow.summary || {},
-              mode: studyMode,
-              modeAuto: studyModeSaved.mode === "auto",
-            },
+            study: mobileCockpitStudy,
             loadReduced: isLoadReduced,
-            onStart: (kind) => {
-              if (kind === "current") openCurrentStudyStep();
-              else if (kind === "wrong") openBranchWithIntent("dashboard", { target: "grid-subjects" });
-              else if (kind === "review") openBranchWithIntent("dashboard", { target: "grid-ledger" });
-              else if (kind === "practice") startFastStudy();
-              else openStudyFlow();
-            },
+            onStart: startCockpitKind,
             onQueue: (kind) => openBranchWithIntent("dashboard", { target: kind === "wrong" ? "grid-subjects" : "grid-ledger" }),
             onOpenFlow: openStudyFlow,
             onOpenSettings: () => setSettingsOpen(true),
@@ -50346,11 +52552,13 @@ const overviewChoice = videoResumeChoice(videos);
             catalog: learningCatalogState.data || {},
             weakPoints: currentMetrics.weakAligned ? currentMetrics.weakTop : [],
             activeSubject: currentMetrics.activeSubject,
+            intent: branchIntents.studyhub || null,
             onOpenBranch: openBranchWithIntent,
           })))
         : null;
       const openStudyHub = () => {
         rememberBranchScroll();
+        setMobileMini(false);
         setActive("studyhub");
         setSolo(false);
       };
@@ -50364,7 +52572,7 @@ const overviewChoice = videoResumeChoice(videos);
 
       return h("div", {
         ref: shellRef,
-        className: `cwb-board cwb-wb-shell${solo ? " is-solo" : ""}`,
+        className: `cwb-board cwb-wb-shell${solo ? " is-solo" : ""}${mobileMini ? " is-mobile-mini" : ""}`,
         ...typeRootAttrs(typePrefs),
       },
         h("div", { className: "cwb-wb-top" },
@@ -50373,6 +52581,11 @@ const overviewChoice = videoResumeChoice(videos);
             h("span", { className: "cwb-wb-brand-label" }, "学习工作台"),
             h("span", { className: "cwb-wb-brand-style" }, styleProfile.short),
           ),
+          h("button", {
+            type: "button", className: "cwb-mobile-toggle",
+            "aria-pressed": mobileMini ? "true" : "false",
+            onClick: () => { setMobileMini((v) => !v); if (active !== "home") { setActive("home"); setSolo(false); } },
+          }, mobileMini ? "完整版" : "手机最小版"),
           h("nav", { className: "cwb-v86-nav", "aria-label": "任务导航" },
             primaryNavItems.map((item) => h("button", {
               key: item.id, type: "button", id: `cwb-v86-nav-${item.id}`,
@@ -50463,6 +52676,21 @@ const overviewChoice = videoResumeChoice(videos);
           ),
         ),
         h("div", { className: "cwb-wb-body" },
+          mobileMini ? h(WbMobileMini, {
+            plan: mobilePlan,
+            metrics: currentMetrics,
+            onPrimary: (kind) => { setMobileMini(false); startCockpitKind(kind); },
+            onQuick: (kind) => { setMobileMini(false); startQuickMode(kind); },
+            onOpen: (id, intent) => {
+              setMobileMini(false);
+              if (id === "studyhub") openCapsule({ branch: "studyhub", intent: intent || null });
+              else if (id === "english") openCapsule({ branch: "english", intent: intent || null });
+              else if (intent) openBranchWithIntent(id, intent);
+              else openBranch(id, false);
+            },
+            onSearch: () => { setMobileMini(false); setPaletteOpen(true); },
+            onExit: () => setMobileMini(false),
+          }) : null,
           active === "home" ? homeNode : null,
           panes,
           schedulePane,

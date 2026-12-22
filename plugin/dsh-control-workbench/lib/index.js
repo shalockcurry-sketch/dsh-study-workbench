@@ -142,6 +142,10 @@ const ASSET_ROUTE = '/api/control-workbench/asset'
 const RESOURCES_ROUTE = '/api/control-workbench/resources'
 const RESOURCE_ROUTE = '/api/control-workbench/resource'
 const PAPERS_ROUTE = '/api/control-workbench/papers'
+// v88 学习工具箱：只做短文本 AI 隧道（批改文本 / 变式题 / 字幕翻译 / 复盘点评），不落盘用户输入。
+const STUDY_AI_ROUTE = '/api/control-workbench/study-ai'
+const STUDY_AI_MAX_BODY = 320000
+const STUDY_AI_TIMEOUT_MS = 30000
 const PAPERS_FILE = path.join(TOOLS_DIR, '试卷库.json')
 const PAPERS_DIR = path.join(WORKBENCH_ROOT, '06-笔记', '试卷')
 const PAPERS_ANALYSIS_DIR = path.join(PAPERS_DIR, '解析')
@@ -8881,6 +8885,192 @@ async function videoOutlineEnrichWithAI(outline, record, options) {
   return outline
 }
 
+function studyAiClean(value, max) {
+  return String(value == null ? '' : value).replace(/\u0000/g, '').trim().slice(0, Math.max(1, Number(max) || 1000))
+}
+
+function studyAiParseJsonLoose(text) {
+  let raw = String(text || '').trim()
+  if (!raw) throw new Error('AI 没有返回内容')
+  raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim()
+  const startObj = raw.indexOf('{')
+  const endObj = raw.lastIndexOf('}')
+  const startArr = raw.indexOf('[')
+  const endArr = raw.lastIndexOf(']')
+  let slice = ''
+  if (startArr >= 0 && endArr > startArr && (startObj < 0 || startArr < startObj)) slice = raw.slice(startArr, endArr + 1)
+  else if (startObj >= 0 && endObj > startObj) slice = raw.slice(startObj, endObj + 1)
+  if (!slice) throw new Error('AI 返回的不是 JSON')
+  try { return JSON.parse(slice) } catch { throw new Error('AI 返回的 JSON 无法解析') }
+}
+
+async function studyAiLlmText(runtime, target, system, prompt, options) {
+  const opts = options && typeof options === 'object' ? options : {}
+  const controller = new AbortController()
+  const timeoutMs = Math.max(4000, Number(opts.timeoutMs) || STUDY_AI_TIMEOUT_MS)
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
+  let text = ''
+  let finishFailure = null
+  try {
+    for await (const chunk of runtime.stream({
+      provider: target.provider,
+      model: target.model,
+      system,
+      messages: [{ role: 'user', content: [{ type: 'text', text: prompt }] }],
+      temperature: Number.isFinite(Number(opts.temperature)) ? Number(opts.temperature) : 0.2,
+      maxTokens: Math.max(300, Math.min(2600, Number(opts.maxTokens) || 1400)),
+      signal: controller.signal,
+    })) {
+      if (!chunk || typeof chunk !== 'object') continue
+      if (chunk.type === 'text-delta' && typeof chunk.text === 'string') text += chunk.text
+      else if (chunk.type === 'finish') {
+        const reason = chunk.reason || chunk.finish || null
+        const kind = reason && (reason.kind || reason.type)
+        if (kind === 'error' || kind === 'aborted') finishFailure = reason.failure || reason
+      }
+    }
+  } catch (error) {
+    if (controller.signal.aborted) throw new Error(`AI 响应超时（${Math.round(timeoutMs / 1000)} 秒）`)
+    throw error
+  } finally {
+    clearTimeout(timer)
+  }
+  if (finishFailure) throw new Error(`模型调用失败：${videoOutlineAiFailureText(finishFailure)}`)
+  const cleaned = String(text || '').trim()
+  if (!cleaned) throw new Error('AI 没有返回内容')
+  return cleaned
+}
+
+async function studyAiRunTask(runtime, candidates, task, payload) {
+  const system = '你是一名严谨、诚实的中国大学课程助教。只能依据用户给出的题目、答案、评分点或文本工作；不确定时必须明确说明，禁止编造题目、答案、定理或数据。输出必须是合法 JSON（除非任务明确要求纯文本）。'
+  if (task === 'translate') {
+    const text = studyAiClean(payload.text, 2400)
+    if (!text) throw new Error('没有可翻译的字幕文本')
+    const dir = payload.target === 'en' ? '英文' : '中文'
+    const prompt = `把下面的字幕句子翻译成${dir}，保持公式符号原样，只返回译文本身，不要解释、不要加引号。\n\n${text}`
+    const out = await studyAiLlmText(runtime, candidates[0], '你是一名准确、简洁的学术翻译，只返回译文，不添加原文没有的信息。', prompt, { temperature: 0.1, maxTokens: 500 })
+    return { translation: out.replace(/^["“]|["”]$/g, '').trim().slice(0, 2400) }
+  }
+  if (task === 'grade') {
+    const subject = studyAiClean(payload.subject, 80) || '未指定科目'
+    const question = studyAiClean(payload.question, 5000)
+    const answer = studyAiClean(payload.answer, 6000)
+    const reference = studyAiClean(payload.reference, 5000)
+    const rubric = studyAiClean(payload.rubric, 3000)
+    if (!question || !answer) throw new Error('请填写题目和作答内容（手写需先填写识别文本）')
+    const prompt = [
+      `科目：${subject}`,
+      `题目：${question}`,
+      reference ? `参考答案/评分标准：\n${reference}` : '',
+      rubric ? `采分点（每行一条）：\n${rubric}` : '',
+      `学生作答文本（来自手写识别或直接输入）：\n${answer}`,
+      '',
+      '请按步骤批改，严格只依据上述作答文本与评分标准：',
+      '返回 JSON：{"score":0-100 的整数,"hit_points":["已答对要点"],"missed_points":["遗漏或错误要点"],"errors":["具体错因，最多4条"],"suggestion":"下一步改进建议，80字内","corrected_answer":"简要规范解答，没有参考答案时给出基于题目的推导" }',
+      '如果参考答案与采分点都为空，请先明确按题目本身判断，并把不确定之处写在 errors 中；不要编造分数依据。',
+    ].filter(Boolean).join('\n')
+    const raw = await studyAiLlmText(runtime, candidates[0], system, prompt, { temperature: 0.15, maxTokens: 1800 })
+    const parsed = studyAiParseJsonLoose(raw)
+    const rawScore = parsed && parsed.score
+    const num = rawScore === null || rawScore === undefined || rawScore === '' ? NaN : Number(rawScore)
+    return {
+      score: Number.isFinite(num) ? Math.max(0, Math.min(100, Math.round(num))) : null,
+      hit_points: (Array.isArray(parsed && parsed.hit_points) ? parsed.hit_points : []).map((x) => studyAiClean(x, 300)).filter(Boolean).slice(0, 10),
+      missed_points: (Array.isArray(parsed && parsed.missed_points) ? parsed.missed_points : []).map((x) => studyAiClean(x, 300)).filter(Boolean).slice(0, 10),
+      errors: (Array.isArray(parsed && parsed.errors) ? parsed.errors : []).map((x) => studyAiClean(x, 300)).filter(Boolean).slice(0, 6),
+      suggestion: studyAiClean(parsed && parsed.suggestion, 600),
+      corrected_answer: studyAiClean(parsed && parsed.corrected_answer, 2000),
+    }
+  }
+  if (task === 'variant') {
+    const source = studyAiClean(payload.question, 5000)
+    const subject = studyAiClean(payload.subject, 80)
+    const count = Math.max(1, Math.min(5, Number(payload.count) || 3))
+    if (source.length < 8) throw new Error('请先粘贴原题或选择一道题')
+    const prompt = [
+      `科目：${subject || '未指定'}`,
+      `原题：\n${source}`,
+      '',
+      `请生成 ${count} 道考查同一知识点、但改变数值/情境/设问角度的变式题（选择题或简答题均可）。`,
+      '必须给出每题明确答案和简要解析；不要照抄原题，不要出缺少条件或无解的题。',
+      '只返回 JSON：{"items":[{"question":"题干","options":["A. ...","B. ..."],"answer":"明确答案","explanation":"简要解析","difficulty":"基础|中等|提升"}]}',
+      '简答题 options 返回空数组。',
+    ].join('\n')
+    const raw = await studyAiLlmText(runtime, candidates[0], system, prompt, { temperature: 0.35, maxTokens: 2400 })
+    const parsed = studyAiParseJsonLoose(raw)
+    const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed && parsed.items) ? parsed.items : [])
+    const items = list.map((item) => ({
+      question: studyAiClean(item && item.question, 1200),
+      options: (Array.isArray(item && item.options) ? item.options : []).map((x) => studyAiClean(x, 240)).filter(Boolean).slice(0, 6),
+      answer: studyAiClean(item && item.answer, 1000),
+      explanation: studyAiClean(item && item.explanation, 1200),
+      difficulty: studyAiClean(item && item.difficulty, 20) || '中等',
+    })).filter((item) => item.question && item.answer).slice(0, count)
+    if (!items.length) throw new Error('AI 没有生成有效变式题')
+    return { items }
+  }
+  if (task === 'coach') {
+    const kind = studyAiClean(payload.kind, 30) || 'weekly'
+    const context = studyAiClean(payload.context, 6000)
+    if (!context) throw new Error('没有可供点评的学习记录')
+    const kindPrompt = kind === 'recitation'
+      ? '请评估这次复述：只根据给出的复述文本与知识点，指出覆盖点、遗漏点和一条改进建议。'
+      : (kind === 'prep' ? '请给这份备课方案打分：从目标清晰度、步骤完整性、例题与检测证据、资料真实性四方面点评。' : '请根据本周真实学习记录生成周报点评：不夸大、不编造，无数据处明确说样本不足。')
+    const prompt = [
+      kindPrompt,
+      '只返回 JSON：{"summary":"100字内总评","score":0-100或null,"strengths":["最多3条"],"improvements":["最多3条"],"next_steps":["最多3条"]}',
+      '',
+      '真实记录：',
+      context,
+    ].join('\n')
+    const raw = await studyAiLlmText(runtime, candidates[0], system, prompt, { temperature: 0.2, maxTokens: 1200 })
+    const parsed = studyAiParseJsonLoose(raw)
+    const rawScore = parsed && parsed.score
+    const score = rawScore === null || rawScore === undefined || rawScore === '' ? NaN : Number(rawScore)
+    return {
+      summary: studyAiClean(parsed && parsed.summary, 800),
+      score: Number.isFinite(score) ? Math.max(0, Math.min(100, Math.round(score))) : null,
+      strengths: (Array.isArray(parsed && parsed.strengths) ? parsed.strengths : []).map((x) => studyAiClean(x, 240)).filter(Boolean).slice(0, 5),
+      improvements: (Array.isArray(parsed && parsed.improvements) ? parsed.improvements : []).map((x) => studyAiClean(x, 240)).filter(Boolean).slice(0, 5),
+      next_steps: (Array.isArray(parsed && parsed.next_steps) ? parsed.next_steps : []).map((x) => studyAiClean(x, 240)).filter(Boolean).slice(0, 5),
+    }
+  }
+  throw new Error('不支持的 AI 任务')
+}
+
+async function handleStudyAiRequest(request) {
+  const method = String(request && request.method || 'POST').toUpperCase()
+  if (method !== 'POST') return jsonResponse({ ok: false, error: '只支持 POST' }, 405)
+  let body
+  try {
+    const rawBody = typeof request.text === 'function' ? await request.text() : JSON.stringify(await request.json())
+    if (String(rawBody || '').length > STUDY_AI_MAX_BODY) return jsonResponse({ ok: false, error: '输入过长，请精简后再试' }, 413)
+    body = JSON.parse(rawBody || '{}')
+  } catch {
+    return jsonResponse({ ok: false, error: '请求体不是 JSON' }, 400)
+  }
+  const task = studyAiClean(body && body.task, 30)
+  if (!['grade', 'variant', 'translate', 'coach'].includes(task)) return jsonResponse({ ok: false, error: '不支持的 AI 任务' }, 400)
+  const payload = body && body.payload && typeof body.payload === 'object' ? body.payload : {}
+  const runtime = videoOutlineResolveLlmRuntime()
+  if (!runtime) return jsonResponse({ ok: false, unavailable: true, error: '当前宿主未提供可用的 AI 模型服务；可使用本地模式或检查 DSH 模型设置' }, 503)
+  let candidates = []
+  try { candidates = await videoOutlineResolveLlmCandidates(runtime) } catch { candidates = [] }
+  if (!candidates.length) return jsonResponse({ ok: false, unavailable: true, error: '未找到已配置的 AI 模型；请检查 DSH 模型设置或使用本地模式' }, 503)
+  let lastError = null
+  for (const target of candidates) {
+    try {
+      const data = await studyAiRunTask(runtime, [target], task, payload)
+      return jsonResponse({ ok: true, task, data, model: `${target.provider}/${target.model}` })
+    } catch (error) {
+      lastError = error
+    }
+  }
+  const message = lastError && lastError.message ? lastError.message : 'AI 调用失败'
+  const unavailable = /未找到|未提供|模型设置|超时/.test(message)
+  return jsonResponse({ ok: false, unavailable, error: message.slice(0, 300) }, unavailable ? 503 : 502)
+}
+
 function videoOutlineIsLegacy(outline) {
   if (!outline || typeof outline !== 'object') return false
   const version = Number(outline.schema_version)
@@ -10754,6 +10944,19 @@ export function apply(_ctx, config) {
           }, 'control-workbench: quick setup route')
         } catch (error) {
           console.warn('[control-workbench] 一键配置路由注册失败：', error)
+        }
+        try {
+          ctx.effect(() => {
+            const dispose = ctx.connection.fetch.register({
+              path: STUDY_AI_ROUTE,
+              methods: ['POST'],
+              requestBody: 'buffered',
+              fetch: (request) => handleStudyAiRequest(request),
+            })
+            return () => { void dispose() }
+          }, 'control-workbench: study ai route')
+        } catch (error) {
+          console.warn('[control-workbench] 学习工具 AI 路由注册失败：', error)
         }
         try {
           ctx.effect(() => {
