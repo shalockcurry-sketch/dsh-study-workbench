@@ -14,6 +14,7 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { createHash } from 'node:crypto'
 import { Readable } from 'node:stream'
 import { execFile } from 'node:child_process'
 import { Worker } from 'node:worker_threads'
@@ -44,7 +45,6 @@ function resolveWorkbenchRoot() {
 const WORKBENCH_ROOT = resolveWorkbenchRoot()
 const STATE_FILE = path.join(WORKBENCH_ROOT, '05-工具', '插件开关.yaml')
 const TOOLS_DIR = path.join(WORKBENCH_ROOT, '05-工具')
-const WORKBENCH_CONFIG_FILE = path.join(TOOLS_DIR, '工作台配置.json')
 const DASH_SCRIPT = path.join(TOOLS_DIR, '看板数据.py')
 const DASH_FILE = path.join(TOOLS_DIR, '看板数据.json')
 const DASH_ROUTE = '/api/control-workbench/status'
@@ -56,81 +56,7 @@ const PLAN_SCRIPT = path.join(TOOLS_DIR, '规划.py')
 const PLAN_ROUTE = '/api/control-workbench/plans'
 const LEDGER_ROUTE = '/api/control-workbench/ledger'
 const WRONG_BOOK_ROUTE = '/api/control-workbench/wrong-book'
-
-/** 通用工作台配置：科目/错题本/导图目录都从这里来。
- *  旧版没有 工作台配置.json 时，按目录推断成控制模板，保证旧安装能继续打开。 */
-function normalizeRel(value) {
-  return String(value || '').replace(/\\/g, '/').replace(/^\/+|\/+$/g, '')
-}
-
-function readWorkbenchConfig() {
-  let data = null
-  try {
-    const parsed = JSON.parse(fs.readFileSync(WORKBENCH_CONFIG_FILE, 'utf8'))
-    if (parsed && typeof parsed === 'object') data = parsed
-  } catch { /* 缺文件或 JSON 坏了，走推断 */ }
-  let subjects = Array.isArray(data?.subjects) ? data.subjects : []
-  subjects = subjects
-    .filter((item) => item && typeof item === 'object' && item.dir)
-    .map((item, index) => {
-      const dir = normalizeRel(item.dir)
-      return {
-        ...item,
-        id: String(item.id || dir || `subject-${index + 1}`),
-        name: String(item.name || path.basename(dir) || `科目${index + 1}`),
-        dir,
-        wrong_book: normalizeRel(item.wrong_book || `${dir}/错题本.md`),
-        mindmap_dirs: Array.isArray(item.mindmap_dirs) && item.mindmap_dirs.length
-          ? item.mindmap_dirs.map(normalizeRel).filter(Boolean)
-          : [`${dir}/思维导图`],
-        question_bank: normalizeRel(item.question_bank || '05-工具/题库.md'),
-        calc_bank: normalizeRel(item.calc_bank || '05-工具/计算题.md'),
-      }
-    })
-  if (!subjects.length) {
-    if (fs.existsSync(path.join(WORKBENCH_ROOT, '01-自动控制原理'))) {
-      subjects = [{
-        id: 'auto', name: '自动控制原理', dir: '01-自动控制原理',
-        wrong_book: '01-自动控制原理/错题本.md',
-        mindmap_dirs: ['01-自动控制原理/思维导图'],
-        question_bank: '05-工具/题库.md', calc_bank: '05-工具/计算题.md',
-      }]
-    } else {
-      subjects = [{
-        id: 'major', name: '专业课', dir: '01-专业课',
-        wrong_book: '01-专业课/错题本.md',
-        mindmap_dirs: ['01-专业课/思维导图'],
-        question_bank: '05-工具/题库.md', calc_bank: '05-工具/计算题.md',
-      }]
-    }
-  }
-  return {
-    ...(data || {}),
-    name: String(data?.name || 'DSH 学习工作台'),
-    major: String(data?.major || '通用'),
-    subjects,
-    note_subjects: Array.isArray(data?.note_subjects) && data.note_subjects.length
-      ? data.note_subjects.map(String)
-      : ['未分类', '专业课', '基础课', '数学', '英语', '科研', '规划', '复盘'],
-  }
-}
-
-function primarySubject() {
-  return readWorkbenchConfig().subjects[0]
-}
-
-function wrongBookId() {
-  return primarySubject().wrong_book
-}
-
-function explainSourceFiles() {
-  const subject = primarySubject()
-  return [
-    { path: subject.question_bank, title: '自测题库', subject: subject.name },
-    { path: subject.calc_bank, title: '计算题', subject: subject.name },
-  ]
-}
-
+const WRONG_BOOK_ID = '01-自动控制原理/错题本.md'
 const WRONG_SCRIPT = path.join(TOOLS_DIR, '错题重做.py')
 const REVIEW_SCRIPT = path.join(TOOLS_DIR, '复习调度.py')
 const NOTES_SCRIPT = path.join(TOOLS_DIR, '笔记.py')
@@ -146,6 +72,10 @@ const PAPERS_ROUTE = '/api/control-workbench/papers'
 const STUDY_AI_ROUTE = '/api/control-workbench/study-ai'
 const STUDY_AI_MAX_BODY = 320000
 const STUDY_AI_TIMEOUT_MS = 30000
+// 白板导师（受 Grind 开源项目启发，板书结构化 JSON 通道，不落盘学习台账）。
+const BOARD_TUTOR_ROUTE = '/api/control-workbench/board-tutor'
+const BOARD_TUTOR_MAX_BODY = 512000
+const BOARD_TUTOR_TIMEOUT_MS = 80000
 const PAPERS_FILE = path.join(TOOLS_DIR, '试卷库.json')
 const PAPERS_DIR = path.join(WORKBENCH_ROOT, '06-笔记', '试卷')
 const PAPERS_ANALYSIS_DIR = path.join(PAPERS_DIR, '解析')
@@ -153,6 +83,10 @@ const EXPLAIN_SCRIPT = path.join(TOOLS_DIR, '详解.py')
 const EXPLAIN_ROUTE = '/api/control-workbench/explain'
 const EXPLAIN_DIR = path.join(WORKBENCH_ROOT, '06-笔记', '详解')
 const EXPLAIN_SOURCE_DIR = path.join(WORKBENCH_ROOT, '06-笔记', '详解源')
+const EXPLAIN_SOURCE_FILES = [
+  { path: '05-工具/题库.md', title: '自测题库', subject: '自动控制原理' },
+  { path: '05-工具/计算题.md', title: '计算题', subject: '自动控制原理' },
+]
 const NOTES_IMPORT_DIR = path.join(WORKBENCH_ROOT, '06-笔记', '导入')
 const IMPORT_ASSET_DIR = path.join(WORKBENCH_ROOT, '06-笔记', '导入资料')
 const VIDEO_LIBRARY_FILE = path.join(TOOLS_DIR, '网课库.json')
@@ -386,7 +320,7 @@ function writeStateFile(state, health) {
     'format: control-workbench-switches',
     'version: 2',
     `updated_at: ${new Date().toISOString()}`,
-    'workbench_root: ' + WORKBENCH_ROOT,
+    `workbench_root: ${WORKBENCH_ROOT}`,
     'master: on',
     'features:',
   ]
@@ -1016,7 +950,7 @@ function explainFileSubject(file) {
 
 function listExplainSources() {
   const list = []
-  for (const item of explainSourceFiles()) {
+  for (const item of EXPLAIN_SOURCE_FILES) {
     const abs = path.join(WORKBENCH_ROOT, item.path)
     if (fs.existsSync(abs)) {
       list.push({ ...item, exists: true, size: fs.statSync(abs).size })
@@ -5659,6 +5593,8 @@ function handleVideoRequest(request) {
         updated_at: now,
       }
       saveVideoHistory(history)
+      const vidRecForEv = (lib.videos || []).find((v) => v && v.id === id) || { id, title: id }
+      await evidenceAppendSafeForServerHook([cwbEvidenceBuildVideoWatchedEvent(id, vidRecForEv, history.items[id])].filter(Boolean), 'video-history')
       return jsonResponse({ ok: true, history: history.items[id] })
     }
 
@@ -9071,6 +9007,794 @@ async function handleStudyAiRequest(request) {
   return jsonResponse({ ok: false, unavailable, error: message.slice(0, 300) }, unavailable ? 503 : 502)
 }
 
+/* ── 白板导师（Grind 思路落地）：摸底 → 排课 → 听课 → 动手 → 讲一遍 → 回头补 ── */
+const BOARD_TUTOR_ACTIONS = ['diagnose', 'plan', 'teach', 'ask', 'feynman', 'review']
+const BOARD_TUTOR_CURVE_KINDS = new Set(['quadratic', 'first-step', 'second-step', 'exp-decay', 'sine'])
+const BOARD_TUTOR_SIM_KINDS = new Set(['gd', 'first', 'second', 'pid'])
+const BOARD_TUTOR_LESSON_KINDS = new Set(['idea', 'solve', 'make', 'past', 'keep'])
+const BOARD_TUTOR_STYLES = {
+  simple: '简单上手（先摆出一件想办的事，先用白话和具体数字试，用过了再讲专业名字叫什么）',
+  direct: '直接上手（从第一句起可用专业词，但仍先交代为什么需要它、旧办法差在哪，新词出现立刻用一次）',
+  book: '按书上的来（先交代定义要解决什么问题与适用条件，再用正式记号一行行推导，配例题与边界）',
+}
+const BOARD_TUTOR_MODES = {
+  listen: '听老师讲（谁先开口：老师先引出问题讲透核心，在刚用完的台阶上安排 1～2 个随堂小检查/check 题练手；答案明摆着的反问不停下来等）',
+  try: '先自己试（谁先开口：学生先试——容易想错的步骤先用 predict 画曲线或 check 题给出条件让学生先做，再接着学生做法往下讲并点评常见卡法，讲问练都有）',
+  teach: '讲一遍（谁先开口：分段让学生先讲/先写思路再对照——每讲完一小段核心，feynmanPrompt 或开放 check 设计成让学生合上书用自己的话讲一遍的任务，最后有完整练手题）',
+}
+
+function boardTutorNum(value, min, max, fallback) {
+  if (value === null || value === undefined || value === '') return fallback
+  const n = Number(value)
+  if (!Number.isFinite(n)) return fallback
+  return Math.min(max, Math.max(min, n))
+}
+
+function boardTutorInt(value, min, max, fallback) {
+  return Math.round(boardTutorNum(value, min, max, fallback))
+}
+
+function boardTutorCleanLatex(value) {
+  let s = studyAiClean(value, 420)
+  s = s.replace(/^\$\$?|\$\$?$/g, '').replace(/^\\\(|\\\)$/g, '').replace(/^\\\[|\\\]$/g, '').trim()
+  return s
+}
+
+function boardTutorLetter(value, optionsLen) {
+  const s = String(value == null ? '' : value).trim().toUpperCase()
+  const letters = 'ABCDEFGH'.slice(0, Math.max(0, optionsLen || 0)).split('')
+  if (letters.includes(s)) return s
+  if (/^\d+$/.test(s)) {
+    const idx = Number(s)
+    if (idx >= 0 && idx < optionsLen && idx < letters.length) return letters[idx]
+    if (idx >= 1 && idx <= optionsLen && letters[idx - 1]) return letters[idx - 1]
+  }
+  return ''
+}
+
+function boardTutorNormalizeCurve(kindRaw, paramsRaw) {
+  const kind = String(kindRaw || '').trim()
+  if (!BOARD_TUTOR_CURVE_KINDS.has(kind)) return null
+  const p = paramsRaw && typeof paramsRaw === 'object' ? paramsRaw : {}
+  let params
+  if (kind === 'quadratic') {
+    let a = boardTutorNum(p.a, -10, 10, 0.5)
+    if (Math.abs(a) < 0.05) a = 0.5
+    params = { a: Number(a.toFixed(4)), h: Number(boardTutorNum(p.h, -20, 20, 2).toFixed(4)), k: Number(boardTutorNum(p.k, -50, 50, 1).toFixed(4)) }
+  } else if (kind === 'first-step') {
+    let K = boardTutorNum(p.K, -20, 20, 1)
+    if (Math.abs(K) < 0.05) K = 1
+    params = { K: Number(K.toFixed(4)), T: Number(boardTutorNum(p.T, 0.1, 20, 1).toFixed(4)) }
+  } else if (kind === 'second-step') {
+    params = { zeta: Number(boardTutorNum(p.zeta, 0.05, 3, 0.3).toFixed(4)), wn: Number(boardTutorNum(p.wn, 0.2, 10, 2).toFixed(4)) }
+  } else if (kind === 'exp-decay') {
+    params = { A: Number(boardTutorNum(p.A, -50, 50, 1).toFixed(4)), k: Number(boardTutorNum(p.k, 0.02, 5, 1).toFixed(4)), c: Number(boardTutorNum(p.c, -50, 50, 0).toFixed(4)) }
+  } else {
+    params = { A: Number(boardTutorNum(p.A, 0.1, 50, 1).toFixed(4)), w: Number(boardTutorNum(p.w, 0.05, 10, 1).toFixed(4)), phi: Number(boardTutorNum(p.phi, -6.28, 6.28, 0).toFixed(4)) }
+  }
+  if (p.xMin !== undefined && p.xMin !== null && p.xMin !== '') {
+    const xMin = boardTutorNum(p.xMin, -60, 60, null)
+    if (xMin !== null) params.xMin = Number(xMin.toFixed(4))
+  }
+  if (p.xMax !== undefined && p.xMax !== null && p.xMax !== '') {
+    const xMax = boardTutorNum(p.xMax, -60, 80, null)
+    if (xMax !== null) params.xMax = Number(xMax.toFixed(4))
+  }
+  if (params.xMin !== undefined && params.xMax !== undefined && params.xMax - params.xMin < 0.5) {
+    params.xMax = Number((params.xMin + 4).toFixed(4))
+  }
+  return { curveKind: kind, params }
+}
+
+function boardTutorNormalizeSim(kindRaw, paramsRaw) {
+  const simKind = String(kindRaw || '').trim()
+  if (!BOARD_TUTOR_SIM_KINDS.has(simKind)) return null
+  const p = paramsRaw && typeof paramsRaw === 'object' ? paramsRaw : {}
+  let params
+  if (simKind === 'gd') {
+    params = {
+      w0: Number(boardTutorNum(p.w0, -8, 8, 0).toFixed(4)),
+      lr: Number(boardTutorNum(p.lr, 0.01, 4, 0.5).toFixed(4)),
+      steps: boardTutorInt(p.steps, 3, 30, 12),
+    }
+  } else if (simKind === 'first') {
+    params = { T: Number(boardTutorNum(p.T, 0.2, 10, 1).toFixed(4)) }
+  } else if (simKind === 'second') {
+    params = { zeta: Number(boardTutorNum(p.zeta, 0.05, 2.5, 0.3).toFixed(4)), wn: Number(boardTutorNum(p.wn, 0.3, 8, 2).toFixed(4)) }
+  } else {
+    params = {
+      Kp: Number(boardTutorNum(p.Kp, 0.05, 10, 1.6).toFixed(4)),
+      Ki: Number(boardTutorNum(p.Ki, 0.01, 8, 0.6).toFixed(4)),
+      Kd: Number(boardTutorNum(p.Kd, 0, 5, 0.25).toFixed(4)),
+    }
+  }
+  return { simKind, params }
+}
+
+function boardTutorNormalizeRecallDiagnosis(parsed) {
+  const src = parsed && typeof parsed === 'object' ? parsed : {};
+  const list = Array.isArray(src.recallItems) ? src.recallItems : (Array.isArray(src.items) ? src.items : (Array.isArray(src.questions) ? src.questions : []));
+  const recallItems = [];
+  for (const item of list) {
+    if (recallItems.length >= 8) break;
+    if (!item || typeof item !== 'object') continue;
+    const concept = studyAiClean(item.concept || item.title, 60);
+    const question = studyAiClean(item.question || item.prompt || item.firstStepQuestion, 260);
+    if (!concept || !question) continue;
+    recallItems.push({
+      id: 'r' + (recallItems.length + 1),
+      concept,
+      question,
+      firstStepRef: studyAiClean(item.firstStepRef || item.firstStep || item.reference, 260),
+    });
+  }
+  if (recallItems.length < 3) throw new Error('AI 返回的有效「第一步」摸底知识块不足 3 个');
+  return { mode: 'recall', summary: studyAiClean(src.summary, 400), recallItems, questions: [] };
+}
+
+function boardTutorNormalizeDiagnosis(parsed, diagPath) {
+  if (diagPath === 'recall') return boardTutorNormalizeRecallDiagnosis(parsed);
+  const list = Array.isArray(parsed && parsed.questions) ? parsed.questions : []
+  const questions = []
+  for (const item of list) {
+    if (questions.length >= 8) break
+    if (!item || typeof item !== 'object') continue
+    const question = studyAiClean(item.question, 400)
+    const options = (Array.isArray(item.options) ? item.options : []).map((x) => studyAiClean(x, 200)).filter(Boolean).slice(0, 4)
+    const answer = boardTutorLetter(item.answer, options.length)
+    if (!question || options.length !== 4 || !answer) continue
+    questions.push({
+      id: `q${questions.length + 1}`,
+      question,
+      options,
+      answer,
+      concept: studyAiClean(item.concept, 60) || `前置概念 ${questions.length + 1}`,
+      explanation: studyAiClean(item.explanation, 500),
+    })
+  }
+  if (questions.length < 3) throw new Error('AI 返回的有效摸底选择题不足 3 道')
+  return { summary: studyAiClean(parsed && parsed.summary, 400), questions }
+}
+
+function boardTutorNormalizePlanItem(item, defaultDay) {
+  if (!item || typeof item !== 'object') return null
+  const title = studyAiClean(item.title, 120)
+  if (!title) return null
+  const kind = BOARD_TUTOR_LESSON_KINDS.has(item.kind) ? item.kind : 'idea'
+  const goal = studyAiClean(item.goal, 240) || title
+  const points = (Array.isArray(item.points) ? item.points : []).map((x) => studyAiClean(x, 120)).filter(Boolean).slice(0, 6)
+  const tmRaw = Number(item.tierMinutes)
+  const tierMinutes = (item.tierMinutes !== null && item.tierMinutes !== undefined && item.tierMinutes !== '' && Number.isFinite(tmRaw))
+    ? Math.min(90, Math.max(1, Math.round(tmRaw))) : null
+  return {
+    unit: studyAiClean(item.unit, 80) || '基础单元',
+    title,
+    question: studyAiClean(item.question, 200) || studyAiClean(item.goal, 160) || title,
+    kind,
+    minutes: boardTutorInt(item.minutes, 5, 60, 15),
+    day: boardTutorInt(item.day, 1, 365, defaultDay),
+    goal,
+    points,
+    firstStep: studyAiClean(item.firstStep, 120) || '',
+    recallTier: ['remember', 'fuzzy', 'forgot'].includes(item.recallTier) ? item.recallTier : '',
+    tierMinutes,
+    estPoints: boardTutorInt(item.estPoints, 0, 200, 0),
+    pointsBasis: item.pointsBasis === 'paper' ? 'paper' : 'estimated',
+  }
+}
+
+function boardTutorNormalizePlan(parsed, topic) {
+  const list = Array.isArray(parsed && parsed.lessons) ? parsed.lessons : []
+  const lessons = []
+  for (const item of list) {
+    if (lessons.length >= 60) break
+    const norm = boardTutorNormalizePlanItem(item, Math.floor(lessons.length / 3) + 1)
+    if (!norm) continue
+    lessons.push(Object.assign({ id: `l${lessons.length + 1}` }, norm))
+  }
+  if (lessons.length < 3) throw new Error('AI 返回的有效课程节数不足 3 节')
+  const dList = Array.isArray(parsed && parsed.deferred) ? parsed.deferred : []
+  const deferred = []
+  for (const item of dList) {
+    if (deferred.length >= 12) break
+    const norm = boardTutorNormalizePlanItem(item, null)
+    if (!norm) continue
+    deferred.push(Object.assign({ id: `d${deferred.length + 1}` }, norm, { day: item && Number.isFinite(Number(item.day)) && Number(item.day) > 0 ? norm.day : null }))
+  }
+  return {
+    title: studyAiClean(parsed && parsed.title, 120) || `${studyAiClean(topic, 80)} · 白板专题课`,
+    summary: studyAiClean(parsed && parsed.summary, 500),
+    lessons,
+    deferred,
+  }
+}
+
+function boardTutorNormalizeBlock(raw) {
+  if (!raw || typeof raw !== 'object') return null
+  const type = String(raw.type || '').trim()
+  if (type === 'text') {
+    const text = studyAiClean(raw.text, 1000)
+    return text ? { type: 'text', text } : null
+  }
+  if (type === 'formula') {
+    const latex = boardTutorCleanLatex(raw.latex)
+    if (!latex) return null
+    return {
+      type: 'formula',
+      latex,
+      note: studyAiClean(raw.note, 240),
+      label: studyAiClean(raw.label, 80),
+      crossed: raw.crossed === true,
+    }
+  }
+  if (type === 'curve') {
+    const c = boardTutorNormalizeCurve(raw.curveKind, raw.params)
+    if (!c) return null
+    const markerRaw = raw.markerX
+    const markerX = markerRaw === null || markerRaw === undefined || markerRaw === '' ? null : boardTutorNum(markerRaw, -60, 60, null)
+    return {
+      type: 'curve', curveKind: c.curveKind, params: c.params,
+      caption: studyAiClean(raw.caption, 260),
+      xLabel: studyAiClean(raw.xLabel, 40) || 'x',
+      yLabel: studyAiClean(raw.yLabel, 40) || 'y',
+      markerX: markerX === null ? null : Number(markerX.toFixed(4)),
+    }
+  }
+  if (type === 'predict') {
+    const c = boardTutorNormalizeCurve(raw.curveKind, raw.params)
+    const question = studyAiClean(raw.question, 360)
+    if (!c || !question) return null
+    return {
+      type: 'predict', curveKind: c.curveKind, params: c.params, question,
+      xLabel: studyAiClean(raw.xLabel, 40) || 'x',
+      yLabel: studyAiClean(raw.yLabel, 40) || 'y',
+      answerNote: studyAiClean(raw.answerNote, 600),
+    }
+  }
+  if (type === 'sim') {
+    const s = boardTutorNormalizeSim(raw.simKind, raw.params)
+    if (!s) return null
+    return { type: 'sim', simKind: s.simKind, params: s.params, prompt: studyAiClean(raw.prompt, 260), caption: studyAiClean(raw.caption, 160) }
+  }
+  if (type === 'check') {
+    const question = studyAiClean(raw.question, 500)
+    if (!question) return null
+    const options = (Array.isArray(raw.options) ? raw.options : []).map((x) => studyAiClean(x, 260)).filter(Boolean).slice(0, 4)
+    const letter = boardTutorLetter(raw.answer, options.length)
+    const explanation = studyAiClean(raw.explanation, 700)
+    if (options.length === 4 && letter) return { type: 'check', question, options, answer: letter, explanation }
+    const openAnswer = studyAiClean(raw.answer, 500) || explanation
+    if (!openAnswer) return null
+    return { type: 'check', question, options: [], answer: openAnswer, explanation }
+  }
+  if (type === 'note') {
+    const toneRaw = String(raw.tone || 'careful')
+    const tone = ['careful', 'key', 'term'].includes(toneRaw) ? toneRaw : 'careful'
+    const title = studyAiClean(raw.title, 140)
+    const text = studyAiClean(raw.text, 900)
+    if (!title && !text) return null
+    return { type: 'note', tone, title, text }
+  }
+  return null
+}
+
+function boardTutorNormalizeLessonBoard(parsed, lesson) {
+  const src = Array.isArray(parsed && parsed.blocks) ? parsed.blocks : []
+  const blocks = []
+  for (const item of src) {
+    if (blocks.length >= 48) break
+    const b = boardTutorNormalizeBlock(item)
+    if (b) blocks.push(b)
+  }
+  if (blocks.length < 4) throw new Error('AI 返回的有效板书不足 4 行')
+  if (!blocks.some((b) => b.type === 'formula' || b.type === 'curve' || b.type === 'sim')) {
+    throw new Error('AI 板书缺少公式推导或图形，不像理科板书')
+  }
+  const notesRaw = parsed && parsed.notes && typeof parsed.notes === 'object' ? parsed.notes : {}
+  const words = (Array.isArray(notesRaw.words) ? notesRaw.words : []).map((w) => ({
+    word: studyAiClean(w && w.word, 80),
+    en: studyAiClean(w && w.en, 80),
+    def: studyAiClean(w && w.def, 240),
+    tex: boardTutorCleanLatex(w && w.tex),
+  })).filter((w) => w.word && w.def).slice(0, 10)
+  const learned = (Array.isArray(notesRaw.learned) ? notesRaw.learned : []).map((x) => studyAiClean(x, 240)).filter(Boolean).slice(0, 8)
+  const careful = (Array.isArray(notesRaw.careful) ? notesRaw.careful : []).map((x) => studyAiClean(x, 240)).filter(Boolean).slice(0, 5)
+  return {
+    title: studyAiClean(parsed && parsed.title, 120) || studyAiClean(lesson && lesson.title, 120) || '本节板书',
+    kind: BOARD_TUTOR_LESSON_KINDS.has(parsed && parsed.kind) ? parsed.kind : (BOARD_TUTOR_LESSON_KINDS.has(lesson && lesson.kind) ? lesson.kind : 'idea'),
+    intro: studyAiClean(parsed && parsed.intro, 500),
+    blocks,
+    feynmanPrompt: studyAiClean(parsed && parsed.feynmanPrompt, 420) || `请看着本节的图和数，用自己的话讲清楚：${studyAiClean(lesson && lesson.goal, 160) || studyAiClean(lesson && lesson.title, 120)}`,
+    notes: { words, learned, careful },
+  }
+}
+
+function boardTutorNormalizeAsk(parsed, askKind) {
+  if (askKind === 'extra-quiz') {
+    const question = studyAiClean(parsed && (parsed.question || parsed.title), 400)
+    if (!question) throw new Error('AI 没有返回小测题目')
+    const options = (Array.isArray(parsed && parsed.options) ? parsed.options : []).map((x) => studyAiClean(x, 240)).filter(Boolean).slice(0, 4)
+    const letter = boardTutorLetter(parsed && parsed.answer, options.length)
+    const explanation = studyAiClean(parsed && (parsed.explanation || parsed.analysis), 700)
+    if (options.length === 4 && letter) {
+      return { askKind: 'extra-quiz', quiz: { type: 'check', question, options, answer: letter, explanation } }
+    }
+    const openAnswer = studyAiClean(parsed && parsed.answer, 500) || explanation
+    if (!openAnswer) throw new Error('AI 小测缺少参考答案要点')
+    return { askKind: 'extra-quiz', quiz: { type: 'check', question, options: [], answer: openAnswer, explanation } }
+  }
+  const answer = studyAiClean(parsed && parsed.answer, 1200)
+  if (!answer) throw new Error('AI 没有返回圈选讲解正文')
+  const steps = (Array.isArray(parsed && parsed.steps) ? parsed.steps : []).map((s) => ({
+    latex: boardTutorCleanLatex(s && s.latex),
+    text: studyAiClean(s && s.text, 400),
+  })).filter((s) => s.latex || s.text).slice(0, 8)
+  const vRaw = String(parsed && parsed.verdict || '').trim().toLowerCase()
+  let verdict = (vRaw === 'wrong' || vRaw === 'correct') ? vRaw : ''
+  let correctionLatex = verdict === 'wrong' ? boardTutorCleanLatex(parsed && parsed.correctionLatex) : ''
+  if (!correctionLatex && verdict === 'wrong' && steps.length && steps[steps.length - 1].latex) {
+    correctionLatex = steps[steps.length - 1].latex
+  }
+  return { answer, steps, checkBack: studyAiClean(parsed && parsed.checkBack, 300), verdict, correctionLatex }
+}
+
+function boardTutorNormalizeFeynman(parsed, speechText) {
+  const speech = String(speechText || '')
+  const rawMarks = Array.isArray(parsed && parsed.marks) ? parsed.marks : []
+  const marks = []
+  const generalNotes = []
+  for (const m of rawMarks.slice(0, 20)) {
+    if (!m || typeof m !== 'object') continue
+    const quote = studyAiClean(m.quote, 120)
+    const note = studyAiClean(m.note, 360)
+    const status = m.status === 'wrong' ? 'wrong' : (m.status === 'ok' ? 'ok' : '')
+    if (!status || !quote || !note) continue
+    if (speech.indexOf(quote) !== -1) marks.push({ quote, status, note })
+    else generalNotes.push(note)
+  }
+  const missing = (Array.isArray(parsed && parsed.missing) ? parsed.missing : []).map((x) => studyAiClean(x, 300)).filter(Boolean).slice(0, 5)
+  const wrongCount = marks.filter((m) => m.status === 'wrong').length
+  const vRaw = String(parsed && parsed.verdict || '')
+  const verdict = ['pass', 'partial', 'retry'].includes(vRaw) ? vRaw : (wrongCount > 0 ? 'partial' : (missing.length ? 'partial' : 'pass'))
+  return {
+    verdict,
+    summary: studyAiClean(parsed && parsed.summary, 600),
+    marks,
+    generalNotes: generalNotes.slice(0, 5),
+    missing,
+    followUp: studyAiClean(parsed && parsed.followUp, 400),
+  }
+}
+
+function boardTutorNormalizeReview(parsed, allowedIds) {
+  const allowed = Array.isArray(allowedIds) ? allowedIds.filter((id) => typeof id === 'string' && id) : []
+  const allowedSet = new Set(allowed)
+  const seen = new Set()
+  const src = Array.isArray(parsed && parsed.items) ? parsed.items : []
+  const items = []
+  for (const it of src) {
+    if (items.length >= 10) break
+    if (!it || typeof it !== 'object') continue
+    const stuckId = String(it.stuckId || '')
+    if (!allowedSet.has(stuckId) || seen.has(stuckId)) continue
+    const question = studyAiClean(it.question, 500)
+    const options = (Array.isArray(it.options) ? it.options : []).map((x) => studyAiClean(x, 240)).filter(Boolean).slice(0, 4)
+    const answer = boardTutorLetter(it.answer, options.length)
+    if (!question || options.length !== 4 || !answer) continue
+    seen.add(stuckId)
+    items.push({ stuckId, question, options, answer, explanation: studyAiClean(it.explanation, 600) })
+  }
+  if (!items.length) throw new Error('AI 没有返回严格对应给定卡点的题目')
+  return { items }
+}
+
+async function boardTutorStreamText(runtime, target, system, prompt, options) {
+  const opts = options && typeof options === 'object' ? options : {}
+  const controller = new AbortController()
+  const timeoutMs = Math.max(8000, Number(opts.timeoutMs) || BOARD_TUTOR_TIMEOUT_MS)
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
+  let text = ''
+  let finishFailure = null
+  try {
+    for await (const chunk of runtime.stream({
+      provider: target.provider,
+      model: target.model,
+      system,
+      messages: [{ role: 'user', content: [{ type: 'text', text: prompt }] }],
+      temperature: Number.isFinite(Number(opts.temperature)) ? Number(opts.temperature) : 0.3,
+      maxTokens: Math.max(1200, Math.min(7000, Number(opts.maxTokens) || 4800)),
+      signal: controller.signal,
+    })) {
+      if (!chunk || typeof chunk !== 'object') continue
+      if (chunk.type === 'text-delta' && typeof chunk.text === 'string') text += chunk.text
+      else if (chunk.type === 'finish') {
+        const reason = chunk.reason || chunk.finish || null
+        const kind = reason && (reason.kind || reason.type)
+        if (kind === 'error' || kind === 'aborted') finishFailure = reason.failure || reason
+      }
+    }
+  } catch (error) {
+    if (controller.signal.aborted) throw new Error(`AI 响应超时（${Math.round(timeoutMs / 1000)} 秒）`)
+    throw error
+  } finally {
+    clearTimeout(timer)
+  }
+  if (finishFailure) throw new Error(`模型调用失败：${videoOutlineAiFailureText(finishFailure)}`)
+  const cleaned = String(text || '').trim()
+  if (!cleaned) throw new Error('AI 没有返回内容')
+  return studyAiParseJsonLoose(cleaned)
+}
+
+function boardTutorBuildTask(action, payload) {
+  const topic = studyAiClean(payload.topic, 160)
+  const goal = studyAiClean(payload.goal, 60) || '长期自学'
+  const styleKey = ['simple', 'direct', 'book'].includes(payload.style) ? payload.style : 'simple'
+  const modeKey = ['listen', 'try', 'teach'].includes(payload.mode) ? payload.mode : 'listen'
+  const styleText = BOARD_TUTOR_STYLES[styleKey]
+  const modeText = BOARD_TUTOR_MODES[modeKey]
+  const commonRules = [
+    '【总原则】',
+    '- 把学生当成能干的大人，只是刚好没学过这件事；不哄、不夸“真棒”、不喊“同学”，不喊口号。',
+    '- 每个结论都要回答“凭什么”，禁止用“显然”“众所周知”“简单来说”“公式就是这样”糊弄过去。',
+    '- 式子用规范 LaTeX；数用具体数字，不要用 x、y 含糊代替已知数。',
+    '- 不说“你已经掌握了”，只根据学生真实作答说话；只引用学生真说过的原话。',
+    '- 只输出一个合法 JSON 对象，不要 Markdown 代码围栏，不要 JSON 以外的解释文字。',
+  ].join('\n')
+
+  if (action === 'diagnose') {
+    if (payload.diagnosePath === 'recall') {
+      return {
+        system: `你是一位理科私人家教，正在给“学过但忘了不少”的学生做快速唤醒摸底。铁律：不出选择题、不考计算、不打分，只对每一块问“拿到手第一步做什么”，由学生自己回忆或点“想不起来了”。\n${commonRules}`,
+        maxTokens: 3200,
+        prompt: `学生学过主题「${topic}」（目标：${goal}），现在想快速捡回来。请拆出 6 个最核心的知识块（覆盖主干题型与关键概念，不挑偏题怪题），对每一块只问“第一步做什么”。
+要求：
+- concept：知识块名称（4～12 字，具体到题型或定理，不要只写“第一章”）。
+- question：以“拿到一道关于……的题/问题，你的第一步做什么？”的口吻写一句具体问题（不超过 50 字）。
+- firstStepRef：这一块正确的“第一步”参考答案（一句话 20～45 字，只讲第一步先写什么/先判断什么条件，不要展开整道题解法；学生主动点“想不起来了”时才给他看）。
+只输出 JSON：{"summary":"一句话说明这 6 块怎么覆盖主题主干（15～35字）","recallItems":[{"concept":"…","question":"…","firstStepRef":"…"}]}`,
+      }
+    }
+    return {
+      system: `你是一位理科私人家教的摸底出题人。目标是出 4～6 道客观选择题，精准定位学生学习指定主题时最可能缺的前置概念与常见误解，而不是考偏题怪题。\n${commonRules}`,
+      maxTokens: 3600,
+      prompt: `学生想学：「${topic}」。学法目标：${goal}。\n摸底要求：
+- 出 5 道题（基础好的情况下至少能区分 零基础 / 学过一点 / 学过），由浅入深，覆盖理解这个主题必须先会的 4～5 个关键前提。
+- 每题 4 个选项，干扰项要是真有人会选的常见误解（例如把衰减方向画反、把极点位置记反），不要放明显凑数的错项。
+- options 数组只写选项文字本身，不要写 “A.” 前缀；answer 写正确选项字母（A/B/C/D）。
+- explanation 写一句话说清为什么这个选项对、典型错项错在哪。
+只输出 JSON：{"summary":"一句话说明这 5 题在测哪些前提","questions":[{"question":"…","options":["…","…","…","…"],"answer":"A","concept":"考查的前置概念（4～10字）","explanation":"…"}]}`,
+    }
+  }
+
+  if (action === 'plan') {
+    const diag = payload.diagnosis && typeof payload.diagnosis === 'object' ? payload.diagnosis : null
+    const diagText = diag
+      ? `摸底结果：共 ${Number(diag.total) || 0} 题，答对 ${Number(diag.correct) || 0} 题；答错或薄弱的概念：${(Array.isArray(diag.wrongConcepts) ? diag.wrongConcepts : []).join('、') || '无明显错项，可加快基础铺垫'}。`
+      : '学生选择跳过摸底（没有诊断数据）：按常规中等基础排课，并在开头安排一节必要前提检查，不要假装做过摸底。'
+    const adjust = studyAiClean(payload.adjust, 800)
+    const subMode = payload.subMode === 'sprint' ? 'sprint' : 'normal'
+    const budgetHours = boardTutorNum(payload.budgetHours, 0.5, 72, 3)
+    const materialText = studyAiClean(payload.materialText, 6000)
+    const pp = payload.paperProfile && typeof payload.paperProfile === 'object' ? payload.paperProfile : {}
+    const paperPurpose = studyAiClean(pp.purpose, 40)
+    const paperFam = studyAiClean(pp.familiarity, 40)
+    const paperTime = studyAiClean(pp.timeText, 40)
+    const curLessons = (Array.isArray(payload.currentLessons) ? payload.currentLessons : []).slice(0, 40).map((l) => ({
+      day: boardTutorInt(l && l.day, 1, 365, 1),
+      title: studyAiClean(l && l.title, 60),
+      minutes: boardTutorInt(l && l.minutes, 5, 60, 15),
+    })).filter((l) => l.title)
+
+    // recall 三堆摸底：用三堆描述替换分数描述，绝不把“想不起来”当答错扣分
+    const recallB = diag && diag.mode === 'recall' && diag.buckets && typeof diag.buckets === 'object' ? diag.buckets : null
+    let finalDiagText = diagText
+    if (recallB) {
+      const names = (arr) => (Array.isArray(arr) ? arr : []).map((x) => studyAiClean(typeof x === 'string' ? x : (x && x.concept), 40)).filter(Boolean).slice(0, 12).join('、')
+      finalDiagText = `第一步回忆摸底三堆（学生自评+回忆结果，未打分）：【还记得】${names(recallB.remember) || '无'}；【有点忘】${names(recallB.fuzzy) || '无'}；【忘光了】${names(recallB.forgot) || '无'}。`
+    }
+
+    let targetCount = goal.includes('短时间') ? '8～14 节（精炼主干，砍冷门旁支）' : goal.includes('备考') ? '12～24 节（题型与易错并重）' : goal.includes('论文') ? '10～18 节（围绕读懂核心公式与方法链）' : '18～32 节（分 4～6 个单元成体系）'
+    if (recallB) targetCount = '4～22 节（按三堆精细度排：还记得压缩快过、有点忘带做、忘光了细讲；相近的“还记得”块可合并成 1 节）'
+    else if (subMode === 'sprint') targetCount = '先过块 4～12 节 + 先放下块 2～8 块（严格受时间预算约束）'
+
+    const extraSections = []
+    if (subMode === 'sprint') {
+      extraSections.push(`【速通抢分专项规则（最高优先级）】
+- 学生一共能拿出约 ${budgetHours} 小时。按“分值高、补得快”排优先级：先排分值高/容易短期提分的块进 lessons（先过哪几块），把分值低、太难啃、耗时长或本次预算放不下的块放进顶层 deferred 数组（先放下哪几块）。
+- lessons 与 deferred 里的每一项都额外必填：
+  - firstStep：这一块的第一步提示（15～35 字，具体到先写什么公式/先判哪个条件，因为先放下块的 firstStep 会汇总到“考前这一页”）；
+  - estPoints：这一块大概值几分（0～60 的整数）；pointsBasis：若上面学生材料里明确印了分值就按材料写并填 "paper"，否则是你按常规考试估的分必须填 "estimated"；
+  - minutes：这一块精讲要几分钟（整数，记得住/补得快可给 10～15，难啃块可给 20～35）。
+- day 按预算时间排天：把 lessons 分配到第 1～N 天（每天学习量不超过 ${Math.max(1, Math.round(budgetHours * 60 / 3))} 分钟左右或按天数合理分配），day 为从 1 递增的整数。
+- summary 里必须明说取舍逻辑，并提醒“未注明卷面印分的分值均为导师估分”。`)
+    }
+    if (recallB) {
+      extraSections.push(`【三堆摸底排课规则（复习课：讲完算过，不催小测）】
+- 每节额外必填 recallTier（"remember" / "fuzzy" / "forgot"）与 tierMinutes：
+  - recallTier="remember"（还记得）：tierMinutes=2，只看题型样子、第一步、易丢分点，不做长篇基础讲解（kind 优先 "keep" 或 "solve"）；
+  - recallTier="fuzzy"（有点忘）：tierMinutes=6，带做一道典型题重点讲错处（kind="solve"）；
+  - recallTier="forgot"（忘光了）：tierMinutes=12，从这块知识干什么用讲起再走两道题（kind="idea" 或 "solve"）。
+- 每节都写 firstStep（这一块的第一步提示，15～35 字），全部学完后会收进“考前这一页”。
+- 为防输出过长，每节 question 不超过 26 字、goal 不超过 28 字、points 给 2～3 个短语（每个不超过 12 字）。`)
+    }
+    if (paperPurpose || paperFam || paperTime) {
+      extraSections.push(`【读懂论文三问背景】为什么读：${paperPurpose || '未说明'}；这个方向熟不熟：${paperFam || '未说明'}；有多少时间：${paperTime || '未说明'}。
+请据此决定讲多细、讲哪些：
+- 好奇 + 时间短：重核心思想、方法链条和关键公式直觉，砍掉繁复证明细节；
+- 组会讨论 / 上课讨论：必须安排研究假设与适用边界、实验或结果怎么支撑结论、可以被质疑的薄弱点；
+- 照着做：重实现细节、每个参数与记号的物理/算法含义、复现步骤与常见坑；
+- 考试：重核心公式推导、定理条件与计算题型；
+- 方向不熟多补前置概念，方向熟直接进方法差异与关键创新，不重复科普常识。`)
+    }
+    if (materialText) {
+      extraSections.push(`【学生粘贴的教材目录 / 考试范围 / 论文摘要（只作排课参考，存于学生本机浏览器，服务端不落盘）】
+${materialText}
+（优先贴合这份材料的真实章节与范围，不要编造材料里不存在的页码或分值。）`)
+    }
+    if (curLessons.length && adjust) {
+      extraSections.push(`【当前尚未讲授的原路线（请优先在这份基础上按学生调整要求改名/换顺序/换日子/增删，不要完全推倒重来；已讲过的课不在此列，系统会自动保留不动）】
+${JSON.stringify(curLessons)}`)
+    }
+
+    return {
+      system: `你是理科自学课程设计师。按“学完以后学生能做什么”排课，不按教材目录堆砌名词；路线由易到难、前一节是后一节的地基；把摸底暴露的缺口排在最前面补。\n${commonRules}`,
+      maxTokens: 6500,
+      prompt: `请为主题「${topic}」排一门白板自学课。
+学法目标：${goal}；讲法偏好：${styleText}。
+建议规模：${targetCount}。
+${finalDiagText}
+${adjust ? `学生的额外调整要求：${adjust}` : ''}
+
+课型 kind 只能从以下选：
+- "idea"：弄懂一个道理（学完说得出为什么、什么时候不灵）
+- "solve"：会解这类题（学完拿到题能独立做完一类题）
+- "make"：会动手做（学完能自己搭出最小模型/代码/仿真）
+- "past"：看懂来龙去脉（说得出为什么历史/理论上走到这一步）
+- "keep"：用的时候想得起来（不翻书也记得住关键结论与条件）
+
+每节要求：
+- title：简短专业的节名（中文为主，核心术语可附英文，如“阻尼比与自然频率”）。
+- question：这节课最勾人、最具体的一个小问题（像“阻尼比为 0.2 时曲线为什么会冲过 1？”），不要写干巴巴的章节标题。
+- goal：学完能验收的一件事（能算出什么、能解释什么现象、能避开什么坑），要具体到可检查。
+- unit：所属单元名（短）。
+- minutes：预计分钟数（整数 10～35）。
+- day：排在第几天（整数，从 1 开始；按每天 2～3 节或合理学习量递增，如第 1 天第 1～3 节 day=1、第 2 天 day=2）。
+- firstStep：这节课动手时的第一步提示（12～35 字，不写空话）。
+- points：3～5 个这节课真会讲到的具体知识点（不要空泛的“理解概念”；长路线可精简到 2～3 个短语防超长）。
+${extraSections.length ? extraSections.join('\n\n') + '\n\n' : ''}只输出 JSON（顶层字段为 title、summary、lessons${subMode === 'sprint' ? '、deferred' : ''}；三堆复习课每节另带 recallTier 与 tierMinutes；速通课每节与 deferred 每项另带 estPoints 与 pointsBasis）：{"title":"课程名","summary":"一句话说明路线怎么帮学生到达目标","lessons":[{"unit":"…","title":"…","question":"…","kind":"idea","minutes":15,"day":1,"goal":"…","firstStep":"…","points":["…","…","…"]}]${subMode === 'sprint' ? ',"deferred":[{"unit":"…","title":"…","question":"…","kind":"idea","minutes":20,"day":1,"goal":"…","firstStep":"…","estPoints":8,"pointsBasis":"estimated","points":["…","…"]}]' : ''}}`,
+    }
+  }
+
+  if (action === 'teach') {
+    const lesson = payload.lesson && typeof payload.lesson === 'object' ? payload.lesson : {}
+    const kind = BOARD_TUTOR_LESSON_KINDS.has(lesson.kind) ? lesson.kind : 'idea'
+    const kindGuides = {
+      idea: '本节课型是 idea（弄懂一个道理），叙事弧线按：① 摆出一件用旧办法想办到的事 → ② 先拿手上已有的办法试 → ③ 卡住（说清卡在哪一步）→ ④ 只添一样正好解开它的新东西 → ⑤ 一行行推导说清凭什么行 → ⑥ 这时才给出专业名字（note tone="term"，写中文名（英文名））→ ⑦ 弄坏它一次（换个极端参数/缺个条件看它为什么不灵）→ ⑧ 换个情形再用 → ⑨ 留一个小尾巴接下一节。可根据篇幅自然合并相邻步，但第①④⑤⑥⑦步不能省。',
+      solve: '本节课型是 solve（会解这类题），按：① 怎么认出是哪类题（哪几个字是信号，和哪类长得像的题区分）→ ② 从头完整做一道：每个 formula 行的 note 必须写“这一步是怎么想到的”（这是书上答案看不到、学生真正卡住的地方）→ ③ 做一半留一半（出一道 check 开放题，给前半步让学生补最后结果）→ ④ 看一个真有人会交上来的错解：写一个 formula 块并设 crossed:true，note 用红字说明这行错在哪、为什么很容易这样想，再给一个 10 秒验算方法 → ⑤ 换数换说法再做一道新题。',
+      make: '本节课型是 make（会动手做），按：先展示做完是什么样 → 做出最小可用版本 → 一次只改一处并说清该看见什么变化（配合 sim 块动手）→ 故意把参数弄坏一次（如学习率过大发散）一起读现象 → 让学生改成自己要用的样子。导师这边不能直接跑外部程序，只说“你应该会看见什么”，不能说“我已经跑过了”。',
+      past: '本节课型是 past（看懂来龙去脉），站到当时的人那边：他想要什么、怕什么、手上只有哪几个选择、还不知道什么 → 他选了什么凭什么 → 后来发生了什么意外后果。不编造历史人物原话、不编精确数字、不替人编未经证实的动机，分清有记录的事实与后人的解释。',
+      keep: '本节课型是 keep（记得住用得上），把本节最多 5 个关键结论分组，每个放进一句具体使用场景并给一个记忆抓手（对比/图像/拆字），同一个结论至少隔几行再用一次（先用 check 留空问一次，隔一段再用一次），最后让学生套到自己的专业情形用一遍。',
+    }
+    const prev = (Array.isArray(payload.prevLessonTitles) ? payload.prevLessonTitles : []).map((x) => studyAiClean(x, 80)).filter(Boolean).slice(-4)
+    const tier = ['remember', 'fuzzy', 'forgot'].includes(lesson.recallTier) ? lesson.recallTier : ''
+    const tierGuideMap = {
+      remember: '【本节是「还记得」快过（约 2 分钟）】不要从头科普定义！直接摆出这类题长什么样（题型信号）、第一步先写什么/先判什么条件、最容易丢分的 1～2 个点。blocks 总数 6～12 个，其中 formula 2～4 行精炼关键式子即可；feynmanPrompt 简化为让学生用一句话说出第一步。',
+      fuzzy: '【本节是「有点忘」带做（约 6 分钟）】少铺垫，直接带做一道典型题：把题目条件、第一步怎么想、关键 4～6 行 formula 推导（note 写这一步怎么想到的）写清，然后必须放 1 个 crossed:true 的典型错解 + 红字错因 + 10 秒验算。blocks 总数 12～20 个。',
+      forgot: '【本节是「忘光了」重捡（约 12 分钟）】先从“这块知识到底用来解决什么具体问题”的一个生活/工程场景讲起，建立直觉后再正式起名与推公式，然后完整走两道由浅入深的题（第二道可用 check 让学生先补一半）。blocks 总数 16～28 个。',
+    }
+    const tierGuide = tier ? tierGuideMap[tier] : ''
+    const supplementNote = studyAiClean(payload.supplementFocus || lesson.supplementFocus, 300)
+    return {
+      system: `你是一位在纸上白板前给一名学生讲课的理科私人家教。你的板书要一行行写出来、边写边讲为什么，绝不一口气倒一大段。\n${commonRules}\n${tierGuide || kindGuides[kind]}`,
+      maxTokens: 6500,
+      prompt: `请为下面这一节课备出完整的一节白板课（一次性给全 blocks 序列，前端会逐行呈现，并在圈选追问后从断点继续）。
+主题：「${topic}」
+本节课名：${studyAiClean(lesson.title, 120)}
+本节核心问题：${studyAiClean(lesson.question, 200)}
+本节验收目标：${studyAiClean(lesson.goal, 240)}
+本节知识点：${(Array.isArray(lesson.points) ? lesson.points : []).join('；') || '围绕本节目标'}
+讲法：${styleText}
+学法：${modeText}
+讲法学法共同底线：都先把问题/场景引出来再讲；专业名词首次正式给出时写“中文名（english name）”；讲、问、练都要有（只是谁先开口与比重不同）。
+${tierGuide ? tierGuide + '\n' : ''}${supplementNote ? '【这是一节针对性补讲课】学生觉得原路线没讲透下面这一点，请围绕它集中补讲，不要泛泛重讲整门课：' + supplementNote + '\n' : ''}${prev.length ? `前面已经讲过的课（不要重讲，只在衔接处一句话引用）：${prev.join(' → ')}` : '这是本路线第一节，不需要承上。'}
+
+【可用板书块类型，只能从这 7 种里选，按讲课顺序放进 blocks】
+1. {"type":"text","text":"1～4 句口语化讲解，讲道理写整句话，关键处用 **加粗**，行内公式用 $LaTeX$"}：让学生知道现在要干什么、上一行凭什么走到这一行；不要照念板上公式。
+2. {"type":"formula","latex":"单行 LaTeX 公式，承接上行时常以 = 开头，如 = w_k - \\\\eta(w_k - 2)","label":"可选小标签","note":"红字旁注：这一步是怎么想到的/凭什么成立，8～30 字","crossed":false}：公式推导必须一行一行拆成多个 formula 块，不要把好几步挤进一个 latex！学生常交的错解才用 crossed:true 并配红字说明错因。
+3. {"type":"curve","curveKind":"quadratic|first-step|second-step|exp-decay|sine","params":{…},"caption":"图名与读图提示","xLabel":"横轴名（含单位）","yLabel":"纵轴名（含单位）","markerX":数值或null}：程序按固定公式精确画图。params 与各曲线含义严格对应：
+   - quadratic: {"a":0.5,"h":2,"k":1,"xMin":-1,"xMax":5} → y = a·(x − h)² + k（顶点在 (h, k)，导数 y' = 2a(x−h)；markerX 会画该点切线）
+   - first-step: {"K":1,"T":1} → y = K(1 − e^(−x/T))（一阶阶跃响应，x 从 0 起）
+   - second-step: {"zeta":0.3,"wn":2} → 标准二阶单位阶跃响应（zeta 是阻尼比 ζ，wn 是自然频率 ωn）
+   - exp-decay: {"A":1,"k":1,"c":0} → y = A·e^(−k·x) + c
+   - sine: {"A":1,"w":1,"phi":0} → y = A·sin(w·x + phi)
+   ⚠️ 文字和 formula 里引用的数字必须与 params 完全一致（例如 params 给 a=0.5,h=2,k=1，正文就必须写 L(w)=0.5(w−2)²+1，顶点 (2,1)，不许另说别的数）！
+4. {"type":"predict","question":"让学生先猜曲线的具体问题","curveKind":"同 curve 五种之一","params":{…同 curve 格式，可带 xMin/xMax 指定画图横轴范围…},"xLabel":"横轴","yLabel":"纵轴","answerNote":"揭晓真曲线后带学生对照看的 2～3 句要点"}：课前或关键推导前放 1 个最合适，让学生手画猜测曲线再点“看真的”。特别注意横轴区间要有教学意义（例如损失函数从左侧走到越过谷底继续往右，猜错的人会把后半段也画成一直往下）。
+5. {"type":"sim","simKind":"gd|first|second|pid","params":{…},"prompt":"让学生先猜什么变化，再拨哪个滑块验证","caption":"动手实验名"}：只在实验真能说明问题时放 0～2 个。simKind 固定模型（程序算数，不能乱编轨迹）：
+   - gd（梯度下降）: {"w0":0,"lr":0.5,"steps":12}，模型固定为 L(w)=0.5(w−2)²+1、L'(w)=w−2，更新 w_{k+1}=w_k−lr·(w_k−2)，起点 w0、学习率 lr、步数 steps；正文讲这个实验时必须写同一个 L(w)=0.5(w−2)²+1！
+   - first（一阶阶跃）: {"T":1}（时间常数 T，模型 y=1−e^(−t/T)）
+   - second（二阶阶跃）: {"zeta":0.3,"wn":2}（标准二阶系统 G(s)=ωn²/(s²+2ζωn·s+ωn²)）
+   - pid（PID 阶跃）: {"Kp":1.6,"Ki":0.6,"Kd":0.25}（被控对象固定 G(s)=1/[s(s+1)]，正文若提到必须说明是这个示例对象）
+6. {"type":"check","question":"随堂一小步，凭本节刚讲的内容能推出来","options":["…","…","…","…"] 或 []（开放题留空数组）,"answer":"选择题写 A/B/C/D，开放题写参考要点","explanation":"为什么对、典型错项错在哪"}：每节 1～3 个，放在刚用完的台阶上，不要刚说完答案就原样反问。
+7. {"type":"note","tone":"careful|key|term","title":"小标题","text":"正文（可含 $LaTeX$）"}：careful=真有人会踩的坑或公式适用条件（别滥用）；key=记住这一句（一节最多 1～2 张，放后半段）；term=专业术语首次正式起名（title 写“中文名（english name）”，text 写一句大白话定义+记号）。
+
+【篇幅与课后笔记】
+- ${tier === 'remember' ? 'blocks 总数 6～12 个（快过节奏）' : tier === 'fuzzy' ? 'blocks 总数 12～20 个（带做一道题节奏）' : 'blocks 总数 16～30 个'}，其中连续 formula 推导要拆成 4～8 个单行 formula 块；一张图/曲线可以配几行讲解推进，不要堆重复文字。
+- 最后写 feynmanPrompt：一段开放的“换你讲给我听”任务（不给选项），要求学生看着图和数讲清因果并算/举一个小例。
+- 最后写 notes（只写这节课真讲过的词，不写没讲过的）：words 为 3～6 个关键词 {"word":"中文名","en":"英文名","def":"一句准确定义","tex":"可选核心公式"}，learned 为 3～6 条单独拿出来也成立的结论，careful 为 0～3 条易错与适用边界。
+只输出 JSON：{"title":"…","kind":"${kind}","intro":"1～2 句本节要解决什么","blocks":[…],"feynmanPrompt":"…","notes":{"words":[{"word":"…","en":"…","def":"…","tex":"…"}],"learned":["…"],"careful":["…"]}}`,
+    }
+  }
+
+  if (action === 'ask') {
+    if (payload.askKind === 'extra-quiz') {
+      const known = studyAiClean(payload.knownSummary, 1800) || studyAiClean(payload.selectedText, 1500)
+      return {
+        system: `你是白板前的理科私人家教，学生听课途中点“来一道”，你要针对目前已经讲出来的内容出一道小变式题检验是否真懂（绝不考还没写出来的后续内容）。\n${commonRules}`,
+        maxTokens: 2200,
+        prompt: `课程主题：「${topic}」，当前这节课：「${studyAiClean(payload.lessonTitle, 120)}」。
+本节核心目标：${studyAiClean(payload.lessonGoal, 240)}
+【目前已经写在白板上的内容摘要】
+${known || '围绕本节核心目标出最基础的一步应用题'}
+
+要求：出 1 道题（优先 4 选项选择题；若内容更适合开放性小计算也可出开放题并给简明参考要点）。换一个具体小数值或新的小情境考刚讲过的关键判断，干扰项来自典型误解，不要原句照抄刚写过的板书。选择题 options 不带字母前缀，answer 写 A/B/C/D；开放题 options 给 []，answer 写参考结果。
+只输出 JSON：{"question":"…","options":["…","…","…","…"],"answer":"B","explanation":"为什么对、典型错项错在哪（50～130字）"}`,
+      }
+    }
+    const selectedText = studyAiClean(payload.selectedText, 2000)
+    const question = studyAiClean(payload.question, 500) || '请讲讲这一步为什么成立'
+    const before = studyAiClean(payload.contextBefore, 800)
+    const after = studyAiClean(payload.contextAfter, 800)
+    return {
+      system: `你是白板前的理科私人家教，正在给学生答疑“圈哪讲哪”。学生用笔圈住了板书上的一段，或点中了某一行。\n${commonRules}`,
+      maxTokens: 3800,
+      prompt: `课程主题：「${topic}」，当前这节课：「${studyAiClean(payload.lessonTitle, 120)}」。
+【圈住的板书原文】
+${selectedText}
+【圈选位置前面一行】${before || '（无）'}
+【圈选位置后面一行】${after || '（无）'}
+【学生的问题】${question}
+
+按学生问题类型回答：
+- 若是“核对/讲错了吧/这行对吗”：先独立严格验算一遍。真错了就明确承认“这里确实写错了”，给正确式子并指出错因，同时 verdict 填 "wrong"、correctionLatex 填不含 $ 包裹的正确单行 LaTeX 式子；核对后没错就 verdict 填 "correct"（correctionLatex 填 ""）并指出学生最容易看着别扭的那一步凭什么成立；若圈住的是文字描述或确实无法给出单一正确式子，verdict 可填 "" 但仍要在 answer 里明确说清对不对。不护短，也不无故推翻对的结果。非核对类问题 verdict 一律填 ""、correctionLatex 填 ""。
+- 若是“听不懂/跟不上”但说不清哪步：先往回找最可能缺的 **1 个前提**，用一组具体小数字把前提讲透，再代回圈住的原式往下走（接回原题，不另讲新专题）。
+- 若是问符号/含义/为什么这样变形：指着具体符号或具体两项解释，给一个能用手算核对的微型例子。
+- answer 控制在 2～5 句，行内公式用 $LaTeX$；需要分步推导时放 steps（每行 latex + 一句白话 text），不需要推导时 steps 给空数组。
+只输出 JSON：{"answer":"…","steps":[{"latex":"…","text":"…"}],"checkBack":"一句话把学生带回原板书接下来要讲的那一步","verdict":"","correctionLatex":""}`,
+    }
+  }
+
+  if (action === 'feynman') {
+    const speechText = studyAiClean(payload.speechText, 4000)
+    return {
+      system: `你是费曼学习法的挑错导师：学生刚学完一节白板课，现在换他把课讲给你听。你只对“他原话里真说出来的内容”挑错和确认，绝不脑补他没说的话。\n${commonRules}`,
+      maxTokens: 4000,
+      prompt: `课程主题：「${topic}」，这节课：「${studyAiClean(payload.lessonTitle, 120)}」。
+【给学生的讲一遍题目】${studyAiClean(payload.prompt, 500)}
+${payload.pointerLabel ? `【学生指着图/板书说】他指着：${studyAiClean(payload.pointerLabel, 120)}` : ''}
+【本节板书参考要点（供你核对事实）】
+${studyAiClean(payload.referenceFacts, 3500) || '按该主题公认的正确理论核对'}
+
+【学生原话（逐字，可能来自语音转文字）】
+${speechText}
+
+批改要求：
+- marks 数组里的每一项都必须对应学生原话中一段 **逐字连续存在** 的片段（quote 字段必须与上面学生原话一字不差、包含标点，长度 4～80 字，不要把整段话包进来）：
+  - status="ok"：讲得对的关键判断或因果句（最多挑 2～4 处真正讲对的标绿，不是每句都夸）；
+  - status="wrong"：说错、混淆、公式符号或数值算错的片段（status="wrong" 会被当场标红，note 里写清正确说法是什么、为什么）。
+- 拿不准是不是语音转文字同音错别字但数学含义能对上的，按意思宽容处理，不要硬判错。
+- missing 数组：指出他漏掉但本节必须讲到的关键前提/结论（0～4 条，每条一句具体正确的结论，不要写“讲得不够详细”这种空话）。
+- summary：1～2 句客观总结他讲清了什么、主要差在哪；verdict：pass（核心因果都对且无实质错误）/ partial（主干在但有错或漏）/ retry（核心概念讲反了，建议回看对应板书）。
+- followUp：只针对他错得最典型或最核心的一处，再问一个小小的追问（1 句）。
+只输出 JSON：{"verdict":"partial","summary":"…","marks":[{"quote":"…","status":"wrong","note":"…"}],"missing":["…"],"followUp":"…"}`,
+    }
+  }
+
+  if (action === 'review') {
+    const items = (Array.isArray(payload.items) ? payload.items : []).slice(0, 10).map((it) => ({
+      id: studyAiClean(it && it.id, 60),
+      kind: studyAiClean(it && it.kind, 40),
+      title: studyAiClean(it && it.title, 260),
+      detail: studyAiClean(it && it.detail, 500),
+      answer: studyAiClean(it && it.answer, 500),
+    })).filter((it) => it.id && it.title)
+    const idList = items.map((it) => it.id)
+    return {
+      system: `你是只考指定卡点的私人家教。学生学完后攒下了一张“这节课停下来的地方”清单，现在只考这张清单上的卡点，绝不考清单以外的内容。\n${commonRules}`,
+      maxTokens: 4500,
+      prompt: `课程主题：「${topic}」。
+【学生卡住的清单（只允许考下面这些 id）】
+${JSON.stringify(items, null, 2)}
+
+【合法 stuckId 列表（只能用这些字符串，一个不多一个不少地挑覆盖）】
+${JSON.stringify(idList)}
+
+要求：
+- 每个卡点出 **1 道** 选择题，共 ${items.length} 道（如果两个卡点本质完全相同可以合并成 1 道并选其 stuckId，但绝不超出 stuckId 列表）；每道题的 stuckId 必须原样等于上面合法列表里的某一个字符串。
+- 题目直接针对他当时卡住的具体现象（例如“横轴越过谷底后曲线方向怎样”“圈出的这一步变形用了什么条件”“讲一遍时说错的那个参数关系”），换一个新的具体小数值或具体小情境来考，让学生必须真懂而不是背原句。
+- 每题 4 个选项，干扰项来自该卡点对应的典型误解；options 不带字母前缀，answer 写 A/B/C/D；explanation 一句话点醒卡点。
+只输出 JSON：{"items":[{"stuckId":"…","question":"…","options":["…","…","…","…"],"answer":"A","explanation":"…"}]}`,
+    }
+  }
+  throw new Error('不支持的白板导师任务')
+}
+
+async function handleBoardTutorRequest(request) {
+  const method = String(request && request.method || 'POST').toUpperCase()
+  if (method === 'GET') {
+    const runtime = videoOutlineResolveLlmRuntime()
+    let modelCount = 0
+    if (runtime) {
+      try {
+        const candidates = await videoOutlineResolveLlmCandidates(runtime)
+        modelCount = candidates.length
+      } catch { modelCount = 0 }
+    }
+    return jsonResponse({ ok: true, data: { llmAvailable: Boolean(runtime && modelCount), modelCount, actions: BOARD_TUTOR_ACTIONS } })
+  }
+  if (method !== 'POST') return jsonResponse({ ok: false, error: '只支持 GET 或 POST' }, 405)
+  let body
+  try {
+    const rawBody = typeof request.text === 'function' ? await request.text() : JSON.stringify(await request.json())
+    if (String(rawBody || '').length > BOARD_TUTOR_MAX_BODY) return jsonResponse({ ok: false, error: '输入过长，请精简后再试' }, 413)
+    body = JSON.parse(rawBody || '{}')
+  } catch {
+    return jsonResponse({ ok: false, error: '请求体不是 JSON' }, 400)
+  }
+  const action = studyAiClean(body && body.action, 24)
+  if (!BOARD_TUTOR_ACTIONS.includes(action)) return jsonResponse({ ok: false, error: '不支持的白板导师动作' }, 400)
+  const payload = body && body.payload && typeof body.payload === 'object' ? body.payload : {}
+  const topic = studyAiClean(payload.topic, 160)
+
+  let allowedIds = []
+  if (action === 'diagnose' && !topic) return jsonResponse({ ok: false, error: '请先填写想学的内容' }, 400)
+  if (action === 'plan' && !topic) return jsonResponse({ ok: false, error: '请先填写想学的内容' }, 400)
+  if (action === 'teach') {
+    const lesson = payload.lesson && typeof payload.lesson === 'object' ? payload.lesson : null
+    if (!lesson || !studyAiClean(lesson.title, 120)) return jsonResponse({ ok: false, error: '缺少本节课程信息' }, 400)
+  }
+  if (action === 'ask' && payload.askKind !== 'extra-quiz' && !studyAiClean(payload.selectedText, 2000)) return jsonResponse({ ok: false, error: '请先圈选或点选要问的板书' }, 400)
+  if (action === 'feynman' && !studyAiClean(payload.speechText, 4000)) return jsonResponse({ ok: false, error: '请先写下或说出你的讲解再提交' }, 400)
+  if (action === 'review') {
+    allowedIds = (Array.isArray(payload.items) ? payload.items : [])
+      .map((it) => studyAiClean(it && it.id, 60)).filter(Boolean).slice(0, 10)
+    allowedIds = Array.from(new Set(allowedIds))
+    if (!allowedIds.length) return jsonResponse({ ok: false, error: '还没有可回考的卡点' }, 400)
+  }
+
+  const runtime = videoOutlineResolveLlmRuntime()
+  if (!runtime) return jsonResponse({ ok: false, unavailable: true, error: '当前宿主未提供可用的 AI 模型服务；可加载内置示例课体验白板功能，或点“发到对话”使用 DSH 会话模型' }, 503)
+  let candidates = []
+  try { candidates = await videoOutlineResolveLlmCandidates(runtime) } catch { candidates = [] }
+  if (!candidates.length) return jsonResponse({ ok: false, unavailable: true, error: '未找到已配置的 AI 模型；请检查 DSH 模型设置' }, 503)
+
+  let taskSpec
+  try {
+    taskSpec = boardTutorBuildTask(action, payload)
+  } catch (error) {
+    return jsonResponse({ ok: false, error: String(error && error.message || error).slice(0, 200) }, 400)
+  }
+
+  let lastError = null
+  for (const target of candidates) {
+    try {
+      const parsed = await boardTutorStreamText(runtime, target, taskSpec.system, taskSpec.prompt, { maxTokens: taskSpec.maxTokens })
+      let data
+      if (action === 'diagnose') data = boardTutorNormalizeDiagnosis(parsed, payload.diagnosePath === 'recall' ? 'recall' : 'mcq')
+      else if (action === 'plan') data = boardTutorNormalizePlan(parsed, topic)
+      else if (action === 'teach') data = boardTutorNormalizeLessonBoard(parsed, payload.lesson || {})
+      else if (action === 'ask') data = boardTutorNormalizeAsk(parsed, payload.askKind === 'extra-quiz' ? 'extra-quiz' : 'normal')
+      else if (action === 'feynman') data = boardTutorNormalizeFeynman(parsed, payload.speechText)
+      else data = boardTutorNormalizeReview(parsed, allowedIds)
+      return jsonResponse({ ok: true, action, data, model: `${target.provider}/${target.model}` })
+    } catch (error) {
+      lastError = error
+    }
+  }
+  const message = lastError && lastError.message ? lastError.message : 'AI 调用失败'
+  const unavailable = /未提供|模型设置|超时/.test(message)
+  return jsonResponse({ ok: false, unavailable, error: `AI 未返回可用的结构化内容：${message}`.slice(0, 300) }, unavailable ? 503 : 502)
+}
+
 function videoOutlineIsLegacy(outline) {
   if (!outline || typeof outline !== 'object') return false
   const version = Number(outline.schema_version)
@@ -10405,9 +11129,9 @@ async function handleNoteContentRequest(request) {
   const wanted = String(id).replace(/\\/g, '/')
   let note = (notesCache.data?.notes || []).find((item) => String(item.id).replace(/\\/g, '/') === wanted)
   // 错题本已从笔记索引独立出去，但仍允许通过同一个只读正文接口打开。
-  if (!note && wanted === wrongBookId()) {
+  if (!note && wanted === WRONG_BOOK_ID) {
     note = {
-      id: wrongBookId(),
+      id: WRONG_BOOK_ID,
       title: '错题本',
       subject: '自动控制原理',
       type: '错题',
@@ -10516,8 +11240,8 @@ async function handleWrongBookSaveRequest(request) {
       message: '错题本已保存',
       bytes: Buffer.byteLength(next, 'utf8'),
       updated: new Date().toISOString(),
-      id: wrongBookId(),
-      path: wrongBookId(),
+      id: WRONG_BOOK_ID,
+      path: WRONG_BOOK_ID,
     })
   } catch (error) {
     try { fs.unlinkSync(tmp) } catch { /* 临时文件已清理 */ }
@@ -10600,6 +11324,2768 @@ function handleNotesRequest(request) {
   notesWrite = task.catch(() => {})
   return task
 }
+
+/* === EVIDENCE PURE CORE START === */
+// ── 证据层纯函数核心（client.js 与 lib/index.js 内嵌同一份源码，自检 8h 强制字节一致；零外部依赖、零 localStorage/文件访问）──
+const CWB_EV_SCHEMA_VERSION = 1;
+const CWB_EV_VERBS = Object.freeze([
+  'answered', 'explained', 'reviewed', 'watched', 'asked', 'completed', 'reopened',
+  'confirmed', 'unconfirmed', 'skipped', 'corrected', 'retracted',
+  'profile-updated', 'profile-forgotten'
+]);
+const CWB_EV_SOURCES = Object.freeze([
+  'whiteboard', 'review-queue', 'mistake-book', 'video', 'english', 'vibe',
+  'hub-practice', 'study-flow', 'chat-skill', 'manual', 'gate', 'backfill'
+]);
+const CWB_EV_KNOWLEDGE_TYPES = Object.freeze(['formula', 'steps', 'memory', 'concept', 'design']);
+const CWB_EV_LEVELS = Object.freeze([
+  Object.freeze({ level: 0, key: 'unseen', label: '未学' }),
+  Object.freeze({ level: 1, key: 'contact', label: '接触' }),
+  Object.freeze({ level: 2, key: 'familiar', label: '熟悉' }),
+  Object.freeze({ level: 3, key: 'proficient', label: '熟练' }),
+  Object.freeze({ level: 4, key: 'mastered', label: '掌握' })
+]);
+const CWB_EV_STABILITY_MIN_DAYS = 7;
+const CWB_EV_STABILITY_MIN_SUCCESSES = 2;
+const CWB_EV_STABILITY_MIN_PROXY = 9;
+const CWB_EV_META_KEYS = Object.freeze([
+  "reportCreatedAt",
+  'corrects', 'target', 'originSource', 'originSourceLabel', 'selfReport', 'verified', 'aiGenerated',
+  'pendingObject', 'knowledgeType', 'grader', 'gateKind', 'cardId', 'reportId', 'sessionId',
+  'courseId', 'lessonId', 'lessonTitle', 'kpPath', 'note', 'reason', 'ratingKind', 'reps', 'stage',
+  'ease', 'ivl', 'lapsed', 'mode', 'interval', 'timeOfDayApprox', 'markConfirmedFromLegacy',
+  'profileId', 'profileKind', 'field', 'value', 'valueFrom', 'valueTo', 'confidence', 'sourceLabel',
+  'anchorCount', 'overriddenByUser', 'relatedEventIds', 'patch', 'patchPath', 'hintRequestId', 'passAdjustedByGate', 'finishedHint', 'hintKey'
+]);
+const CWB_EV_PRIVATE_KEY_RE = /(password|passwd|secret|token|api[_-]?key|authorization|cookie|phone|mobile|email|idcard|身份证|手机号|邮箱)/i;
+const CWB_EV_SOURCE_LABELS = Object.freeze({
+  whiteboard: '白板导师', 'review-queue': '复习队列', 'mistake-book': '错题本', video: '网课观看',
+  english: '英语学习', vibe: 'Vibe 微课', 'hub-practice': '页内练习', 'study-flow': '学习流程',
+  'chat-skill': '对话技能报告', manual: '手动记录', gate: '掌握门', backfill: '历史回填'
+});
+const CWB_EV_VERB_LABELS = Object.freeze({
+  answered: '作答', explained: '讲一遍', reviewed: '复习', watched: '接触/观看', asked: '提问/看提示',
+  completed: '确认完成', reopened: '取消完成确认', confirmed: '确认知识点', unconfirmed: '标为待确认',
+  skipped: '跳过掌握门', corrected: '更正事件', retracted: '撤回事件',
+  'profile-updated': '编辑画像', 'profile-forgotten': '遗忘画像'
+});
+
+function cwbEvCleanStr(v, maxLen) {
+  const n = typeof maxLen === 'number' ? maxLen : 300;
+  return String(v === undefined || v === null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n);
+}
+function cwbEvHash32(str, seed) {
+  let h = (seed >>> 0) || 2166136261;
+  const s = String(str);
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  h ^= h >>> 16;
+  return (Math.imul(h, 2246822507) >>> 0);
+}
+function cwbEvDeterministicUuid(seedStr) {
+  const s = String(seedStr);
+  const parts = [
+    cwbEvHash32(s, 2166136261),
+    cwbEvHash32(s + '|b', 2246822519),
+    cwbEvHash32(s + '|c', 3266489917),
+    cwbEvHash32(s + '|d', 668265263),
+    cwbEvHash32(s + '|e', 374761393),
+    cwbEvHash32(s + '|f', 1597334677)
+  ];
+  const hex = parts.map((n) => (n >>> 0).toString(16).padStart(8, '0')).join('');
+  const variant = ((parseInt(hex.slice(16, 18), 16) & 0x3f) | 0x80).toString(16).padStart(2, '0');
+  return hex.slice(0, 8) + '-' + hex.slice(8, 12) + '-4' + hex.slice(13, 16) + '-' + variant + hex.slice(18, 20) + '-' + hex.slice(20, 32);
+}
+function cwbEvNewId() {
+  try {
+    if (typeof crypto !== 'undefined' && crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  } catch (e) {}
+  return cwbEvDeterministicUuid('rand|' + Math.random() + '|' + new Date().toISOString() + '|' + Math.random());
+}
+function cwbEvIsUuid(v) {
+  return typeof v === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+}
+function cwbEvToIso(v) {
+  if (v === undefined || v === null || v === '') return null;
+  if (typeof v === 'number' && Number.isFinite(v)) {
+    const ms = v > 0 && v < 1e11 ? v * 1000 : v;
+    if (ms < 0 || ms > 4102444800000) return null;
+    const d = new Date(ms);
+    return Number.isFinite(d.getTime()) ? d.toISOString() : null;
+  }
+  if (typeof v === 'string') {
+    const s = v.trim();
+    if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(s)) {
+      const parts = s.split('-').map(Number);
+      if (parts[1] < 1 || parts[1] > 12 || parts[2] < 1 || parts[2] > 31) return null;
+      const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], 12, 0, 0, 0));
+      if (!Number.isFinite(dt.getTime()) || dt.getUTCFullYear() !== parts[0] || dt.getUTCMonth() !== parts[1] - 1 || dt.getUTCDate() !== parts[2]) return null;
+      return parts[0] + '-' + String(parts[1]).padStart(2, '0') + '-' + String(parts[2]).padStart(2, '0') + 'T12:00:00.000Z';
+    }
+    if (/^\d{10,13}$/.test(s)) return cwbEvToIso(Number(s));
+    const t = Date.parse(s);
+    return Number.isFinite(t) ? new Date(t).toISOString() : null;
+  }
+  return null;
+}
+function cwbEvDayOfIso(iso) {
+  const s = cwbEvToIso(iso);
+  return s ? s.slice(0, 10) : null;
+}
+function cwbEvCleanPath(p, fallbackLast) {
+  let arr = [];
+  if (Array.isArray(p)) arr = p.map((x) => cwbEvCleanStr(x, 80)).filter(Boolean);
+  else if (typeof p === 'string' && p.trim()) arr = p.split(/[>›]+/).map((x) => cwbEvCleanStr(x, 80)).filter(Boolean);
+  arr = arr.slice(0, 5);
+  if (!arr.length && fallbackLast) arr = [cwbEvCleanStr(fallbackLast, 80)].filter(Boolean);
+  return arr;
+}
+function cwbEvMakeKpPath(subject, chapter, point) {
+  const s = cwbEvCleanStr(subject, 60) || '未分科';
+  const c = cwbEvCleanStr(chapter, 60) || '综合';
+  const p = cwbEvCleanStr(point, 80) || s;
+  return s + '>' + c + '>' + p;
+}
+function cwbEvNormKpText(s) {
+  return String(s || '').toLowerCase().replace(/\s+/g, '').replace(/[（）()【】\[\]「」]/g, '');
+}
+function cwbEvKpKeyFromPath(pathArr) {
+  const norm = cwbEvCleanPath(pathArr).map(cwbEvNormKpText).filter(Boolean).join('>');
+  return 'kp:' + (norm || 'empty');
+}
+function cwbEvBuildKpObject(opts) {
+  const o = opts || {};
+  const path = Array.isArray(o.path) && o.path.length ? cwbEvCleanPath(o.path) : cwbEvMakeKpPath(o.subject, o.chapter, o.point).split('>');
+  const kpPathStr = cwbEvCleanStr(o.kpPath, 240) || path.join('>');
+  const cleanKpPath = cwbEvCleanPath(kpPathStr);
+  return {
+    object: {
+      type: 'knowledge-point',
+      id: cwbEvCleanStr(o.id, 160) || ('kp_' + cwbEvHash32(cleanKpPath.map(cwbEvNormKpText).join('>'), 2166136261).toString(16)),
+      path: cleanKpPath
+    },
+    metaExtra: {
+      kpPath: cleanKpPath.join('>'),
+      pendingObject: Boolean(o.pendingObject)
+    }
+  };
+}
+function cwbEvCleanResultPatch(obj) {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return undefined;
+  const out = {};
+  if (Object.prototype.hasOwnProperty.call(obj, 'success')) {
+    if (obj.success === null || typeof obj.success === 'boolean') out.success = obj.success;
+  }
+  if (Object.prototype.hasOwnProperty.call(obj, 'score')) {
+    if (obj.score === null) out.score = null;
+    else if (Number.isFinite(Number(obj.score))) out.score = Math.max(0, Math.min(100, Number(obj.score)));
+  }
+  if (Object.prototype.hasOwnProperty.call(obj, 'rating')) {
+    out.rating = obj.rating === null ? null : cwbEvCleanStr(obj.rating, 24) || null;
+  }
+  if (Object.prototype.hasOwnProperty.call(obj, 'hint_level')) {
+    const hl = Number(obj.hint_level);
+    if (Number.isFinite(hl)) out.hint_level = Math.max(0, Math.min(3, Math.round(hl)));
+  }
+  if (Object.prototype.hasOwnProperty.call(obj, 'duration_s')) {
+    if (obj.duration_s === null) out.duration_s = null;
+    else if (Number.isFinite(Number(obj.duration_s))) out.duration_s = Math.max(0, Math.min(86400, Number(obj.duration_s)));
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+function cwbEvCleanMeta(raw) {
+  const out = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+  for (const k of CWB_EV_META_KEYS) {
+    if (!Object.prototype.hasOwnProperty.call(raw, k)) continue;
+    const v = raw[k];
+    if (k === 'patch') {
+      const p = cwbEvCleanResultPatch(v);
+      if (p) out.patch = p;
+    } else if (k === 'patchPath') {
+      const p = cwbEvCleanPath(v);
+      if (p.length) out.patchPath = p;
+    } else if (k === 'relatedEventIds') {
+      if (Array.isArray(v)) {
+        const ids = v.filter((x) => typeof x === 'string' && x.length <= 80).slice(0, 20);
+        out.relatedEventIds = ids;
+      }
+    } else if (typeof v === 'boolean') {
+      out[k] = v;
+    } else if (typeof v === 'number') {
+      if (Number.isFinite(v)) out[k] = v;
+    } else if (typeof v === 'string') {
+      const s = cwbEvCleanStr(v, k === 'value' || k === 'note' || k === 'reason' ? 500 : 240);
+      if (s) out[k] = s;
+    }
+  }
+  return out;
+}
+function cwbEvStripPrivateValue(value, depth) {
+  const d = typeof depth === 'number' ? depth : 0;
+  if (d > 6) return null;
+  if (value === null || typeof value === 'number' || typeof value === 'boolean') {
+    if (typeof value === 'number' && !Number.isFinite(value)) return null;
+    return value;
+  }
+  if (typeof value === 'string') return value.length > 1000 ? value.slice(0, 1000) : value;
+  if (Array.isArray(value)) return value.slice(0, 100).map((v) => cwbEvStripPrivateValue(v, d + 1)).filter((v) => v !== undefined);
+  if (typeof value === 'object') {
+    const out = {};
+    for (const k of Object.keys(value)) {
+      if (CWB_EV_PRIVATE_KEY_RE.test(k)) continue;
+      const cv = cwbEvStripPrivateValue(value[k], d + 1);
+      if (cv !== undefined) out[k] = cv;
+    }
+    return out;
+  }
+  return undefined;
+}
+function cwbEvNormalizeEvent(raw, opts) {
+  const o = opts || {};
+  const allowDefaults = Boolean(o.allowDefaults);
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ok: false, error: '事件必须是 JSON 对象' };
+  const schema = raw.schema === undefined && allowDefaults ? CWB_EV_SCHEMA_VERSION : raw.schema;
+  if (schema !== CWB_EV_SCHEMA_VERSION) return { ok: false, error: 'schema 版本不受支持（期望 ' + CWB_EV_SCHEMA_VERSION + '，实得 ' + String(raw.schema) + '）' };
+  let id = raw.id;
+  if (id === undefined || id === '') {
+    if (!allowDefaults) return { ok: false, error: '缺少事件 id（uuid）' };
+    id = cwbEvNewId();
+  }
+  if (!cwbEvIsUuid(id)) return { ok: false, error: 'id 不是合法 uuid：' + cwbEvCleanStr(id, 50) };
+  id = id.toLowerCase();
+  let ts = cwbEvToIso(raw.ts);
+  if (!ts) {
+    if (raw.ts !== undefined && raw.ts !== null && raw.ts !== '') return { ok: false, error: 'ts 不是有效时间戳：' + cwbEvCleanStr(raw.ts, 50) };
+    if (allowDefaults && o.nowIso && cwbEvToIso(o.nowIso)) ts = cwbEvToIso(o.nowIso);
+    else return { ok: false, error: '缺少有效 ts（时间戳）' };
+  }
+  const actor = cwbEvCleanStr(raw.actor, 80) || (allowDefaults ? 'local-learner' : '');
+  if (!actor) return { ok: false, error: '缺少 actor' };
+  const verb = typeof raw.verb === 'string' ? raw.verb.trim() : '';
+  if (CWB_EV_VERBS.indexOf(verb) < 0) return { ok: false, error: 'verb 不在写死枚举内：' + cwbEvCleanStr(verb, 40) };
+  const ro = raw.object;
+  if (!ro || typeof ro !== 'object' || Array.isArray(ro)) return { ok: false, error: '缺少 object（type/id/path）' };
+  const type = typeof ro.type === 'string' ? ro.type.trim() : '';
+  if (!/^[a-z][a-z0-9-]{0,39}$/.test(type)) return { ok: false, error: 'object.type 不合法（须小写字母开头 kebab-case）：' + cwbEvCleanStr(type, 50) };
+  const path = cwbEvCleanPath(ro.path, ro.title);
+  if (!path.length) return { ok: false, error: 'object.path 面包屑不能为空' };
+  let oid = cwbEvCleanStr(ro.id, 160);
+  if (!oid) {
+    if (!allowDefaults) return { ok: false, error: '缺少 object.id' };
+    oid = 'obj_' + cwbEvHash32(path.join('>'), 2166136261).toString(16);
+  }
+  const rr = raw.result && typeof raw.result === 'object' ? raw.result : {};
+  const result = {
+    success: rr.success === true || rr.success === false ? rr.success : null,
+    score: rr.score === null || rr.score === undefined || rr.score === '' ? null : (Number.isFinite(Number(rr.score)) ? Math.max(0, Math.min(100, Number(rr.score))) : null),
+    rating: rr.rating === null || rr.rating === undefined || rr.rating === '' ? null : cwbEvCleanStr(rr.rating, 24) || null,
+    hint_level: rr.hint_level === undefined || rr.hint_level === null || rr.hint_level === '' ? 0 : (Number.isFinite(Number(rr.hint_level)) ? Math.max(0, Math.min(3, Math.round(Number(rr.hint_level)))) : 0),
+    duration_s: rr.duration_s === null || rr.duration_s === undefined || rr.duration_s === '' ? null : (Number.isFinite(Number(rr.duration_s)) ? Math.max(0, Math.min(86400, Number(rr.duration_s))) : null)
+  };
+  if (raw.result !== undefined && raw.result !== null && (typeof raw.result !== 'object' || Array.isArray(raw.result))) {
+    return { ok: false, error: 'result 必须是对象' };
+  }
+  const source = typeof raw.source === 'string' ? raw.source.trim() : '';
+  if (CWB_EV_SOURCES.indexOf(source) < 0) return { ok: false, error: 'source 不在写死枚举内：' + cwbEvCleanStr(source, 40) };
+  let evidenceRef = null;
+  if (raw.evidence_ref !== undefined && raw.evidence_ref !== null && raw.evidence_ref !== '') {
+    evidenceRef = typeof raw.evidence_ref === 'string' ? raw.evidence_ref.slice(0, 600) : JSON.stringify(cwbEvStripPrivateValue(raw.evidence_ref)).slice(0, 600);
+  }
+  const meta = cwbEvCleanMeta(raw.meta);
+  if (verb === 'corrected' && !cwbEvIsUuid(meta.corrects)) {
+    return { ok: false, error: '更正事件（corrected）必须在 meta.corrects 引用被更正事件的 uuid' };
+  }
+  if (verb === 'retracted' && !cwbEvIsUuid(meta.target)) {
+    return { ok: false, error: '撤回事件（retracted）必须在 meta.target 引用目标事件的 uuid' };
+  }
+  const event = {
+    schema: CWB_EV_SCHEMA_VERSION,
+    id: id,
+    ts: ts,
+    actor: actor,
+    verb: verb,
+    object: { type: type, id: oid, path: path },
+    result: result,
+    source: source,
+    evidence_ref: evidenceRef,
+    meta: meta
+  };
+  return { ok: true, event: event };
+}
+function cwbEvMakeEvent(input, nowIso) {
+  const r = cwbEvMakeEventSafe(input, nowIso);
+  if (!r.ok) throw new Error('cwbEvMakeEvent 参数错误：' + r.error);
+  return r.event;
+}
+function cwbEvMakeEventSafe(input, nowIso) {
+  const o = input || {};
+  let obj = o.object;
+  if (!obj || typeof obj !== 'object') {
+    const p = cwbEvCleanPath(o.path || o.kpPath || o.title || '综合');
+    obj = { type: o.objectType || 'knowledge-point', id: o.objectId || ('kp_' + cwbEvHash32(p.join('>'), 2166136261).toString(16)), path: p };
+  } else {
+    obj = { type: obj.type || o.objectType || 'knowledge-point', id: obj.id || o.objectId, path: obj.path || obj.title || o.path || o.kpPath };
+  }
+  const raw = {
+    schema: CWB_EV_SCHEMA_VERSION,
+    id: o.id || cwbEvNewId(),
+    ts: o.ts || nowIso || new Date().toISOString(),
+    actor: o.actor || 'local-learner',
+    verb: o.verb,
+    object: obj,
+    result: o.result || {},
+    source: o.source || 'manual',
+    evidence_ref: o.evidence_ref === undefined ? null : o.evidence_ref,
+    meta: o.meta || {}
+  };
+  return cwbEvNormalizeEvent(raw, { allowDefaults: true, nowIso: nowIso || new Date().toISOString() });
+}
+function cwbEvSerializeEvent(ev) {
+  const r = cwbEvNormalizeEvent(ev, { allowDefaults: false });
+  return JSON.stringify(r.ok ? r.event : ev);
+}
+function cwbEvEventKpKey(e) {
+  if (e && e.meta && typeof e.meta.kpPath === 'string' && e.meta.kpPath.trim()) {
+    const p = cwbEvCleanPath(e.meta.kpPath);
+    if (p.length) return cwbEvKpKeyFromPath(p);
+  }
+  return cwbEvKpKeyFromPath(e.object.path);
+}
+function cwbEvKpDisplayFromKey(kpKey, fallbackPath) {
+  if (fallbackPath && fallbackPath.length) return { title: fallbackPath[fallbackPath.length - 1], path: fallbackPath.slice() };
+  return { title: String(kpKey || '').slice(3, 40), path: [String(kpKey || '').slice(3, 40)] };
+}
+function cwbEvIsMixedReviewEvent(e) {
+  if (!e) return false;
+  if (e.source === 'review-queue' || e.source === 'mistake-book') return true;
+  if (e.meta && ['mixed', 'mistake-redo', 'spaced-review', 'delayed-check'].indexOf(e.meta.gateKind) >= 0) return true;
+  if (e.verb === 'reviewed' && (!e.meta || e.meta.grader !== 'self-rating')) return true;
+  return false;
+}
+function cwbEvClassifyRecord(rec) {
+  const e = rec.effEvent || rec.event;
+  const meta = e.meta || {};
+  const r = e.result || {};
+  const hint = r.hint_level || 0;
+  if (rec.lifecycle === 'retracted') return { role: 'excluded', reason: '已撤回（逻辑失效，原始行保留在日志中）' };
+  if (e.verb === 'corrected') return { role: 'audit', reason: '更正记录：已按 meta.patch 覆盖原事件 ' + String(meta.corrects || '').slice(0, 8) };
+  if (e.verb === 'retracted') return { role: 'audit', reason: '撤回记录：已使目标事件 ' + String(meta.target || '').slice(0, 8) + ' 失效' };
+  if (e.verb === 'confirmed' || e.verb === 'unconfirmed') return { role: 'audit', reason: e.verb === 'confirmed' ? '确认知识点纳入掌握统计（动作本身已写事件）' : '将知识点标记为待确认（移出掌握统计）' };
+  if (e.verb === 'profile-updated') return { role: 'audit', reason: '画像编辑/导入记录（只挂证据引用，本身不作为掌握学习证据）' };
+  if (e.verb === 'profile-forgotten') return { role: 'audit', reason: '画像遗忘记录（移出画像展示，本身不参与掌握统计）' };
+  if (!rec.confirmed) return { role: 'excluded', reason: '待确认知识点·未纳入掌握统计（点「确认纳入」后重放计入）' };
+  if (meta.selfReport === true) {
+    return e.verb === 'watched'
+      ? { role: 'contact', reason: '自我申报接触记录（只计接触，不计硬作答证据）' }
+      : { role: 'neutral', reason: '自我申报/反思记录（selfReport）·不计入硬独立作答或讲一遍证据' };
+  }
+  if (e.verb === 'skipped') return { role: 'skip', reason: '跳过掌握门（已留痕写事件；不解锁强提示、不改变掌握等级）' };
+  if (e.verb === 'reopened') return { role: 'neutral', reason: '取消课节完成确认（已写事件，课节完成状态重放扣减）' };
+  const verifiedFalse = meta.verified === false;
+  if (verifiedFalse || meta.aiGenerated === true) return { role: 'excluded', reason: 'AI 生成·未核验（无有效资料锚点出处）·仅留时间线备查，不计入掌握升级或降级证据' };
+  const isSelfGrader = meta.grader === 'self-rating' || meta.grader === 'srs-self-check' || meta.grader === 'keyword-match-local';
+  if (e.verb === 'watched') {
+    return { role: 'contact', reason: '接触证据（听过白板/看过网课）→ 支撑「接触」' };
+  }
+  if (e.verb === 'completed') {
+    if (e.object.type === 'lesson' || e.object.type === 'course') {
+      return { role: 'contact', reason: '手动确认课节完成（计课节完成与接触，不自动判熟练/掌握）' };
+    }
+    return { role: 'neutral', reason: '完成记录（非课节掌握对象，计时间线与用量）' };
+  }
+  if (e.verb === 'asked') {
+    if (hint >= 3) return { role: 'contact', reason: '查看完整解法（hint_level=3，已看答案）·后续作答降级' };
+    if (hint === 2) return { role: 'contact', reason: '查看关键一步提示（hint_level=2）·仅作接触' };
+    return { role: 'neutral', reason: hint === 1 ? '查看思路引导（hint_level=1）·提问求助留痕' : '提问/求助留痕' };
+  }
+  if (e.verb === 'explained') {
+    if (r.success === true) {
+      if (hint >= 3) return { role: 'excluded', reason: '讲一遍时已看完整答案（hint_level=3）·不计入' };
+      if (verifiedFalse || meta.grader === 'keyword-match-local') return { role: 'neutral', reason: '讲一遍来源未核验（AI 未核验/关键词匹配）·不计熟练讲一遍硬门槛' };
+      return { role: 'explain', reason: '讲一遍通过（判分核验）→ 计入「熟练」组合证据' };
+    }
+    if (r.success === false) return { role: 'explain-fail', reason: '讲一遍未通过（覆盖不足或有错误点）·复位讲一遍通过计数' };
+    return { role: 'neutral', reason: '讲一遍记录' };
+  }
+  if (e.verb === 'answered' || e.verb === 'reviewed') {
+    if (r.success === false) return { role: 'fail', reason: e.verb === 'reviewed' ? '复习未通过' : '作答错误（有效答错触发降级检查）' };
+    if (r.success === true) {
+      if (verifiedFalse) return { role: 'excluded', reason: '作答来源未核验（AI 生成未核验等）·不计掌握证据' };
+      if (isSelfGrader) return { role: 'neutral', reason: '自评闪卡/自我判分·不计独立做对硬证据（计复习活动）' };
+      if (hint >= 3) return { role: 'excluded', reason: '已看完整答案后做对（hint_level=3）·作答证据降级，不计入' };
+      if (hint === 2) return { role: 'contact', reason: '借助关键一步提示做对（hint_level=2）·证据降级仅计接触' };
+      if (hint === 1) return { role: 'familiar-only', reason: '思路提示后做对（hint_level=1）·最高只计「熟悉」' };
+      return {
+        role: 'independent',
+        reason: e.verb === 'reviewed' ? '无提示独立复习做对' : '无提示独立做对',
+        mixedEligible: cwbEvIsMixedReviewEvent(e)
+      };
+    }
+  }
+  return { role: 'neutral', reason: '其他留痕事件' };
+}
+function cwbEvReplay(rawEvents) {
+  const input = Array.isArray(rawEvents) ? rawEvents : [];
+  const byId = new Map();
+  let duplicateCount = 0;
+  let invalidSkipped = 0;
+  for (const item of input) {
+    const norm = cwbEvNormalizeEvent(item, { allowDefaults: false });
+    if (!norm.ok) { invalidSkipped++; continue; }
+    const ev = norm.event;
+    if (byId.has(ev.id)) { duplicateCount++; continue; }
+    byId.set(ev.id, ev);
+  }
+  const allUnique = Array.from(byId.values()).sort((a, b) => (a.ts === b.ts ? (a.id < b.id ? -1 : a.id > b.id ? 1 : 0) : (a.ts < b.ts ? -1 : 1)));
+  const retractTargets = new Set();
+  const correctionsByTarget = new Map();
+  for (const ev of allUnique) {
+    if (ev.verb === 'retracted') {
+      if (ev.meta.target && !retractTargets.has(ev.meta.target)) retractTargets.add(ev.meta.target);
+    } else if (ev.verb === 'corrected') {
+      const tid = ev.meta.corrects;
+      if (!correctionsByTarget.has(tid)) correctionsByTarget.set(tid, []);
+      correctionsByTarget.get(tid).push(ev);
+    }
+  }
+  const pendingMap = Object.create(null);
+  const explicitDecision = Object.create(null);
+  const pendingFlagSeen = Object.create(null);
+  for (const ev of allUnique) {
+    const kpKey = cwbEvEventKpKey(ev);
+    if (ev.verb === 'confirmed') explicitDecision[kpKey] = false;
+    else if (ev.verb === 'unconfirmed') explicitDecision[kpKey] = true;
+    else if (ev.meta && ev.meta.pendingObject === true) pendingFlagSeen[kpKey] = true;
+  }
+  for (const k of Object.keys(pendingFlagSeen)) pendingMap[k] = true;
+  for (const k of Object.keys(explicitDecision)) pendingMap[k] = explicitDecision[k];
+  const records = [];
+  const effectiveEvents = [];
+  let retractedCount = 0;
+  for (const ev of allUnique) {
+    const kpKey = cwbEvEventKpKey(ev);
+    const confirmed = pendingMap[kpKey] !== true;
+    let lifecycle = 'active';
+    if (retractTargets.has(ev.id)) { lifecycle = 'retracted'; retractedCount++; }
+    if (ev.verb === 'corrected' || ev.verb === 'retracted') lifecycle = 'audit';
+    let eff = Object.assign({}, ev, { object: Object.assign({}, ev.object, { path: ev.object.path.slice() }), result: Object.assign({}, ev.result), meta: Object.assign({}, ev.meta) });
+    const corrList = correctionsByTarget.get(ev.id) || [];
+    let correctedBy = [];
+    if (corrList.length && ev.verb !== 'corrected' && ev.verb !== 'retracted' && lifecycle !== 'retracted') {
+      for (const c of corrList) {
+        if (c.meta.patch) eff.result = Object.assign({}, eff.result, c.meta.patch);
+        if (c.meta.patchPath && c.meta.patchPath.length) eff.object = Object.assign({}, eff.object, { path: c.meta.patchPath.slice() });
+        correctedBy.push(c.id);
+      }
+      eff.meta = Object.assign({}, eff.meta, { corrected: true });
+    }
+    const rec = {
+      id: ev.id, ts: ev.ts, event: ev, effEvent: eff, lifecycle: lifecycle,
+      confirmed: confirmed, kpKey: kpKey, correctedBy: correctedBy, originalResult: ev.result
+    };
+    const cls = cwbEvClassifyRecord(rec);
+    rec.role = cls.role;
+    rec.reason = cls.reason;
+    rec.mixedEligible = Boolean(cls.mixedEligible);
+    rec.countedInMastery = ['contact', 'familiar-only', 'independent', 'explain', 'fail'].indexOf(cls.role) >= 0;
+    records.push(rec);
+    if (lifecycle === 'active' && ev.verb !== 'corrected' && ev.verb !== 'retracted') effectiveEvents.push(eff);
+  }
+  return {
+    schema: CWB_EV_SCHEMA_VERSION,
+    totalInput: input.length,
+    totalUnique: allUnique.length,
+    duplicateCount: duplicateCount,
+    invalidSkipped: invalidSkipped,
+    retractedCount: retractedCount,
+    correctionCount: correctionsByTarget.size,
+    allEvents: allUnique,
+    records: records,
+    effectiveEvents: effectiveEvents,
+    pendingByKp: pendingMap
+  };
+}
+function cwbEvDeriveMasteryForKp(kpKey, recs, displayHint, confirmedFlag) {
+  let indepSinceFail = 0;
+  let explainSinceFail = 0;
+  let totalIndepSuccess = 0;
+  let prevIndepTs = null;
+  let lastIndepTs = null;
+  let intervalDaysAtLastIndep = null;
+  let failStreak = 0;
+  let successSinceFail = false;
+  let hasContact = false;
+  let hasFamiliarPass = false;
+  let masteryReproofOk = false;
+  let reproofEventId = null;
+  let level = 0;
+  let peakLevel = 0;
+  let levelUpIds = [];
+  let indepIdsWindow = [];
+  let explainIdsWindow = [];
+  let skippedCount = 0;
+  let lastEventAt = null;
+  let lastSuccessAt = null;
+  const hist = [];
+  const eligible = [];
+  for (const rec of recs) {
+    const e = rec.effEvent;
+    lastEventAt = e.ts;
+    eligible.push(rec.id);
+    if (rec.role === 'contact') {
+      hasContact = true;
+    } else if (rec.role === 'familiar-only') {
+      hasFamiliarPass = true;
+      failStreak = 0;
+      successSinceFail = true;
+      levelUpIds = [rec.id];
+    } else if (rec.role === 'explain') {
+      hasFamiliarPass = true;
+      explainSinceFail += 1;
+      failStreak = 0;
+      successSinceFail = true;
+      explainIdsWindow = explainIdsWindow.concat([rec.id]).slice(-3);
+      levelUpIds = indepIdsWindow.concat(explainIdsWindow).slice(-5);
+    } else if (rec.role === 'explain-fail') {
+      explainSinceFail = 0;
+      explainIdsWindow = [];
+      masteryReproofOk = false;
+      reproofEventId = null;
+      if (level >= 3) level = 2;
+      levelUpIds = [rec.id];
+      peakLevel = Math.max(peakLevel, level);
+      hist.push({ id: rec.id, ts: e.ts, level: level, why: 'explain-fail' });
+      continue;
+    } else if (rec.role === 'independent') {
+      hasFamiliarPass = true;
+      failStreak = 0;
+      successSinceFail = true;
+      indepSinceFail += 1;
+      totalIndepSuccess += 1;
+      indepIdsWindow = indepIdsWindow.concat([rec.id]).slice(-3);
+      const tsMs = Date.parse(e.ts);
+      if (prevIndepTs !== null) intervalDaysAtLastIndep = Math.floor((tsMs - prevIndepTs) / 86400000 * 100) / 100;
+      prevIndepTs = tsMs;
+      lastIndepTs = tsMs;
+      lastSuccessAt = e.ts;
+      const daysGap = intervalDaysAtLastIndep !== null ? intervalDaysAtLastIndep : 0;
+      const proxy = Math.round((daysGap + totalIndepSuccess) * 100) / 100;
+      if (indepSinceFail >= 1 && explainSinceFail >= 1 && rec.mixedEligible && daysGap >= CWB_EV_STABILITY_MIN_DAYS && totalIndepSuccess >= CWB_EV_STABILITY_MIN_SUCCESSES && proxy >= CWB_EV_STABILITY_MIN_PROXY) {
+        masteryReproofOk = true;
+        reproofEventId = rec.id;
+      }
+      levelUpIds = (reproofEventId ? [reproofEventId] : []).concat(indepIdsWindow, explainIdsWindow).filter((x, i, a) => a.indexOf(x) === i).slice(0, 6);
+    } else if (rec.role === 'fail') {
+      failStreak += 1;
+      successSinceFail = false;
+      const prevLevel = level;
+      indepSinceFail = 0;
+      explainSinceFail = 0;
+      indepIdsWindow = [];
+      explainIdsWindow = [];
+      masteryReproofOk = false;
+      reproofEventId = null;
+      let cap = level;
+      if (prevLevel >= 3) cap = failStreak >= 2 ? 1 : 2;
+      else if (failStreak >= 2) cap = 1;
+      const naturalNow = Math.max(hasContact ? 1 : 0, (hasFamiliarPass && successSinceFail) ? 2 : 0);
+      level = Math.min(Math.max(hasFamiliarPass ? 2 : 0, hasContact ? 1 : 0), cap);
+      peakLevel = Math.max(peakLevel, prevLevel);
+      levelUpIds = [rec.id];
+      hist.push({ id: rec.id, ts: e.ts, level: level, why: 'fail' });
+      continue;
+    } else if (rec.role === 'skip') {
+      skippedCount += 1;
+    }
+    let natural = 0;
+    if (indepSinceFail >= 1 && explainSinceFail >= 1) natural = masteryReproofOk ? 4 : 3;
+    else if (hasFamiliarPass && (failStreak === 0 || successSinceFail)) natural = 2;
+    else if (hasContact) natural = 1;
+    level = Math.max(level, natural);
+    peakLevel = Math.max(peakLevel, level);
+    hist.push({ id: rec.id, ts: e.ts, level: level });
+  }
+  const lp = CWB_EV_LEVELS[level];
+  const confirmed = confirmedFlag !== false;
+  const titleInfo = displayHint && displayHint.path ? displayHint : { title: (displayHint && displayHint.title) || kpKey, path: displayHint && displayHint.path || [kpKey] };
+  const supportingIds = levelUpIds.length ? levelUpIds : (lastEventAt && level > 0 ? eligible.slice(-3) : (level === 0 && eligible.length ? [eligible[0]] : []));
+  const base = {
+    kpKey: kpKey, title: titleInfo.title || (titleInfo.path && titleInfo.path[titleInfo.path.length - 1]) || kpKey,
+    path: titleInfo.path || [], confirmed: confirmed, level: level, levelKey: lp.key, levelLabel: lp.label,
+    peakLevel: peakLevel, lastEventAt: lastEventAt, lastSuccessAt: lastSuccessAt,
+    lastIndepSuccessTs: lastIndepTs, intervalDaysAtLastIndep: intervalDaysAtLastIndep,
+    independentSuccessTotal: totalIndepSuccess, indepSinceFail: indepSinceFail, explainSinceFail: explainSinceFail,
+    failStreak: failStreak, skippedCount: skippedCount, hasContact: hasContact, hasFamiliarPass: hasFamiliarPass,
+    masteryReproofOk: masteryReproofOk, supportingEventIds: supportingIds, totalRelatedEvents: recs.length,
+    stabilityBasis: { intervalDaysAtLastIndep: intervalDaysAtLastIndep, independentSuccessTotal: totalIndepSuccess, proxy: intervalDaysAtLastIndep !== null ? Math.round((intervalDaysAtLastIndep + totalIndepSuccess) * 100) / 100 : totalIndepSuccess }
+  };
+  const g2 = cwbEvGateCheck(base, 2);
+  const g3 = cwbEvGateCheck(base, 3);
+  const g4 = cwbEvGateCheck(base, 4);
+  base.gateFamiliar = { pass: g2.pass, missing: g2.missing, nextSteps: g2.nextSteps };
+  base.gateProficient = { pass: g3.pass, missing: g3.missing, nextSteps: g3.nextSteps };
+  base.gateMastered = { pass: g4.pass, missing: g4.missing, nextSteps: g4.nextSteps, stabilityNote: g4.stabilityNote };
+  return base;
+}
+function cwbEvDeriveAllMastery(replayResult) {
+  const replay = replayResult && replayResult.records ? replayResult : cwbEvReplay(replayResult);
+  const groups = new Map();
+  for (const rec of replay.records) {
+    if (rec.event.verb === 'corrected' || rec.event.verb === 'retracted' || rec.event.verb === 'confirmed' || rec.event.verb === 'unconfirmed' || rec.event.verb === 'profile-updated' || rec.event.verb === 'profile-forgotten') continue;
+    const key = rec.kpKey;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(rec);
+  }
+  const kpKeys = new Set();
+  for (const rec of replay.records) {
+    if (rec.event.verb === 'profile-updated' || rec.event.verb === 'profile-forgotten') continue;
+    kpKeys.add(rec.kpKey);
+  }
+  for (const k of Array.from(kpKeys)) if (!groups.has(k)) groups.set(k, []);
+  const points = [];
+  const byKp = Object.create(null);
+  for (const [k, list] of groups.entries()) {
+    const firstNonEmpty = list.find((r) => r.effEvent.object.path && r.effEvent.object.path.length);
+    const pArr = firstNonEmpty ? firstNonEmpty.effEvent.object.path : [k];
+    const metaKpPath = firstNonEmpty && firstNonEmpty.effEvent.meta && firstNonEmpty.effEvent.meta.kpPath ? cwbEvCleanPath(firstNonEmpty.effEvent.meta.kpPath) : pArr;
+    const hint = { title: metaKpPath[metaKpPath.length - 1], path: metaKpPath };
+    const m = cwbEvDeriveMasteryForKp(k, list, hint, replay.pendingByKp[k] !== true);
+    m.timeline = list.map((r) => r.id).slice().reverse();
+    points.push(m);
+    byKp[k] = m;
+  }
+  points.sort((a, b) => String(b.lastEventAt || '').localeCompare(String(a.lastEventAt || '')) || a.kpKey.localeCompare(b.kpKey));
+  const dist = [0, 0, 0, 0, 0];
+  let confirmedCount = 0;
+  let unconfirmedCount = 0;
+  for (const p of points) {
+    if (p.confirmed) { confirmedCount++; dist[p.level]++; }
+    else unconfirmedCount++;
+  }
+  return { points: points, byKp: byKp, dist: dist, confirmedCount: confirmedCount, unconfirmedCount: unconfirmedCount, totalKps: points.length };
+}
+function cwbEvGateCheck(m, targetLevel, nowTs) {
+  const target = Math.max(1, Math.min(4, Number(targetLevel) || 3));
+  const cur = m || { level: 0, indepSinceFail: 0, explainSinceFail: 0, independentSuccessTotal: 0, failStreak: 0 };
+  const missing = [];
+  const nextSteps = [];
+  const pushMiss = (key, label, need, have, unit) => {
+    const gap = Math.max(0, Math.round((need - have) * 100) / 100);
+    if (gap > 0) missing.push({ key: key, label: label, need: need, have: have, gap: gap, unit: unit || '次' });
+  };
+  if (target >= 2) {
+    if (!cur.hasFamiliarPass && Number(cur.level) < 2) {
+      pushMiss('familiar-pass', '单项回考或变式题通过', 1, 0, '次');
+      nextSteps.push('做 1 道本知识点的单项回考或变式题并独立做对（通过后最高到「熟悉」，再到熟练需另过双门槛）');
+    }
+  }
+  if (target >= 3) {
+    const indepHave = Number(cur.indepSinceFail) || 0;
+    const expHave = Number(cur.explainSinceFail) || 0;
+    pushMiss('independent', '无提示独立做对（自最近失败后）', 1, indepHave, '次');
+    pushMiss('explain', '讲一遍通过（未看完整答案且经批改核验）', 1, expHave, '次');
+    if (!indepHave) nextSteps.push(cur.failStreak > 0 ? '上一次作答未通过已复位熟练进度：请先在掌握门重做 1 道无提示判分卡（不要点看答案）' : '到「掌握门」完成 1 道无提示判分卡并做对（hint_level=0）');
+    if (!expHave) nextSteps.push('点「讲一遍」脱稿讲清本知识点，拿到「结构化批改通过」（覆盖点明确、无错误点，缺失点 ≤1）');
+    if (cur.failStreak >= 2) nextSteps.push('已连续 ' + cur.failStreak + ' 次答错，建议先用提示阶梯 L1（只问思路）回看板书锚点再独立作答');
+  }
+  if (target >= 4) {
+    const profPass = indepOkForMastery(cur) && (Number(cur.explainSinceFail) || 0) >= 1;
+    if (!profPass) nextSteps.push('先补齐上方「熟练」缺口（掌握必须建立在当前状态已达熟练之上）');
+    const reproofDone = Boolean(cur.masteryReproofOk);
+    if (!reproofDone) {
+      const lastIndepMs = cur.lastIndepSuccessTs ? Number(cur.lastIndepSuccessTs) : null;
+      const refNow = typeof nowTs === 'number' ? nowTs : lastIndepMs;
+      const daysSince = lastIndepMs !== null && refNow !== null ? Math.max(0, Math.round((refNow - lastIndepMs) / 864000) / 10) : null;
+      const gapDays = daysSince === null ? CWB_EV_STABILITY_MIN_DAYS : Math.max(0, Math.ceil(CWB_EV_STABILITY_MIN_DAYS - daysSince));
+      const indepTotal = Number(cur.independentSuccessTotal) || 0;
+      pushMiss('mixed-reproof', '间隔 ≥7 天后的混合练习/错题重做无提示做对', 1, 0, '次');
+      pushMiss('stability-days', '距上次无提示成功间隔天数（稳定性近似口径）', CWB_EV_STABILITY_MIN_DAYS, daysSince === null ? 0 : daysSince, '天');
+      pushMiss('stability-count', '累计无提示独立成功次数（稳定性近似口径）', CWB_EV_STABILITY_MIN_SUCCESSES, indepTotal, '次');
+      if (daysSince !== null && daysSince < CWB_EV_STABILITY_MIN_DAYS) {
+        nextSteps.push('时间未到：距上次无提示独立成功仅 ' + daysSince + ' 天，还需约 ' + gapDays + ' 天满 7 天后到「复习队列 / 错题重做 / 混合练习」再独立做对 1 次（今天先复习其他到期项，不靠刷题提前升级）');
+      } else {
+        nextSteps.push('到「复习队列 / 错题重做 / 混合练习」做 1 道本知识点的复证题（不看提示独立做对），且累计独立成功达 2 次即可达「掌握」');
+      }
+    }
+  }
+  return {
+    pass: missing.length === 0,
+    targetLevel: target,
+    targetLabel: CWB_EV_LEVELS[target].label,
+    currentLevel: Number(cur.level) || 0,
+    currentLabel: CWB_EV_LEVELS[Number(cur.level) || 0].label,
+    missing: missing,
+    nextSteps: Array.from(new Set(nextSteps)).slice(0, 5),
+    supportingEventIds: (cur.supportingEventIds || []).slice(0, 8),
+    stabilityNote: '稳定性近似口径（暂无 FSRS）：距上次成功天数 + 累计无提示独立成功次数（达标：间隔 ≥7 天、成功 ≥2 次、近似值 ≥9）'
+  };
+}
+function indepOkForMastery(cur) {
+  return (Number(cur.indepSinceFail) || 0) >= 1;
+}
+function cwbEvDeriveCockpit(events, replayResult, allMastery) {
+  const replay = replayResult && replayResult.effectiveEvents ? replayResult : cwbEvReplay(events);
+  const mAll = allMastery || cwbEvDeriveAllMastery(replay);
+  const eff = replay.effectiveEvents;
+  const masteredCount = mAll.dist[4] || 0;
+  const familiarPlus = (mAll.dist[2] || 0) + (mAll.dist[3] || 0) + masteredCount;
+  const masteryVal = mAll.confirmedCount > 0 ? Math.round((masteredCount / mAll.confirmedCount) * 1000) / 10 : null;
+  const coverageVal = mAll.confirmedCount > 0 ? Math.round((familiarPlus / mAll.confirmedCount) * 1000) / 10 : null;
+  const reviews = eff.filter((e) => e.verb === 'reviewed');
+  const ratedReviews = reviews.filter((e) => e.result.success === true || e.result.success === false);
+  const reviewPass = ratedReviews.filter((e) => e.result.success === true).length;
+  const reviewVal = ratedReviews.length > 0 ? Math.round((reviewPass / ratedReviews.length) * 100) : null;
+  const wrongByObj = new Map();
+  for (const e of eff) {
+    if (e.verb !== 'answered' && e.verb !== 'reviewed') continue;
+    const key = (e.object.id ? 'obj:' + e.object.id : '') + '|' + cwbEvEventKpKey(e);
+    if (!wrongByObj.has(key)) wrongByObj.set(key, { firstFailTs: null, remediated: false });
+    const slot = wrongByObj.get(key);
+    if (e.result.success === false && (slot.firstFailTs === null || e.ts < slot.firstFailTs)) slot.firstFailTs = e.ts;
+  }
+  for (const e of eff) {
+    if ((e.verb !== 'answered' && e.verb !== 'reviewed') || e.result.success !== true || e.result.hint_level > 0) continue;
+    const kpKey = cwbEvEventKpKey(e);
+    for (const [k, slot] of wrongByObj.entries()) {
+      if (slot.firstFailTs && e.ts > slot.firstFailTs && k.slice(k.indexOf('|') + 1) === kpKey) slot.remediated = true;
+    }
+  }
+  let wrongTotal = 0;
+  let wrongRemediated = 0;
+  for (const slot of wrongByObj.values()) {
+    if (slot.firstFailTs) { wrongTotal++; if (slot.remediated) wrongRemediated++; }
+  }
+  const wrongVal = wrongTotal > 0 ? Math.round((wrongRemediated / wrongTotal) * 100) : null;
+  return {
+    mastery: {
+      key: 'mastery', label: '掌握知识点占比', value: masteryVal, unit: '%', sample: mAll.confirmedCount,
+      detail: mAll.confirmedCount > 0 ? ('五级分布：未学 ' + mAll.dist[0] + ' · 接触 ' + mAll.dist[1] + ' · 熟悉 ' + mAll.dist[2] + ' · 熟练 ' + mAll.dist[3] + ' · 掌握 ' + masteredCount + '（另有待确认 ' + mAll.unconfirmedCount + ' 个未计入）') : ('暂无已确认知识点证据（待确认 ' + mAll.unconfirmedCount + ' 个未计入）'),
+      note: '事件重放派生：已确认知识点中达「掌握」（≥7 天延迟混合复证）的占比；不做单一百分比黑箱'
+    },
+    review_completion: {
+      key: 'review_completion', label: '复习通过率（事件）', value: reviewVal, unit: '%', sample: ratedReviews.length, totalReviews: reviews.length,
+      detail: '复习判分通过 ' + reviewPass + ' / 有效判分复习 ' + ratedReviews.length + ' 次（另有无对错复习记录 ' + (reviews.length - ratedReviews.length) + ' 条）',
+      note: '事件重放派生：复习事件中明确判对的比例（自评复习计入此活动率，但不算硬独立做对）'
+    },
+    wrong_pass_rate: {
+      key: 'wrong_pass_rate', label: '错题复做纠正率', value: wrongVal, unit: '%', sample: wrongTotal,
+      detail: '曾答错知识点中后续无提示做对的比例：' + wrongRemediated + ' / ' + wrongTotal,
+      note: '事件重放派生：按知识点归组，首次有效答错之后出现 hint_level=0 的独立答对记为已纠正'
+    },
+    coverage: {
+      key: 'coverage', label: '熟悉以上覆盖率', value: coverageVal, unit: '%', sample: mAll.confirmedCount,
+      detail: '已确认知识点达「熟悉」及以上 ' + familiarPlus + ' / ' + mAll.confirmedCount,
+      note: '事件重放派生：已确认知识点中达到「熟悉 / 熟练 / 掌握」的比例（原旧口径无覆盖率样本）'
+    }
+  };
+}
+function cwbEvDeriveMistakeView(effectiveEvents) {
+  const list = (Array.isArray(effectiveEvents) ? effectiveEvents : []).slice().sort((a, b) => (a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : (a.id < b.id ? -1 : 1)));
+  const wrongs = [];
+  for (const e of list) {
+    if ((e.verb !== 'answered' && e.verb !== 'reviewed') || e.result.success !== false) continue;
+    const kpKey = cwbEvEventKpKey(e);
+    const title = e.object.path[e.object.path.length - 1] || e.object.id;
+    let remediatedAt = null;
+    for (const after of list) {
+      if (after.ts <= e.ts) continue;
+      if ((after.verb !== 'answered' && after.verb !== 'reviewed') || after.result.success !== true || (after.result.hint_level || 0) > 0) continue;
+      if (cwbEvEventKpKey(after) === kpKey) { remediatedAt = after.ts; break; }
+    }
+    wrongs.push({
+      id: e.id, eventId: e.id, objectId: e.object.id, ts: e.ts, source: e.source,
+      originSource: (e.meta && e.meta.originSource) || e.source,
+      sourceLabel: CWB_EV_SOURCE_LABELS[(e.meta && e.meta.originSource) || e.source] || CWB_EV_SOURCE_LABELS[e.source] || e.source,
+      isBackfill: e.source === 'backfill',
+      kpKey: kpKey, title: title, path: e.object.path.slice(), summary: e.evidence_ref || title,
+      reason: (e.meta && (e.meta.reason || e.meta.note)) || '', score: e.result.score, hintLevel: e.result.hint_level || 0,
+      remediated: Boolean(remediatedAt), remediatedAt: remediatedAt
+    });
+  }
+  return wrongs.reverse();
+}
+function cwbEvDeriveUsageStats(events, daysWindow) {
+  const list = Array.isArray(events) ? events : [];
+  const days = typeof daysWindow === 'number' && daysWindow > 0 ? Math.round(daysWindow) : 30;
+  const byVerb = Object.create(null);
+  const bySource = Object.create(null);
+  const byDay = Object.create(null);
+  let maxTsMs = 0;
+  let durationSum = 0;
+  for (const e of list) {
+    const t = Date.parse(e.ts);
+    if (Number.isFinite(t) && t > maxTsMs) maxTsMs = t;
+    byVerb[e.verb] = (byVerb[e.verb] || 0) + 1;
+    bySource[e.source] = (bySource[e.source] || 0) + 1;
+    const d = cwbEvDayOfIso(e.ts) || 'unknown';
+    if (!byDay[d]) byDay[d] = { date: d, count: 0, duration_s: 0 };
+    byDay[d].count += 1;
+    if (e.result && e.result.duration_s) { byDay[d].duration_s += e.result.duration_s; durationSum += e.result.duration_s; }
+  }
+  const cutoff = maxTsMs > 0 ? maxTsMs - days * 86400000 : -1;
+  const inWindow = cutoff >= 0 ? list.filter((e) => Date.parse(e.ts) >= cutoff) : list.slice();
+  return {
+    totalEvents: list.length, windowDays: days, inWindowEvents: inWindow.length,
+    activeDays: Object.keys(byDay).length, durationSumS: Math.round(durationSum),
+    byVerb: byVerb, bySource: bySource,
+    daily: Object.values(byDay).sort((a, b) => a.date.localeCompare(b.date)).slice(-days),
+    independentCorrect: list.filter((e) => (e.verb === 'answered' || e.verb === 'reviewed') && e.result.success === true && (e.result.hint_level || 0) === 0).length,
+    wrongEvents: list.filter((e) => (e.verb === 'answered' || e.verb === 'reviewed') && e.result.success === false).length
+  };
+}
+function cwbEvHintLevelLabel(h) {
+  const n = Number(h) || 0;
+  return n >= 3 ? 'L3 完整解法（已看答案）' : n === 2 ? 'L2 关键一步' : n === 1 ? 'L1 思路提问' : '无提示（独立作答）';
+}
+function cwbEvTimelineForPoint(replayResult, query) {
+  const replay = replayResult && replayResult.records ? replayResult : cwbEvReplay(replayResult);
+  const q = typeof query === 'string' ? { text: query } : (query || {});
+  const wantKp = q.kpKey ? String(q.kpKey) : null;
+  const exactId = q.id ? String(q.id) : (typeof query === 'string' && String(query).indexOf('kp:') !== 0 ? String(query) : null);
+  const titleQ = cwbEvCleanStr(q.title || (wantKp ? '' : (typeof query === 'string' && String(query).indexOf('kp:') !== 0 ? '' : q.text)), 80);
+  const subjectQ = cwbEvNormKpText(q.subject || '');
+  const lessonQ = q.lessonId ? String(q.lessonId) : null;
+  const out = [];
+  for (const rec of replay.records) {
+    const e = rec.effEvent;
+    const orig = rec.event;
+    let match = false;
+    if (wantKp && (rec.kpKey === wantKp || e.object.id === wantKp)) match = true;
+    if (exactId && (e.object.id === exactId || orig.id === exactId)) match = true;
+    if (lessonQ && (e.meta.lessonId === lessonQ || (orig.meta && orig.meta.lessonId === lessonQ))) match = true;
+    if (!match && titleQ) {
+      const hay = cwbEvNormKpText(e.object.path.join('>') + ' ' + (e.evidence_ref || ''));
+      if (hay.indexOf(cwbEvNormKpText(titleQ)) >= 0) {
+        if (subjectQ) {
+          const subjHay = cwbEvNormKpText(e.object.path.slice(0, 1).join(''));
+          if (subjHay && subjHay.indexOf(subjectQ) < 0 && subjectQ.indexOf(subjHay) < 0) continue;
+        }
+        match = true;
+      }
+    }
+    if (!match) continue;
+    out.push({
+      id: orig.id, ts: orig.ts, effectiveTs: e.ts, verb: orig.verb, verbLabel: CWB_EV_VERB_LABELS[orig.verb] || orig.verb,
+      source: orig.source, sourceLabel: CWB_EV_SOURCE_LABELS[orig.source] || orig.source,
+      originSource: (e.meta && e.meta.originSource) || (orig.meta && orig.meta.originSource) || null,
+      object: e.object, result: e.result, evidence_ref: e.evidence_ref || orig.evidence_ref,
+      hintLevel: e.result.hint_level || 0, hintLabel: cwbEvHintLevelLabel(e.result.hint_level),
+      lifecycle: rec.lifecycle, correctedBy: rec.correctedBy.slice(),
+      confirmed: rec.confirmed, countedInMastery: rec.countedInMastery, role: rec.role,
+      reason: rec.reason, meta: e.meta,
+      headline: cwbEvDescribeResult(e)
+    });
+  }
+  out.sort((a, b) => (a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : (a.id < b.id ? -1 : 1)));
+  return out;
+}
+function cwbEvDescribeResult(e) {
+  const r = e.result || {};
+  const parts = [];
+  if (r.success === true) parts.push(e.verb === 'explained' ? '讲一遍通过' : '通过/答对');
+  else if (r.success === false) parts.push(e.verb === 'explained' ? '讲一遍未通过' : '未通过/答错');
+  if (r.score !== null && r.score !== undefined) parts.push('得分 ' + r.score);
+  if (r.rating) parts.push('档位 ' + r.rating);
+  parts.push(cwbEvHintLevelLabel(r.hint_level));
+  if (r.duration_s !== null && r.duration_s !== undefined) parts.push('用时 ' + r.duration_s + 's');
+  return parts.join(' · ') || CWB_EV_VERB_LABELS[e.verb] || e.verb;
+}
+function cwbEvComputeDerived(rawEvents) {
+  const replay = cwbEvReplay(rawEvents);
+  const allMastery = cwbEvDeriveAllMastery(replay);
+  const cockpit = cwbEvDeriveCockpit(rawEvents, replay, allMastery);
+  const mistakes = cwbEvDeriveMistakeView(replay.effectiveEvents);
+  const stats = cwbEvDeriveUsageStats(replay.effectiveEvents, 30);
+  const lessonCompletion = {};
+  const courseLessonDone = {};
+  for (const e of replay.effectiveEvents) {
+    if (e.verb !== 'completed' && e.verb !== 'reopened') continue;
+    if (e.object.type !== 'lesson' && e.object.type !== 'vibe-lesson') continue;
+    const cid = (e.meta && e.meta.courseId) || 'default';
+    if (!courseLessonDone[cid]) courseLessonDone[cid] = {};
+    if (e.verb === 'completed') {
+      courseLessonDone[cid][e.object.id] = { ts: e.ts, eventId: e.id, title: e.object.path[e.object.path.length - 1] };
+    } else {
+      delete courseLessonDone[cid][e.object.id];
+    }
+  }
+  for (const cid of Object.keys(courseLessonDone)) {
+    for (const lid of Object.keys(courseLessonDone[cid])) lessonCompletion[cid + ':' + lid] = courseLessonDone[cid][lid];
+  }
+  const kpSlim = {};
+  for (const k of Object.keys(allMastery.byKp)) {
+    const m = allMastery.byKp[k];
+    kpSlim[k] = {
+      kpKey: m.kpKey, title: m.title, path: m.path, confirmed: m.confirmed,
+      level: m.level, levelKey: m.levelKey, levelLabel: m.levelLabel, peakLevel: m.peakLevel,
+      lastEventAt: m.lastEventAt, independentSuccessTotal: m.independentSuccessTotal,
+      indepSinceFail: m.indepSinceFail, explainSinceFail: m.explainSinceFail, failStreak: m.failStreak,
+      hasFamiliarPass: m.hasFamiliarPass, masteryReproofOk: m.masteryReproofOk,
+      intervalDaysAtLastIndep: m.intervalDaysAtLastIndep, stabilityBasis: m.stabilityBasis,
+      supportingEventIds: m.supportingEventIds, totalRelatedEvents: m.totalRelatedEvents,
+      gateProficient: m.gateProficient, gateMastered: m.gateMastered
+    };
+  }
+  const cockpitSlim = {};
+  for (const k of Object.keys(cockpit)) {
+    cockpitSlim[k] = { key: cockpit[k].key, label: cockpit[k].label, value: cockpit[k].value, unit: cockpit[k].unit, sample: cockpit[k].sample, detail: cockpit[k].detail, note: cockpit[k].note };
+  }
+  const profile = cwbEvDeriveProfileFromReplay(replay, []);
+  return {
+    schema: CWB_EV_SCHEMA_VERSION,
+    totalEvents: replay.totalUnique,
+    totalInput: replay.totalInput,
+    duplicateCount: replay.duplicateCount,
+    retractedCount: replay.retractedCount,
+    lastEventTs: replay.allEvents.length ? replay.allEvents[replay.allEvents.length - 1].ts : null,
+    masteryByKp: kpSlim,
+    masteryDist: allMastery.dist.slice(),
+    confirmedKpCount: allMastery.confirmedCount,
+    unconfirmedKpCount: allMastery.unconfirmedCount,
+    cockpit: cockpitSlim,
+    lessonCompletion: lessonCompletion,
+    courseLessonDone: courseLessonDone,
+    mistakeCount: mistakes.length,
+    stats: { totalEvents: stats.totalEvents, inWindowEvents: stats.inWindowEvents, activeDays: stats.activeDays, byVerb: stats.byVerb, bySource: stats.bySource, independentCorrect: stats.independentCorrect, wrongEvents: stats.wrongEvents },
+    profile: profile,
+    coreFingerprint: cwbEvCanonicalHash([kpSlim, mAllDistSafe(allMastery), cockpitSlim, lessonCompletion, mistakes.map((x) => x.id), stats.byVerb])
+  };
+}
+function mAllDistSafe(m) {
+  return m.dist.slice();
+}
+function cwbEvCanonicalHash(value) {
+  return cwbEvDeterministicUuid('canon|' + JSON.stringify(value));
+}
+function cwbEvMakeBackfillEvent(origin, naturalKey, fields) {
+  const f = fields || {};
+  const id = cwbEvDeterministicUuid('cwb-backfill-v1|' + origin + '|' + naturalKey);
+  const meta = Object.assign({}, f.meta || {}, { originSource: origin, originSourceLabel: CWB_EV_SOURCE_LABELS[origin] || origin });
+  const r = cwbEvMakeEventSafe({
+    id: id, ts: f.ts, actor: f.actor || 'local-learner',
+    verb: f.verb, object: f.object, result: f.result || {},
+    source: 'backfill', evidence_ref: f.evidence_ref || null, meta: meta
+  }, f.ts);
+  return r.ok ? r.event : null;
+}
+function cwbEvParseReviewCsv(csvText) {
+  const text = String(csvText || '').replace(/^﻿/, '');
+  if (!text.trim()) return [];
+  const rows = [];
+  let row = [];
+  let cur = '';
+  let inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQ) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { cur += '"'; i++; }
+        else inQ = false;
+      } else cur += ch;
+    } else if (ch === '"') inQ = true;
+    else if (ch === ',') { row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      row.push(cur); cur = '';
+      if (row.some((c) => c.trim() !== '')) rows.push(row);
+      row = [];
+    } else cur += ch;
+  }
+  row.push(cur);
+  if (row.some((c) => c.trim() !== '')) rows.push(row);
+  if (!rows.length) return [];
+  const header = rows[0].map((h) => h.trim());
+  const out = [];
+  for (let r = 1; r < rows.length; r++) {
+    const o = {};
+    for (let c = 0; c < header.length; c++) o[header[c]] = (rows[r][c] || '').trim();
+    out.push(o);
+  }
+  return out;
+}
+function cwbEvBackfillServerData(input) {
+  const o = input || {};
+  const candidates = [];
+  const gaps = { reviewRowsWithoutReps: 0, reviewRowsWithoutValidDate: 0, wrongRowsInvalid: 0, videoHistoryInvalid: 0 };
+  const pushCand = (ev) => { if (ev) candidates.push(ev); };
+  const csvRows = cwbEvParseReviewCsv(o.reviewCsvText || '');
+  for (const r of csvRows) {
+    const topic = cwbEvCleanStr(r.topic, 80);
+    const iso = cwbEvToIso(r.learned);
+    const reps = Number(r.reps);
+    if (!topic || !iso) { gaps.reviewRowsWithoutValidDate++; continue; }
+    if (!(reps >= 1)) { gaps.reviewRowsWithoutReps++; continue; }
+    pushCand(cwbEvMakeBackfillEvent('review-queue', 'review-csv|' + topic + '|' + iso.slice(0, 10), {
+      ts: iso, verb: 'reviewed',
+      object: { type: 'knowledge-point', id: 'topic_' + cwbEvHash32(cwbEvNormKpText(topic), 2166136261).toString(16), path: ['复习队列', '间隔复习', topic] },
+      result: { success: null, score: null, rating: null, hint_level: 0 },
+      evidence_ref: '复习记录.csv 行：reps=' + reps + ', stage=' + (r.stage || '') + ', ivl=' + (r.ivl || '') + ', ease=' + (r.ease || ''),
+      meta: { kpPath: '复习队列>间隔复习>' + topic, reps: reps, stage: Number(r.stage) || 0, ivl: Number(r.ivl) || 0, ease: Number(r.ease) || 0, timeOfDayApprox: true, note: 'CSV 只存最新状态未存单次档位，success/rating 留空不编造答对' }
+    }));
+  }
+  const wrongRows = Array.isArray(o.wrongRows) ? o.wrongRows : [];
+  for (const wr of wrongRows) {
+    const dateIso = cwbEvToIso(wr && wr.date);
+    const summary = cwbEvCleanStr(wr && wr.summary, 80);
+    const src = cwbEvCleanStr(wr && wr.source, 60) || '错题本';
+    if (!dateIso || !summary) { gaps.wrongRowsInvalid++; continue; }
+    const chapM = src.match(/第\s*(\d+)\s*章/);
+    const chapter = chapM ? '第' + chapM[1] + '章' : src;
+    const kpPath = '自动控制原理>' + chapter + '>' + summary;
+    pushCand(cwbEvMakeBackfillEvent('mistake-book', 'mistake-row|' + dateIso.slice(0, 10) + '|' + src + '|' + summary, {
+      ts: dateIso, verb: 'answered',
+      object: { type: 'mistake', id: 'mb_' + cwbEvHash32(dateIso.slice(0, 10) + '|' + summary, 2166136261).toString(16), path: ['自动控制原理', chapter, summary] },
+      result: { success: false, score: null, rating: 'wrong-entry', hint_level: 0 },
+      evidence_ref: cwbEvCleanStr(wr.rowText || (summary + '｜错因：' + (wr.reason || '')), 600),
+      meta: { kpPath: kpPath, reason: cwbEvCleanStr(wr.reason, 200), timeOfDayApprox: true, verified: true }
+    }));
+  }
+  const vItems = o.videoHistoryItems && typeof o.videoHistoryItems === 'object' ? o.videoHistoryItems : {};
+  const vTitles = o.videoTitles && typeof o.videoTitles === 'object' ? o.videoTitles : {};
+  for (const vid of Object.keys(vItems)) {
+    const it = vItems[vid] || {};
+    const iso = cwbEvToIso(it.updated_at);
+    if (!iso) { gaps.videoHistoryInvalid++; continue; }
+    const pct = Number(it.percent) || 0;
+    const pos = Number(it.position) || 0;
+    const dur = Number(it.duration) || 0;
+    const title = cwbEvCleanStr(vTitles[vid] || it.title || vid, 80);
+    pushCand(cwbEvMakeBackfillEvent('video', 'video-history|' + vid + '|' + iso, {
+      ts: iso, verb: 'watched',
+      object: { type: 'video', id: cwbEvCleanStr(vid, 120), path: ['网课观看', title, title] },
+      result: { success: pct >= 90 ? true : null, score: Math.round(pct * 10) / 10, rating: null, hint_level: 0, duration_s: Math.round(pos) },
+      evidence_ref: '网课历史.json：position=' + Math.round(pos) + '/' + Math.round(dur) + '，percent=' + pct,
+      meta: { kpPath: '网课观看>' + title + '>' + title, note: '按最后观看位置回填 1 条观看证据' }
+    }));
+  }
+  return { candidates: candidates, gaps: gaps, counts: { reviewCsvRows: csvRows.length, wrongRowsGiven: wrongRows.length, videoHistoryKeys: Object.keys(vItems).length } };
+}
+function cwbEvBackfillLocalSnapshot(snap) {
+  const s = snap || {};
+  const candidates = [];
+  const gaps = { boardCompletedNoTimestamp: 0, boardSrsNoHistory: 0, boardTaughtNoTimestamp: 0, boardStuckInvalid: 0, studyFlowNoDate: 0, vibeTeachNoTimestamp: 0, notes: [] };
+  const pushCand = (ev) => { if (ev) candidates.push(ev); };
+  const b = s.board && typeof s.board === 'object' ? s.board : {};
+  const courses = Array.isArray(b.courses) ? b.courses : [];
+  const courseMetaMerged = {};
+  for (const c of courses) {
+    if (c && typeof c === 'object' && c.boardMeta && typeof c.boardMeta === 'object') {
+      for (const k of Object.keys(c.boardMeta)) courseMetaMerged[k] = c.boardMeta[k] || {};
+    }
+  }
+  const boardMeta = Object.assign(courseMetaMerged, b.boardMeta && typeof b.boardMeta === 'object' ? b.boardMeta : {});
+  for (const c of courses) {
+    if (!c || typeof c !== 'object') continue;
+    const lessons = Array.isArray(c.lessons) ? c.lessons : [];
+    const topic = c.topic || c.title || '白板课程';
+    const taughtSet = new Set(Array.isArray(c.taughtLessonIds) ? c.taughtLessonIds.map(String) : []);
+    const doneSet = new Set(Array.isArray(c.completedLessonIds) ? c.completedLessonIds.map(String) : []);
+    for (const lid of doneSet) {
+      // 无逐项完成时间戳：绝不编造时间，只计数留缺口；可由用户显式确认同步
+      const bm = boardMeta[lid] || {};
+      if (!cwbEvToIso(bm.completedAt)) gaps.boardCompletedNoTimestamp++;
+    }
+    for (const l of lessons) {
+      if (!l || !l.id) continue;
+      const bm = boardMeta[l.id] || {};
+      const at = cwbEvToIso(bm.at);
+      if (taughtSet.has(l.id)) {
+        if (at) {
+          const chapter = l.unit || c.title || '单元';
+          const point = l.title || l.id;
+          pushCand(cwbEvMakeBackfillEvent('whiteboard', 'board-taught|' + c.id + '|' + l.id + '|' + at, {
+            ts: at, verb: 'watched',
+            object: { type: 'lesson', id: String(l.id), path: [topic, chapter, point] },
+            result: { success: null, score: null, rating: 'taught', hint_level: 0 },
+            evidence_ref: '白板板书备课/开讲时间 boardMeta.at（lessonId=' + l.id + '）',
+            meta: { courseId: String(c.id), lessonId: String(l.id), kpPath: cwbEvMakeKpPath(topic, chapter, point), note: '旧数据无独立听课时间，按真实备课完成时间回填接触证据' }
+          }));
+        } else gaps.boardTaughtNoTimestamp++;
+      }
+    }
+  }
+  const rawSpList = [];
+  for (const c of courses) {
+    if (!c || typeof c !== 'object') continue;
+    const topicC = c.topic || c.title || '白板课程';
+    const lMap = {};
+    for (const l of (Array.isArray(c.lessons) ? c.lessons : [])) if (l && l.id) lMap[l.id] = l.title;
+    for (const sp of (Array.isArray(c.stuckPoints) ? c.stuckPoints : [])) {
+      if (sp && typeof sp === 'object') rawSpList.push(Object.assign({ courseId: c.id, courseTitle: topicC, lessonTitle: lMap[sp.lessonId] || '课程卡点' }, sp));
+    }
+  }
+  for (const sp of (Array.isArray(b.stuckPoints) ? b.stuckPoints : [])) if (sp && typeof sp === 'object') rawSpList.push(sp);
+  const seenSpKey = new Set();
+  const spList = [];
+  for (const sp of rawSpList) {
+    const k = String(sp.id || sp.text || sp.title || '') + '|' + String(sp.createdAt || '');
+    if (seenSpKey.has(k)) continue;
+    seenSpKey.add(k);
+    spList.push(sp);
+  }
+  for (const sp of spList) {
+    if (!sp || typeof sp !== 'object') continue;
+    const iso = cwbEvToIso(sp.createdAt);
+    const title = cwbEvCleanStr(sp.title || sp.text, 80);
+    if (!iso || !title) { gaps.boardStuckInvalid++; continue; }
+    const subj = cwbEvCleanStr(sp.courseTitle || '白板课程', 60);
+    const chap = cwbEvCleanStr(sp.lessonTitle || '课程卡点', 60);
+    pushCand(cwbEvMakeBackfillEvent('whiteboard', 'board-stuck|' + String(sp.id || '') + '|' + sp.createdAt, {
+      ts: iso, verb: 'answered',
+      object: { type: 'knowledge-point', id: 'stuck_' + cwbEvHash32(String(sp.id || title), 2166136261).toString(16), path: [subj, chap, title] },
+      result: { success: false, score: null, rating: 'stuck', hint_level: 0 },
+      evidence_ref: '白板卡点记录（stuckId=' + String(sp.id || '') + '）',
+      meta: { courseId: cwbEvCleanStr(sp.courseId, 80), lessonId: cwbEvCleanStr(sp.lessonId, 80), kpPath: cwbEvMakeKpPath(subj, chap, title), reason: '白板卡点标记（回填）', note: sp.resolvedByUser ? '后来已手动解决' : '' }
+    }));
+  }
+  gaps.boardSrsNoHistory = (Array.isArray(b.srs) ? b.srs : []).length;
+  const hist = Array.isArray(s.studyFlowHistory) ? s.studyFlowHistory : [];
+  for (const rec of hist) {
+    if (!rec || !rec.date) { gaps.studyFlowNoDate++; continue; }
+    const iso = cwbEvToIso(rec.date);
+    if (!iso) { gaps.studyFlowNoDate++; continue; }
+    const items = Array.isArray(rec.items) ? rec.items : [];
+    for (const it of items) {
+      if (!it || typeof it !== 'object') continue;
+      const title = cwbEvCleanStr(it.title || it.id, 80);
+      if (!title) continue;
+      const rating = it.rating === 'good' || it.rating === 'hard' || it.rating === 'again' ? it.rating : null;
+      const subj = cwbEvCleanStr(rec.subject || '学习流程', 60);
+      const chap = cwbEvCleanStr(it.stage || '阶段', 60);
+      pushCand(cwbEvMakeBackfillEvent('study-flow', 'study-flow|' + rec.date + '|' + subj + '|' + String(it.id || title), {
+        ts: iso, verb: rating ? 'reviewed' : (it.done ? 'completed' : null),
+        object: { type: rating ? 'knowledge-point' : 'study-item', id: 'sf_' + cwbEvHash32(String(it.id || title), 2166136261).toString(16), path: [subj, chap, title] },
+        result: { success: rating === 'again' ? false : (rating ? true : (it.done ? true : null)), rating: rating, hint_level: 0 },
+        evidence_ref: cwbEvCleanStr(it.gap || it.text || '学习流程反思项', 500),
+        meta: { kpPath: cwbEvMakeKpPath(subj, chap, title), selfReport: true, timeOfDayApprox: true, note: '自我申报反思回填（不作硬作答证据）' }
+      }));
+    }
+  }
+  const eng = s.english && typeof s.english === 'object' ? s.english : {};
+  const act = eng.activity && typeof eng.activity === 'object' ? eng.activity : {};
+  for (const day of Object.keys(act)) {
+    const iso = cwbEvToIso(day);
+    if (!iso) continue;
+    const a = act[day] || {};
+    for (const pair of [['words', 'english-word-review', '词汇复习'], ['sentences', 'english-sentence', '长难句练习'], ['essays', 'english-essay', '英语写作']]) {
+      const cnt = Number(a[pair[0]]) || 0;
+      if (cnt <= 0) continue;
+      pushCand(cwbEvMakeBackfillEvent('english', 'english-activity|' + day + '|' + pair[0], {
+        ts: day + 'T12:00:00.000Z', verb: 'completed',
+        object: { type: pair[1], id: pair[0] + '_' + day, path: ['英语', pair[2], day] },
+        result: { success: true, score: cnt, rating: null, hint_level: 0 },
+        evidence_ref: 'english.activity[' + day + '].' + pair[0] + '=' + cnt,
+        meta: { kpPath: cwbEvMakeKpPath('英语', pair[2], day), timeOfDayApprox: true }
+      }));
+    }
+  }
+  const v = s.vibe && typeof s.vibe === 'object' ? s.vibe : {};
+  const vp = v.progress && typeof v.progress === 'object' ? v.progress : {};
+  const vComp = vp.completedAt && typeof vp.completedAt === 'object' ? vp.completedAt : {};
+  for (const lid of Object.keys(vComp)) {
+    if (!vComp[lid]) continue;
+    const iso = cwbEvToIso(vComp[lid]);
+    if (!iso) continue;
+    pushCand(cwbEvMakeBackfillEvent('vibe', 'vibe-completed|' + lid + '|' + vComp[lid], {
+      ts: iso, verb: 'completed',
+      object: { type: 'vibe-lesson', id: String(lid), path: ['Vibe 微课', '微课学习', String(lid)] },
+      result: { success: true, score: null, rating: null, hint_level: 0 },
+      evidence_ref: 'vibe.progress.completedAt[' + lid + ']=' + vComp[lid],
+      meta: { kpPath: cwbEvMakeKpPath('Vibe 微课', '微课学习', String(lid)), manualConfirmed: true }
+    }));
+  }
+  if (vp.teach && Object.keys(vp.teach).length) gaps.vibeTeachNoTimestamp = Object.keys(vp.teach).length;
+  gaps.notes = [
+    '白板 completedLessonIds 无逐项完成时间戳，不自动回填假时间；可在白板/证据中心手动确认同步。',
+    '复习 CSV 未保存历次评分档位，回填的 reviewed 事件 success/rating 留空。',
+    '掌握档案 selfReport 回填事件不计入熟练/掌握硬门槛。'
+  ];
+  return { candidates: candidates, gaps: gaps };
+}
+function cwbEvFilterNewById(events, existingEvents) {
+  const seen = new Set();
+  for (const e of existingEvents || []) {
+    if (e && e.id) seen.add(String(e.id).toLowerCase());
+  }
+  const out = [];
+  const batchSeen = new Set();
+  let duplicateInBatch = 0;
+  let skippedExisting = 0;
+  for (const ev of events || []) {
+    if (!ev || !ev.id) continue;
+    const id = String(ev.id).toLowerCase();
+    if (batchSeen.has(id)) { duplicateInBatch++; continue; }
+    if (seen.has(id)) { skippedExisting++; continue; }
+    batchSeen.add(id);
+    out.push(ev);
+  }
+  return { fresh: out, skippedExisting: skippedExisting, duplicateInBatch: duplicateInBatch };
+}
+// 掌握门与提示阶梯 prompt 构造函数（函数体严禁引用判分卡期望答案字段；期望答案只在服务端判分器内部使用）
+function cwbEvBuildHintPrompt(input) {
+  const o = input || {};
+  const level = Number(o.level) || 1;
+  const anchors = Array.isArray(o.materialAnchors) ? o.materialAnchors.slice(0, 20) : [];
+  const anchorText = anchors.map((a) => '【锚点 ' + a.id + '｜' + cwbEvCleanStr(a.label, 60) + '】' + cwbEvCleanStr(a.text, 600)).join('\n');
+  const lvText = level >= 3
+    ? '第三级提示：请写出完整解题步骤与最终结论，并在第一句明确提醒学生「这是完整解法，查看后本次作答将标记为已看答案、不计入熟练证据」。'
+    : level === 2
+      ? '第二级提示：只指出破题的「关键一步」（该选哪个定理/公式/判据、第一步怎么变形或怎么切入），绝对不要写出最终计算结果或完整推导，结尾再追问一句引导学生继续。'
+      : '第一级提示：绝对不要给出公式结果或解题步骤，只用 2–3 个递进的问题反问学生，引导他自己回忆条件、识别题型与想到切入方向。';
+  const system = [
+    '你是 DSH 学习工作台的苏格拉底式理科私人家教，严格按提示阶梯回答。',
+    lvText,
+    '你的讲解必须锚定当前课节资料；只允许引用下方给出的锚点编号（如 a1、a2），禁止编造不存在的页码或锚点。',
+    '只输出一个 JSON 对象，格式：{"text":"给学生看的提示正文（可用简明数学符号）","citations":[{"anchor":"a1","label":"资料名称"}]}。',
+    '若所给资料不足以支持你的讲解，citations 返回空数组 []，不要硬编出处。'
+  ].join('\n');
+  const user = [
+    '科目：' + cwbEvCleanStr(o.subject, 60) + '；章/单元：' + cwbEvCleanStr(o.chapter, 60) + '；知识点：' + cwbEvCleanStr(o.point, 100),
+    '当前题目（题干）：' + cwbEvCleanStr(o.question, 800),
+    '当前可用资料锚点如下：\n' + (anchorText || '（暂无课节资料锚点）')
+  ].join('\n');
+  return { system: system, user: user, level: level, allowedAnchorIds: anchors.map((a) => a.id) };
+}
+function cwbEvBuildFeynmanGradePrompt(input) {
+  const o = input || {};
+  const anchors = Array.isArray(o.materialAnchors) ? o.materialAnchors.slice(0, 20) : [];
+  const anchorText = anchors.map((a) => '【锚点 ' + a.id + '｜' + cwbEvCleanStr(a.label, 60) + '】' + cwbEvCleanStr(a.text, 700)).join('\n');
+  const rubric = Array.isArray(o.rubricPoints) ? o.rubricPoints.map((x) => cwbEvCleanStr(x, 120)).filter(Boolean).slice(0, 12) : [];
+  const system = [
+    '你是理科私人家教的「讲一遍（费曼复述）」结构化批改器，只依据给出的课节资料与学生口述内容批改。',
+    '请严格输出一个 JSON 对象，不要输出 Markdown 代码块外的多余文字，字段如下：',
+    '{"pass":true或false,"score":0到100整数,"covered":[{"point":"学生讲对的关键点","quote":"学生原话中的一段原文引文","anchor":"对应资料锚点id"}],"missing":[{"point":"遗漏的要点","why":"为什么重要","anchor":"对应资料锚点id"}],"wrong":[{"claim":"学生说错的原话","correction":"依据资料的正确表述","anchor":"对应资料锚点id"}],"citations":[{"anchor":"a1","label":"资料名称"}],"summary":"一句话总评"}',
+    '判定要求：覆盖点须有学生真实原话引文；错误点（wrong）非空时 pass 必须为 false；核心要点基本覆盖且无概念性错误才 pass=true。',
+    '只允许引用给定资料锚点 id；不要编造学生没说过的话放进 quote。'
+  ].join('\n');
+  const user = [
+    '科目：' + cwbEvCleanStr(o.subject, 60) + '；章/单元：' + cwbEvCleanStr(o.chapter, 60) + '；知识点：' + cwbEvCleanStr(o.point, 100),
+    rubric.length ? '本知识点应覆盖的核心要点参考：\n- ' + rubric.join('\n- ') : '',
+    '课节资料锚点：\n' + (anchorText || '（未提供资料锚点）'),
+    '学生口述全文：\n"""\n' + cwbEvCleanStr(o.speechText, 4000) + '\n"""'
+  ].filter(Boolean).join('\n\n');
+  return { system: system, user: user, allowedAnchorIds: anchors.map((a) => a.id) };
+}
+function cwbEvBuildReportPromptContract(input) {
+  const o = input || {};
+  return [
+    '【证据层报告回流契约】',
+    '当你在本轮对话中完成了摸底诊断、讲一遍批改或卡点梳理，请先向用户说明结论并征得同意后，把结构化 JSON 报告写入工作台目录 ' + cwbEvCleanStr(o.reportDir || '05-工具/证据报告', 120) + ' 下，文件名必须为 <reportId>.json（reportId 只允许字母数字下划线连字符，3–80 位）。',
+    '文件顶层字段：format="cwb-learning-evidence-report", schema=1, reportId, sessionId（当前会话标识，可省）, createdAt（ISO 时间）, kind（diagnostic / feynman / stuck-list / mixed 之一）, events（1–200 条证据事件数组）, profile（可选画像结论数组）。',
+    '每条 event 字段：verb（answered/explained/reviewed/watched/asked/completed/confirmed 等写死枚举）, source="chat-skill", object={type,id,path:["科目","章","知识点"]}, result={success,score,rating,hint_level,duration_s}, evidence_ref（可选，学生原话或板书/资料定位）, meta（可选，如 kpPath、knowledgeType、pendingObject）。',
+    '提示阶梯必须写入 result.hint_level（0 无提示、1 问思路、2 关键一步、3 完整解法=已看答案）。看过答案（hint_level=3）后做对必须如实标 hint_level=3，不能冒充独立做对。',
+    '未给出处的 AI 生成内容请在 meta 标 verified:false、aiGenerated:true，此类事件不进掌握硬证据；无出处的结论不得写成已证实事实。'
+  ].join('\n');
+}
+function cwbEvValidateReportObject(rawReport) {
+  const errors = [];
+  if (!rawReport || typeof rawReport !== 'object' || Array.isArray(rawReport)) {
+    return { ok: false, errors: ['报告顶层必须是 JSON 对象'] };
+  }
+  if (rawReport.format !== 'cwb-learning-evidence-report') errors.push('format 必须为 "cwb-learning-evidence-report"（实得 ' + cwbEvCleanStr(rawReport.format, 40) + '）');
+  if (rawReport.schema !== 1) errors.push('报告 schema 必须为 1');
+  const reportId = typeof rawReport.reportId === 'string' ? rawReport.reportId.trim() : '';
+  if (!/^[A-Za-z0-9][A-Za-z0-9_-]{2,79}$/.test(reportId)) errors.push('reportId 不合法（须 3–80 位字母/数字/下划线/连字符且以字母数字开头）');
+  const kinds = ['diagnostic', 'feynman', 'stuck-list', 'mixed'];
+  if (kinds.indexOf(rawReport.kind) < 0) errors.push('kind 必须是 ' + kinds.join(' / ') + ' 之一');
+  const createdIso = cwbEvToIso(rawReport.createdAt);
+  if (!createdIso) errors.push('createdAt 不是有效 ISO 时间');
+  if (rawReport.sessionId !== undefined && (typeof rawReport.sessionId !== 'string' || rawReport.sessionId.length > 120)) errors.push('sessionId 必须是 ≤120 字字符串');
+  const rawEvents = rawReport.events;
+  if (!Array.isArray(rawEvents) || rawEvents.length < 1) errors.push('events 必须是非空数组（至少 1 条事件）');
+  else if (rawEvents.length > 200) errors.push('单份报告 events 最多 200 条');
+  const cleanEvents = [];
+  if (Array.isArray(rawEvents) && rawEvents.length >= 1 && rawEvents.length <= 200) {
+    for (let i = 0; i < rawEvents.length; i++) {
+      const item = rawEvents[i];
+      if (!item || typeof item !== 'object' || Array.isArray(item)) {
+        errors.push('第 ' + (i + 1) + ' 条事件不是 JSON 对象');
+        continue;
+      }
+      const merged = {
+        schema: 1,
+        id: item.id !== undefined ? item.id : (reportId ? cwbEvDeterministicUuid('cwb-report-event|' + reportId + '|' + i) : undefined),
+        ts: item.ts !== undefined ? item.ts : createdIso,
+        actor: item.actor !== undefined ? item.actor : (typeof rawReport.actor === 'string' && rawReport.actor.trim() ? rawReport.actor : 'chat-skill'),
+        verb: item.verb,
+        object: item.object,
+        result: item.result || {},
+        source: item.source !== undefined ? item.source : 'chat-skill',
+        evidence_ref: item.evidence_ref === undefined ? null : item.evidence_ref,
+        meta: Object.assign({}, item.meta && typeof item.meta === 'object' ? item.meta : {}, { reportId: reportId, sessionId: rawReport.sessionId ? cwbEvCleanStr(rawReport.sessionId, 120) : undefined })
+      };
+      const norm = cwbEvNormalizeEvent(merged, { allowDefaults: true, nowIso: createdIso || undefined });
+      if (!norm.ok) errors.push('第 ' + (i + 1) + ' 条事件不合法：' + norm.error);
+      else cleanEvents.push(norm.event);
+    }
+  }
+  const cleanProfile = [];
+  if (rawReport.profile !== undefined) {
+    if (!Array.isArray(rawReport.profile) || rawReport.profile.length > 30) {
+      errors.push('profile 如提供必须是 ≤30 项的数组');
+    } else {
+      const pKinds = ['weakness', 'preference', 'misconception'];
+      for (let i = 0; i < rawReport.profile.length; i++) {
+        const p = rawReport.profile[i];
+        if (!p || typeof p !== 'object' || pKinds.indexOf(p.kind) < 0 || typeof p.text !== 'string' || !p.text.trim() || p.text.length > 300) {
+          errors.push('profile 第 ' + (i + 1) + ' 项格式错误（kind 须为 weakness/preference/misconception 且 text 为 1–300 字）');
+          continue;
+        }
+        const idxs = Array.isArray(p.evidenceIndexes) ? p.evidenceIndexes : [];
+        if (!idxs.length || !idxs.every((n) => Number.isInteger(n) && n >= 0 && n < (Array.isArray(rawEvents) ? rawEvents.length : 0))) {
+          errors.push('profile 第 ' + (i + 1) + ' 项 evidenceIndexes 必须引用本报告 events 内的有效下标（0 起，至少 1 个）');
+          continue;
+        }
+        cleanProfile.push({ kind: p.kind, text: cwbEvCleanStr(p.text, 300), indexes: idxs.slice(0, 20) });
+      }
+    }
+  }
+  if (errors.length) return { ok: false, errors: errors };
+  return { ok: true, reportId: reportId, kind: rawReport.kind, sessionId: rawReport.sessionId ? cwbEvCleanStr(rawReport.sessionId, 120) : null, createdAt: createdIso, events: cleanEvents, profileSpec: cleanProfile };
+}
+function cwbEvProfileItemFromSpec(spec, reportId, eventIds) {
+  const ids = (spec.indexes || []).map((i) => eventIds[i]).filter(Boolean);
+  return {
+    id: 'prof_' + cwbEvHash32(String(reportId) + '|' + spec.kind + '|' + spec.text, 2166136261).toString(16),
+    kind: spec.kind, text: spec.text, evidenceIds: ids, editedByUser: false, sourceReportId: reportId
+  };
+}
+function cwbEvDeriveProfileFromReplay(replayResult, extraItems) {
+  const replay = replayResult && replayResult.records ? replayResult : cwbEvReplay(replayResult);
+  // 有效支撑只认「生命周期 active 的真实学习/行为事件」：画像自身的 upsert/forget 与 retracted/corrected 包装事件绝不算支撑证据
+  const NON_SUPPORT_VERBS = ['profile-updated', 'profile-forgotten', 'retracted', 'corrected'];
+  const activeIds = new Set();
+  for (const r of replay.records) {
+    if (r.lifecycle !== 'active') continue;
+    if (NON_SUPPORT_VERBS.indexOf(r.event.verb) >= 0) continue;
+    activeIds.add(r.id);
+  }
+  const allEventById = new Map();
+  for (const e of replay.allEvents) allEventById.set(e.id, e);
+
+  const kindLabels = { weakness: '薄弱点', preference: '学习偏好', misconception: '误解记录' };
+  const isPKind = (k) => k === 'weakness' || k === 'preference' || k === 'misconception';
+  const normPKind = (k) => (isPKind(k) ? k : 'weakness');
+
+  // 1) 单遍折叠画像状态机（确定性因果全序，与输入数组顺序无关）：
+  //    层级优先——report-profile-import 为 0（基线），用户编辑等其他原因恒为 1（用户手动修改永不因报告时间戳在未来或晚导入而被覆盖）；
+  //    同层内按 ts（画像状态事件的提交时间）再按 id 升序，故对任意输入排列结果完全一致；遗忘墓碑一旦写入永不复活。
+  const profEventsOrdered = replay.allEvents.filter((e) => e.verb === 'profile-updated' || e.verb === 'profile-forgotten').slice().sort((a, b) => {
+    const ta = (a.meta && a.meta.reason === 'report-profile-import') ? 0 : 1;
+    const tb = (b.meta && b.meta.reason === 'report-profile-import') ? 0 : 1;
+    if (ta !== tb) return ta - tb;
+    if (a.ts !== b.ts) return a.ts < b.ts ? -1 : 1;
+    return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0);
+  });
+  const items = new Map();
+  const forgotten = new Set();
+  for (const e of profEventsOrdered) {
+    const m = e.meta || {};
+    if (e.verb === 'profile-forgotten' && m.profileId) {
+      forgotten.add(m.profileId);
+      items.delete(m.profileId);
+      continue;
+    }
+    if (e.verb === 'profile-updated' && m.profileId && !forgotten.has(m.profileId)) {
+      const hasText = typeof m.value === 'string' && Boolean(m.value.trim());
+      if (!items.has(m.profileId) && !hasText) continue;
+      const prev = items.get(m.profileId) || null;
+      const next = prev ? Object.assign({}, prev) : {
+        id: m.profileId, kind: normPKind(m.profileKind), text: '', evidenceIds: [],
+        editedByUser: false, autoDerived: false, sourceReportId: null
+      };
+      if (isPKind(m.profileKind)) next.kind = m.profileKind;
+      if (hasText) next.text = cwbEvCleanStr(m.value, 300);
+      // 仅当显式携带 relatedEventIds 数组（含空数组 []）时才覆盖引用；未携带则保留原引用；绝不回退引用画像事件自身 id
+      if (Array.isArray(m.relatedEventIds)) {
+        next.evidenceIds = m.relatedEventIds.filter((x) => typeof x === 'string' && x.length <= 80).slice(0, 20);
+      }
+      if (m.reason !== 'report-profile-import') next.editedByUser = true;
+      if (m.reason === 'report-profile-import' && m.reportId) next.sourceReportId = m.reportId;
+      next.autoDerived = false;
+      items.set(m.profileId, next);
+    }
+  }
+
+  // 2) 自动派生薄弱点（同一知识点 ≥2 次未通过）：作为基线填充，仅当未被用户/报告条目占用或遗忘
+  const failByKp = new Map();
+  for (const e of replay.effectiveEvents) {
+    if ((e.verb !== 'answered' && e.verb !== 'reviewed') || (e.result && e.result.success !== false)) continue;
+    if (!activeIds.has(e.id)) continue;
+    const k = cwbEvEventKpKey(e);
+    if (!failByKp.has(k)) failByKp.set(k, []);
+    failByKp.get(k).push(e);
+  }
+  for (const entry of failByKp.entries()) {
+    const k = entry[0], list = entry[1];
+    if (list.length < 2) continue;
+    const pathArr = list[list.length - 1].object.path || [];
+    const title = pathArr[pathArr.length - 1] || k;
+    const pid = 'auto_weak_' + cwbEvHash32(k, 2166136261).toString(16);
+    if (items.has(pid) || forgotten.has(pid)) continue;
+    items.set(pid, {
+      id: pid, kind: 'weakness',
+      text: '薄弱点：' + title + '（累计 ' + list.length + ' 次未通过作答/复习）',
+      evidenceIds: list.slice(-5).map((e) => e.id), editedByUser: false, autoDerived: true, sourceReportId: null
+    });
+  }
+
+  // 3) 可选外部补充条目（仅补尚未存在的 id，方便对照测试）
+  for (const ex of (Array.isArray(extraItems) ? extraItems : [])) {
+    if (ex && ex.id && !items.has(ex.id) && !forgotten.has(ex.id)) {
+      items.set(ex.id, Object.assign({ kind: normPKind(ex.kind), text: '', evidenceIds: [], editedByUser: false, autoDerived: false, sourceReportId: null }, ex));
+    }
+  }
+
+  const out = [];
+  for (const item of items.values()) {
+    const evIds = Array.isArray(item.evidenceIds) ? item.evidenceIds.slice(0, 20) : [];
+    const liveIds = evIds.filter((id) => activeIds.has(id));
+    const missingIds = evIds.filter((id) => !activeIds.has(id));
+    const hasLive = liveIds.length > 0;
+    out.push({
+      id: item.id, kind: item.kind, kindLabel: kindLabels[item.kind] || item.kind, text: item.text,
+      evidenceIds: evIds, liveEvidenceIds: liveIds, missingEvidenceIds: missingIds,
+      speculative: !hasLive,
+      statusLabel: hasLive ? (item.autoDerived ? '事件重放证据支撑' : '有证据支撑（可查看引用）') : (evIds.length ? '推测（支撑证据已撤回/删除）' : '推测（未挂证据）'),
+      editedByUser: Boolean(item.editedByUser), autoDerived: Boolean(item.autoDerived),
+      sourceReportId: item.sourceReportId || null,
+      evidenceSummaries: liveIds.slice(0, 5).map((id) => {
+        const ev = allEventById.get(id);
+        return ev ? { id: id, ts: ev.ts, verb: ev.verb, source: ev.source, headline: cwbEvDescribeResult(ev) } : null;
+      }).filter(Boolean)
+    });
+  }
+  out.sort((a, b) => (a.speculative === b.speculative ? a.id.localeCompare(b.id) : (a.speculative ? 1 : -1)));
+  return out;
+}
+function cwbEvGuessKnowledgeType(obj) {
+  const o = obj || {};
+  const raw = o.knowledgeType || (o.meta && o.meta.knowledgeType) || o.typeHint || '';
+  if (CWB_EV_KNOWLEDGE_TYPES.indexOf(raw) >= 0) return raw;
+  const text = cwbEvCleanStr([o.title, o.question, o.point, o.subject, o.lessonTitle].filter(Boolean).join(' '), 200);
+  if (/公式|表达式|传递函数|超调量|调节时间|根轨迹|增益|带宽|相角裕度|截止频率|误差系数|特征方程/.test(text)) return 'formula';
+  if (/步骤|流程|作图|画.*图|劳斯判据|奈奎斯特|奈氏|稳定性判据|求解步骤|画法/.test(text)) return 'steps';
+  if (/概念|定义|原理|为什么|理解|解释|物理意义|区别|联系|设计思想/.test(text)) return 'concept';
+  if (/设计|校正|综合|控制器设计|超前校正|滞后校正|PID.*参数/.test(text)) return 'design';
+  if (/记忆|简答|定义背诵|符号含义/.test(text)) return 'memory';
+  return 'formula';
+}
+function cwbEvKnowledgeTypeLabel(t) {
+  const map = { formula: '公式类（服务端判分卡）', steps: '步骤类（服务端判分卡）', memory: '记忆类（服务端判分卡）', concept: '概念类（讲一遍结构化批改）', design: '设计类（讲一遍结构化批改）' };
+  return map[t] || map.formula;
+}
+function cwbEvExpandTexGroups(str) {
+  let t = String(str || '');
+  const readGroup = (pos) => {
+    while (pos < t.length && /\s/.test(t[pos])) pos++;
+    if (t[pos] !== '{') return null;
+    let depth = 0;
+    for (let j = pos; j < t.length; j++) {
+      if (t[j] === '{') depth++;
+      else if (t[j] === '}') { depth--; if (depth === 0) return { inner: t.slice(pos + 1, j), end: j + 1 }; }
+    }
+    return null;
+  };
+  for (let guard = 0; guard < 6; guard++) {
+    let out = '';
+    let changed = false;
+    for (let i = 0; i < t.length; i++) {
+      if (t.startsWith('\\frac', i) || t.startsWith('\\dfrac', i) || t.startsWith('\\tfrac', i)) {
+        const off = t.startsWith('\\frac', i) ? 5 : 6;
+        const g1 = readGroup(i + off);
+        const g2 = g1 ? readGroup(g1.end) : null;
+        if (g1 && g2) {
+          out += '(' + cwbEvExpandTexGroups(g1.inner) + ')/(' + cwbEvExpandTexGroups(g2.inner) + ')';
+          i = g2.end - 1; changed = true; continue;
+        }
+      }
+      if (t.startsWith('\\sqrt', i)) {
+        const g = readGroup(i + 5);
+        if (g) { out += 'sqrt(' + cwbEvExpandTexGroups(g.inner) + ')'; i = g.end - 1; changed = true; continue; }
+      }
+      out += t[i];
+    }
+    t = out;
+    if (!changed) break;
+  }
+  return t;
+}
+function cwbEvNormalizeFormulaText(s) {
+  let t = String(s || '')
+    .replace(/²/g, '^2').replace(/³/g, '^3')
+    .replace(/√\s*\(/g, 'sqrt(').replace(/√\s*([A-Za-z0-9])/g, 'sqrt($1)')
+    .replace(/（/g, '(').replace(/）/g, ')');
+  t = cwbEvExpandTexGroups(t);
+  t = t.normalize('NFKC').toLowerCase();
+  t = t.replace(/\\left|\\right|\\!|\\,|\\;|\\:/g, '');
+  t = t.replace(/\\zeta/g, 'zeta').replace(/ζ/g, 'zeta');
+  t = t.replace(/\\omega/g, 'omega').replace(/ω/g, 'omega');
+  t = t.replace(/\\pi/g, 'pi').replace(/π/g, 'pi');
+  t = t.replace(/\\exp/g, 'exp').replace(/\\cdot|\\times/g, '*');
+  t = t.replace(/\$/g, '').replace(/\s+/g, '').replace(/\*/g, '');
+  t = t.replace(/\{([^{}]*)\}/g, '($1)');
+  t = t.replace(/e\^\(/g, 'exp(').replace(/e\^([a-z0-9.-]+)/g, 'exp($1)');
+  // 保护 sqrt( 与 exp( 的配对括号，去除其余分组括号
+  const outChars = [];
+  const keepStack = [];
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (ch === '(') {
+      const pre4 = t.slice(Math.max(0, i - 4), i);
+      const keep = pre4 === 'sqrt' || t.slice(Math.max(0, i - 3), i) === 'exp';
+      keepStack.push(keep);
+      if (keep) outChars.push('(');
+    } else if (ch === ')') {
+      const keep = keepStack.length ? keepStack.pop() : false;
+      if (keep) outChars.push(')');
+    } else outChars.push(ch);
+  }
+  let protectedS = outChars.join('').replace(/omega_?n/g, 'wn').replace(/_/g, '');
+  return protectedS;
+}
+function cwbEvGradeCardDeterministic(card, userAnswer) {
+  if (!card || typeof card !== 'object') return { pass: false, score: 0, method: 'invalid-card', feedback: '判分卡不存在' };
+  const ans = String(userAnswer === undefined || userAnswer === null ? '' : userAnswer).trim();
+  if (!ans) return { pass: false, score: 0, method: card.inputKind || 'text', feedback: '作答为空，请先独立写下你的答案再提交判分' };
+  if (card.inputKind === 'choice') {
+    const cleanChoice = (v) => String(v || '').trim().normalize('NFKC').toUpperCase().replace(/[.、)）\s]/g, '');
+    const ua = cleanChoice(ans);
+    const exp = cleanChoice(card.expected);
+    const pass = Boolean(exp) && ua === exp;
+    return { pass: pass, score: pass ? 100 : 0, method: 'choice-letter', feedback: pass ? '选项正确' : '选项不正确，建议回看对应定义或先用 L1 思路提示' };
+  }
+  if (card.inputKind === 'number') {
+    const m = ans.replace(/,/g, '').match(/-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/);
+    const num = m ? Number(m[0]) : NaN;
+    const target = Number(card.numericValue);
+    if (!Number.isFinite(num) || !Number.isFinite(target)) return { pass: false, score: 0, method: 'number', feedback: '请填写数值结果（可带小数）' };
+    const tol = Math.max(0, Number(card.tolerance) || Math.abs(target) * 0.01 || 0.01);
+    const pass = Math.abs(num - target) <= tol;
+    const score = pass ? 100 : Math.max(0, Math.round((100 - Math.min(100, Math.abs(num - target) / (Math.abs(target) || 1) * 100)) * 10) / 10);
+    return { pass: pass, score: score, method: 'number-tolerance', feedback: pass ? '数值结果在允许误差内，正确' : '数值偏差超出容差，检查代入单位与计算步骤' };
+  }
+  if (Array.isArray(card.groups) && card.groups.length) {
+    const low = ans.toLowerCase().replace(/\s+/g, '');
+    let hit = 0;
+    const missingGroupHints = [];
+    card.groups.forEach((grp, gi) => {
+      const tokens = (Array.isArray(grp) ? grp : [grp]).map((x) => String(x).toLowerCase().replace(/\s+/g, '')).filter(Boolean);
+      const ok = tokens.some((tk) => low.indexOf(tk) >= 0);
+      if (ok) hit++;
+      else missingGroupHints.push('第 ' + (gi + 1) + ' 个要点');
+    });
+    const forbidden = Array.isArray(card.forbidden) ? card.forbidden.filter((f) => f && low.indexOf(String(f).toLowerCase()) >= 0) : [];
+    const ratio = hit / card.groups.length;
+    const passRatio = typeof card.passRatio === 'number' ? card.passRatio : 0.999;
+    const pass = ratio >= passRatio && forbidden.length === 0;
+    return {
+      pass: pass, score: Math.round(ratio * 100), method: 'keyword-groups',
+      matchedGroups: hit, totalGroups: card.groups.length,
+      feedback: pass ? '要点覆盖完整且无错误表述，判为通过' : ('覆盖了 ' + hit + '/' + card.groups.length + ' 个核心要点（还差：' + missingGroupHints.join('、') + '）' + (forbidden.length ? '；含有需修正的表述' : ''))
+    };
+  }
+  const expectedList = (Array.isArray(card.expected) ? card.expected : (card.expected ? [card.expected] : [])).map(cwbEvNormalizeFormulaText).filter(Boolean);
+  const userNorm = cwbEvNormalizeFormulaText(ans);
+  const pass = expectedList.length > 0 && expectedList.indexOf(userNorm) >= 0;
+  return {
+    pass: pass, score: pass ? 100 : 0, method: 'formula-normalized',
+    feedback: pass ? '表达式等价，判为通过' : '表达式与标准形式尚未等价（请检查分子分母、根号范围与指数符号；不确定可先点 L1 思路提示）'
+  };
+}
+function cwbEvValidateFeynmanStructure(parsed, materialAnchors, speechText) {
+  const p = parsed && typeof parsed === 'object' ? parsed : {};
+  const anchors = Array.isArray(materialAnchors) ? materialAnchors : [];
+  const validAnchorIds = new Set(anchors.map((a) => String(a.id)));
+  const speech = String(speechText || '');
+  const cleanPointList = (arr, kind) => {
+    const out = [];
+    for (const item of Array.isArray(arr) ? arr : []) {
+      if (!item || typeof item !== 'object') continue;
+      if (kind === 'covered') {
+        const point = cwbEvCleanStr(item.point, 160);
+        const quote = cwbEvCleanStr(item.quote, 240);
+        if (!point) continue;
+        const a = cwbEvCleanStr(item.anchor, 20);
+        out.push({ point: point, quote: quote, quoteVerified: Boolean(quote && speech.indexOf(quote) >= 0), anchor: validAnchorIds.has(a) ? a : null });
+      } else if (kind === 'missing') {
+        const point = cwbEvCleanStr(item.point, 160);
+        if (!point) continue;
+        const a = cwbEvCleanStr(item.anchor, 20);
+        out.push({ point: point, why: cwbEvCleanStr(item.why, 200), anchor: validAnchorIds.has(a) ? a : null });
+      } else {
+        const claim = cwbEvCleanStr(item.claim, 240);
+        const correction = cwbEvCleanStr(item.correction, 240);
+        if (!claim && !correction) continue;
+        const a = cwbEvCleanStr(item.anchor, 20);
+        out.push({ claim: claim, correction: correction, claimQuoteVerified: Boolean(claim && speech.indexOf(claim) >= 0), anchor: validAnchorIds.has(a) ? a : null });
+      }
+    }
+    return out.slice(0, 20);
+  };
+  const covered = cleanPointList(p.covered, 'covered');
+  const missing = cleanPointList(p.missing, 'missing');
+  const wrong = cleanPointList(p.wrong, 'wrong');
+  const citations = [];
+  for (const c of Array.isArray(p.citations) ? p.citations : []) {
+    if (!c || typeof c !== 'object') continue;
+    const a = cwbEvCleanStr(c.anchor, 20);
+    if (!validAnchorIds.has(a)) continue;
+    citations.push({ anchor: a, label: cwbEvCleanStr(c.label, 60) || (anchors.find((x) => x.id === a) || {}).label || a });
+  }
+  const scoreRaw = Number(p.score);
+  const score = Number.isFinite(scoreRaw) ? Math.max(0, Math.min(100, Math.round(scoreRaw))) : (covered.length ? 70 : 40);
+  const passRaw = Boolean(p.pass);
+  const pass = passRaw && wrong.length === 0 && score >= 70 && covered.length >= 1 && missing.length <= 1;
+  const passAdjustedByGate = passRaw !== pass;
+  const anchorCount = citations.length + covered.filter((c) => c.anchor).length + missing.filter((m) => m.anchor).length + wrong.filter((w) => w.anchor).length;
+  return {
+    pass: pass, score: score, covered: covered, missing: missing, wrong: wrong,
+    citations: citations, anchorCount: anchorCount, passAdjustedByGate: passAdjustedByGate,
+    summary: cwbEvCleanStr(p.summary, 300) || (pass ? '讲一遍整体准确，核心要点已覆盖。' : '讲一遍还有缺口或错误点，按缺失清单补充后再讲一遍。'),
+    grader: 'server-feynman-structured'
+  };
+}
+
+const CWB_EV_LEVEL_COLORS = Object.freeze(['#94a3b8', '#60a5fa', '#38bdf8', '#f59e0b', '#22c55e']);
+function cwbEvLevelColor(level) {
+  const i = Math.max(0, Math.min(4, Number(level) || 0));
+  return CWB_EV_LEVEL_COLORS[i];
+}
+function cwbEvMatchKpMastery(masteryByKp, query) {
+  const map = masteryByKp && typeof masteryByKp === 'object' ? masteryByKp : {};
+  const q = query && typeof query === 'object' ? query : { title: String(query || '') };
+  if (q.kpPath) {
+    const p = Array.isArray(q.kpPath) ? cwbEvCleanPath(q.kpPath) : cwbEvCleanPath(String(q.kpPath).split('>'));
+    if (p.length) {
+      const k = cwbEvKpKeyFromPath(p);
+      if (map[k]) return map[k];
+    }
+  }
+  const t = cwbEvNormKpText(q.title || q.point || q.name || '');
+  if (!t) return null;
+  const sub = cwbEvNormKpText(q.subject || '');
+  const chap = cwbEvNormKpText(q.chapter || q.chapterTitle || '');
+  const keys = Object.keys(map).sort();
+  const subjectOk = (m) => {
+    if (!sub) return true;
+    const p0 = cwbEvNormKpText(m.path && m.path[0] ? m.path[0] : '');
+    if (!p0) return true;
+    return p0.indexOf(sub) >= 0 || sub.indexOf(p0) >= 0;
+  };
+  for (const k of keys) {
+    const m = map[k];
+    if (!m) continue;
+    const mt = cwbEvNormKpText(m.title || (m.path && m.path[m.path.length - 1]) || '');
+    if (mt !== t || !subjectOk(m)) continue;
+    if (chap && m.path && m.path.length >= 2) {
+      const mc = cwbEvNormKpText(m.path[m.path.length - 2]);
+      if (mc && mc.indexOf(chap) < 0 && chap.indexOf(mc) < 0 && mc !== '间隔复习' && mc !== '阶段') continue;
+    }
+    return m;
+  }
+  for (const k of keys) {
+    const m = map[k];
+    if (!m || !subjectOk(m)) continue;
+    const mt = cwbEvNormKpText(m.title || '');
+    if (mt.length >= 4 && (mt.indexOf(t) >= 0 || t.indexOf(mt) >= 0)) return m;
+  }
+  return null;
+}
+
+/* === EVIDENCE PURE CORE END === */
+
+// ── 证据层服务端事件日志与掌握门（JSONL 只追加不可变 + 坏行隔离 + 失败审计；仅挂在 /api/control-workbench/evidence）──
+const EVIDENCE_ROUTE = '/api/control-workbench/evidence'
+const EVIDENCE_MAX_BODY = 12 * 1024 * 1024
+let evidenceWriteChain = Promise.resolve()
+let evidenceReadCache = { mtimeMs: -1, size: -1, value: null }
+let evidenceCustomCardsCache = { mtimeMs: -1, size: -1, cards: [] }
+const evidenceHintMemory = new Map()
+const evidenceWriteStats = { writtenTotal: 0, failedTotal: 0, rejectedTotal: 0, lastError: null, lastErrorAt: null }
+
+function evidencePaths() {
+  return {
+    logFile: path.join(TOOLS_DIR, '学习证据事件.jsonl'),
+    failureFile: path.join(TOOLS_DIR, '学习证据写入失败.jsonl'),
+    cardsFile: path.join(TOOLS_DIR, '证据判分卡.local.json'),
+    reportDir: path.join(TOOLS_DIR, '证据报告'),
+    reportLedger: path.join(TOOLS_DIR, '学习证据已导入报告.json'),
+    reviewCsv: path.join(TOOLS_DIR, '复习记录.csv'),
+    wrongBook: path.join(WORKBENCH_ROOT, '01-自动控制原理', '错题本.md'),
+    videoHistory: path.join(TOOLS_DIR, '网课历史.json'),
+    videoLib: path.join(TOOLS_DIR, '网课库.json'),
+  }
+}
+
+function evidenceReadJsonSafe(file, fallback) {
+  try {
+    if (!fs.existsSync(file)) return fallback
+    return JSON.parse(fs.readFileSync(file, 'utf8'))
+  } catch {
+    return fallback
+  }
+}
+
+function evidenceLoadState(force) {
+  const file = evidencePaths().logFile
+  try {
+    if (!fs.existsSync(file)) {
+      const empty = { events: [], quarantined: [], quarantinedCount: 0, linesTotal: 0, bytes: 0, duplicateLinesSkipped: 0, exists: false }
+      evidenceReadCache = { mtimeMs: -1, size: -1, value: empty }
+      return empty
+    }
+    const st = fs.statSync(file)
+    if (!force && evidenceReadCache.value && evidenceReadCache.mtimeMs === st.mtimeMs && evidenceReadCache.size === st.size) return evidenceReadCache.value
+    const raw = fs.readFileSync(file, 'utf8')
+    const lines = raw.split('\n')
+    const events = []
+    const seen = new Set()
+    const quarantined = []
+    let quarantinedCount = 0
+    let duplicateLinesSkipped = 0
+    let nonEmptyLines = 0
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i]
+      if (!line || !line.trim()) continue
+      nonEmptyLines++
+      let parsed = null
+      try {
+        parsed = JSON.parse(line)
+      } catch {
+        quarantinedCount++
+        if (quarantined.length < 50) quarantined.push({ line: i + 1, reason: 'JSON 解析失败（可能是写入中断撕裂行）', preview: line.slice(0, 120) })
+        continue
+      }
+      const norm = cwbEvNormalizeEvent(parsed, { allowDefaults: false })
+      if (!norm.ok) {
+        quarantinedCount++
+        if (quarantined.length < 50) quarantined.push({ line: i + 1, reason: norm.error, preview: line.slice(0, 120) })
+        continue
+      }
+      if (seen.has(norm.event.id)) { duplicateLinesSkipped++; continue }
+      seen.add(norm.event.id)
+      events.push(norm.event)
+    }
+    const out = { events, quarantined, quarantinedCount, linesTotal: nonEmptyLines, bytes: st.size, duplicateLinesSkipped, exists: true }
+    evidenceReadCache = { mtimeMs: st.mtimeMs, size: st.size, value: out }
+    return out
+  } catch (error) {
+    const msg = error && error.message ? error.message : String(error)
+    evidenceWriteStats.failedTotal++
+    evidenceWriteStats.lastError = msg
+    evidenceWriteStats.lastErrorAt = new Date().toISOString()
+    return { events: [], quarantined: [], quarantinedCount: 0, linesTotal: 0, bytes: 0, duplicateLinesSkipped: 0, exists: true, readError: msg }
+  }
+}
+
+function evidenceRecordFailure(stage, reason, attemptedIds) {
+  const msg = String(reason || '未知错误').slice(0, 300)
+  evidenceWriteStats.failedTotal++
+  evidenceWriteStats.lastError = msg
+  evidenceWriteStats.lastErrorAt = new Date().toISOString()
+  try {
+    const file = evidencePaths().failureFile
+    fs.mkdirSync(path.dirname(file), { recursive: true })
+    const line = JSON.stringify({
+      ts: evidenceWriteStats.lastErrorAt,
+      stage: String(stage || 'unknown').slice(0, 40),
+      reason: msg,
+      attemptedIds: Array.isArray(attemptedIds) ? attemptedIds.slice(0, 20) : [],
+    }) + '\n'
+    fs.appendFileSync(file, line, 'utf8')
+  } catch {
+    // 连失败审计文件都不可写时只保留内存计数与 lastError，绝不向业务抛异常
+  }
+}
+
+function evidenceFailureSummary() {
+  const file = evidencePaths().failureFile
+  let count = evidenceWriteStats.failedTotal
+  let lastLineInfo = null
+  try {
+    if (fs.existsSync(file)) {
+      const st = fs.statSync(file)
+      const fd = fs.openSync(file, 'r')
+      try {
+        const len = Math.min(st.size, 65536)
+        const buf = Buffer.alloc(len)
+        fs.readSync(fd, buf, 0, len, Math.max(0, st.size - len))
+        const tail = buf.toString('utf8').trim()
+        const lines = tail ? tail.split('\n') : []
+        if (st.size <= 65536) count = Math.max(count, lines.length)
+        else count = Math.max(count, lines.length)
+        if (lines.length) {
+          const last = JSON.parse(lines[lines.length - 1])
+          lastLineInfo = { ts: last.ts || null, stage: last.stage || null, reason: String(last.reason || '').slice(0, 200) }
+        }
+      } finally { fs.closeSync(fd) }
+    }
+  } catch {
+    if (evidenceWriteStats.lastError) lastLineInfo = { ts: evidenceWriteStats.lastErrorAt, stage: 'memory', reason: evidenceWriteStats.lastError }
+  }
+  return {
+    failedTotal: count,
+    rejectedTotal: evidenceWriteStats.rejectedTotal,
+    writtenTotal: evidenceWriteStats.writtenTotal,
+    lastError: evidenceWriteStats.lastError,
+    lastErrorAt: evidenceWriteStats.lastErrorAt,
+    lastFailureRecord: lastLineInfo,
+  }
+}
+
+async function evidenceAppendEvents(rawList, opts) {
+  const o = opts || {}
+  const run = async () => {
+    const incoming = Array.isArray(rawList) ? rawList : []
+    if (!incoming.length) return { ok: true, appended: 0, imported: 0, skippedDuplicate: 0, skippedExisting: 0, rejected: [], totalEvents: evidenceLoadState().events.length }
+    try {
+      const state = evidenceLoadState(true)
+      const allowDefaults = Boolean(o.allowDefaults)
+      const nowIso = new Date().toISOString()
+      const valid = []
+      const rejected = []
+      for (let i = 0; i < incoming.length; i++) {
+        const norm = cwbEvNormalizeEvent(incoming[i], { allowDefaults, nowIso })
+        if (norm.ok) valid.push(norm.event)
+        else rejected.push({ index: i, id: incoming[i] && incoming[i].id ? String(incoming[i].id).slice(0, 50) : null, reason: norm.error })
+      }
+      if (rejected.length) {
+        evidenceWriteStats.rejectedTotal += rejected.length
+        evidenceRecordFailure('schema-reject', '拒绝 ' + rejected.length + ' 条不合法事件：' + rejected.slice(0, 3).map((r) => '#' + (r.index + 1) + ' ' + r.reason).join('；'), rejected.map((r) => r.id).filter(Boolean))
+      }
+      if (o.atomic && rejected.length) {
+        return { ok: false, error: '原子写入已整批拒绝：存在 ' + rejected.length + ' 条不合法事件，未写入任何一条', appended: 0, imported: 0, skippedDuplicate: 0, rejected }
+      }
+      const filt = cwbEvFilterNewById(valid, state.events)
+      const fresh = filt.fresh
+      if (fresh.length) {
+        const file = evidencePaths().logFile
+        fs.mkdirSync(path.dirname(file), { recursive: true })
+        let prefix = ''
+        try {
+          if (fs.existsSync(file)) {
+            const st = fs.statSync(file)
+            if (st.size > 0) {
+              const fdR = fs.openSync(file, 'r')
+              try {
+                const b = Buffer.alloc(1)
+                fs.readSync(fdR, b, 0, 1, st.size - 1)
+                if (b[0] !== 10) prefix = '\n'
+              } finally { fs.closeSync(fdR) }
+            }
+          }
+        } catch {
+          // 末尾换行探测失败不阻塞正常追加
+        }
+        const payload = prefix + fresh.map((ev) => JSON.stringify(ev)).join('\n') + '\n'
+        const fd = fs.openSync(file, 'a')
+        try {
+          fs.writeSync(fd, payload, null, 'utf8')
+          fs.fsyncSync(fd)
+        } finally {
+          fs.closeSync(fd)
+        }
+        evidenceReadCache.mtimeMs = -1
+        evidenceWriteStats.writtenTotal += fresh.length
+      }
+      const totalAfter = state.events.length + fresh.length
+      return {
+        ok: true,
+        appended: fresh.length,
+        imported: fresh.length,
+        skippedDuplicate: filt.skippedExisting + filt.duplicateInBatch,
+        skippedExisting: filt.skippedExisting,
+        duplicateInBatch: filt.duplicateInBatch,
+        rejected,
+        totalEvents: totalAfter,
+      }
+    } catch (error) {
+      const msg = error && error.message ? error.message : String(error)
+      evidenceRecordFailure('append-exception', msg, incoming.map((x) => (x && x.id) || '').filter(Boolean))
+      return { ok: false, error: '证据日志写入失败（原流程不受影响，已记失败审计）：' + msg, appended: 0, imported: 0, skippedDuplicate: 0, rejected: [], totalEvents: evidenceLoadState().events.length }
+    }
+  }
+  const next = evidenceWriteChain.then(run, run)
+  evidenceWriteChain = next.catch(() => {})
+  return next
+}
+
+async function evidenceAppendSafeForServerHook(events, sourceTag) {
+  try {
+    const r = await evidenceAppendEvents(events, { allowDefaults: false })
+    if (!r.ok) evidenceRecordFailure('server-hook', sourceTag + ': ' + (r.error || 'append failed'), (events || []).map((e) => (e && e.id) || '').filter(Boolean))
+    return r
+  } catch (error) {
+    const msg = error && error.message ? error.message : String(error)
+    evidenceRecordFailure('server-hook-exception', sourceTag + ': ' + msg, [])
+    return { ok: false, error: msg, appended: 0 }
+  }
+}
+
+// 服务端判分卡库：期望答案/关键词组/数值/完整解法只存于服务端本块，publicCard 永不返回这些字段，prompt 永不拼接这些字段
+const CWB_EV_SERVER_CARD_BANK = Object.freeze([
+  Object.freeze({
+    cardId: 'card-overshoot-sigma', knowledgeType: 'formula', inputKind: 'text',
+    subject: '自动控制原理', chapter: '第3章 时域分析', point: '二阶系统超调量公式',
+    title: '超调量 σ% 的核心指数表达式', question: '欠阻尼二阶系统（0<ζ<1）的单位阶跃响应超调量 σ% 中，指数因子 σ% = 100 × [ ? ]。请只填写中括号内的指数表达式（可用 exp(...) 或 e^... 写法）。',
+    expected: ['exp(-pi*zeta/sqrt(1-zeta^2))'], passRatio: 1,
+    explanation: '超调来自衰减包络在峰值时刻的幅度：指数部分是 e 的负指数幂，指数大小由 πζ/√(1-ζ²) 决定（不含 ωn，因为峰值时刻 ωd·tp=π 把 ωn 约掉了）。',
+    solution: '推导：二阶欠阻尼单位阶跃响应 c(t)=1-(e^{-ζωn t}/√(1-ζ²))·sin(ωd t+θ)，求导令其为 0 得峰值时刻 tp=π/ωd。代入包络因子 e^{-ζωn·π/(ωn√(1-ζ²))}=exp(-πζ/√(1-ζ²))，故超调量 σ = exp(-πζ/√(1-ζ²))（写成百分比再乘 100%）。',
+    sourceAnchors: Object.freeze([{ id: 'a1', label: '二阶欠阻尼时域指标·板书锚点', text: '欠阻尼二阶系统的衰减包络由阻尼项 e^{-ζωn t} 控制，阻尼振荡频率 ωd=ωn√(1-ζ²)，相邻峰谷间隔由 π/ωd 决定。' }]),
+  }),
+  Object.freeze({
+    cardId: 'card-peak-time-tp', knowledgeType: 'formula', inputKind: 'text',
+    subject: '自动控制原理', chapter: '第3章 时域分析', point: '二阶系统峰值时间',
+    title: '峰值时间 tp 表达式', question: '欠阻尼二阶系统单位阶跃响应第一次到达峰值的时刻 tp（用自然频率 ωn 与阻尼比 ζ 表示，例如用 wn 或 omega_n 代替 ωn）。',
+    expected: ['pi/(wn*sqrt(1-zeta^2))'],
+    explanation: '峰值时间等于半个阻尼振荡周期：π 除以阻尼振荡频率 ωd。注意分母是 ωd=ωn√(1-ζ²)，不是 ωn 本身。',
+    solution: 'tp = π/ωd = π/(ωn√(1-ζ²))，其中 ωd = ωn√(1-ζ²) 为阻尼振荡角频率。',
+    sourceAnchors: Object.freeze([{ id: 'a1', label: '二阶欠阻尼时域指标·板书锚点', text: '阻尼振荡角频率 ωd = ωn√(1-ζ²)，单位阶跃响应的振荡项为 sin(ωd t + φ)，极值点间隔半个振荡周期。' }]),
+  }),
+  Object.freeze({
+    cardId: 'card-routh-condition', knowledgeType: 'memory', inputKind: 'text',
+    subject: '自动控制原理', chapter: '第3章 时域分析', point: '劳斯稳定判据充要条件',
+    title: '劳斯稳定判据结论表述', question: '用劳斯（Routh）稳定判据判断线性连续闭环系统稳定的充要条件是什么？请用自己的话写一句完整结论（说明看劳斯表哪一列、满足什么条件）。',
+    groups: [['第一列', '首列'], ['符号', '正负'], ['不变号', '不变', '相同', '全正', '都正', '一致']],
+    explanation: '记忆锚点三要素：① 看劳斯表的哪一列；② 看这一列元素的什么属性；③ 稳定要求该属性具有什么一致性（正实部闭环极点个数等于该列符号改变次数）。',
+    solution: '充要条件：劳斯表第一列各元素符号相同（不变号，对正增益特征方程即全为正），则系统闭环稳定；第一列符号改变次数等于右半 s 平面闭环极点个数。',
+    sourceAnchors: Object.freeze([{ id: 'a1', label: '稳定性判据·劳斯阵列结构', text: '劳斯表由特征方程系数排成首两行递推得到，右半平面根的数目与劳斯表首列元素符号改变次数相等。' }]),
+  }),
+  Object.freeze({
+    cardId: 'card-steady-error-steps', knowledgeType: 'steps', inputKind: 'text',
+    subject: '自动控制原理', chapter: '第3章 时域分析', point: '稳态误差求取规范步骤',
+    title: '终值定理求稳态误差步骤', question: '用终值定理求单位反馈系统稳态误差 ess 时，为什么不能拿到误差传递函数直接求极限？请按先后顺序写出规范的三个关键动作（先确认什么条件、再处理什么量、最后用什么定理/公式）。',
+    groups: [['稳定', '闭环极点'], ['误差', '传递函数', 'e(s)', 'E(s)', 'kv', 'kp', '系数'], ['终值定理', '终值', 'sE(s)', 's*E(s)', 'ess']],
+    explanation: '顺序链：终值定理有适用前提（sE(s) 极点必须全在左半平面，即闭环稳定）→ 先写出误差象函数 E(s) 或静态误差系数 → 对 e(∞) = lim sE(s)（s→0）求值并代入给定输入幅值。',
+    solution: '① 先判闭环稳定性（或用稳定裕度确认），保证 sE(s) 极点均在左半平面（终值定理适用条件）；② 由给定输入 R(s) 与系统结构写出误差象函数 E(s)=R(s)/(1+G(s))（或对应静态误差系数 Kp/Kv/Ka）；③ 用终值定理 ess=lim_{s→0} sE(s) 代入计算并化简。',
+    sourceAnchors: Object.freeze([{ id: 'a1', label: '终值定理适用条件·板书锚点', text: '终值定理 lim_{t→∞} e(t) = lim_{s→0} sE(s) 仅在 sE(s) 的所有极点位于 s 左半平面（或在原点单极点）时成立，因此求稳态误差前必须确认闭环稳定。' }]),
+  }),
+  Object.freeze({
+    cardId: 'card-first-order-tc', knowledgeType: 'formula', inputKind: 'number',
+    subject: '自动控制原理', chapter: '第2章 数学模型', point: '闭环时间常数计算',
+    title: '单位反馈一阶闭环时间常数（数值）', question: '单位负反馈系统开环传递函数 G(s)=2/(s+1)，闭环传递函数化为一阶标准形后，闭环时间常数 T 是多少秒？（只填数值，单位秒）',
+    numericValue: 1 / 3, tolerance: 0.01,
+    explanation: '单位负反馈闭环 Φ(s)=G(s)/(1+G(s))。先通分合并分母成 s 的一次项与常数项之比，再把 s 系数化成标准形 T·s+1 读出 T。',
+    solution: 'Φ(s) = [2/(s+1)] / [1 + 2/(s+1)] = 2/(s+3) = (2/3)/( (1/3)s + 1 )，所以闭环时间常数 T = 1/3 ≈ 0.333 秒。',
+    sourceAnchors: Object.freeze([{ id: 'a1', label: '反馈化简与标准形·板书锚点', text: '单位负反馈闭环传递函数为 G/(1+G)；一阶惯性环节标准形为 K/(Ts+1)，其中 T 是 s 的系数与常数项之比。' }]),
+  }),
+])
+
+function evidenceLoadCustomCards() {
+  const file = evidencePaths().cardsFile
+  try {
+    if (!fs.existsSync(file)) { evidenceCustomCardsCache = { mtimeMs: -1, size: -1, cards: [] }; return [] }
+    const st = fs.statSync(file)
+    if (evidenceCustomCardsCache.mtimeMs === st.mtimeMs && evidenceCustomCardsCache.size === st.size) return evidenceCustomCardsCache.cards
+    const raw = JSON.parse(fs.readFileSync(file, 'utf8'))
+    const cards = Array.isArray(raw && raw.cards) ? raw.cards.filter((c) => c && typeof c.cardId === 'string') : []
+    evidenceCustomCardsCache = { mtimeMs: st.mtimeMs, size: st.size, cards }
+    return cards
+  } catch {
+    return evidenceCustomCardsCache.cards || []
+  }
+}
+function evidenceSaveCustomCard(card) {
+  const existing = evidenceLoadCustomCards().filter((c) => c.cardId !== card.cardId)
+  const next = existing.concat([card])
+  const file = evidencePaths().cardsFile
+  fs.mkdirSync(path.dirname(file), { recursive: true })
+  fs.writeFileSync(file, JSON.stringify({ schema: 1, cards: next }, null, 2) + '\n', 'utf8')
+  evidenceCustomCardsCache = { mtimeMs: -1, size: -1, cards: next }
+}
+function evidenceFindCard(cardId) {
+  const id = String(cardId || '')
+  const builtin = CWB_EV_SERVER_CARD_BANK.find((c) => c.cardId === id)
+  if (builtin) return builtin
+  return evidenceLoadCustomCards().find((c) => c.cardId === id) || null
+}
+function evidencePublicCard(card) {
+  if (!card) return null
+  return {
+    cardId: card.cardId, knowledgeType: card.knowledgeType, inputKind: card.inputKind || 'text',
+    subject: card.subject || '自动控制原理', chapter: card.chapter || '综合', point: card.point || card.title || card.cardId,
+    title: card.title || card.point || card.cardId, question: card.question || '',
+    options: Array.isArray(card.options) ? card.options.slice() : undefined,
+    kpPath: card.kpPath || [card.subject || '自动控制原理', card.chapter || '综合', card.point || card.title].join('>'),
+    sourceAnchors: Array.isArray(card.sourceAnchors) ? card.sourceAnchors.map((a) => ({ id: a.id, label: a.label, text: a.text })) : [],
+    custom: Boolean(card.custom),
+  }
+}
+// 提示轮次结算（consume-on-grade）：只统计最后一次判分提交之后的 asked 事件。提交判分即结算本轮，下一次独立重做从 hint_level=0 起算。
+function evidenceHintLevelForCard(cardId) {
+  const id = String(cardId || '')
+  if (!id) return 0
+  const state = evidenceLoadState()
+  let lastAnswerIdx = -1
+  for (let k = 0; k < state.events.length; k++) {
+    const e = state.events[k]
+    if (e.verb === 'answered' && e.meta && e.meta.cardId === id) lastAnswerIdx = k
+  }
+  let maxH = 0
+  for (let k = lastAnswerIdx + 1; k < state.events.length; k++) {
+    const e = state.events[k]
+    if (e.verb === 'asked' && e.meta && (e.meta.cardId === id || e.meta.hintKey === ('card:' + id)) && Number(e.result.hint_level) > maxH) maxH = Number(e.result.hint_level) || 0
+  }
+  maxH = Math.max(0, Math.min(3, maxH))
+  evidenceHintMemory.set(id, maxH)
+  return maxH
+}
+function evidenceHintLevelForKpPath(kpPath) {
+  const kpKey = cwbEvKpKeyFromPath(cwbEvCleanPath(kpPath))
+  const state = evidenceLoadState()
+  let lastExpIdx = -1
+  for (let k = 0; k < state.events.length; k++) {
+    const e = state.events[k]
+    if (e.verb === 'explained' && cwbEvEventKpKey(e) === kpKey) lastExpIdx = k
+  }
+  let maxH = 0
+  for (let k = lastExpIdx + 1; k < state.events.length; k++) {
+    const e = state.events[k]
+    if (e.verb === 'asked' && cwbEvEventKpKey(e) === kpKey && Number(e.result.hint_level) > maxH) maxH = Number(e.result.hint_level) || 0
+  }
+  return Math.max(0, Math.min(3, maxH))
+}
+function cwbEvidenceBuildVideoWatchedEvent(videoId, record, histEntry) {
+  try {
+    const id = String(videoId || '')
+    if (!id || !histEntry) return null
+    const ts = cwbEvToIso(histEntry.updated_at) || new Date().toISOString()
+    const nowMs = Date.parse(ts) || Date.now()
+    const pct = Number(histEntry.percent) || 0;
+    const state = evidenceLoadState()
+    for (let i = state.events.length - 1; i >= 0; i--) {
+      const e = state.events[i]
+      if (e.source !== 'video' || e.verb !== 'watched' || e.object.id !== id) continue
+      const eMs = Date.parse(e.ts)
+      if (nowMs - eMs < 120000 && (pct >= 90) === Boolean(e.meta && e.meta.finishedHint)) return null
+      break
+    }
+    const title = String((record && record.title) || histEntry.title || id).slice(0, 80)
+    const pos = Math.round(Number(histEntry.position) || 0)
+    const dur = Math.round(Number(histEntry.duration) || 0)
+    const r = cwbEvMakeEventSafe({
+      ts: ts, verb: 'watched', source: 'video',
+      object: { type: 'video', id: id, path: ['网课观看', title, title] },
+      result: { success: pct >= 90 ? true : null, score: Math.round(pct * 10) / 10, hint_level: 0, duration_s: pos },
+      evidence_ref: '观看进度 ' + pos + '/' + dur + 's（' + pct + '%）',
+      meta: { kpPath: '网课观看>' + title + '>' + title, finishedHint: pct >= 90 },
+    })
+    return r.ok ? r.event : null
+  } catch {
+    return null
+  }
+}
+function cwbEvidenceParseWrongBookRows(mdText) {
+  const lines = String(mdText || '').replace(/\r/g, '').split('\n')
+  const start = lines.findIndex((l) => /^##\s+记录表\s*$/.test(l.trim()))
+  if (start < 0) return []
+  let end = lines.length
+  for (let i = start + 1; i < lines.length; i++) {
+    if (/^##\s+/.test(lines[i])) { end = i; break }
+  }
+  const out = []
+  for (let i = start + 1; i < end; i++) {
+    const raw = lines[i].trim()
+    if (!raw.startsWith('|')) continue
+    const cells = raw.replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.replace(/[*`]/g, '').trim())
+    if (cells.length < 3) continue
+    const date = cells[0]
+    const source = cells[1]
+    const summary = cells[2]
+    if (!/^\d{4}[-/]\d{1,2}[-/]\d{1,2}$/.test(date) || !summary || summary === '题目一句话') continue
+    out.push({ date: date.replace(/\//g, '-'), source: source, summary: summary, reason: cells[3] || '', rowText: raw.slice(0, 580) })
+  }
+  return out
+}
+function evidenceReadReportLedger() {
+  const raw = evidenceReadJsonSafe(evidencePaths().reportLedger, { reportIds: [] })
+  return Array.isArray(raw && raw.reportIds) ? raw.reportIds.map(String) : []
+}
+function evidenceStatusPayload() {
+  const st = evidenceLoadState()
+  const p = evidencePaths()
+  return {
+    ok: true,
+    schema: 1,
+    storageKind: 'jsonl-file',
+    logFileRelative: '05-工具/学习证据事件.jsonl',
+    logExists: Boolean(st.exists),
+    bytes: st.bytes,
+    linesTotal: st.linesTotal,
+    totalEvents: st.events.length,
+    quarantinedCount: st.quarantinedCount,
+    quarantined: st.quarantined.slice(0, 50),
+    duplicateLinesSkipped: st.duplicateLinesSkipped || 0,
+    writeStats: evidenceFailureSummary(),
+    importedReportCount: evidenceReadReportLedger().length,
+    builtInCardCount: CWB_EV_SERVER_CARD_BANK.length,
+    cardsDirNote: fs.existsSync(p.reportDir) ? 'exists' : 'not-created-yet',
+  }
+}
+
+async function evidenceCallLlmJson(system, userPrompt, opts) {
+  const runtime = videoOutlineResolveLlmRuntime()
+  if (!runtime) return { ok: false, unavailable: true, error: '当前宿主未提供可用的 AI 模型服务，请检查 DSH 模型设置' }
+  let candidates = []
+  try { candidates = await videoOutlineResolveLlmCandidates(runtime) } catch { candidates = [] }
+  if (!Array.isArray(candidates) || !candidates.length) return { ok: false, unavailable: true, error: '未找到已配置的 AI 模型，请检查 DSH 模型设置' }
+  let lastError = null
+  for (const target of candidates.slice(0, 3)) {
+    try {
+      const raw = await studyAiLlmText(runtime, target, system, userPrompt, opts || { temperature: 0.2, maxTokens: 1500 })
+      const parsed = studyAiParseJsonLoose(raw)
+      return { ok: true, parsed: parsed, raw: raw, model: target.provider + '/' + target.model }
+    } catch (error) {
+      lastError = error
+    }
+  }
+  const msg = lastError && lastError.message ? lastError.message : '模型调用失败'
+  return { ok: false, unavailable: /超时|未找到|未提供|模型设置/.test(msg), error: String(msg).slice(0, 300) }
+}
+
+function cwbEvidencePublicVerdictWithAnchors(verdict, anchors) {
+  const labelOf = (id) => {
+    if (!id) return null
+    const a = (anchors || []).find((x) => x.id === id)
+    return a ? a.label : id
+  }
+  return {
+    pass: verdict.pass, score: verdict.score, summary: verdict.summary,
+    covered: verdict.covered.map((c) => ({ point: c.point, quote: c.quote, quoteVerified: c.quoteVerified, anchor: c.anchor, anchorLabel: labelOf(c.anchor) })),
+    missing: verdict.missing.map((m) => ({ point: m.point, why: m.why, anchor: m.anchor, anchorLabel: labelOf(m.anchor) })),
+    wrong: verdict.wrong.map((w) => ({ claim: w.claim, correction: w.correction, claimQuoteVerified: w.claimQuoteVerified, anchor: w.anchor, anchorLabel: labelOf(w.anchor) })),
+    citations: verdict.citations, anchorCount: verdict.anchorCount, passAdjustedByGate: verdict.passAdjustedByGate, grader: verdict.grader,
+  }
+}
+
+async function handleEvidenceRequest(request) {
+  const method = String((request && request.method) || 'GET').toUpperCase()
+  if (method === 'GET') {
+    const st = evidenceLoadState()
+    return jsonResponse(Object.assign({}, evidenceStatusPayload(), {
+      action: 'list', events: st.events, derived: cwbEvComputeDerived(st.events),
+    }))
+  }
+  if (method !== 'POST') return jsonResponse({ ok: false, error: '只支持 GET 或 POST' }, 405)
+  let body = null
+  try {
+    const rawText = typeof request.text === 'function' ? await request.text() : JSON.stringify(await request.json())
+    if (String(rawText || '').length > EVIDENCE_MAX_BODY) return jsonResponse({ ok: false, error: '请求体过大（上限 12MB）' }, 413)
+    body = JSON.parse(rawText || '{}')
+  } catch {
+    return jsonResponse({ ok: false, error: '请求体不是合法 JSON' }, 400)
+  }
+  const action = String((body && body.action) || 'list')
+  try {
+    if (action === 'list' || action === 'status') {
+      const st = evidenceLoadState()
+      return jsonResponse(Object.assign({}, evidenceStatusPayload(), { action: 'list', events: st.events, derived: cwbEvComputeDerived(st.events) }))
+    }
+    if (action === 'export') {
+      const st = evidenceLoadState()
+      return jsonResponse({ ok: true, format: 'cwb-evidence-log-export', schema: 1, exportedAt: new Date().toISOString(), events: st.events, quarantinedCount: st.quarantinedCount, linesTotal: st.linesTotal })
+    }
+    if (action === 'emit' || action === 'import-events') {
+      const items = Array.isArray(body.events) ? body.events : (body.event ? [body.event] : null)
+      if (!items) return jsonResponse({ ok: false, error: '缺少 events 数组或 event 对象' }, 400)
+      if (items.length > 2000) return jsonResponse({ ok: false, error: '单次最多写入 2000 条事件，请分批提交' }, 413)
+      const r = await evidenceAppendEvents(items, { allowDefaults: action === 'import-events' ? true : false })
+      return jsonResponse({
+        ok: r.ok, action: action, appended: r.appended || 0, imported: r.imported || 0,
+        skippedDuplicate: r.skippedDuplicate || 0, skippedExisting: r.skippedExisting || 0,
+        rejected: r.rejected || [], totalEvents: r.totalEvents, error: r.error || undefined,
+        writeStats: evidenceFailureSummary(),
+      }, r.ok ? 200 : 400)
+    }
+    if (action === 'replay-summary') {
+      const st = evidenceLoadState()
+      return jsonResponse({ ok: true, eventCount: st.events.length, derived: cwbEvComputeDerived(st.events) })
+    }
+    if (action === 'backfill') {
+      const dryRun = body.dryRun !== false
+      const state = evidenceLoadState()
+      let reviewCsvText = ''
+      try { const f = evidencePaths().reviewCsv; if (fs.existsSync(f)) reviewCsvText = fs.readFileSync(f, 'utf8') } catch { reviewCsvText = '' }
+      let wrongMd = ''
+      try { const f = evidencePaths().wrongBook; if (fs.existsSync(f)) wrongMd = fs.readFileSync(f, 'utf8') } catch { wrongMd = '' }
+      let vHist = {}
+      let vTitles = {}
+      try {
+        const vh = evidenceReadJsonSafe(evidencePaths().videoHistory, {})
+        vHist = vh && vh.items && typeof vh.items === 'object' ? vh.items : {}
+        const vl = evidenceReadJsonSafe(evidencePaths().videoLib, {})
+        if (Array.isArray(vl && vl.videos)) for (const v of vl.videos) if (v && v.id) vTitles[v.id] = v.title || v.name || v.id
+      } catch { /* 网课历史只读读取失败按 0 条处理 */ }
+      const srv = body.includeServerData === false ? { candidates: [], gaps: {}, counts: {} } : cwbEvBackfillServerData({
+        reviewCsvText, wrongRows: cwbEvidenceParseWrongBookRows(wrongMd), videoHistoryItems: vHist, videoTitles: vTitles,
+      })
+      const loc = body.localSnapshot ? cwbEvBackfillLocalSnapshot(body.localSnapshot) : { candidates: [], gaps: {}, notes: [] }
+      const allCand = srv.candidates.concat(loc.candidates)
+      const filt = cwbEvFilterNewById(allCand, state.events)
+      const perOrigin = {}
+      for (const ev of allCand) {
+        const k = ev.meta && ev.meta.originSource ? ev.meta.originSource : 'other'
+        perOrigin[k] = (perOrigin[k] || 0) + 1
+      }
+      const gaps = Object.assign({}, srv.gaps, loc.gaps ? {
+        boardCompletedNoTimestamp: loc.gaps.boardCompletedNoTimestamp || 0,
+        boardSrsNoHistory: loc.gaps.boardSrsNoHistory || 0,
+        boardTaughtNoTimestamp: loc.gaps.boardTaughtNoTimestamp || 0,
+        studyFlowNoDate: loc.gaps.studyFlowNoDate || 0,
+        vibeTeachNoTimestamp: loc.gaps.vibeTeachNoTimestamp || 0,
+      } : {}, { notes: (loc.gaps && loc.gaps.notes) || [] })
+      let appended = 0
+      let writeError = null
+      if (!dryRun && filt.fresh.length) {
+        const wr = await evidenceAppendEvents(filt.fresh, { allowDefaults: false })
+        appended = wr.appended || 0
+        if (!wr.ok) writeError = wr.error
+      }
+      return jsonResponse({
+        ok: !writeError, dryRun, candidateCount: allCand.length, newCount: filt.fresh.length,
+        alreadyExisting: filt.skippedExisting + filt.duplicateInBatch, appended,
+        perOriginCandidates: perOrigin, gaps, rawCounts: srv.counts, writeError,
+        totalEventsAfter: dryRun ? state.events.length : evidenceLoadState().events.length,
+      })
+    }
+    if (action === 'list-cards') {
+      const custom = evidenceLoadCustomCards().map(evidencePublicCard)
+      const builtin = CWB_EV_SERVER_CARD_BANK.map(evidencePublicCard)
+      const wantKp = String(body.kpPath || body.point || '')
+      return jsonResponse({
+        ok: true, cards: builtin.concat(custom),
+        kpHint: wantKp,
+        hintLevelForCards: Object.fromEntries(builtin.concat(custom).map((c) => [c.cardId, evidenceHintLevelForCard(c.cardId)])),
+      })
+    }
+    if (action === 'prepare-card') {
+      const raw = body.card || {}
+      const q = cwbEvCleanStr(raw.question, 1000)
+      if (!q) return jsonResponse({ ok: false, error: '自定义判分卡缺少 question 题干' }, 400)
+      const kType = CWB_EV_KNOWLEDGE_TYPES.indexOf(raw.knowledgeType) >= 0 ? raw.knowledgeType : 'formula'
+      const subject = cwbEvCleanStr(raw.subject, 60) || '自定义科目'
+      const chapter = cwbEvCleanStr(raw.chapter, 60) || '综合'
+      const point = cwbEvCleanStr(raw.point || raw.title, 80) || q.slice(0, 30)
+      const cardId = cwbEvCleanStr(raw.cardId, 60) || ('custom_' + cwbEvHash32(subject + '|' + point + '|' + q, 2166136261).toString(16))
+      const card = {
+        cardId, custom: true, knowledgeType: kType, inputKind: raw.inputKind === 'choice' ? 'choice' : (raw.inputKind === 'number' ? 'number' : 'text'),
+        subject, chapter, point, title: cwbEvCleanStr(raw.title, 80) || point, question: q,
+        explanation: cwbEvCleanStr(raw.explanation, 500) || '请对照课节板书要点检查你的推理。', solution: cwbEvCleanStr(raw.solution, 1200) || '',
+        sourceAnchors: Array.isArray(raw.materialAnchors) ? raw.materialAnchors.slice(0, 10).map((a, i) => ({ id: cwbEvCleanStr(a.id, 20) || ('a' + (i + 1)), label: cwbEvCleanStr(a.label, 60), text: cwbEvCleanStr(a.text, 600) })) : [],
+      }
+      if (card.inputKind === 'number') card.numericValue = Number(raw.numericValue !== undefined ? raw.numericValue : raw.expected), card.tolerance = Number(raw.tolerance) || undefined
+      else if (Array.isArray(raw.groups) && raw.groups.length) card.groups = raw.groups.slice(0, 10)
+      else card.expected = Array.isArray(raw.accepted || raw.expected) ? (raw.accepted || raw.expected).slice(0, 12) : [String(raw.accepted || raw.expected || '')]
+      if ((card.expected && !card.expected.some(Boolean)) || (card.numericValue !== undefined && !Number.isFinite(card.numericValue))) {
+        return jsonResponse({ ok: false, error: '判分卡必须提供可判分的 expected/groups/numericValue（仅存服务端）' }, 400)
+      }
+      evidenceSaveCustomCard(card)
+      return jsonResponse({ ok: true, card: evidencePublicCard(card) })
+    }
+    if (action === 'grade-card') {
+      const card = evidenceFindCard(body.cardId)
+      if (!card) return jsonResponse({ ok: false, error: '判分卡不存在或已被移除' }, 404)
+      const ans = String(body.answer === undefined || body.answer === null ? '' : body.answer)
+      if (ans.length > 4000) return jsonResponse({ ok: false, error: '作答内容过长' }, 413)
+      const graded = cwbEvGradeCardDeterministic(card, ans)
+      const hintUsed = evidenceHintLevelForCard(card.cardId)
+      const downgraded = hintUsed >= 1
+      const subject = cwbEvCleanStr(body.subject, 60) || card.subject
+      const chapter = cwbEvCleanStr(body.chapter, 60) || card.chapter
+      const point = cwbEvCleanStr(body.point, 80) || card.point
+      const kpPath = cwbEvCleanStr(body.kpPath, 200) || (subject + '>' + chapter + '>' + point)
+      const ev = cwbEvMakeEvent({
+        verb: 'answered', source: 'gate',
+        object: { type: 'knowledge-point', id: 'kp_' + cwbEvHash32(cwbEvNormKpText(kpPath), 2166136261).toString(16), path: cwbEvCleanPath(kpPath) },
+        result: { success: graded.pass, score: graded.score, rating: graded.pass ? 'pass' : 'fail', hint_level: hintUsed, duration_s: Number.isFinite(Number(body.durationS)) ? Math.max(0, Math.round(Number(body.durationS))) : null },
+        evidence_ref: 'cardId=' + card.cardId + '（服务端确定性判分，method=' + graded.method + '）',
+        meta: { grader: 'server-deterministic', verified: true, cardId: card.cardId, knowledgeType: card.knowledgeType, kpPath: kpPath, gateKind: 'gate-card' },
+      })
+      const wr = await evidenceAppendSafeForServerHook([ev], 'grade-card')
+      const st = evidenceLoadState()
+      const derived = cwbEvComputeDerived(st.events)
+      const mk = derived.masteryByKp && Object.keys(derived.masteryByKp).find((k) => derived.masteryByKp[k].title === point && derived.masteryByKp[k].path.join('>') === kpPath)
+      const m = (mk && derived.masteryByKp[mk]) || derived.masteryByKp[cwbEvKpKeyFromPath(cwbEvCleanPath(kpPath))] || null
+      return jsonResponse({
+        ok: true, passed: graded.pass, score: graded.score, method: graded.method, feedback: graded.feedback,
+        hintLevel: hintUsed, downgradedByHint: downgraded, attemptClosed: true, nextAttemptHintLevel: 0,
+        hintMessage: hintUsed >= 3 ? ('已看答案降级：本轮最高提示 L' + hintUsed + '（含完整解法），本次 hint_level=' + hintUsed + ' 不计入熟练/掌握硬证据（仅留时间线备查）。提交后本轮提示已结算，下一次独立重做从 hint_level=0 起算。') : hintUsed === 2 ? '本轮用了 L2 关键一步（hint_level=2）：本次做对仅计「接触」，不计无提示独立做对；提交后本轮已结算。' : hintUsed === 1 ? '本轮用了 L1 问思路（hint_level=1）：本次做对最高只计「熟悉」，不计入熟练所需的无提示独立做对；提交后本轮已结算。' : '本次为无提示独立作答（hint_level=0），正常计入独立作答证据。',
+        eventId: ev.id, evidenceWrite: { ok: Boolean(wr && wr.ok), appended: (wr && wr.appended) || 0, error: (wr && wr.error) || null },
+        mastery: m,
+        gateProficient: m ? cwbEvGateCheck(m, 3) : null,
+        gateMastered: m ? cwbEvGateCheck(m, 4) : null,
+      })
+    }
+    if (action === 'hint') {
+      const level = Math.max(1, Math.min(3, Math.round(Number(body.level) || 1)))
+      const card = body.cardId ? evidenceFindCard(body.cardId) : null
+      const question = cwbEvCleanStr(body.question || (card && card.question), 800)
+      if (!question) return jsonResponse({ ok: false, error: '缺少题目/知识点描述，无法给出针对性提示' }, 400)
+      const subject = cwbEvCleanStr(body.subject, 60) || (card && card.subject) || '未指定科目'
+      const chapter = cwbEvCleanStr(body.chapter, 60) || (card && card.chapter) || '综合'
+      const point = cwbEvCleanStr(body.point, 80) || (card && card.point) || question.slice(0, 30)
+      const kpPath = cwbEvCleanStr(body.kpPath, 200) || (subject + '>' + chapter + '>' + point)
+      const cardId = card ? card.cardId : (cwbEvCleanStr(body.cardId, 60) || ('adhoc_' + cwbEvHash32(question, 2166136261).toString(16)))
+      const anchors = []
+      const seenA = new Set()
+      const pushA = (a) => {
+        if (!a || typeof a !== 'object') return
+        let id = cwbEvCleanStr(a.id, 20).replace(/[^A-Za-z0-9_-]/g, '') || ('a' + (anchors.length + 1))
+        if (seenA.has(id)) return
+        seenA.add(id)
+        anchors.push({ id, label: cwbEvCleanStr(a.label, 60) || id, text: cwbEvCleanStr(a.text, 700) })
+      }
+      if (Array.isArray(body.materialAnchors)) body.materialAnchors.slice(0, 20).forEach(pushA)
+      if (card && Array.isArray(card.sourceAnchors)) card.sourceAnchors.forEach(pushA)
+      if (!anchors.length && body.materialText) pushA({ id: 'a1', label: point + '·课节资料', text: cwbEvCleanStr(body.materialText, 700) })
+      let textOut = ''
+      let validCitations = []
+      let verifiedSource = false
+      let sourceModel = 'local-solution'
+      if (level === 3 && card && card.solution) {
+        // 内置/自定义卡 L3 直接返回服务端存储的完整解法文本（不经模型、不拼任何答案进 prompt）
+        textOut = '【已看答案 · 完整解法】\n' + card.solution
+        const srcAnchForL3 = (Array.isArray(card.sourceAnchors) && card.sourceAnchors.length ? card.sourceAnchors : anchors)
+        validCitations = srcAnchForL3.slice(0, 2).map((a) => ({ anchor: a.id, label: a.label || a.id }))
+        verifiedSource = true
+      } else {
+        const promptPack = cwbEvBuildHintPrompt({ level, question, subject, chapter, point, materialAnchors: anchors })
+        const llm = await evidenceCallLlmJson(promptPack.system, promptPack.user, { temperature: 0.2, maxTokens: level === 3 ? 1500 : 900 })
+        if (!llm.ok) return jsonResponse({ ok: false, unavailable: llm.unavailable, error: llm.error }, llm.unavailable ? 503 : 502)
+        const p = llm.parsed || {}
+        textOut = String(p.text || llm.raw || '').trim().slice(0, 2000)
+        const allowIds = new Set(promptPack.allowedAnchorIds)
+        validCitations = (Array.isArray(p.citations) ? p.citations : []).filter((c) => c && typeof c === 'object' && allowIds.has(String(c.anchor || ''))).map((c) => ({ anchor: String(c.anchor), label: cwbEvCleanStr(c.label, 60) || ((anchors.find((a) => a.id === String(c.anchor)) || {}).label || String(c.anchor)) })).slice(0, 5)
+        verifiedSource = validCitations.length > 0
+        sourceModel = llm.model || 'llm'
+      }
+      const prevHint = evidenceHintLevelForCard(cardId)
+      const effectiveHint = Math.max(prevHint, level)
+      if (cardId) evidenceHintMemory.set(cardId, effectiveHint)
+      const ev = cwbEvMakeEvent({
+        verb: 'asked', source: 'gate',
+        object: { type: 'knowledge-point', id: 'kp_' + cwbEvHash32(cwbEvNormKpText(kpPath), 2166136261).toString(16), path: cwbEvCleanPath(kpPath) },
+        result: { success: null, score: null, rating: level === 3 ? 'answer-shown' : 'hint', hint_level: level },
+        evidence_ref: verifiedSource ? ('出处锚点：' + validCitations.map((c) => c.anchor).join(', ')) : null,
+        meta: { cardId: cardId, hintKey: cwbEvCleanStr(body.hintKey, 160) || ('card:' + cardId), kpPath: kpPath, knowledgeType: card ? card.knowledgeType : cwbEvGuessKnowledgeType({ question, point }), verified: verifiedSource, note: verifiedSource ? '提示锚定课节资料出处' : 'AI 生成·未核验（无有效资料锚点）' },
+      })
+      const wr = await evidenceAppendSafeForServerHook([ev], 'hint')
+      return jsonResponse({
+        ok: true, level, hintLevel: effectiveHint, maxHintLevelThisCard: effectiveHint, attemptMaxHintLevel: effectiveHint, kpPath: kpPath, text: textOut,
+        citations: validCitations, verifiedSource,
+        tag: verifiedSource ? ('已锚定资料出处（' + validCitations.map((c) => c.anchorLabel || c.label || c.anchor).slice(0, 2).join('、') + '）') : 'AI 生成·未核验',
+        isAnswer: level === 3, downgradesAnswer: level === 3 || effectiveHint >= 1,
+        promptWithoutAnswerVerified: true, model: sourceModel,
+        eventId: ev.id, evidenceWrite: { ok: Boolean(wr && wr.ok), appended: (wr && wr.appended) || 0, error: (wr && wr.error) || null },
+      })
+    }
+    if (action === 'grade-feynman') {
+      const speechText = String(body.speechText || '').trim()
+      if (speechText.length < 20) return jsonResponse({ ok: false, error: '讲一遍内容太短（至少 20 个字）：请把概念的定义、条件与结论完整讲出来' }, 400)
+      if (speechText.length > 8000) return jsonResponse({ ok: false, error: '讲一遍内容过长（上限 8000 字）' }, 413)
+      const subject = cwbEvCleanStr(body.subject, 60) || '自动控制原理'
+      const chapter = cwbEvCleanStr(body.chapter, 60) || '综合'
+      const point = cwbEvCleanStr(body.point, 80) || '当前知识点'
+      const kpPath = cwbEvCleanStr(body.kpPath, 200) || (subject + '>' + chapter + '>' + point)
+      const anchors = []
+      const seenA = new Set()
+      if (Array.isArray(body.materialAnchors)) {
+        for (const a of body.materialAnchors.slice(0, 20)) {
+          if (!a || typeof a !== 'object') continue
+          const id = (cwbEvCleanStr(a.id, 20).replace(/[^A-Za-z0-9_-]/g, '')) || ('a' + (anchors.length + 1))
+          if (seenA.has(id)) continue
+          seenA.add(id)
+          anchors.push({ id, label: cwbEvCleanStr(a.label, 60) || id, text: cwbEvCleanStr(a.text, 700) })
+        }
+      }
+      const promptPack = cwbEvBuildFeynmanGradePrompt({ point, subject, chapter, materialAnchors: anchors, rubricPoints: Array.isArray(body.rubricPoints) ? body.rubricPoints.slice(0, 12) : [], speechText })
+      const llm = await evidenceCallLlmJson(promptPack.system, promptPack.user, { temperature: 0.1, maxTokens: 1800 })
+      if (!llm.ok) return jsonResponse({ ok: false, unavailable: llm.unavailable, error: llm.error }, llm.unavailable ? 503 : 502)
+      const verdict = cwbEvValidateFeynmanStructure(llm.parsed, anchors, speechText)
+      const kpK = cwbEvKpKeyFromPath(cwbEvCleanPath(kpPath))
+      // 本轮讲一遍提示级：由事件日志按「上次讲一遍之后的 asked」计算（提交讲一遍即结算本轮）
+      const bodyHintReq = Number.isFinite(Number(body.hintLevel)) ? Math.max(0, Math.min(3, Math.round(Number(body.hintLevel)))) : 0
+      const hintUsed = Math.max(evidenceHintLevelForKpPath(kpPath), bodyHintReq)
+      // 有课节锚点且模型判定真实引用了合法锚点，才算已核验出处；否则标「AI 生成·未核验」不进掌握证据
+      const verifiedSource = Boolean(anchors.length > 0 && verdict.anchorCount > 0)
+      const verifiedTag = verifiedSource ? ('已锚定资料出处（' + verdict.citations.slice(0, 2).map((c) => c.label || c.anchor).join('、') + '）') : 'AI 生成·未核验'
+      const publicVerdict = Object.assign({}, cwbEvidencePublicVerdictWithAnchors(verdict, anchors), { verifiedSource: verifiedSource, evidenceTag: verifiedTag, hintLevel: hintUsed, effectiveForMastery: Boolean(verdict.pass && verifiedSource && hintUsed < 3) })
+      const kpObj = cwbEvBuildKpObject({ kpPath: kpPath })
+      const feSummaryRef = cwbEvCleanStr('判定=' + (verdict.pass ? '通过' : '未通过') + '；总评=' + verdict.summary + '；覆盖=' + verdict.covered.map((c) => c.point).join('/') + '；缺失=' + verdict.missing.map((m) => m.point).join('/') + '；错误=' + verdict.wrong.map((w) => w.claim).join('/'), 440)
+      const ev = cwbEvMakeEvent({
+        verb: 'explained', source: 'gate',
+        object: Object.assign({}, kpObj.object, { path: cwbEvCleanPath(kpPath) }),
+        result: { success: verdict.pass, score: verdict.score, rating: verdict.pass ? 'pass' : 'partial', hint_level: hintUsed, duration_s: Number.isFinite(Number(body.durationS)) ? Math.max(0, Math.round(Number(body.durationS))) : null },
+        evidence_ref: feSummaryRef,
+        meta: { grader: 'server-feynman-structured', verified: verifiedSource, aiGenerated: !verifiedSource, knowledgeType: CWB_EV_KNOWLEDGE_TYPES.indexOf(body.knowledgeType) >= 0 ? body.knowledgeType : 'concept', kpPath: kpPath, lessonId: cwbEvCleanStr(body.lessonId, 80), courseId: cwbEvCleanStr(body.courseId, 80), anchorCount: verdict.anchorCount, passAdjustedByGate: verdict.passAdjustedByGate || false, note: verifiedSource ? '讲一遍结构化批改（已引课节锚点）' : 'AI 生成·未核验（未引有效课节锚点，不进掌握硬证据）' },
+      })
+      const wr = await evidenceAppendSafeForServerHook([ev], 'grade-feynman')
+      const st = evidenceLoadState()
+      const derived = cwbEvComputeDerived(st.events)
+      const m = derived.masteryByKp[kpK] || null
+      const feHintMessage = hintUsed >= 3
+        ? '已看答案降级：本次讲一遍前已看完整解法（hint_level=' + hintUsed + '），本次讲一遍不计入熟练硬证据。提交本次批改后本轮提示已结算，合上答案重讲下一轮从 hint_level=0 起算。'
+        : (!verifiedSource ? '未引用有效课节锚点，已标「AI 生成·未核验」（meta.verified=false），本次讲一遍不进熟练硬证据；请在有板书/资料锚点的课节讲一遍。' : ('本次讲一遍 hint_level=' + hintUsed + '，已锚定资料出处，' + (verdict.pass ? '计入「熟练」讲一遍证据。' : '本次未达熟练门控，不计入通过次数。')))
+      return jsonResponse({
+        ok: true, verdict: publicVerdict, eventId: ev.id,
+        gateDecisionNote: '过关判定由服务端结构化规则二次核验：无错误点 + 得分≥70 + 覆盖点≥1 + 缺失点≤1；你可以一键推翻这次判定（推翻写更正事件）。'
+          + (verifiedSource ? '' : ' 本次未引用有效课节锚点，已标「AI 生成·未核验」，不进掌握硬证据。'),
+        verifiedSource, evidenceTag: verifiedTag, hintUsed, downgradedByHint: hintUsed >= 3, hintMessage: feHintMessage,
+        attemptClosed: true, nextAttemptHintLevel: 0,
+        evidenceWrite: { ok: Boolean(wr && wr.ok), appended: (wr && wr.appended) || 0, error: (wr && wr.error) || null },
+        mastery: m, gateProficient: m ? cwbEvGateCheck(m, 3) : null, gateMastered: m ? cwbEvGateCheck(m, 4) : null,
+        model: llm.model || 'llm',
+      })
+    }
+    if (action === 'override-verdict') {
+      const targetId = String(body.eventId || '').toLowerCase()
+      const st = evidenceLoadState()
+      const target = st.events.find((e) => e.id === targetId)
+      if (!target) return jsonResponse({ ok: false, error: '找不到要推翻/更正的原事件（可能已被清空或尚未落盘）' }, 404)
+      const nextSuccess = typeof body.success === 'boolean' ? body.success : !(target.result && target.result.success)
+      const rawScore = Number(target.result && target.result.score)
+      const defPatch = { success: nextSuccess, score: nextSuccess ? Math.max(70, Number.isFinite(rawScore) ? rawScore : 85) : Math.min(69, Number.isFinite(rawScore) ? rawScore : 45), rating: nextSuccess ? 'pass' : 'fail' }
+      const patch = cwbEvCleanResultPatch(body.patch && typeof body.patch === 'object' ? body.patch : defPatch) || { success: nextSuccess }
+      const corr = cwbEvMakeEvent({
+        verb: 'corrected', source: 'manual',
+        object: { type: target.object.type, id: target.object.id, path: target.object.path },
+        result: patch, evidence_ref: '更正目标事件 ' + targetId,
+        meta: { corrects: targetId, overriddenByUser: true, reason: cwbEvCleanStr(body.reason, 200) || '用户一键推翻判定', patch: patch },
+      })
+      const wr = await evidenceAppendEvents([corr], { allowDefaults: false })
+      if (!wr.ok) return jsonResponse({ ok: false, error: wr.error || '更正事件写入失败' }, 500)
+      const st2 = evidenceLoadState()
+      const derived2 = cwbEvComputeDerived(st2.events)
+      const kpK2 = cwbEvEventKpKey(target)
+      const m2 = derived2.masteryByKp[kpK2] || null
+      return jsonResponse({ ok: true, eventId: corr.id, correctedId: targetId, patch: patch, appended: wr.appended, kpKey: kpK2, mastery: m2, gateProficient: m2 ? cwbEvGateCheck(m2, 3) : null, gateMastered: m2 ? cwbEvGateCheck(m2, 4) : null })
+    }
+    if (action === 'retract-event') {
+      const targetId = String(body.eventId || '').toLowerCase()
+      const st = evidenceLoadState()
+      const target = st.events.find((e) => e.id === targetId)
+      if (!target) return jsonResponse({ ok: false, error: '找不到要撤回的目标事件' }, 404)
+      const ret = cwbEvMakeEvent({
+        verb: 'retracted', source: 'manual', object: { type: target.object.type, id: target.object.id, path: target.object.path },
+        result: {}, evidence_ref: '撤回目标事件 ' + targetId,
+        meta: { target: targetId, reason: cwbEvCleanStr(body.reason, 200) || '用户撤回证据' },
+      })
+      const wr = await evidenceAppendEvents([ret], { allowDefaults: false })
+      if (!wr.ok) return jsonResponse({ ok: false, error: wr.error || '撤回事件写入失败' }, 500)
+      return jsonResponse({ ok: true, eventId: ret.id, target: targetId, appended: wr.appended })
+    }
+    if (action === 'reset') {
+      if (process.env.CWB_EVIDENCE_ALLOW_RESET !== '1') {
+        return jsonResponse({ ok: false, error: '禁止通过接口清空证据事件日志（只在显式设置 CWB_EVIDENCE_ALLOW_RESET=1 的隔离测试沙盒中开放）' }, 403)
+      }
+      try { fs.rmSync(evidencePaths().logFile, { force: true }) } catch { /* ignore */ }
+      evidenceHintMemory.clear()
+      evidenceReadCache.mtimeMs = -1
+      return jsonResponse({ ok: true, reset: true })
+    }
+    if (typeof evidenceHandleExtraActions === 'function') {
+      const extraRes = await evidenceHandleExtraActions(action, body, request)
+      if (extraRes) return extraRes
+    }
+    return jsonResponse({ ok: false, error: '不支持的证据接口 action：' + action.slice(0, 40) }, 400)
+  } catch (error) {
+    const msg = error && error.message ? error.message : String(error)
+    evidenceRecordFailure('route-exception', action + ': ' + msg, [])
+    return jsonResponse({ ok: false, error: '证据层接口处理失败：' + String(msg).slice(0, 240) }, 500)
+  }
+}
+
+/* === EVIDENCE REPORT SERVER START === */
+function evidenceReportResolveSafeFile(fileName) {
+  const fn = String(fileName || '')
+  if (fn.length < 8 || fn.indexOf('..') >= 0 || fn.indexOf('/') >= 0 || fn.indexOf('\\') >= 0 || path.basename(fn) !== fn || !/^[A-Za-z0-9][A-Za-z0-9_-]{2,79}\.json$/.test(fn)) {
+    return { ok: false, status: 400, code: 'REPORT_FILENAME_INVALID', error: '报告文件名不合法：只允许 <reportId>.json（3–80 位字母/数字/下划线/连字符），禁止 /、\\ 与 .. 路径穿越' }
+  }
+  const dir = path.resolve(evidencePaths().reportDir)
+  const fullPath = path.resolve(dir, fn)
+  if (path.dirname(fullPath) !== dir) {
+    return { ok: false, status: 400, code: 'REPORT_PATH_TRAVERSAL', error: '报告路径越出约定目录边界，已拒绝读取' }
+  }
+  return { ok: true, fullPath: fullPath, fileName: fn }
+}
+function evidenceReadReportLedgerFull() {
+  const raw = evidenceReadJsonSafe(evidencePaths().reportLedger, { reportIds: [] })
+  const reportIds = Array.isArray(raw && raw.reportIds) ? raw.reportIds.map(String) : []
+  const records = Array.isArray(raw && raw.records) ? raw.records.filter((r) => r && typeof r.reportId === 'string') : []
+  return { reportIds: Array.from(new Set(reportIds)), records: records }
+}
+function evidenceWriteReportLedgerFull(data) {
+  writeJsonAtomic(evidencePaths().reportLedger, { version: 1, reportIds: Array.from(new Set(data.reportIds || [])).map(String), records: Array.isArray(data.records) ? data.records : [] })
+}
+function evidenceReportCanonicalSha256(v) {
+  return createHash('sha256').update(JSON.stringify({
+    reportId: v.reportId, kind: v.kind, createdAt: v.createdAt, sessionId: v.sessionId || null,
+    events: v.events, profile: v.profileSpec || []
+  })).digest('hex')
+}
+function evidenceBuildReportImportEvents(v, importTs) {
+  const profileCommitTs = (typeof importTs === 'string' && importTs) ? importTs : new Date().toISOString();
+  const learningList = []
+  for (const ev of v.events) {
+    const origSource = ev.source
+    const meta = Object.assign({}, ev.meta || {}, { reportId: v.reportId })
+    if (v.sessionId && !meta.sessionId) meta.sessionId = v.sessionId
+    if (origSource && origSource !== 'chat-skill') meta.originSource = origSource
+    const c = Object.assign({}, ev, { actor: 'chat-skill', source: 'chat-skill', meta: meta })
+    learningList.push(c)
+  }
+  const cleanEventIds = v.events.map((e) => e.id)
+  const profileEvents = []
+  const profileItems = []
+  const kindLabels = { weakness: '薄弱点', preference: '学习偏好', misconception: '误解记录' }
+  for (const spec of (v.profileSpec || [])) {
+    const item = cwbEvProfileItemFromSpec(spec, v.reportId, cleanEventIds)
+    profileItems.push(item)
+    const profileId = item.id
+    const evP = cwbEvMakeEvent({
+      id: cwbEvDeterministicUuid('cwb-profile-report|' + v.reportId + '|' + profileId),
+      ts: profileCommitTs,
+      actor: 'chat-skill',
+      verb: 'profile-updated',
+      source: 'chat-skill',
+      object: { type: 'profile-item', id: profileId, path: cwbEvCleanPath(['学习者画像', kindLabels[item.kind] || item.kind, item.text.slice(0, 30)]) },
+      result: { success: null, score: null, hint_level: 0 },
+      evidence_ref: ('来源报告 ' + v.reportId + (v.sessionId ? (' · 会话 ' + v.sessionId) : '')).slice(0, 580),
+      meta: {
+        profileId: profileId, profileKind: item.kind, value: item.text, relatedEventIds: item.evidenceIds,
+        reason: 'report-profile-import', reportId: v.reportId, sessionId: v.sessionId || undefined, reportCreatedAt: v.createdAt
+      }
+    }, profileCommitTs)
+    profileEvents.push(evP)
+  }
+  return { learningList: learningList, profileEvents: profileEvents, profileItems: profileItems, all: learningList.concat(profileEvents) }
+}
+function evidenceProfileActionCurrentItems() {
+  const st = evidenceLoadState(true)
+  return cwbEvDeriveProfileFromReplay(cwbEvReplay(st.events), [])
+}
+async function evidenceHandleExtraActions(action, body, request) {
+  const b = body && typeof body === 'object' ? body : {}
+
+  if (action === 'scan-reports') {
+    const p = evidencePaths()
+    const dir = p.reportDir
+    const ledger = evidenceReadReportLedgerFull()
+    const idSet = new Set(ledger.reportIds)
+    const recMap = new Map(ledger.records.map((r) => [r.reportId, r]))
+    let names = []
+    try { if (fs.existsSync(dir)) names = fs.readdirSync(dir).filter((n) => /\.json$/i.test(n)) } catch (e) { return jsonResponse({ ok: false, error: '扫描报告目录失败：' + (e && e.message ? e.message : String(e)) }, 500) }
+    const files = []
+    for (const name of names) {
+      const safe = evidenceReportResolveSafeFile(name)
+      if (!safe.ok) continue
+      const item = { fileName: safe.fileName, reportId: safe.fileName.replace(/\.json$/i, ''), valid: false, errors: [], kind: null, sessionId: null, createdAt: null, eventCount: 0, profileCount: 0, imported: false, ledgerImported: false }
+      try {
+        const stat = fs.statSync(safe.fullPath)
+        item.mtimeMs = Math.round(stat.mtimeMs)
+        if (stat.size > 8 * 1024 * 1024) { item.errors = ['文件超过 8MB 大小上限，整份拒导'] }
+        else {
+          const txt = fs.readFileSync(safe.fullPath, 'utf8')
+          let parsed = null, perr = null
+          try { parsed = JSON.parse(txt) } catch (pe) { perr = pe }
+          if (perr) item.errors = ['JSON 解析失败：' + (perr.message || String(perr))]
+          else {
+            const v = cwbEvValidateReportObject(parsed)
+            if (v.ok) {
+              item.valid = true; item.reportId = v.reportId; item.kind = v.kind; item.sessionId = v.sessionId || null; item.createdAt = v.createdAt
+              item.eventCount = v.events.length; item.profileCount = (v.profileSpec || []).length
+            } else {
+              if (v.reportId) item.reportId = v.reportId
+              item.errors = Array.isArray(v.errors) ? v.errors.slice() : ['报告 schema 校验未通过']
+            }
+          }
+        }
+      } catch (e) { item.errors = ['读取报告文件异常：' + (e && e.message ? e.message : String(e))] }
+      item.ledgerImported = idSet.has(item.reportId)
+      item.imported = item.valid && item.ledgerImported
+      files.push(item)
+    }
+    files.sort((a, b) => (b.mtimeMs || 0) - (a.mtimeMs || 0) || a.fileName.localeCompare(b.fileName))
+    return jsonResponse({
+      ok: true, reportDir: '05-工具/证据报告', reportDirAbs: dir, files: files,
+      totalFiles: files.length, pendingValidCount: files.filter((f) => f.valid && !f.imported).length,
+      importedReportCount: ledger.reportIds.length, ledgerReportIds: ledger.reportIds, ledgerRecords: ledger.records.slice(-50)
+    })
+  }
+
+  if (action === 'validate-report') {
+    let raw = b.reportJson
+    if (typeof raw === 'string') {
+      try { raw = JSON.parse(raw) } catch (e) { return jsonResponse({ ok: false, dryRun: true, appended: 0, code: 'REPORT_JSON_PARSE_FAILED', errors: ['JSON 解析失败：' + (e && e.message ? e.message : String(e))] }) }
+    }
+    const v = cwbEvValidateReportObject(raw)
+    return jsonResponse({ ok: v.ok, dryRun: true, appended: 0, reportId: v.reportId || null, kind: v.kind || null, sessionId: v.sessionId || null, errors: v.ok ? [] : v.errors, eventCount: v.ok ? v.events.length : 0, profileCount: v.ok ? (v.profileSpec || []).length : 0 })
+  }
+
+  if (action === 'import-report') {
+    let rawParsed = null
+    let sourceFileName = ''
+    if (b.reportJson !== undefined) {
+      rawParsed = b.reportJson
+      if (typeof rawParsed === 'string') {
+        if (rawParsed.length > 2 * 1024 * 1024) {
+          const errMsg = '报告文本超过 2MB 上限，整份拒绝导入（0 条写入）'
+          return jsonResponse({ ok: false, code: 'REPORT_TOO_LARGE', appended: 0, error: errMsg, errors: [errMsg], message: errMsg }, 413)
+        }
+        try { rawParsed = JSON.parse(rawParsed) } catch (e) {
+          const errMsg = 'JSON 解析失败：' + (e && e.message ? e.message : String(e))
+          return jsonResponse({ ok: false, code: 'REPORT_JSON_PARSE_FAILED', appended: 0, error: '报告不是合法 JSON，整份拒绝导入（0 条写入）：' + errMsg, errors: [errMsg], message: '报告不是合法 JSON，整份拒绝导入（0 条写入）：' + errMsg }, 422)
+        }
+      }
+      if (!rawParsed || typeof rawParsed !== 'object' || Array.isArray(rawParsed)) {
+        const errMsg = '报告顶层必须是 JSON 对象，整份拒绝导入（0 条写入）'
+        return jsonResponse({ ok: false, code: 'REPORT_TOP_NOT_OBJECT', appended: 0, error: errMsg, errors: [errMsg], message: errMsg }, 422)
+      }
+    } else if (b.fileName !== undefined || b.reportId !== undefined) {
+      const fileName = b.fileName !== undefined ? String(b.fileName) : (String(b.reportId) + '.json')
+      const safe = evidenceReportResolveSafeFile(fileName)
+      if (!safe.ok) {
+        return jsonResponse({ ok: false, code: safe.code || 'REPORT_PATH_REJECTED', appended: 0, error: safe.error, errors: [safe.error], message: safe.error }, safe.status || 400)
+      }
+      sourceFileName = safe.fileName
+      if (!fs.existsSync(safe.fullPath)) {
+        const errMsg = '报告文件不存在：' + safe.fileName
+        return jsonResponse({ ok: false, code: 'REPORT_NOT_FOUND', appended: 0, error: errMsg, errors: [errMsg], message: errMsg }, 404)
+      }
+      try {
+        const st = fs.statSync(safe.fullPath)
+        if (st.size > 8 * 1024 * 1024) {
+          const errMsg = '报告文件超过 8MB 大小上限，整份拒绝导入（0 条写入）'
+          return jsonResponse({ ok: false, code: 'REPORT_TOO_LARGE', appended: 0, error: errMsg, errors: [errMsg], message: errMsg }, 413)
+        }
+        const txt = fs.readFileSync(safe.fullPath, 'utf8')
+        try { rawParsed = JSON.parse(txt) } catch (e) {
+          const errMsg = 'JSON 解析失败：' + (e && e.message ? e.message : String(e))
+          return jsonResponse({ ok: false, code: 'REPORT_JSON_PARSE_FAILED', fileName: sourceFileName, appended: 0, error: '报告文件不是合法 JSON，整份拒绝导入（0 条写入）：' + errMsg, errors: [errMsg], message: '报告文件不是合法 JSON，整份拒绝导入（0 条写入）：' + errMsg }, 422)
+        }
+      } catch (e) {
+        const errMsg = '读取报告文件失败：' + (e && e.message ? e.message : String(e))
+        return jsonResponse({ ok: false, code: 'REPORT_READ_FAILED', appended: 0, error: errMsg, errors: [errMsg], message: errMsg }, 500)
+      }
+    } else {
+      return jsonResponse({ ok: false, code: 'REPORT_INPUT_MISSING', appended: 0, error: '请提供 reportJson（对象或 JSON 字符串）、fileName 或 reportId', errors: ['缺少导入输入（reportJson / fileName / reportId）'] }, 400)
+    }
+
+    const v = cwbEvValidateReportObject(rawParsed)
+    if (!v.ok) {
+      const errs = Array.isArray(v.errors) && v.errors.length ? v.errors : ['报告 schema 校验未通过（未指明具体字段）']
+      const msg = '报告格式校验未通过，整份拒绝导入（0 条写入，绝不半导入）'
+      return jsonResponse({ ok: false, code: 'REPORT_SCHEMA_INVALID', reportId: v.reportId || null, appended: 0, learningAppended: 0, profileAppended: 0, errors: errs, error: msg, message: msg }, 422)
+    }
+
+    const sha256 = evidenceReportCanonicalSha256(v)
+    const ledger = evidenceReadReportLedgerFull()
+    const ledgerIds = new Set(ledger.reportIds)
+    const existingRec = ledger.records.find((r) => r.reportId === v.reportId) || null
+
+    if (existingRec && existingRec.sha256 && existingRec.sha256 !== sha256) {
+      const msg = '同名 reportId 内容冲突：reportId「' + v.reportId + '」已导入过不同内容的报告。证据不可篡改，已整份拒绝（0 条写入）；如需重导修订后的结论，请使用新的 reportId。'
+      return jsonResponse({ ok: false, code: 'REPORT_ID_CONFLICT', reportId: v.reportId, appended: 0, error: msg, errors: [msg], message: msg }, 409)
+    }
+    if ((ledgerIds.has(v.reportId) && existingRec && existingRec.sha256 === sha256)) {
+      const msg = 'reportId「' + v.reportId + '」此前已成功导入且内容哈希一致：幂等跳过，本次新增 0 条事件（事件 id 确定性去重兜底）'
+      return jsonResponse({
+        ok: true, alreadyImported: true, appended: 0, learningAppended: 0, profileAppended: 0, skippedDuplicate: v.events.length,
+        reportId: v.reportId, sessionId: v.sessionId || null, kind: v.kind, sha256: sha256, message: msg, errors: []
+      })
+    }
+
+    const built = evidenceBuildReportImportEvents(v, new Date().toISOString())
+    const wr = await evidenceAppendEvents(built.all, { allowDefaults: true, atomic: true })
+    if (!wr || !wr.ok) {
+      const errs = (wr && Array.isArray(wr.errors) && wr.errors.length) ? wr.errors.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))) : [(wr && wr.error) || '证据事件批量写入失败']
+      return jsonResponse({ ok: false, code: 'REPORT_APPEND_FAILED', appended: 0, reportId: v.reportId, error: '批量原子写入未通过，整批 0 条写入', errors: errs, message: '批量原子写入未通过，整批 0 条写入' }, 500)
+    }
+
+    const nextIds = Array.from(new Set(ledger.reportIds.concat([v.reportId])))
+    const nextRecords = ledger.records.filter((r) => r.reportId !== v.reportId)
+    nextRecords.push({
+      reportId: v.reportId, sha256: sha256, importedAt: new Date().toISOString(), kind: v.kind,
+      sessionId: v.sessionId || null, fileName: sourceFileName || (v.reportId + '.json'), via: sourceFileName ? 'file' : 'reportJson',
+      appended: wr.appended, eventIds: v.events.map((e) => e.id), profileIds: built.profileItems.map((p) => p.id)
+    })
+    try { evidenceWriteReportLedgerFull({ reportIds: nextIds, records: nextRecords }) } catch (e) { /* 台账写入异常不导致重复事件：下次重导时确定性 id 与 JSONL 去重仍保证 appended=0 */ }
+
+    const after = evidenceLoadState(true)
+    const appended = Number(wr.appended) || 0
+    const msg = appended > 0
+      ? ('报告「' + v.reportId + '」导入完成：新增 ' + appended + ' 条不可变证据事件（学习事件 ' + v.events.length + ' 条计划 / 画像关联 ' + built.profileItems.length + ' 条），来源会话 ' + (v.sessionId || '未填'))
+      : ('报告「' + v.reportId + '」的所有事件均已存在于事件日志中（按确定性 id 去重）：本次新增 0 条')
+    return jsonResponse({
+      ok: true, alreadyImported: appended === 0, appended: appended, learningAppended: appended,
+      learningSubmitted: v.events.length, profileSubmitted: built.profileItems.length,
+      skippedDuplicate: Number(wr.skippedDuplicate || wr.duplicateInBatch || 0), skippedExisting: Number(wr.skippedExisting || 0),
+      reportId: v.reportId, sessionId: v.sessionId || null, kind: v.kind, sha256: sha256,
+      totalEvents: after.events.length, message: msg, errors: []
+    })
+  }
+
+  if (action === 'edit-profile' || action === 'forget-profile') {
+    const profileId = String(b.profileId || '').trim()
+    if (!/^[A-Za-z0-9_][A-Za-z0-9_-]{1,99}$/.test(profileId)) {
+      return jsonResponse({ ok: false, error: 'profileId 格式不合法' }, 400)
+    }
+    if (action === 'forget-profile') {
+      const evF = cwbEvMakeEvent({
+        verb: 'profile-forgotten', actor: 'user', source: 'manual',
+        object: { type: 'profile-item', id: profileId, path: ['学习者画像', '用户遗忘', profileId.slice(0, 30)] },
+        result: { success: null, score: null, hint_level: 0 },
+        evidence_ref: '用户在画像面板主动遗忘条目 ' + profileId,
+        meta: { profileId: profileId, reason: 'user-forget' }
+      }, new Date().toISOString())
+      const wrF = await evidenceAppendEvents([evF], { allowDefaults: false, atomic: true })
+      if (!wrF || !wrF.ok) return jsonResponse({ ok: false, error: (wrF && wrF.error) || '遗忘事件写入失败' }, 500)
+      evidenceLoadState(true)
+      return jsonResponse({ ok: true, profileId: profileId, forgotten: true, appended: wrF.appended, eventId: evF.id, profile: evidenceProfileActionCurrentItems() })
+    }
+    const curItems = evidenceProfileActionCurrentItems()
+    const cur = curItems.find((x) => x.id === profileId) || null
+    let value = b.value !== undefined ? String(b.value).trim() : (cur ? cur.text : '')
+    if (!value) return jsonResponse({ ok: false, error: '画像结论文字不能为空；若要删除请使用「遗忘此条」' }, 400)
+    if (value.length > 300) return jsonResponse({ ok: false, error: '画像结论不能超过 300 字（当前 ' + value.length + ' 字）' }, 400)
+    const kind = (b.kind === 'weakness' || b.kind === 'preference' || b.kind === 'misconception') ? b.kind : (cur ? cur.kind : 'weakness')
+    const kindLabels = { weakness: '薄弱点', preference: '学习偏好', misconception: '误解记录' }
+
+    // relatedEventIds 引用清洗：只保留事件日志中真实存在、生命周期仍有效的非画像管理事件 id；显式传 [] 表示清空引用（立即降推测）
+    const st = evidenceLoadState(true)
+    const validEvIds = new Set()
+    for (const e of st.events) {
+      if (['profile-updated', 'profile-forgotten', 'retracted', 'corrected'].indexOf(e.verb) < 0) validEvIds.add(e.id)
+    }
+    // 同时排除已被后续 retracted 事件撤回的目标 id
+    const retractedTargets = new Set()
+    for (const e of st.events) if (e.verb === 'retracted' && e.meta && e.meta.target) retractedTargets.add(e.meta.target)
+    for (const id of retractedTargets) validEvIds.delete(id)
+
+    let refs
+    if (Array.isArray(b.relatedEventIds)) refs = Array.from(new Set(b.relatedEventIds.map((x) => String(x)))).filter((id) => validEvIds.has(id)).slice(0, 20)
+    else refs = cur ? (cur.evidenceIds || []).filter((id) => validEvIds.has(id)) : []
+
+    const evE = cwbEvMakeEvent({
+      verb: 'profile-updated', actor: 'user', source: 'manual',
+      object: { type: 'profile-item', id: profileId, path: ['学习者画像', kindLabels[kind] || kind, value.slice(0, 30)] },
+      result: { success: null, score: null, hint_level: 0 },
+      evidence_ref: '用户编辑画像条目并指定证据引用（引用数 ' + refs.length + '）',
+      meta: { profileId: profileId, profileKind: kind, value: value, relatedEventIds: refs, reason: 'user-edit' }
+    }, new Date().toISOString())
+    const wrE = await evidenceAppendEvents([evE], { allowDefaults: false, atomic: true })
+    if (!wrE || !wrE.ok) return jsonResponse({ ok: false, error: (wrE && wrE.error) || '画像更新事件写入失败' }, 500)
+    evidenceLoadState(true)
+    return jsonResponse({ ok: true, profileId: profileId, edited: true, appended: wrE.appended, eventId: evE.id, value: value, relatedEventIds: refs, profile: evidenceProfileActionCurrentItems() })
+  }
+
+  return null
+}
+/* === EVIDENCE REPORT SERVER END === */
 
 export function apply(_ctx, config) {
   videoOutlineHostContext = _ctx || null
@@ -10961,6 +14447,19 @@ export function apply(_ctx, config) {
         try {
           ctx.effect(() => {
             const dispose = ctx.connection.fetch.register({
+              path: BOARD_TUTOR_ROUTE,
+              methods: ['GET', 'POST'],
+              requestBody: 'buffered',
+              fetch: (request) => handleBoardTutorRequest(request),
+            })
+            return () => { void dispose() }
+          }, 'control-workbench: board tutor route')
+        } catch (error) {
+          console.warn('[control-workbench] 白板导师路由注册失败：', error)
+        }
+        try {
+          ctx.effect(() => {
+            const dispose = ctx.connection.fetch.register({
               path: VIBE_ROUTE,
               methods: ['GET'],
               requestBody: 'buffered',
@@ -10971,6 +14470,19 @@ export function apply(_ctx, config) {
         } catch (error) {
           console.warn('[control-workbench] 可视化课程路由注册失败：', error)
         }
+        try {
+          ctx.effect(() => {
+            const dispose = ctx.connection.fetch.register({
+              path: EVIDENCE_ROUTE,
+              methods: ['GET', 'POST'],
+              requestBody: 'buffered',
+              fetch: (request) => handleEvidenceRequest(request),
+            })
+            return () => { void dispose() }
+          }, 'control-workbench: evidence event log route')
+        } catch (error) {
+          console.warn('[control-workbench] 证据层事件路由注册失败：', error)
+        }
       })
     }
   } catch (error) {
@@ -10978,3 +14490,47 @@ export function apply(_ctx, config) {
   }
 }
 
+export {
+  EVIDENCE_ROUTE,
+  handleEvidenceRequest,
+  evidencePaths,
+  evidenceLoadState,
+  evidenceAppendEvents,
+  evidenceAppendSafeForServerHook,
+  evidenceStatusPayload,
+  evidenceFailureSummary,
+  evidenceHandleExtraActions,
+  evidencePublicCard,
+  CWB_EV_SERVER_CARD_BANK,
+  cwbEvidenceParseWrongBookRows,
+  cwbEvidenceBuildVideoWatchedEvent,
+  cwbEvMakeEvent,
+  cwbEvMakeEventSafe,
+  cwbEvNormalizeEvent,
+  cwbEvReplay,
+  cwbEvComputeDerived,
+  cwbEvDeriveAllMastery,
+  cwbEvDeriveMasteryForKp,
+  cwbEvDeriveCockpit,
+  cwbEvTimelineForPoint,
+  cwbEvDeriveMistakeView,
+  cwbEvGateCheck,
+  cwbEvBackfillServerData,
+  cwbEvBackfillLocalSnapshot,
+  cwbEvValidateReportObject,
+  cwbEvDeriveProfileFromReplay,
+  cwbEvBuildHintPrompt,
+  cwbEvBuildFeynmanGradePrompt,
+  cwbEvGradeCardDeterministic,
+  cwbEvValidateFeynmanStructure,
+  cwbEvDeterministicUuid,
+  cwbEvBuildKpObject,
+  cwbEvMatchKpMastery,
+  cwbEvLevelColor,
+  cwbEvKpKeyFromPath,
+  CWB_EV_VERBS,
+  CWB_EV_SOURCES,
+  CWB_EV_LEVELS,
+  CWB_EV_KNOWLEDGE_TYPES,
+  CWB_EV_META_KEYS,
+}

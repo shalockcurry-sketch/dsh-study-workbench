@@ -18151,7 +18151,6 @@ window.__ModuleLoader__.load({
         .cwb-sf-mask, .cwb-sf, .cwb-sf-bar, .cwb-sf-spinner { animation: none !important; }
       }
 
-
       /* ── 网课章节要点（公开目录 / 字幕 / 重点笔记自动提炼） ── */
       .cwb-video-outline-entry { width: auto; min-width: 46px; padding: 0 7px; white-space: nowrap; }
       .cwb-video-outline-entry:hover, .cwb-video-outline-headbtn:hover { border-color: var(--cw-clay); color: var(--cw-clay-deep); }
@@ -19133,6 +19132,7 @@ window.__ModuleLoader__.load({
       .cwb-wb-settings-recommend { border-color: color-mix(in srgb, #10b981 38%, transparent); background: color-mix(in srgb, #10b981 10%, transparent); }
       .cwb-wb-storage { display: flex; flex-direction: column; gap: 10px; font-size: 12px; }
       .cwb-wb-storage-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+      .cwb-wb-storage-top > div, .cwb-wb-storage-groups > span { display: inline-flex; align-items: baseline; gap: 6px; }
       .cwb-wb-storage-summary { font-size: 12.5px; line-height: 1.65; }
       .cwb-wb-storage-warn { padding: 8px 10px; border-radius: 10px; background: #fff4e5; color: #8a5200; border: 1px solid #f0d0a2; font-size: 12px; line-height: 1.6; }
       .cwb-wb-storage-groups { display: flex; flex-direction: column; gap: 6px; }
@@ -19417,6 +19417,234 @@ window.__ModuleLoader__.load({
       .cwb-video-ch-quiz-ans p { margin: 3px 0 0; }
       @media (max-width: 640px) { .cwb-vplayer-bilingual { bottom: 150px; max-width: 94%; } }
 
+      /* ── 白板导师（Grind 思路）：摸底 / 排课 / 听课 / 动手 / 讲一遍 / 回头补 ── */
+      .cwb-bt-root { flex: 1 1 auto; min-height: 0; min-width: 0; height: 100%; overflow-y: auto; overflow-x: hidden; padding: 14px 18px 40px; box-sizing: border-box; color: var(--cw-text, inherit); display: flex; flex-direction: column; gap: 12px; }
+      .cwb-bt-root > * { flex-shrink: 0; }
+      .cwb-bt-root *, .cwb-bt-root *::before, .cwb-bt-root *::after { box-sizing: border-box; }
+      .cwb-bt-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+      .cwb-bt-kicker { font-size: 11px; letter-spacing: .08em; color: var(--cw-muted, #6b7280); text-transform: uppercase; font-weight: 700; }
+      .cwb-bt-title { margin: 2px 0 4px; font-size: 20px; line-height: 1.25; font-weight: 750; }
+      .cwb-bt-sub { margin: 0; font-size: 12px; color: var(--cw-muted, #6b7280); line-height: 1.55; max-width: 860px; }
+      .cwb-bt-stepbar { display: flex; align-items: center; gap: 6px; overflow-x: auto; overflow-y: hidden; min-height: 46px; flex-shrink: 0; padding: 4px 0 6px; scrollbar-width: thin; }
+      .cwb-bt-step { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--cw-line, rgba(127,127,127,.24)); background: var(--cw-surface, rgba(255,255,255,.7)); color: inherit; font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; }
+      .cwb-bt-step:hover { border-color: var(--cw-accent, #b45309); }
+      .cwb-bt-step.is-active { background: var(--cw-accent, #b45309); border-color: var(--cw-accent, #b45309); color: #fff; font-weight: 700; }
+      .cwb-bt-step.is-done:not(.is-active) { border-color: rgba(46,160,101,.45); }
+      .cwb-bt-step-idx { width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; background: rgba(127,127,127,.14); }
+      .cwb-bt-step.is-active .cwb-bt-step-idx { background: rgba(255,255,255,.24); }
+      .cwb-bt-card { border: 1px solid var(--cw-line, rgba(127,127,127,.22)); background: var(--cw-surface, rgba(255,255,255,.82)); border-radius: 14px; padding: 14px 16px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
+      .cwb-bt-card h3 { margin: 0 0 8px; font-size: 15px; }
+      .cwb-bt-card p { line-height: 1.6; }
+      .cwb-bt-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 7px 12px; border-radius: 9px; border: 1px solid var(--cw-line-strong, rgba(127,127,127,.32)); background: var(--cw-surface, #fff); color: inherit; font: inherit; font-size: 12.5px; cursor: pointer; min-height: 34px; text-decoration: none; }
+      .cwb-bt-btn:hover:not(:disabled) { border-color: var(--cw-accent, #b45309); }
+      .cwb-bt-btn:disabled { opacity: .5; cursor: not-allowed; }
+      .cwb-bt-btn.is-primary { background: var(--cw-accent, #b45309); border-color: var(--cw-accent, #b45309); color: #fff; font-weight: 650; }
+      .cwb-bt-btn.is-danger { border-color: rgba(192,57,43,.45); color: #c0392b; }
+      .cwb-bt-btn.is-on { background: rgba(230,126,34,.16); border-color: #e67e22; color: #d35400; font-weight: 700; }
+      .cwb-bt-btn-sm { padding: 4px 9px; min-height: 28px; font-size: 11.5px; border-radius: 7px; }
+      .cwb-bt-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      .cwb-bt-input, .cwb-bt-textarea, .cwb-bt-select { width: 100%; border: 1px solid var(--cw-line-strong, rgba(127,127,127,.3)); border-radius: 9px; background: var(--cw-surface, #fff); color: inherit; padding: 9px 11px; font: inherit; font-size: 13px; }
+      .cwb-bt-textarea { min-height: 96px; resize: vertical; line-height: 1.6; }
+      .cwb-bt-select { width: auto; padding: 5px 8px; font-size: 12px; min-height: 30px; }
+      .cwb-bt-goal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 10px 0; }
+      .cwb-bt-goal { text-align: left; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--cw-line, rgba(127,127,127,.24)); background: var(--cw-surface, #fff); color: inherit; font: inherit; cursor: pointer; }
+      .cwb-bt-goal b { display: block; font-size: 14px; margin-bottom: 4px; }
+      .cwb-bt-goal span { display: block; font-size: 11.5px; color: var(--cw-muted, #6b7280); line-height: 1.45; }
+      .cwb-bt-goal.is-on { border-color: var(--cw-accent, #b45309); box-shadow: 0 0 0 2px color-mix(in srgb, var(--cw-accent, #b45309) 20%, transparent); background: color-mix(in srgb, var(--cw-accent, #b45309) 7%, var(--cw-surface, #fff)); }
+      .cwb-bt-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11px; background: rgba(127,127,127,.12); }
+      .cwb-bt-pill.is-warn { background: rgba(230,126,34,.14); color: #c86a12; }
+      .cwb-bt-pill.is-ok { background: rgba(46,160,101,.14); color: #24804b; }
+      .cwb-bt-pill.is-bad { background: rgba(192,57,43,.14); color: #c0392b; }
+      .cwb-bt-err { padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(192,57,43,.4); background: rgba(192,57,43,.08); font-size: 12.5px; line-height: 1.5; }
+      .cwb-bt-notice { padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(46,160,101,.35); background: rgba(46,160,101,.09); font-size: 12px; line-height: 1.5; }
+      .cwb-bt-muted { font-size: 11.5px; color: var(--cw-muted, #6b7280); line-height: 1.55; }
+      .cwb-bt-opt { display: flex; align-items: flex-start; gap: 8px; width: 100%; text-align: left; padding: 8px 10px; margin-top: 6px; border-radius: 9px; border: 1px solid var(--cw-line, rgba(127,127,127,.22)); background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; line-height: 1.5; }
+      .cwb-bt-opt.is-picked { border-color: var(--cw-accent, #b45309); background: color-mix(in srgb, var(--cw-accent, #b45309) 10%, transparent); }
+      .cwb-bt-opt.is-right { border-color: rgba(46,160,101,.65); background: rgba(46,160,101,.13); }
+      .cwb-bt-opt.is-wrong { border-color: rgba(192,57,43,.65); background: rgba(192,57,43,.12); }
+      .cwb-bt-opt-key { flex: 0 0 auto; font-weight: 700; width: 20px; }
+      .cwb-bt-unit-block { margin-top: 12px; }
+      .cwb-bt-unit-title { font-size: 12.5px; font-weight: 700; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px; color: var(--cw-muted, #555); }
+      .cwb-bt-lesson-row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; margin-bottom: 5px; border-radius: 10px; border: 1px solid var(--cw-line, rgba(127,127,127,.2)); background: var(--cw-surface, rgba(255,255,255,.8)); }
+      .cwb-bt-lesson-row.is-active { border-color: var(--cw-accent, #b45309); background: color-mix(in srgb, var(--cw-accent, #b45309) 9%, var(--cw-surface, #fff)); }
+      .cwb-bt-lesson-main { flex: 1 1 auto; min-width: 0; text-align: left; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 0; }
+      .cwb-bt-lesson-main b { display: block; font-size: 13px; line-height: 1.4; }
+      .cwb-bt-lesson-main span { display: block; font-size: 11.5px; color: var(--cw-muted, #6b7280); margin-top: 2px; line-height: 1.4; }
+
+      .cwb-bt-lesson-shell { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 12px; align-items: start; min-width: 0; }
+      .cwb-bt-side { border: 1px solid var(--cw-line, rgba(127,127,127,.22)); border-radius: 12px; background: var(--cw-surface, rgba(255,255,255,.75)); padding: 10px; max-height: 72vh; overflow: auto; }
+      .cwb-bt-side-title { font-size: 12px; font-weight: 700; margin: 0 0 6px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+      .cwb-bt-side-unit { margin: 8px 0 3px; font-size: 11px; font-weight: 700; color: var(--cw-muted, #6b7280); }
+      .cwb-bt-side-item { display: flex; width: 100%; align-items: flex-start; gap: 6px; text-align: left; border: 1px solid transparent; background: transparent; color: inherit; font: inherit; padding: 6px 7px; border-radius: 8px; cursor: pointer; font-size: 12px; line-height: 1.35; }
+      .cwb-bt-side-item:hover { background: rgba(127,127,127,.09); }
+      .cwb-bt-side-item.is-active { background: color-mix(in srgb, var(--cw-accent, #b45309) 12%, transparent); border-color: color-mix(in srgb, var(--cw-accent, #b45309) 40%, transparent); font-weight: 650; }
+      .cwb-bt-side-dot { flex: 0 0 auto; width: 16px; text-align: center; font-size: 11px; color: var(--cw-muted, #6b7280); }
+      .cwb-bt-side-item.is-done .cwb-bt-side-dot { color: #27ae60; }
+
+      .cwb-bt-lesson-main-col { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+      .cwb-bt-lesson-head { padding: 12px 14px; border: 1px solid var(--cw-line, rgba(127,127,127,.22)); border-radius: 12px; background: var(--cw-surface, rgba(255,255,255,.8)); }
+      .cwb-bt-lesson-head h3 { margin: 4px 0; font-size: 17px; line-height: 1.35; }
+      .cwb-bt-lesson-q { margin: 2px 0 0; font-size: 12.5px; color: var(--cw-muted, #5d6470); font-style: italic; }
+      .cwb-bt-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--cw-line, rgba(127,127,127,.22)); background: var(--cw-surface, rgba(255,255,255,.82)); }
+      .cwb-bt-progress { margin-left: auto; font-size: 11.5px; color: var(--cw-muted, #6b7280); font-variant-numeric: tabular-nums; }
+
+      .cwb-bt-sheet { position: relative; border-radius: 14px; border: 1px solid #d9d2c3; box-shadow: 0 4px 18px rgba(60,45,20,.07); padding: 14px 18px 18px; min-height: 240px; background-color: #fbf9f3; background-image: radial-gradient(rgba(60,50,30,.085) 1px, transparent 1px); background-size: 20px 20px; color: #20242b; font-size: 14px; }
+      .cwb-bt-sheet[data-surface="dark"] { background-color: #171d27; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); color: #e8edf5; border-color: #2d3748; box-shadow: 0 6px 20px rgba(0,0,0,.28); }
+      .cwb-bt-line { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; padding: 8px 8px 8px 2px; border-radius: 10px; margin-bottom: 4px; border: 1px solid transparent; transition: background-color .18s ease, border-color .18s ease; }
+      .cwb-bt-line.is-current { background: rgba(230,126,34,.07); border-color: rgba(230,126,34,.2); }
+      .cwb-bt-line.is-selected { background: rgba(230,126,34,.14); border-color: rgba(230,126,34,.65); }
+      .cwb-bt-line.is-flash { animation: cwbBtFlash 1.8s ease; }
+      @keyframes cwbBtFlash { 0%, 35% { box-shadow: 0 0 0 3px rgba(230,126,34,.5); } 100% { box-shadow: 0 0 0 0 rgba(230,126,34,0); } }
+      .cwb-bt-line-no { font-size: 11px; color: #8a8478; padding-top: 4px; font-variant-numeric: tabular-nums; user-select: none; text-align: right; }
+      .cwb-bt-sheet[data-surface="dark"] .cwb-bt-line-no { color: #778399; }
+      .cwb-bt-line-body { min-width: 0; overflow-wrap: anywhere; }
+      .cwb-bt-ask-inline { position: relative; margin: 6px 4px 10px 34px; padding: 11px 12px; border-radius: 12px; border: 1.5px solid #e67e22; background: #fffdf8; color: #23272e; box-shadow: 0 6px 20px rgba(230,126,34,.14); z-index: 3; font-size: 13px; }
+      .cwb-bt-ask-inline h4 { margin: 0 0 6px; font-size: 13.5px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .cwb-bt-ask-quote { padding: 7px 9px; border-left: 3px solid #e67e22; background: rgba(230,126,34,.08); border-radius: 6px; font-size: 12px; color: #5c4a32; max-height: 120px; overflow: auto; white-space: pre-wrap; margin-bottom: 8px; line-height: 1.5; }
+      .cwb-bt-ask-answer { margin-top: 10px; padding: 10px 11px; border-radius: 10px; background: rgba(230,126,34,.07); line-height: 1.7; }
+
+      .cwb-bt-text { line-height: 1.72; font-size: 14.5px; }
+      .cwb-bt-text strong { font-weight: 750; color: inherit; }
+      .cwb-bt-math { display: inline-block; max-width: 100%; vertical-align: middle; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.3em; overflow-x: auto; overflow-y: hidden; }
+      .cwb-bt-math.is-block { display: block; padding: 3px 0; }
+      .cwb-bt-math math { font-family: "Cambria Math", "STIX Two Math", math, serif; font-size: 1em; }
+      .cwb-bt-math-raw { font-family: "Cambria Math", "Times New Roman", monospace; font-size: 1.02em; background: rgba(127,127,127,.1); padding: 2px 6px; border-radius: 6px; }
+      .cwb-bt-formula-row { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(130px, .85fr); gap: 12px; align-items: center; padding: 4px 0; }
+      .cwb-bt-formula-main { position: relative; min-width: 0; padding: 2px 2px; }
+      .cwb-bt-formula-label { font-size: 11.5px; color: #7b7263; margin-bottom: 2px; }
+      .cwb-bt-sheet[data-surface="dark"] .cwb-bt-formula-label { color: #9aa7bd; }
+      .cwb-bt-formula-main.is-crossed .cwb-bt-math { position: relative; }
+      .cwb-bt-formula-main.is-crossed .cwb-bt-math::after { content: ""; position: absolute; left: -2%; right: -2%; top: 50%; height: 2.5px; background: #d43b2e; transform: rotate(-4deg); border-radius: 2px; }
+      .cwb-bt-line.is-user-crossed .cwb-bt-text, .cwb-bt-line.is-user-crossed .cwb-bt-note { text-decoration: line-through; text-decoration-color: #d43b2e; text-decoration-thickness: 2.5px; }
+      .cwb-bt-red-note { font-family: "Times New Roman", "Cambria Math", "Kaiti SC", "STKaiti", "KaiTi", serif; color: #c83228; font-size: 13.5px; line-height: 1.45; border-left: 2px solid rgba(200,50,40,.35); padding-left: 9px; }
+      .cwb-bt-sheet[data-surface="dark"] .cwb-bt-red-note { color: #ff8b7e; border-left-color: rgba(255,139,126,.45); }
+
+      .cwb-bt-plot { border: 1px solid rgba(120,110,90,.25); background: #fffdf9; border-radius: 10px; padding: 8px 10px; margin: 4px 0; color: #222; }
+      .cwb-bt-plot-title { font-size: 12px; font-weight: 650; margin-bottom: 4px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; color: #3d3a33; }
+      .cwb-bt-svg { width: 100%; height: auto; display: block; user-select: none; }
+      .cwb-bt-predict-opts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+      .cwb-bt-mismatch { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: rgba(230,126,34,.12); border-left: 3px solid #e67e22; font-size: 12.5px; line-height: 1.55; color: #5b3d12; }
+      .cwb-bt-mismatch li { margin: 3px 0; }
+
+      .cwb-bt-sim { border: 1px solid rgba(46,125,180,.28); background: rgba(46,125,180,.05); border-radius: 11px; padding: 10px 12px; margin: 4px 0; color: inherit; }
+      .cwb-bt-sheet .cwb-bt-sim { background: #f4f8fc; color: #1f2937; border-color: #bdd6ec; }
+      .cwb-bt-sheet[data-surface="dark"] .cwb-bt-sim { background: #1c2836; color: #e8edf5; border-color: #355070; }
+      .cwb-bt-sim-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+      .cwb-bt-sim-head b { font-size: 13px; }
+      .cwb-bt-sim-formula { font-size: 11.5px; color: #5b6472; margin-bottom: 6px; font-family: "Cambria Math", Georgia, serif; }
+      .cwb-bt-sheet[data-surface="dark"] .cwb-bt-sim-formula { color: #aab8cc; }
+      .cwb-bt-slider { display: grid; grid-template-columns: 118px minmax(0, 1fr) 58px; align-items: center; gap: 8px; margin: 6px 0; font-size: 12px; }
+      .cwb-bt-slider input[type="range"] { width: 100%; min-width: 0; accent-color: var(--cw-accent, #d97706); }
+      .cwb-bt-slider output { font-variant-numeric: tabular-nums; text-align: right; font-weight: 650; }
+      .cwb-bt-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+      .cwb-bt-stat { padding: 4px 8px; border-radius: 7px; background: rgba(127,127,127,.1); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+
+      .cwb-bt-check { border: 1px solid rgba(46,160,101,.35); background: rgba(46,160,101,.06); border-radius: 11px; padding: 10px 12px; margin: 4px 0; }
+      .cwb-bt-sheet .cwb-bt-check { background: #f5fbf7; border-color: #bfe3cb; color: #1f2937; }
+      .cwb-bt-sheet[data-surface="dark"] .cwb-bt-check { background: #1a2b23; border-color: #2e5d44; color: #e8edf5; }
+      .cwb-bt-check-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; color: #23854c; margin-bottom: 4px; }
+      .cwb-bt-note { border-radius: 10px; padding: 9px 12px; margin: 4px 0; border-left: 4px solid #c83228; background: rgba(200,50,40,.07); line-height: 1.6; }
+      .cwb-bt-sheet[data-surface="dark"] .cwb-bt-note { background: rgba(255,120,110,.08); }
+      .cwb-bt-note.tone-key { border-left-color: #d97706; background: rgba(217,119,6,.1); }
+      .cwb-bt-note.tone-term { border-left-color: #2563eb; background: rgba(37,99,235,.09); }
+      .cwb-bt-note-title { font-weight: 750; font-size: 13px; margin-bottom: 3px; }
+      .cwb-bt-sheet[data-surface="dark"] .cwb-bt-note .cwb-bt-text { color: inherit; }
+
+      .cwb-bt-lasso-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: visible; }
+      .cwb-bt-sheet.is-lasso .cwb-bt-lasso-layer { pointer-events: all; cursor: crosshair; touch-action: none; }
+      .cwb-bt-sheet.is-lasso .cwb-bt-line { cursor: crosshair; }
+      .cwb-bt-ask-hover { position: absolute; left: 0; top: 23px; width: 28px; padding: 1px 0; text-align: center; opacity: 0; visibility: hidden; font-size: 10px; line-height: 1.35; border-radius: 5px; border: 1px solid rgba(230,126,34,.4); background: rgba(255,250,240,.96); color: #c26112; cursor: pointer; transition: opacity .12s ease; }
+      .cwb-bt-line:hover .cwb-bt-ask-hover, .cwb-bt-line:focus-within .cwb-bt-ask-hover, .cwb-bt-ask-hover:focus-visible { opacity: 1; visibility: visible; }
+
+      .cwb-bt-stuck-item { border: 1px solid var(--cw-line, rgba(127,127,127,.22)); border-radius: 11px; padding: 10px 12px; margin-bottom: 8px; background: var(--cw-surface, rgba(255,255,255,.8)); }
+      .cwb-bt-stuck-item.is-resolved { opacity: .62; }
+      .cwb-bt-stuck-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+      .cwb-bt-stuck-title { font-weight: 650; font-size: 13px; line-height: 1.45; flex: 1 1 200px; }
+      .cwb-bt-feynman-text { padding: 12px 14px; border-radius: 11px; border: 1px solid var(--cw-line, rgba(127,127,127,.24)); background: var(--cw-surface, #fff); font-size: 14.5px; line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .cwb-bt-feynman-text mark { padding: 1px 3px; border-radius: 4px; }
+      .cwb-bt-feynman-text mark[data-mark-status="wrong"] { background: rgba(220,53,69,.2); color: #b02a37; border-bottom: 2px solid #dc3545; font-weight: 650; }
+      .cwb-bt-feynman-text mark[data-mark-status="ok"] { background: rgba(40,167,69,.16); color: #1e7e34; border-bottom: 1px solid #28a745; }
+      .cwb-bt-missing-item { padding: 8px 10px; border-radius: 8px; background: rgba(230,126,34,.12); border-left: 3px solid #e67e22; margin-bottom: 6px; font-size: 12.5px; line-height: 1.5; }
+      .cwb-bt-map-svg { width: 100%; height: auto; display: block; }
+      .cwb-bt-notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+      .cwb-bt-notes-grid ul { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; line-height: 1.6; }
+
+      .cwb-bt-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--cw-line, rgba(127,127,127,.2)); background: var(--cw-surface, rgba(255,255,255,.7)); font-size: 12px; }
+      .cwb-bt-crumb-link { background: none; border: 0; color: var(--cw-accent, #b45309); font: inherit; cursor: pointer; padding: 2px 5px; border-radius: 6px; font-weight: 600; }
+      .cwb-bt-crumb-link:hover { background: rgba(230,126,34,.1); }
+      .cwb-bt-crumb-cur { color: inherit; font-weight: 650; padding: 2px 4px; }
+      .cwb-bt-crumb-sep { color: var(--cw-muted, #8b8f99); font-size: 11px; }
+      .cwb-bt-crumb-right { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
+      .cwb-bt-step.is-optional { opacity: .78; border-style: dashed; }
+      .cwb-bt-step.is-optional.is-done { border-style: solid; }
+      .cwb-bt-flow-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 12px; border-radius: 10px; border: 1px solid rgba(230,126,34,.28); background: linear-gradient(90deg, rgba(230,126,34,.08), rgba(127,127,127,.03)); font-size: 12px; line-height: 1.55; }
+      .cwb-bt-flow-strip-main { flex: 1 1 420px; min-width: 0; }
+      .cwb-bt-flow-strip-tag { display: inline-block; font-weight: 700; margin-right: 6px; color: var(--cw-accent, #b45309); }
+      .cwb-bt-mode-inline-pill { font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(230,126,34,.32); background: rgba(230,126,34,.08); color: inherit; white-space: nowrap; }
+      .cwb-bt-mode-inline-pill[data-lesson-mode-behavior="try"] { border-color: rgba(46,125,180,.4); background: rgba(46,125,180,.1); }
+      .cwb-bt-mode-inline-pill[data-lesson-mode-behavior="teach"] { border-color: rgba(36,128,75,.45); background: rgba(36,128,75,.1); }
+      .cwb-bt-interact-card { border: 1.5px solid rgba(230,126,34,.5); background: linear-gradient(135deg, rgba(230,126,34,.1), rgba(255,255,255,.75)); }
+      .cwb-bt-interact-card.is-teach { border-color: rgba(36,128,75,.5); background: linear-gradient(135deg, rgba(36,128,75,.1), rgba(255,255,255,.78)); }
+      .cwb-bt-hub-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .cwb-bt-hub-tab { border-radius: 999px; }
+      .cwb-bt-hub-tab.is-on { border-color: var(--cw-accent, #b45309); background: rgba(230,126,34,.14); color: inherit; font-weight: 700; box-shadow: inset 0 0 0 1px rgba(230,126,34,.25); }
+      .cwb-bt-hub-pane { margin-top: 12px; }
+      .cwb-bt-hub-pane[hidden] { display: none !important; }
+      .cwb-bt-hub-pane > .cwb-bt-lesson-main-col { max-width: none; width: 100%; margin: 0; }
+      .cwb-bt-side-progress { margin-top: 8px; padding: 7px 8px; border-radius: 8px; background: rgba(127,127,127,.08); font-size: 11.5px; color: inherit; opacity: .86; }
+      .cwb-board-dock {
+        margin: 0 0 16px; border-radius: 16px; padding: 13px 18px;
+        background: var(--cw-card, #fff); border: 1px solid color-mix(in srgb, #d97706 32%, transparent);
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+        color: inherit; box-shadow: 0 10px 26px -24px rgba(180,83,9,.55);
+      }
+      .cwb-board-dock-main { flex: 1 1 340px; min-width: 0; }
+      .cwb-board-dock-kicker { font-size: 11px; opacity: .68; letter-spacing: .03em; }
+      .cwb-board-dock-title { font-size: 14.5px; font-weight: 700; margin-top: 3px; }
+      .cwb-board-dock-meta { font-size: 12px; font-weight: 500; opacity: .78; margin-left: 4px; }
+      .cwb-board-dock-sub { font-size: 12px; opacity: .8; margin-top: 3px; line-height: 1.5; }
+      .cwb-board-dock-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      .cwb-board-dock-primary, .cwb-board-dock-secondary {
+        min-height: 36px; padding: 7px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 650; cursor: pointer; font-family: inherit;
+      }
+      .cwb-board-dock-primary { border: 1px solid #b45309; background: #b45309; color: #fff; }
+      .cwb-board-dock-secondary { border: 1px solid color-mix(in srgb, currentColor 24%, transparent); background: transparent; color: inherit; }
+      .cwb-board-dock-primary:hover { filter: brightness(1.06); }
+      .cwb-board-dock-secondary:hover { background: color-mix(in srgb, currentColor 7%, transparent); }
+      .cwb-bt-home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+      .cwb-bt-home-card { border: 1px solid var(--cw-line, rgba(127,127,127,.22)); border-radius: 13px; padding: 12px 14px; background: var(--cw-surface, rgba(255,255,255,.85)); display: flex; flex-direction: column; gap: 8px; justify-content: space-between; }
+      .cwb-bt-home-card.is-main { border-color: rgba(230,126,34,.5); background: linear-gradient(135deg, rgba(230,126,34,.11), rgba(255,255,255,.9)); }
+      .cwb-bt-home-card.is-due { border-color: rgba(46,125,180,.4); background: linear-gradient(135deg, rgba(46,125,180,.08), rgba(255,255,255,.9)); }
+      .cwb-bt-fix-box { margin: -2px 0 10px 36px; padding: 10px 12px; border-radius: 11px; border: 1.5px dashed rgba(36,128,75,.55); background: rgba(40,167,69,.08); color: #1f5e3a; }
+      .cwb-bt-sheet[data-surface="dark"] .cwb-bt-fix-box { background: rgba(40,167,69,.14); color: #a9eec4; border-color: rgba(120,230,160,.5); }
+      .cwb-bt-fix-head { font-size: 11.5px; font-weight: 750; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .cwb-bt-fix-panel { margin: 6px 4px 12px 34px; padding: 10px 12px; border-radius: 11px; border: 1.5px solid #27ae60; background: #f2fbf5; color: #1f2937; font-size: 12.5px; }
+      .cwb-bt-fix-panel.is-correct { border-color: #2d7dd2; background: #f2f7ff; }
+      .cwb-bt-pace-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--cw-line, rgba(127,127,127,.18)); background: rgba(127,127,127,.04); font-size: 12px; }
+      .cwb-bt-cheat-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; padding: 8px 10px; margin-bottom: 6px; border-radius: 9px; border: 1px solid rgba(127,127,127,.14); background: rgba(255,255,255,.65); }
+      .cwb-bt-sheet-dark .cwb-bt-cheat-line { background: rgba(255,255,255,.04); }
+      .cwb-bt-mask-chip { display: inline-block; padding: 3px 9px; border-radius: 7px; border: 1px dashed rgba(180,83,9,.45); background: rgba(230,126,34,.1); color: #9a4e0a; font: inherit; font-size: 12.5px; cursor: pointer; }
+      .cwb-bt-mask-chip:hover { background: rgba(230,126,34,.2); }
+      .cwb-bt-cheat-meta { font-size: 11px; color: var(--cw-muted, #7b818c); }
+      .cwb-bt-select-xs { width: auto; max-width: 150px; padding: 4px 6px; font-size: 11.5px; min-height: 30px; border-radius: 7px; border: 1px solid var(--cw-line-strong, rgba(127,127,127,.3)); background: var(--cw-surface, #fff); color: inherit; }
+      .cwb-bt-day-input { width: 52px; padding: 4px 4px; min-height: 28px; font-size: 11.5px; border-radius: 7px; border: 1px solid var(--cw-line-strong, rgba(127,127,127,.3)); background: var(--cw-surface, #fff); color: inherit; text-align: center; }
+
+      @media (max-width: 1080px) {
+        .cwb-bt-lesson-shell { grid-template-columns: minmax(0, 1fr); }
+        .cwb-bt-side { max-height: none; padding: 8px; }
+        .cwb-bt-side-list { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+        .cwb-bt-side-unit { display: none; }
+        .cwb-bt-side-item { flex: 0 0 auto; max-width: 210px; border-color: var(--cw-line, rgba(127,127,127,.2)); }
+      }
+      @media (max-width: 720px) {
+        .cwb-bt-root { padding: 10px 10px 28px; }
+        .cwb-bt-formula-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+        .cwb-bt-red-note { border-left: 0; padding-left: 0; padding-top: 2px; border-top: 1px dashed rgba(200,50,40,.25); }
+        .cwb-bt-ask-inline { margin-left: 4px; }
+        .cwb-bt-line { grid-template-columns: 20px minmax(0, 1fr); gap: 5px; padding-right: 2px; }
+        .cwb-bt-ask-hover { display: none; }
+        .cwb-bt-slider { grid-template-columns: 96px minmax(0, 1fr) 50px; }
+      }
     `;
 
     function useSnapshot(form) {
@@ -19607,7 +19835,10 @@ window.__ModuleLoader__.load({
       background: "dsh-control-workbench.video.background",
       subtitle: "dsh-control-workbench.video.subtitle",
       fav: "dsh-control-workbench.video.favorites.v1",
+      bilingual: "dsh-control-workbench.video.bilingual",
+      smart: "dsh-control-workbench.video.smart",
     };
+    const VIDEO_LEGACY_BARE_KEYS = { bilingual: "bilingual", smart: "smart" };
     function readVideoFavorites() {
       try {
         const raw = JSON.parse(window.localStorage.getItem(VIDEO_PREFS.fav) || "[]");
@@ -19708,7 +19939,6 @@ window.__ModuleLoader__.load({
       if (h <= 0) return `${Math.max(1, m)} 分钟`;
       return m > 0 ? `${h} 小时 ${m} 分` : `${h} 小时`;
     }
-
 
     function videoFindPlayLabel(value) {
       const n = Math.max(0, Math.round(Number(value) || 0));
@@ -19920,7 +20150,6 @@ window.__ModuleLoader__.load({
       if (!video || video.source !== "url") return "本地视频";
       return isBilibiliVideoUrl(video.url) ? "B 站课程" : "在线链接";
     }
-
 
     function videoOutlineNeedsUpgrade(outline) {
       if (!outline || typeof outline !== "object") return false;
@@ -20920,6 +21149,7 @@ window.__ModuleLoader__.load({
       if (after === before) throw new Error("没有找到可写入的空行");
       const saved = await v88SaveWrongBookContent(after);
       try { window.dispatchEvent(new CustomEvent("dsh-control-workbench:wrongbook-change")); } catch { /* 忽略 */ }
+      cwbEvidenceEmitMistakeBookAdded(entry, date);
       return { ok: true, before, after, message: saved.message || "已追加到错题本记录表", row };
     }
     async function v88UndoWrongBook(before) {
@@ -26167,7 +26397,7 @@ window.__ModuleLoader__.load({
       const checkVideoFolder = async () => {
         const folder = String(draft.videoFolder || "").trim();
         if (!folder) {
-          setFolderState({ status: "error", message: "先填写网课文件夹位置，例如 D:\\网课\\专业课", info: null });
+          setFolderState({ status: "error", message: "先填写网课文件夹位置，例如 D:\\网课\\自动控制原理", info: null });
           return;
         }
         setFolderState({ status: "checking", message: "", info: null });
@@ -27572,7 +27802,7 @@ window.__ModuleLoader__.load({
                   value: draft.videoFolder || "",
                   maxLength: 260,
                   spellCheck: false,
-                  placeholder: "例如 D:\\网课\\专业课，或工作台内 06-笔记\\网课\\自动控制原理",
+                  placeholder: "例如 D:\\网课\\自动控制原理，或工作台内 06-笔记\\网课\\自动控制原理",
                   onChange: (event) => {
                     patchDraft({ videoFolder: event.target.value });
                     setFolderState({ status: "idle", message: "", info: null });
@@ -28447,32 +28677,4177 @@ window.__ModuleLoader__.load({
     }
 
     // ── v0.62：本机偏好备份与恢复（仅白名单偏好键，不含学习数据） ──
+/* === EVIDENCE PURE CORE START === */
+// ── 证据层纯函数核心（client.js 与 lib/index.js 内嵌同一份源码，自检 8h 强制字节一致；零外部依赖、零 localStorage/文件访问）──
+const CWB_EV_SCHEMA_VERSION = 1;
+const CWB_EV_VERBS = Object.freeze([
+  'answered', 'explained', 'reviewed', 'watched', 'asked', 'completed', 'reopened',
+  'confirmed', 'unconfirmed', 'skipped', 'corrected', 'retracted',
+  'profile-updated', 'profile-forgotten'
+]);
+const CWB_EV_SOURCES = Object.freeze([
+  'whiteboard', 'review-queue', 'mistake-book', 'video', 'english', 'vibe',
+  'hub-practice', 'study-flow', 'chat-skill', 'manual', 'gate', 'backfill'
+]);
+const CWB_EV_KNOWLEDGE_TYPES = Object.freeze(['formula', 'steps', 'memory', 'concept', 'design']);
+const CWB_EV_LEVELS = Object.freeze([
+  Object.freeze({ level: 0, key: 'unseen', label: '未学' }),
+  Object.freeze({ level: 1, key: 'contact', label: '接触' }),
+  Object.freeze({ level: 2, key: 'familiar', label: '熟悉' }),
+  Object.freeze({ level: 3, key: 'proficient', label: '熟练' }),
+  Object.freeze({ level: 4, key: 'mastered', label: '掌握' })
+]);
+const CWB_EV_STABILITY_MIN_DAYS = 7;
+const CWB_EV_STABILITY_MIN_SUCCESSES = 2;
+const CWB_EV_STABILITY_MIN_PROXY = 9;
+const CWB_EV_META_KEYS = Object.freeze([
+  "reportCreatedAt",
+  'corrects', 'target', 'originSource', 'originSourceLabel', 'selfReport', 'verified', 'aiGenerated',
+  'pendingObject', 'knowledgeType', 'grader', 'gateKind', 'cardId', 'reportId', 'sessionId',
+  'courseId', 'lessonId', 'lessonTitle', 'kpPath', 'note', 'reason', 'ratingKind', 'reps', 'stage',
+  'ease', 'ivl', 'lapsed', 'mode', 'interval', 'timeOfDayApprox', 'markConfirmedFromLegacy',
+  'profileId', 'profileKind', 'field', 'value', 'valueFrom', 'valueTo', 'confidence', 'sourceLabel',
+  'anchorCount', 'overriddenByUser', 'relatedEventIds', 'patch', 'patchPath', 'hintRequestId', 'passAdjustedByGate', 'finishedHint', 'hintKey'
+]);
+const CWB_EV_PRIVATE_KEY_RE = /(password|passwd|secret|token|api[_-]?key|authorization|cookie|phone|mobile|email|idcard|身份证|手机号|邮箱)/i;
+const CWB_EV_SOURCE_LABELS = Object.freeze({
+  whiteboard: '白板导师', 'review-queue': '复习队列', 'mistake-book': '错题本', video: '网课观看',
+  english: '英语学习', vibe: 'Vibe 微课', 'hub-practice': '页内练习', 'study-flow': '学习流程',
+  'chat-skill': '对话技能报告', manual: '手动记录', gate: '掌握门', backfill: '历史回填'
+});
+const CWB_EV_VERB_LABELS = Object.freeze({
+  answered: '作答', explained: '讲一遍', reviewed: '复习', watched: '接触/观看', asked: '提问/看提示',
+  completed: '确认完成', reopened: '取消完成确认', confirmed: '确认知识点', unconfirmed: '标为待确认',
+  skipped: '跳过掌握门', corrected: '更正事件', retracted: '撤回事件',
+  'profile-updated': '编辑画像', 'profile-forgotten': '遗忘画像'
+});
+
+function cwbEvCleanStr(v, maxLen) {
+  const n = typeof maxLen === 'number' ? maxLen : 300;
+  return String(v === undefined || v === null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n);
+}
+function cwbEvHash32(str, seed) {
+  let h = (seed >>> 0) || 2166136261;
+  const s = String(str);
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  h ^= h >>> 16;
+  return (Math.imul(h, 2246822507) >>> 0);
+}
+function cwbEvDeterministicUuid(seedStr) {
+  const s = String(seedStr);
+  const parts = [
+    cwbEvHash32(s, 2166136261),
+    cwbEvHash32(s + '|b', 2246822519),
+    cwbEvHash32(s + '|c', 3266489917),
+    cwbEvHash32(s + '|d', 668265263),
+    cwbEvHash32(s + '|e', 374761393),
+    cwbEvHash32(s + '|f', 1597334677)
+  ];
+  const hex = parts.map((n) => (n >>> 0).toString(16).padStart(8, '0')).join('');
+  const variant = ((parseInt(hex.slice(16, 18), 16) & 0x3f) | 0x80).toString(16).padStart(2, '0');
+  return hex.slice(0, 8) + '-' + hex.slice(8, 12) + '-4' + hex.slice(13, 16) + '-' + variant + hex.slice(18, 20) + '-' + hex.slice(20, 32);
+}
+function cwbEvNewId() {
+  try {
+    if (typeof crypto !== 'undefined' && crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  } catch (e) {}
+  return cwbEvDeterministicUuid('rand|' + Math.random() + '|' + new Date().toISOString() + '|' + Math.random());
+}
+function cwbEvIsUuid(v) {
+  return typeof v === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+}
+function cwbEvToIso(v) {
+  if (v === undefined || v === null || v === '') return null;
+  if (typeof v === 'number' && Number.isFinite(v)) {
+    const ms = v > 0 && v < 1e11 ? v * 1000 : v;
+    if (ms < 0 || ms > 4102444800000) return null;
+    const d = new Date(ms);
+    return Number.isFinite(d.getTime()) ? d.toISOString() : null;
+  }
+  if (typeof v === 'string') {
+    const s = v.trim();
+    if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(s)) {
+      const parts = s.split('-').map(Number);
+      if (parts[1] < 1 || parts[1] > 12 || parts[2] < 1 || parts[2] > 31) return null;
+      const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], 12, 0, 0, 0));
+      if (!Number.isFinite(dt.getTime()) || dt.getUTCFullYear() !== parts[0] || dt.getUTCMonth() !== parts[1] - 1 || dt.getUTCDate() !== parts[2]) return null;
+      return parts[0] + '-' + String(parts[1]).padStart(2, '0') + '-' + String(parts[2]).padStart(2, '0') + 'T12:00:00.000Z';
+    }
+    if (/^\d{10,13}$/.test(s)) return cwbEvToIso(Number(s));
+    const t = Date.parse(s);
+    return Number.isFinite(t) ? new Date(t).toISOString() : null;
+  }
+  return null;
+}
+function cwbEvDayOfIso(iso) {
+  const s = cwbEvToIso(iso);
+  return s ? s.slice(0, 10) : null;
+}
+function cwbEvCleanPath(p, fallbackLast) {
+  let arr = [];
+  if (Array.isArray(p)) arr = p.map((x) => cwbEvCleanStr(x, 80)).filter(Boolean);
+  else if (typeof p === 'string' && p.trim()) arr = p.split(/[>›]+/).map((x) => cwbEvCleanStr(x, 80)).filter(Boolean);
+  arr = arr.slice(0, 5);
+  if (!arr.length && fallbackLast) arr = [cwbEvCleanStr(fallbackLast, 80)].filter(Boolean);
+  return arr;
+}
+function cwbEvMakeKpPath(subject, chapter, point) {
+  const s = cwbEvCleanStr(subject, 60) || '未分科';
+  const c = cwbEvCleanStr(chapter, 60) || '综合';
+  const p = cwbEvCleanStr(point, 80) || s;
+  return s + '>' + c + '>' + p;
+}
+function cwbEvNormKpText(s) {
+  return String(s || '').toLowerCase().replace(/\s+/g, '').replace(/[（）()【】\[\]「」]/g, '');
+}
+function cwbEvKpKeyFromPath(pathArr) {
+  const norm = cwbEvCleanPath(pathArr).map(cwbEvNormKpText).filter(Boolean).join('>');
+  return 'kp:' + (norm || 'empty');
+}
+function cwbEvBuildKpObject(opts) {
+  const o = opts || {};
+  const path = Array.isArray(o.path) && o.path.length ? cwbEvCleanPath(o.path) : cwbEvMakeKpPath(o.subject, o.chapter, o.point).split('>');
+  const kpPathStr = cwbEvCleanStr(o.kpPath, 240) || path.join('>');
+  const cleanKpPath = cwbEvCleanPath(kpPathStr);
+  return {
+    object: {
+      type: 'knowledge-point',
+      id: cwbEvCleanStr(o.id, 160) || ('kp_' + cwbEvHash32(cleanKpPath.map(cwbEvNormKpText).join('>'), 2166136261).toString(16)),
+      path: cleanKpPath
+    },
+    metaExtra: {
+      kpPath: cleanKpPath.join('>'),
+      pendingObject: Boolean(o.pendingObject)
+    }
+  };
+}
+function cwbEvCleanResultPatch(obj) {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return undefined;
+  const out = {};
+  if (Object.prototype.hasOwnProperty.call(obj, 'success')) {
+    if (obj.success === null || typeof obj.success === 'boolean') out.success = obj.success;
+  }
+  if (Object.prototype.hasOwnProperty.call(obj, 'score')) {
+    if (obj.score === null) out.score = null;
+    else if (Number.isFinite(Number(obj.score))) out.score = Math.max(0, Math.min(100, Number(obj.score)));
+  }
+  if (Object.prototype.hasOwnProperty.call(obj, 'rating')) {
+    out.rating = obj.rating === null ? null : cwbEvCleanStr(obj.rating, 24) || null;
+  }
+  if (Object.prototype.hasOwnProperty.call(obj, 'hint_level')) {
+    const hl = Number(obj.hint_level);
+    if (Number.isFinite(hl)) out.hint_level = Math.max(0, Math.min(3, Math.round(hl)));
+  }
+  if (Object.prototype.hasOwnProperty.call(obj, 'duration_s')) {
+    if (obj.duration_s === null) out.duration_s = null;
+    else if (Number.isFinite(Number(obj.duration_s))) out.duration_s = Math.max(0, Math.min(86400, Number(obj.duration_s)));
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+function cwbEvCleanMeta(raw) {
+  const out = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+  for (const k of CWB_EV_META_KEYS) {
+    if (!Object.prototype.hasOwnProperty.call(raw, k)) continue;
+    const v = raw[k];
+    if (k === 'patch') {
+      const p = cwbEvCleanResultPatch(v);
+      if (p) out.patch = p;
+    } else if (k === 'patchPath') {
+      const p = cwbEvCleanPath(v);
+      if (p.length) out.patchPath = p;
+    } else if (k === 'relatedEventIds') {
+      if (Array.isArray(v)) {
+        const ids = v.filter((x) => typeof x === 'string' && x.length <= 80).slice(0, 20);
+        out.relatedEventIds = ids;
+      }
+    } else if (typeof v === 'boolean') {
+      out[k] = v;
+    } else if (typeof v === 'number') {
+      if (Number.isFinite(v)) out[k] = v;
+    } else if (typeof v === 'string') {
+      const s = cwbEvCleanStr(v, k === 'value' || k === 'note' || k === 'reason' ? 500 : 240);
+      if (s) out[k] = s;
+    }
+  }
+  return out;
+}
+function cwbEvStripPrivateValue(value, depth) {
+  const d = typeof depth === 'number' ? depth : 0;
+  if (d > 6) return null;
+  if (value === null || typeof value === 'number' || typeof value === 'boolean') {
+    if (typeof value === 'number' && !Number.isFinite(value)) return null;
+    return value;
+  }
+  if (typeof value === 'string') return value.length > 1000 ? value.slice(0, 1000) : value;
+  if (Array.isArray(value)) return value.slice(0, 100).map((v) => cwbEvStripPrivateValue(v, d + 1)).filter((v) => v !== undefined);
+  if (typeof value === 'object') {
+    const out = {};
+    for (const k of Object.keys(value)) {
+      if (CWB_EV_PRIVATE_KEY_RE.test(k)) continue;
+      const cv = cwbEvStripPrivateValue(value[k], d + 1);
+      if (cv !== undefined) out[k] = cv;
+    }
+    return out;
+  }
+  return undefined;
+}
+function cwbEvNormalizeEvent(raw, opts) {
+  const o = opts || {};
+  const allowDefaults = Boolean(o.allowDefaults);
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ok: false, error: '事件必须是 JSON 对象' };
+  const schema = raw.schema === undefined && allowDefaults ? CWB_EV_SCHEMA_VERSION : raw.schema;
+  if (schema !== CWB_EV_SCHEMA_VERSION) return { ok: false, error: 'schema 版本不受支持（期望 ' + CWB_EV_SCHEMA_VERSION + '，实得 ' + String(raw.schema) + '）' };
+  let id = raw.id;
+  if (id === undefined || id === '') {
+    if (!allowDefaults) return { ok: false, error: '缺少事件 id（uuid）' };
+    id = cwbEvNewId();
+  }
+  if (!cwbEvIsUuid(id)) return { ok: false, error: 'id 不是合法 uuid：' + cwbEvCleanStr(id, 50) };
+  id = id.toLowerCase();
+  let ts = cwbEvToIso(raw.ts);
+  if (!ts) {
+    if (raw.ts !== undefined && raw.ts !== null && raw.ts !== '') return { ok: false, error: 'ts 不是有效时间戳：' + cwbEvCleanStr(raw.ts, 50) };
+    if (allowDefaults && o.nowIso && cwbEvToIso(o.nowIso)) ts = cwbEvToIso(o.nowIso);
+    else return { ok: false, error: '缺少有效 ts（时间戳）' };
+  }
+  const actor = cwbEvCleanStr(raw.actor, 80) || (allowDefaults ? 'local-learner' : '');
+  if (!actor) return { ok: false, error: '缺少 actor' };
+  const verb = typeof raw.verb === 'string' ? raw.verb.trim() : '';
+  if (CWB_EV_VERBS.indexOf(verb) < 0) return { ok: false, error: 'verb 不在写死枚举内：' + cwbEvCleanStr(verb, 40) };
+  const ro = raw.object;
+  if (!ro || typeof ro !== 'object' || Array.isArray(ro)) return { ok: false, error: '缺少 object（type/id/path）' };
+  const type = typeof ro.type === 'string' ? ro.type.trim() : '';
+  if (!/^[a-z][a-z0-9-]{0,39}$/.test(type)) return { ok: false, error: 'object.type 不合法（须小写字母开头 kebab-case）：' + cwbEvCleanStr(type, 50) };
+  const path = cwbEvCleanPath(ro.path, ro.title);
+  if (!path.length) return { ok: false, error: 'object.path 面包屑不能为空' };
+  let oid = cwbEvCleanStr(ro.id, 160);
+  if (!oid) {
+    if (!allowDefaults) return { ok: false, error: '缺少 object.id' };
+    oid = 'obj_' + cwbEvHash32(path.join('>'), 2166136261).toString(16);
+  }
+  const rr = raw.result && typeof raw.result === 'object' ? raw.result : {};
+  const result = {
+    success: rr.success === true || rr.success === false ? rr.success : null,
+    score: rr.score === null || rr.score === undefined || rr.score === '' ? null : (Number.isFinite(Number(rr.score)) ? Math.max(0, Math.min(100, Number(rr.score))) : null),
+    rating: rr.rating === null || rr.rating === undefined || rr.rating === '' ? null : cwbEvCleanStr(rr.rating, 24) || null,
+    hint_level: rr.hint_level === undefined || rr.hint_level === null || rr.hint_level === '' ? 0 : (Number.isFinite(Number(rr.hint_level)) ? Math.max(0, Math.min(3, Math.round(Number(rr.hint_level)))) : 0),
+    duration_s: rr.duration_s === null || rr.duration_s === undefined || rr.duration_s === '' ? null : (Number.isFinite(Number(rr.duration_s)) ? Math.max(0, Math.min(86400, Number(rr.duration_s))) : null)
+  };
+  if (raw.result !== undefined && raw.result !== null && (typeof raw.result !== 'object' || Array.isArray(raw.result))) {
+    return { ok: false, error: 'result 必须是对象' };
+  }
+  const source = typeof raw.source === 'string' ? raw.source.trim() : '';
+  if (CWB_EV_SOURCES.indexOf(source) < 0) return { ok: false, error: 'source 不在写死枚举内：' + cwbEvCleanStr(source, 40) };
+  let evidenceRef = null;
+  if (raw.evidence_ref !== undefined && raw.evidence_ref !== null && raw.evidence_ref !== '') {
+    evidenceRef = typeof raw.evidence_ref === 'string' ? raw.evidence_ref.slice(0, 600) : JSON.stringify(cwbEvStripPrivateValue(raw.evidence_ref)).slice(0, 600);
+  }
+  const meta = cwbEvCleanMeta(raw.meta);
+  if (verb === 'corrected' && !cwbEvIsUuid(meta.corrects)) {
+    return { ok: false, error: '更正事件（corrected）必须在 meta.corrects 引用被更正事件的 uuid' };
+  }
+  if (verb === 'retracted' && !cwbEvIsUuid(meta.target)) {
+    return { ok: false, error: '撤回事件（retracted）必须在 meta.target 引用目标事件的 uuid' };
+  }
+  const event = {
+    schema: CWB_EV_SCHEMA_VERSION,
+    id: id,
+    ts: ts,
+    actor: actor,
+    verb: verb,
+    object: { type: type, id: oid, path: path },
+    result: result,
+    source: source,
+    evidence_ref: evidenceRef,
+    meta: meta
+  };
+  return { ok: true, event: event };
+}
+function cwbEvMakeEvent(input, nowIso) {
+  const r = cwbEvMakeEventSafe(input, nowIso);
+  if (!r.ok) throw new Error('cwbEvMakeEvent 参数错误：' + r.error);
+  return r.event;
+}
+function cwbEvMakeEventSafe(input, nowIso) {
+  const o = input || {};
+  let obj = o.object;
+  if (!obj || typeof obj !== 'object') {
+    const p = cwbEvCleanPath(o.path || o.kpPath || o.title || '综合');
+    obj = { type: o.objectType || 'knowledge-point', id: o.objectId || ('kp_' + cwbEvHash32(p.join('>'), 2166136261).toString(16)), path: p };
+  } else {
+    obj = { type: obj.type || o.objectType || 'knowledge-point', id: obj.id || o.objectId, path: obj.path || obj.title || o.path || o.kpPath };
+  }
+  const raw = {
+    schema: CWB_EV_SCHEMA_VERSION,
+    id: o.id || cwbEvNewId(),
+    ts: o.ts || nowIso || new Date().toISOString(),
+    actor: o.actor || 'local-learner',
+    verb: o.verb,
+    object: obj,
+    result: o.result || {},
+    source: o.source || 'manual',
+    evidence_ref: o.evidence_ref === undefined ? null : o.evidence_ref,
+    meta: o.meta || {}
+  };
+  return cwbEvNormalizeEvent(raw, { allowDefaults: true, nowIso: nowIso || new Date().toISOString() });
+}
+function cwbEvSerializeEvent(ev) {
+  const r = cwbEvNormalizeEvent(ev, { allowDefaults: false });
+  return JSON.stringify(r.ok ? r.event : ev);
+}
+function cwbEvEventKpKey(e) {
+  if (e && e.meta && typeof e.meta.kpPath === 'string' && e.meta.kpPath.trim()) {
+    const p = cwbEvCleanPath(e.meta.kpPath);
+    if (p.length) return cwbEvKpKeyFromPath(p);
+  }
+  return cwbEvKpKeyFromPath(e.object.path);
+}
+function cwbEvKpDisplayFromKey(kpKey, fallbackPath) {
+  if (fallbackPath && fallbackPath.length) return { title: fallbackPath[fallbackPath.length - 1], path: fallbackPath.slice() };
+  return { title: String(kpKey || '').slice(3, 40), path: [String(kpKey || '').slice(3, 40)] };
+}
+function cwbEvIsMixedReviewEvent(e) {
+  if (!e) return false;
+  if (e.source === 'review-queue' || e.source === 'mistake-book') return true;
+  if (e.meta && ['mixed', 'mistake-redo', 'spaced-review', 'delayed-check'].indexOf(e.meta.gateKind) >= 0) return true;
+  if (e.verb === 'reviewed' && (!e.meta || e.meta.grader !== 'self-rating')) return true;
+  return false;
+}
+function cwbEvClassifyRecord(rec) {
+  const e = rec.effEvent || rec.event;
+  const meta = e.meta || {};
+  const r = e.result || {};
+  const hint = r.hint_level || 0;
+  if (rec.lifecycle === 'retracted') return { role: 'excluded', reason: '已撤回（逻辑失效，原始行保留在日志中）' };
+  if (e.verb === 'corrected') return { role: 'audit', reason: '更正记录：已按 meta.patch 覆盖原事件 ' + String(meta.corrects || '').slice(0, 8) };
+  if (e.verb === 'retracted') return { role: 'audit', reason: '撤回记录：已使目标事件 ' + String(meta.target || '').slice(0, 8) + ' 失效' };
+  if (e.verb === 'confirmed' || e.verb === 'unconfirmed') return { role: 'audit', reason: e.verb === 'confirmed' ? '确认知识点纳入掌握统计（动作本身已写事件）' : '将知识点标记为待确认（移出掌握统计）' };
+  if (e.verb === 'profile-updated') return { role: 'audit', reason: '画像编辑/导入记录（只挂证据引用，本身不作为掌握学习证据）' };
+  if (e.verb === 'profile-forgotten') return { role: 'audit', reason: '画像遗忘记录（移出画像展示，本身不参与掌握统计）' };
+  if (!rec.confirmed) return { role: 'excluded', reason: '待确认知识点·未纳入掌握统计（点「确认纳入」后重放计入）' };
+  if (meta.selfReport === true) {
+    return e.verb === 'watched'
+      ? { role: 'contact', reason: '自我申报接触记录（只计接触，不计硬作答证据）' }
+      : { role: 'neutral', reason: '自我申报/反思记录（selfReport）·不计入硬独立作答或讲一遍证据' };
+  }
+  if (e.verb === 'skipped') return { role: 'skip', reason: '跳过掌握门（已留痕写事件；不解锁强提示、不改变掌握等级）' };
+  if (e.verb === 'reopened') return { role: 'neutral', reason: '取消课节完成确认（已写事件，课节完成状态重放扣减）' };
+  const verifiedFalse = meta.verified === false;
+  if (verifiedFalse || meta.aiGenerated === true) return { role: 'excluded', reason: 'AI 生成·未核验（无有效资料锚点出处）·仅留时间线备查，不计入掌握升级或降级证据' };
+  const isSelfGrader = meta.grader === 'self-rating' || meta.grader === 'srs-self-check' || meta.grader === 'keyword-match-local';
+  if (e.verb === 'watched') {
+    return { role: 'contact', reason: '接触证据（听过白板/看过网课）→ 支撑「接触」' };
+  }
+  if (e.verb === 'completed') {
+    if (e.object.type === 'lesson' || e.object.type === 'course') {
+      return { role: 'contact', reason: '手动确认课节完成（计课节完成与接触，不自动判熟练/掌握）' };
+    }
+    return { role: 'neutral', reason: '完成记录（非课节掌握对象，计时间线与用量）' };
+  }
+  if (e.verb === 'asked') {
+    if (hint >= 3) return { role: 'contact', reason: '查看完整解法（hint_level=3，已看答案）·后续作答降级' };
+    if (hint === 2) return { role: 'contact', reason: '查看关键一步提示（hint_level=2）·仅作接触' };
+    return { role: 'neutral', reason: hint === 1 ? '查看思路引导（hint_level=1）·提问求助留痕' : '提问/求助留痕' };
+  }
+  if (e.verb === 'explained') {
+    if (r.success === true) {
+      if (hint >= 3) return { role: 'excluded', reason: '讲一遍时已看完整答案（hint_level=3）·不计入' };
+      if (verifiedFalse || meta.grader === 'keyword-match-local') return { role: 'neutral', reason: '讲一遍来源未核验（AI 未核验/关键词匹配）·不计熟练讲一遍硬门槛' };
+      return { role: 'explain', reason: '讲一遍通过（判分核验）→ 计入「熟练」组合证据' };
+    }
+    if (r.success === false) return { role: 'explain-fail', reason: '讲一遍未通过（覆盖不足或有错误点）·复位讲一遍通过计数' };
+    return { role: 'neutral', reason: '讲一遍记录' };
+  }
+  if (e.verb === 'answered' || e.verb === 'reviewed') {
+    if (r.success === false) return { role: 'fail', reason: e.verb === 'reviewed' ? '复习未通过' : '作答错误（有效答错触发降级检查）' };
+    if (r.success === true) {
+      if (verifiedFalse) return { role: 'excluded', reason: '作答来源未核验（AI 生成未核验等）·不计掌握证据' };
+      if (isSelfGrader) return { role: 'neutral', reason: '自评闪卡/自我判分·不计独立做对硬证据（计复习活动）' };
+      if (hint >= 3) return { role: 'excluded', reason: '已看完整答案后做对（hint_level=3）·作答证据降级，不计入' };
+      if (hint === 2) return { role: 'contact', reason: '借助关键一步提示做对（hint_level=2）·证据降级仅计接触' };
+      if (hint === 1) return { role: 'familiar-only', reason: '思路提示后做对（hint_level=1）·最高只计「熟悉」' };
+      return {
+        role: 'independent',
+        reason: e.verb === 'reviewed' ? '无提示独立复习做对' : '无提示独立做对',
+        mixedEligible: cwbEvIsMixedReviewEvent(e)
+      };
+    }
+  }
+  return { role: 'neutral', reason: '其他留痕事件' };
+}
+function cwbEvReplay(rawEvents) {
+  const input = Array.isArray(rawEvents) ? rawEvents : [];
+  const byId = new Map();
+  let duplicateCount = 0;
+  let invalidSkipped = 0;
+  for (const item of input) {
+    const norm = cwbEvNormalizeEvent(item, { allowDefaults: false });
+    if (!norm.ok) { invalidSkipped++; continue; }
+    const ev = norm.event;
+    if (byId.has(ev.id)) { duplicateCount++; continue; }
+    byId.set(ev.id, ev);
+  }
+  const allUnique = Array.from(byId.values()).sort((a, b) => (a.ts === b.ts ? (a.id < b.id ? -1 : a.id > b.id ? 1 : 0) : (a.ts < b.ts ? -1 : 1)));
+  const retractTargets = new Set();
+  const correctionsByTarget = new Map();
+  for (const ev of allUnique) {
+    if (ev.verb === 'retracted') {
+      if (ev.meta.target && !retractTargets.has(ev.meta.target)) retractTargets.add(ev.meta.target);
+    } else if (ev.verb === 'corrected') {
+      const tid = ev.meta.corrects;
+      if (!correctionsByTarget.has(tid)) correctionsByTarget.set(tid, []);
+      correctionsByTarget.get(tid).push(ev);
+    }
+  }
+  const pendingMap = Object.create(null);
+  const explicitDecision = Object.create(null);
+  const pendingFlagSeen = Object.create(null);
+  for (const ev of allUnique) {
+    const kpKey = cwbEvEventKpKey(ev);
+    if (ev.verb === 'confirmed') explicitDecision[kpKey] = false;
+    else if (ev.verb === 'unconfirmed') explicitDecision[kpKey] = true;
+    else if (ev.meta && ev.meta.pendingObject === true) pendingFlagSeen[kpKey] = true;
+  }
+  for (const k of Object.keys(pendingFlagSeen)) pendingMap[k] = true;
+  for (const k of Object.keys(explicitDecision)) pendingMap[k] = explicitDecision[k];
+  const records = [];
+  const effectiveEvents = [];
+  let retractedCount = 0;
+  for (const ev of allUnique) {
+    const kpKey = cwbEvEventKpKey(ev);
+    const confirmed = pendingMap[kpKey] !== true;
+    let lifecycle = 'active';
+    if (retractTargets.has(ev.id)) { lifecycle = 'retracted'; retractedCount++; }
+    if (ev.verb === 'corrected' || ev.verb === 'retracted') lifecycle = 'audit';
+    let eff = Object.assign({}, ev, { object: Object.assign({}, ev.object, { path: ev.object.path.slice() }), result: Object.assign({}, ev.result), meta: Object.assign({}, ev.meta) });
+    const corrList = correctionsByTarget.get(ev.id) || [];
+    let correctedBy = [];
+    if (corrList.length && ev.verb !== 'corrected' && ev.verb !== 'retracted' && lifecycle !== 'retracted') {
+      for (const c of corrList) {
+        if (c.meta.patch) eff.result = Object.assign({}, eff.result, c.meta.patch);
+        if (c.meta.patchPath && c.meta.patchPath.length) eff.object = Object.assign({}, eff.object, { path: c.meta.patchPath.slice() });
+        correctedBy.push(c.id);
+      }
+      eff.meta = Object.assign({}, eff.meta, { corrected: true });
+    }
+    const rec = {
+      id: ev.id, ts: ev.ts, event: ev, effEvent: eff, lifecycle: lifecycle,
+      confirmed: confirmed, kpKey: kpKey, correctedBy: correctedBy, originalResult: ev.result
+    };
+    const cls = cwbEvClassifyRecord(rec);
+    rec.role = cls.role;
+    rec.reason = cls.reason;
+    rec.mixedEligible = Boolean(cls.mixedEligible);
+    rec.countedInMastery = ['contact', 'familiar-only', 'independent', 'explain', 'fail'].indexOf(cls.role) >= 0;
+    records.push(rec);
+    if (lifecycle === 'active' && ev.verb !== 'corrected' && ev.verb !== 'retracted') effectiveEvents.push(eff);
+  }
+  return {
+    schema: CWB_EV_SCHEMA_VERSION,
+    totalInput: input.length,
+    totalUnique: allUnique.length,
+    duplicateCount: duplicateCount,
+    invalidSkipped: invalidSkipped,
+    retractedCount: retractedCount,
+    correctionCount: correctionsByTarget.size,
+    allEvents: allUnique,
+    records: records,
+    effectiveEvents: effectiveEvents,
+    pendingByKp: pendingMap
+  };
+}
+function cwbEvDeriveMasteryForKp(kpKey, recs, displayHint, confirmedFlag) {
+  let indepSinceFail = 0;
+  let explainSinceFail = 0;
+  let totalIndepSuccess = 0;
+  let prevIndepTs = null;
+  let lastIndepTs = null;
+  let intervalDaysAtLastIndep = null;
+  let failStreak = 0;
+  let successSinceFail = false;
+  let hasContact = false;
+  let hasFamiliarPass = false;
+  let masteryReproofOk = false;
+  let reproofEventId = null;
+  let level = 0;
+  let peakLevel = 0;
+  let levelUpIds = [];
+  let indepIdsWindow = [];
+  let explainIdsWindow = [];
+  let skippedCount = 0;
+  let lastEventAt = null;
+  let lastSuccessAt = null;
+  const hist = [];
+  const eligible = [];
+  for (const rec of recs) {
+    const e = rec.effEvent;
+    lastEventAt = e.ts;
+    eligible.push(rec.id);
+    if (rec.role === 'contact') {
+      hasContact = true;
+    } else if (rec.role === 'familiar-only') {
+      hasFamiliarPass = true;
+      failStreak = 0;
+      successSinceFail = true;
+      levelUpIds = [rec.id];
+    } else if (rec.role === 'explain') {
+      hasFamiliarPass = true;
+      explainSinceFail += 1;
+      failStreak = 0;
+      successSinceFail = true;
+      explainIdsWindow = explainIdsWindow.concat([rec.id]).slice(-3);
+      levelUpIds = indepIdsWindow.concat(explainIdsWindow).slice(-5);
+    } else if (rec.role === 'explain-fail') {
+      explainSinceFail = 0;
+      explainIdsWindow = [];
+      masteryReproofOk = false;
+      reproofEventId = null;
+      if (level >= 3) level = 2;
+      levelUpIds = [rec.id];
+      peakLevel = Math.max(peakLevel, level);
+      hist.push({ id: rec.id, ts: e.ts, level: level, why: 'explain-fail' });
+      continue;
+    } else if (rec.role === 'independent') {
+      hasFamiliarPass = true;
+      failStreak = 0;
+      successSinceFail = true;
+      indepSinceFail += 1;
+      totalIndepSuccess += 1;
+      indepIdsWindow = indepIdsWindow.concat([rec.id]).slice(-3);
+      const tsMs = Date.parse(e.ts);
+      if (prevIndepTs !== null) intervalDaysAtLastIndep = Math.floor((tsMs - prevIndepTs) / 86400000 * 100) / 100;
+      prevIndepTs = tsMs;
+      lastIndepTs = tsMs;
+      lastSuccessAt = e.ts;
+      const daysGap = intervalDaysAtLastIndep !== null ? intervalDaysAtLastIndep : 0;
+      const proxy = Math.round((daysGap + totalIndepSuccess) * 100) / 100;
+      if (indepSinceFail >= 1 && explainSinceFail >= 1 && rec.mixedEligible && daysGap >= CWB_EV_STABILITY_MIN_DAYS && totalIndepSuccess >= CWB_EV_STABILITY_MIN_SUCCESSES && proxy >= CWB_EV_STABILITY_MIN_PROXY) {
+        masteryReproofOk = true;
+        reproofEventId = rec.id;
+      }
+      levelUpIds = (reproofEventId ? [reproofEventId] : []).concat(indepIdsWindow, explainIdsWindow).filter((x, i, a) => a.indexOf(x) === i).slice(0, 6);
+    } else if (rec.role === 'fail') {
+      failStreak += 1;
+      successSinceFail = false;
+      const prevLevel = level;
+      indepSinceFail = 0;
+      explainSinceFail = 0;
+      indepIdsWindow = [];
+      explainIdsWindow = [];
+      masteryReproofOk = false;
+      reproofEventId = null;
+      let cap = level;
+      if (prevLevel >= 3) cap = failStreak >= 2 ? 1 : 2;
+      else if (failStreak >= 2) cap = 1;
+      const naturalNow = Math.max(hasContact ? 1 : 0, (hasFamiliarPass && successSinceFail) ? 2 : 0);
+      level = Math.min(Math.max(hasFamiliarPass ? 2 : 0, hasContact ? 1 : 0), cap);
+      peakLevel = Math.max(peakLevel, prevLevel);
+      levelUpIds = [rec.id];
+      hist.push({ id: rec.id, ts: e.ts, level: level, why: 'fail' });
+      continue;
+    } else if (rec.role === 'skip') {
+      skippedCount += 1;
+    }
+    let natural = 0;
+    if (indepSinceFail >= 1 && explainSinceFail >= 1) natural = masteryReproofOk ? 4 : 3;
+    else if (hasFamiliarPass && (failStreak === 0 || successSinceFail)) natural = 2;
+    else if (hasContact) natural = 1;
+    level = Math.max(level, natural);
+    peakLevel = Math.max(peakLevel, level);
+    hist.push({ id: rec.id, ts: e.ts, level: level });
+  }
+  const lp = CWB_EV_LEVELS[level];
+  const confirmed = confirmedFlag !== false;
+  const titleInfo = displayHint && displayHint.path ? displayHint : { title: (displayHint && displayHint.title) || kpKey, path: displayHint && displayHint.path || [kpKey] };
+  const supportingIds = levelUpIds.length ? levelUpIds : (lastEventAt && level > 0 ? eligible.slice(-3) : (level === 0 && eligible.length ? [eligible[0]] : []));
+  const base = {
+    kpKey: kpKey, title: titleInfo.title || (titleInfo.path && titleInfo.path[titleInfo.path.length - 1]) || kpKey,
+    path: titleInfo.path || [], confirmed: confirmed, level: level, levelKey: lp.key, levelLabel: lp.label,
+    peakLevel: peakLevel, lastEventAt: lastEventAt, lastSuccessAt: lastSuccessAt,
+    lastIndepSuccessTs: lastIndepTs, intervalDaysAtLastIndep: intervalDaysAtLastIndep,
+    independentSuccessTotal: totalIndepSuccess, indepSinceFail: indepSinceFail, explainSinceFail: explainSinceFail,
+    failStreak: failStreak, skippedCount: skippedCount, hasContact: hasContact, hasFamiliarPass: hasFamiliarPass,
+    masteryReproofOk: masteryReproofOk, supportingEventIds: supportingIds, totalRelatedEvents: recs.length,
+    stabilityBasis: { intervalDaysAtLastIndep: intervalDaysAtLastIndep, independentSuccessTotal: totalIndepSuccess, proxy: intervalDaysAtLastIndep !== null ? Math.round((intervalDaysAtLastIndep + totalIndepSuccess) * 100) / 100 : totalIndepSuccess }
+  };
+  const g2 = cwbEvGateCheck(base, 2);
+  const g3 = cwbEvGateCheck(base, 3);
+  const g4 = cwbEvGateCheck(base, 4);
+  base.gateFamiliar = { pass: g2.pass, missing: g2.missing, nextSteps: g2.nextSteps };
+  base.gateProficient = { pass: g3.pass, missing: g3.missing, nextSteps: g3.nextSteps };
+  base.gateMastered = { pass: g4.pass, missing: g4.missing, nextSteps: g4.nextSteps, stabilityNote: g4.stabilityNote };
+  return base;
+}
+function cwbEvDeriveAllMastery(replayResult) {
+  const replay = replayResult && replayResult.records ? replayResult : cwbEvReplay(replayResult);
+  const groups = new Map();
+  for (const rec of replay.records) {
+    if (rec.event.verb === 'corrected' || rec.event.verb === 'retracted' || rec.event.verb === 'confirmed' || rec.event.verb === 'unconfirmed' || rec.event.verb === 'profile-updated' || rec.event.verb === 'profile-forgotten') continue;
+    const key = rec.kpKey;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(rec);
+  }
+  const kpKeys = new Set();
+  for (const rec of replay.records) {
+    if (rec.event.verb === 'profile-updated' || rec.event.verb === 'profile-forgotten') continue;
+    kpKeys.add(rec.kpKey);
+  }
+  for (const k of Array.from(kpKeys)) if (!groups.has(k)) groups.set(k, []);
+  const points = [];
+  const byKp = Object.create(null);
+  for (const [k, list] of groups.entries()) {
+    const firstNonEmpty = list.find((r) => r.effEvent.object.path && r.effEvent.object.path.length);
+    const pArr = firstNonEmpty ? firstNonEmpty.effEvent.object.path : [k];
+    const metaKpPath = firstNonEmpty && firstNonEmpty.effEvent.meta && firstNonEmpty.effEvent.meta.kpPath ? cwbEvCleanPath(firstNonEmpty.effEvent.meta.kpPath) : pArr;
+    const hint = { title: metaKpPath[metaKpPath.length - 1], path: metaKpPath };
+    const m = cwbEvDeriveMasteryForKp(k, list, hint, replay.pendingByKp[k] !== true);
+    m.timeline = list.map((r) => r.id).slice().reverse();
+    points.push(m);
+    byKp[k] = m;
+  }
+  points.sort((a, b) => String(b.lastEventAt || '').localeCompare(String(a.lastEventAt || '')) || a.kpKey.localeCompare(b.kpKey));
+  const dist = [0, 0, 0, 0, 0];
+  let confirmedCount = 0;
+  let unconfirmedCount = 0;
+  for (const p of points) {
+    if (p.confirmed) { confirmedCount++; dist[p.level]++; }
+    else unconfirmedCount++;
+  }
+  return { points: points, byKp: byKp, dist: dist, confirmedCount: confirmedCount, unconfirmedCount: unconfirmedCount, totalKps: points.length };
+}
+function cwbEvGateCheck(m, targetLevel, nowTs) {
+  const target = Math.max(1, Math.min(4, Number(targetLevel) || 3));
+  const cur = m || { level: 0, indepSinceFail: 0, explainSinceFail: 0, independentSuccessTotal: 0, failStreak: 0 };
+  const missing = [];
+  const nextSteps = [];
+  const pushMiss = (key, label, need, have, unit) => {
+    const gap = Math.max(0, Math.round((need - have) * 100) / 100);
+    if (gap > 0) missing.push({ key: key, label: label, need: need, have: have, gap: gap, unit: unit || '次' });
+  };
+  if (target >= 2) {
+    if (!cur.hasFamiliarPass && Number(cur.level) < 2) {
+      pushMiss('familiar-pass', '单项回考或变式题通过', 1, 0, '次');
+      nextSteps.push('做 1 道本知识点的单项回考或变式题并独立做对（通过后最高到「熟悉」，再到熟练需另过双门槛）');
+    }
+  }
+  if (target >= 3) {
+    const indepHave = Number(cur.indepSinceFail) || 0;
+    const expHave = Number(cur.explainSinceFail) || 0;
+    pushMiss('independent', '无提示独立做对（自最近失败后）', 1, indepHave, '次');
+    pushMiss('explain', '讲一遍通过（未看完整答案且经批改核验）', 1, expHave, '次');
+    if (!indepHave) nextSteps.push(cur.failStreak > 0 ? '上一次作答未通过已复位熟练进度：请先在掌握门重做 1 道无提示判分卡（不要点看答案）' : '到「掌握门」完成 1 道无提示判分卡并做对（hint_level=0）');
+    if (!expHave) nextSteps.push('点「讲一遍」脱稿讲清本知识点，拿到「结构化批改通过」（覆盖点明确、无错误点，缺失点 ≤1）');
+    if (cur.failStreak >= 2) nextSteps.push('已连续 ' + cur.failStreak + ' 次答错，建议先用提示阶梯 L1（只问思路）回看板书锚点再独立作答');
+  }
+  if (target >= 4) {
+    const profPass = indepOkForMastery(cur) && (Number(cur.explainSinceFail) || 0) >= 1;
+    if (!profPass) nextSteps.push('先补齐上方「熟练」缺口（掌握必须建立在当前状态已达熟练之上）');
+    const reproofDone = Boolean(cur.masteryReproofOk);
+    if (!reproofDone) {
+      const lastIndepMs = cur.lastIndepSuccessTs ? Number(cur.lastIndepSuccessTs) : null;
+      const refNow = typeof nowTs === 'number' ? nowTs : lastIndepMs;
+      const daysSince = lastIndepMs !== null && refNow !== null ? Math.max(0, Math.round((refNow - lastIndepMs) / 864000) / 10) : null;
+      const gapDays = daysSince === null ? CWB_EV_STABILITY_MIN_DAYS : Math.max(0, Math.ceil(CWB_EV_STABILITY_MIN_DAYS - daysSince));
+      const indepTotal = Number(cur.independentSuccessTotal) || 0;
+      pushMiss('mixed-reproof', '间隔 ≥7 天后的混合练习/错题重做无提示做对', 1, 0, '次');
+      pushMiss('stability-days', '距上次无提示成功间隔天数（稳定性近似口径）', CWB_EV_STABILITY_MIN_DAYS, daysSince === null ? 0 : daysSince, '天');
+      pushMiss('stability-count', '累计无提示独立成功次数（稳定性近似口径）', CWB_EV_STABILITY_MIN_SUCCESSES, indepTotal, '次');
+      if (daysSince !== null && daysSince < CWB_EV_STABILITY_MIN_DAYS) {
+        nextSteps.push('时间未到：距上次无提示独立成功仅 ' + daysSince + ' 天，还需约 ' + gapDays + ' 天满 7 天后到「复习队列 / 错题重做 / 混合练习」再独立做对 1 次（今天先复习其他到期项，不靠刷题提前升级）');
+      } else {
+        nextSteps.push('到「复习队列 / 错题重做 / 混合练习」做 1 道本知识点的复证题（不看提示独立做对），且累计独立成功达 2 次即可达「掌握」');
+      }
+    }
+  }
+  return {
+    pass: missing.length === 0,
+    targetLevel: target,
+    targetLabel: CWB_EV_LEVELS[target].label,
+    currentLevel: Number(cur.level) || 0,
+    currentLabel: CWB_EV_LEVELS[Number(cur.level) || 0].label,
+    missing: missing,
+    nextSteps: Array.from(new Set(nextSteps)).slice(0, 5),
+    supportingEventIds: (cur.supportingEventIds || []).slice(0, 8),
+    stabilityNote: '稳定性近似口径（暂无 FSRS）：距上次成功天数 + 累计无提示独立成功次数（达标：间隔 ≥7 天、成功 ≥2 次、近似值 ≥9）'
+  };
+}
+function indepOkForMastery(cur) {
+  return (Number(cur.indepSinceFail) || 0) >= 1;
+}
+function cwbEvDeriveCockpit(events, replayResult, allMastery) {
+  const replay = replayResult && replayResult.effectiveEvents ? replayResult : cwbEvReplay(events);
+  const mAll = allMastery || cwbEvDeriveAllMastery(replay);
+  const eff = replay.effectiveEvents;
+  const masteredCount = mAll.dist[4] || 0;
+  const familiarPlus = (mAll.dist[2] || 0) + (mAll.dist[3] || 0) + masteredCount;
+  const masteryVal = mAll.confirmedCount > 0 ? Math.round((masteredCount / mAll.confirmedCount) * 1000) / 10 : null;
+  const coverageVal = mAll.confirmedCount > 0 ? Math.round((familiarPlus / mAll.confirmedCount) * 1000) / 10 : null;
+  const reviews = eff.filter((e) => e.verb === 'reviewed');
+  const ratedReviews = reviews.filter((e) => e.result.success === true || e.result.success === false);
+  const reviewPass = ratedReviews.filter((e) => e.result.success === true).length;
+  const reviewVal = ratedReviews.length > 0 ? Math.round((reviewPass / ratedReviews.length) * 100) : null;
+  const wrongByObj = new Map();
+  for (const e of eff) {
+    if (e.verb !== 'answered' && e.verb !== 'reviewed') continue;
+    const key = (e.object.id ? 'obj:' + e.object.id : '') + '|' + cwbEvEventKpKey(e);
+    if (!wrongByObj.has(key)) wrongByObj.set(key, { firstFailTs: null, remediated: false });
+    const slot = wrongByObj.get(key);
+    if (e.result.success === false && (slot.firstFailTs === null || e.ts < slot.firstFailTs)) slot.firstFailTs = e.ts;
+  }
+  for (const e of eff) {
+    if ((e.verb !== 'answered' && e.verb !== 'reviewed') || e.result.success !== true || e.result.hint_level > 0) continue;
+    const kpKey = cwbEvEventKpKey(e);
+    for (const [k, slot] of wrongByObj.entries()) {
+      if (slot.firstFailTs && e.ts > slot.firstFailTs && k.slice(k.indexOf('|') + 1) === kpKey) slot.remediated = true;
+    }
+  }
+  let wrongTotal = 0;
+  let wrongRemediated = 0;
+  for (const slot of wrongByObj.values()) {
+    if (slot.firstFailTs) { wrongTotal++; if (slot.remediated) wrongRemediated++; }
+  }
+  const wrongVal = wrongTotal > 0 ? Math.round((wrongRemediated / wrongTotal) * 100) : null;
+  return {
+    mastery: {
+      key: 'mastery', label: '掌握知识点占比', value: masteryVal, unit: '%', sample: mAll.confirmedCount,
+      detail: mAll.confirmedCount > 0 ? ('五级分布：未学 ' + mAll.dist[0] + ' · 接触 ' + mAll.dist[1] + ' · 熟悉 ' + mAll.dist[2] + ' · 熟练 ' + mAll.dist[3] + ' · 掌握 ' + masteredCount + '（另有待确认 ' + mAll.unconfirmedCount + ' 个未计入）') : ('暂无已确认知识点证据（待确认 ' + mAll.unconfirmedCount + ' 个未计入）'),
+      note: '事件重放派生：已确认知识点中达「掌握」（≥7 天延迟混合复证）的占比；不做单一百分比黑箱'
+    },
+    review_completion: {
+      key: 'review_completion', label: '复习通过率（事件）', value: reviewVal, unit: '%', sample: ratedReviews.length, totalReviews: reviews.length,
+      detail: '复习判分通过 ' + reviewPass + ' / 有效判分复习 ' + ratedReviews.length + ' 次（另有无对错复习记录 ' + (reviews.length - ratedReviews.length) + ' 条）',
+      note: '事件重放派生：复习事件中明确判对的比例（自评复习计入此活动率，但不算硬独立做对）'
+    },
+    wrong_pass_rate: {
+      key: 'wrong_pass_rate', label: '错题复做纠正率', value: wrongVal, unit: '%', sample: wrongTotal,
+      detail: '曾答错知识点中后续无提示做对的比例：' + wrongRemediated + ' / ' + wrongTotal,
+      note: '事件重放派生：按知识点归组，首次有效答错之后出现 hint_level=0 的独立答对记为已纠正'
+    },
+    coverage: {
+      key: 'coverage', label: '熟悉以上覆盖率', value: coverageVal, unit: '%', sample: mAll.confirmedCount,
+      detail: '已确认知识点达「熟悉」及以上 ' + familiarPlus + ' / ' + mAll.confirmedCount,
+      note: '事件重放派生：已确认知识点中达到「熟悉 / 熟练 / 掌握」的比例（原旧口径无覆盖率样本）'
+    }
+  };
+}
+function cwbEvDeriveMistakeView(effectiveEvents) {
+  const list = (Array.isArray(effectiveEvents) ? effectiveEvents : []).slice().sort((a, b) => (a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : (a.id < b.id ? -1 : 1)));
+  const wrongs = [];
+  for (const e of list) {
+    if ((e.verb !== 'answered' && e.verb !== 'reviewed') || e.result.success !== false) continue;
+    const kpKey = cwbEvEventKpKey(e);
+    const title = e.object.path[e.object.path.length - 1] || e.object.id;
+    let remediatedAt = null;
+    for (const after of list) {
+      if (after.ts <= e.ts) continue;
+      if ((after.verb !== 'answered' && after.verb !== 'reviewed') || after.result.success !== true || (after.result.hint_level || 0) > 0) continue;
+      if (cwbEvEventKpKey(after) === kpKey) { remediatedAt = after.ts; break; }
+    }
+    wrongs.push({
+      id: e.id, eventId: e.id, objectId: e.object.id, ts: e.ts, source: e.source,
+      originSource: (e.meta && e.meta.originSource) || e.source,
+      sourceLabel: CWB_EV_SOURCE_LABELS[(e.meta && e.meta.originSource) || e.source] || CWB_EV_SOURCE_LABELS[e.source] || e.source,
+      isBackfill: e.source === 'backfill',
+      kpKey: kpKey, title: title, path: e.object.path.slice(), summary: e.evidence_ref || title,
+      reason: (e.meta && (e.meta.reason || e.meta.note)) || '', score: e.result.score, hintLevel: e.result.hint_level || 0,
+      remediated: Boolean(remediatedAt), remediatedAt: remediatedAt
+    });
+  }
+  return wrongs.reverse();
+}
+function cwbEvDeriveUsageStats(events, daysWindow) {
+  const list = Array.isArray(events) ? events : [];
+  const days = typeof daysWindow === 'number' && daysWindow > 0 ? Math.round(daysWindow) : 30;
+  const byVerb = Object.create(null);
+  const bySource = Object.create(null);
+  const byDay = Object.create(null);
+  let maxTsMs = 0;
+  let durationSum = 0;
+  for (const e of list) {
+    const t = Date.parse(e.ts);
+    if (Number.isFinite(t) && t > maxTsMs) maxTsMs = t;
+    byVerb[e.verb] = (byVerb[e.verb] || 0) + 1;
+    bySource[e.source] = (bySource[e.source] || 0) + 1;
+    const d = cwbEvDayOfIso(e.ts) || 'unknown';
+    if (!byDay[d]) byDay[d] = { date: d, count: 0, duration_s: 0 };
+    byDay[d].count += 1;
+    if (e.result && e.result.duration_s) { byDay[d].duration_s += e.result.duration_s; durationSum += e.result.duration_s; }
+  }
+  const cutoff = maxTsMs > 0 ? maxTsMs - days * 86400000 : -1;
+  const inWindow = cutoff >= 0 ? list.filter((e) => Date.parse(e.ts) >= cutoff) : list.slice();
+  return {
+    totalEvents: list.length, windowDays: days, inWindowEvents: inWindow.length,
+    activeDays: Object.keys(byDay).length, durationSumS: Math.round(durationSum),
+    byVerb: byVerb, bySource: bySource,
+    daily: Object.values(byDay).sort((a, b) => a.date.localeCompare(b.date)).slice(-days),
+    independentCorrect: list.filter((e) => (e.verb === 'answered' || e.verb === 'reviewed') && e.result.success === true && (e.result.hint_level || 0) === 0).length,
+    wrongEvents: list.filter((e) => (e.verb === 'answered' || e.verb === 'reviewed') && e.result.success === false).length
+  };
+}
+function cwbEvHintLevelLabel(h) {
+  const n = Number(h) || 0;
+  return n >= 3 ? 'L3 完整解法（已看答案）' : n === 2 ? 'L2 关键一步' : n === 1 ? 'L1 思路提问' : '无提示（独立作答）';
+}
+function cwbEvTimelineForPoint(replayResult, query) {
+  const replay = replayResult && replayResult.records ? replayResult : cwbEvReplay(replayResult);
+  const q = typeof query === 'string' ? { text: query } : (query || {});
+  const wantKp = q.kpKey ? String(q.kpKey) : null;
+  const exactId = q.id ? String(q.id) : (typeof query === 'string' && String(query).indexOf('kp:') !== 0 ? String(query) : null);
+  const titleQ = cwbEvCleanStr(q.title || (wantKp ? '' : (typeof query === 'string' && String(query).indexOf('kp:') !== 0 ? '' : q.text)), 80);
+  const subjectQ = cwbEvNormKpText(q.subject || '');
+  const lessonQ = q.lessonId ? String(q.lessonId) : null;
+  const out = [];
+  for (const rec of replay.records) {
+    const e = rec.effEvent;
+    const orig = rec.event;
+    let match = false;
+    if (wantKp && (rec.kpKey === wantKp || e.object.id === wantKp)) match = true;
+    if (exactId && (e.object.id === exactId || orig.id === exactId)) match = true;
+    if (lessonQ && (e.meta.lessonId === lessonQ || (orig.meta && orig.meta.lessonId === lessonQ))) match = true;
+    if (!match && titleQ) {
+      const hay = cwbEvNormKpText(e.object.path.join('>') + ' ' + (e.evidence_ref || ''));
+      if (hay.indexOf(cwbEvNormKpText(titleQ)) >= 0) {
+        if (subjectQ) {
+          const subjHay = cwbEvNormKpText(e.object.path.slice(0, 1).join(''));
+          if (subjHay && subjHay.indexOf(subjectQ) < 0 && subjectQ.indexOf(subjHay) < 0) continue;
+        }
+        match = true;
+      }
+    }
+    if (!match) continue;
+    out.push({
+      id: orig.id, ts: orig.ts, effectiveTs: e.ts, verb: orig.verb, verbLabel: CWB_EV_VERB_LABELS[orig.verb] || orig.verb,
+      source: orig.source, sourceLabel: CWB_EV_SOURCE_LABELS[orig.source] || orig.source,
+      originSource: (e.meta && e.meta.originSource) || (orig.meta && orig.meta.originSource) || null,
+      object: e.object, result: e.result, evidence_ref: e.evidence_ref || orig.evidence_ref,
+      hintLevel: e.result.hint_level || 0, hintLabel: cwbEvHintLevelLabel(e.result.hint_level),
+      lifecycle: rec.lifecycle, correctedBy: rec.correctedBy.slice(),
+      confirmed: rec.confirmed, countedInMastery: rec.countedInMastery, role: rec.role,
+      reason: rec.reason, meta: e.meta,
+      headline: cwbEvDescribeResult(e)
+    });
+  }
+  out.sort((a, b) => (a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : (a.id < b.id ? -1 : 1)));
+  return out;
+}
+function cwbEvDescribeResult(e) {
+  const r = e.result || {};
+  const parts = [];
+  if (r.success === true) parts.push(e.verb === 'explained' ? '讲一遍通过' : '通过/答对');
+  else if (r.success === false) parts.push(e.verb === 'explained' ? '讲一遍未通过' : '未通过/答错');
+  if (r.score !== null && r.score !== undefined) parts.push('得分 ' + r.score);
+  if (r.rating) parts.push('档位 ' + r.rating);
+  parts.push(cwbEvHintLevelLabel(r.hint_level));
+  if (r.duration_s !== null && r.duration_s !== undefined) parts.push('用时 ' + r.duration_s + 's');
+  return parts.join(' · ') || CWB_EV_VERB_LABELS[e.verb] || e.verb;
+}
+function cwbEvComputeDerived(rawEvents) {
+  const replay = cwbEvReplay(rawEvents);
+  const allMastery = cwbEvDeriveAllMastery(replay);
+  const cockpit = cwbEvDeriveCockpit(rawEvents, replay, allMastery);
+  const mistakes = cwbEvDeriveMistakeView(replay.effectiveEvents);
+  const stats = cwbEvDeriveUsageStats(replay.effectiveEvents, 30);
+  const lessonCompletion = {};
+  const courseLessonDone = {};
+  for (const e of replay.effectiveEvents) {
+    if (e.verb !== 'completed' && e.verb !== 'reopened') continue;
+    if (e.object.type !== 'lesson' && e.object.type !== 'vibe-lesson') continue;
+    const cid = (e.meta && e.meta.courseId) || 'default';
+    if (!courseLessonDone[cid]) courseLessonDone[cid] = {};
+    if (e.verb === 'completed') {
+      courseLessonDone[cid][e.object.id] = { ts: e.ts, eventId: e.id, title: e.object.path[e.object.path.length - 1] };
+    } else {
+      delete courseLessonDone[cid][e.object.id];
+    }
+  }
+  for (const cid of Object.keys(courseLessonDone)) {
+    for (const lid of Object.keys(courseLessonDone[cid])) lessonCompletion[cid + ':' + lid] = courseLessonDone[cid][lid];
+  }
+  const kpSlim = {};
+  for (const k of Object.keys(allMastery.byKp)) {
+    const m = allMastery.byKp[k];
+    kpSlim[k] = {
+      kpKey: m.kpKey, title: m.title, path: m.path, confirmed: m.confirmed,
+      level: m.level, levelKey: m.levelKey, levelLabel: m.levelLabel, peakLevel: m.peakLevel,
+      lastEventAt: m.lastEventAt, independentSuccessTotal: m.independentSuccessTotal,
+      indepSinceFail: m.indepSinceFail, explainSinceFail: m.explainSinceFail, failStreak: m.failStreak,
+      hasFamiliarPass: m.hasFamiliarPass, masteryReproofOk: m.masteryReproofOk,
+      intervalDaysAtLastIndep: m.intervalDaysAtLastIndep, stabilityBasis: m.stabilityBasis,
+      supportingEventIds: m.supportingEventIds, totalRelatedEvents: m.totalRelatedEvents,
+      gateProficient: m.gateProficient, gateMastered: m.gateMastered
+    };
+  }
+  const cockpitSlim = {};
+  for (const k of Object.keys(cockpit)) {
+    cockpitSlim[k] = { key: cockpit[k].key, label: cockpit[k].label, value: cockpit[k].value, unit: cockpit[k].unit, sample: cockpit[k].sample, detail: cockpit[k].detail, note: cockpit[k].note };
+  }
+  const profile = cwbEvDeriveProfileFromReplay(replay, []);
+  return {
+    schema: CWB_EV_SCHEMA_VERSION,
+    totalEvents: replay.totalUnique,
+    totalInput: replay.totalInput,
+    duplicateCount: replay.duplicateCount,
+    retractedCount: replay.retractedCount,
+    lastEventTs: replay.allEvents.length ? replay.allEvents[replay.allEvents.length - 1].ts : null,
+    masteryByKp: kpSlim,
+    masteryDist: allMastery.dist.slice(),
+    confirmedKpCount: allMastery.confirmedCount,
+    unconfirmedKpCount: allMastery.unconfirmedCount,
+    cockpit: cockpitSlim,
+    lessonCompletion: lessonCompletion,
+    courseLessonDone: courseLessonDone,
+    mistakeCount: mistakes.length,
+    stats: { totalEvents: stats.totalEvents, inWindowEvents: stats.inWindowEvents, activeDays: stats.activeDays, byVerb: stats.byVerb, bySource: stats.bySource, independentCorrect: stats.independentCorrect, wrongEvents: stats.wrongEvents },
+    profile: profile,
+    coreFingerprint: cwbEvCanonicalHash([kpSlim, mAllDistSafe(allMastery), cockpitSlim, lessonCompletion, mistakes.map((x) => x.id), stats.byVerb])
+  };
+}
+function mAllDistSafe(m) {
+  return m.dist.slice();
+}
+function cwbEvCanonicalHash(value) {
+  return cwbEvDeterministicUuid('canon|' + JSON.stringify(value));
+}
+function cwbEvMakeBackfillEvent(origin, naturalKey, fields) {
+  const f = fields || {};
+  const id = cwbEvDeterministicUuid('cwb-backfill-v1|' + origin + '|' + naturalKey);
+  const meta = Object.assign({}, f.meta || {}, { originSource: origin, originSourceLabel: CWB_EV_SOURCE_LABELS[origin] || origin });
+  const r = cwbEvMakeEventSafe({
+    id: id, ts: f.ts, actor: f.actor || 'local-learner',
+    verb: f.verb, object: f.object, result: f.result || {},
+    source: 'backfill', evidence_ref: f.evidence_ref || null, meta: meta
+  }, f.ts);
+  return r.ok ? r.event : null;
+}
+function cwbEvParseReviewCsv(csvText) {
+  const text = String(csvText || '').replace(/^﻿/, '');
+  if (!text.trim()) return [];
+  const rows = [];
+  let row = [];
+  let cur = '';
+  let inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQ) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { cur += '"'; i++; }
+        else inQ = false;
+      } else cur += ch;
+    } else if (ch === '"') inQ = true;
+    else if (ch === ',') { row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      row.push(cur); cur = '';
+      if (row.some((c) => c.trim() !== '')) rows.push(row);
+      row = [];
+    } else cur += ch;
+  }
+  row.push(cur);
+  if (row.some((c) => c.trim() !== '')) rows.push(row);
+  if (!rows.length) return [];
+  const header = rows[0].map((h) => h.trim());
+  const out = [];
+  for (let r = 1; r < rows.length; r++) {
+    const o = {};
+    for (let c = 0; c < header.length; c++) o[header[c]] = (rows[r][c] || '').trim();
+    out.push(o);
+  }
+  return out;
+}
+function cwbEvBackfillServerData(input) {
+  const o = input || {};
+  const candidates = [];
+  const gaps = { reviewRowsWithoutReps: 0, reviewRowsWithoutValidDate: 0, wrongRowsInvalid: 0, videoHistoryInvalid: 0 };
+  const pushCand = (ev) => { if (ev) candidates.push(ev); };
+  const csvRows = cwbEvParseReviewCsv(o.reviewCsvText || '');
+  for (const r of csvRows) {
+    const topic = cwbEvCleanStr(r.topic, 80);
+    const iso = cwbEvToIso(r.learned);
+    const reps = Number(r.reps);
+    if (!topic || !iso) { gaps.reviewRowsWithoutValidDate++; continue; }
+    if (!(reps >= 1)) { gaps.reviewRowsWithoutReps++; continue; }
+    pushCand(cwbEvMakeBackfillEvent('review-queue', 'review-csv|' + topic + '|' + iso.slice(0, 10), {
+      ts: iso, verb: 'reviewed',
+      object: { type: 'knowledge-point', id: 'topic_' + cwbEvHash32(cwbEvNormKpText(topic), 2166136261).toString(16), path: ['复习队列', '间隔复习', topic] },
+      result: { success: null, score: null, rating: null, hint_level: 0 },
+      evidence_ref: '复习记录.csv 行：reps=' + reps + ', stage=' + (r.stage || '') + ', ivl=' + (r.ivl || '') + ', ease=' + (r.ease || ''),
+      meta: { kpPath: '复习队列>间隔复习>' + topic, reps: reps, stage: Number(r.stage) || 0, ivl: Number(r.ivl) || 0, ease: Number(r.ease) || 0, timeOfDayApprox: true, note: 'CSV 只存最新状态未存单次档位，success/rating 留空不编造答对' }
+    }));
+  }
+  const wrongRows = Array.isArray(o.wrongRows) ? o.wrongRows : [];
+  for (const wr of wrongRows) {
+    const dateIso = cwbEvToIso(wr && wr.date);
+    const summary = cwbEvCleanStr(wr && wr.summary, 80);
+    const src = cwbEvCleanStr(wr && wr.source, 60) || '错题本';
+    if (!dateIso || !summary) { gaps.wrongRowsInvalid++; continue; }
+    const chapM = src.match(/第\s*(\d+)\s*章/);
+    const chapter = chapM ? '第' + chapM[1] + '章' : src;
+    const kpPath = '自动控制原理>' + chapter + '>' + summary;
+    pushCand(cwbEvMakeBackfillEvent('mistake-book', 'mistake-row|' + dateIso.slice(0, 10) + '|' + src + '|' + summary, {
+      ts: dateIso, verb: 'answered',
+      object: { type: 'mistake', id: 'mb_' + cwbEvHash32(dateIso.slice(0, 10) + '|' + summary, 2166136261).toString(16), path: ['自动控制原理', chapter, summary] },
+      result: { success: false, score: null, rating: 'wrong-entry', hint_level: 0 },
+      evidence_ref: cwbEvCleanStr(wr.rowText || (summary + '｜错因：' + (wr.reason || '')), 600),
+      meta: { kpPath: kpPath, reason: cwbEvCleanStr(wr.reason, 200), timeOfDayApprox: true, verified: true }
+    }));
+  }
+  const vItems = o.videoHistoryItems && typeof o.videoHistoryItems === 'object' ? o.videoHistoryItems : {};
+  const vTitles = o.videoTitles && typeof o.videoTitles === 'object' ? o.videoTitles : {};
+  for (const vid of Object.keys(vItems)) {
+    const it = vItems[vid] || {};
+    const iso = cwbEvToIso(it.updated_at);
+    if (!iso) { gaps.videoHistoryInvalid++; continue; }
+    const pct = Number(it.percent) || 0;
+    const pos = Number(it.position) || 0;
+    const dur = Number(it.duration) || 0;
+    const title = cwbEvCleanStr(vTitles[vid] || it.title || vid, 80);
+    pushCand(cwbEvMakeBackfillEvent('video', 'video-history|' + vid + '|' + iso, {
+      ts: iso, verb: 'watched',
+      object: { type: 'video', id: cwbEvCleanStr(vid, 120), path: ['网课观看', title, title] },
+      result: { success: pct >= 90 ? true : null, score: Math.round(pct * 10) / 10, rating: null, hint_level: 0, duration_s: Math.round(pos) },
+      evidence_ref: '网课历史.json：position=' + Math.round(pos) + '/' + Math.round(dur) + '，percent=' + pct,
+      meta: { kpPath: '网课观看>' + title + '>' + title, note: '按最后观看位置回填 1 条观看证据' }
+    }));
+  }
+  return { candidates: candidates, gaps: gaps, counts: { reviewCsvRows: csvRows.length, wrongRowsGiven: wrongRows.length, videoHistoryKeys: Object.keys(vItems).length } };
+}
+function cwbEvBackfillLocalSnapshot(snap) {
+  const s = snap || {};
+  const candidates = [];
+  const gaps = { boardCompletedNoTimestamp: 0, boardSrsNoHistory: 0, boardTaughtNoTimestamp: 0, boardStuckInvalid: 0, studyFlowNoDate: 0, vibeTeachNoTimestamp: 0, notes: [] };
+  const pushCand = (ev) => { if (ev) candidates.push(ev); };
+  const b = s.board && typeof s.board === 'object' ? s.board : {};
+  const courses = Array.isArray(b.courses) ? b.courses : [];
+  const courseMetaMerged = {};
+  for (const c of courses) {
+    if (c && typeof c === 'object' && c.boardMeta && typeof c.boardMeta === 'object') {
+      for (const k of Object.keys(c.boardMeta)) courseMetaMerged[k] = c.boardMeta[k] || {};
+    }
+  }
+  const boardMeta = Object.assign(courseMetaMerged, b.boardMeta && typeof b.boardMeta === 'object' ? b.boardMeta : {});
+  for (const c of courses) {
+    if (!c || typeof c !== 'object') continue;
+    const lessons = Array.isArray(c.lessons) ? c.lessons : [];
+    const topic = c.topic || c.title || '白板课程';
+    const taughtSet = new Set(Array.isArray(c.taughtLessonIds) ? c.taughtLessonIds.map(String) : []);
+    const doneSet = new Set(Array.isArray(c.completedLessonIds) ? c.completedLessonIds.map(String) : []);
+    for (const lid of doneSet) {
+      // 无逐项完成时间戳：绝不编造时间，只计数留缺口；可由用户显式确认同步
+      const bm = boardMeta[lid] || {};
+      if (!cwbEvToIso(bm.completedAt)) gaps.boardCompletedNoTimestamp++;
+    }
+    for (const l of lessons) {
+      if (!l || !l.id) continue;
+      const bm = boardMeta[l.id] || {};
+      const at = cwbEvToIso(bm.at);
+      if (taughtSet.has(l.id)) {
+        if (at) {
+          const chapter = l.unit || c.title || '单元';
+          const point = l.title || l.id;
+          pushCand(cwbEvMakeBackfillEvent('whiteboard', 'board-taught|' + c.id + '|' + l.id + '|' + at, {
+            ts: at, verb: 'watched',
+            object: { type: 'lesson', id: String(l.id), path: [topic, chapter, point] },
+            result: { success: null, score: null, rating: 'taught', hint_level: 0 },
+            evidence_ref: '白板板书备课/开讲时间 boardMeta.at（lessonId=' + l.id + '）',
+            meta: { courseId: String(c.id), lessonId: String(l.id), kpPath: cwbEvMakeKpPath(topic, chapter, point), note: '旧数据无独立听课时间，按真实备课完成时间回填接触证据' }
+          }));
+        } else gaps.boardTaughtNoTimestamp++;
+      }
+    }
+  }
+  const rawSpList = [];
+  for (const c of courses) {
+    if (!c || typeof c !== 'object') continue;
+    const topicC = c.topic || c.title || '白板课程';
+    const lMap = {};
+    for (const l of (Array.isArray(c.lessons) ? c.lessons : [])) if (l && l.id) lMap[l.id] = l.title;
+    for (const sp of (Array.isArray(c.stuckPoints) ? c.stuckPoints : [])) {
+      if (sp && typeof sp === 'object') rawSpList.push(Object.assign({ courseId: c.id, courseTitle: topicC, lessonTitle: lMap[sp.lessonId] || '课程卡点' }, sp));
+    }
+  }
+  for (const sp of (Array.isArray(b.stuckPoints) ? b.stuckPoints : [])) if (sp && typeof sp === 'object') rawSpList.push(sp);
+  const seenSpKey = new Set();
+  const spList = [];
+  for (const sp of rawSpList) {
+    const k = String(sp.id || sp.text || sp.title || '') + '|' + String(sp.createdAt || '');
+    if (seenSpKey.has(k)) continue;
+    seenSpKey.add(k);
+    spList.push(sp);
+  }
+  for (const sp of spList) {
+    if (!sp || typeof sp !== 'object') continue;
+    const iso = cwbEvToIso(sp.createdAt);
+    const title = cwbEvCleanStr(sp.title || sp.text, 80);
+    if (!iso || !title) { gaps.boardStuckInvalid++; continue; }
+    const subj = cwbEvCleanStr(sp.courseTitle || '白板课程', 60);
+    const chap = cwbEvCleanStr(sp.lessonTitle || '课程卡点', 60);
+    pushCand(cwbEvMakeBackfillEvent('whiteboard', 'board-stuck|' + String(sp.id || '') + '|' + sp.createdAt, {
+      ts: iso, verb: 'answered',
+      object: { type: 'knowledge-point', id: 'stuck_' + cwbEvHash32(String(sp.id || title), 2166136261).toString(16), path: [subj, chap, title] },
+      result: { success: false, score: null, rating: 'stuck', hint_level: 0 },
+      evidence_ref: '白板卡点记录（stuckId=' + String(sp.id || '') + '）',
+      meta: { courseId: cwbEvCleanStr(sp.courseId, 80), lessonId: cwbEvCleanStr(sp.lessonId, 80), kpPath: cwbEvMakeKpPath(subj, chap, title), reason: '白板卡点标记（回填）', note: sp.resolvedByUser ? '后来已手动解决' : '' }
+    }));
+  }
+  gaps.boardSrsNoHistory = (Array.isArray(b.srs) ? b.srs : []).length;
+  const hist = Array.isArray(s.studyFlowHistory) ? s.studyFlowHistory : [];
+  for (const rec of hist) {
+    if (!rec || !rec.date) { gaps.studyFlowNoDate++; continue; }
+    const iso = cwbEvToIso(rec.date);
+    if (!iso) { gaps.studyFlowNoDate++; continue; }
+    const items = Array.isArray(rec.items) ? rec.items : [];
+    for (const it of items) {
+      if (!it || typeof it !== 'object') continue;
+      const title = cwbEvCleanStr(it.title || it.id, 80);
+      if (!title) continue;
+      const rating = it.rating === 'good' || it.rating === 'hard' || it.rating === 'again' ? it.rating : null;
+      const subj = cwbEvCleanStr(rec.subject || '学习流程', 60);
+      const chap = cwbEvCleanStr(it.stage || '阶段', 60);
+      pushCand(cwbEvMakeBackfillEvent('study-flow', 'study-flow|' + rec.date + '|' + subj + '|' + String(it.id || title), {
+        ts: iso, verb: rating ? 'reviewed' : (it.done ? 'completed' : null),
+        object: { type: rating ? 'knowledge-point' : 'study-item', id: 'sf_' + cwbEvHash32(String(it.id || title), 2166136261).toString(16), path: [subj, chap, title] },
+        result: { success: rating === 'again' ? false : (rating ? true : (it.done ? true : null)), rating: rating, hint_level: 0 },
+        evidence_ref: cwbEvCleanStr(it.gap || it.text || '学习流程反思项', 500),
+        meta: { kpPath: cwbEvMakeKpPath(subj, chap, title), selfReport: true, timeOfDayApprox: true, note: '自我申报反思回填（不作硬作答证据）' }
+      }));
+    }
+  }
+  const eng = s.english && typeof s.english === 'object' ? s.english : {};
+  const act = eng.activity && typeof eng.activity === 'object' ? eng.activity : {};
+  for (const day of Object.keys(act)) {
+    const iso = cwbEvToIso(day);
+    if (!iso) continue;
+    const a = act[day] || {};
+    for (const pair of [['words', 'english-word-review', '词汇复习'], ['sentences', 'english-sentence', '长难句练习'], ['essays', 'english-essay', '英语写作']]) {
+      const cnt = Number(a[pair[0]]) || 0;
+      if (cnt <= 0) continue;
+      pushCand(cwbEvMakeBackfillEvent('english', 'english-activity|' + day + '|' + pair[0], {
+        ts: day + 'T12:00:00.000Z', verb: 'completed',
+        object: { type: pair[1], id: pair[0] + '_' + day, path: ['英语', pair[2], day] },
+        result: { success: true, score: cnt, rating: null, hint_level: 0 },
+        evidence_ref: 'english.activity[' + day + '].' + pair[0] + '=' + cnt,
+        meta: { kpPath: cwbEvMakeKpPath('英语', pair[2], day), timeOfDayApprox: true }
+      }));
+    }
+  }
+  const v = s.vibe && typeof s.vibe === 'object' ? s.vibe : {};
+  const vp = v.progress && typeof v.progress === 'object' ? v.progress : {};
+  const vComp = vp.completedAt && typeof vp.completedAt === 'object' ? vp.completedAt : {};
+  for (const lid of Object.keys(vComp)) {
+    if (!vComp[lid]) continue;
+    const iso = cwbEvToIso(vComp[lid]);
+    if (!iso) continue;
+    pushCand(cwbEvMakeBackfillEvent('vibe', 'vibe-completed|' + lid + '|' + vComp[lid], {
+      ts: iso, verb: 'completed',
+      object: { type: 'vibe-lesson', id: String(lid), path: ['Vibe 微课', '微课学习', String(lid)] },
+      result: { success: true, score: null, rating: null, hint_level: 0 },
+      evidence_ref: 'vibe.progress.completedAt[' + lid + ']=' + vComp[lid],
+      meta: { kpPath: cwbEvMakeKpPath('Vibe 微课', '微课学习', String(lid)), manualConfirmed: true }
+    }));
+  }
+  if (vp.teach && Object.keys(vp.teach).length) gaps.vibeTeachNoTimestamp = Object.keys(vp.teach).length;
+  gaps.notes = [
+    '白板 completedLessonIds 无逐项完成时间戳，不自动回填假时间；可在白板/证据中心手动确认同步。',
+    '复习 CSV 未保存历次评分档位，回填的 reviewed 事件 success/rating 留空。',
+    '掌握档案 selfReport 回填事件不计入熟练/掌握硬门槛。'
+  ];
+  return { candidates: candidates, gaps: gaps };
+}
+function cwbEvFilterNewById(events, existingEvents) {
+  const seen = new Set();
+  for (const e of existingEvents || []) {
+    if (e && e.id) seen.add(String(e.id).toLowerCase());
+  }
+  const out = [];
+  const batchSeen = new Set();
+  let duplicateInBatch = 0;
+  let skippedExisting = 0;
+  for (const ev of events || []) {
+    if (!ev || !ev.id) continue;
+    const id = String(ev.id).toLowerCase();
+    if (batchSeen.has(id)) { duplicateInBatch++; continue; }
+    if (seen.has(id)) { skippedExisting++; continue; }
+    batchSeen.add(id);
+    out.push(ev);
+  }
+  return { fresh: out, skippedExisting: skippedExisting, duplicateInBatch: duplicateInBatch };
+}
+// 掌握门与提示阶梯 prompt 构造函数（函数体严禁引用判分卡期望答案字段；期望答案只在服务端判分器内部使用）
+function cwbEvBuildHintPrompt(input) {
+  const o = input || {};
+  const level = Number(o.level) || 1;
+  const anchors = Array.isArray(o.materialAnchors) ? o.materialAnchors.slice(0, 20) : [];
+  const anchorText = anchors.map((a) => '【锚点 ' + a.id + '｜' + cwbEvCleanStr(a.label, 60) + '】' + cwbEvCleanStr(a.text, 600)).join('\n');
+  const lvText = level >= 3
+    ? '第三级提示：请写出完整解题步骤与最终结论，并在第一句明确提醒学生「这是完整解法，查看后本次作答将标记为已看答案、不计入熟练证据」。'
+    : level === 2
+      ? '第二级提示：只指出破题的「关键一步」（该选哪个定理/公式/判据、第一步怎么变形或怎么切入），绝对不要写出最终计算结果或完整推导，结尾再追问一句引导学生继续。'
+      : '第一级提示：绝对不要给出公式结果或解题步骤，只用 2–3 个递进的问题反问学生，引导他自己回忆条件、识别题型与想到切入方向。';
+  const system = [
+    '你是 DSH 学习工作台的苏格拉底式理科私人家教，严格按提示阶梯回答。',
+    lvText,
+    '你的讲解必须锚定当前课节资料；只允许引用下方给出的锚点编号（如 a1、a2），禁止编造不存在的页码或锚点。',
+    '只输出一个 JSON 对象，格式：{"text":"给学生看的提示正文（可用简明数学符号）","citations":[{"anchor":"a1","label":"资料名称"}]}。',
+    '若所给资料不足以支持你的讲解，citations 返回空数组 []，不要硬编出处。'
+  ].join('\n');
+  const user = [
+    '科目：' + cwbEvCleanStr(o.subject, 60) + '；章/单元：' + cwbEvCleanStr(o.chapter, 60) + '；知识点：' + cwbEvCleanStr(o.point, 100),
+    '当前题目（题干）：' + cwbEvCleanStr(o.question, 800),
+    '当前可用资料锚点如下：\n' + (anchorText || '（暂无课节资料锚点）')
+  ].join('\n');
+  return { system: system, user: user, level: level, allowedAnchorIds: anchors.map((a) => a.id) };
+}
+function cwbEvBuildFeynmanGradePrompt(input) {
+  const o = input || {};
+  const anchors = Array.isArray(o.materialAnchors) ? o.materialAnchors.slice(0, 20) : [];
+  const anchorText = anchors.map((a) => '【锚点 ' + a.id + '｜' + cwbEvCleanStr(a.label, 60) + '】' + cwbEvCleanStr(a.text, 700)).join('\n');
+  const rubric = Array.isArray(o.rubricPoints) ? o.rubricPoints.map((x) => cwbEvCleanStr(x, 120)).filter(Boolean).slice(0, 12) : [];
+  const system = [
+    '你是理科私人家教的「讲一遍（费曼复述）」结构化批改器，只依据给出的课节资料与学生口述内容批改。',
+    '请严格输出一个 JSON 对象，不要输出 Markdown 代码块外的多余文字，字段如下：',
+    '{"pass":true或false,"score":0到100整数,"covered":[{"point":"学生讲对的关键点","quote":"学生原话中的一段原文引文","anchor":"对应资料锚点id"}],"missing":[{"point":"遗漏的要点","why":"为什么重要","anchor":"对应资料锚点id"}],"wrong":[{"claim":"学生说错的原话","correction":"依据资料的正确表述","anchor":"对应资料锚点id"}],"citations":[{"anchor":"a1","label":"资料名称"}],"summary":"一句话总评"}',
+    '判定要求：覆盖点须有学生真实原话引文；错误点（wrong）非空时 pass 必须为 false；核心要点基本覆盖且无概念性错误才 pass=true。',
+    '只允许引用给定资料锚点 id；不要编造学生没说过的话放进 quote。'
+  ].join('\n');
+  const user = [
+    '科目：' + cwbEvCleanStr(o.subject, 60) + '；章/单元：' + cwbEvCleanStr(o.chapter, 60) + '；知识点：' + cwbEvCleanStr(o.point, 100),
+    rubric.length ? '本知识点应覆盖的核心要点参考：\n- ' + rubric.join('\n- ') : '',
+    '课节资料锚点：\n' + (anchorText || '（未提供资料锚点）'),
+    '学生口述全文：\n"""\n' + cwbEvCleanStr(o.speechText, 4000) + '\n"""'
+  ].filter(Boolean).join('\n\n');
+  return { system: system, user: user, allowedAnchorIds: anchors.map((a) => a.id) };
+}
+function cwbEvBuildReportPromptContract(input) {
+  const o = input || {};
+  return [
+    '【证据层报告回流契约】',
+    '当你在本轮对话中完成了摸底诊断、讲一遍批改或卡点梳理，请先向用户说明结论并征得同意后，把结构化 JSON 报告写入工作台目录 ' + cwbEvCleanStr(o.reportDir || '05-工具/证据报告', 120) + ' 下，文件名必须为 <reportId>.json（reportId 只允许字母数字下划线连字符，3–80 位）。',
+    '文件顶层字段：format="cwb-learning-evidence-report", schema=1, reportId, sessionId（当前会话标识，可省）, createdAt（ISO 时间）, kind（diagnostic / feynman / stuck-list / mixed 之一）, events（1–200 条证据事件数组）, profile（可选画像结论数组）。',
+    '每条 event 字段：verb（answered/explained/reviewed/watched/asked/completed/confirmed 等写死枚举）, source="chat-skill", object={type,id,path:["科目","章","知识点"]}, result={success,score,rating,hint_level,duration_s}, evidence_ref（可选，学生原话或板书/资料定位）, meta（可选，如 kpPath、knowledgeType、pendingObject）。',
+    '提示阶梯必须写入 result.hint_level（0 无提示、1 问思路、2 关键一步、3 完整解法=已看答案）。看过答案（hint_level=3）后做对必须如实标 hint_level=3，不能冒充独立做对。',
+    '未给出处的 AI 生成内容请在 meta 标 verified:false、aiGenerated:true，此类事件不进掌握硬证据；无出处的结论不得写成已证实事实。'
+  ].join('\n');
+}
+function cwbEvValidateReportObject(rawReport) {
+  const errors = [];
+  if (!rawReport || typeof rawReport !== 'object' || Array.isArray(rawReport)) {
+    return { ok: false, errors: ['报告顶层必须是 JSON 对象'] };
+  }
+  if (rawReport.format !== 'cwb-learning-evidence-report') errors.push('format 必须为 "cwb-learning-evidence-report"（实得 ' + cwbEvCleanStr(rawReport.format, 40) + '）');
+  if (rawReport.schema !== 1) errors.push('报告 schema 必须为 1');
+  const reportId = typeof rawReport.reportId === 'string' ? rawReport.reportId.trim() : '';
+  if (!/^[A-Za-z0-9][A-Za-z0-9_-]{2,79}$/.test(reportId)) errors.push('reportId 不合法（须 3–80 位字母/数字/下划线/连字符且以字母数字开头）');
+  const kinds = ['diagnostic', 'feynman', 'stuck-list', 'mixed'];
+  if (kinds.indexOf(rawReport.kind) < 0) errors.push('kind 必须是 ' + kinds.join(' / ') + ' 之一');
+  const createdIso = cwbEvToIso(rawReport.createdAt);
+  if (!createdIso) errors.push('createdAt 不是有效 ISO 时间');
+  if (rawReport.sessionId !== undefined && (typeof rawReport.sessionId !== 'string' || rawReport.sessionId.length > 120)) errors.push('sessionId 必须是 ≤120 字字符串');
+  const rawEvents = rawReport.events;
+  if (!Array.isArray(rawEvents) || rawEvents.length < 1) errors.push('events 必须是非空数组（至少 1 条事件）');
+  else if (rawEvents.length > 200) errors.push('单份报告 events 最多 200 条');
+  const cleanEvents = [];
+  if (Array.isArray(rawEvents) && rawEvents.length >= 1 && rawEvents.length <= 200) {
+    for (let i = 0; i < rawEvents.length; i++) {
+      const item = rawEvents[i];
+      if (!item || typeof item !== 'object' || Array.isArray(item)) {
+        errors.push('第 ' + (i + 1) + ' 条事件不是 JSON 对象');
+        continue;
+      }
+      const merged = {
+        schema: 1,
+        id: item.id !== undefined ? item.id : (reportId ? cwbEvDeterministicUuid('cwb-report-event|' + reportId + '|' + i) : undefined),
+        ts: item.ts !== undefined ? item.ts : createdIso,
+        actor: item.actor !== undefined ? item.actor : (typeof rawReport.actor === 'string' && rawReport.actor.trim() ? rawReport.actor : 'chat-skill'),
+        verb: item.verb,
+        object: item.object,
+        result: item.result || {},
+        source: item.source !== undefined ? item.source : 'chat-skill',
+        evidence_ref: item.evidence_ref === undefined ? null : item.evidence_ref,
+        meta: Object.assign({}, item.meta && typeof item.meta === 'object' ? item.meta : {}, { reportId: reportId, sessionId: rawReport.sessionId ? cwbEvCleanStr(rawReport.sessionId, 120) : undefined })
+      };
+      const norm = cwbEvNormalizeEvent(merged, { allowDefaults: true, nowIso: createdIso || undefined });
+      if (!norm.ok) errors.push('第 ' + (i + 1) + ' 条事件不合法：' + norm.error);
+      else cleanEvents.push(norm.event);
+    }
+  }
+  const cleanProfile = [];
+  if (rawReport.profile !== undefined) {
+    if (!Array.isArray(rawReport.profile) || rawReport.profile.length > 30) {
+      errors.push('profile 如提供必须是 ≤30 项的数组');
+    } else {
+      const pKinds = ['weakness', 'preference', 'misconception'];
+      for (let i = 0; i < rawReport.profile.length; i++) {
+        const p = rawReport.profile[i];
+        if (!p || typeof p !== 'object' || pKinds.indexOf(p.kind) < 0 || typeof p.text !== 'string' || !p.text.trim() || p.text.length > 300) {
+          errors.push('profile 第 ' + (i + 1) + ' 项格式错误（kind 须为 weakness/preference/misconception 且 text 为 1–300 字）');
+          continue;
+        }
+        const idxs = Array.isArray(p.evidenceIndexes) ? p.evidenceIndexes : [];
+        if (!idxs.length || !idxs.every((n) => Number.isInteger(n) && n >= 0 && n < (Array.isArray(rawEvents) ? rawEvents.length : 0))) {
+          errors.push('profile 第 ' + (i + 1) + ' 项 evidenceIndexes 必须引用本报告 events 内的有效下标（0 起，至少 1 个）');
+          continue;
+        }
+        cleanProfile.push({ kind: p.kind, text: cwbEvCleanStr(p.text, 300), indexes: idxs.slice(0, 20) });
+      }
+    }
+  }
+  if (errors.length) return { ok: false, errors: errors };
+  return { ok: true, reportId: reportId, kind: rawReport.kind, sessionId: rawReport.sessionId ? cwbEvCleanStr(rawReport.sessionId, 120) : null, createdAt: createdIso, events: cleanEvents, profileSpec: cleanProfile };
+}
+function cwbEvProfileItemFromSpec(spec, reportId, eventIds) {
+  const ids = (spec.indexes || []).map((i) => eventIds[i]).filter(Boolean);
+  return {
+    id: 'prof_' + cwbEvHash32(String(reportId) + '|' + spec.kind + '|' + spec.text, 2166136261).toString(16),
+    kind: spec.kind, text: spec.text, evidenceIds: ids, editedByUser: false, sourceReportId: reportId
+  };
+}
+function cwbEvDeriveProfileFromReplay(replayResult, extraItems) {
+  const replay = replayResult && replayResult.records ? replayResult : cwbEvReplay(replayResult);
+  // 有效支撑只认「生命周期 active 的真实学习/行为事件」：画像自身的 upsert/forget 与 retracted/corrected 包装事件绝不算支撑证据
+  const NON_SUPPORT_VERBS = ['profile-updated', 'profile-forgotten', 'retracted', 'corrected'];
+  const activeIds = new Set();
+  for (const r of replay.records) {
+    if (r.lifecycle !== 'active') continue;
+    if (NON_SUPPORT_VERBS.indexOf(r.event.verb) >= 0) continue;
+    activeIds.add(r.id);
+  }
+  const allEventById = new Map();
+  for (const e of replay.allEvents) allEventById.set(e.id, e);
+
+  const kindLabels = { weakness: '薄弱点', preference: '学习偏好', misconception: '误解记录' };
+  const isPKind = (k) => k === 'weakness' || k === 'preference' || k === 'misconception';
+  const normPKind = (k) => (isPKind(k) ? k : 'weakness');
+
+  // 1) 单遍折叠画像状态机（确定性因果全序，与输入数组顺序无关）：
+  //    层级优先——report-profile-import 为 0（基线），用户编辑等其他原因恒为 1（用户手动修改永不因报告时间戳在未来或晚导入而被覆盖）；
+  //    同层内按 ts（画像状态事件的提交时间）再按 id 升序，故对任意输入排列结果完全一致；遗忘墓碑一旦写入永不复活。
+  const profEventsOrdered = replay.allEvents.filter((e) => e.verb === 'profile-updated' || e.verb === 'profile-forgotten').slice().sort((a, b) => {
+    const ta = (a.meta && a.meta.reason === 'report-profile-import') ? 0 : 1;
+    const tb = (b.meta && b.meta.reason === 'report-profile-import') ? 0 : 1;
+    if (ta !== tb) return ta - tb;
+    if (a.ts !== b.ts) return a.ts < b.ts ? -1 : 1;
+    return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0);
+  });
+  const items = new Map();
+  const forgotten = new Set();
+  for (const e of profEventsOrdered) {
+    const m = e.meta || {};
+    if (e.verb === 'profile-forgotten' && m.profileId) {
+      forgotten.add(m.profileId);
+      items.delete(m.profileId);
+      continue;
+    }
+    if (e.verb === 'profile-updated' && m.profileId && !forgotten.has(m.profileId)) {
+      const hasText = typeof m.value === 'string' && Boolean(m.value.trim());
+      if (!items.has(m.profileId) && !hasText) continue;
+      const prev = items.get(m.profileId) || null;
+      const next = prev ? Object.assign({}, prev) : {
+        id: m.profileId, kind: normPKind(m.profileKind), text: '', evidenceIds: [],
+        editedByUser: false, autoDerived: false, sourceReportId: null
+      };
+      if (isPKind(m.profileKind)) next.kind = m.profileKind;
+      if (hasText) next.text = cwbEvCleanStr(m.value, 300);
+      // 仅当显式携带 relatedEventIds 数组（含空数组 []）时才覆盖引用；未携带则保留原引用；绝不回退引用画像事件自身 id
+      if (Array.isArray(m.relatedEventIds)) {
+        next.evidenceIds = m.relatedEventIds.filter((x) => typeof x === 'string' && x.length <= 80).slice(0, 20);
+      }
+      if (m.reason !== 'report-profile-import') next.editedByUser = true;
+      if (m.reason === 'report-profile-import' && m.reportId) next.sourceReportId = m.reportId;
+      next.autoDerived = false;
+      items.set(m.profileId, next);
+    }
+  }
+
+  // 2) 自动派生薄弱点（同一知识点 ≥2 次未通过）：作为基线填充，仅当未被用户/报告条目占用或遗忘
+  const failByKp = new Map();
+  for (const e of replay.effectiveEvents) {
+    if ((e.verb !== 'answered' && e.verb !== 'reviewed') || (e.result && e.result.success !== false)) continue;
+    if (!activeIds.has(e.id)) continue;
+    const k = cwbEvEventKpKey(e);
+    if (!failByKp.has(k)) failByKp.set(k, []);
+    failByKp.get(k).push(e);
+  }
+  for (const entry of failByKp.entries()) {
+    const k = entry[0], list = entry[1];
+    if (list.length < 2) continue;
+    const pathArr = list[list.length - 1].object.path || [];
+    const title = pathArr[pathArr.length - 1] || k;
+    const pid = 'auto_weak_' + cwbEvHash32(k, 2166136261).toString(16);
+    if (items.has(pid) || forgotten.has(pid)) continue;
+    items.set(pid, {
+      id: pid, kind: 'weakness',
+      text: '薄弱点：' + title + '（累计 ' + list.length + ' 次未通过作答/复习）',
+      evidenceIds: list.slice(-5).map((e) => e.id), editedByUser: false, autoDerived: true, sourceReportId: null
+    });
+  }
+
+  // 3) 可选外部补充条目（仅补尚未存在的 id，方便对照测试）
+  for (const ex of (Array.isArray(extraItems) ? extraItems : [])) {
+    if (ex && ex.id && !items.has(ex.id) && !forgotten.has(ex.id)) {
+      items.set(ex.id, Object.assign({ kind: normPKind(ex.kind), text: '', evidenceIds: [], editedByUser: false, autoDerived: false, sourceReportId: null }, ex));
+    }
+  }
+
+  const out = [];
+  for (const item of items.values()) {
+    const evIds = Array.isArray(item.evidenceIds) ? item.evidenceIds.slice(0, 20) : [];
+    const liveIds = evIds.filter((id) => activeIds.has(id));
+    const missingIds = evIds.filter((id) => !activeIds.has(id));
+    const hasLive = liveIds.length > 0;
+    out.push({
+      id: item.id, kind: item.kind, kindLabel: kindLabels[item.kind] || item.kind, text: item.text,
+      evidenceIds: evIds, liveEvidenceIds: liveIds, missingEvidenceIds: missingIds,
+      speculative: !hasLive,
+      statusLabel: hasLive ? (item.autoDerived ? '事件重放证据支撑' : '有证据支撑（可查看引用）') : (evIds.length ? '推测（支撑证据已撤回/删除）' : '推测（未挂证据）'),
+      editedByUser: Boolean(item.editedByUser), autoDerived: Boolean(item.autoDerived),
+      sourceReportId: item.sourceReportId || null,
+      evidenceSummaries: liveIds.slice(0, 5).map((id) => {
+        const ev = allEventById.get(id);
+        return ev ? { id: id, ts: ev.ts, verb: ev.verb, source: ev.source, headline: cwbEvDescribeResult(ev) } : null;
+      }).filter(Boolean)
+    });
+  }
+  out.sort((a, b) => (a.speculative === b.speculative ? a.id.localeCompare(b.id) : (a.speculative ? 1 : -1)));
+  return out;
+}
+function cwbEvGuessKnowledgeType(obj) {
+  const o = obj || {};
+  const raw = o.knowledgeType || (o.meta && o.meta.knowledgeType) || o.typeHint || '';
+  if (CWB_EV_KNOWLEDGE_TYPES.indexOf(raw) >= 0) return raw;
+  const text = cwbEvCleanStr([o.title, o.question, o.point, o.subject, o.lessonTitle].filter(Boolean).join(' '), 200);
+  if (/公式|表达式|传递函数|超调量|调节时间|根轨迹|增益|带宽|相角裕度|截止频率|误差系数|特征方程/.test(text)) return 'formula';
+  if (/步骤|流程|作图|画.*图|劳斯判据|奈奎斯特|奈氏|稳定性判据|求解步骤|画法/.test(text)) return 'steps';
+  if (/概念|定义|原理|为什么|理解|解释|物理意义|区别|联系|设计思想/.test(text)) return 'concept';
+  if (/设计|校正|综合|控制器设计|超前校正|滞后校正|PID.*参数/.test(text)) return 'design';
+  if (/记忆|简答|定义背诵|符号含义/.test(text)) return 'memory';
+  return 'formula';
+}
+function cwbEvKnowledgeTypeLabel(t) {
+  const map = { formula: '公式类（服务端判分卡）', steps: '步骤类（服务端判分卡）', memory: '记忆类（服务端判分卡）', concept: '概念类（讲一遍结构化批改）', design: '设计类（讲一遍结构化批改）' };
+  return map[t] || map.formula;
+}
+function cwbEvExpandTexGroups(str) {
+  let t = String(str || '');
+  const readGroup = (pos) => {
+    while (pos < t.length && /\s/.test(t[pos])) pos++;
+    if (t[pos] !== '{') return null;
+    let depth = 0;
+    for (let j = pos; j < t.length; j++) {
+      if (t[j] === '{') depth++;
+      else if (t[j] === '}') { depth--; if (depth === 0) return { inner: t.slice(pos + 1, j), end: j + 1 }; }
+    }
+    return null;
+  };
+  for (let guard = 0; guard < 6; guard++) {
+    let out = '';
+    let changed = false;
+    for (let i = 0; i < t.length; i++) {
+      if (t.startsWith('\\frac', i) || t.startsWith('\\dfrac', i) || t.startsWith('\\tfrac', i)) {
+        const off = t.startsWith('\\frac', i) ? 5 : 6;
+        const g1 = readGroup(i + off);
+        const g2 = g1 ? readGroup(g1.end) : null;
+        if (g1 && g2) {
+          out += '(' + cwbEvExpandTexGroups(g1.inner) + ')/(' + cwbEvExpandTexGroups(g2.inner) + ')';
+          i = g2.end - 1; changed = true; continue;
+        }
+      }
+      if (t.startsWith('\\sqrt', i)) {
+        const g = readGroup(i + 5);
+        if (g) { out += 'sqrt(' + cwbEvExpandTexGroups(g.inner) + ')'; i = g.end - 1; changed = true; continue; }
+      }
+      out += t[i];
+    }
+    t = out;
+    if (!changed) break;
+  }
+  return t;
+}
+function cwbEvNormalizeFormulaText(s) {
+  let t = String(s || '')
+    .replace(/²/g, '^2').replace(/³/g, '^3')
+    .replace(/√\s*\(/g, 'sqrt(').replace(/√\s*([A-Za-z0-9])/g, 'sqrt($1)')
+    .replace(/（/g, '(').replace(/）/g, ')');
+  t = cwbEvExpandTexGroups(t);
+  t = t.normalize('NFKC').toLowerCase();
+  t = t.replace(/\\left|\\right|\\!|\\,|\\;|\\:/g, '');
+  t = t.replace(/\\zeta/g, 'zeta').replace(/ζ/g, 'zeta');
+  t = t.replace(/\\omega/g, 'omega').replace(/ω/g, 'omega');
+  t = t.replace(/\\pi/g, 'pi').replace(/π/g, 'pi');
+  t = t.replace(/\\exp/g, 'exp').replace(/\\cdot|\\times/g, '*');
+  t = t.replace(/\$/g, '').replace(/\s+/g, '').replace(/\*/g, '');
+  t = t.replace(/\{([^{}]*)\}/g, '($1)');
+  t = t.replace(/e\^\(/g, 'exp(').replace(/e\^([a-z0-9.-]+)/g, 'exp($1)');
+  // 保护 sqrt( 与 exp( 的配对括号，去除其余分组括号
+  const outChars = [];
+  const keepStack = [];
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (ch === '(') {
+      const pre4 = t.slice(Math.max(0, i - 4), i);
+      const keep = pre4 === 'sqrt' || t.slice(Math.max(0, i - 3), i) === 'exp';
+      keepStack.push(keep);
+      if (keep) outChars.push('(');
+    } else if (ch === ')') {
+      const keep = keepStack.length ? keepStack.pop() : false;
+      if (keep) outChars.push(')');
+    } else outChars.push(ch);
+  }
+  let protectedS = outChars.join('').replace(/omega_?n/g, 'wn').replace(/_/g, '');
+  return protectedS;
+}
+function cwbEvGradeCardDeterministic(card, userAnswer) {
+  if (!card || typeof card !== 'object') return { pass: false, score: 0, method: 'invalid-card', feedback: '判分卡不存在' };
+  const ans = String(userAnswer === undefined || userAnswer === null ? '' : userAnswer).trim();
+  if (!ans) return { pass: false, score: 0, method: card.inputKind || 'text', feedback: '作答为空，请先独立写下你的答案再提交判分' };
+  if (card.inputKind === 'choice') {
+    const cleanChoice = (v) => String(v || '').trim().normalize('NFKC').toUpperCase().replace(/[.、)）\s]/g, '');
+    const ua = cleanChoice(ans);
+    const exp = cleanChoice(card.expected);
+    const pass = Boolean(exp) && ua === exp;
+    return { pass: pass, score: pass ? 100 : 0, method: 'choice-letter', feedback: pass ? '选项正确' : '选项不正确，建议回看对应定义或先用 L1 思路提示' };
+  }
+  if (card.inputKind === 'number') {
+    const m = ans.replace(/,/g, '').match(/-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/);
+    const num = m ? Number(m[0]) : NaN;
+    const target = Number(card.numericValue);
+    if (!Number.isFinite(num) || !Number.isFinite(target)) return { pass: false, score: 0, method: 'number', feedback: '请填写数值结果（可带小数）' };
+    const tol = Math.max(0, Number(card.tolerance) || Math.abs(target) * 0.01 || 0.01);
+    const pass = Math.abs(num - target) <= tol;
+    const score = pass ? 100 : Math.max(0, Math.round((100 - Math.min(100, Math.abs(num - target) / (Math.abs(target) || 1) * 100)) * 10) / 10);
+    return { pass: pass, score: score, method: 'number-tolerance', feedback: pass ? '数值结果在允许误差内，正确' : '数值偏差超出容差，检查代入单位与计算步骤' };
+  }
+  if (Array.isArray(card.groups) && card.groups.length) {
+    const low = ans.toLowerCase().replace(/\s+/g, '');
+    let hit = 0;
+    const missingGroupHints = [];
+    card.groups.forEach((grp, gi) => {
+      const tokens = (Array.isArray(grp) ? grp : [grp]).map((x) => String(x).toLowerCase().replace(/\s+/g, '')).filter(Boolean);
+      const ok = tokens.some((tk) => low.indexOf(tk) >= 0);
+      if (ok) hit++;
+      else missingGroupHints.push('第 ' + (gi + 1) + ' 个要点');
+    });
+    const forbidden = Array.isArray(card.forbidden) ? card.forbidden.filter((f) => f && low.indexOf(String(f).toLowerCase()) >= 0) : [];
+    const ratio = hit / card.groups.length;
+    const passRatio = typeof card.passRatio === 'number' ? card.passRatio : 0.999;
+    const pass = ratio >= passRatio && forbidden.length === 0;
+    return {
+      pass: pass, score: Math.round(ratio * 100), method: 'keyword-groups',
+      matchedGroups: hit, totalGroups: card.groups.length,
+      feedback: pass ? '要点覆盖完整且无错误表述，判为通过' : ('覆盖了 ' + hit + '/' + card.groups.length + ' 个核心要点（还差：' + missingGroupHints.join('、') + '）' + (forbidden.length ? '；含有需修正的表述' : ''))
+    };
+  }
+  const expectedList = (Array.isArray(card.expected) ? card.expected : (card.expected ? [card.expected] : [])).map(cwbEvNormalizeFormulaText).filter(Boolean);
+  const userNorm = cwbEvNormalizeFormulaText(ans);
+  const pass = expectedList.length > 0 && expectedList.indexOf(userNorm) >= 0;
+  return {
+    pass: pass, score: pass ? 100 : 0, method: 'formula-normalized',
+    feedback: pass ? '表达式等价，判为通过' : '表达式与标准形式尚未等价（请检查分子分母、根号范围与指数符号；不确定可先点 L1 思路提示）'
+  };
+}
+function cwbEvValidateFeynmanStructure(parsed, materialAnchors, speechText) {
+  const p = parsed && typeof parsed === 'object' ? parsed : {};
+  const anchors = Array.isArray(materialAnchors) ? materialAnchors : [];
+  const validAnchorIds = new Set(anchors.map((a) => String(a.id)));
+  const speech = String(speechText || '');
+  const cleanPointList = (arr, kind) => {
+    const out = [];
+    for (const item of Array.isArray(arr) ? arr : []) {
+      if (!item || typeof item !== 'object') continue;
+      if (kind === 'covered') {
+        const point = cwbEvCleanStr(item.point, 160);
+        const quote = cwbEvCleanStr(item.quote, 240);
+        if (!point) continue;
+        const a = cwbEvCleanStr(item.anchor, 20);
+        out.push({ point: point, quote: quote, quoteVerified: Boolean(quote && speech.indexOf(quote) >= 0), anchor: validAnchorIds.has(a) ? a : null });
+      } else if (kind === 'missing') {
+        const point = cwbEvCleanStr(item.point, 160);
+        if (!point) continue;
+        const a = cwbEvCleanStr(item.anchor, 20);
+        out.push({ point: point, why: cwbEvCleanStr(item.why, 200), anchor: validAnchorIds.has(a) ? a : null });
+      } else {
+        const claim = cwbEvCleanStr(item.claim, 240);
+        const correction = cwbEvCleanStr(item.correction, 240);
+        if (!claim && !correction) continue;
+        const a = cwbEvCleanStr(item.anchor, 20);
+        out.push({ claim: claim, correction: correction, claimQuoteVerified: Boolean(claim && speech.indexOf(claim) >= 0), anchor: validAnchorIds.has(a) ? a : null });
+      }
+    }
+    return out.slice(0, 20);
+  };
+  const covered = cleanPointList(p.covered, 'covered');
+  const missing = cleanPointList(p.missing, 'missing');
+  const wrong = cleanPointList(p.wrong, 'wrong');
+  const citations = [];
+  for (const c of Array.isArray(p.citations) ? p.citations : []) {
+    if (!c || typeof c !== 'object') continue;
+    const a = cwbEvCleanStr(c.anchor, 20);
+    if (!validAnchorIds.has(a)) continue;
+    citations.push({ anchor: a, label: cwbEvCleanStr(c.label, 60) || (anchors.find((x) => x.id === a) || {}).label || a });
+  }
+  const scoreRaw = Number(p.score);
+  const score = Number.isFinite(scoreRaw) ? Math.max(0, Math.min(100, Math.round(scoreRaw))) : (covered.length ? 70 : 40);
+  const passRaw = Boolean(p.pass);
+  const pass = passRaw && wrong.length === 0 && score >= 70 && covered.length >= 1 && missing.length <= 1;
+  const passAdjustedByGate = passRaw !== pass;
+  const anchorCount = citations.length + covered.filter((c) => c.anchor).length + missing.filter((m) => m.anchor).length + wrong.filter((w) => w.anchor).length;
+  return {
+    pass: pass, score: score, covered: covered, missing: missing, wrong: wrong,
+    citations: citations, anchorCount: anchorCount, passAdjustedByGate: passAdjustedByGate,
+    summary: cwbEvCleanStr(p.summary, 300) || (pass ? '讲一遍整体准确，核心要点已覆盖。' : '讲一遍还有缺口或错误点，按缺失清单补充后再讲一遍。'),
+    grader: 'server-feynman-structured'
+  };
+}
+
+const CWB_EV_LEVEL_COLORS = Object.freeze(['#94a3b8', '#60a5fa', '#38bdf8', '#f59e0b', '#22c55e']);
+function cwbEvLevelColor(level) {
+  const i = Math.max(0, Math.min(4, Number(level) || 0));
+  return CWB_EV_LEVEL_COLORS[i];
+}
+function cwbEvMatchKpMastery(masteryByKp, query) {
+  const map = masteryByKp && typeof masteryByKp === 'object' ? masteryByKp : {};
+  const q = query && typeof query === 'object' ? query : { title: String(query || '') };
+  if (q.kpPath) {
+    const p = Array.isArray(q.kpPath) ? cwbEvCleanPath(q.kpPath) : cwbEvCleanPath(String(q.kpPath).split('>'));
+    if (p.length) {
+      const k = cwbEvKpKeyFromPath(p);
+      if (map[k]) return map[k];
+    }
+  }
+  const t = cwbEvNormKpText(q.title || q.point || q.name || '');
+  if (!t) return null;
+  const sub = cwbEvNormKpText(q.subject || '');
+  const chap = cwbEvNormKpText(q.chapter || q.chapterTitle || '');
+  const keys = Object.keys(map).sort();
+  const subjectOk = (m) => {
+    if (!sub) return true;
+    const p0 = cwbEvNormKpText(m.path && m.path[0] ? m.path[0] : '');
+    if (!p0) return true;
+    return p0.indexOf(sub) >= 0 || sub.indexOf(p0) >= 0;
+  };
+  for (const k of keys) {
+    const m = map[k];
+    if (!m) continue;
+    const mt = cwbEvNormKpText(m.title || (m.path && m.path[m.path.length - 1]) || '');
+    if (mt !== t || !subjectOk(m)) continue;
+    if (chap && m.path && m.path.length >= 2) {
+      const mc = cwbEvNormKpText(m.path[m.path.length - 2]);
+      if (mc && mc.indexOf(chap) < 0 && chap.indexOf(mc) < 0 && mc !== '间隔复习' && mc !== '阶段') continue;
+    }
+    return m;
+  }
+  for (const k of keys) {
+    const m = map[k];
+    if (!m || !subjectOk(m)) continue;
+    const mt = cwbEvNormKpText(m.title || '');
+    if (mt.length >= 4 && (mt.indexOf(t) >= 0 || t.indexOf(mt) >= 0)) return m;
+  }
+  return null;
+}
+
+/* === EVIDENCE PURE CORE END === */
+
+/* === EVIDENCE CLIENT RUNTIME START === */
+// 证据层前端运行时：事件主存储在服务端 JSONL 文件（05-工具/学习证据事件.jsonl，由注册表键 evidence-log.v1 代表备份项，绝不写 localStorage）。
+// localStorage 仅存：① evidence-cache.v1（可再生派生缓存 + 未送达补投队列 + 失败审计副本）② evidence-settings.v1（口径模式开关）。
+const CWB_EV_CACHE_LS_KEY = "dsh-control-workbench.evidence-cache.v1";
+const CWB_EV_SETTINGS_LS_KEY = "dsh-control-workbench.evidence-settings.v1";
+const CWB_EV_FILE_BACKUP_KEY = "dsh-control-workbench.evidence-log.v1";
+const CWB_EV_API_ROUTE = "/api/control-workbench/evidence";
+
+function cwbEvidenceIsFileBackupKey(key) {
+  return key === CWB_EV_FILE_BACKUP_KEY;
+}
+
+const cwbEvidenceStore = {
+  events: [], replay: cwbEvReplay([]), derived: cwbEvComputeDerived([]),
+  loaded: false, loading: false, syncing: false, lastSyncAt: null, lastError: null,
+  status: null, pendingEmits: [], failedEmitsLog: [], localFailedTotal: 0, lastLocalEmitError: null,
+  listeners: new Set(), syncTimer: null, hintMap: Object.create(null), snapshot: null,
+};
+
+function cwbEvidenceLs() {
+  try { return window.localStorage || null; } catch (e) { return null; }
+}
+
+function cwbEvidenceReadCacheRaw() {
+  try {
+    const ls = cwbEvidenceLs();
+    const raw = ls ? ls.getItem(CWB_EV_CACHE_LS_KEY) : null;
+    if (!raw) return {};
+    const p = JSON.parse(raw);
+    return p && typeof p === "object" && !Array.isArray(p) ? p : {};
+  } catch (e) { return {}; }
+}
+
+function cwbEvidenceWriteCache(extra) {
+  try {
+    const ls = cwbEvidenceLs();
+    if (!ls) return false;
+    const prev = cwbEvidenceReadCacheRaw();
+    const d = cwbEvidenceStore.derived || {};
+    const slimProfile = Array.isArray(d.profile) ? d.profile.slice(0, 40) : [];
+    const payload = {
+      schema: 1,
+      cachedAt: cwbEvidenceStore.lastSyncAt || new Date().toISOString(),
+      totalEvents: d.totalEvents || 0,
+      coreFingerprint: d.coreFingerprint || null,
+      derived: Object.assign({}, d, { profile: slimProfile }),
+      pendingEmits: (extra && extra.pendingEmits ? extra.pendingEmits : cwbEvidenceStore.pendingEmits || prev.pendingEmits || []).slice(0, 200),
+      failedEmitsLog: (extra && extra.failedEmitsLog ? extra.failedEmitsLog : cwbEvidenceStore.failedEmitsLog || prev.failedEmitsLog || []).slice(-30),
+      localFailedTotal: Number(cwbEvidenceStore.localFailedTotal) || Number(prev.localFailedTotal) || 0,
+    };
+    ls.setItem(CWB_EV_CACHE_LS_KEY, JSON.stringify(payload));
+    return true;
+  } catch (e) {
+    // 配额不足时降级只写指纹与队列，绝不让缓存写入异常冒泡到业务流程
+    try {
+      const ls = cwbEvidenceLs();
+      if (ls) ls.setItem(CWB_EV_CACHE_LS_KEY, JSON.stringify({ schema: 1, coreFingerprint: (cwbEvidenceStore.derived || {}).coreFingerprint || null, pendingEmits: (cwbEvidenceStore.pendingEmits || []).slice(0, 80), failedEmitsLog: (cwbEvidenceStore.failedEmitsLog || []).slice(-8) }));
+      return true;
+    } catch (e2) { return false; }
+  }
+}
+
+(function cwbEvidenceInitFromCache() {
+  try {
+    const c = cwbEvidenceReadCacheRaw();
+    if (Array.isArray(c.pendingEmits)) cwbEvidenceStore.pendingEmits = c.pendingEmits.filter((x) => x && x.id).slice(0, 200);
+    if (Array.isArray(c.failedEmitsLog)) cwbEvidenceStore.failedEmitsLog = c.failedEmitsLog.slice(-30);
+    if (Number(c.localFailedTotal)) cwbEvidenceStore.localFailedTotal = Number(c.localFailedTotal);
+  } catch (e) { /* 忽略缓存读取异常 */ }
+})();
+
+function cwbEvidenceGetSettings() {
+  const fallback = { mode: "evidence", showLegacyCompare: false };
+  try {
+    const ls = cwbEvidenceLs();
+    const raw = ls ? ls.getItem(CWB_EV_SETTINGS_LS_KEY) : null;
+    if (!raw) return fallback;
+    const p = JSON.parse(raw);
+    const mode = p && (p.mode === "evidence" || p.mode === "legacy" || p.mode === "compare") ? p.mode : "evidence";
+    return { mode: mode, showLegacyCompare: Boolean(p && p.showLegacyCompare) };
+  } catch (e) { return fallback; }
+}
+
+function cwbEvidenceSaveSettings(patch) {
+  const next = Object.assign({}, cwbEvidenceGetSettings(), patch || {});
+  if (next.mode !== "evidence" && next.mode !== "legacy" && next.mode !== "compare") next.mode = "evidence";
+  try {
+    const ls = cwbEvidenceLs();
+    if (ls) ls.setItem(CWB_EV_SETTINGS_LS_KEY, JSON.stringify(next));
+  } catch (e) { /* 忽略偏好写入失败 */ }
+  cwbEvidenceNotify();
+  try { if (typeof window !== "undefined") window.dispatchEvent(new Event("cwb-evidence-settings-changed")); } catch (e) { /* ignore */ }
+  return next;
+}
+
+function cwbEvidenceBuildSnapshot() {
+  const s = cwbEvidenceStore;
+  return {
+    events: s.events, replay: s.replay, derived: s.derived, loaded: s.loaded, loading: s.loading, syncing: s.syncing,
+    lastSyncAt: s.lastSyncAt, lastError: s.lastError, status: s.status,
+    pendingCount: s.pendingEmits.length, failedCount: s.localFailedTotal + (s.status && s.status.writeStats ? s.status.writeStats.failedTotal + s.status.writeStats.rejectedTotal : 0),
+    localFailedTotal: s.localFailedTotal, lastLocalEmitError: s.lastLocalEmitError, failedEmitsLog: s.failedEmitsLog,
+    pendingEmits: s.pendingEmits.slice(), settings: cwbEvidenceGetSettings(),
+  };
+}
+function cwbEvidenceGetSnapshot() {
+  if (!cwbEvidenceStore.snapshot) cwbEvidenceStore.snapshot = cwbEvidenceBuildSnapshot();
+  return cwbEvidenceStore.snapshot;
+}
+function cwbEvidenceNotify() {
+  cwbEvidenceStore.snapshot = cwbEvidenceBuildSnapshot();
+  cwbEvidenceStore.listeners.forEach((fn) => { try { fn(); } catch (e) { /* ignore listener error */ } });
+}
+
+function useCwbEvidence() {
+  const [snap, setSnap] = react.useState(() => cwbEvidenceGetSnapshot());
+  react.useEffect(() => {
+    const listener = () => { setSnap(cwbEvidenceGetSnapshot()); };
+    cwbEvidenceStore.listeners.add(listener);
+    const onSettings = () => listener();
+    try { window.addEventListener("cwb-evidence-settings-changed", onSettings); } catch (e) { /* ignore */ }
+    if (!cwbEvidenceStore.loaded && !cwbEvidenceStore.loading) cwbEvidenceSyncFromServer(false);
+    return () => {
+      cwbEvidenceStore.listeners.delete(listener);
+      try { window.removeEventListener("cwb-evidence-settings-changed", onSettings); } catch (e) { /* ignore */ }
+    };
+  }, []);
+  return snap;
+}
+
+async function cwbEvidenceFetchJson(body, timeoutMs) {
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const ms = Number(timeoutMs) > 0 ? Number(timeoutMs) : 20000;
+  let timer = null;
+  if (controller) timer = setTimeout(() => { try { controller.abort(); } catch (e) { /* ignore */ } }, ms);
+  try {
+    const init = body === undefined
+      ? { method: "GET", credentials: "same-origin", cache: "no-store", signal: controller ? controller.signal : undefined }
+      : { method: "POST", credentials: "same-origin", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: controller ? controller.signal : undefined };
+    const res = await fetch(CWB_EV_API_ROUTE, init);
+    const data = await res.json().catch(() => null);
+    return { status: res.status, okHttp: res.ok, data: data };
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+function cwbEvidenceRecordLocalEmitFailure(reason, events, isSchemaReject) {
+  const ts = new Date().toISOString();
+  const msg = String(reason || "未知写入失败").slice(0, 220);
+  cwbEvidenceStore.localFailedTotal += 1;
+  cwbEvidenceStore.lastLocalEmitError = { ts: ts, reason: msg, schemaReject: Boolean(isSchemaReject) };
+  cwbEvidenceStore.failedEmitsLog = (cwbEvidenceStore.failedEmitsLog || []).concat([{ ts: ts, reason: msg, schemaReject: Boolean(isSchemaReject), count: (events || []).length }]).slice(-30);
+  if (!isSchemaReject) {
+    const validOnly = [];
+    for (const item of (Array.isArray(events) ? events : [])) {
+      const r = item && item.schema === 1 ? { ok: true, event: item } : cwbEvMakeEventSafe(item);
+      if (r.ok) validOnly.push(r.event);
+    }
+    const byId = new Map();
+    for (const ev of (cwbEvidenceStore.pendingEmits || []).concat(validOnly)) byId.set(ev.id, ev);
+    cwbEvidenceStore.pendingEmits = Array.from(byId.values()).slice(-200);
+  }
+  cwbEvidenceWriteCache();
+}
+
+function cwbEvidenceNormalizeForSend(inputOrList) {
+  const arr = Array.isArray(inputOrList) ? inputOrList : [inputOrList];
+  const out = [];
+  for (const item of arr) {
+    if (!item || typeof item !== "object") continue;
+    const r = (item.schema === 1 && item.id && item.object && item.result && CWB_EV_SOURCES.indexOf(item.source) >= 0 && CWB_EV_VERBS.indexOf(item.verb) >= 0)
+      ? { ok: true, event: item } : cwbEvMakeEventSafe(item);
+    if (r.ok) out.push(r.event);
+  }
+  return out;
+}
+
+async function cwbEvidenceFlushPendingOnce() {
+  const list = (cwbEvidenceStore.pendingEmits || []).slice(0, 200);
+  if (!list.length) return { flushed: 0 };
+  const res = await cwbEvidenceFetchJson({ action: "import-events", events: list });
+  if (res.okHttp && res.data && res.data.ok) {
+    const remaining = (cwbEvidenceStore.pendingEmits || []).filter((ev) => !list.some((x) => x.id === ev.id));
+    cwbEvidenceStore.pendingEmits = remaining;
+    cwbEvidenceWriteCache();
+    return { flushed: list.length - (res.data.rejected || []).length, rejected: (res.data.rejected || []).length };
+  }
+  return { flushed: 0, error: (res.data && res.data.error) || ("HTTP " + res.status) };
+}
+
+async function cwbEvidenceSyncFromServer(force) {
+  const s = cwbEvidenceStore;
+  if (s.loading && !force) return cwbEvidenceGetSnapshot();
+  s.loading = true; s.syncing = true; s.lastError = null;
+  cwbEvidenceNotify();
+  try {
+    if (s.pendingEmits.length) {
+      try { await cwbEvidenceFlushPendingOnce(); } catch (e) { /* 网络仍不通则下面 GET 会报告真实错误 */ }
+    }
+    const res = await cwbEvidenceFetchJson({ action: "list" });
+    if (res.okHttp && res.data && res.data.ok && Array.isArray(res.data.events)) {
+      const events = res.data.events.slice();
+      s.events = events;
+      s.replay = cwbEvReplay(events);
+      s.derived = cwbEvComputeDerived(events);
+      s.loaded = true;
+      s.status = Object.assign({}, res.data);
+      delete s.status.events;
+      delete s.status.derived;
+      s.lastSyncAt = new Date().toISOString();
+      cwbEvidenceWriteCache();
+      // 若仍有服务端拒绝的坏事件残留在队列，剔除并记日志避免死循环
+      s.loading = false; s.syncing = false;
+      cwbEvidenceNotify();
+      return cwbEvidenceGetSnapshot();
+    }
+    s.lastError = (res.data && res.data.error) || ("证据服务未连接（HTTP " + res.status + "）：若刚升级插件请重启 DSH 使路由生效");
+    s.loaded = s.loaded || false;
+  } catch (err) {
+    s.lastError = "证据服务网络异常（原学习功能不受影响）：" + (err && err.message ? err.message : String(err));
+  } finally {
+    s.loading = false; s.syncing = false;
+    cwbEvidenceNotify();
+  }
+  return cwbEvidenceGetSnapshot();
+}
+
+function cwbEvidenceScheduleSync() {
+  if (cwbEvidenceStore.syncTimer) return;
+  cwbEvidenceStore.syncTimer = setTimeout(() => {
+    cwbEvidenceStore.syncTimer = null;
+    cwbEvidenceSyncFromServer(true);
+  }, 250);
+}
+
+async function cwbEvidenceEmitBatch(inputOrList, opts) {
+  try {
+    const rawArr = Array.isArray(inputOrList) ? inputOrList : [inputOrList];
+    const normalized = cwbEvidenceNormalizeForSend(rawArr);
+    if (normalized.length < rawArr.length) {
+      cwbEvidenceRecordLocalEmitFailure("本地 schema 校验未通过，" + (rawArr.length - normalized.length) + " 条事件被拦截未发送（不入补投队列）", rawArr, true);
+    }
+    if (!normalized.length) return { ok: false, error: "事件 schema 校验未通过（已记失败审计，未写入队列）", appended: 0, rejectedCount: rawArr.length };
+    const total = normalized.length;
+    let appended = 0, rejectedCount = 0;
+    let lastErr = null;
+    for (let i = 0; i < total; i += 500) {
+      const slice = normalized.slice(i, i + 500);
+      const res = await cwbEvidenceFetchJson({ action: (opts && opts.importMode) ? "import-events" : "emit", events: slice });
+      if (res.okHttp && res.data && res.data.ok) {
+        appended += res.data.appended || 0;
+        if (Array.isArray(res.data.rejected) && res.data.rejected.length) {
+          rejectedCount += res.data.rejected.length;
+          cwbEvidenceRecordLocalEmitFailure("部分事件未过 schema 校验被拒收：" + res.data.rejected[0].reason, slice.filter((x) => res.data.rejected.some((r) => r.id === x.id)), true);
+        }
+      } else {
+        lastErr = (res.data && res.data.error) || ("HTTP " + res.status);
+        const isSchemaReject = res.status === 400 && Array.isArray(res.data && res.data.rejected) && res.data.rejected.length > 0;
+        cwbEvidenceRecordLocalEmitFailure(lastErr, slice, isSchemaReject);
+        if (isSchemaReject) {
+          rejectedCount += slice.length;
+          continue;
+        }
+        return { ok: false, error: lastErr, appended: appended, queued: true };
+      }
+    }
+    cwbEvidenceScheduleSync();
+    if (rejectedCount > 0 && appended === 0) return { ok: false, error: "全部 " + rejectedCount + " 条事件被服务端拒绝（已记失败审计）", appended: 0, rejectedCount: rejectedCount };
+    return { ok: true, appended: appended, total: total, rejectedCount: rejectedCount };
+  } catch (err) {
+    const msg = err && err.message ? err.message : String(err);
+    try { cwbEvidenceRecordLocalEmitFailure(msg, cwbEvidenceNormalizeForSend(inputOrList), false); } catch (e2) { /* ignore */ }
+    return { ok: false, error: msg, appended: 0, queued: true };
+  }
+}
+
+function cwbEvidenceEmitSafe(input, opts) {
+  return cwbEvidenceEmitBatch([input], opts).catch((e) => ({ ok: false, error: e && e.message ? e.message : String(e) }));
+}
+
+async function cwbEvidenceRebuildDerived() {
+  const beforeDerived = cwbEvidenceStore.derived || cwbEvComputeDerived(cwbEvidenceStore.events || []);
+  const beforeFp = beforeDerived.coreFingerprint;
+  // 1) 删除本地全部派生缓存（保留未送达队列到内存后原样放回，避免丢未补投数据）
+  const savedPending = (cwbEvidenceStore.pendingEmits || []).slice();
+  const savedLogs = (cwbEvidenceStore.failedEmitsLog || []).slice();
+  try { const ls = cwbEvidenceLs(); if (ls) ls.removeItem(CWB_EV_CACHE_LS_KEY); } catch (e) { /* ignore */ }
+  cwbEvidenceStore.derived = cwbEvComputeDerived([]);
+  cwbEvidenceNotify();
+  // 2) 从服务端事件日志重新拉取并重放派生
+  await cwbEvidenceSyncFromServer(true);
+  cwbEvidenceStore.pendingEmits = savedPending;
+  cwbEvidenceStore.failedEmitsLog = savedLogs;
+  cwbEvidenceWriteCache();
+  const afterDerived = cwbEvidenceStore.derived;
+  const afterFp = afterDerived.coreFingerprint;
+  return {
+    rebuilt: true, beforeFp: beforeFp, afterFp: afterFp,
+    identical: Boolean(beforeFp) && beforeFp === afterFp && JSON.stringify(Object.assign({}, beforeDerived, { coreFingerprint: null })) === JSON.stringify(Object.assign({}, afterDerived, { coreFingerprint: null })),
+    totalEvents: afterDerived.totalEvents, cacheRewritten: true,
+  };
+}
+
+// 提示等级本地记忆（键：题目/卡片 hintKey，仅内存；服务端卡片提示以日志 asked 事件为准）
+function cwbEvidenceNoteHint(hintKey, level) {
+  const k = String(hintKey || "").trim();
+  const lv = Math.max(0, Math.min(3, Number(level) || 0));
+  if (!k) return lv;
+  cwbEvidenceStore.hintMap[k] = Math.max(cwbEvidenceStore.hintMap[k] || 0, lv);
+  return cwbEvidenceStore.hintMap[k];
+}
+function cwbEvidenceGetHint(hintKey) {
+  const k = String(hintKey || "").trim();
+  if (!k) return 0;
+  let maxH = cwbEvidenceStore.hintMap[k] || 0;
+  for (const e of cwbEvidenceStore.events || []) {
+    if (e.verb === "asked" && e.meta && e.meta.hintKey === k && e.result && Number(e.result.hint_level) > maxH) maxH = Number(e.result.hint_level) || 0;
+  }
+  return Math.max(0, Math.min(3, maxH));
+}
+
+// ── 各模块双写便捷构造函数（定义在 BOARD TUTOR 区间之外，区间内只调用函数名）──
+function cwbEvidenceEmitBoardCheck(info, b, blockIdx, course, lesson) {
+  try {
+    const c = course || {}, l = lesson || {};
+    const subject = c.topic || c.title || "白板课程";
+    const chapter = l.unit || l.title || "随堂练习";
+    const point = (b && (b.point || b.knowledgePoint || b.title)) || (b && b.question) || "随堂题";
+    const hintKey = "wbcheck:" + (c.id || "") + ":" + (l.id || "") + ":" + blockIdx + ":" + String((b && b.question) || "").slice(0, 32);
+    const hv = cwbEvidenceGetHint(hintKey);
+    return cwbEvidenceEmitSafe({
+      verb: "answered", source: "whiteboard",
+      object: { type: "knowledge-point", id: "wck_" + cwbEvHash32(hintKey, 2166136261).toString(16), path: cwbEvCleanPath([subject, chapter, String(point).slice(0, 60)]) },
+      result: { success: Boolean(info && info.isCorrect), score: info && info.isCorrect ? 100 : 0, hint_level: hv },
+      evidence_ref: String((b && b.question) || "随堂题").slice(0, 200),
+      meta: { kpPath: cwbEvMakeKpPath(subject, chapter, String(point).slice(0, 60)), courseId: c.id, lessonId: l.id, lessonTitle: l.title, grader: "board-choice-auto", gateKind: "check" },
+    });
+  } catch (e) { return Promise.resolve({ ok: false, error: String(e && e.message || e) }); }
+}
+function cwbEvidenceEmitBoardExtra(ok, qz, lessonId, lessonTitle, course) {
+  try {
+    const c = course || {};
+    const subject = c.topic || c.title || "白板课程";
+    const chapter = lessonTitle || "加练题";
+    const point = (qz && (qz.point || qz.knowledgePoint || qz.title)) || (qz && qz.question) || "加练题";
+    const hintKey = "wbextra:" + (c.id || "") + ":" + lessonId + ":" + String((qz && qz.question) || "").slice(0, 32);
+    return cwbEvidenceEmitSafe({
+      verb: "answered", source: "whiteboard",
+      object: { type: "knowledge-point", id: "wex_" + cwbEvHash32(hintKey, 2166136261).toString(16), path: cwbEvCleanPath([subject, chapter, String(point).slice(0, 60)]) },
+      result: { success: Boolean(ok), score: ok ? 100 : 0, hint_level: cwbEvidenceGetHint(hintKey) },
+      evidence_ref: String((qz && qz.question) || "加练题").slice(0, 200),
+      meta: { kpPath: cwbEvMakeKpPath(subject, chapter, String(point).slice(0, 60)), courseId: c.id, lessonId: lessonId, lessonTitle: lessonTitle, grader: "board-variant-auto", gateKind: "variant" },
+    });
+  } catch (e) { return Promise.resolve({ ok: false, error: String(e && e.message || e) }); }
+}
+function cwbEvidenceEmitSrsReview(id, isCorrect, card, courseIdFallback) {
+  try {
+    const kc = card || {};
+    const subject = kc.courseTitle || "白板防忘复习";
+    const chapter = kc.lessonTitle || "间隔复习";
+    const point = kc.question || kc.key || id || "复习项";
+    return cwbEvidenceEmitSafe({
+      verb: "reviewed", source: "review-queue",
+      object: { type: "knowledge-point", id: "srs_" + cwbEvHash32(String(kc.key || id), 2166136261).toString(16), path: cwbEvCleanPath([subject, chapter, String(point).slice(0, 60)]) },
+      result: { success: Boolean(isCorrect), score: isCorrect ? 100 : 0, rating: isCorrect ? "good" : "again", hint_level: 0 },
+      evidence_ref: "SRS 卡片回考：" + String(point).slice(0, 160),
+      meta: { kpPath: cwbEvMakeKpPath(subject, chapter, String(point).slice(0, 60)), courseId: kc.courseId || courseIdFallback, lessonId: kc.lessonId, lessonTitle: kc.lessonTitle, grader: "srs-self-check", selfReport: true, gateKind: "spaced-review", mode: "srs-card" },
+    });
+  } catch (e) { return Promise.resolve({ ok: false, error: String(e && e.message || e) }); }
+}
+function cwbEvidenceEmitBoardLessonDone(course, lesson, done) {
+  try {
+    const c = course || {}, l = lesson || {};
+    const subject = c.topic || c.title || "白板课程";
+    const chapter = l.unit || c.title || "课程单元";
+    const point = l.title || l.id || "课节";
+    return cwbEvidenceEmitSafe({
+      verb: done === false ? "reopened" : "completed", source: "whiteboard",
+      object: { type: "lesson", id: String(l.id || ""), path: cwbEvCleanPath([subject, chapter, point]) },
+      result: { success: null, score: null, hint_level: 0 },
+      evidence_ref: done === false ? "用户取消确认课节「" + String(point).slice(0, 60) + "」完成" : "用户手动确认课节「" + String(point).slice(0, 60) + "」已学完",
+      meta: { kpPath: cwbEvMakeKpPath(subject, chapter, point), courseId: c.id, lessonId: l.id, lessonTitle: point, manualConfirmed: done !== false },
+    });
+  } catch (e) { return Promise.resolve({ ok: false, error: String(e && e.message || e) }); }
+}
+function cwbEvidenceEmitBoardQuizBatch(items, wrongIds, course, lesson) {
+  try {
+    const c = course || {};
+    const wrongSet = new Set(wrongIds || []);
+    const subject = c.topic || c.title || "白板课程";
+    const list = [];
+    for (const it of (Array.isArray(items) ? items : [])) {
+      if (!it) continue;
+      const les = ((c.lessons || []).find((x) => x && x.id === it.lessonId)) || lesson || {};
+      const chapter = les.unit || les.title || "练习复习";
+      const point = it.point || String(it.question || it.stuckId || "回考题").slice(0, 50);
+      list.push({
+        verb: "answered", source: "whiteboard",
+        object: { type: "knowledge-point", id: "wqz_" + cwbEvHash32(String(it.stuckId || it.id || it.question || Math.random()), 2166136261).toString(16), path: cwbEvCleanPath([subject, chapter, String(point).slice(0, 60)]) },
+        result: { success: !wrongSet.has(it.stuckId), score: wrongSet.has(it.stuckId) ? 0 : 100, hint_level: 0 },
+        evidence_ref: "白板回考：" + String(it.question || "").slice(0, 200),
+        meta: { kpPath: cwbEvMakeKpPath(subject, chapter, String(point).slice(0, 60)), courseId: c.id, lessonId: it.lessonId || (lesson && lesson.id) || "", lessonTitle: les.title || "", gateKind: "mixed", grader: "board-quiz-auto" },
+      });
+    }
+    return list.length ? cwbEvidenceEmitBatch(list) : Promise.resolve({ ok: true, appended: 0 });
+  } catch (e) { return Promise.resolve({ ok: false, error: String(e && e.message || e) }); }
+}
+
+// ── 备份桥接（供备份面板异步导出/恢复时调用；纯函数本体在 p2 中保持同步兼容）──
+async function cwbEvidenceExportForBackup() {
+  const res = await cwbEvidenceFetchJson({ action: "export" });
+  if (!res.okHttp || !res.data || !res.data.ok || !Array.isArray(res.data.events)) {
+    throw new Error((res.data && res.data.error) || "证据事件日志导出失败（请确认插件已重启加载最新路由）");
+  }
+  return {
+    format: "cwb-evidence-log-export", schema: 1, storageKind: "jsonl-file",
+    exportedAt: res.data.exportedAt, count: res.data.events.length,
+    events: res.data.events,
+  };
+}
+async function cwbEvidenceImportFromBackupValue(valueStr) {
+  let parsed = null;
+  try { parsed = JSON.parse(String(valueStr || "")); } catch { return { ok: false, error: "备份中的证据事件包不是合法 JSON，未导入任何事件" }; }
+  const events = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.events) ? parsed.events : null);
+  if (!events) return { ok: false, error: "备份中的证据事件包缺少 events 数组，未导入任何事件" };
+  if (!events.length) return { ok: true, imported: 0, skippedDuplicate: 0, total: 0 };
+  const r = await cwbEvidenceEmitBatch(events, { importMode: true });
+  await cwbEvidenceSyncFromServer(true);
+  try { if (typeof window !== "undefined") window.dispatchEvent(new Event("cwb-evidence-changed")); } catch (e) { /* ignore */ }
+  return r;
+}
+if (typeof window !== "undefined" && !window.__cwbEvidenceListenerBound) {
+  window.__cwbEvidenceListenerBound = true;
+  if (typeof window !== "undefined" && typeof window.addEventListener === "function") window.addEventListener("cwb-evidence-changed", () => { cwbEvidenceSyncFromServer(true); });
+}
+
+// ── 时间线条目组件（支持点开看来源与结果、更正与撤回）──
+function WbEvidenceTimelineItem(props) {
+  const item = props.item || {};
+  const [open, setOpen] = react.useState(Boolean(props.defaultOpen));
+  const [busy, setBusy] = react.useState(false);
+  const [msg, setMsg] = react.useState("");
+  const doAction = async (kind) => {
+    if (busy) return;
+    setBusy(true); setMsg("");
+    try {
+      if (kind === "retract") {
+        const r = await cwbEvidenceFetchJson({ action: "retract-event", eventId: item.id, reason: "用户在证据时间线手动撤回该条证据" });
+        setMsg(r.okHttp && r.data && r.data.ok ? "已追加撤回事件：该条不再参与掌握派生（原始行仍保留可审计）" : ("撤回失败：" + ((r.data && r.data.error) || r.status)));
+      } else if (kind === "correct-pass" || kind === "correct-fail") {
+        const r = await cwbEvidenceFetchJson({ action: "override-verdict", eventId: item.id, patch: { success: kind === "correct-pass" }, reason: kind === "correct-pass" ? "用户推翻判定为通过" : "用户推翻判定为未通过" });
+        setMsg(r.okHttp && r.data && r.data.ok ? "已追加更正事件（不修改历史行），重放结果已更新" : ("更正失败：" + ((r.data && r.data.error) || r.status)));
+      }
+      await cwbEvidenceSyncFromServer(true);
+    } catch (e) { setMsg("操作异常：" + (e && e.message ? e.message : String(e))); }
+    setBusy(false);
+  };
+  return h("li", {
+    className: "cwb-ev-tl-item",
+    "data-ev-tl-item": "true", "data-tl-id": item.id || "", "data-tl-verb": item.verb || "",
+    "data-tl-source": item.source || "", "data-tl-counted": item.countedInMastery ? "1" : "0",
+    "data-tl-lifecycle": item.lifecycle || "active",
+    style: { listStyle: "none", border: "1px solid rgba(127,127,127,.2)", borderRadius: 8, padding: "8px 10px", marginTop: 6, opacity: item.lifecycle === "retracted" ? 0.55 : 1 },
+  },
+    h("button", {
+      type: "button", "data-action": "ev-tl-toggle",
+      onClick: () => setOpen((v) => !v),
+      style: { width: "100%", background: "transparent", border: "none", padding: 0, textAlign: "left", color: "inherit", cursor: "pointer" },
+    },
+      h("div", { style: { display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center", fontSize: 12 } },
+        h("span", { style: { opacity: 0.7, fontVariantNumeric: "tabular-nums" } }, String(item.ts || "").replace("T", " ").slice(0, 19)),
+        h("b", null, item.verbLabel || item.verb),
+        h("span", { style: { border: "1px solid rgba(127,127,127,.3)", borderRadius: 6, padding: "0 5px" } }, item.sourceLabel || item.source),
+        item.source === "backfill" ? h("em", { style: { fontStyle: "normal", fontSize: 11, color: "#b45309" } }, "历史回填·原源 " + (CWB_EV_SOURCE_LABELS[item.originSource] || item.originSource || "")) : null,
+        item.lifecycle === "retracted" ? h("em", { style: { fontStyle: "normal", color: "#dc2626", fontWeight: 700 } }, "已撤回") : null,
+        item.correctedBy && item.correctedBy.length ? h("em", { style: { fontStyle: "normal", color: "#2563eb" } }, "已更正×" + item.correctedBy.length) : null,
+        h("span", {
+          style: { marginLeft: "auto", fontSize: 11, color: item.countedInMastery ? "#15803d" : "#64748b" },
+        }, item.countedInMastery ? "● 计入掌握派生" : "○ 不计入掌握"),
+      ),
+      h("div", { style: { marginTop: 4, fontSize: 13 } }, item.headline || ""),
+      h("div", { style: { marginTop: 2, fontSize: 12, opacity: 0.8 } }, (item.object && item.object.path ? item.object.path.join(" > ") : "") + (item.object && item.object.type === "lesson" ? "（课节完成）" : "")),
+    ),
+    open ? h("div", { "data-ev-tl-detail": item.id, style: { marginTop: 8, padding: 8, background: "rgba(127,127,127,.06)", borderRadius: 6, fontSize: 12, lineHeight: 1.6 } },
+      h("p", { style: { margin: "2px 0" } }, h("b", null, "来源："), (item.sourceLabel || item.source) + "（" + item.source + "）· 角色 " + (item.role || "") + " · 提示等级：" + (item.hintLabel || "")),
+      h("p", { style: { margin: "2px 0" } }, h("b", null, "结果明细："), "success=" + String(item.result && item.result.success) + " · score=" + String(item.result && item.result.score) + " · rating=" + String(item.result && item.result.rating) + " · 用时=" + String(item.result && item.result.duration_s)),
+      h("p", { style: { margin: "2px 0" } }, h("b", null, "证据引用 evidence_ref："), String(item.evidence_ref || "（无）")),
+      h("p", { style: { margin: "2px 0" } }, h("b", null, "重放判定说明："), String(item.reason || "")),
+      h("p", { style: { margin: "2px 0", wordBreak: "break-all", opacity: 0.7 } }, "事件 id：" + item.id + (item.meta && item.meta.reportId ? " · 来源报告 " + item.meta.reportId : "")),
+      item.lifecycle === "active" ? h("div", { style: { display: "flex", flexWrap: "wrap", gap: 6, marginTop: 6 } },
+        h("button", { type: "button", className: "cwb-tool-btn is-mini", "data-action": "ev-correct-pass", disabled: busy, onClick: () => doAction("correct-pass") }, "推翻为「答对/通过」"),
+        h("button", { type: "button", className: "cwb-tool-btn is-mini", "data-action": "ev-correct-fail", disabled: busy, onClick: () => doAction("correct-fail") }, "推翻为「答错/未过」"),
+        h("button", { type: "button", className: "cwb-tool-btn is-mini", "data-action": "ev-retract", disabled: busy, onClick: () => doAction("retract") }, "撤回此条证据（追加事件）"),
+      ) : null,
+      msg ? h("p", { role: "status", style: { marginTop: 6, color: "#0f766e" } }, msg) : null,
+    ) : null,
+  );
+}
+
+// 知识点中心右侧「证据时间线 + 五级掌握 + 待确认控制」组件
+function WbKpEvidenceTimeline(props) {
+  const point = props.point || {};
+  const hookEv = useCwbEvidence();
+  const ev = props.ev || hookEv;
+  const [openAll, setOpenAll] = react.useState(false);
+  const [msg, setMsg] = react.useState("");
+  const m = cwbEvMatchKpMastery(ev.derived.masteryByKp, { title: point.title, subject: point.subject, chapter: point.chapter });
+  const mergedMap = new Map();
+  const q1 = m ? cwbEvTimelineForPoint(ev.replay, { kpKey: m.kpKey }) : [];
+  const q2 = point.title ? cwbEvTimelineForPoint(ev.replay, { title: point.title, subject: point.subject }) : [];
+  for (const t of q1.concat(q2)) if (!mergedMap.has(t.id)) mergedMap.set(t.id, t);
+  const timeline = Array.from(mergedMap.values()).sort((a, b) => (a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : 0));
+  const pathArr = (m && m.path && m.path.length) ? m.path : cwbEvCleanPath([point.subject || "科目", point.chapter || "知识点", point.title || "知识点"]);
+  const kpPathStr = m && m.metaKpPath ? m.metaKpPath : pathArr.join(">");
+  const kpKey = m ? m.kpKey : cwbEvKpKeyFromPath(cwbEvCleanPath(pathArr));
+  const confirmed = m ? m.confirmed !== false : true;
+  const lv = m ? m.level : 0;
+  const lvLabel = m ? m.levelLabel : CWB_EV_LEVELS[0].label;
+  const toggleConfirm = async (nextConfirmed) => {
+    const r = await cwbEvidenceEmitSafe({
+      verb: nextConfirmed ? "confirmed" : "unconfirmed", source: "manual",
+      object: { type: "knowledge-point", id: kpKey, path: pathArr },
+      result: {}, evidence_ref: (nextConfirmed ? "确认知识点纳入掌握统计：" : "标记为待确认（移出掌握统计）：") + String(point.title || ""),
+      meta: { kpPath: kpPathStr },
+    });
+    setMsg(r.ok ? "已写入「" + (nextConfirmed ? "确认" : "待确认") + "」事件，掌握统计已按事件重放更新" : ("写入失败（已记本地审计）：" + (r.error || "")));
+    await cwbEvidenceSyncFromServer(true);
+  };
+  const showList = openAll ? timeline : timeline.slice(-12).reverse();
+  return h("div", {
+    className: "cwb-kp-evidence-timeline", "data-kp-timeline": "true",
+    "data-kp-key": kpKey, "data-mastery-level": String(lv),
+    style: { marginTop: 10, padding: "10px 12px", borderRadius: 10, border: confirmed ? "1px solid rgba(99,102,241,.3)" : "1.5px dashed #f59e0b", background: confirmed ? "rgba(99,102,241,.03)" : "rgba(245,158,11,.06)" },
+  },
+    h("div", { style: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 } },
+      h("span", { style: { display: "inline-block", width: 10, height: 10, borderRadius: 999, background: cwbEvLevelColor(lv) } }),
+      h("b", { "data-kp-level-label": "true" }, "五级掌握：" + lvLabel + "（" + lv + "/4）"),
+      !confirmed ? h("span", { style: { color: "#b45309", fontWeight: 700, fontSize: 12, border: "1px dashed #f59e0b", borderRadius: 6, padding: "1px 6px" }, "data-pending-badge": "true" }, "待确认·不进掌握统计") : null,
+      confirmed
+        ? h("button", { type: "button", className: "cwb-tool-btn is-mini", "data-action": "kp-unconfirm", onClick: () => toggleConfirm(false) }, "标为待确认")
+        : h("button", { type: "button", className: "cwb-tool-btn is-mini", "data-action": "kp-confirm", onClick: () => toggleConfirm(true) }, "确认纳入统计"),
+      h("button", { type: "button", className: "cwb-tool-btn is-mini", onClick: () => { cwbEvidenceSyncFromServer(true); } }, "↻"),
+    ),
+    h("p", { style: { margin: "6px 0 4px", fontSize: 12, opacity: 0.82 } },
+      "当前无提示通过（复位后）" + (m ? m.indepSinceFail : 0) + " 次 · 讲一遍通过 " + (m ? m.explainSinceFail : 0) + " 次 · 时间线事件 " + timeline.length + " 条（白板/错题/复习合并按时间排序，点开看来源与结果）"),
+    msg ? h("p", { role: "status", style: { fontSize: 12, color: "#0f766e" } }, msg) : null,
+    timeline.length ? h("ul", { "data-kp-tl-list": "true", style: { padding: 0, margin: "6px 0 0", maxHeight: openAll ? 460 : 320, overflowY: "auto" } },
+      showList.map((it) => h(WbEvidenceTimelineItem, { key: it.id, item: it })),
+    ) : h("p", { style: { fontSize: 12, opacity: 0.7, margin: "6px 0 0" } }, "该知识点暂无证据事件。去白板做回考、错题重做或页内练习后会自动汇总到这里。"),
+    timeline.length > 12 ? h("button", { type: "button", className: "cwb-tool-btn is-mini", style: { marginTop: 6 }, onClick: () => setOpenAll((v) => !v) }, openAll ? "收起部分时间线" : ("展开全部 " + timeline.length + " 条")) : null,
+  );
+}
+
+// ── 证据中心主面板（挂载于 设置→备份 / 设置→存储，并在今日驾驶舱可展开查看）──
+function WbEvidenceCenter(props) {
+  const p = props || {};
+  const ev = useCwbEvidence();
+  const [query, setQuery] = react.useState("");
+  const [tlActiveQuery, setTlActiveQuery] = react.useState("");
+  const [rebuildRes, setRebuildRes] = react.useState(null);
+  const [backfillPrev, setBackfillPrev] = react.useState(null);
+  const [backfillMsg, setBackfillMsg] = react.useState("");
+  const [busy, setBusy] = react.useState(false);
+  const [mistakeMode, setMistakeMode] = react.useState("derived");
+  const [ledgerRows, setLedgerRows] = react.useState(null);
+  const [ledgerMsg, setLedgerMsg] = react.useState("");
+  const [extraPanel, setExtraPanel] = react.useState(null);
+
+  const st = ev.status || {};
+  const derived = ev.derived || {};
+  const dist = derived.masteryDist || [0, 0, 0, 0, 0];
+  const tlResults = tlActiveQuery
+    ? cwbEvTimelineForPoint(ev.replay, tlActiveQuery.indexOf("kp:") === 0 ? { kpKey: tlActiveQuery } : { text: tlActiveQuery })
+    : ev.replay.allEvents.slice().sort((a, b) => (a.ts < b.ts ? 1 : a.ts > b.ts ? -1 : 0)).slice(0, 80).map((e) => {
+        const rec = ev.replay.records.find((r) => r.id === e.id);
+        const r = cwbEvTimelineForPoint(ev.replay, { id: e.id });
+        return r[0] || (rec ? { id: rec.id, ts: rec.ts, verb: rec.event.verb, verbLabel: CWB_EV_VERB_LABELS[rec.event.verb], source: rec.event.source, sourceLabel: CWB_EV_SOURCE_LABELS[rec.event.source], object: e.object, result: e.result, evidence_ref: e.evidence_ref, lifecycle: rec.lifecycle, countedInMastery: rec.countedInMastery, role: rec.role, reason: rec.reason, hintLabel: cwbEvHintLevelLabel(e.result.hint_level), meta: e.meta, headline: cwbEvDescribeResult(e) } : null);
+      }).filter(Boolean).slice(0, 60);
+
+  const derivedMistakes = react.useMemo(() => cwbEvDeriveMistakeView(ev.replay.effectiveEvents || []), [ev.replay]);
+  const boardReport = (() => { try { return workbenchStorageReport().board || null; } catch (e) { return null; } })();
+  const fmtBytes = (b) => { try { return quickSetupBytesLabel(b) || (b + " B"); } catch (e) { return b + " B"; } };
+
+  const doRebuild = async () => {
+    setBusy(true);
+    try {
+      const r = await cwbEvidenceRebuildDerived();
+      setRebuildRes(r);
+    } catch (e) { setRebuildRes({ rebuilt: false, identical: false, error: String(e && e.message || e) }); }
+    setBusy(false);
+  };
+  const doBackfill = async (dryRun) => {
+    setBusy(true); setBackfillMsg("");
+    try {
+      let boardSnap = null, studyFlowHistory = [], english = null, vibe = null;
+      try {
+        const rawB = cwbEvidenceLs() ? cwbEvidenceLs().getItem(CWB_STORAGE_REGISTRY_META.boardStorageKey) : null;
+        if (rawB) {
+          const parsedB = JSON.parse(rawB);
+          if (parsedB && typeof parsedB === 'object') {
+            const flatStuck = [], mergedMeta = {};
+            for (const c of (Array.isArray(parsedB.courses) ? parsedB.courses : [])) {
+              if (!c || typeof c !== 'object') continue;
+              const lessonTitleById = {};
+              for (const l of (Array.isArray(c.lessons) ? c.lessons : [])) if (l && l.id) lessonTitleById[l.id] = l.title;
+              for (const sp of (Array.isArray(c.stuckPoints) ? c.stuckPoints : [])) {
+                if (sp && typeof sp === 'object') flatStuck.push(Object.assign({}, sp, {
+                  courseId: sp.courseId || c.id,
+                  courseTitle: sp.courseTitle || c.topic || c.title || '白板课程',
+                  lessonTitle: sp.lessonTitle || lessonTitleById[sp.lessonId] || '课程卡点',
+                }));
+              }
+              if (c.boardMeta && typeof c.boardMeta === 'object') {
+                for (const lid of Object.keys(c.boardMeta)) {
+                  const m = c.boardMeta[lid] || {};
+                  mergedMeta[lid] = { at: Number(m.at) || 0, completedAt: m.completedAt || null };
+                }
+              }
+            }
+            boardSnap = Object.assign({}, parsedB, { stuckPoints: flatStuck, boardMeta: mergedMeta });
+          }
+        }
+      } catch (e) { boardSnap = null; }
+      try { if (typeof v85ReadStudyHistory === 'function') studyFlowHistory = v85ReadStudyHistory(); } catch (e) { studyFlowHistory = []; }
+      try { if (cwbEvidenceLs() && typeof ENGLISH_STORE_KEY !== 'undefined') { const rawE = cwbEvidenceLs().getItem(ENGLISH_STORE_KEY); if (rawE) { const pe = JSON.parse(rawE); english = { activity: (pe && pe.activity) || {} }; } } } catch (e) { english = null; }
+      try { if (cwbEvidenceLs() && typeof VIBE_PROGRESS_KEY !== 'undefined') { const rawV = cwbEvidenceLs().getItem(VIBE_PROGRESS_KEY); if (rawV) { const pv = JSON.parse(rawV); vibe = { progress: pv && pv.completedAt ? pv : ((pv && pv.progress) || {}) }; } } } catch (e) { vibe = null; }
+      const res = await cwbEvidenceFetchJson({
+        action: "backfill", dryRun: dryRun,
+        localSnapshot: { board: boardSnap, studyFlowHistory: studyFlowHistory, english: english, vibe: vibe },
+      });
+      if (res.okHttp && res.data && res.data.ok !== false) {
+        if (dryRun) { setBackfillPrev(res.data); setBackfillMsg(""); }
+        else {
+          setBackfillMsg("回填完成：新追加 " + (res.data.appended || 0) + " 条历史证据（确定性 id 去重，跳过已有 " + (res.data.alreadyExisting || 0) + " 条）；未还原出的字段均保留在缺口表不编造。");
+          await cwbEvidenceSyncFromServer(true);
+        }
+      } else setBackfillMsg("回填请求失败：" + ((res.data && res.data.error) || ("HTTP " + res.status)));
+    } catch (e) { setBackfillMsg("回填异常：" + (e && e.message ? e.message : String(e))); }
+    setBusy(false);
+  };
+  const loadLedgerCompare = async () => {
+    setLedgerMsg("");
+    try {
+      if (typeof v88FetchNoteContent !== "function" || typeof v88ParseWrongBook !== "function") { setLedgerMsg("原错题本只读读取器不可用"); return; }
+      const text = await v88FetchNoteContent();
+      setLedgerRows(v88ParseWrongBook(text));
+    } catch (e) { setLedgerMsg("读取原错题本只读副本失败：" + (e && e.message ? e.message : String(e))); }
+  };
+
+  return h("section", { className: "cwb-ev-center cwb-wb-settings-group", "data-ev-center": "true", style: { marginTop: 14, border: "1px solid rgba(99,102,241,.28)", borderRadius: 12, padding: 14 } },
+    h("div", { className: "cwb-wb-settings-title", style: { display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 8 } },
+      h("b", null, "学习证据层中心（事件溯源 · 五级掌握单一真相）"),
+      h("span", { "data-ev-source": "jsonl" }, "主存储：服务端 " + (st.logFileRelative || "05-工具/学习证据事件.jsonl") + "（只追加不改写）"),
+    ),
+    // 口径切换（任务二全站统一读五级，此处可切旧口径对照）
+    h("div", { style: { marginTop: 10, padding: 8, background: "rgba(127,127,127,.06)", borderRadius: 8 }, "data-ev-mode-bar": "true" },
+      h("div", { style: { fontSize: 12, fontWeight: 650 } }, "展示口径模式（当前：" + (ev.settings.mode === "legacy" ? "旧口径对照" : ev.settings.mode === "compare" ? "新旧并排对照" : "五级派生（默认）") + "）"),
+      h("div", { style: { display: "flex", flexWrap: "wrap", gap: 6, marginTop: 6 } },
+        [["evidence", "五级派生（新统一口径）"], ["legacy", "旧口径（对照保留）"], ["compare", "新旧并排看差异"]].map(([m, label]) =>
+          h("button", {
+            key: m, type: "button", "data-ev-mode-btn": m,
+            className: "cwb-qs-btn is-small" + (ev.settings.mode === m ? " is-primary" : ""),
+            onClick: () => cwbEvidenceSaveSettings({ mode: m }),
+          }, label),
+        ),
+      ),
+      h("p", { style: { fontSize: 12, margin: "6px 0 0", opacity: 0.8 } }, "默认模式下：今日驾驶舱四格证据、知识点中心掌握状态、知识地图颜色、白板课节完成数、复习统计均从事件日志重放的五级结果读取。"),
+    ),
+      h(WbEvModeCompareBox, { key: "ev-mode-compare-box" }),
+
+    // 存储与健康四格
+    h("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(130px,1fr))", gap: 8, marginTop: 10 } },
+      [["事件总数", String(ev.derived.totalEvents || 0), "ev-stat-events"],
+       ["日志文件大小", fmtBytes(st.bytes || 0), "ev-stat-bytes"],
+       ["坏行隔离数", String(st.quarantinedCount || 0), "ev-stat-quarantine"],
+       ["待补投队列", String(ev.pendingCount || 0) + " 条", "ev-stat-pending"],
+       ["累计写入/失败", String((st.writeStats && st.writeStats.writtenTotal) || 0) + " / " + String(ev.failedCount || 0), "ev-stat-fail"]].map(([label, val, k]) =>
+        h("div", { key: k, "data-ev-stat": k, style: { border: "1px solid rgba(127,127,127,.2)", borderRadius: 8, padding: "8px 10px" } },
+          h("div", { style: { fontSize: 11, opacity: 0.7 } }, label),
+          h("div", { style: { fontSize: 18, fontWeight: 750, marginTop: 3 } }, val),
+        ),
+      ),
+    ),
+    (ev.lastError || (ev.failedCount > 0) || ev.pendingCount > 0) ? h("div", { "data-ev-failure-banner": "true", role: "status", style: { marginTop: 8, padding: "8px 10px", borderRadius: 8, background: "rgba(245,158,11,.1)", fontSize: 12, lineHeight: 1.6 } },
+      ev.lastError ? h("div", { style: { color: "#b45309" } }, "⚠ " + ev.lastError) : null,
+      ev.pendingCount ? h("div", null, "有 " + ev.pendingCount + " 条事件暂存本机待补投队列，下次同步自动补发；双写失败从不阻断你的做题/备课流程。") : null,
+      st.writeStats && (st.writeStats.failedTotal || st.writeStats.rejectedTotal) ? h("div", null, "服务端写入失败 " + (st.writeStats.failedTotal || 0) + " 次、schema 拒收 " + (st.writeStats.rejectedTotal || 0) + " 次（最近：" + String(st.writeStats.lastError || "无").slice(0, 120) + "）——审计文件 05-工具/学习证据写入失败.jsonl。") : null,
+      ev.failedEmitsLog && ev.failedEmitsLog.length ? h("details", { style: { marginTop: 4 } },
+        h("summary", { style: { cursor: "pointer" } }, "查看本机双写失败记录（最近 " + ev.failedEmitsLog.length + " 条）"),
+        h("ul", { style: { paddingLeft: 18, marginTop: 4 } }, ev.failedEmitsLog.slice(-8).reverse().map((f, i) => h("li", { key: i }, f.ts + " · " + (f.schemaReject ? "schema拒收" : "网络/服务失败") + "：" + f.reason))),
+      ) : null,
+    ) : h("p", { style: { fontSize: 12, color: "#15803d", margin: "8px 0 0" } }, ev.loaded ? "✓ 证据服务连接正常；不可变 JSONL 日志可读可写，所有派生均由事件重放得到。" : "正在连接证据服务…"),
+    st.quarantinedCount > 0 ? h("div", { "data-ev-quarantine-box": "true", role: "alert", style: { marginTop: 8, padding: 10, borderRadius: 8, border: "1px solid #f59e0b", background: "rgba(245,158,11,.12)", fontSize: 12 } },
+      h("b", null, "检测到 " + st.quarantinedCount + " 行损坏或不合法 JSONL 行，已隔离跳过（原行保留不删不改），合法事件照常重放："),
+      h("ul", { style: { paddingLeft: 18, marginTop: 4 } }, (st.quarantined || []).slice(0, 8).map((q, i) => h("li", { key: i }, "第 " + q.line + " 行：" + q.reason + " · " + String(q.preview || "").slice(0, 60)))),
+    ) : null,
+
+    // 五级总览与重建缓存
+    h("div", { style: { marginTop: 10, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10 } },
+      h("span", { style: { fontSize: 12 } }, "五级分布（已确认 " + (derived.confirmedKpCount || 0) + " 个知识点）：" + CWB_EV_LEVELS.map((l, i) => l.label + " " + (dist[i] || 0)).join(" · ") + (derived.unconfirmedKpCount ? ("（待确认未计入 " + derived.unconfirmedKpCount + "）") : "")),
+    ),
+    h("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8 } },
+      h("button", { type: "button", className: "cwb-qs-btn is-small", "data-action": "ev-sync", onClick: () => cwbEvidenceSyncFromServer(true) }, "↻ 重新同步并重放"),
+      h("button", { type: "button", className: "cwb-qs-btn is-small is-primary", "data-action": "ev-rebuild", disabled: busy, onClick: doRebuild }, "♻ 删除派生缓存并一键重建"),
+    ),
+    rebuildRes ? h("div", { "data-ev-rebuild-result": "true", "data-identical": rebuildRes.identical ? "true" : "false", style: { marginTop: 8, fontSize: 12, padding: "6px 10px", borderRadius: 8, background: rebuildRes.identical ? "rgba(34,197,94,.1)" : "rgba(239,68,68,.1)" } },
+      rebuildRes.identical ? ("✓ 派生缓存清空后全量重放与删前逐项一致（指纹 " + String(rebuildRes.beforeFp).slice(0, 8) + "，重放事件 " + rebuildRes.totalEvents + " 条）") : ("重放对比未通过：" + (rebuildRes.error || ("删前 " + rebuildRes.beforeFp + " vs 删后 " + rebuildRes.afterFp))),
+    ) : null,
+
+    // 回填面板
+    h("details", { style: { marginTop: 12 }, "data-ev-backfill": "true" },
+      h("summary", { style: { cursor: "pointer", fontWeight: 650, fontSize: 13 } }, "历史数据回填（先只读预览缺口，再确认执行；绝不编造缺失时间/对错）"),
+      h("div", { style: { marginTop: 8 } },
+        h("p", { style: { fontSize: 12, opacity: 0.8, margin: 0 } }, "只从可可靠还原的原始记录回填（错题记录表日期行→答错事件、有 updated_at 的网课记录→接触事件、有备课时间的板书→接触事件、有日期反思→标 selfReport）。无逐项时间戳或档位历史的字段只列缺口、不编造；所有回填事件 source=backfill 且带确定性 UUID，重复执行 0 重复。"),
+        h("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8 } },
+          h("button", { type: "button", className: "cwb-qs-btn is-small", "data-action": "ev-backfill-preview", disabled: busy, onClick: () => doBackfill(true) }, "① 回填预览（dryRun 不写）"),
+          h("button", { type: "button", className: "cwb-qs-btn is-small", "data-action": "ev-backfill-apply", disabled: busy || !backfillPrev || !backfillPrev.newCount, onClick: () => doBackfill(false) }, "② 确认执行回填"),
+        ),
+        backfillPrev ? h("div", { "data-ev-backfill-preview": "true", "data-new-count": String(backfillPrev.newCount || 0), "data-candidates": String(backfillPrev.candidateCount || 0), style: { marginTop: 8, fontSize: 12, padding: 8, background: "rgba(127,127,127,.06)", borderRadius: 8 } },
+          h("div", null, "可还原候选 " + (backfillPrev.candidateCount || 0) + " 条：新增 " + (backfillPrev.newCount || 0) + " 条，已存在去重跳过 " + (backfillPrev.alreadyExisting || 0) + " 条。"),
+          backfillPrev.perOriginCandidates && Object.keys(backfillPrev.perOriginCandidates).length ? h("div", { style: { marginTop: 4 } }, "来源分布：" + Object.keys(backfillPrev.perOriginCandidates).map((k) => (CWB_EV_SOURCE_LABELS[k] || k) + " " + backfillPrev.perOriginCandidates[k]).join(" · ")) : null,
+          h("ul", { style: { marginTop: 4, paddingLeft: 18 } },
+            Object.keys(backfillPrev.gaps || {}).filter((k) => k !== "notes").map((k) => h("li", { key: k }, k + "：" + backfillPrev.gaps[k])),
+          ),
+          backfillPrev.gaps && Array.isArray(backfillPrev.gaps.notes) ? backfillPrev.gaps.notes.map((n, i) => h("p", { key: i, style: { margin: "2px 0", opacity: 0.8 } }, "· " + n)) : null,
+        ) : null,
+        backfillMsg ? h("p", { role: "status", style: { fontSize: 12, color: "#0f766e" } }, backfillMsg) : null,
+      ),
+    ),
+
+    // 派生错题视图与只读对照
+    h("div", { style: { marginTop: 12, borderTop: "1px solid rgba(127,127,127,.16)", paddingTop: 10 }, "data-ev-mistake-panel": "true" },
+      h("div", { style: { display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" } },
+        h("b", { style: { fontSize: 13 } }, "错题派生视图"),
+        h("button", { type: "button", className: "cwb-qs-btn is-small" + (mistakeMode === "derived" ? " is-primary" : ""), "data-mv-mode": "derived", onClick: () => setMistakeMode("derived") }, "事件派生（不存副本）"),
+        h("button", { type: "button", className: "cwb-qs-btn is-small" + (mistakeMode === "ledger" ? " is-primary" : ""), "data-mv-mode": "ledger", onClick: () => { setMistakeMode("ledger"); if (!ledgerRows) loadLedgerCompare(); } }, "原错题本只读对照"),
+      ),
+      mistakeMode === "derived" ? h("div", { style: { marginTop: 6 } },
+        h("p", { style: { fontSize: 12, margin: "0 0 4px", opacity: 0.8 } }, "共派生 " + derivedMistakes.length + " 条答错记录（后续无提示独立做对自动标「已纠正」；本视图不写入任何错题副本文件）。"),
+        derivedMistakes.length ? h("ul", { "data-mistake-derived-list": "true", style: { paddingLeft: 16, maxHeight: 220, overflowY: "auto", fontSize: 12, margin: 0 } },
+          derivedMistakes.slice(0, 60).map((m) => h("li", { key: m.id, "data-mv-item": m.id, "data-remediated": m.remediated ? "1" : "0", style: { marginBottom: 4 } },
+            h("span", { style: { opacity: 0.7 } }, String(m.ts).slice(0, 10)), " · ", h("b", null, m.title), " · 来自 " + m.sourceLabel + " · ",
+            h("em", { style: { fontStyle: "normal", color: m.remediated ? "#15803d" : "#b91c1c" } }, m.remediated ? "后续已独立做对纠正" : "待纠正"),
+          )),
+        ) : h("p", { style: { fontSize: 12, opacity: 0.7 } }, "暂无派生错题（产生带 kpPath 的答错事件后自动出现）。"),
+      ) : h("div", { "data-mistake-ledger-view": "true", style: { marginTop: 6, fontSize: 12 } },
+        h("p", { style: { opacity: 0.8, margin: "0 0 4px" } }, "只读对照：以下原样读取原错题本记录表（只读，绝不改写；本插件不把派生视图写回副本）。" + (ledgerMsg || "")),
+        ledgerRows ? h("ul", { "data-mistake-ledger-list": "true", style: { paddingLeft: 16, maxHeight: 200, overflowY: "auto", margin: 0 } }, ledgerRows.slice(0, 60).map((r, i) => h("li", { key: i }, (r.date || "") + " · " + (r.summary || "") + " · " + (r.source || "")))) : h("p", null, "读取中…"),
+      ),
+    ),
+
+    // 知识点证据时间线查询
+    h("div", { style: { marginTop: 12, borderTop: "1px solid rgba(127,127,127,.16)", paddingTop: 10 }, "data-ev-timeline-panel": "true" },
+      h("b", { style: { fontSize: 13 } }, "证据时间线（按时间排序 · 每条可点开看来源与结果）"),
+      h("div", { style: { display: "flex", gap: 6, marginTop: 6 } },
+        h("input", {
+          type: "search", value: query, "data-ev-timeline-query": "true", placeholder: "输入知识点、课程或题目关键字（如：超调量）",
+          onChange: (e) => setQuery(e.target.value),
+          style: { flex: 1, minWidth: 120, padding: "5px 8px", borderRadius: 6, border: "1px solid rgba(127,127,127,.3)", background: "transparent", color: "inherit" },
+        }),
+        h("button", { type: "button", className: "cwb-qs-btn is-small", "data-action": "ev-timeline-search", onClick: () => setTlActiveQuery(query.trim()) }, "查询时间线"),
+        tlActiveQuery ? h("button", { type: "button", className: "cwb-qs-btn is-small", onClick: () => { setTlActiveQuery(""); setQuery(""); } }, "清空") : null,
+      ),
+      h("p", { style: { fontSize: 12, opacity: 0.75, margin: "6px 0 2px" } }, tlActiveQuery ? ("查询「" + tlActiveQuery + "」命中 " + tlResults.length + " 条") : ("默认展示最新事件（共 " + (ev.derived.totalEvents || 0) + " 条唯一事件，重复导入同 id 自动去重）")),
+      h("ul", { "data-ev-timeline-list": "true", "data-ev-timeline-count": String(tlResults.length), style: { padding: 0, margin: "4px 0 0", maxHeight: 420, overflowY: "auto" } },
+        tlResults.slice(0, tlActiveQuery ? 200 : 60).map((it) => h(WbEvidenceTimelineItem, { key: it.id, item: it })),
+      ),
+    ),
+
+    // 任务三/四面板挂载槽（后续任务实现对应函数后自动出现）
+    typeof WbGateMasteryPanel === "function" ? h(WbGateMasteryPanel, { key: "gate-panel", props: p }) : null,
+    typeof WbReportAndProfilePanel === "function" ? h(WbReportAndProfilePanel, { key: "report-profile-panel" }) : null,
+
+    // 注册表与白板占用
+    h("details", { style: { marginTop: 12 }, "data-ev-storage-info": "true" },
+      h("summary", { style: { cursor: "pointer", fontSize: 12, fontWeight: 650 } }, "存储键注册表与白板数据占用详情"),
+      h("p", { style: { fontSize: 12, margin: "6px 0 0" } },
+        "注册表共登记 " + CWB_STORAGE_REGISTRY.length + " 个键/键族：偏好备份 " + WB_PREF_BACKUP_KEYS.length + " 项，学习备份 " + WB_LEARNING_BACKUP_KEYS.length + " 项（含文件型证据日志备份项 evidence-log.v1，值存服务端 JSONL 文件不存 localStorage），不进备份 " + CWB_STORAGE_REGISTRY.filter((x) => x.backupGroup === null).length + " 项（均写明丢弃/缓存理由）。"),
+      boardReport ? h("p", { style: { fontSize: 12, margin: "4px 0 0" } }, "白板本地占用 " + boardReport.size + "（课程 " + boardReport.count + "/" + boardReport.maxCourses + " 门，风险等级 " + boardReport.riskLevel + "）；清理路径：只可在上方「删除派生缓存并一键重建」清缓存，证据事件本体在服务端 JSONL 文件中（与本地 localStorage 完全分离）。") : null,
+    ),
+  );
+}
+
+
+function cwbEvidenceEmitLegacyFeynman(verdict, data, speech, course, lesson) {
+  try {
+    const c = course || {}, l = lesson || {};
+    const subject = c.topic || c.title || "白板课程";
+    const chapter = l.unit || c.title || "讲一遍";
+    const point = l.title || l.id || "课节讲一遍";
+    const pass = verdict === "pass";
+    return cwbEvidenceEmitSafe({
+      verb: "explained", source: "whiteboard",
+      object: { type: "knowledge-point", id: "fe_" + cwbEvHash32(String(c.id) + "|" + String(l.id) + "|" + point, 2166136261).toString(16), path: cwbEvCleanPath([subject, chapter, String(point).slice(0, 60)]) },
+      result: { success: pass, score: data && typeof data.score === "number" ? data.score : (pass ? 90 : 50), rating: verdict || null, hint_level: cwbEvidenceGetHint("feynman:" + String(l.id || "")), duration_s: null },
+      evidence_ref: String(speech || "").slice(0, 240) || "（白板讲一遍口述记录）",
+      meta: { kpPath: cwbEvMakeKpPath(subject, chapter, point), courseId: c.id, lessonId: l.id, lessonTitle: l.title, grader: "legacy-feynman-llm", verified: true, gateKind: "feynman", knowledgeType: "concept", anchorCount: data && Array.isArray(data.marks) ? data.marks.length : 0 },
+    });
+  } catch (e) { return Promise.resolve({ ok: false, error: String(e && e.message || e) }); }
+}
+function cwbEvidenceEmitMistakeBookAdded(entry, date) {
+  try {
+    const e = entry || {};
+    const summary = String(e.summary || "练习题").slice(0, 80);
+    const src = String(e.source || "工作台练习").slice(0, 60);
+    const kpPath = cwbEvMakeKpPath("错题本", src, summary);
+    return cwbEvidenceEmitSafe({
+      verb: "answered", source: "mistake-book", ts: (cwbEvToIso(e.date || date) || new Date().toISOString()),
+      object: { type: "mistake", id: "mb_" + cwbEvHash32(String(date || "") + "|" + summary + "|" + src, 2166136261).toString(16), path: cwbEvCleanPath(kpPath) },
+      result: { success: false, score: null, rating: "wrong-entry", hint_level: 0 },
+      evidence_ref: summary + "｜错因：" + String(e.reason || "").slice(0, 60) + "｜提醒：" + String(e.reminder || e.entry || "").slice(0, 80),
+      meta: { kpPath: kpPath, reason: String(e.reason || "").slice(0, 120), note: "写入错题记录表触发证据派生；原错题文本仍为只读对照主本" },
+    });
+  } catch (err) { return Promise.resolve({ ok: false, error: String(err && err.message || err) }); }
+}
+function cwbEvidenceEmitHubPractice(selected, q, right) {
+  try {
+    const s = selected || {}, item = q || {};
+    const title = s.title || "知识点";
+    const subject = s.subject || "知识点中心";
+    const chapter = s.chapter || item.chapterTitle || "页内练习";
+    return cwbEvidenceEmitSafe({
+      verb: "answered", source: "hub-practice",
+      object: { type: "knowledge-point", id: "hub_" + cwbEvHash32(String(s.key || title) + "|" + String(item.id || item.question || "").slice(0, 60), 2166136261).toString(16), path: cwbEvCleanPath([subject, chapter, String(title).slice(0, 60)]) },
+      result: { success: Boolean(right), score: right ? 100 : 0, hint_level: 0 },
+      evidence_ref: "页内练习：" + String(item.question || "").slice(0, 180),
+      meta: { kpPath: cwbEvMakeKpPath(subject, chapter, title), grader: "hub-choice-auto", gateKind: "hub-practice" },
+    });
+  } catch (e) { return Promise.resolve({ ok: false, error: String(e && e.message || e) }); }
+}
+function cwbEvidenceEmitEnglishReview(status, item) {
+  try {
+    const it = item || {};
+    const word = it.word || String(it.id || "词汇");
+    const ok = status === "mastered" ? true : (status === "new" ? false : null);
+    return cwbEvidenceEmitSafe({
+      verb: "reviewed", source: "english",
+      object: { type: "english-word", id: "enw_" + cwbEvHash32(String(it.id || word), 2166136261).toString(16), path: ["英语", "词汇复习", String(word).slice(0, 60)] },
+      result: { success: ok, score: status === "mastered" ? 100 : (status === "learning" ? 50 : 0), rating: String(status || "learning"), hint_level: 0 },
+      evidence_ref: "英语词汇闪卡自评档位=" + String(status) + "（词义：" + String(it.meaning || "").slice(0, 60) + "）",
+      meta: { kpPath: cwbEvMakeKpPath("英语", "词汇复习", String(word).slice(0, 60)), selfReport: true, grader: "self-rating", ratingKind: String(status || ""), gateKind: "spaced-review" },
+    });
+  } catch (e) { return Promise.resolve({ ok: false, error: String(e && e.message || e) }); }
+}
+function cwbEvidenceEmitEnglishCompleted(kind, entry) {
+  try {
+    const e = entry || {};
+    const label = kind === "essay" ? "英语写作" : "长难句练习";
+    const title = String(e.title || e.text || (kind === "essay" ? "作文草稿" : "长难句")).slice(0, 50);
+    return cwbEvidenceEmitSafe({
+      verb: "completed", source: "english",
+      object: { type: kind === "essay" ? "english-essay" : "english-sentence", id: String(e.id || ("en_" + Date.now())), path: ["英语", label, title] },
+      result: { success: null, score: e.words ? Number(e.words) || null : null, hint_level: 0 },
+      evidence_ref: String(e.text || "").slice(0, 180),
+      meta: { kpPath: cwbEvMakeKpPath("英语", label, title), note: "完成练习保存留痕（非课节对象，不计课节完成、不直接升掌握）" },
+    });
+  } catch (err) { return Promise.resolve({ ok: false, error: String(err && err.message || err) }); }
+}
+function cwbEvidenceEmitVibeTeach(text, score, lesson, covered, missing) {
+  try {
+    const l = lesson || {};
+    const title = l.title || l.id || "微课";
+    return cwbEvidenceEmitSafe({
+      verb: "explained", source: "vibe",
+      object: { type: "knowledge-point", id: "vbt_" + cwbEvHash32(String(l.id || title), 2166136261).toString(16), path: ["Vibe 微课", "微课复述", String(title).slice(0, 60)] },
+      result: { success: Number(score) >= 80, score: Number(score) || 0, rating: Number(score) >= 80 ? "local-coverage-pass" : "local-coverage-low", hint_level: 0 },
+      evidence_ref: String(text || "").slice(0, 200) + "（本地关键词覆盖要点 " + (covered || []).length + " / 缺 " + (missing || []).length + "）",
+      meta: { kpPath: cwbEvMakeKpPath("Vibe 微课", "微课复述", title), lessonId: l.id, lessonTitle: title, grader: "keyword-match-local", verified: false, gateKind: "vibe-teach", note: "本地关键词覆盖匹配未经 AI/服务端结构化核验，只计复述练习记录" },
+    });
+  } catch (e) { return Promise.resolve({ ok: false, error: String(e && e.message || e) }); }
+}
+function cwbEvidenceEmitVibeLessonDone(lesson, done, tsIso) {
+  try {
+    const l = lesson || {};
+    const title = l.title || l.id || "微课";
+    return cwbEvidenceEmitSafe({
+      verb: done === false ? "reopened" : "completed", source: "vibe", ts: tsIso || undefined,
+      object: { type: "vibe-lesson", id: String(l.id || title), path: ["Vibe 微课", "微课学习", String(title).slice(0, 60)] },
+      result: { success: null, score: null, hint_level: 0 },
+      evidence_ref: done === false ? "重学微课「" + title + "」清除完成标记" : "用户手动确认微课「" + title + "」完成",
+      meta: { kpPath: cwbEvMakeKpPath("Vibe 微课", "微课学习", title), lessonId: String(l.id || title), lessonTitle: title, manualConfirmed: done !== false },
+    });
+  } catch (e) { return Promise.resolve({ ok: false, error: String(e && e.message || e) }); }
+}
+
+// 白板课节完成状态条：完成数读证据派生（legacyDone 对照），支持取消完成确认与旧标记显式同步
+function WbBoardLessonEvidenceBar(props) {
+  const p = props || {};
+  const course = p.course || {}, lesson = p.lesson || {};
+  const ev = useCwbEvidence();
+  const [msg, setMsg] = react.useState("");
+  const courseDoneMap = (ev.derived && ev.derived.courseLessonDone && ev.derived.courseLessonDone[course.id]) || {};
+  const evDoneCount = Object.keys(courseDoneMap).length;
+  const localDoneIds = Array.isArray(course.completedLessonIds) ? course.completedLessonIds : [];
+  const curConfirmed = Boolean(lesson.id && courseDoneMap[lesson.id]);
+  const localDone = localDoneIds.includes(lesson.id);
+  const unsyncedIds = localDoneIds.filter((lid) => !courseDoneMap[lid]);
+  const doSyncLegacy = async () => {
+    const list = [];
+    for (const lid of unsyncedIds) {
+      const l = (course.lessons || []).find((x) => x && x.id === lid) || { id: lid, title: lid };
+      const r = cwbEvMakeEventSafe({
+        verb: "completed", source: "whiteboard",
+        object: { type: "lesson", id: String(lid), path: cwbEvCleanPath([course.topic || course.title || "白板课程", l.unit || course.title || "课程单元", l.title || lid]) },
+        result: {}, evidence_ref: "用户点击显式确认旧本地完成标记同步（点击时刻为确认时间）：" + String(l.title || lid),
+        meta: { courseId: course.id, lessonId: lid, lessonTitle: l.title, kpPath: cwbEvMakeKpPath(course.topic || course.title || "白板课程", l.unit || course.title || "课程单元", l.title || lid), markConfirmedFromLegacy: true, manualConfirmed: true },
+      });
+      if (r.ok) list.push(r.event);
+    }
+    const r = await cwbEvidenceEmitBatch(list);
+    await cwbEvidenceSyncFromServer(true);
+    setMsg(r.ok ? ("已同步 " + list.length + " 节旧完成标记为「确认完成」事件（确认时间=本次点击时刻，未编造历史时间）") : ("同步失败：" + (r.error || "")));
+  };
+  return h("div", {
+    "data-board-lesson-ev": "true", "data-ev-done-count": String(evDoneCount), "data-legacy-done-count": String(localDoneIds.length),
+    style: { marginTop: 8, padding: "8px 10px", borderRadius: 8, background: "rgba(99,102,241,.06)", border: "1px solid rgba(99,102,241,.2)", fontSize: 12, lineHeight: 1.6 },
+  },
+    h("div", null, "证据层已确认课节 ", h("b", null, String(evDoneCount)), "/" + String(p.progressInfo ? p.progressInfo.total || (course.lessons || []).length : (course.lessons || []).length) + " 节（本机旧标记 " + localDoneIds.length + " 节，默认以事件派生为准）"),
+    h("div", { style: { display: "flex", flexWrap: "wrap", gap: 6, marginTop: 4 } },
+      lesson.id && curConfirmed ? h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "uncomplete-lesson", "data-lesson-id": String(lesson.id), onClick: async () => { const r = await cwbEvidenceEmitBoardLessonDone(course, lesson, false); if (typeof p.onUncomplete === "function") await p.onUncomplete(course.id, lesson.id, { skipEvent: true }); await cwbEvidenceSyncFromServer(true); setMsg(r && r.ok !== false ? "已写入 reopened 取消完成确认事件（本地完成标记同步取消）" : ("reopened 事件写入失败：" + ((r && r.error) || "服务端未确认写入"))); } }, "取消本节完成确认") : null,
+      lesson.id && !curConfirmed ? h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "confirm-lesson-ev", onClick: async () => { const r = await cwbEvidenceEmitBoardLessonDone(course, lesson, true); if (r && r.ok !== false && typeof p.onConfirmLocal === "function") await p.onConfirmLocal(course.id, lesson.id); await cwbEvidenceSyncFromServer(true); setMsg(r && r.ok !== false ? "已写入 completed 课节完成确认事件（由用户手动确认）" : ("completed 事件写入失败：" + ((r && r.error) || "服务端未确认写入"))); } }, "确认本节学完（写证据）") : null,
+      unsyncedIds.length ? h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "sync-legacy-lessons", onClick: doSyncLegacy }, "同步本机 " + unsyncedIds.length + " 节旧完成标记到证据层") : null,
+    ),
+    msg ? h("div", { role: "status", style: { color: "#0f766e" } }, msg) : null,
+  );
+}
+
+/* === EVIDENCE CLIENT RUNTIME END === */
+
+/* === EVIDENCE MASTERY UI START === */
+// ── 证据层 任务二 UI：四级以上单一五级派生口径展示与升级证据弹窗（无独立状态存储）──
+const CWB_EV_MODAL_EVENT = "cwb:open-mastery-evidence";
+function cwbEvOpenMasteryModal(detail) {
+  try { window.dispatchEvent(new CustomEvent(CWB_EV_MODAL_EVENT, { detail: detail || {} })); } catch (_) {}
+}
+function cwbEvSafeVerbLabel(verb) {
+  try { if (typeof CWB_EV_VERB_LABELS !== "undefined" && CWB_EV_VERB_LABELS[verb]) return CWB_EV_VERB_LABELS[verb]; } catch (_) {}
+  return String(verb || "");
+}
+function cwbEvSafeSourceLabel(src) {
+  try { if (typeof CWB_EV_SOURCE_LABELS !== "undefined" && CWB_EV_SOURCE_LABELS[src]) return CWB_EV_SOURCE_LABELS[src]; } catch (_) {}
+  return String(src || "");
+}
+function cwbEvFindKpForPoint(masteryByKp, point) {
+  const p = point || {};
+  if (p.kpKey && masteryByKp && masteryByKp[p.kpKey]) return masteryByKp[p.kpKey];
+  try { return cwbEvMatchKpMastery(masteryByKp || {}, { title: p.title || "", subject: p.subject || "", kpPath: p.kpPath || undefined }); }
+  catch (_) { return null; }
+}
+// 全局一致的「当前证据焦点知识点」纯规则：lastEventAt 最新者优先，其次 totalRelatedEvents 多者，再按 kpKey 字典序稳定
+function cwbEvPickSurfaceFocusPoint(masteryByKp, fallbackTitle) {
+  const map = masteryByKp && typeof masteryByKp === "object" ? masteryByKp : {};
+  const keys = Object.keys(map);
+  const sorted = keys.map((k) => map[k]).filter(Boolean).sort((a, b) => {
+    const ta = String(a.lastEventAt || ""), tb = String(b.lastEventAt || "");
+    if (ta !== tb) return ta < tb ? 1 : -1;
+    const ca = Number(a.totalRelatedEvents) || 0, cb = Number(b.totalRelatedEvents) || 0;
+    if (ca !== cb) return cb - ca;
+    return String(a.kpKey || "").localeCompare(String(b.kpKey || ""));
+  });
+  if (sorted.length) {
+    const m = sorted[0];
+    return { title: m.title, subject: (m.path && m.path[0]) || "", chapter: (m.path && m.path[1]) || "", kpKey: m.kpKey };
+  }
+  return { title: String(fallbackTitle || ""), subject: "", chapter: "", kpKey: "" };
+}
+function cwbEvCourseDerivedDoneCount(derived, courseId) {
+  const cmd = (derived && derived.courseLessonDone) || {};
+  const byCourse = cmd[courseId];
+  if (byCourse && typeof byCourse === "object") return Object.keys(byCourse).length;
+  let n = 0;
+  for (const k of Object.keys(cmd)) { if (k.indexOf(String(courseId) + "|") === 0 || k.indexOf(String(courseId) + ":") === 0) n++; }
+  return n;
+}
+
+function WbKpLevelBadge(props) {
+  const p = props || {};
+  const ev = useCwbEvidence();
+  const mode = (ev.settings && ev.settings.mode) || "evidence";
+  const m = cwbEvFindKpForPoint(ev.derived.masteryByKp, p.point);
+  const lv = m ? m.level : 0;
+  const confirmed = m ? m.confirmed !== false : true;
+  const label = m ? m.levelLabel : CWB_EV_LEVELS[lv].label;
+  const kpTitle = m ? m.title : String((p.point && p.point.title) || "");
+  const surface = String(p.surface || "unknown");
+  const dotColor = confirmed ? cwbEvLevelColor(lv) : "#f59e0b";
+  const isLegacy = mode === "legacy";
+  return h("span", {
+    className: "cwb-kp-level-badge",
+    "data-kp-level-badge": "true",
+    "data-surface": surface,
+    "data-kp-title": kpTitle,
+    "data-kp-key": m ? m.kpKey : "",
+    "data-mastery-level": isLegacy ? undefined : String(lv),
+    "data-mastery-source": mode,
+    "data-pending": !isLegacy && !confirmed ? "true" : "false",
+    style: {
+      display: "inline-flex", flexWrap: "wrap", alignItems: "center", gap: 6,
+      padding: p.compact ? "2px 8px" : "4px 10px", borderRadius: 999, fontSize: p.compact ? 11.5 : 12,
+      border: !confirmed && !isLegacy ? "1.5px dashed #f59e0b" : "1px solid rgba(127,127,127,.35)",
+      background: confirmed && !isLegacy ? "rgba(34,197,94,.06)" : "rgba(245,158,11,.08)",
+    },
+  },
+    h("span", { style: { width: 8, height: 8, borderRadius: 999, background: dotColor, display: "inline-block" } }),
+    isLegacy
+      ? h("span", null, "旧口径查看中（切回五级派生看等级）")
+      : h("span", null, (!confirmed ? "待确认 · 未计入" : ("五级：" + label + (p.compact ? "" : "（L" + lv + "）")))),
+    !isLegacy && p.compact !== true && m
+      ? h("button", {
+          type: "button", className: "cwb-qs-btn is-small",
+          "data-action": "kp-badge-open-evidence", "data-badge-surface": surface,
+          style: { fontSize: 11, padding: "1px 7px" },
+          onClick: (e) => {
+            e.preventDefault(); e.stopPropagation();
+            cwbEvOpenMasteryModal({ scope: "kp", kpKey: m.kpKey, point: { title: kpTitle, kpKey: m.kpKey }, surface });
+          },
+        }, "支撑证据")
+      : null,
+    !isLegacy && p.compact === true
+      ? h("button", {
+          type: "button", "aria-label": "查看该知识点支撑证据",
+          "data-action": "kp-badge-open-evidence", "data-badge-surface": surface,
+          style: { border: 0, background: "transparent", textDecoration: "underline", cursor: "pointer", fontSize: 11, padding: 0, color: "inherit", opacity: 0.85 },
+          onClick: (e) => {
+            e.preventDefault(); e.stopPropagation();
+            cwbEvOpenMasteryModal({ scope: "kp", kpKey: m ? m.kpKey : "", point: { title: kpTitle, kpKey: m ? m.kpKey : "" }, surface });
+          },
+        }, "证据")
+      : null,
+  );
+}
+
+function cwbEvModalEvidenceRow(evObj, recInfo) {
+  const e = evObj || {};
+  const r = e.result || {};
+  const bits = [];
+  if (r.success === true) bits.push("结果：做对/通过"); else if (r.success === false) bits.push("结果：未通过/答错");
+  if (r.score !== null && r.score !== undefined) bits.push("得分 " + r.score);
+  bits.push("提示级别 L" + String(r.hint_level || 0) + (r.hint_level >= 3 ? "（已看答案）" : r.hint_level > 0 ? "（有提示折扣）" : "（无提示）"));
+  if (r.rating) bits.push("档位 " + String(r.rating));
+  if (e.meta && e.meta.grader) bits.push("判分器 " + String(e.meta.grader));
+  return h("div", {
+    key: e.id, "data-modal-ev-row": "true", "data-support-ev-id": e.id,
+    "data-ev-verb": e.verb, "data-counted": recInfo ? (recInfo.countedInMastery ? "true" : "false") : undefined,
+    style: { padding: "8px 10px", borderBottom: "1px solid rgba(127,127,127,.15)", fontSize: 12, lineHeight: 1.55 },
+  },
+    h("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", fontWeight: 650 } },
+      h("span", null, cwbEvSafeVerbLabel(e.verb) + "（" + e.verb + "）"),
+      h("span", { style: { opacity: 0.75, fontWeight: 500 } }, cwbEvSafeSourceLabel(e.source)),
+      h("span", { style: { opacity: 0.7, fontWeight: 400, fontSize: 11.5 } }, String(e.ts || "")),
+      recInfo && recInfo.lifecycle === "retracted" ? h("span", { style: { color: "#dc2626" } }, "已撤回") : null,
+    ),
+    h("div", { style: { opacity: 0.9 } }, bits.join(" · ")),
+    e.evidence_ref ? h("div", { style: { opacity: 0.82 } }, "定位/引文：" + String(e.evidence_ref)) : null,
+    recInfo && recInfo.reason ? h("div", { style: { color: recInfo.countedInMastery ? "#15803d" : "#b45309", fontSize: 11.5 } }, "重放判定：" + (recInfo.countedInMastery ? "计入" : "未计入") + " · " + recInfo.reason) : null,
+  );
+}
+
+function WbMasteryEvidenceModalHost() {
+  const ev = useCwbEvidence();
+  const [req, setReq] = react.useState(null);
+  react.useEffect(() => {
+    const onOpen = (e) => { setReq(e && e.detail ? e.detail : {}); cwbEvidenceSyncFromServer(false); };
+    window.addEventListener(CWB_EV_MODAL_EVENT, onOpen);
+    return () => window.removeEventListener(CWB_EV_MODAL_EVENT, onOpen);
+  }, []);
+  react.useEffect(() => {
+    if (!req) return undefined;
+    const onKey = (e) => { if (e.key === "Escape") setReq(null); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [req]);
+  if (!req) return null;
+
+  const derived = ev.derived || {};
+  const allEvents = (ev.replay && ev.replay.allEvents) || [];
+  const records = (ev.replay && ev.replay.records) || [];
+  const byId = {};
+  for (const e of allEvents) byId[e.id] = e;
+  const recById = {};
+  for (const r of records) recById[r.id] = r;
+
+  let body = null;
+  if (req.scope === "cockpit-cell") {
+    const mk = String(req.metricKey || "mastery");
+    const cItem = (derived.cockpit || {})[mk] || {};
+    const labels = { mastery: "驾驶舱「复习掌握项」", review_completion: "驾驶舱「复习完成率」", wrong_pass_rate: "驾驶舱「错题过关率」", coverage: "驾驶舱「考纲覆盖率」" };
+    let list = [];
+    const mbp = derived.masteryByKp || {};
+    const kpValues = Object.keys(mbp).map((k) => mbp[k]).filter(Boolean);
+    if (mk === "review_completion") {
+      list = (ev.replay && ev.replay.effectiveEvents || []).filter((e) => e.verb === "reviewed");
+    } else if (mk === "wrong_pass_rate") {
+      list = (ev.replay && ev.replay.effectiveEvents || []).filter((e) => (e.verb === "answered" || e.verb === "reviewed") && e.result && e.result.success === false);
+    } else {
+      const wantLevel = mk === "mastery" ? 4 : 2;
+      const chosen = [];
+      for (const m of kpValues) {
+        if (m.confirmed === false) continue;
+        if (mk === "mastery" ? m.level >= 4 : m.level >= wantLevel) {
+          for (const id of (m.supportingEventIds || [])) chosen.push(id);
+        }
+      }
+      list = Array.from(new Set(chosen)).map((id) => byId[id]).filter(Boolean);
+    }
+    list = list.slice().sort((a, b) => (a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : 0));
+    body = h("div", { "data-modal-metric-body": "true", "data-modal-metric-key": mk, "data-modal-support-count": String(list.length) },
+      h("p", { style: { margin: "6px 0" } },
+        "五级派生值：" + (cItem.value !== null && cItem.value !== undefined ? cItem.value + "%" : "—（暂无样本）") +
+        (req.legacyText ? " ｜ 旧口径值：" + req.legacyText : "")),
+      cItem.detail ? h("p", { style: { fontSize: 12, opacity: 0.85 } }, cItem.detail) : null,
+      cItem.note ? h("p", { style: { fontSize: 12, opacity: 0.78 } }, "口径：" + cItem.note) : null,
+      h("h4", { style: { margin: "12px 0 6px" } }, "支撑该格指标的证据事件（共 " + list.length + " 条，非黑箱百分比）"),
+      h("div", { "data-modal-support-list": "true", style: { maxHeight: "44vh", overflow: "auto", border: "1px solid rgba(127,127,127,.2)", borderRadius: 8 } },
+        list.length ? list.map((e) => cwbEvModalEvidenceRow(e, recById[e.id])) : h("p", { style: { padding: 12, fontSize: 12 } }, "暂无符合该格口径的有效事件；先做无提示作答或复习再重放。"),
+      ),
+    );
+  } else {
+    const point = req.point || {};
+    const m = (req.kpKey && (derived.masteryByKp || {})[req.kpKey]) || cwbEvFindKpForPoint(derived.masteryByKp, point) || null;
+    const kpKey = m ? m.kpKey : (req.kpKey || "");
+    const title = (m && m.title) || point.title || kpKey || "知识点";
+    const lv = m ? m.level : 0;
+    const confirmed = m ? m.confirmed !== false : true;
+    const kpRecs = records.filter((r) => r.kpKey === kpKey);
+    const supportIds = (m && m.supportingEventIds) || [];
+    const supportEvents = supportIds.map((id) => byId[id]).filter(Boolean);
+    const toggleConfirm = async () => {
+      const nextConfirmed = !confirmed;
+      const pArr = (m && m.path && m.path.length) ? m.path : [point.subject || "科目", point.chapter || "知识点", title];
+      const kpPathStr = pArr.join(">");
+      await cwbEvidenceEmitSafe({
+        verb: nextConfirmed ? "confirmed" : "unconfirmed", source: "manual",
+        object: { type: "knowledge-point", id: kpKey || ("kp:" + kpPathStr), path: pArr },
+        result: {}, evidence_ref: nextConfirmed ? "在升级证据弹窗确认知识点纳入掌握统计" : "在升级证据弹窗将知识点移回待确认",
+        meta: { kpPath: kpPathStr },
+      });
+      await cwbEvidenceSyncFromServer(true);
+    };
+    const renderGateBox = (g, gateKey, titleText) => {
+      if (!g) return null;
+      return h("div", {
+        key: gateKey, "data-modal-gate-box": gateKey, "data-gate-pass": g.pass ? "true" : "false",
+        style: { flex: "1 1 260px", padding: "10px 12px", borderRadius: 8, border: g.pass ? "1px solid rgba(34,197,94,.45)" : "1px solid rgba(245,158,11,.5)", background: g.pass ? "rgba(34,197,94,.06)" : "rgba(245,158,11,.06)", fontSize: 12 },
+      },
+        h("div", { style: { fontWeight: 700, marginBottom: 4 } }, titleText + "：" + (g.pass ? "已达标 ✓" : ("未达标 · 还差 " + g.missing.length + " 项"))),
+        !g.pass ? h("ul", { style: { margin: "4px 0", paddingLeft: 18 } },
+          g.missing.map((mi) => h("li", { key: mi.key, "data-gate-miss": mi.key }, mi.label + "：还需 " + mi.gap + mi.unit + "（当前 " + mi.have + "/" + mi.need + mi.unit + "）")),
+        ) : null,
+        !g.pass && g.nextSteps && g.nextSteps.length ? h("div", { style: { marginTop: 4 } },
+          h("b", null, "下一步怎么做："),
+          h("ul", { "data-gate-next-steps": gateKey, style: { margin: "4px 0", paddingLeft: 18 } }, g.nextSteps.map((s, i) => h("li", { key: i }, s))),
+        ) : null,
+        gateKey === "mastered" && m && m.stabilityBasis
+          ? h("p", { style: { margin: "6px 0 0", fontSize: 11.5, opacity: 0.85 }, "data-stability-basis": "true" },
+              "稳定性近似（非 FSRS）：距上次无提示成功 " + (m.stabilityBasis.intervalDaysAtLastIndep === null ? "—" : m.stabilityBasis.intervalDaysAtLastIndep + " 天") +
+              " · 累计无提示成功 " + m.stabilityBasis.independentSuccessTotal + " 次" + (m.gateMastered && m.gateMastered.stabilityNote ? " · " + m.gateMastered.stabilityNote : ""))
+          : null,
+      );
+    };
+    body = h("div", { "data-modal-kp-body": "true", "data-modal-kp-key": kpKey, "data-modal-level": String(lv) },
+      h("div", { style: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10, marginBottom: 8 } },
+        h("span", { style: { display: "inline-block", width: 12, height: 12, borderRadius: 999, background: confirmed ? cwbEvLevelColor(lv) : "#f59e0b" } }),
+        h("b", { "data-modal-current-level-label": "true" }, confirmed ? ("当前等级（五级）：" + CWB_EV_LEVELS[lv].label + "（L" + lv + "）") : "待确认知识点 · 未计入掌握统计"),
+        m && m.peakLevel > lv ? h("span", { style: { fontSize: 12, opacity: 0.8 }, "data-modal-peak-note": "true" }, "历史峰值曾达 " + CWB_EV_LEVELS[m.peakLevel].label + "（仅历史参考，当前等级看当前状态）") : null,
+        h("button", { type: "button", className: "cwb-qs-btn is-small", "data-action": "toggle-kp-confirm-modal", onClick: toggleConfirm }, confirmed ? "标为待确认（移出统计）" : "确认纳入掌握统计"),
+      ),
+      !confirmed ? h("p", { style: { fontSize: 12, border: "1px dashed #f59e0b", padding: 6, borderRadius: 6 } }, "该节点标记为待确认（AI 生成/未经材料核对或手动标待确认），其证据事件保留在时间线中但不计入掌握统计；确认后自动重放生效。") : null,
+      m ? h("div", { style: { display: "flex", flexWrap: "wrap", gap: 10 }, "data-modal-gates": "true" },
+        renderGateBox(m.gateProficient, "proficient", "熟练门槛（无提示独立做对 + 讲一遍通过）"),
+        renderGateBox(m.gateMastered, "mastered", "掌握门槛（≥7 天混合/错题重证 + 稳定性近似）"),
+      ) : h("p", { style: { fontSize: 12 } }, "该知识点尚无证据事件；先在白板/判分卡/复习中留下证据。"),
+      h("h4", { style: { margin: "14px 0 6px" } }, "支撑当前等级的证据事件（" + supportEvents.length + " 条）"),
+      h("div", { "data-modal-support-list": "true", style: { maxHeight: "34vh", overflow: "auto", border: "1px solid rgba(127,127,127,.2)", borderRadius: 8 } },
+        supportEvents.length ? supportEvents.map((e) => cwbEvModalEvidenceRow(e, recById[e.id])) : h("p", { style: { padding: 10, fontSize: 12 } }, "当前等级为 0 / 无升级事件。"),
+      ),
+      h("details", { style: { marginTop: 10 }, "data-modal-all-related": "true" },
+        h("summary", { style: { cursor: "pointer", fontSize: 12.5, fontWeight: 650 } }, "展开该知识点全部关联证据与未计入原因（共 " + kpRecs.length + " 条）"),
+        h("div", { style: { maxHeight: "28vh", overflow: "auto", border: "1px solid rgba(127,127,127,.18)", borderRadius: 8, marginTop: 6 } },
+          kpRecs.slice().sort((a, b) => (a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : 0)).map((r) => cwbEvModalEvidenceRow(r.effEvent, r)),
+        ),
+      ),
+    );
+  }
+
+  return h("div", {
+    "role": "dialog", "aria-modal": "true", "aria-label": "掌握升级证据明细",
+    "data-ev-upgrade-modal": "true",
+    style: { position: "fixed", inset: 0, zIndex: 22000, background: "rgba(15,23,42,.48)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 },
+    onClick: (e) => { if (e.target === e.currentTarget) setReq(null); },
+  },
+    h("div", { style: { background: "var(--bg-primary, #fff)", color: "var(--text-primary, #111827)", width: "min(880px, 96vw)", maxHeight: "88vh", overflow: "auto", borderRadius: 14, padding: "16px 20px", boxShadow: "0 20px 50px rgba(0,0,0,.28)" } },
+      h("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 } },
+        h("h3", { style: { margin: 0, fontSize: 16 } }, req.scope === "cockpit-cell" ? "指标支撑证据（事件重放）" : ("掌握升级证据 · " + ((req.point && req.point.title) || req.kpKey || "知识点"))),
+        h("button", { type: "button", className: "cwb-qs-btn is-small", "data-action": "close-ev-upgrade-modal", onClick: () => setReq(null) }, "关闭"),
+      ),
+      body,
+      h("div", { style: { display: "flex", gap: 8, justifyContent: "flex-end", marginTop: 12 } },
+        h("button", { type: "button", className: "cwb-qs-btn is-small", "data-action": "refresh-ev-upgrade-modal", onClick: () => cwbEvidenceSyncFromServer(true) }, "重新从事件重放"),
+      ),
+    ),
+  );
+}
+
+function WbBoardSidebarProgressBar(props) {
+  const p = props || {};
+  const ev = useCwbEvidence();
+  const mode = (ev.settings && ev.settings.mode) || "evidence";
+  const course = p.course || {};
+  const lesson = p.lesson || {};
+  const pi = p.progressInfo || { doneCount: 0, total: 0 };
+  const stuckCount = p.stuckCount || 0;
+  const dueSrsCount = p.dueSrsCount || 0;
+  const evDone = cwbEvCourseDerivedDoneCount(ev.derived, course.id);
+  const legacyText = `本课已学完 ${pi.doneCount}/${pi.total} 节 · 待考卡点 ${stuckCount} 处 · 今日全机到期防忘 ${dueSrsCount} 题`;
+  const evText = `本课已学完（五级确认） ${evDone}/${pi.total} 节 · 待考卡点 ${stuckCount} 处 · 今日全机到期防忘 ${dueSrsCount} 题`;
+  const focusPoint = cwbEvPickSurfaceFocusPoint(ev.derived.masteryByKp, lesson.title || "");
+  const lessonM = cwbEvFindKpForPoint(ev.derived.masteryByKp, { title: lesson.title, subject: course.topic || course.title });
+  return h("div", {
+    className: "cwb-bt-side-progress", "data-sidebar-progress": "true",
+    "data-ev-done-count": String(evDone), "data-legacy-done-count": String(pi.doneCount),
+    "data-mastery-source": mode, "data-lesson-mastery-level": mode === "legacy" ? undefined : String(lessonM ? lessonM.level : 0),
+  },
+    h("div", null, mode === "legacy" ? legacyText : (mode === "compare" ? legacyText + " ｜ 五级确认完成 " + evDone + "/" + pi.total + " 节" : evText)),
+    mode !== "legacy" ? h("div", { style: { fontSize: 11, opacity: 0.82, marginTop: 3 } },
+      "完成口径：completed / reopened 事件重放（本机手动勾选确认才计数）",
+    ) : null,
+    mode !== "legacy" ? h("div", { style: { marginTop: 5 } }, h(WbKpLevelBadge, { point: focusPoint, surface: "board", compact: true })) : null,
+  );
+}
+
+function WbBoardFlowLessonCount(props) {
+  const p = props || {};
+  const ev = useCwbEvidence();
+  const mode = (ev.settings && ev.settings.mode) || "evidence";
+  const course = p.course || {};
+  const pi = p.progressInfo || { doneCount: 0, total: 0 };
+  const evDone = cwbEvCourseDerivedDoneCount(ev.derived, course.id);
+  if (mode === "legacy") return h("span", { "data-board-flow-done": "true", "data-mastery-source": mode, "data-ev-done-count": String(evDone), "data-legacy-done-count": String(pi.doneCount) }, `（已学完 ${pi.doneCount}/${pi.total} 节）`);
+  if (mode === "compare") return h("span", { "data-board-flow-done": "true", "data-mastery-source": mode, "data-ev-done-count": String(evDone), "data-legacy-done-count": String(pi.doneCount) }, `（已学完 ${pi.doneCount}/${pi.total} 节·旧 ｜ 五级确认 ${evDone}/${pi.total} 节）`);
+  return h("span", { "data-board-flow-done": "true", "data-mastery-source": mode, "data-ev-done-count": String(evDone), "data-legacy-done-count": String(pi.doneCount) }, `（已学完 ${evDone}/${pi.total} 节·五级确认）`);
+}
+
+function WbMapMasteryLegend() {
+  const ev = useCwbEvidence();
+  const mode = (ev.settings && ev.settings.mode) || "evidence";
+  if (mode === "legacy") {
+    return h("div", { "data-map-mastery-legend": "legacy", style: { fontSize: 11.5, opacity: 0.8, padding: "4px 0" } }, "知识地图当前使用旧口径颜色（已掌握/学习中标记）；切到「五级派生」即按证据事件等级着色。");
+  }
+  const mbp = ev.derived.masteryByKp || {};
+  const allKps = Object.keys(mbp).map((k) => mbp[k]).filter(Boolean);
+  const focusPoint = cwbEvPickSurfaceFocusPoint(mbp, "");
+  return h("div", {
+    "data-map-mastery-legend": "true", "data-map-mastery-mode": mode,
+    style: { padding: "8px 10px", margin: "4px 0 10px", border: "1px solid rgba(127,127,127,.22)", borderRadius: 10, background: "rgba(99,102,241,.04)", fontSize: 12 },
+  },
+    h("div", { style: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10 } },
+      h("b", null, "知识地图五级色标（事件重放）"),
+      h("span", { style: { display: "inline-flex", flexWrap: "wrap", gap: 8 } },
+        CWB_EV_LEVELS.map((lv) => h("span", { key: lv.level, "data-map-legend-level": String(lv.level), style: { display: "inline-flex", alignItems: "center", gap: 4, fontSize: 11.5 } },
+          h("i", { style: { width: 10, height: 10, borderRadius: 3, background: cwbEvLevelColor(lv.level), display: "inline-block" } }), lv.label)),
+      ),
+      h("span", { style: { fontSize: 11, opacity: 0.8 } }, "橙色虚线框 = 待确认节点（不计入统计）"),
+    ),
+    h("div", { style: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 6 } },
+      h("span", { style: { opacity: 0.85 } }, "当前证据焦点知识点："),
+      h(WbKpLevelBadge, { point: focusPoint, surface: "map", compact: false }),
+    ),
+    allKps.length ? h("div", { style: { display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8, maxHeight: 96, overflow: "auto" }, "data-map-kp-chip-row": "true" },
+      allKps.map((m) => {
+        const ok = m.confirmed !== false;
+        return h("button", {
+          key: m.kpKey, type: "button", "data-map-kp-chip": "true",
+          "data-kp-key": m.kpKey, "data-mastery-level": String(m.level), "data-pending": ok ? "false" : "true",
+          style: {
+            fontSize: 11.5, padding: "3px 8px", borderRadius: 999, cursor: "pointer",
+            border: ok ? ("1.5px solid " + cwbEvLevelColor(m.level)) : "1.5px dashed #f59e0b",
+            background: "transparent", color: "inherit",
+          },
+          onClick: () => cwbEvOpenMasteryModal({ scope: "kp", kpKey: m.kpKey, point: { title: m.title, kpKey: m.kpKey }, surface: "map-chip" }),
+        }, (ok ? m.levelLabel : "待确认") + " · " + String(m.title).slice(0, 14));
+      }),
+    ) : null,
+  );
+}
+
+function WbReviewDerivedStat(props) {
+  const p = props || {};
+  const ev = useCwbEvidence();
+  const mode = (ev.settings && ev.settings.mode) || "evidence";
+  const eff = (ev.replay && ev.replay.effectiveEvents) || [];
+  const reviews = eff.filter((e) => e.verb === "reviewed");
+  const rated = reviews.filter((e) => e.result && (e.result.success === true || e.result.success === false));
+  const pass = rated.filter((e) => e.result.success === true).length;
+  const pct = rated.length ? Math.round((pass / rated.length) * 1000) / 10 : null;
+  const focusPoint = cwbEvPickSurfaceFocusPoint(ev.derived.masteryByKp, "");
+  return h("div", {
+    "data-review-derived-stat": "true", "data-review-source": mode,
+    "data-review-rate-value": mode === "legacy" ? "" : (pct === null ? "" : String(pct)),
+    style: { padding: "8px 10px", marginBottom: 8, borderRadius: 8, border: "1px solid rgba(127,127,127,.2)", fontSize: 12, lineHeight: 1.6 },
+  },
+    h("div", null, mode === "legacy"
+      ? "复习口径：当前查看旧台账复习汇总；切到五级派生看 reviewed 事件判对比例。"
+      : `复习完成率（事件派生判对比例）：${pct === null ? "—（暂无有效判分复习）" : pct + "%"}（判对 ${pass} / 有效判分 ${rated.length} 次，含自评复习活动；自评不算硬独立做对）`),
+    mode !== "legacy" ? h("div", { style: { marginTop: 4 } }, h(WbKpLevelBadge, { point: focusPoint, surface: "review", compact: true })) : null,
+  );
+}
+
+function WbEvModeCompareBox() {
+  const ev = useCwbEvidence();
+  const mode = (ev.settings && ev.settings.mode) || "evidence";
+  const derived = ev.derived || {};
+  // 只读 board-tutor.v1 本地课节完成标记作旧口径对照（不写回、不读账本文件）
+  let legacyBoardDone = 0;
+  try {
+    const raw = typeof localStorage !== "undefined" ? localStorage.getItem("dsh-control-workbench.board-tutor.v1") : null;
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      for (const c of (parsed && Array.isArray(parsed.courses) ? parsed.courses : [])) {
+        legacyBoardDone += Array.isArray(c.completedLessonIds) ? new Set(c.completedLessonIds).size : 0;
+      }
+    }
+  } catch (_) {}
+  const evLessonDone = Object.keys(derived.lessonCompletion || {}).length;
+  const mDist = derived.masteryDist || [0, 0, 0, 0, 0];
+  const c = derived.cockpit || {};
+  const fmt = (k) => (c[k] && c[k].value !== null && c[k].value !== undefined ? c[k].value + "%（样本 " + (c[k].sample || 0) + "）" : "—（无样本）");
+  const rows = [
+    { key: "lesson", label: "课节已学完计数", ev: "五级事件派生 " + evLessonDone + " 节（completed−reopened 重放）", legacy: "旧标记计数 " + legacyBoardDone + " 节（completedLessonIds 本地勾选，无事件流水）", diff: evLessonDone !== legacyBoardDone ? "有差异（历史勾选未产生 completed 事件，或旧数据已勾选但事件被取消确认）" : "一致" },
+    { key: "mastery", label: "复习掌握项", ev: fmt("mastery") + " · 五级分布 " + mDist.join("/") + "（未学/接触/熟悉/熟练/掌握）", legacy: "旧口径按 SRS 自评掌握档位汇总（不区分延迟混合复证）", diff: "新口径只把 ≥7 天混合复证的「掌握 L4」计入掌握项，单项练对只到熟悉" },
+    { key: "review_completion", label: "复习完成率", ev: fmt("review_completion") + "（reviewed 判对比例）", legacy: "旧口径读看板复习台账完成项占比", diff: "新口径由不可变 reviewed 事件重放，取消确认/撤回可逆向追溯" },
+    { key: "pending", label: "待确认知识点处理", ev: (derived.unconfirmedKpCount || 0) + " 个待确认节点已用虚线隔离、未计入分布", legacy: "旧口径不区分 AI 未核验节点与已确认节点", diff: (derived.unconfirmedKpCount || 0) > 0 ? "旧口径会混入待确认节点，新口径已隔离" : "当前无待确认节点" },
+  ];
+  return h("div", { "data-ev-compare-box": "true", "data-ev-compare-mode": mode, style: { marginTop: 8, border: "1px solid rgba(127,127,127,.2)", borderRadius: 8, overflowX: "auto" } },
+    h("div", { style: { padding: "6px 10px", fontSize: 12, fontWeight: 650, background: "rgba(127,127,127,.06)" } },
+      "新旧口径并排对照（当前模式：" + (mode === "legacy" ? "旧口径对照" : mode === "compare" ? "新旧并排对照" : "五级派生") + "；旧口径只读展示，不写回）"),
+    h("table", { style: { width: "100%", borderCollapse: "collapse", fontSize: 11.5 } },
+      h("thead", null, h("tr", null, ["对照项", "五级事件派生（新）", "旧台账口径（只读）", "差异说明"].map((t) => h("th", { key: t, style: { textAlign: "left", padding: "5px 8px", borderBottom: "1px solid rgba(127,127,127,.2)" } }, t)))),
+      h("tbody", null, rows.map((r) => h("tr", { key: r.key, "data-cmp-row": r.key },
+        h("td", { style: { padding: "5px 8px", fontWeight: 650 } }, r.label),
+        h("td", { style: { padding: "5px 8px" } }, r.ev),
+        h("td", { style: { padding: "5px 8px", opacity: 0.88 } }, r.legacy),
+        h("td", { style: { padding: "5px 8px", color: r.diff === "一致" ? "#15803d" : "#b45309" } }, r.diff),
+      ))),
+    ),
+  );
+}
+/* === EVIDENCE MASTERY UI END === */
+
+/* === EVIDENCE GATE UI START === */
+// ── 任务三：掌握门与提示阶梯共享 UI（定义于 BOARD TUTOR 区间之外；不写任何 localStorage）──
+
+const CWB_GATE_KTYPE_LABELS = { formula: "公式", steps: "步骤", memory: "记忆", concept: "概念", design: "设计" };
+
+function cwbGatePickLabel(text, maxLen) {
+  try { return String(text || "").replace(/\*\*/g, "").replace(/\s+/g, " ").trim().slice(0, maxLen || 60); } catch (e) { return String(text || "").slice(0, maxLen || 60); }
+}
+
+// 收集课节板书与判分卡资料锚点：只放资料原文片段（绝不放 expected/solution/groups 等答案字段）
+function cwbGateBuildAnchors(board, card) {
+  const out = [];
+  const seen = new Set();
+  const blocks = board && Array.isArray(board.blocks) ? board.blocks : [];
+  let bi = 0;
+  for (const b of blocks) {
+    if (!b || typeof b !== "object" || bi >= 8) continue;
+    let raw = b.text || b.tex || b.formula || b.content || b.caption || b.title || "";
+    if (!raw && Array.isArray(b.lines)) raw = b.lines.join("；");
+    if (!raw && Array.isArray(b.rows)) raw = b.rows.map((r) => (Array.isArray(r) ? r.join(" ") : String(r))).join("；");
+    const txt = cwbGatePickLabel(raw, 260);
+    if (txt.length < 8) continue;
+    bi += 1;
+    const id = "b" + bi;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    out.push({ id: id, label: "本节板书锚点 " + id + "（第" + bi + "段板书）", text: txt });
+  }
+  const cardAnchors = card && Array.isArray(card.sourceAnchors) ? card.sourceAnchors : [];
+  for (const a of cardAnchors.slice(0, 4)) {
+    if (!a || !a.text) continue;
+    let id = String(a.id || ("a" + (out.length + 1))).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 16) || ("c" + (out.length + 1));
+    if (seen.has(id)) id = "c" + (out.length + 1) + "_" + id.slice(0, 6);
+    if (seen.has(id)) continue;
+    seen.add(id);
+    out.push({ id: id, label: cwbGatePickLabel(a.label, 50) || ("判分卡资料锚点 " + id), text: cwbGatePickLabel(a.text, 260) });
+  }
+  return out.slice(0, 12);
+}
+
+function cwbGateScoreCard(card, point, lessonTitle, lessonPoints, preferKType) {
+  if (!card) return 0;
+  const hay = [point, lessonTitle].concat(Array.isArray(lessonPoints) ? lessonPoints : []).join(" ");
+  let score = 0;
+  const words = [card.point, card.title, card.subject].filter(Boolean).map(String);
+  for (const w of words) {
+    if (point && w === point) score += 80;
+    else if (w.length >= 3 && hay.indexOf(w) >= 0) score += 30;
+  }
+  for (let i = 0; i < String(card.point || "").length - 1; i++) {
+    const bg = String(card.point).slice(i, i + 2);
+    if (bg.trim().length === 2 && hay.indexOf(bg) >= 0) score += 6;
+  }
+  if (preferKType && card.knowledgeType === preferKType) score += 12;
+  if (card.custom) score -= 2;
+  return score;
+}
+
+function cwbGateDefaultCard(cards, point, lessonTitle, lessonPoints, preferKType) {
+  const list = Array.isArray(cards) ? cards : [];
+  if (!list.length) return null;
+  const sorted = list.slice().sort((a, b) => cwbGateScoreCard(b, point, lessonTitle, lessonPoints, preferKType) - cwbGateScoreCard(a, point, lessonTitle, lessonPoints, preferKType));
+  return sorted[0] || list[0];
+}
+
+function cwbGateKpObject(kpPathStr, pathArr) {
+  return { type: "knowledge-point", id: "kp_" + cwbEvHash32(kpPathStr, 2166136261).toString(16), path: pathArr.slice() };
+}
+
+// 提示阶梯 L1 / L2 / L3 组件（提示级同时写服务端 asked 事件与 cwbEvidenceNoteHint 内存记录）
+function WbGateHintLadder(props) {
+  const p = props || {};
+  const [busyLv, setBusyLv] = react.useState(0);
+  const [last, setLast] = react.useState(null);
+  const [err, setErr] = react.useState("");
+
+  const askHint = async (level) => {
+    if (busyLv) return;
+    setBusyLv(level);
+    setErr("");
+    try {
+      const body = {
+        action: "hint", level: level,
+        question: p.card ? p.card.question : (p.question || p.point),
+        subject: p.subject, chapter: p.chapter, point: p.point, kpPath: p.kpPath,
+        materialAnchors: p.materialAnchors || [],
+      };
+      if (p.card && p.card.cardId) body.cardId = p.card.cardId;
+      const r = await cwbEvidenceFetchJson(body, 60000);
+      if (r.okHttp && r.data && r.data.ok) {
+        if (p.card && p.card.cardId) cwbEvidenceNoteHint("card:" + p.card.cardId, r.data.level);
+        cwbEvidenceNoteHint("kp-hint:" + p.kpPath, r.data.level);
+        setLast(r.data);
+        await cwbEvidenceSyncFromServer(true);
+        if (typeof p.onAfterHint === "function") p.onAfterHint(r.data);
+      } else {
+        setErr(((r.data && r.data.error) || ("HTTP " + r.status)) + (r.data && r.data.unavailable ? "（当前提示：L1/L2 思路引导需要可用模型服务；内置判分卡 L3 完整解法与判分卡判分本身不依赖模型。）" : ""));
+        setLast(null);
+      }
+    } catch (e) {
+      setErr("提示请求异常：" + (e && e.message ? e.message : String(e)));
+    }
+    setBusyLv(0);
+  };
+
+  return h("div", { style: { marginTop: 8, padding: "8px 10px", borderRadius: 8, border: "1px solid rgba(99,102,241,.25)", background: "rgba(99,102,241,.04)" }, "data-gate-hint-ladder": "true" },
+    h("div", { style: { fontSize: 12, fontWeight: 650, marginBottom: 6 } }, "提示阶梯（用了哪级如实写进事件 hint_level；越级直点 L3 也算 L3 已看答案）"),
+    h("div", { style: { display: "flex", flexWrap: "wrap", gap: 6 } },
+      h("button", { type: "button", className: "cwb-qs-btn is-small", style: cwbGateBtnStyle(false, Boolean(busyLv)), "data-action": "gate-hint-1", disabled: Boolean(busyLv), onClick: () => askHint(1) }, busyLv === 1 ? "思考中…" : "L1 先问思路"),
+      h("button", { type: "button", className: "cwb-qs-btn is-small", style: cwbGateBtnStyle(false, Boolean(busyLv)), "data-action": "gate-hint-2", disabled: Boolean(busyLv), onClick: () => askHint(2) }, busyLv === 2 ? "思考中…" : "L2 给关键一步"),
+      h("button", { type: "button", className: "cwb-qs-btn is-small", "data-action": "gate-hint-3", style: cwbGateBtnStyle(false, Boolean(busyLv), { borderColor: "rgba(239,68,68,.55)" }), disabled: Boolean(busyLv), onClick: () => askHint(3) }, busyLv === 3 ? "生成中…" : "L3 给完整解法（已看答案）"),
+    ),
+    err ? h("p", { "data-gate-hint-error": "true", role: "alert", style: { margin: "6px 0 0", fontSize: 12, color: "#b91c1c" } }, err) : null,
+    last ? h("div", { "data-gate-hint-box": "true", "data-hint-level": String(last.level), "data-attempt-max-hint": String(last.hintLevel), "data-hint-verified": last.verifiedSource ? "true" : "false", style: { marginTop: 8, fontSize: 12.5, lineHeight: 1.65 } },
+      h("div", { style: { display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" } },
+        h("b", null, "L" + last.level + " " + (last.level === 1 ? "问思路" : last.level === 2 ? "关键一步" : "完整解法")),
+        h("span", { "data-hint-tag": "true", style: { fontSize: 11, padding: "1px 6px", borderRadius: 6, border: last.verifiedSource ? "1px solid rgba(22,163,74,.45)" : "1px dashed #d97706", background: last.verifiedSource ? "rgba(34,197,94,.08)" : "rgba(245,158,11,.12)", color: last.verifiedSource ? "#15803d" : "#b45309", fontWeight: 700 } }, last.tag || (last.verifiedSource ? "已锚定资料出处" : "AI 生成·未核验")),
+      ),
+      h("div", { style: { marginTop: 6, whiteSpace: "pre-wrap" } }, last.text),
+      last.citations && last.citations.length ? h("div", { style: { marginTop: 4, fontSize: 11.5, opacity: 0.8 } }, "引用锚点：" + last.citations.map((c) => c.anchor + "（" + (c.label || "") + "）").join("、")) : null,
+      last.isAnswer || last.hintLevel >= 3
+        ? h("div", { "data-gate-answer-warning": "true", style: { marginTop: 6, padding: "6px 8px", borderRadius: 6, background: "rgba(239,68,68,.1)", color: "#b91c1c", fontWeight: 650 } },
+            "⚠ 已看答案降级：本轮（本次提交判分前）后续作答事件将携带 hint_level=" + last.hintLevel + "，不计入熟练/掌握硬证据。提交一次判分后本轮结算；下一次独立重做从 hint_level=0 重新起算。")
+        : h("div", { "data-gate-hint-downgrade-note": "true", style: { marginTop: 6, fontSize: 12, color: "#92400e" } },
+            last.hintLevel >= 2
+              ? "提示折扣：本轮已用到 L2 关键一步（hint_level=2），本轮做对仅计「接触」，不计无提示独立做对。"
+              : "提示折扣：本轮已用到 L1 思路提示（hint_level=1），本轮做对最高只计「熟悉」，不计入熟练所需的无提示独立做对。"),
+    ) : null,
+  );
+}
+
+// 公式 / 步骤 / 记忆：服务端判分卡（答案只在服务端，前端只拿公开题干）
+function WbGateCardGrader(props) {
+  const p = props || {};
+  const card = p.card;
+  const [answer, setAnswer] = react.useState("");
+  const [busy, setBusy] = react.useState(false);
+  const [res, setRes] = react.useState(null);
+  const [err, setErr] = react.useState("");
+  const [ovrMsg, setOvrMsg] = react.useState("");
+  const [startAt, setStartAt] = react.useState(() => Date.now());
+
+  if (!card) return h("p", { style: { fontSize: 12, opacity: 0.8 } }, "暂无可用的服务端判分卡，可点下方「新建判分卡」为当前知识点出题（答案仅存服务端）。");
+
+  const submit = async () => {
+    if (busy || !String(answer || "").trim()) return;
+    setBusy(true); setErr(""); setOvrMsg("");
+    try {
+      const r = await cwbEvidenceFetchJson({
+        action: "grade-card", cardId: card.cardId, answer: answer, kpPath: p.kpPath,
+        subject: p.subject, chapter: p.chapter, point: p.point,
+        durationS: Math.max(0, Math.round((Date.now() - startAt) / 1000)),
+      }, 30000);
+      if (r.okHttp && r.data && r.data.ok) {
+        setRes(r.data);
+        await cwbEvidenceSyncFromServer(true);
+      } else setErr((r.data && r.data.error) || ("判分失败 HTTP " + r.status));
+    } catch (e) { setErr("判分请求异常：" + (e && e.message ? e.message : String(e))); }
+    setBusy(false);
+  };
+
+  const flipCard = async (toPass) => {
+    if (!res || !res.eventId || busy) return;
+    setBusy(true);
+    const r = await cwbEvidenceFetchJson({ action: "override-verdict", eventId: res.eventId, patch: { success: Boolean(toPass), score: toPass ? 90 : 40, rating: toPass ? "pass" : "fail" }, reason: toPass ? "用户推翻判分卡判定为通过" : "用户推翻判分卡判定为未通过" });
+    setOvrMsg(r.okHttp && r.data && r.data.ok ? ("已追加更正事件（" + String(r.data.eventId).slice(0, 8) + "…），原判分事件未改写，重放结果已更新") : ("推翻失败：" + ((r.data && r.data.error) || r.status)));
+    await cwbEvidenceSyncFromServer(true);
+    setBusy(false);
+  };
+
+  const options = Array.isArray(card.options) ? card.options : null;
+  const optsAreLetters = options && options.every((o) => /^[A-D]$/i.test(String(o).trim()));
+
+  return h("div", { "data-gate-card-grader": card.cardId, style: { marginTop: 8 } },
+    h("div", { "data-gate-card-question": "true", style: { padding: "8px 10px", background: "rgba(127,127,127,.06)", borderRadius: 8, fontSize: 13, lineHeight: 1.65, whiteSpace: "pre-wrap" } },
+      h("b", null, "【" + (CWB_GATE_KTYPE_LABELS[card.knowledgeType] || card.knowledgeType) + " · 服务端判分卡】"), card.title ? (" " + card.title) : null,
+      h("div", { style: { marginTop: 4 } }, card.question),
+      h("div", { style: { marginTop: 4, fontSize: 11.5, opacity: 0.75 } }, "卡号 " + card.cardId + " · 判分方式 " + (card.inputKind === "number" ? "数值容差比对（不调模型）" : "公式规范化/要点组服务端确定性判分（不调模型）") + " · 标准答案不下发浏览器"),
+    ),
+    options && options.length && optsAreLetters
+      ? h("div", { style: { display: "flex", gap: 6, marginTop: 8 } }, options.map((op) => h("button", { key: String(op), type: "button", className: "cwb-qs-btn is-small", style: cwbGateBtnStyle(answer === String(op), false), "data-gate-choice": String(op), onClick: () => setAnswer(String(op)) }, String(op))))
+      : h("textarea", {
+          "data-gate-answer-input": "true", value: answer, onChange: (e) => setAnswer(e.target.value),
+          rows: 2, placeholder: card.inputKind === "number" ? "在此独立写下数值结果（不要先看 L3 答案）" : "在此独立写下你的答案 / 要点（不要先看 L3 答案）",
+          style: { width: "100%", boxSizing: "border-box", marginTop: 8, padding: "8px 10px", borderRadius: 8, border: "1px solid rgba(127,127,127,.3)", background: "transparent", color: "inherit", fontSize: 13, fontFamily: "inherit" },
+        }),
+    h("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", marginTop: 6 } },
+      h("button", { type: "button", className: "cwb-qs-btn is-small is-primary", style: cwbGateBtnStyle(true, busy || !String(answer || "").trim()), "data-action": "gate-submit-card", disabled: busy || !String(answer || "").trim(), onClick: submit }, busy ? "判分中…" : "提交服务端判分（不经模型）"),
+      h("button", { type: "button", className: "cwb-qs-btn is-small", style: cwbGateBtnStyle(false, false), "data-action": "gate-reset-answer", onClick: () => { setAnswer(""); setRes(null); setErr(""); setOvrMsg(""); setStartAt(Date.now()); } }, "再独立重做一轮（新一轮 hint_level 重新计）"),
+    ),
+    err ? h("p", { "data-gate-card-error": "true", role: "alert", style: { fontSize: 12, color: "#b91c1c", marginTop: 6 } }, err) : null,
+    res ? h("div", { "data-gate-card-result": "true", "data-gate-card-pass": res.passed ? "true" : "false", "data-gate-hint-level": String(res.hintLevel), "data-gate-counted-independent": (res.passed && res.hintLevel === 0) ? "true" : "false", style: { marginTop: 8, padding: "8px 10px", borderRadius: 8, border: res.passed ? "1px solid rgba(34,197,94,.45)" : "1px solid rgba(239,68,68,.4)", background: res.passed ? "rgba(34,197,94,.06)" : "rgba(239,68,68,.05)", fontSize: 12.5, lineHeight: 1.65 } },
+      h("div", { style: { fontWeight: 700, color: res.passed ? "#15803d" : "#b91c1c" } }, (res.passed ? "✓ 判分通过" : "✗ 判分未通过") + "（得分 " + res.score + " · 本次 hint_level=" + res.hintLevel + "）"),
+      h("div", null, res.feedback),
+      h("div", { style: { marginTop: 4, color: res.hintLevel >= 3 || !res.passed ? "#92400e" : (res.hintLevel > 0 ? "#b45309" : "#15803d") } }, res.hintMessage),
+      res.mastery ? h("div", { style: { marginTop: 4, fontSize: 12 } }, "重放后本知识点当前等级：" + res.mastery.levelLabel + "（" + res.mastery.level + "/4）") : null,
+      h("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, marginTop: 6 } },
+        h("button", { type: "button", className: "cwb-tool-btn is-mini", "data-action": "gate-card-correct-pass", disabled: busy, onClick: () => flipCard(true) }, "推翻为通过"),
+        h("button", { type: "button", className: "cwb-tool-btn is-mini", "data-action": "gate-card-correct-fail", disabled: busy, onClick: () => flipCard(false) }, "推翻为未过"),
+      ),
+      ovrMsg ? h("p", { "data-gate-card-override-msg": "true", style: { margin: "4px 0 0", fontSize: 12, color: "#0f766e" } }, ovrMsg) : null,
+    ) : null,
+  );
+}
+
+// 概念 / 设计：讲一遍结构化批改 + 一键推翻 + 出处核验标记
+function WbGateFeynmanGrader(props) {
+  const p = props || {};
+  const [speech, setSpeech] = react.useState("");
+  const [busy, setBusy] = react.useState(false);
+  const [res, setRes] = react.useState(null);
+  const [err, setErr] = react.useState("");
+  const [ovrMsg, setOvrMsg] = react.useState("");
+  const ev = useCwbEvidence();
+  const [startAt, setStartAt] = react.useState(() => Date.now());
+
+  const submit = async () => {
+    if (busy) return;
+    if (String(speech || "").trim().length < 20) { setErr("请至少写满 20 个字：把定义/条件、核心逻辑或公式、适用边界完整讲出来"); return; }
+    setBusy(true); setErr(""); setOvrMsg("");
+    try {
+      const r = await cwbEvidenceFetchJson({
+        action: "grade-feynman", speechText: speech, subject: p.subject, chapter: p.chapter, point: p.point,
+        kpPath: p.kpPath, courseId: p.courseId, lessonId: p.lessonId, knowledgeType: p.knowledgeType,
+        materialAnchors: p.materialAnchors || [], rubricPoints: p.rubricPoints || [],
+        durationS: Math.max(0, Math.round((Date.now() - startAt) / 1000)),
+      }, 90000);
+      if (r.okHttp && r.data && r.data.ok) {
+        setRes(r.data);
+        await cwbEvidenceSyncFromServer(true);
+        if (typeof p.onAfterGrade === "function") p.onAfterGrade(r.data);
+      } else setErr((r.data && r.data.error) || ("讲一遍批改失败 HTTP " + r.status));
+    } catch (e) { setErr("讲一遍批改异常：" + (e && e.message ? e.message : String(e))); }
+    setBusy(false);
+  };
+
+  const v = res ? res.verdict : null;
+  const recForFe = res && ev.replay && Array.isArray(ev.replay.records) ? ev.replay.records.find((r) => r.id === res.eventId) : null;
+  const effSuccess = recForFe ? recForFe.effEvent.result.success : (v ? v.pass : null);
+  const evRole = recForFe ? recForFe.role : (res && res.verdict ? (res.verdict.pass ? "explain" : "explain-fail") : "");
+
+  const flipVerdict = async () => {
+    if (!res || !res.eventId || busy) return;
+    setBusy(true); setOvrMsg("");
+    const targetSuccess = !(effSuccess === true);
+    const r = await cwbEvidenceFetchJson({
+      action: "override-verdict", eventId: res.eventId,
+      patch: { success: targetSuccess, score: targetSuccess ? 88 : 45, rating: targetSuccess ? "pass" : "fail" },
+      reason: targetSuccess ? "用户一键推翻讲一遍判定：原判未通过，复核后改判通过" : "用户一键推翻讲一遍判定：原判通过，复核后改判未通过",
+    });
+    setOvrMsg(r.okHttp && r.data && r.data.ok
+      ? ("已写更正事件（corrected，id " + String(r.data.eventId).slice(0, 8) + "…，引用原事件 " + String(res.eventId).slice(0, 8) + "…）；原行不改，掌握等级与门槛已按新有效结果重放更新")
+      : ("推翻失败：" + ((r.data && r.data.error) || r.status)));
+    await cwbEvidenceSyncFromServer(true);
+    setBusy(false);
+  };
+
+  return h("div", { "data-gate-feynman-grader": "true", style: { marginTop: 8 } },
+    h("div", { style: { padding: "8px 10px", borderRadius: 8, background: "rgba(127,127,127,.06)", fontSize: 12.5, lineHeight: 1.65 } },
+      h("b", null, "讲一遍（收起推导 · 脱稿复述）"),
+      h("p", { style: { margin: "4px 0" } }, "请用自己的话讲清「" + p.point + "」：它解决什么问题、前提/适用条件是什么、核心结论或公式怎么来的、最容易讲错的一点是什么。（建议先合上板书原文）"),
+    ),
+    h("textarea", {
+      "data-gate-feynman-input": "true", value: speech, onChange: (e) => setSpeech(e.target.value), rows: 4,
+      placeholder: "在此输入你的脱稿复述（≥20 字，支持打字或语音转文字）。批改只引用你逐字说过的原话标错，并给覆盖点/缺失点/错误点与资料锚点。",
+      style: { width: "100%", boxSizing: "border-box", marginTop: 8, padding: "8px 10px", borderRadius: 8, border: "1px solid rgba(127,127,127,.3)", background: "transparent", color: "inherit", fontSize: 13, fontFamily: "inherit", lineHeight: 1.6 },
+    }),
+    h("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", marginTop: 6 } },
+      h("button", { type: "button", className: "cwb-qs-btn is-small is-primary", style: cwbGateBtnStyle(true, busy || String(speech || "").trim().length < 20), "data-action": "gate-submit-feynman", disabled: busy || String(speech || "").trim().length < 20, onClick: submit }, busy ? "结构化批改中（模型+服务端门控）…" : "提交讲一遍批改"),
+      h("span", { style: { fontSize: 12, opacity: 0.75 } }, "已输入 " + String(speech || "").trim().length + " 字 · 门控：错误点=0、缺失≤1、覆盖≥1、得分≥70"),
+    ),
+    err ? h("p", { "data-gate-feynman-error": "true", role: "alert", style: { fontSize: 12, color: "#b91c1c", marginTop: 6 } }, err) : null,
+    res && v ? h("div", {
+      "data-gate-feynman-result": "true", "data-feynman-event-id": res.eventId,
+      "data-feynman-structural-pass": v.pass ? "true" : "false",
+      "data-feynman-eff-success": String(effSuccess),
+      "data-feynman-role": evRole,
+      "data-feynman-verified": res.verifiedSource ? "true" : "false",
+      "data-feynman-hint-level": String(res.hintUsed),
+      style: { marginTop: 10, padding: "10px 12px", borderRadius: 8, border: effSuccess === true ? "1px solid rgba(34,197,94,.5)" : "1px solid rgba(245,158,11,.5)", background: effSuccess === true ? "rgba(34,197,94,.05)" : "rgba(245,158,11,.06)", fontSize: 12.5, lineHeight: 1.65 },
+    },
+      h("div", { style: { display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" } },
+        h("b", { style: { fontSize: 13.5 } }, "结构化判定：" + (v.pass ? "原始判通过" : "原始判未过") + " · " + v.score + " 分" + (recForFe && recForFe.correctedBy && recForFe.correctedBy.length ? ("（已被用户推翻更正，当前有效：" + (effSuccess ? "通过" : "未通过") + "）") : "")),
+        h("span", {
+          "data-feynman-tag": "true",
+          style: { fontSize: 11, padding: "1px 6px", borderRadius: 6, border: res.verifiedSource ? "1px solid rgba(22,163,74,.45)" : "1px dashed #d97706", color: res.verifiedSource ? "#15803d" : "#b45309", background: res.verifiedSource ? "rgba(34,197,94,.08)" : "rgba(245,158,11,.12)", fontWeight: 700 },
+        }, res.evidenceTag || (res.verifiedSource ? "已锚定资料出处" : "AI 生成·未核验")),
+      ),
+      h("div", { style: { marginTop: 4 } }, v.summary),
+      res.hintMessage ? h("div", { "data-feynman-hint-msg": "true", style: { marginTop: 4, color: res.hintUsed >= 3 ? "#b91c1c" : "#92400e", fontWeight: res.hintUsed >= 3 ? 650 : 400 } }, res.hintMessage) : null,
+      !res.verifiedSource ? h("div", { style: { marginTop: 4, color: "#b45309" } }, "说明：本次批改未引用有效课节锚点（或本课未提供锚点），已按「AI 生成·未核验」写入 meta.verified=false，重放不计入熟练讲一遍硬证据，也不会触发未核验降级。") : null,
+      h("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 8, marginTop: 8 } },
+        h("div", { "data-feynman-col": "covered", style: { padding: 8, background: "rgba(34,197,94,.06)", borderRadius: 6 } },
+          h("b", { style: { color: "#15803d" } }, "✅ 覆盖点（" + v.covered.length + "）"),
+          v.covered.length ? h("ul", { style: { paddingLeft: 16, margin: "4px 0" } }, v.covered.map((c, i) => h("li", { key: i, "data-quote-verified": c.quoteVerified ? "true" : "false" }, h("div", null, c.point), c.quote ? h("div", { style: { fontSize: 11.5, opacity: 0.85 } }, "原话：「" + c.quote + "」" + (c.quoteVerified ? "（原话核验 ✓）" : "（未在原话逐字找到）")) : null, c.anchorLabel ? h("div", { style: { fontSize: 11, opacity: 0.75 } }, "锚点：" + c.anchorLabel) : null))) : h("p", { style: { fontSize: 12, margin: "4px 0 0" } }, "未识别到明确覆盖点"),
+        ),
+        h("div", { "data-feynman-col": "missing", style: { padding: 8, background: "rgba(245,158,11,.08)", borderRadius: 6 } },
+          h("b", { style: { color: "#b45309" } }, "⚠ 缺失点（" + v.missing.length + "）"),
+          v.missing.length ? h("ul", { style: { paddingLeft: 16, margin: "4px 0" } }, v.missing.map((m, i) => h("li", { key: i }, h("div", null, m.point), m.why ? h("div", { style: { fontSize: 11.5, opacity: 0.85 } }, "原因：" + m.why) : null, m.anchorLabel ? h("div", { style: { fontSize: 11, opacity: 0.75 } }, "锚点：" + m.anchorLabel) : null))) : h("p", { style: { fontSize: 12, margin: "4px 0 0" } }, "无遗漏要点"),
+        ),
+        h("div", { "data-feynman-col": "wrong", style: { padding: 8, background: "rgba(239,68,68,.07)", borderRadius: 6 } },
+          h("b", { style: { color: "#b91c1c" } }, "❌ 错误点（" + v.wrong.length + "）"),
+          v.wrong.length ? h("ul", { style: { paddingLeft: 16, margin: "4px 0" } }, v.wrong.map((w, i) => h("li", { key: i, "data-claim-verified": w.claimQuoteVerified ? "true" : "false" }, h("div", null, "错处：「" + w.claim + "」" + (w.claimQuoteVerified ? "（原话核验 ✓）" : "（原话未逐字匹配）")), h("div", { style: { fontSize: 11.5 } }, "应为：" + w.correction), w.anchorLabel ? h("div", { style: { fontSize: 11, opacity: 0.75 } }, "锚点：" + w.anchorLabel) : null))) : h("p", { style: { fontSize: 12, margin: "4px 0 0" } }, "无概念性错误"),
+        ),
+      ),
+      v.citations && v.citations.length ? h("div", { style: { marginTop: 6, fontSize: 12, opacity: 0.85 } }, "本次引用资料出处：" + v.citations.map((c) => (c.anchor || "") + " " + (c.label || "")).join("；")) : null,
+      h("p", { style: { fontSize: 11.5, opacity: 0.78, margin: "6px 0 0" } }, res.gateDecisionNote),
+      h("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, marginTop: 6 } },
+        h("button", { type: "button", className: "cwb-qs-btn is-small", style: cwbGateBtnStyle(false, busy), "data-action": "gate-feynman-flip-verdict", disabled: busy, onClick: flipVerdict },
+          effSuccess === true ? "一键推翻判定：改判为未通过" : "一键推翻判定：改判为通过"),
+      ),
+      ovrMsg ? h("p", { "data-feynman-override-msg": "true", style: { margin: "6px 0 0", fontSize: 12, color: "#0f766e" } }, ovrMsg) : null,
+    ) : null,
+  );
+}
+
+// 显式内联配色：避免在本组件外误用仅作用于 .cwb-qs 快速设置弹窗的 cwb-qs-btn 样式导致白字浅底
+const CWB_GATE_STYLE_BTN_SECONDARY = { background: "rgba(127,127,127,.10)", color: "inherit", border: "1px solid rgba(127,127,127,.32)", borderRadius: 7, padding: "5px 11px", fontSize: 12, fontWeight: 600, cursor: "pointer", lineHeight: 1.5 };
+const CWB_GATE_STYLE_BTN_PRIMARY = { background: "#B45309", color: "#FFFFFF", border: "1px solid #B45309", borderRadius: 7, padding: "5px 11px", fontSize: 12, fontWeight: 700, cursor: "pointer", lineHeight: 1.5 };
+function cwbGateBtnStyle(primary, disabled, extra) {
+  return Object.assign({}, primary ? CWB_GATE_STYLE_BTN_PRIMARY : CWB_GATE_STYLE_BTN_SECONDARY, disabled ? { opacity: 0.6, cursor: "not-allowed" } : {}, extra || {});
+}
+
+// 掌握门共享主体（第 6 步掌握门卡片与证据中心掌握门面板共用）
+function GateMasteryWorkbench(props) {
+  const p = props || {};
+  const ev = useCwbEvidence();
+  const subject = p.subject || "自动控制原理";
+  const chapter = p.chapter || "综合";
+  const point = p.point || "未命名知识点";
+  const pathArr = p.kpPath ? cwbEvCleanPath(String(p.kpPath).split(">")) : cwbEvCleanPath([subject, chapter, point]);
+  const kpPathStr = pathArr.join(">");
+  const kpKey = cwbEvKpKeyFromPath(pathArr);
+  const lessonPoints = Array.isArray(p.lessonPoints) ? p.lessonPoints : [];
+
+  const initialKType = p.initialKnowledgeType || cwbEvGuessKnowledgeType({ point: point, title: point, lessonTitle: p.lessonTitle || point });
+  const [kType, setKType] = react.useState(CWB_EV_KNOWLEDGE_TYPES.indexOf(initialKType) >= 0 ? initialKType : "formula");
+  const [activeTab, setActiveTab] = react.useState((CWB_EV_KNOWLEDGE_TYPES.indexOf(initialKType) >= 0 ? initialKType : "formula") === "concept" || (CWB_EV_KNOWLEDGE_TYPES.indexOf(initialKType) >= 0 ? initialKType : "formula") === "design" ? "feynman" : "card");
+
+  const [cards, setCards] = react.useState([]);
+  const [selectedCardId, setSelectedCardId] = react.useState("");
+  const [cardsLoaded, setCardsLoaded] = react.useState(false);
+  const [cardsErr, setCardsErr] = react.useState("");
+
+  const [newCardOpen, setNewCardOpen] = react.useState(false);
+  const [newQ, setNewQ] = react.useState("");
+  const [newKind, setNewKind] = react.useState("text");
+  const [newExp, setNewExp] = react.useState("");
+  const [newSol, setNewSol] = react.useState("");
+  const [prepBusy, setPrepBusy] = react.useState(false);
+  const [prepMsg, setPrepMsg] = react.useState("");
+
+  const [strongRevealed, setStrongRevealed] = react.useState(false);
+  const [lockMsg, setLockMsg] = react.useState("");
+  const [skipMsg, setSkipMsg] = react.useState("");
+  const [skipBusy, setSkipBusy] = react.useState(false);
+
+  const loadCards = react.useCallback(async () => {
+    try {
+      const r = await cwbEvidenceFetchJson({ action: "list-cards" }, 20000);
+      if (r.okHttp && r.data && r.data.ok && Array.isArray(r.data.cards)) {
+        setCards(r.data.cards);
+        setCardsLoaded(true);
+        setCardsErr("");
+      } else setCardsErr((r.data && r.data.error) || ("获取判分卡失败 HTTP " + r.status));
+    } catch (e) { setCardsErr("判分卡列表异常：" + (e && e.message ? e.message : String(e))); }
+  }, []);
+
+  react.useEffect(() => { loadCards(); }, [loadCards]);
+
+  const selectedCard = cards.find((c) => c && c.cardId === selectedCardId) || null;
+  react.useEffect(() => {
+    if (!cards.length) return;
+    if (!selectedCard) {
+      const best = cwbGateDefaultCard(cards, point, p.lessonTitle || point, lessonPoints, kType);
+      if (best) setSelectedCardId(best.cardId);
+    }
+  }, [cards, selectedCard, point, p.lessonTitle, kType]);
+
+  react.useEffect(() => {
+    // 默认按知识点类型分流：选卡后若卡类型与当前类型一致保持；知识点变化时重估主路径
+    setStrongRevealed(false);
+    setLockMsg("");
+    setSkipMsg("");
+  }, [kpKey]);
+
+  const m = ev.derived && ev.derived.masteryByKp ? ev.derived.masteryByKp[kpKey] : null;
+  const lv = m ? m.level : 0;
+  const lvLabel = m ? m.levelLabel : CWB_EV_LEVELS[0].label;
+  const confirmed = m ? m.confirmed !== false : true;
+  const profGate = m && m.gateProficient ? m.gateProficient : null;
+  const profPass = Boolean(confirmed && profGate && profGate.pass);
+  const skippedCount = ev.replay && Array.isArray(ev.replay.records)
+    ? ev.replay.records.filter((r) => r.kpKey === kpKey && r.event.verb === "skipped" && r.lifecycle === "active").length
+    : 0;
+
+  const materialAnchors = react.useMemo(() => cwbGateBuildAnchors(p.board, selectedCard), [p.board, selectedCard]);
+  const rubricPoints = lessonPoints.map((x) => cwbGatePickLabel(x, 90)).filter(Boolean).slice(0, 8);
+
+  const openModal = () => {
+    cwbEvOpenMasteryModal({ scope: "kp", kpKey: kpKey, point: { title: point, subject: subject, chapter: chapter } });
+  };
+
+  const selectKType = (t) => {
+    setKType(t);
+    if (t === "concept" || t === "design") setActiveTab("feynman");
+    else setActiveTab("card");
+  };
+
+  const toggleConfirmKp = async () => {
+    await cwbEvidenceEmitSafe({
+      verb: confirmed ? "unconfirmed" : "confirmed", source: "manual",
+      object: cwbGateKpObject(kpPathStr, pathArr), result: {},
+      evidence_ref: (confirmed ? "在掌握门标记知识点为待确认：" : "在掌握门确认知识点纳入统计：") + point,
+      meta: { kpPath: kpPathStr },
+    });
+    await cwbEvidenceSyncFromServer(true);
+  };
+
+  const openNextStrongHint = () => {
+    setLockMsg("");
+    if (!profPass) {
+      const missText = profGate && profGate.missing && profGate.missing.length
+        ? profGate.missing.map((mi) => mi.label + "还差 " + mi.gap + mi.unit).join("；")
+        : "需先无提示独立做对 1 次且讲一遍通过 1 次";
+      setLockMsg("未过关不解锁下一节的强提示：" + lvLabel + "（" + lv + "/4），熟练门还差——" + missText + "。可先点下方「跳过本门（留痕）」前进，但跳过不会解锁强提示。");
+      return;
+    }
+    setStrongRevealed(true);
+  };
+
+  const doSkipGate = async () => {
+    if (skipBusy) return;
+    setSkipBusy(true); setSkipMsg("");
+    const r = await cwbEvidenceEmitSafe({
+      verb: "skipped", source: "gate",
+      object: cwbGateKpObject(kpPathStr, pathArr),
+      result: { success: null, score: null, hint_level: 0 },
+      evidence_ref: "第 6 步掌握门跳过：用户选择跳过本门留痕，不升级掌握、不解锁下一节强提示（目标：" + point + "）",
+      meta: { kpPath: kpPathStr, courseId: p.courseId || undefined, lessonId: p.lessonId || undefined, lessonTitle: point, gateKind: "mastery-gate-skip" },
+    });
+    await cwbEvidenceSyncFromServer(true);
+    setSkipMsg(r && r.ok
+      ? "已追加写 skipped 事件留痕（跳过次数已由重放统计；跳过不增加掌握证据，下一节强提示仍为锁定状态，直到熟练门真正通过）。"
+      : ("跳过事件暂未即时落库（已进入补投/审计通道）：" + ((r && r.error) || "稍后自动重试补投")));
+    setSkipBusy(false);
+  };
+
+  const prepareCustomCard = async () => {
+    if (prepBusy) return;
+    if (!newQ.trim() || !newExp.trim()) { setPrepMsg("请填写题干与期望答案（期望答案只提交服务端保存，不下发前端）"); return; }
+    setPrepBusy(true); setPrepMsg("");
+    const payload = {
+      action: "prepare-card",
+      card: {
+        knowledgeType: kType, inputKind: newKind, subject: subject, chapter: chapter, point: point,
+        title: point + "·自定义判分卡", question: newQ.trim(), solution: newSol.trim(), materialAnchors: materialAnchors,
+      },
+    };
+    if (newKind === "number") {
+      const num = Number(newExp.trim());
+      payload.card.numericValue = num;
+      payload.card.tolerance = Math.max(0.001, Math.abs(num) * 0.01 || 0.01);
+    } else if (newKind === "groups") {
+      payload.card.inputKind = "text";
+      payload.card.groups = newExp.split("\n").map((line) => line.split("|").map((s) => s.trim()).filter(Boolean)).filter((g) => g.length);
+    } else {
+      payload.card.expected = newExp.split("\n").map((s) => s.trim()).filter(Boolean);
+    }
+    try {
+      const r = await cwbEvidenceFetchJson(payload, 20000);
+      if (r.okHttp && r.data && r.data.ok && r.data.card) {
+        setCards((prev) => prev.filter((c) => c.cardId !== r.data.card.cardId).concat([r.data.card]));
+        setSelectedCardId(r.data.card.cardId);
+        setPrepMsg("已保存判分卡到服务端（卡号 " + r.data.card.cardId + "，公开卡不含答案字段），并切换为本题作答。判分不走模型往返。");
+        setActiveTab("card");
+      } else setPrepMsg("保存失败：" + ((r.data && r.data.error) || ("HTTP " + r.status)));
+    } catch (e) { setPrepMsg("保存异常：" + (e && e.message ? e.message : String(e))); }
+    setPrepBusy(false);
+  };
+
+  const nextLesson = p.nextLesson || null;
+
+  return h("div", {
+    "data-gate-workbench": p.instanceId || "gate", "data-gate-kp-key": kpKey,
+    "data-gate-level": String(lv), "data-gate-prof-pass": profPass ? "true" : "false",
+    "data-gate-ktype": kType, "data-gate-active-tab": activeTab,
+    style: { fontSize: 13 },
+  },
+    // 五级与门状态头
+    h("div", { style: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 } },
+      h("span", { style: { display: "inline-block", padding: "2px 8px", borderRadius: 999, fontSize: 12, fontWeight: 750, color: "#fff", background: cwbEvLevelColor(lv) }, "data-gate-level-badge": "true" }, "五级：" + lvLabel + "（" + lv + "/4）"),
+      h("span", { style: { fontSize: 12, fontWeight: profPass ? 700 : 600, color: profPass ? "#15803d" : "#b45309" } }, profPass ? "熟练门已过（强提示已解锁）" : ("熟练门未过" + (profGate && profGate.missing ? "（还差 " + profGate.missing.length + " 项）" : ""))),
+      h("button", { type: "button", className: "cwb-tool-btn is-mini", "data-action": "gate-open-evidence-modal", onClick: openModal }, "看支撑证据 / 完整挡回清单"),
+      confirmed
+        ? h("button", { type: "button", className: "cwb-tool-btn is-mini", onClick: toggleConfirmKp, title: "把该知识点标为待确认（写 unconfirmed 事件）" }, "标为待确认")
+        : h("button", { type: "button", className: "cwb-tool-btn is-mini", "data-pending-gate": "true", onClick: toggleConfirmKp }, "待确认中 · 点确认纳入"),
+    ),
+    !confirmed ? h("p", { style: { fontSize: 12, color: "#b45309", border: "1px dashed #f59e0b", borderRadius: 6, padding: "4px 8px", margin: "6px 0 0" } }, "该知识点为待确认节点（虚线标识）：不进掌握统计与等级展示，点「待确认中 · 点确认纳入」写 confirmed 事件后恢复。") : null,
+    h("div", { style: { fontSize: 12, opacity: 0.8, marginTop: 6 } }, "考核知识点面包屑：" + pathArr.join(" > ") + " · 累计事件 " + (m ? m.totalRelatedEvents : 0) + " 条 · 跳过人次 " + skippedCount + " 次"),
+    profGate && !profPass ? h("ul", { style: { margin: "6px 0 0", paddingLeft: 18, fontSize: 12, color: "#92400e" }, "data-gate-inline-missing": "true" },
+      profGate.missing.map((mi) => h("li", { key: mi.key }, mi.label + "：还需 " + mi.gap + mi.unit + "（当前 " + mi.have + "/" + mi.need + mi.unit + "）")),
+    ) : null,
+    profGate && !profPass && profGate.nextSteps && profGate.nextSteps.length ? h("p", { style: { margin: "4px 0 0", fontSize: 12, opacity: 0.85 } }, "下一步可执行动作：" + profGate.nextSteps[0]) : null,
+
+    // 类型分流选择
+    h("div", { style: { marginTop: 10, padding: "8px 10px", borderRadius: 8, background: "rgba(127,127,127,.05)" } },
+      h("div", { style: { fontSize: 12, fontWeight: 650 } }, "知识点类型分流（公式/步骤/记忆默认判分卡；概念/设计默认讲一遍）"),
+      h("div", { style: { display: "flex", flexWrap: "wrap", gap: 6, marginTop: 6 } },
+        CWB_EV_KNOWLEDGE_TYPES.map((t) => h("button", {
+          key: t, type: "button", "data-gate-ktype-btn": t,
+          className: "cwb-qs-btn is-small" + (kType === t ? " is-primary" : ""),
+          style: cwbGateBtnStyle(kType === t, false),
+          onClick: () => selectKType(t),
+        }, CWB_GATE_KTYPE_LABELS[t] || t)),
+      ),
+      h("div", { style: { fontSize: 11.5, opacity: 0.78, marginTop: 5 } }, "步骤可伸缩（两 Tab 随时切换补另一证据），门不伸缩：熟练门 = 无提示独立做对 ≥1 + 讲一遍通过 ≥1（看过 L3 答案降级不计）。当前类型：" + (CWB_GATE_KTYPE_LABELS[kType] || kType)),
+    ),
+
+    // Tab 切换
+    h("div", { style: { display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 } },
+      h("button", { type: "button", className: "cwb-qs-btn is-small" + (activeTab === "card" ? " is-primary" : ""), "data-gate-tab-btn": "card", "data-active": activeTab === "card" ? "true" : "false", style: cwbGateBtnStyle(activeTab === "card", false), onClick: () => setActiveTab("card") }, "判分卡过关（服务端判分）"),
+      h("button", { type: "button", className: "cwb-qs-btn is-small" + (activeTab === "feynman" ? " is-primary" : ""), "data-gate-tab-btn": "feynman", "data-active": activeTab === "feynman" ? "true" : "false", style: cwbGateBtnStyle(activeTab === "feynman", false), onClick: () => setActiveTab("feynman") }, "讲一遍过关（概念/设计主路径）"),
+    ),
+
+    activeTab === "card" ? h("div", { style: { marginTop: 6 } },
+      h("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", marginTop: 6 } },
+        h("label", { style: { fontSize: 12 } }, "选择判分卡："),
+        h("select", {
+          "data-gate-card-select": "true", value: selectedCardId, onChange: (e) => setSelectedCardId(e.target.value),
+          style: { flex: 1, minWidth: 180, padding: "5px 8px", borderRadius: 6, border: "1px solid rgba(127,127,127,.3)", background: "transparent", color: "inherit" },
+        }, cards.length ? cards.map((c) => h("option", { key: c.cardId, value: c.cardId, style: { color: "#111" } }, c.point + "｜" + (c.title || c.cardId) + "（" + (CWB_GATE_KTYPE_LABELS[c.knowledgeType] || c.knowledgeType) + "）")) : h("option", { value: "", style: { color: "#111" } }, cardsLoaded ? "暂无判分卡" : "加载判分卡中…")),
+        h("button", { type: "button", className: "cwb-tool-btn is-mini", onClick: loadCards }, "↻ 刷新卡库"),
+      ),
+      cardsErr ? h("p", { style: { fontSize: 12, color: "#b91c1c" } }, cardsErr) : null,
+      h(WbGateHintLadder, { card: selectedCard, kpPath: kpPathStr, subject: subject, chapter: chapter, point: point, materialAnchors: materialAnchors }),
+      h(WbGateCardGrader, { key: selectedCardId || "no-card", card: selectedCard, kpPath: kpPathStr, subject: subject, chapter: chapter, point: point }),
+
+      h("details", { "data-gate-new-card": "true", style: { marginTop: 10 }, open: newCardOpen || undefined },
+        h("summary", { style: { cursor: "pointer", fontSize: 12, fontWeight: 650 }, onClick: (e) => { e.preventDefault(); setNewCardOpen((v) => !v); } }, "＋ 为当前知识点新建服务端判分卡（期望答案只存服务端，不进浏览器与 prompt）"),
+        newCardOpen ? h("div", { style: { marginTop: 8, padding: 10, borderRadius: 8, border: "1px dashed rgba(99,102,241,.4)", fontSize: 12 } },
+          h("p", { style: { margin: "0 0 6px", opacity: 0.82 } }, "保存到服务端 05-工具/证据判分卡.local.json；返回给浏览器的公开卡自动剥离 expected / numericValue / groups / solution。支持三种：纯公式文本等价、数值容差、关键词要点组（每行一个要点，组内同义词用 | 分隔）。"),
+          h("select", { value: newKind, "data-new-card-kind": "true", onChange: (e) => setNewKind(e.target.value), style: { padding: "4px 6px", marginBottom: 6, background: "transparent", color: "inherit" } },
+            h("option", { value: "text", style: { color: "#111" } }, "公式 / 文本规范化"),
+            h("option", { value: "number", style: { color: "#111" } }, "数值（容差 1%）"),
+            h("option", { value: "groups", style: { color: "#111" } }, "关键词要点组"),
+          ),
+          h("textarea", { "data-new-card-q": "true", value: newQ, onChange: (e) => setNewQ(e.target.value), placeholder: "题干 question（公开下发）", rows: 2, style: { width: "100%", boxSizing: "border-box", marginBottom: 6, background: "transparent", color: "inherit" } }),
+          h("textarea", { "data-new-card-exp": "true", value: newExp, onChange: (e) => setNewExp(e.target.value), placeholder: newKind === "groups" ? "要点1同义词A|同义词B\n要点2" : newKind === "number" ? "数值答案，如 0.333" : "可接受表达式，如 exp(-pi*zeta/sqrt(1-zeta^2))", rows: 2, style: { width: "100%", boxSizing: "border-box", marginBottom: 6, background: "transparent", color: "inherit" } }),
+          h("textarea", { "data-new-card-sol": "true", value: newSol, onChange: (e) => setNewSol(e.target.value), placeholder: "完整解法 solution（可选，仅存服务端；用户点 L3 时不经模型直接下发并记 hint_level=3）", rows: 2, style: { width: "100%", boxSizing: "border-box", marginBottom: 6, background: "transparent", color: "inherit" } }),
+          h("button", { type: "button", className: "cwb-qs-btn is-small is-primary", style: cwbGateBtnStyle(true, prepBusy), "data-action": "gate-prepare-card", disabled: prepBusy, onClick: prepareCustomCard }, prepBusy ? "保存中…" : "保存到服务端并选用此卡"),
+          prepMsg ? h("p", { "data-gate-prepare-msg": "true", style: { marginTop: 6, color: "#0f766e" } }, prepMsg) : null,
+        ) : null,
+      ),
+    ) : null,
+
+    activeTab === "feynman" ? h("div", { style: { marginTop: 6 } },
+      h("details", { "data-gate-material-anchors": "true", style: { marginTop: 6, fontSize: 12 } },
+        h("summary", { style: { cursor: "pointer", fontWeight: 650 } }, "查看模型可用资料锚点清单（" + materialAnchors.length + " 个 · 引用合法锚点才算「已锚定资料出处」）"),
+        materialAnchors.length ? h("ul", { style: { paddingLeft: 18, margin: "6px 0" } }, materialAnchors.map((a) => h("li", { key: a.id, "data-anchor-id": a.id }, h("b", null, a.id + " " + a.label + "："), a.text))) : h("p", null, "当前知识点未提供课节锚点——模型批改将标「AI 生成·未核验」，不进熟练硬证据。"),
+      ),
+      h(WbGateHintLadder, { kpPath: kpPathStr, question: (p.lessonQuestion || point) + "：请讲清它的定义、条件与核心结论", subject: subject, chapter: chapter, point: point, materialAnchors: materialAnchors }),
+      h(WbGateFeynmanGrader, { key: kpKey, subject: subject, chapter: chapter, point: point, kpPath: kpPathStr, courseId: p.courseId, lessonId: p.lessonId, knowledgeType: kType, materialAnchors: materialAnchors, rubricPoints: rubricPoints }),
+    ) : null,
+
+    // 下一节强提示门控与跳过（步骤可伸缩、门不伸缩）
+    h("div", { "data-gate-unlock-zone": "true", style: { marginTop: 12, paddingTop: 10, borderTop: "1px solid rgba(127,127,127,.18)" } },
+      h("div", { style: { fontSize: 12.5, fontWeight: 700 } }, "步骤可以伸缩，门不能伸缩：下一节强提示门控"),
+      h("div", {
+        "data-strong-hint-box": "true", "data-strong-hint-unlocked": profPass ? "true" : "false", "data-strong-hint-revealed": strongRevealed ? "true" : "false",
+        style: { marginTop: 6, padding: "8px 10px", borderRadius: 8, border: profPass ? "1px solid rgba(34,197,94,.45)" : "1px dashed rgba(245,158,11,.65)", background: profPass ? "rgba(34,197,94,.05)" : "rgba(245,158,11,.06)", fontSize: 12.5, lineHeight: 1.6 },
+      },
+        h("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" } },
+          h("b", null, profPass ? "🔓 下一节强提示：已解锁" : "🔒 下一节强提示：未解锁"),
+          h("button", { type: "button", className: "cwb-qs-btn is-small" + (profPass ? " is-primary" : ""), style: cwbGateBtnStyle(profPass, false), "data-action": "open-next-strong-hint", onClick: openNextStrongHint },
+            profPass ? (strongRevealed ? "收起下一节强提示" : "展开下一节强提示") : "尝试打开下一节强提示"),
+        ),
+        nextLesson ? h("p", { style: { margin: "4px 0 0", fontSize: 12, opacity: 0.85 } }, "下一节：" + nextLesson.title + (nextLesson.minutes ? "（约 " + nextLesson.minutes + " 分钟）" : "")) : null,
+        lockMsg ? h("p", { "data-strong-hint-lock-msg": "true", role: "status", style: { margin: "6px 0 0", color: "#b45309", fontWeight: 600 } }, lockMsg) : null,
+        strongRevealed && profPass ? h("div", { "data-strong-hint-content": "true", style: { marginTop: 6, padding: 8, borderRadius: 6, background: "rgba(34,197,94,.1)", fontSize: 12.5 } },
+          h("b", null, nextLesson ? ("下一节「" + nextLesson.title + "」直达抓手：") : "下一知识点直达抓手："),
+          h("ul", { style: { margin: "4px 0 0", paddingLeft: 18 } },
+            nextLesson && nextLesson.firstStep ? h("li", null, "第一步先写：" + nextLesson.firstStep) : null,
+            nextLesson && Array.isArray(nextLesson.points) && nextLesson.points.length ? h("li", null, "核心抓手：" + nextLesson.points[0]) : null,
+            nextLesson && nextLesson.question ? h("li", null, "破题问题：" + nextLesson.question) : null,
+            nextLesson && nextLesson.goal ? h("li", null, "验收目标：" + nextLesson.goal) : null,
+          ),
+          h("div", { style: { fontSize: 11, opacity: 0.75, marginTop: 4 } }, "来源：课程路线结构化字段（本地确定生成，不经模型改写、不附带本门未过的借口）。"),
+        ) : null,
+      ),
+      h("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", marginTop: 8 } },
+        h("button", { type: "button", className: "cwb-qs-btn is-small", style: cwbGateBtnStyle(false, skipBusy), "data-action": "skip-mastery-gate", disabled: skipBusy, onClick: doSkipGate }, skipBusy ? "写事件…" : "跳过本门（留痕写事件，不解锁强提示）"),
+        nextLesson && typeof p.onNavigateLesson === "function"
+          ? h("button", { type: "button", className: "cwb-qs-btn is-small", style: cwbGateBtnStyle(Boolean(profPass), false), "data-action": "go-next-lesson", "data-target-lesson-id": nextLesson.id, onClick: () => { p.onNavigateLesson(nextLesson.id, "listen"); } }, profPass ? ("进入下一节「" + nextLesson.title + "」（强提示已解锁）") : ("跳过门直接去下一节「" + nextLesson.title + "」（强提示仍锁）"))
+          : null,
+      ),
+      skipMsg ? h("p", { "data-skip-gate-feedback": "true", style: { margin: "6px 0 0", fontSize: 12, color: "#0f766e" } }, skipMsg) : null,
+    ),
+  );
+}
+
+// 证据中心自动挂载槽组件（WbEvidenceCenter L31090 检测 typeof WbGateMasteryPanel === "function"）
+function WbGateMasteryPanel() {
+  const ev = useCwbEvidence();
+  const [subject, setSubject] = react.useState("自动控制原理");
+  const [chapter, setChapter] = react.useState("第3章 时域分析");
+  const [point, setPoint] = react.useState("二阶系统超调量公式");
+  const kps = ev.derived && ev.derived.masteryByKp ? Object.keys(ev.derived.masteryByKp).map((k) => ev.derived.masteryByKp[k]).filter(Boolean) : [];
+
+  const pickKp = (key) => {
+    const m = ev.derived.masteryByKp[key];
+    if (!m) return;
+    const pArr = Array.isArray(m.path) && m.path.length ? m.path : [subject, chapter, point];
+    setSubject(pArr[0] || "科目");
+    setChapter(pArr.length >= 3 ? pArr[pArr.length - 2] : "综合");
+    setPoint(m.title || pArr[pArr.length - 1] || point);
+  };
+
+  return h("div", { style: { marginTop: 12, borderTop: "1px solid rgba(127,127,127,.16)", paddingTop: 12 }, "data-ev-gate-center-panel": "true" },
+    h("b", { style: { fontSize: 14 } }, "掌握门与提示阶梯（判分卡服务端判分 · 讲一遍结构化批改可推翻）"),
+    h("p", { style: { fontSize: 12, opacity: 0.8, margin: "4px 0 8px" } }, "公式/步骤/记忆走服务端判分卡（答案只存服务端、判分不经模型、prompt 不带答案）；概念/设计走讲一遍（覆盖/缺失/错误点+原话引文核验+锚点出处）。L3 已看答案降级；无出处内容标「AI 生成·未核验」不进证据。"),
+    h("div", { style: { display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 8, alignItems: "center", fontSize: 12 } },
+      h("span", null, "快速选择已有知识点："),
+      h("select", {
+        "data-gate-center-kp-select": "true", value: "",
+        onChange: (e) => { if (e.target.value) pickKp(e.target.value); },
+        style: { padding: "4px 8px", borderRadius: 6, background: "transparent", color: "inherit", maxWidth: 280 },
+      },
+        h("option", { value: "", style: { color: "#111" } }, kps.length ? "从已有证据知识点选…（共 " + kps.length + " 个）" : "暂无已有知识点（可下方手输）"),
+        kps.map((m) => h("option", { key: m.kpKey, value: m.kpKey, style: { color: "#111" } }, m.title + " · " + m.levelLabel + (m.confirmed === false ? "（待确认）" : ""))),
+      ),
+    ),
+    h("div", { style: { display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 10, fontSize: 12 } },
+      h("input", { value: subject, "data-gate-center-subject-input": "true", onChange: (e) => setSubject(e.target.value), placeholder: "科目", style: { width: 130, padding: "5px 7px", background: "transparent", color: "inherit", border: "1px solid rgba(127,127,127,.3)", borderRadius: 6 } }),
+      h("input", { value: chapter, "data-gate-center-chapter-input": "true", onChange: (e) => setChapter(e.target.value), placeholder: "章/单元", style: { width: 160, padding: "5px 7px", background: "transparent", color: "inherit", border: "1px solid rgba(127,127,127,.3)", borderRadius: 6 } }),
+      h("input", { value: point, "data-gate-center-point-input": "true", onChange: (e) => setPoint(e.target.value), placeholder: "知识点名称", style: { flex: 1, minWidth: 200, padding: "5px 7px", background: "transparent", color: "inherit", border: "1px solid rgba(127,127,127,.3)", borderRadius: 6 } }),
+    ),
+    h(GateMasteryWorkbench, {
+      instanceId: "center", subject: subject, chapter: chapter, point: point,
+      lessonTitle: point, initialKnowledgeType: cwbEvGuessKnowledgeType({ point: point, title: point }),
+    }),
+  );
+}
+
+// 白板第 6 步（stage === "review"）顶部挂载的掌握门卡
+function WbBoardGateStep6Card(props) {
+  const p = props || {};
+  const course = p.course || null;
+  const lesson = p.lesson || null;
+  const [subPoint, setSubPoint] = react.useState("");
+  if (!course || !lesson) return null;
+
+  const subject = course.topic || course.title || "白板课程";
+  const chapter = lesson.unit || course.title || "课程单元";
+  const points = Array.isArray(lesson.points) ? lesson.points.filter(Boolean).map((x) => cwbGatePickLabel(x, 60)).filter(Boolean) : [];
+  const point = subPoint || lesson.title || points[0] || "本课知识点";
+  const lessons = Array.isArray(course.lessons) ? course.lessons : [];
+  const idx = lessons.findIndex((l) => l && l.id === lesson.id);
+  const nextLesson = idx >= 0 && idx + 1 < lessons.length ? lessons[idx + 1] : null;
+  const kpPathStr = cwbEvMakeKpPath(subject, chapter, point);
+
+  return h("div", { className: "cwb-bt-card", "data-board-step6-gate": "true", style: { padding: "12px 14px", marginBottom: 0 } },
+    h("div", { style: { display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 6 } },
+      h("div", null,
+        h("div", { style: { fontSize: 11.5, opacity: 0.7, letterSpacing: ".04em" } }, "第 6 步 · 掌握门与提示阶梯（证据层）"),
+        h("h3", { style: { margin: "2px 0 0", fontSize: 15 } }, "掌握门验收：" + point),
+      ),
+      points.length ? h("select", {
+        "data-gate-board-point-select": "true", value: subPoint,
+        onChange: (e) => setSubPoint(e.target.value),
+        style: { fontSize: 12, padding: "4px 6px", borderRadius: 6, background: "transparent", color: "inherit", maxWidth: 280 },
+      },
+        h("option", { value: "", style: { color: "#111" } }, "本课整体知识点：" + lesson.title),
+        points.map((pt, i) => h("option", { key: i, value: pt, style: { color: "#111" } }, "细分点：" + pt)),
+      ) : null,
+    ),
+    h(GateMasteryWorkbench, {
+      instanceId: "step6", subject: subject, chapter: chapter, point: point, kpPath: kpPathStr,
+      lessonTitle: lesson.title, lessonQuestion: lesson.question || "", lessonPoints: points,
+      courseId: course.id, lessonId: lesson.id, board: p.board, nextLesson: nextLesson,
+      initialKnowledgeType: cwbEvGuessKnowledgeType({ point: point, title: lesson.title, lessonTitle: lesson.title, question: lesson.question }),
+      onNavigateLesson: p.onNavigateLesson,
+    }),
+  );
+}
+
+/* === EVIDENCE GATE UI END === */
+
+/* === EVIDENCE REPORT PROFILE UI START === */
+// 报告回流与学习者画像透明 UI（挂载于 WbEvidenceCenter 预留槽；零本地存储键，全部状态由服务端 JSONL 事件重放派生）
+function cwbRpKindLabel(k) {
+  const m = { weakness: '薄弱点', preference: '学习偏好', misconception: '误解记录' };
+  return m[k] || k || '画像';
+}
+function cwbRpCardStyle(extra) {
+  return Object.assign({ border: "1px solid rgba(99,102,241,.28)", borderRadius: 10, padding: "12px 14px", marginTop: 12, background: "rgba(99,102,241,.04)" }, extra || {});
+}
+function cwbRpEventLine(ev) {
+  if (!ev) return "（该事件不在当前事件中或未找到）";
+  const verbLabel = (typeof CWB_EV_VERB_LABELS !== "undefined" && CWB_EV_VERB_LABELS[ev.verb]) || ev.verb;
+  const r = ev.result || {};
+  const p = (ev.object && Array.isArray(ev.object.path)) ? ev.object.path.join(" > ") : "";
+  return verbLabel + "（" + ev.verb + "）· " + ev.ts + " · 来源 " + ev.source + " · success=" + String(r.success) + " score=" + String(r.score) + " hint_level=" + String(r.hint_level || 0) + (p ? " · " + p : "") + (ev.evidence_ref ? " · 摘录：" + String(ev.evidence_ref).slice(0, 90) : "");
+}
+
+function WbReportInboxSection(props) {
+  const [scan, setScan] = react.useState(null);
+  const [scanBusy, setScanBusy] = react.useState(false);
+  const [scanErr, setScanErr] = react.useState("");
+  const [importingKey, setImportingKey] = react.useState("");
+  const [rowResults, setRowResults] = react.useState({});
+  const [pasteText, setPasteText] = react.useState("");
+  const [pasteResult, setPasteResult] = react.useState(null);
+  const [pasteBusy, setPasteBusy] = react.useState(false);
+
+  const loadScan = react.useCallback(async () => {
+    setScanBusy(true); setScanErr("");
+    try {
+      const r = await cwbEvidenceFetchJson({ action: "scan-reports" }, 30000);
+      if (r.okHttp && r.data && r.data.ok) setScan(r.data);
+      else setScanErr((r.data && r.data.error) || ("扫描失败 HTTP " + r.status));
+    } catch (e) { setScanErr("扫描异常：" + (e && e.message ? e.message : String(e))); }
+    setScanBusy(false);
+  }, []);
+
+  react.useEffect(() => { loadScan(); }, [loadScan]);
+
+  const applyResult = (key, d, okHttp, status) => {
+    const ok = Boolean(okHttp && d && d.ok);
+    const obj = {
+      ok: ok, appended: Number(d && d.appended) || 0, skippedDuplicate: Number(d && d.skippedDuplicate) || 0,
+      message: (d && (d.message || d.error)) || ("HTTP " + status),
+      errors: Array.isArray(d && d.errors) ? d.errors : ((d && d.error) ? [d.error] : []),
+      alreadyImported: Boolean(d && d.alreadyImported),
+      reportId: (d && d.reportId) || String(key || "").replace(/\.json$/, ""),
+      sessionId: (d && d.sessionId) || null,
+    };
+    return obj;
+  };
+
+  const importOne = async (fileName) => {
+    if (importingKey) return;
+    setImportingKey(fileName);
+    try {
+      const r = await cwbEvidenceFetchJson({ action: "import-report", fileName: fileName }, 60000);
+      const res = applyResult(fileName, r.data || {}, r.okHttp, r.status);
+      setRowResults((prev) => Object.assign({}, prev, { [fileName]: res }));
+      await cwbEvidenceSyncFromServer(true);
+      await loadScan();
+    } catch (e) {
+      setRowResults((prev) => Object.assign({}, prev, { [fileName]: { ok: false, appended: 0, message: "导入请求异常：" + (e && e.message ? e.message : String(e)), errors: [String(e && e.message || e)] } }));
+    }
+    setImportingKey("");
+  };
+
+  const importPasted = async () => {
+    if (pasteBusy) return;
+    setPasteBusy(true);
+    try {
+      const r = await cwbEvidenceFetchJson({ action: "import-report", reportJson: pasteText }, 60000);
+      setPasteResult(applyResult("paste", r.data || {}, r.okHttp, r.status));
+      await cwbEvidenceSyncFromServer(true);
+      await loadScan();
+    } catch (e) {
+      setPasteResult({ ok: false, appended: 0, message: "导入异常：" + (e && e.message ? e.message : String(e)), errors: [String(e && e.message || e)] });
+    }
+    setPasteBusy(false);
+  };
+
+  const files = scan && Array.isArray(scan.files) ? scan.files : [];
+  const totalCount = files.length;
+  const pendingCount = files.filter((f) => f.valid && !f.imported).length;
+  const importedCount = files.filter((f) => f.imported).length;
+  const invalidCount = files.filter((f) => !f.valid).length;
+
+  return h("section", { "data-report-inbox": "true", "data-report-section": "inbox", style: cwbRpCardStyle() },
+    h("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", justifyContent: "space-between" } },
+      h("b", { style: { fontSize: 13.5 } }, "一、对话技能报告回流（摸底 / 讲一遍判定 / 卡点清单 → 结构化证据事件）"),
+      h("div", { style: { display: "flex", gap: 6 } },
+        h("button", { type: "button", "data-action": "scan-reports", disabled: scanBusy, style: cwbGateBtnStyle(false, scanBusy), onClick: loadScan }, scanBusy ? "扫描中…" : "↻ 扫描报告目录"),
+        h("button", { type: "button", "data-action": "sync-report-events", style: cwbGateBtnStyle(false, false), onClick: async () => { await cwbEvidenceSyncFromServer(true); await loadScan(); } }, "同步事件列表")
+      ),
+    ),
+    h("p", { style: { fontSize: 12, opacity: 0.82, margin: "6px 0 0" } },
+      "约定目录：05-工具/证据报告/<reportId>.json（对话技能先征得你同意才写文件）。导入时由服务端整份校验格式、强制 source=chat-skill 并记录 meta.sessionId 来源会话；原子写入 JSONL，绝不动错题本/台账/知识地图。"
+    ),
+    h("p", { style: { fontSize: 12, margin: "4px 0 0", opacity: 0.86 } },
+      "幂等与防篡改规则：同一 reportId 且内容相同重复导入 → 0 新增事件；同一 reportId 但内容不同 → 拒绝并提示换新 reportId；格式有任何错误 → 整份拒导并列出全部原因（0 条写入，绝不半导入）。"
+    ),
+    h("div", {
+      "data-report-summary": "true", "data-total-count": String(totalCount), "data-pending-count": String(pendingCount),
+      "data-imported-count": String(importedCount), "data-invalid-count": String(invalidCount),
+      style: { marginTop: 8, padding: "6px 9px", borderRadius: 7, background: "rgba(127,127,127,.07)", fontSize: 12 }
+    }, "目录概览：共 " + totalCount + " 个 JSON 文件 · 待导入有效报告 " + pendingCount + " · 已导入 " + importedCount + " · 格式错误 " + invalidCount),
+    scanErr ? h("p", { "data-report-scan-error": "true", style: { color: "#b91c1c", fontSize: 12 } }, scanErr) : null,
+    totalCount === 0 && !scanErr ? h("p", { "data-report-empty": "true", style: { fontSize: 12, opacity: 0.78, margin: "8px 0 0" } }, "当前报告目录暂无 JSON 报告。对话产生结论后由技能写入，或在下方直接粘贴报告 JSON 导入。") : null,
+    h("ul", { "data-report-file-list": "true", style: { padding: 0, margin: "6px 0 0" } },
+      files.map((f) => {
+        const rr = rowResults[f.fileName] || null;
+        return h("li", {
+          key: f.fileName, "data-report-file": f.fileName, "data-report-id": f.reportId || "",
+          "data-file-valid": f.valid ? "true" : "false", "data-file-imported": f.imported ? "true" : "false",
+          style: { listStyle: "none", border: "1px solid " + (f.valid ? "rgba(127,127,127,.25)" : "rgba(239,68,68,.45)"), borderRadius: 8, padding: "8px 10px", marginTop: 6, background: f.valid ? "transparent" : "rgba(239,68,68,.04)" }
+        },
+          h("div", { style: { fontSize: 12.5, lineHeight: 1.65 } },
+            h("b", null, f.fileName), "　",
+            h("span", { style: { fontWeight: 700, color: f.valid ? "#15803d" : "#b91c1c" } }, f.valid ? "格式校验通过" : "格式错误 · 整份拒导"), " · ",
+            h("span", { style: { fontWeight: 650, color: f.imported ? "#1d4ed8" : "#92400e" } }, f.imported ? "已导入台账" : "未导入"), " · ",
+            "类型 " + (f.kind || "—") + " · 会话 " + (f.sessionId || "未填") + " · 事件 " + f.eventCount + " 条 / 画像 " + f.profileCount + " 条",
+          ),
+          f.valid ? null : h("div", { "data-report-file-errors": "true", style: { marginTop: 4, fontSize: 12, color: "#b91c1c" } },
+            h("div", { style: { fontWeight: 650 } }, "服务端预检拒绝原因（导入同样 0 条写入，绝不半导入）："),
+            h("ul", { style: { margin: "2px 0 0", paddingLeft: 20 } }, (f.errors || []).map((er, i) => h("li", { key: i, "data-report-file-error-item": "true" }, er))),
+          ),
+          h("div", { style: { marginTop: 6, display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" } },
+            h("button", {
+              type: "button", "data-action": "import-report-file", "data-file-name": f.fileName,
+              disabled: Boolean(importingKey), style: cwbGateBtnStyle(Boolean(f.valid && !f.imported), Boolean(importingKey)),
+              onClick: () => importOne(f.fileName)
+            }, importingKey === f.fileName ? "处理中…" : (f.imported ? "再次导入（验证幂等：0 新增）" : (f.valid ? "导入此报告到证据层" : "点我验证服务端整份拒导"))),
+          ),
+          rr ? h("div", {
+            "data-report-import-result": "true", "data-ok": rr.ok ? "true" : "false", "data-appended": String(rr.appended),
+            "data-already-imported": rr.alreadyImported ? "true" : "false",
+            style: { marginTop: 6, padding: "6px 8px", borderRadius: 6, fontSize: 12, background: rr.ok ? "rgba(34,197,94,.08)" : "rgba(239,68,68,.09)", color: rr.ok ? "#166534" : "#b91c1c" }
+          },
+            h("p", { "data-report-import-msg": "true", style: { margin: 0 } }, (rr.ok ? "结果：" : "已拒绝：") + rr.message + "（本次实际新增事件 " + rr.appended + " 条）"),
+            rr.errors && rr.errors.length ? h("ul", { "data-report-import-errors": "true", style: { margin: "4px 0 0", paddingLeft: 20 } }, rr.errors.map((er, i) => h("li", { key: i, "data-report-import-error-item": "true" }, er))) : null,
+          ) : null,
+        );
+      })
+    ),
+    h("details", { "data-report-paste-box": "true", style: { marginTop: 10, fontSize: 12 } },
+      h("summary", { style: { cursor: "pointer", fontWeight: 650 } }, "手动粘贴报告 JSON 导入 / 测试整份拒导（不在磁盘写任何文件）"),
+      h("textarea", {
+        "data-report-json-input": "true", value: pasteText, onChange: (e) => setPasteText(e.target.value), rows: 6,
+        placeholder: '粘贴 format="cwb-learning-evidence-report" 的 JSON 文本；服务端解析与 schema 校验任一不过即整份拒导',
+        style: { width: "100%", boxSizing: "border-box", marginTop: 6, fontFamily: "ui-monospace, Consolas, monospace", fontSize: 11.5, padding: 8, borderRadius: 6, border: "1px solid rgba(127,127,127,.3)", background: "transparent", color: "inherit" },
+      }),
+      h("div", { style: { marginTop: 6, display: "flex", gap: 8, alignItems: "center" } },
+        h("button", { type: "button", "data-action": "import-pasted-report", disabled: pasteBusy || !pasteText.trim(), style: cwbGateBtnStyle(true, pasteBusy || !pasteText.trim()), onClick: importPasted }, pasteBusy ? "服务端校验导入中…" : "校验并导入这份 JSON（服务端权威校验）"),
+      ),
+      pasteResult ? h("div", {
+        "data-paste-import-result": "true", "data-ok": pasteResult.ok ? "true" : "false", "data-appended": String(pasteResult.appended),
+        style: { marginTop: 6, padding: "6px 8px", borderRadius: 6, fontSize: 12, background: pasteResult.ok ? "rgba(34,197,94,.08)" : "rgba(239,68,68,.09)", color: pasteResult.ok ? "#166534" : "#b91c1c" }
+      },
+        h("p", { style: { margin: 0 } }, (pasteResult.ok ? "导入结果：" : "整份拒绝结果：") + pasteResult.message + "（实际新增 " + pasteResult.appended + " 条事件）"),
+        pasteResult.errors && pasteResult.errors.length ? h("ul", { "data-paste-error-list": "true", style: { margin: "4px 0 0", paddingLeft: 20 } }, pasteResult.errors.map((er, i) => h("li", { key: i, "data-paste-error-item": "true" }, er))) : null,
+      ) : null,
+    ),
+  );
+}
+
+function WbProfileItemCard(props) {
+  const item = props.item || {};
+  const onGlobalMsg = typeof props.onGlobalMsg === "function" ? props.onGlobalMsg : function () {};
+  const ev = useCwbEvidence();
+  const [editing, setEditing] = react.useState(false);
+  const [draftText, setDraftText] = react.useState(item.text || "");
+  const [draftRefs, setDraftRefs] = react.useState(Array.isArray(item.evidenceIds) ? item.evidenceIds.slice() : []);
+  const [addRefId, setAddRefId] = react.useState("");
+  const [editErr, setEditErr] = react.useState("");
+  const [confirmRetractId, setConfirmRetractId] = react.useState("");
+  const [confirmForget, setConfirmForget] = react.useState(false);
+  const [detailEvId, setDetailEvId] = react.useState("");
+  const [actMsg, setActMsg] = react.useState("");
+  const [busy, setBusy] = react.useState(false);
+
+  const allEvents = (ev.replay && ev.replay.allEvents) || [];
+  const records = (ev.replay && ev.replay.records) || [];
+  const liveSet = new Set(item.liveEvidenceIds || []);
+  const sumById = {};
+  for (const s of (item.evidenceSummaries || [])) if (s) sumById[s.id] = s;
+
+  const startEdit = () => {
+    setDraftText(item.text || "");
+    setDraftRefs(Array.isArray(item.evidenceIds) ? item.evidenceIds.slice() : []);
+    setEditErr(""); setActMsg(""); setConfirmForget(false);
+    setEditing(true);
+  };
+
+  const saveEdit = async () => {
+    if (busy) return;
+    const val = String(draftText || "").trim();
+    if (!val) { setEditErr("画像结论不能为空；不想保留请点「遗忘此条」"); return; }
+    if (val.length > 300) { setEditErr("画像结论最长 300 字（当前 " + val.length + " 字）"); return; }
+    setBusy(true); setEditErr("");
+    try {
+      const r = await cwbEvidenceFetchJson({
+        action: "edit-profile", profileId: item.id, kind: item.kind, value: val, relatedEventIds: draftRefs,
+      }, 30000);
+      if (r.okHttp && r.data && r.data.ok) {
+        setEditing(false);
+        const msg = "已追加写 profile-updated 事件更新此条画像" + (draftRefs.length === 0 ? "；当前未挂任何证据引用，已自动标为「推测」" : ("，挂 " + draftRefs.length + " 条证据引用"));
+        setActMsg(msg); onGlobalMsg(msg);
+        await cwbEvidenceSyncFromServer(true);
+      } else setEditErr("保存失败：" + ((r.data && r.data.error) || r.status));
+    } catch (e) { setEditErr("保存异常：" + (e && e.message ? e.message : String(e))); }
+    setBusy(false);
+  };
+
+  const retractSupport = async (evId) => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const r = await cwbEvidenceFetchJson({ action: "retract-event", eventId: evId, reason: "用户在画像面板撤回支撑事件（检验无支撑自动降推测）" }, 30000);
+      if (r.okHttp && r.data && r.data.ok) {
+        setConfirmRetractId("");
+        const msg = "已追加写 retracted 撤回事件（目标 " + String(evId).slice(0, 8) + "… 逻辑失效，原行仍保留）；画像状态已按重放实时更新";
+        setActMsg(msg); onGlobalMsg(msg);
+        await cwbEvidenceSyncFromServer(true);
+      } else {
+        setActMsg("撤回失败：" + ((r.data && r.data.error) || r.status));
+      }
+    } catch (e) { setActMsg("撤回异常：" + (e && e.message ? e.message : String(e))); }
+    setBusy(false);
+  };
+
+  const doForget = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const r = await cwbEvidenceFetchJson({ action: "forget-profile", profileId: item.id }, 30000);
+      if (r.okHttp && r.data && r.data.ok) {
+        const msg = "已追加写 profile-forgotten 遗忘事件：该条画像已从列表移除（不再展示为事实或推测）";
+        onGlobalMsg(msg);
+        await cwbEvidenceSyncFromServer(true);
+      } else {
+        setActMsg("遗忘失败：" + ((r.data && r.data.error) || r.status));
+        setConfirmForget(false);
+      }
+    } catch (e) { setActMsg("遗忘异常：" + (e && e.message ? e.message : String(e))); setConfirmForget(false); }
+    setBusy(false);
+  };
+
+  const detailEvent = detailEvId ? (allEvents.find((x) => x.id === detailEvId) || null) : null;
+  const detailRec = detailEvId ? (records.find((x) => x.id === detailEvId) || null) : null;
+
+  return h("div", {
+    "data-profile-item": item.id, "data-profile-speculative": item.speculative ? "true" : "false",
+    "data-profile-kind": item.kind, "data-profile-live-count": String((item.liveEvidenceIds || []).length),
+    style: {
+      border: item.speculative ? "1px dashed #d97706" : "1px solid rgba(22,163,74,.38)", borderRadius: 9,
+      padding: "10px 12px", marginTop: 8, background: item.speculative ? "rgba(245,158,11,.06)" : "rgba(34,197,94,.035)",
+      fontSize: 12.5, lineHeight: 1.65
+    }
+  },
+    h("div", { style: { display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" } },
+      h("span", { style: { fontSize: 11.5, fontWeight: 700, padding: "1px 7px", borderRadius: 999, background: "rgba(99,102,241,.12)", color: "#4338ca" } }, item.kindLabel || cwbRpKindLabel(item.kind)),
+      h("span", {
+        "data-profile-status-badge": "true", "data-speculative": item.speculative ? "true" : "false",
+        style: { fontSize: 11.5, fontWeight: 700, padding: "1px 8px", borderRadius: 999, border: item.speculative ? "1px dashed #d97706" : "1px solid rgba(22,163,74,.4)", color: item.speculative ? "#b45309" : "#15803d", background: item.speculative ? "rgba(245,158,11,.12)" : "rgba(34,197,94,.1)" }
+      }, item.statusLabel),
+      item.editedByUser ? h("span", { "data-profile-user-edited": "true", style: { fontSize: 11, opacity: 0.75 } }, "（经人工编辑）") : null,
+    ),
+    h("p", { "data-profile-text": "true", style: { margin: "6px 0 4px", fontWeight: 600, fontSize: 13 } }, item.text),
+    h("div", { style: { fontSize: 11.5, opacity: 0.8 } }, "条目 ID：" + item.id + " · 挂载引用 " + (item.evidenceIds || []).length + " 条（当前有效 " + (item.liveEvidenceIds || []).length + " 条）"),
+    h("div", { style: { display: "flex", flexWrap: "wrap", gap: 6, marginTop: 6 } },
+      h("button", { type: "button", "data-action": "profile-edit-toggle", style: cwbGateBtnStyle(false, busy), onClick: () => { if (editing) setEditing(false); else startEdit(); } }, editing ? "收起编辑器" : "编辑此条（文字/引用）"),
+      !editing ? h("button", {
+        type: "button", "data-action": "profile-forget", "data-confirming": confirmForget ? "true" : "false",
+        disabled: busy, style: cwbGateBtnStyle(false, busy, confirmForget ? { borderColor: "#dc2626", color: "#b91c1c" } : {}),
+        onClick: () => { if (!confirmForget) { setConfirmForget(true); setConfirmRetractId(""); } else doForget(); }
+      }, confirmForget ? "再点一次确认遗忘（写 profile-forgotten）" : "遗忘此条") : null,
+    ),
+    (item.evidenceIds || []).length ? h("ul", { "data-profile-ev-list": "true", style: { padding: 0, margin: "6px 0 0" } },
+      item.evidenceIds.map((id) => {
+        const alive = liveSet.has(id);
+        const sum = sumById[id];
+        const rawEv = allEvents.find((x) => x.id === id);
+        return h("li", {
+          key: id, "data-profile-ev-id": id, "data-ev-alive": alive ? "true" : "false",
+          style: { listStyle: "none", fontSize: 11.5, padding: "4px 0", borderTop: "1px dashed rgba(127,127,127,.16)" }
+        },
+          h("div", null, alive ? "✔ 有效支撑 " : "✖ 支撑已失效 ", rawEv ? cwbRpEventLine(rawEv).slice(0, 140) : (sum ? sum.headline : id.slice(0, 8) + "…（事件不在当前日志）")),
+          h("div", { style: { display: "flex", flexWrap: "wrap", gap: 6, marginTop: 2 } },
+            h("button", {
+              type: "button", "data-action": "profile-view-support", "data-ev-id": id,
+              style: cwbGateBtnStyle(false, false, { padding: "2px 7px", fontSize: 11 }),
+              onClick: () => setDetailEvId(detailEvId === id ? "" : id)
+            }, detailEvId === id ? "收起事件原文" : "查看此支撑事件来源与结果"),
+            alive ? h("button", {
+              type: "button", "data-action": "profile-retract-support", "data-ev-id": id, disabled: busy,
+              style: cwbGateBtnStyle(false, busy, { padding: "2px 7px", fontSize: 11, borderColor: confirmRetractId === id ? "#dc2626" : "rgba(127,127,127,.32)", color: confirmRetractId === id ? "#b91c1c" : "inherit" }),
+              onClick: () => {
+                if (confirmRetractId !== id) { setConfirmRetractId(id); setConfirmForget(false); }
+                else retractSupport(id);
+              }
+            }, confirmRetractId === id ? "再点一次确认撤回（写 retracted）" : "撤回此支撑事件") : null,
+          ),
+        );
+      })
+    ) : h("p", { style: { fontSize: 11.5, color: "#b45309", margin: "4px 0 0" } }, "未挂任何证据引用（显示为推测而非事实）。"),
+    detailEvId ? h("pre", {
+      "data-profile-ev-detail": "true", "data-detail-ev-id": detailEvId,
+      style: { whiteSpace: "pre-wrap", wordBreak: "break-all", fontSize: 11, padding: 8, background: "rgba(127,127,127,.08)", borderRadius: 6, marginTop: 6, maxHeight: 220, overflowY: "auto" }
+    }, detailEvent ? JSON.stringify({
+      id: detailEvent.id, ts: detailEvent.ts, actor: detailEvent.actor, verb: detailEvent.verb, source: detailEvent.source,
+      object: detailEvent.object, 原result: detailEvent.result, 当前有效result: detailRec ? detailRec.effEvent.result : detailEvent.result,
+      evidence_ref: detailEvent.evidence_ref, meta: detailEvent.meta,
+      生命周期: detailRec ? detailRec.lifecycle : "unknown", 推翻更正次数: detailRec ? (detailRec.correctedBy || []).length : 0,
+    }, null, 2) : "找不到事件 " + detailEvId) : null,
+
+    editing ? h("div", { "data-profile-editor": "true", style: { marginTop: 8, padding: 8, border: "1px solid rgba(99,102,241,.3)", borderRadius: 7 } },
+      h("label", { style: { fontSize: 12, fontWeight: 650 } }, "画像结论文字（1–300 字）："),
+      h("textarea", {
+        "data-profile-edit-text": "true", value: draftText, onChange: (e) => setDraftText(e.target.value), rows: 3,
+        style: { width: "100%", boxSizing: "border-box", marginTop: 4, padding: 7, borderRadius: 6, fontSize: 12.5, background: "transparent", color: "inherit", border: "1px solid rgba(127,127,127,.35)", fontFamily: "inherit" },
+      }),
+      h("div", { style: { fontSize: 12, fontWeight: 650, marginTop: 6 } }, "当前拟保留的证据引用（" + draftRefs.length + " 条）："),
+      draftRefs.length ? h("ul", { "data-profile-draft-refs": "true", style: { padding: 0, margin: "4px 0", fontSize: 11.5 } },
+        draftRefs.map((rid) => h("li", { key: rid, "data-draft-ref-id": rid, style: { listStyle: "none", display: "flex", gap: 6, alignItems: "center", padding: "2px 0" } },
+          h("span", null, rid.slice(0, 18) + "…"),
+          h("button", { type: "button", "data-action": "profile-remove-ref", "data-remove-ev-id": rid, style: cwbGateBtnStyle(false, false, { padding: "1px 6px", fontSize: 11 }), onClick: () => setDraftRefs((arr) => arr.filter((x) => x !== rid)) }, "移除引用"),
+        ))
+      ) : h("p", { style: { fontSize: 11.5, color: "#b45309", margin: "4px 0" } }, "已移除全部引用：保存后该条将自动转为「推测（未挂证据）」。"),
+      h("div", { style: { display: "flex", flexWrap: "wrap", gap: 6, marginTop: 4, alignItems: "center" } },
+        h("input", { "data-profile-edit-add-ev": "true", value: addRefId, onChange: (e) => setAddRefId(e.target.value), placeholder: "输入要补挂的证据事件 uuid", style: { flex: 1, minWidth: 200, padding: "4px 7px", borderRadius: 6, border: "1px solid rgba(127,127,127,.3)", background: "transparent", color: "inherit", fontSize: 11.5 } }),
+        h("button", { type: "button", "data-action": "profile-add-ref", style: cwbGateBtnStyle(false, false), onClick: () => { const v = String(addRefId || "").trim(); if (v && draftRefs.indexOf(v) < 0 && draftRefs.length < 20) setDraftRefs(draftRefs.concat([v])); setAddRefId(""); } }, "添加引用"),
+      ),
+      h("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8 } },
+        h("button", { type: "button", "data-action": "profile-edit-save", disabled: busy, style: cwbGateBtnStyle(true, busy), onClick: saveEdit }, busy ? "保存中…" : "保存修改（写 profile-updated）"),
+        h("button", { type: "button", "data-action": "profile-edit-cancel", style: cwbGateBtnStyle(false, false), onClick: () => { setEditing(false); setEditErr(""); } }, "取消编辑"),
+      ),
+      editErr ? h("p", { "data-profile-edit-error": "true", style: { color: "#b91c1c", fontSize: 12, margin: "6px 0 0" } }, editErr) : null,
+    ) : null,
+    actMsg ? h("p", { "data-profile-action-msg": "true", style: { color: "#0f766e", fontSize: 12, margin: "6px 0 0" } }, actMsg) : null,
+  );
+}
+
+function WbReportAndProfilePanel() {
+  const ev = useCwbEvidence();
+  const [globalProfileMsg, setGlobalProfileMsg] = react.useState("");
+  const profileItems = (ev.derived && Array.isArray(ev.derived.profile)) ? ev.derived.profile : [];
+  const specCount = profileItems.filter((p) => p.speculative).length;
+
+  return h("div", { "data-report-profile-panel": "true", style: cwbRpCardStyle({ background: "rgba(245,250,255,.4)", border: "1px solid rgba(59,130,246,.35)", padding: "12px 14px" }) },
+    h("h4", { style: { margin: 0, fontSize: 14 } }, "报告回流与学习者画像透明"),
+    h("p", { style: { fontSize: 12, margin: "4px 0 0", opacity: 0.85 } },
+      "对话里得出的摸底结论、讲一遍判定与卡点清单由技能落成报告文件，导入后成为不可追加修改的证据事件（会话来源 meta.sessionId 可查）。画像不是写死的黑箱：每条结论必须挂在真实事件引用上，用户可查看、编辑或遗忘；失去支撑自动降为「推测」。"
+    ),
+    h(WbReportInboxSection, { key: "report-inbox-sec" }),
+
+    h("section", { "data-profile-section": "true", style: cwbRpCardStyle() },
+      h("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", justifyContent: "space-between" } },
+        h("b", { style: { fontSize: 13.5 } }, "二、学习者画像透明（薄弱点 / 学习偏好 / 误解记录）"),
+        h("button", { type: "button", "data-action": "refresh-profile-replay", style: cwbGateBtnStyle(false, false), onClick: () => cwbEvidenceSyncFromServer(true) }, "↻ 按事件重放刷新画像"),
+      ),
+      h("div", { "data-profile-summary": "true", "data-profile-total": String(profileItems.length), "data-profile-spec-count": String(specCount), style: { fontSize: 12, marginTop: 6 } },
+        "当前画像条目 " + profileItems.length + " 条，其中无有效证据支撑的「推测」 " + specCount + " 条（推测项带橙色虚线边框，不当作已证实事实展示）。"
+      ),
+      globalProfileMsg ? h("p", { "data-profile-global-msg": "true", role: "status", style: { fontSize: 12, color: "#0f766e", margin: "6px 0 0" } }, globalProfileMsg) : null,
+      profileItems.length === 0 ? h("p", { "data-profile-empty": "true", style: { fontSize: 12, opacity: 0.78, margin: "8px 0 0" } }, "暂无画像条目：可由对话报告 profile 字段导入（必须挂 evidenceIndexes 引用），或由同一知识点 ≥2 次真实未通过作答事件自动聚合薄弱点。") : null,
+      profileItems.map((it) => h(WbProfileItemCard, { key: it.id, item: it, onGlobalMsg: setGlobalProfileMsg })),
+    ),
+  );
+}
+
+/* === EVIDENCE REPORT PROFILE UI END === */
+
     const WB_PREF_BACKUP_APP = "dsh-control-workbench";
     const WB_PREF_BACKUP_KIND = "preferences-backup";
     const WB_PREF_BACKUP_VERSION = 1;
     const WB_PREF_BACKUP_MAX_VALUE = 500000;
-    const WB_PREF_BACKUP_KEYS = [
-      "dsh-control-workbench.type-prefs.v1",
-      "dsh-control-workbench.custom-options.v1",
-      "dsh-control-workbench.preset-overrides.v1",
-      "dsh-control-workbench.resource-prefs.v1",
-      "dsh-control-workbench.layout.v1",
-      "dsh-control-workbench.schedule-term.v1",
-      "dsh-control-workbench.immersive-focus.v1",
-      "dsh-control-workbench.immersive-theme.v1",
-      "dsh-control-workbench.immersive-auto.v1",
-      "dsh-control-workbench.last-branch.v1",
-      "dsh-control-workbench.workbench-branch.v1",
-      "dsh-control-workbench.video.view.v1",
-      "dsh-control-workbench.video.rate",
-      "dsh-control-workbench.video.loop",
-      "dsh-control-workbench.video.next",
-      "dsh-control-workbench.video.subtitle",
-      "dsh-control-workbench.video.background",
-      "dsh-control-workbench.video.favorites.v1",
-      "dsh-control-workbench.chatfloat-open.v1",
-      "dsh-control-workbench.chatfloat-pos.v1",
+        /* === STORAGE REGISTRY START === */
+    // 存储键注册表（唯一真相源）：用途、数据等级 tier（preference/evidence/cache）、是否进备份（backupGroup: "preferences" | "learning" | null）与迁移/清理策略。
+    // 所有 key / label / purpose / strategy 一律使用纯字面量，白名单由本表派生；新增 localStorage 键必须先登记到这里，否则 selfcheck 8f 直接报 ✗。
+    /* === STORAGE REGISTRY DATA START === */
+    const CWB_STORAGE_REGISTRY_META = {
+      position: "通用核心 + 可替换专业包 + 本地台账",
+      narrative: "通用核心 + 可替换专业包 + 本地台账：通用核心承载流程与交互，专业包按学科可替换，学习台账与证据留在本地；今日驾驶舱定今日焦点，白板导师管一门课从摸底到复习的闭环。",
+      boardStorageKey: "dsh-control-workbench.board-tutor.v1",
+      boardMaxCourses: 8,
+      typicalLocalStorageQuotaBytes: 5242880,
+      lastUpdated: "2026-12-30",
+    };
+    const CWB_STORAGE_REGISTRY = [
+      { key: "dsh-control-workbench.type-prefs.v1", matchPrefix: "", label: "界面风格与字体偏好", purpose: "三风格、显示模式、字号、灯光等总界面偏好 JSON", tier: "preference", backupGroup: "preferences", legacy: false, strategy: "随偏好备份导出与恢复；删除后回到内置默认外观，不影响学习数据与服务端文件。" },
+      { key: "dsh-control-workbench.custom-options.v1", matchPrefix: "", label: "自定义看板语录与文案", purpose: "板娘语录等用户自定义文案项", tier: "preference", backupGroup: "preferences", legacy: false, strategy: "随偏好备份导出与恢复；清空后回退内置文案库。" },
+      { key: "dsh-control-workbench.preset-overrides.v1", matchPrefix: "", label: "预设方案覆盖项", purpose: "用户对内置预设配置的个性化覆盖", tier: "preference", backupGroup: "preferences", legacy: false, strategy: "随偏好备份导出与恢复；删除覆盖项即恢复内置预设。" },
+      { key: "dsh-control-workbench.resource-prefs.v1", matchPrefix: "", label: "学习资源视图偏好", purpose: "学习资源各页签筛选与显示偏好", tier: "preference", backupGroup: "preferences", legacy: false, strategy: "随偏好备份导出与恢复；缺失时按默认视图初始化。" },
+      { key: "dsh-control-workbench.layout.v1", matchPrefix: "dsh-control-workbench.layout.v1:", label: "模块拖拽排列（动态键族）", purpose: "动态键族前缀常量（实际写入键为 layout.v1 加冒号拼接的 page 与 group 后缀），保存各页面模块排序", tier: "preference", backupGroup: "preferences", legacy: false, strategy: "保留在偏好备份 20 项内（存裸前缀项作兼容占位）；带冒号后缀的动态键当前不随偏好备份逐键恢复，删除后仅排版回默认、可拖拽重排；迁移可重排恢复，后续若支持前缀族打包再升级备份格式版本。" },
+      { key: "dsh-control-workbench.schedule-term.v1", matchPrefix: "", label: "课表学期视图偏好", purpose: "学期起止与周次视图偏好（具体课程数据在服务端课表日历文件）", tier: "preference", backupGroup: "preferences", legacy: false, strategy: "随偏好备份导出与恢复；不替代服务端课表日历数据。" },
+      { key: "dsh-control-workbench.immersive-focus.v1", matchPrefix: "", label: "沉浸专注时长设定", purpose: "沉浸模式番茄专注分钟数偏好", tier: "preference", backupGroup: "preferences", legacy: false, strategy: "随偏好备份导出与恢复；不影响服务端专注记录。" },
+      { key: "dsh-control-workbench.immersive-theme.v1", matchPrefix: "", label: "沉浸主题选择", purpose: "当前沉浸壁纸/主题 ID", tier: "preference", backupGroup: "preferences", legacy: false, strategy: "随偏好备份导出与恢复；换机若无对应视频壁纸，客户端自动退回海报或 CSS 场景。" },
+      { key: "dsh-control-workbench.immersive-auto.v1", matchPrefix: "", label: "沉浸主题自动轮换开关", purpose: "是否自动轮换沉浸主题", tier: "preference", backupGroup: "preferences", legacy: false, strategy: "随偏好备份导出与恢复；布尔值直接恢复。" },
+      { key: "dsh-control-workbench.last-branch.v1", matchPrefix: "", label: "上次停留分支", purpose: "上次打开的工作台分支 id", tier: "preference", backupGroup: "preferences", legacy: false, strategy: "随偏好备份导出与恢复；指向已下线分支时导航回退默认分支。" },
+      { key: "dsh-control-workbench.workbench-branch.v1", matchPrefix: "", label: "当前分支记忆", purpose: "当前激活的工作台分支 id", tier: "preference", backupGroup: "preferences", legacy: false, strategy: "随偏好备份导出与恢复；非法值回退今日驾驶舱。" },
+      { key: "dsh-control-workbench.video.view.v1", matchPrefix: "", label: "网课列表视图偏好", purpose: "网课列表/网格视图模式", tier: "preference", backupGroup: "preferences", legacy: false, strategy: "随偏好备份导出与恢复。" },
+      { key: "dsh-control-workbench.video.rate", matchPrefix: "", label: "网课默认倍速", purpose: "播放器倍速偏好", tier: "preference", backupGroup: "preferences", legacy: false, strategy: "随偏好备份导出与恢复；缺失时用网课配置默认倍速。" },
+      { key: "dsh-control-workbench.video.loop", matchPrefix: "", label: "网课循环播放开关", purpose: "单集循环开关", tier: "preference", backupGroup: "preferences", legacy: false, strategy: "随偏好备份导出与恢复。" },
+      { key: "dsh-control-workbench.video.next", matchPrefix: "", label: "网课自动连播开关", purpose: "自动连播开关（与循环互斥）", tier: "preference", backupGroup: "preferences", legacy: false, strategy: "随偏好备份导出与恢复。" },
+      { key: "dsh-control-workbench.video.subtitle", matchPrefix: "", label: "网课字幕显示开关", purpose: "字幕显示/隐藏偏好", tier: "preference", backupGroup: "preferences", legacy: false, strategy: "随偏好备份导出与恢复。" },
+      { key: "dsh-control-workbench.video.background", matchPrefix: "", label: "后台音频悬浮条偏好", purpose: "切标签是否继续后台播放与悬浮条偏好", tier: "preference", backupGroup: "preferences", legacy: false, strategy: "随偏好备份导出与恢复。" },
+      { key: "dsh-control-workbench.video.favorites.v1", matchPrefix: "", label: "网课收藏列表", purpose: "收藏网课 id 数组 JSON", tier: "preference", backupGroup: "preferences", legacy: false, strategy: "随偏好备份导出与恢复；指向已删网课的 id 在渲染时自动忽略。" },
+      { key: "dsh-control-workbench.chatfloat-open.v1", matchPrefix: "", label: "悬浮聊天窗开关", purpose: "右下角悬浮会话窗展开状态", tier: "preference", backupGroup: "preferences", legacy: false, strategy: "随偏好备份导出与恢复。" },
+      { key: "dsh-control-workbench.chatfloat-pos.v1", matchPrefix: "", label: "悬浮聊天窗位置", purpose: "悬浮球/悬浮窗坐标 JSON", tier: "preference", backupGroup: "preferences", legacy: false, strategy: "随偏好备份导出与恢复；越界坐标由窗口尺寸钳制回可视区。" },
+      { key: "cwb.learning.paths.v1", matchPrefix: "", label: "学习路径", purpose: "自定义学习路径（本机 JSON）", tier: "evidence", backupGroup: "learning", legacy: false, strategy: "进学习数据备份（带校验码、差异预览与恢复前快照撤销）；JSON 非法或解析失败时不覆盖现值，不会写坏服务端文件。" },
+      { key: "dsh-control-workbench.task-board.v1", matchPrefix: "", label: "任务看板", purpose: "本机任务看板任务列表与状态", tier: "evidence", backupGroup: "learning", legacy: false, strategy: "进学习数据备份；按原 JSON 字符串写回，刷新后由任务看板组件按既有结构读取。" },
+      { key: "dsh-control-workbench.resource-studio.v1", matchPrefix: "", label: "自定义资源", purpose: "用户自建学习资源工坊条目", tier: "evidence", backupGroup: "learning", legacy: false, strategy: "进学习数据备份；导出与恢复仅限本机 localStorage。" },
+      { key: "dsh-control-workbench.vibe-studio.v1", matchPrefix: "", label: "自定义微课", purpose: "用户自定义 Vibe 微课条目与草稿", tier: "evidence", backupGroup: "learning", legacy: false, strategy: "进学习数据备份；不改动服务端内置微课库。" },
+      { key: "dsh-control-workbench.mindmap-meta.v1", matchPrefix: "", label: "导图收藏与标签", purpose: "思维导图收藏与自定义标签（不含 PNG 原图）", tier: "evidence", backupGroup: "learning", legacy: false, strategy: "进学习数据备份；导图 PNG 文件本身不在 localStorage 备份范围。" },
+      { key: "dsh-control-workbench.mindmap-quiz.v1", matchPrefix: "", label: "导图自测", purpose: "导图节点自测作答记录", tier: "evidence", backupGroup: "learning", legacy: false, strategy: "进学习数据备份；本机自测记录恢复后原样展示。" },
+      { key: "dsh-control-workbench.vibe.v1", matchPrefix: "", label: "微课学习进度", purpose: "Vibe 微课完成时间与学习进度", tier: "evidence", backupGroup: "learning", legacy: false, strategy: "进学习数据备份；完成数以 completedAt 字段为准，恢复不会伪造今日完成数。" },
+      { key: "dsh-control-workbench.video.watchlog.v1", matchPrefix: "", label: "网课观看记录", purpose: "本地/在线网课续播位置与观看时长记录", tier: "evidence", backupGroup: "learning", legacy: false, strategy: "进学习数据备份；不含视频文件本身，换机需另备本地视频文件或在线地址。" },
+      { key: "cwb-quiz-bank-history-v1", matchPrefix: "", label: "题库自测历史", purpose: "题库自测答题历史（非点号分隔的 cwb 键名，注册表按原名收录）", tier: "evidence", backupGroup: "learning", legacy: false, strategy: "进学习数据备份；以 JSON 字符串原样存取，键名保持连字符不改写。" },
+      { key: "dsh-control-workbench.quick-setup-draft.v1", matchPrefix: "", label: "一键配置草稿", purpose: "一键配置向导未应用/进行中的方案草稿", tier: "preference", backupGroup: "learning", legacy: false, strategy: "为兼容既有 learning-backup v1 格式保留在学习备份白名单（tier=preference，不重复计入偏好 20 项）；可在存储面板「预览清理」二次确认后删除，不影响已应用方案与服务端文件。" },
+      { key: "dsh-control-workbench.english.v1", matchPrefix: "", label: "英语学习", purpose: "英语词汇本、长难句、写作草稿与训练计划活动记录", tier: "evidence", backupGroup: "learning", legacy: false, strategy: "进学习数据备份；存于本机 localStorage，导入时经 JSON 合法性校验后写回。" },
+      { key: "dsh-control-workbench.study-flow.v1", matchPrefix: "", label: "学习流程进度", purpose: "「开始学习」流程游标、完成步骤、复述反思与补学记录", tier: "evidence", backupGroup: "learning", legacy: false, strategy: "进学习数据备份；按 04:00 学习日口径，跨天由前端规范化函数判断顺延或重置。" },
+      { key: "dsh-control-workbench.study-flow.history.v1", matchPrefix: "", label: "学习掌握档案", purpose: "最近 14 天学习流程掌握档案汇总", tier: "evidence", backupGroup: "learning", legacy: false, strategy: "进学习数据备份；合并规则按日保留更完整的一轮，不覆盖更完整记录。" },
+      { key: "dsh-control-workbench.vibe-prefs.v1", matchPrefix: "", label: "Vibe 学习偏好", purpose: "Vibe 每日目标、要求复述、自动下一课开关", tier: "preference", backupGroup: "learning", legacy: false, strategy: "原属 learning 备份 20 项，为向后兼容旧学习备份恢复继续保留在 learning 组（tier=preference），不挪入偏好 20 项。" },
+      { key: "dsh-control-workbench.video.goal.v1", matchPrefix: "", label: "网课学习目标", purpose: "网课每日/每周分钟目标（仅概览提醒）", tier: "preference", backupGroup: "learning", legacy: false, strategy: "保留在 learning 组兼容旧备份（tier=preference），不写打卡或台账。" },
+      { key: "dsh-control-workbench.video.wbview.v1", matchPrefix: "", label: "网课工作台视图", purpose: "网课工作台四分区当前页签", tier: "preference", backupGroup: "learning", legacy: false, strategy: "保留在 learning 组兼容旧备份（tier=preference），非法值回退学习概览。" },
+      { key: "dsh-control-workbench.immersive-goal.v1", matchPrefix: "", label: "沉浸学习目标", purpose: "沉浸模式当前目标文字与时长设定", tier: "preference", backupGroup: "learning", legacy: false, strategy: "保留在 learning 组兼容旧备份（tier=preference）。" },
+      { key: "dsh-control-workbench.video.background.pending", matchPrefix: "", label: "视频背景设置", purpose: "后台音频待应用状态（同时临时用于 sessionStorage）", tier: "preference", backupGroup: "learning", legacy: false, strategy: "保留在 learning 组兼容旧备份（tier=preference）；恢复时只写 localStorage，sessionStorage 临时态由下次播放自动重建。" },
+      { key: "dsh-control-workbench.study-mode.v1", matchPrefix: "", label: "学习流程档位", purpose: "auto / 极速 / 标准 / 深度学习流程档位记忆", tier: "preference", backupGroup: "learning", legacy: false, strategy: "保留在 learning 组兼容旧备份（tier=preference）；恢复后今日驾驶舱按当前档位重新取建议。" },
+      { key: "dsh-control-workbench.study-load.v1", matchPrefix: "", label: "今日降载状态", purpose: "今日降载开关与日期记录", tier: "preference", backupGroup: "learning", legacy: false, strategy: "保留在 learning 组兼容旧备份（tier=preference）；非当日记录由前端自动忽略。" },
+      { key: "dsh-control-workbench.board-tutor.v1", matchPrefix: "", label: "白板课程与板书", purpose: "白板导师全部课程（≤8 门）、板书 blocks、断点与进度（completedLessonIds/activeLessonId/lastStudyStage）、卡点 stuckPoints、防忘安排 srs、最近删除 trash 与偏好", tier: "evidence", backupGroup: "learning", legacy: false, strategy: "进学习数据备份（带校验码、差异预览与 before 快照撤销）；按原 JSON 字符串完整存取，恢复后刷新页面经 boardTutorNormalizeStore 白名单归一加载，课程、板书、进度与卡点完整还原；单键字符数接近上限（300 万）时存储面板预警，可先「导出学习包」单课备份减负；不包含其他 localStorage 键或服务端台账。" },
+      { key: "dsh-control-workbench.custom-notes.v1", matchPrefix: "", label: "自建与恢复便签", purpose: "知识点中心自建便签及从回收站恢复的便签数组", tier: "evidence", backupGroup: "learning", legacy: false, strategy: "进学习数据备份（新增学习证据键）；按 JSON 字符串原样恢复，不改动服务端笔记目录。" },
+      { key: "dsh-control-workbench.hub-practice.v1", matchPrefix: "", label: "知识点页内练习", purpose: "知识点中心页内题库练习对错计数与最近作答时间（仅本机自测统计，不直接等同掌握度）", tier: "evidence", backupGroup: "learning", legacy: false, strategy: "进学习数据备份（新增学习证据键）；恢复页内统计，不写服务端错题文件。" },
+      { key: "dsh-control-workbench.study-tools.v1", matchPrefix: "", label: "学习工具箱记录", purpose: "手写批改文本、变式题、模考、课堂捕获、语音/文字复述与考研专项记录（各桶上限 40 条）", tier: "evidence", backupGroup: "learning", legacy: false, strategy: "进学习数据备份（新增学习证据键）；体积受每桶 40 条上限约束，恢复仅写本机 localStorage 不自动写台账。" },
+      { key: "dsh-control-workbench.video-chapter-quiz.v1", matchPrefix: "", label: "网课章节自测记录", purpose: "网课章末自测的答对/答错计数（仅本机自测计数，不冒充掌握度）", tier: "evidence", backupGroup: "learning", legacy: false, strategy: "进学习数据备份（新增学习证据键）；值均为 JSON 字符串，符合学习备份解析的 JSON 合法性规则。" },
+      { key: "dsh-control-workbench.board-surface", matchPrefix: "", label: "白板纸张/深色外观", purpose: "白板背景是 paper（纸张）还是 dark（深色）的单枚举外观开关", tier: "preference", backupGroup: null, legacy: false, strategy: "不进备份：单个外观枚举值（paper/dark）重选一次即恢复，为保持偏好备份 20 项精简边界不纳入白名单；清理路径：在白板内点纸张/深色按钮直接覆盖，或在浏览器站点数据里删除该键后刷新。" },
+      { key: "dsh-control-workbench.chatdock-collapsed.v1", matchPrefix: "", label: "旧版聊天停靠折叠遗留键", purpose: "旧版停靠聊天栏折叠状态（当前仅在读取悬浮窗开关时做一次遗留兼容判断，新状态写入 chatfloat-open.v1）", tier: "preference", backupGroup: null, legacy: false, strategy: "不进备份：遗留兼容读取键，迁移价值为零；清理路径：在设置 → 存储空间点「预览清理」，二次确认后随草稿与可再生缓存一并安全移除。" },
+      { key: "dsh-control-workbench.subtitle-translations.v1", matchPrefix: "", label: "字幕双语译文缓存", purpose: "双语字幕按原句缓存的机器译文 map（单句截断 600 字）", tier: "cache", backupGroup: null, legacy: false, strategy: "不进备份：可再生缓存，字幕未变时可由学习工具的 AI 翻译接口重新生成；随视频数量增长易膨胀，放进备份会白白挤占学习备份 600 万字符总量额度；丢弃后仅首次点「双语」需重新翻译，清理路径为设置 → 存储空间「预览清理」（需二次确认，绝不自动清理）。" },
+      { key: "dsh-control-workbench.trash.v1", matchPrefix: "", label: "工具箱与便签回收站暂存", purpose: "学习工具箱条目与自建便签删除后的回收站暂存副本（上限 60 条，恢复时写回 study-tools 或自建便签主本后移除本条）", tier: "cache", backupGroup: null, legacy: false, strategy: "不进备份：已删除内容的暂存副本，若随备份导出再导入会把孤立副本带回或造成主本与回收站重复恢复（注意与白板课程自身的最近删除区分开：白板删课存放在白板主键内部 trash 字段，随白板正常进学习备份）；找回请在「学习资源 → 学习工具 → 回收站」本机恢复，不需要的项手动清除。" },
+      { key: "dsh-control-workbench.video.bilingual", matchPrefix: "", label: "网课双语字幕开关", purpose: "网课播放器双语点句开关（收口规范化后替代历史裸键 bilingual）", tier: "preference", backupGroup: null, legacy: false, strategy: "不进备份：单个布尔播放器开关重拨一次即恢复，维持偏好备份恰好 20 项的精简边界（同页其它部分开关已在偏好组）；新写入统一落到本规范键，首次读取若新键无值会回退读历史裸键 bilingual；清理路径：在播放器界面拨动开关直接覆盖，或删除本键后回默认关闭。" },
+      { key: "dsh-control-workbench.video.smart", matchPrefix: "", label: "网课智能倍速开关", purpose: "网课播放器智能倍速开关（收口规范化后替代历史裸键 smart）", tier: "preference", backupGroup: null, legacy: false, strategy: "不进备份：单个布尔播放器开关重拨一次即恢复，维持偏好备份恰好 20 项的精简边界；新写入统一落到本规范键，首次读取若新键无值会回退读历史裸键 smart；清理路径：在播放器界面拨动开关直接覆盖，或删除本键后回默认关闭。" },
+      { key: "bilingual", matchPrefix: "", label: "历史裸键 bilingual（只读回退）", purpose: "历史代码遗留的无前缀 localStorage 裸键，存双语字幕 0/1 开关值；当前仅作只读回退兼容源", tier: "preference", backupGroup: null, legacy: true, strategy: "不进备份：历史遗留裸键名污染同源命名空间，已停止一切新写入；迁移策略为读取时回退兼容保留旧开关状态、后续一律写入新键 dsh-control-workbench.video.bilingual；清理路径：设置 → 存储空间「预览清理」，仅当新键已有值时才允许勾选清理，避免回退值丢失。" },
+      { key: "smart", matchPrefix: "", label: "历史裸键 smart（只读回退）", purpose: "历史代码遗留的无前缀 localStorage 裸键，存智能倍速 0/1 开关值；当前仅作只读回退兼容源", tier: "preference", backupGroup: null, legacy: true, strategy: "不进备份：历史遗留裸键名污染同源命名空间，已停止一切新写入；迁移策略为读取时回退兼容保留旧开关状态、后续一律写入新键 dsh-control-workbench.video.smart；清理路径：设置 → 存储空间「预览清理」，仅当新键已有值时才允许勾选清理，避免回退值丢失。" },
+      { key: "dsh-control-workbench.evidence-log.v1", matchPrefix: "", label: "学习证据事件日志（文件型）", purpose: "不可再生请备份：全部学习行为不可变证据事件主存储（JSONL 服务端文件 05-工具/学习证据事件.jsonl，分级 evidence；存储形态为服务端文件而非 localStorage，本键是备份注册表中的逻辑键，绝不写入 localStorage）", tier: "evidence", backupGroup: "learning", legacy: false, storageKind: "file", strategy: "进学习数据备份（文件型条目）：导出时从 /api/control-workbench/evidence 拉取全部事件打包进备份 JSON 字符串；恢复时解析事件数组走 import-events 按事件 id 去重追加到服务端 JSONL，绝不写 localStorage、绝不覆盖已有事件；坏行隔离计数并在证据中心显式展示；清理路径：不可随意清理，仅可通过备份迁移与幂等合并。" },
+      { key: "dsh-control-workbench.evidence-settings.v1", matchPrefix: "", label: "证据层口径设置", purpose: "五级派生 / 旧口径 / 新旧对照三种展示口径开关与显示偏好（仅存设置，不含事件与掌握派生结果）", tier: "preference", backupGroup: "learning", legacy: false, strategy: "进学习数据备份（学习证据展示口径设置随学习数据一起恢复，避免换机后口径误解）；恢复仅写本机 localStorage，派生结果自动按当前日志重算。" },
+      { key: "dsh-control-workbench.evidence-cache.v1", matchPrefix: "", label: "证据层派生缓存与补投暂存", purpose: "事件重放派生结果的可再生缓存、未送达网络暂存队列（≤200 条）与最近本地写入失败审计摘要（≤30 条）", tier: "cache", backupGroup: null, legacy: false, strategy: "不进备份：derived 掌握度/四格/时间线全部由服务端事件日志重放可再生，不进备份避免与不可变事件流冲突；其中 pendingEmits 未补投队列在本机断网恢复后自动补投或由证据中心「一键重建派生缓存」保留补投队列。清理路径：设置 → 证据层中心点「删除派生缓存并一键重建」，只删除可再生派生缓存（保留待补投队列），服务端 JSONL 事件日志与原始学习台账完全不受影响。" },
     ];
+    /* === STORAGE REGISTRY DATA END === */
+    function cwbRegistryMatchEntry(key) {
+      const k = String(key == null ? "" : key);
+      if (!k) return null;
+      for (const item of CWB_STORAGE_REGISTRY) { if (item.key === k) return item; }
+      for (const item of CWB_STORAGE_REGISTRY) { if (item.matchPrefix && k.indexOf(item.matchPrefix) === 0) return item; }
+      return null;
+    }
+    function cwbRegistryBackupKeys(group) {
+      return CWB_STORAGE_REGISTRY.filter((item) => item.backupGroup === group).map((item) => item.key);
+    }
+    /* === STORAGE REGISTRY END === */
+
+    const WB_PREF_BACKUP_KEYS = cwbRegistryBackupKeys("preferences");
 
     function workbenchPrefStorage() {
       try { return window.localStorage || null; } catch { return null; }
@@ -28694,28 +33069,10 @@ window.__ModuleLoader__.load({
     const WB_LEARNING_BACKUP_VERSION = 1;
     const WB_LEARNING_BACKUP_MAX_VALUE = 3000000;
     const WB_LEARNING_BACKUP_MAX_TOTAL = 6000000;
-    const WB_LEARNING_BACKUP_LABELS = {
-      "cwb.learning.paths.v1": "学习路径",
-      "dsh-control-workbench.task-board.v1": "任务看板",
-      "dsh-control-workbench.resource-studio.v1": "自定义资源",
-      "dsh-control-workbench.vibe-studio.v1": "自定义微课",
-      "dsh-control-workbench.mindmap-meta.v1": "导图收藏与标签",
-      "dsh-control-workbench.mindmap-quiz.v1": "导图自测",
-      "dsh-control-workbench.vibe.v1": "微课学习进度",
-      "dsh-control-workbench.video.watchlog.v1": "网课观看记录",
-      "cwb-quiz-bank-history-v1": "题库自测历史",
-      "dsh-control-workbench.quick-setup-draft.v1": "一键配置草稿",
-      "dsh-control-workbench.english.v1": "英语学习",
-      "dsh-control-workbench.study-flow.v1": "学习流程进度",
-      "dsh-control-workbench.study-flow.history.v1": "学习掌握档案",
-      "dsh-control-workbench.vibe-prefs.v1": "Vibe 学习偏好",
-      "dsh-control-workbench.video.goal.v1": "网课学习目标",
-      "dsh-control-workbench.video.wbview.v1": "网课工作台视图",
-      "dsh-control-workbench.immersive-goal.v1": "沉浸学习目标",
-      "dsh-control-workbench.video.background.pending": "视频背景设置",
-      "dsh-control-workbench.study-mode.v1": "学习流程档位",
-      "dsh-control-workbench.study-load.v1": "今日降载状态",
-    };
+    const WB_LEARNING_BACKUP_LABELS = CWB_STORAGE_REGISTRY.reduce((acc, item) => {
+      if (item.backupGroup === "learning") acc[item.key] = item.label;
+      return acc;
+    }, {});
     const WB_LEARNING_BACKUP_KEYS = Object.keys(WB_LEARNING_BACKUP_LABELS);
 
     function workbenchBackupChecksum(entries) {
@@ -28738,6 +33095,11 @@ window.__ModuleLoader__.load({
       return `${(h1 >>> 0).toString(16).padStart(8, "0")}${(h2 >>> 0).toString(16).padStart(8, "0")}`;
     }
 
+    function workbenchIsFileBackupKey(key) {
+      return key === "dsh-control-workbench.evidence-log.v1";
+    }
+    const WB_LEARNING_BACKUP_MAX_FILE_VALUE = 30000000;
+
     function workbenchBackupDiff(entries, storage) {
       const store = storage || workbenchPrefStorage();
       const items = [];
@@ -28745,6 +33107,7 @@ window.__ModuleLoader__.load({
       let changed = 0;
       let same = 0;
       for (const key of WB_LEARNING_BACKUP_KEYS) {
+        if (workbenchIsFileBackupKey(key)) continue;
         if (typeof (entries || {})[key] !== "string") continue;
         let current = null;
         try { current = store ? store.getItem(key) : null; } catch { current = null; }
@@ -28762,6 +33125,7 @@ window.__ModuleLoader__.load({
       const entries = {};
       if (!store) return entries;
       for (const key of WB_LEARNING_BACKUP_KEYS) {
+        if (workbenchIsFileBackupKey(key)) continue;
         try {
           const value = store.getItem(key);
           if (typeof value === "string") entries[key] = value;
@@ -28780,9 +33144,9 @@ window.__ModuleLoader__.load({
       return { entries, count: items.length, total: WB_LEARNING_BACKUP_KEYS.length, bytes, label: quickSetupBytesLabel(bytes) || "0 B", items };
     }
 
-    function workbenchBuildLearningBackup(now) {
+    function workbenchBuildLearningBackup(now, extraFileEntries) {
       const date = now instanceof Date ? now : new Date();
-      const entries = workbenchLearningBackupEntries();
+      const entries = Object.assign({}, workbenchLearningBackupEntries(), extraFileEntries && typeof extraFileEntries === "object" ? extraFileEntries : {});
       return {
         app: WB_PREF_BACKUP_APP,
         kind: WB_LEARNING_BACKUP_KIND,
@@ -28809,9 +33173,22 @@ window.__ModuleLoader__.load({
       const entries = {};
       let skipped = 0;
       let total = 0;
+      let evidenceEventsCount = 0;
       for (const key of Object.keys(rawEntries)) {
         const value = rawEntries[key];
-        if (!WB_LEARNING_BACKUP_KEYS.includes(key) || typeof value !== "string" || value.length > WB_LEARNING_BACKUP_MAX_VALUE || total + value.length > WB_LEARNING_BACKUP_MAX_TOTAL) {
+        if (!WB_LEARNING_BACKUP_KEYS.includes(key) || typeof value !== "string") { skipped += 1; continue; }
+        if (workbenchIsFileBackupKey(key)) {
+          if (value.length > WB_LEARNING_BACKUP_MAX_FILE_VALUE) { skipped += 1; continue; }
+          try {
+            const parsedFile = JSON.parse(value);
+            const evArr = Array.isArray(parsedFile) ? parsedFile : (parsedFile && Array.isArray(parsedFile.events) ? parsedFile.events : null);
+            if (!evArr) { skipped += 1; continue; }
+            entries[key] = value;
+            evidenceEventsCount += evArr.length;
+          } catch { skipped += 1; }
+          continue;
+        }
+        if (value.length > WB_LEARNING_BACKUP_MAX_VALUE || total + value.length > WB_LEARNING_BACKUP_MAX_TOTAL) {
           skipped += 1;
           continue;
         }
@@ -28823,7 +33200,7 @@ window.__ModuleLoader__.load({
       if (!count) return { ok: false, error: "备份文件里没有可恢复的本机学习数据项" };
       const exportedAt = typeof parsed.exportedAt === "string" && Number.isFinite(new Date(parsed.exportedAt).getTime()) ? parsed.exportedAt : "";
       const labels = WB_LEARNING_BACKUP_KEYS.filter((key) => typeof entries[key] === "string").map((key) => WB_LEARNING_BACKUP_LABELS[key] || key);
-      return { ok: true, entries, count, skipped, exportedAt, labels, hasChecksum };
+      return { ok: true, entries, count, skipped, exportedAt, labels, hasChecksum, evidenceEventsCount };
     }
 
     function workbenchRestoreBackupSnapshot(snapshot, storage) {
@@ -28832,6 +33209,7 @@ window.__ModuleLoader__.load({
       let restored = 0;
       let failed = 0;
       for (const key of WB_LEARNING_BACKUP_KEYS) {
+        if (workbenchIsFileBackupKey(key)) continue;
         try {
           if (typeof snapshot[key] === "string") store.setItem(key, snapshot[key]);
           else store.removeItem(key);
@@ -28847,6 +33225,7 @@ window.__ModuleLoader__.load({
       let applied = 0;
       let failed = 0;
       for (const key of WB_LEARNING_BACKUP_KEYS) {
+        if (workbenchIsFileBackupKey(key)) continue;
         if (!entries || typeof entries[key] !== "string") continue;
         try { store.setItem(key, entries[key]); applied += 1; } catch { failed += 1; }
       }
@@ -28871,6 +33250,34 @@ window.__ModuleLoader__.load({
       return { backup, text };
     }
 
+    async function workbenchDownloadLearningBackupFull(win) {
+      const w = win || window;
+      let fileValue = null, evidenceCount = 0, evidenceIncluded = false, evidenceWarning = "";
+      try {
+        const pack = await cwbEvidenceExportForBackup();
+        fileValue = JSON.stringify(pack);
+        evidenceCount = Array.isArray(pack.events) ? pack.events.length : 0;
+        evidenceIncluded = true;
+      } catch (err) {
+        evidenceWarning = err && err.message ? err.message : String(err);
+      }
+      const extra = fileValue !== null ? { [CWB_EV_FILE_BACKUP_KEY]: fileValue } : {};
+      const backup = workbenchBuildLearningBackup(new Date(), extra);
+      const text = JSON.stringify(backup, null, 2);
+      const blob = new w.Blob([text], { type: "application/json;charset=utf-8" });
+      const href = w.URL.createObjectURL(blob);
+      const doc = w.document;
+      const a = doc.createElement("a");
+      a.href = href;
+      a.download = `控制工作台学习数据-${workbenchPrefsStamp(new Date())}.json`;
+      a.style.display = "none";
+      doc.body.appendChild(a);
+      a.click();
+      a.remove();
+      w.setTimeout(() => { try { w.URL.revokeObjectURL(href); } catch { /* ignore */ } }, 1200);
+      return { backup, text, evidenceCount, evidenceIncluded, evidenceWarning };
+    }
+
     /** 设置中心 → 数据备份：导出 / 恢复本机学习数据（自定义内容与学习进度；只写 localStorage，不上传）。 */
     function WbLearningBackupPanel() {
       const [state, setState] = react.useState({ status: "idle", message: "", error: "", pending: null, undo: null });
@@ -28878,21 +33285,20 @@ window.__ModuleLoader__.load({
       const summary = workbenchLearningBackupSummary();
       const resetState = () => setState({ status: "idle", message: "", error: "", pending: null, undo: null });
 
-      const exportBackup = () => {
-        if (!summary.count) {
-          setState({ status: "error", message: "", error: "当前没有可导出的本机学习数据，先创建任务、学习路径或自定义内容后再试", pending: null });
-          return;
-        }
+      const exportBackup = async () => {
         try {
-          const { backup } = workbenchDownloadLearningBackup(window);
+          setState({ status: "ok", message: "正在打包本机学习数据与服务端证据事件日志…", error: "", pending: null });
+          const out = await workbenchDownloadLearningBackupFull(window);
           setState({
-            status: "ok",
-            message: `已导出 ${Object.keys(backup.entries).length} 类本机学习数据为 JSON 文件；换浏览器或清理缓存后，可点「选择备份文件恢复」找回。`,
-            error: "",
+            status: out.evidenceIncluded ? "ok" : "error",
+            message: out.evidenceIncluded
+              ? "已导出本机 " + Math.max(0, Object.keys(out.backup.entries).length - (out.backup.entries[CWB_EV_FILE_BACKUP_KEY] ? 1 : 0)) + " 类学习数据 + 证据事件日志 " + out.evidenceCount + " 条为 JSON 文件；恢复时本机项写入 localStorage、证据事件按 id 去重追加到 JSONL。"
+              : "",
+            error: out.evidenceIncluded ? "" : ("已导出本机 localStorage 项，但证据事件导出失败：" + (out.evidenceWarning || "未知原因") + "。若刚更新代码请先重启 DSH 加载证据路由后重新导出。"),
             pending: null,
           });
-        } catch {
-          setState({ status: "error", message: "", error: "导出失败：浏览器不允许下载，或本机存储不可用", pending: null });
+        } catch (err) {
+          setState({ status: "error", message: "", error: "导出失败：" + (err && err.message ? err.message : String(err)), pending: null });
         }
       };
 
@@ -28901,8 +33307,8 @@ window.__ModuleLoader__.load({
         const file = input && input.files && input.files[0];
         if (input) input.value = "";
         if (!file) return;
-        if (file.size > 8 * 1024 * 1024) {
-          setState({ status: "error", message: "", error: "备份文件超过 8 MB，不像是工作台学习数据备份，请重新选择", pending: null });
+        if (file.size > 64 * 1024 * 1024) {
+          setState({ status: "error", message: "", error: "备份文件超过 64 MB，超出学习数据备份上限，请重新选择", pending: null });
           return;
         }
         const reader = new FileReader();
@@ -28932,23 +33338,37 @@ window.__ModuleLoader__.load({
         reader.readAsText(file);
       };
 
-      const confirmRestore = () => {
+      const confirmRestore = async () => {
         const pending = state.pending;
         if (!pending) return;
         const before = workbenchLearningBackupEntries();
         const result = workbenchApplyLearningBackup(pending.entries);
-        if (!result.applied) {
+        const hasLocalEntries = Object.keys(pending.entries || {}).some((k) => !workbenchIsFileBackupKey(k));
+        if (hasLocalEntries && !result.applied) {
           setState({ status: "error", message: "", error: "恢复失败：本机浏览器存储不可用或空间不足", pending: null, undo: null });
           return;
+        }
+        let evNote = "";
+        let evFailed = false;
+        if (typeof pending.entries[CWB_EV_FILE_BACKUP_KEY] === "string") {
+          const evRes = await cwbEvidenceImportFromBackupValue(pending.entries[CWB_EV_FILE_BACKUP_KEY]);
+          if (evRes.ok) {
+            evNote = "；证据事件按 id 去重追加，本次新增 " + (evRes.appended || 0) + " 条（重复 id 自动跳过，不覆盖已有事件）";
+          } else {
+            evFailed = true;
+            evNote = "；但证据事件恢复失败：" + (evRes.error || "服务端写入失败");
+          }
         }
         try {
           window.dispatchEvent(new window.CustomEvent("dsh-cwb-learning-paths-change"));
           window.dispatchEvent(new window.CustomEvent("dsh-cwb-task-board-change"));
-        } catch { /* 忽略事件派发失败 */ }
+          window.dispatchEvent(new window.CustomEvent("cwb-evidence-changed"));
+        } catch (e0) { /* 忽略事件派发失败 */ }
+        await cwbEvidenceSyncFromServer(true);
         setState({
-          status: "ok",
-          message: `已恢复 ${result.applied} 类本机学习数据${result.failed ? `（${result.failed} 类写入失败）` : ""}${pending.skipped ? `，已忽略 ${pending.skipped} 项无效或非白名单条目` : ""}。点「刷新工作台」后各模块会重新读取恢复结果。`,
-          error: "",
+          status: evFailed ? "error" : "ok",
+          message: !evFailed ? ("已恢复 " + result.applied + " 类本机学习数据" + (result.failed ? "（" + result.failed + " 类写入失败）" : "") + evNote + "。证据事件日志为不可变只追加层，恢复只做幂等合并（不支持回滚删除已存在事件），本机 localStorage 项可用下方「撤销本次恢复」。点「刷新工作台」后各模块全部生效。") : "",
+          error: evFailed ? ("本机项已恢复（可用撤销还原），" + evNote.replace(/^；/, "")) : "",
           pending: null,
           undo: { entries: before },
         });
@@ -28979,10 +33399,10 @@ window.__ModuleLoader__.load({
           h("div", { className: "cwb-wb-prefbackup-stat" },
             h("b", null, String(summary.count)),
             h("small", null, ` / ${summary.total} 类本机学习数据已保存`),
-            h("em", null, `约 ${summary.label} · 仅存当前浏览器`)),
+            h("em", null, `本机约 ${summary.label} · 另含证据日志文件`)),
           h("div", { className: "cwb-wb-prefbackup-chips" },
             summary.items.length ? summary.items.map((item) => h("span", { key: item.key, title: `${item.label} · ${item.size}` }, item.label, h("i", null, item.size))) : h("span", null, "暂无本机学习数据")),
-          h("p", { className: "cwb-wb-prefbackup-note" }, "备份范围：任务看板、学习路径、自定义学习资源、自定义 Vibe 微课、导图收藏/标签/自测、微课进度、网课观看记录与目标、题库自测历史、一键配置草稿、英语学习、学习流程进度/掌握档案/档位、Vibe 偏好与降载状态。不包含服务端笔记文件、错题本、复习/打卡台账、导图原图或视频文件；恢复前会展示差异与校验码结果，恢复后还可撤销，只写当前浏览器 localStorage，不上传。"),
+          h("p", { className: "cwb-wb-prefbackup-note" }, "备份范围（由存储键注册表实时派生，共 " + WB_LEARNING_BACKUP_KEYS.length + " 类，含白板课程/板书/进度/卡点）：" + CWB_STORAGE_REGISTRY.filter((item) => item.backupGroup === "learning").map((item) => item.label).join("、") + "。不包含服务端笔记文件、错题本、复习/打卡台账、导图原图、网课视频文件或可再生译文缓存；恢复前会展示差异与校验码结果，恢复后还可撤销，只写当前浏览器 localStorage，不上传。"),
           h("div", { className: "cwb-wb-prefbackup-actions" },
             h("button", { type: "button", className: "cwb-qs-btn is-primary", onClick: exportBackup }, "⬇ 导出学习数据备份"),
             h("button", { type: "button", className: "cwb-qs-btn", onClick: () => { if (fileRef.current) fileRef.current.click(); } }, "⬆ 选择备份文件恢复"),
@@ -29019,38 +33439,90 @@ window.__ModuleLoader__.load({
       );
     }
 
+    function boardStorageInfoFromRaw(raw, totalBytes) {
+      const text = typeof raw === "string" ? raw : "";
+      const valueLength = text.length;
+      const bytes = valueLength * 2;
+      const size = quickSetupBytesLabel(bytes) || "0 B";
+      let parsed = null;
+      try { parsed = text ? JSON.parse(text) : null; } catch { parsed = null; }
+      const courses = parsed && Array.isArray(parsed.courses) ? parsed.courses.filter((c) => c && typeof c === "object") : [];
+      const trash = parsed && Array.isArray(parsed.trash) ? parsed.trash : [];
+      let pendingStuck = 0;
+      let boardBlockCount = 0;
+      for (const c of courses) {
+        const sp = Array.isArray(c.stuckPoints) ? c.stuckPoints : [];
+        pendingStuck += sp.filter((p) => p && !p.resolvedByUser).length;
+        const bmap = c.boards && typeof c.boards === "object" ? c.boards : {};
+        for (const k of Object.keys(bmap)) {
+          if (bmap[k] && Array.isArray(bmap[k].blocks)) boardBlockCount += bmap[k].blocks.length;
+        }
+      }
+      const count = courses.length;
+      const maxCourses = CWB_STORAGE_REGISTRY_META.boardMaxCourses;
+      const backupMaxChars = 3000000;
+      const backupPct = Math.min(100, Math.round(valueLength / backupMaxChars * 100));
+      const quotaEstPct = totalBytes && totalBytes > 0 ? Math.round(bytes / CWB_STORAGE_REGISTRY_META.typicalLocalStorageQuotaBytes * 1000) / 10 : null;
+      const riskLevel = (valueLength >= backupMaxChars * 0.9 || (quotaEstPct !== null && quotaEstPct >= 45)) ? "high" : (valueLength >= backupMaxChars * 0.6 || count >= maxCourses ? "warn" : "ok");
+      const riskText = riskLevel === "high"
+        ? "配额/单键备份额度风险高：白板字符量已达学习备份单键上限的 " + backupPct + "%" + (quotaEstPct !== null ? "，约占典型 5 MB localStorage 配额的 " + quotaEstPct + "%" : "") + "，继续堆板书可能触发浏览器配额写失败，请先导出学习数据备份并清理旧课。"
+        : riskLevel === "warn"
+          ? (count >= maxCourses ? "课程数已达上限 " + maxCourses + "/" + maxCourses + " 门，新排课或导入前需要先移出一门旧课（会先放进最近删除 30 天）。" : "白板板书体积在增长（已达单键备份上限的 " + backupPct + "%），建议及时导出备份或清理不再学的旧课板书。")
+          : "空间充足：课程 " + count + "/" + maxCourses + " 门，板书与卡点体积远低于学习备份单键上限（" + backupPct + "%）。";
+      return {
+        exists: Boolean(text), bytes, size, valueLength, backupPct, quotaEstPct,
+        count, maxCourses, trashCount: trash.length, pendingStuck, boardBlockCount,
+        riskLevel, riskText,
+        cleanupPaths: [
+          "减旧课：学习 → 白板 → 首页课程卡「删除（可恢复）」，删除的课程进「最近删除」保留 30 天，或在「最近删除」中管理恢复；确认不再要再清理浏览器该键。",
+          "单课迁移/减负：每门课卡片「导出学习包」可单独导出这一门课的结构、板书、进度与卡点（JSON 不含其他课），导入时自动避开 id 冲突，不会顶掉现有课程。",
+          "整体备份与恢复：设置 → 数据备份 →「导出学习数据备份」已包含白板全部课程/板书/进度/卡点与自建便签等 " + cwbRegistryBackupKeys("learning").length + " 类学习数据；恢复前可看差异与校验码，恢复后可一键撤销。",
+          "外观与可再生缓存：白板纸张/深色外观（board-surface）不入备份，重选即恢复；字幕译文缓存等可再生缓存可在下方「预览清理」二次确认后删除，绝不自动清理。",
+        ],
+      };
+    }
+
     function workbenchStorageReport() {
       const store = workbenchPrefStorage();
       const items = [];
       let total = 0;
+      let boardRaw = "";
       if (store) {
         try {
           for (let i = 0; i < store.length; i += 1) {
             const key = store.key(i);
-            if (!key || !(key.indexOf("dsh-control-workbench.") === 0 || key.indexOf("cwb") === 0)) continue;
+            if (!key || !(key.indexOf("dsh-control-workbench.") === 0 || key.indexOf("cwb") === 0 || cwbRegistryMatchEntry(key))) continue;
             const value = store.getItem(key) || "";
+            if (key === CWB_STORAGE_REGISTRY_META.boardStorageKey) boardRaw = value;
             const bytes = (key.length + value.length) * 2;
             total += bytes;
             let group = "其他本机数据";
-            if (key.indexOf("quick-setup") >= 0) group = "一键配置";
+            if (key === "bilingual" || key === "smart") group = "网课";
+            else if (key.indexOf("quick-setup") >= 0) group = "一键配置";
             else if (key.indexOf("study-flow") >= 0 || key.indexOf("study-mode") >= 0 || key.indexOf("study-load") >= 0) group = "学习流程";
-            else if (key.indexOf("video") >= 0) group = "网课";
+            else if (key.indexOf("video") >= 0 && key.indexOf("video-chapter-quiz") < 0) group = "网课";
             else if (key.indexOf("vibe") >= 0) group = "Vibe";
             else if (key.indexOf("english") >= 0) group = "英语";
-            else if (key.indexOf("type-prefs") >= 0 || key.indexOf("preset") >= 0 || key.indexOf("branch") >= 0) group = "外观与偏好";
+            else if (key.indexOf("type-prefs") >= 0 || key.indexOf("preset") >= 0 || key.indexOf("branch") >= 0 || key.indexOf("board-surface") >= 0) group = "外观与偏好";
             else if (key.indexOf("task-board") >= 0 || key.indexOf("resource") >= 0 || key.indexOf("learning.paths") >= 0 || key.indexOf("mindmap") >= 0) group = "自定义与任务";
-            items.push({ key, group, bytes, size: quickSetupBytesLabel(bytes) || "0 B" });
+            const reg = cwbRegistryMatchEntry(key);
+            if (reg && reg.key === CWB_STORAGE_REGISTRY_META.boardStorageKey) group = "白板导师";
+            items.push({ key, group, bytes, size: quickSetupBytesLabel(bytes) || "0 B", label: reg ? reg.label : group, tier: reg ? reg.tier : "" });
           }
         } catch { /* ignore */ }
       }
       items.sort((a, b) => b.bytes - a.bytes);
       const groups = {};
       for (const item of items) groups[item.group] = (groups[item.group] || 0) + item.bytes;
-      return { items, total, size: quickSetupBytesLabel(total) || "0 B", groups };
+      return { items, total, size: quickSetupBytesLabel(total) || "0 B", groups, board: boardStorageInfoFromRaw(boardRaw, total) };
     }
 
     const WB_STORAGE_CLEANUP_KEYS = [
       { key: QUICK_SETUP_DRAFT_KEY, label: "一键配置未应用草稿（不影响已应用方案）" },
+    ];
+    const WB_STORAGE_CACHE_CLEANUP_KEYS = [
+      { key: "dsh-control-workbench.subtitle-translations.v1", label: "字幕双语译文缓存（可再生，清理后点双语重新翻译）" },
+      { key: "dsh-control-workbench.chatdock-collapsed.v1", label: "旧版聊天停靠折叠遗留键（可再生界面状态）" },
     ];
 
     function WbStoragePanel() {
@@ -29069,56 +33541,100 @@ window.__ModuleLoader__.load({
         return () => { alive = false; };
       }, []);
       const store = workbenchPrefStorage();
-      const cleanable = WB_STORAGE_CLEANUP_KEYS.map((item) => {
+      const cleanable = WB_STORAGE_CLEANUP_KEYS.concat(WB_STORAGE_CACHE_CLEANUP_KEYS).map((item) => {
         let size = 0;
         try { const v = store ? store.getItem(item.key) : null; size = v ? (item.key.length + v.length) * 2 : 0; } catch { size = 0; }
         return { ...item, size, exists: size > 0 };
-      }).filter((item) => item.exists);
-      const cleanBytes = cleanable.reduce((sum, item) => sum + item.size, 0);
+      });
+      // 历史裸键 bilingual / smart 仅在新键已有值时才允许清理，确保清理后开关状态不回退
+      const legacyBareRows = [
+        { legacy: "bilingual", modern: "dsh-control-workbench.video.bilingual", label: "旧版双语开关裸键 bilingual（新键已有值，可安全移除）" },
+        { legacy: "smart", modern: "dsh-control-workbench.video.smart", label: "旧版智能倍速裸键 smart（新键已有值，可安全移除）" },
+      ];
+      const legacyItems = [];
+      for (const r of legacyBareRows) {
+        try {
+          const oldV = store ? store.getItem(r.legacy) : null;
+          const newV = store ? store.getItem(r.modern) : null;
+          if (oldV !== null && newV !== null) legacyItems.push({ key: r.legacy, label: r.label, size: (r.legacy.length + oldV.length) * 2, exists: true });
+        } catch { /* ignore */ }
+      }
+      const allCleanable = cleanable.concat(legacyItems).filter((item) => item.exists);
+      const cleanBytes = allCleanable.reduce((sum, item) => sum + item.size, 0);
       const doClean = () => {
         if (!store) return;
         let removed = 0;
-        for (const item of cleanable) {
+        for (const item of allCleanable) {
           try { store.removeItem(item.key); removed += 1; } catch { /* ignore */ }
         }
         setArmed(false);
-        setMessage(`已清理 ${removed} 项未应用草稿，释放约 ${quickSetupBytesLabel(cleanBytes) || "0 B"}；任务、学习流程与台账未受影响。`);
+        setMessage("已清理 " + removed + " 项草稿/可再生缓存或已迁移旧裸键，释放约 " + (quickSetupBytesLabel(cleanBytes) || "0 B") + "；白板课程、任务、学习流程与台账未受影响。");
         refresh();
       };
+      const exportLearning = async () => {
+        try {
+          const w = typeof window !== "undefined" ? window : null;
+          if (!w) throw new Error("当前环境无 window");
+          setMessage("正在打包本机学习数据与服务端证据事件日志…");
+          const out = await workbenchDownloadLearningBackupFull(w);
+          setMessage(out.evidenceIncluded
+            ? "已导出学习数据备份 JSON（含白板课程/板书/进度/卡点、本机学习键与服务端证据事件 " + out.evidenceCount + " 条）。"
+            : "已导出本机学习数据备份 JSON，但服务端证据事件未打包（" + (out.evidenceWarning || "接口未连接") + "）。");
+        } catch (err) {
+          setMessage("导出失败：" + (err && err.message ? err.message : String(err)));
+        }
+      };
       const quotaPct = quota && quota.quota > 0 ? Math.min(100, Math.round(quota.usage / quota.quota * 100)) : null;
-      const warn = report.total > 4 * 1024 * 1024 || (quotaPct !== null && quotaPct >= 80);
+      const board = report.board || boardStorageInfoFromRaw("", report.total);
+      const warn = report.total > 4 * 1024 * 1024 || (quotaPct !== null && quotaPct >= 80) || board.riskLevel === "high";
       return h("section", { className: "cwb-wb-settings-group cwb-wb-storage", key: "storage" },
         h("div", { className: "cwb-wb-settings-title" }, h("b", null, "本机存储空间"), h("span", null, "工作台在本浏览器占用的空间与可安全清理项")),
         h("div", { className: "cwb-wb-storage-summary" },
           h("b", null, report.size),
-          h("span", null, `${report.items.length} 个本机键${quotaPct !== null ? ` · 浏览器配额已用 ${quotaPct}%` : " · 配额信息不可用"}`),
+          h("span", null, report.items.length + " 个本机键" + (quotaPct !== null ? " · 浏览器配额已用 " + quotaPct + "%" : " · 配额信息不可用")),
         ),
-        warn ? h("p", { className: "cwb-wb-storage-warn", role: "alert" }, "本机存储接近上限，建议先导出学习数据备份，再清理未应用草稿；不要直接清空浏览器数据。") : null,
+        warn ? h("p", { className: "cwb-wb-storage-warn", role: "alert" }, "本机存储或白板占用偏高，建议先导出学习数据备份，再清理草稿或整理旧白板课；不要直接清空浏览器数据。") : null,
+        h("div", { className: "cwb-board-storage-card cwb-wb-prefbackup-card", "data-board-storage": "true", "data-board-count": String(board.count), "data-board-max": String(board.maxCourses), "data-board-risk": board.riskLevel, style: { marginTop: 10 } },
+          h("div", { className: "cwb-wb-settings-title" }, h("b", null, "白板课程本地存储"), h("span", null, "键名 " + CWB_STORAGE_REGISTRY_META.boardStorageKey)),
+          h("p", { className: "cwb-wb-prefbackup-note", "data-board-usage": "true", style: { marginTop: 6 } },
+            "占用 " + board.size + "（约 " + board.valueLength + " 字符） · 课程 " + board.count + " / " + board.maxCourses + " 门" + (board.trashCount ? " · 最近删除 " + board.trashCount + " 门" : "") + " · 已备板书块 " + board.boardBlockCount + " 个 · 待考卡点 " + board.pendingStuck + " 处",
+          ),
+          h("p", { className: board.riskLevel === "ok" ? "cwb-wb-prefbackup-note" : "cwb-wb-storage-warn", "data-board-risk-text": "true", style: { marginTop: 4 } }, board.riskText),
+          h("details", { style: { marginTop: 6 } },
+            h("summary", { style: { cursor: "pointer", fontSize: 12 } }, "查看白板清理路径与单课迁移办法（4 条，含不会误删的边界）"),
+            h("ul", { className: "cwb-wb-prefbackup-note", style: { paddingLeft: 18, marginTop: 6 } },
+              board.cleanupPaths.map((t, idx) => h("li", { key: idx, style: { marginTop: 4 } }, t)),
+            ),
+          ),
+          h("div", { className: "cwb-wb-prefbackup-actions", style: { marginTop: 8 } },
+            h("button", { type: "button", className: "cwb-qs-btn is-small", "data-action": "board-storage-export", onClick: exportLearning }, "⬇ 导出含白板的学习数据备份"),
+          ),
+        ),
         h("div", { className: "cwb-wb-storage-groups" },
           Object.keys(report.groups).sort((a, b) => report.groups[b] - report.groups[a]).slice(0, 8).map((name) =>
             h("span", { key: name }, name, h("i", null, quickSetupBytesLabel(report.groups[name]) || "0 B")),
           ),
         ),
         h("div", { className: "cwb-wb-storage-top" },
-          report.items.slice(0, 5).map((item) => h("div", { key: item.key, title: item.key },
+          report.items.slice(0, 5).map((item) => h("div", { key: item.key, title: item.key + (item.label ? " · " + item.label : "") },
             h("span", null, item.key.replace(/^dsh-control-workbench\./, "").replace(/^cwb[-.]?/, "cwb · ")),
             h("b", null, item.size),
           )),
         ),
         h("div", { className: "cwb-wb-prefbackup-actions" },
           h("button", { type: "button", className: "cwb-qs-btn", onClick: refresh }, "↻ 重新统计"),
-          cleanable.length ? h("button", { type: "button", className: "cwb-qs-btn", onClick: () => setArmed(true) }, `预览清理（${cleanable.length} 项 · ${quickSetupBytesLabel(cleanBytes) || "0 B"}）`) : h("span", { className: "cwb-wb-storage-none" }, "没有可安全清理的未应用草稿"),
+          allCleanable.length ? h("button", { type: "button", className: "cwb-qs-btn", onClick: () => setArmed(true) }, "预览清理（" + allCleanable.length + " 项 · " + (quickSetupBytesLabel(cleanBytes) || "0 B") + "）") : h("span", { className: "cwb-wb-storage-none" }, "没有可安全清理的草稿、可再生缓存或已迁移旧裸键"),
         ),
-        armed && cleanable.length ? h("div", { className: "cwb-wb-prefbackup-preview", role: "status" },
-          h("b", null, "将清理以下未应用草稿（不会动任务、学习流程、台账或备份）："),
-          h("p", null, cleanable.map((item) => `${item.label} · ${quickSetupBytesLabel(item.size) || "0 B"}`).join("；")),
+        armed && allCleanable.length ? h("div", { className: "cwb-wb-prefbackup-preview", role: "status" },
+          h("b", null, "将清理以下草稿、可再生缓存或新键已生效的旧裸键（不会动白板课程、任务、学习流程、台账或备份）："),
+          h("p", null, allCleanable.map((item) => item.label + " · " + (quickSetupBytesLabel(item.size) || "0 B")).join("；")),
           h("div", { className: "cwb-wb-prefbackup-actions" },
             h("button", { type: "button", className: "cwb-qs-btn is-primary", onClick: doClean }, "确认清理"),
             h("button", { type: "button", className: "cwb-qs-btn", onClick: () => setArmed(false) }, "取消"),
           ),
         ) : null,
         message ? h("p", { className: "cwb-wb-prefbackup-msg is-ok", role: "status" }, message) : null,
-        h("p", { className: "cwb-wb-prefbackup-note" }, "说明：学习数据备份与台账文件不在这里清理；本机 localStorage 只保存进度、草稿与偏好。清理前先导出 JSON 备份可回滚。"),
+        h("p", { className: "cwb-wb-prefbackup-note" }, "说明：本机 localStorage 容量通常约 5–10 MB（由浏览器分配）；存储键登记与是否入备份统一由「存储键注册表」管理（selfcheck 强校验未登记键直接报错）。学习数据备份与台账文件不在这里清理；清理前先导出 JSON 备份可回滚。"),
       );
     }
 
@@ -29290,14 +33806,15 @@ window.__ModuleLoader__.load({
       const backupPanel = [
         h(CwbErrorBoundary, { key: "backup", label: "偏好备份" }, h(WbPrefsBackupPanel, {})),
         h(CwbErrorBoundary, { key: "learning-backup", label: "学习数据备份" }, h(WbLearningBackupPanel, {})),
-        h("div", { className: "cwb-wb-settings-note", key: "backup-note" }, "两份备份各管一类数据：偏好备份保存界面风格、布局、自定义选项等偏好；学习数据备份保存任务看板、学习路径、自定义资源/微课与学习进度。两者都只写入当前浏览器 localStorage，不上传；笔记、错题、复习/打卡等文件型台账仍由工作台服务端保存，不在浏览器备份范围内。"),
+        h(CwbErrorBoundary, { key: "evidence-center", label: "证据层中心" }, h(WbEvidenceCenter, {})),
+        h("div", { className: "cwb-wb-settings-note", key: "backup-note" }, "两份备份的白名单都从同一份「存储键注册表」派生：偏好备份保存界面风格与外观选项；学习数据备份保存任务、路径、进度，以及白板课程/板书/卡点（board-tutor.v1）和自建便签、页内练习、工具箱与章节自测记录。localStorage 项只写本机浏览器、不上传；证据事件（evidence-log.v1）存服务端 JSONL 文件并随学习备份打包，恢复时按事件 id 去重追加、不改写已有事件。服务端笔记正文、错题本原文件、复习/打卡 CSV 不在本备份范围内。"),
       ];
 
       const setupPanel = [
         h(CwbErrorBoundary, { key: "setup", label: "一键配置" }, h(WbQuickSetupPanel, { prefs, updatePrefs, onClose })),
         h("div", { className: "cwb-wb-settings-note", key: "setup-note" }, "独立方案说明：一键配置写入的是独立方案 —— 首次应用前会把 科目配置、规划配置、课表日历、工作台便签、网课库、学习模式 6 个文件的原文存为基线，可从基线重建，也能「清除一键配置方案」逐字节还原并删掉本方案导入的网课拷贝。原有科目、课程、事件、便签、视频与自定义分类都保留；错题本、导图、复习记录永不受影响。"),
       ];
-      const panels = { common: commonPanel, style: [styleSection, detailSection], layout: layoutPanel, light: lightPanel, reading: readingPanel, widgets: widgetsPanel, setup: setupPanel, backup: backupPanel, storage: [h(CwbErrorBoundary, { key: "storage", label: "存储空间" }, h(WbStoragePanel, {}))] };
+      const panels = { common: commonPanel, style: [styleSection, detailSection], layout: layoutPanel, light: lightPanel, reading: readingPanel, widgets: widgetsPanel, setup: setupPanel, backup: backupPanel, storage: [h(CwbErrorBoundary, { key: "storage", label: "存储空间" }, h(WbStoragePanel, {})), h(CwbErrorBoundary, { key: "evidence-storage", label: "证据层存储" }, h(WbEvidenceCenter, {}))] };
       const visibleTabs = WB_SETTINGS_TABS.filter((item) => item.group === "common" || advancedOpen || tab === item.id);
       const activeTab = WB_SETTINGS_TABS.find((item) => item.id === tab) || WB_SETTINGS_TABS[0];
       return h("div", { className: "cwb-wb-settings-layer", role: "presentation" },
@@ -32979,7 +37496,7 @@ window.__ModuleLoader__.load({
       if (branchId === "home") return shell.querySelector(".cwb-wb-home");
       const panel = shell.querySelector(`#cwb-wb-panel-${branchId}`);
       if (!panel) return null;
-      return panel.querySelector(".cwb-board, .cwb-vibe-page, .cwb-wb-sch-page");
+      return panel.querySelector(".cwb-board, .cwb-vibe-page, .cwb-wb-sch-page") || (branchId === "board" ? panel.querySelector(".cwb-bt-root") : null);
     }
     function v72ScrollToNode(node) {
       if (!node || typeof node.scrollIntoView !== "function") return;
@@ -34048,6 +38565,7 @@ window.__ModuleLoader__.load({
     }
 
     function ResourcePanel(props) {
+      const evState = useCwbEvidence();
       const styleName = (props && props.styleName) || "claude";
       const [state, setState] = react.useState({ status: "loading", data: null, error: null });
       const [preview, setPreview] = react.useState(null);
@@ -34218,6 +38736,20 @@ window.__ModuleLoader__.load({
       const docs = (data.docs || []).concat(customDocs).map((item) => v65ApplyResourceOverride(item, v65Studio, item.view || "tools"));
       const favSet = new Set(meta.favorites);
       const masteredSet = new Set(meta.mastered);
+      const evMapMode = (evState.settings && evState.settings.mode) || "evidence";
+      const mapEvInfo = (item) => {
+        const legacyAccent = groupColor[item.group] || "#5b8cff";
+        const legacyMastered = masteredSet.has(item.path);
+        const legacyLearning = !legacyMastered && Boolean(meta.recent[item.path]);
+        const legacyLabel = legacyMastered ? "已掌握" : legacyLearning ? "学习中" : "未开始";
+        if (evMapMode === "legacy") return { accent: legacyAccent, stateLabel: legacyLabel, level: null, confirmed: true, m: null };
+        const m = cwbEvMatchKpMastery(evState.derived.masteryByKp, { title: item.title, subject: item.subject || item.group || "" });
+        const lv = m ? m.level : 0;
+        const ok = m ? m.confirmed !== false : true;
+        const evLabel = ok ? CWB_EV_LEVELS[lv].label : ("待确认·" + CWB_EV_LEVELS[lv].label);
+        const lbl = evMapMode === "compare" ? (evLabel + "｜旧:" + legacyLabel) : (m ? evLabel : (lv === 0 ? "未学" : evLabel));
+        return { accent: ok ? cwbEvLevelColor(lv) : "#f59e0b", stateLabel: lbl, level: lv, confirmed: ok, m: m };
+      };
 
       const categoryMeta = new Map();
       for (const item of baseMaps) {
@@ -34616,12 +39148,15 @@ window.__ModuleLoader__.load({
         const isMastered = masteredSet.has(item.path);
         const isLearning = !isMastered && Boolean(meta.recent[item.path]);
         const stateClass = isMastered ? "is-mastered" : isLearning ? "is-learning" : "is-new";
-        const stateLabel = isMastered ? "已掌握" : isLearning ? "学习中" : "未开始";
-        const accent = groupColor[item.group] || "#5b8cff";
+        const mev = mapEvInfo(item);
+        const stateLabel = mev.stateLabel;
+        const accent = mev.accent;
         return h("div", {
-          className: "cwb-rl-card", key: item.path, role: "button", tabIndex: 0,
+          className: `cwb-rl-card${mev.confirmed === false ? " is-pending-kp" : ""}`, key: item.path, role: "button", tabIndex: 0,
           title: item.path,
-          style: { "--cwb-rl-accent": accent },
+          "data-mastery-level": mev.level !== null ? String(mev.level) : undefined,
+          "data-mastery-source": evMapMode,
+          style: Object.assign({ "--cwb-rl-accent": accent }, mev.confirmed === false ? { borderStyle: "dashed", borderColor: "#f59e0b" } : {}),
           onClick: () => openPreview(item, list),
           onKeyDown: (event) => {
             if (event.key === "Enter" || event.key === " ") {
@@ -34644,7 +39179,7 @@ window.__ModuleLoader__.load({
               className: "cwb-rl-edit", type: "button", title: "编辑资源信息", "aria-label": "编辑资源信息",
               onClick: (event) => { event.stopPropagation(); v65EditResource(item.view || (view === "sims" ? "sims" : "maps"), item); },
             }, "✎"),
-            isMastered || isLearning ? h("span", { className: `cwb-rl-state ${stateClass}` }, stateLabel) : null,
+            (evMapMode !== "legacy" || isMastered || isLearning) ? h("span", { className: `cwb-rl-state ${stateClass}`, "data-map-state-label": "true" }, stateLabel) : null,
           ),
           h("div", { className: "cwb-rl-card-body" },
             h("b", { className: "cwb-rl-card-title" }, item.title),
@@ -34663,11 +39198,14 @@ window.__ModuleLoader__.load({
       const listRow = (item, list) => {
         const isFav = favSet.has(item.path);
         const isMastered = masteredSet.has(item.path);
-        const accent = groupColor[item.group] || "#5b8cff";
+        const mev = mapEvInfo(item);
+        const accent = mev.accent;
         return h("div", {
           className: "cwb-rl-list-row", key: item.path, role: "button", tabIndex: 0,
           title: item.path,
-          style: { "--cwb-rl-accent": accent },
+          "data-mastery-level": mev.level !== null ? String(mev.level) : undefined,
+          "data-mastery-source": evMapMode,
+          style: Object.assign({ "--cwb-rl-accent": accent }, mev.confirmed === false ? { borderStyle: "dashed", borderColor: "#f59e0b" } : {}),
           onClick: () => openPreview(item, list),
           onKeyDown: (event) => {
             if (event.key === "Enter" || event.key === " ") {
@@ -34685,7 +39223,7 @@ window.__ModuleLoader__.load({
               : null,
           ),
           h("div", { className: "cwb-rl-list-side" },
-            isMastered ? h("span", { className: "cwb-rl-mini-state is-mastered" }, "已掌握") : null,
+            (evMapMode !== "legacy" || isMastered) ? h("span", { className: "cwb-rl-mini-state is-mastered" }, mev.stateLabel) : null,
             h("button", {
               className: `cwb-rl-list-fav ${isFav ? "is-on" : ""}`,
               type: "button",
@@ -35277,6 +39815,7 @@ window.__ModuleLoader__.load({
             node: h("section", { className: "cwb-rl-main" },
               toolbar,
               resultLine,
+              h(WbMapMasteryLegend, { key: "map-mastery-legend" }),
               mapContent,
             ),
           },
@@ -35621,14 +40160,14 @@ window.__ModuleLoader__.load({
       const [subtitleMenu, setSubtitleMenu] = react.useState(false);
       const [subtitleJob, setSubtitleJob] = react.useState(null);
       const [subtitleCues, setSubtitleCues] = react.useState([]);
-      const [bilingualOn, setBilingualOn] = react.useState(() => readVideoPref("bilingual", "0") === "1");
+      const [bilingualOn, setBilingualOn] = react.useState(() => readVideoPref(VIDEO_PREFS.bilingual, readVideoPref(VIDEO_LEGACY_BARE_KEYS.bilingual, "0")) === "1");
       const [translations, setTranslations] = react.useState(() => {
         const raw = v88ReadJson(STUDY_TRANSLATE_KEY, {});
         return raw && typeof raw === "object" ? raw : {};
       });
       const [translateBusy, setTranslateBusy] = react.useState(false);
       const [translateError, setTranslateError] = react.useState("");
-      const [smartSpeed, setSmartSpeed] = react.useState(() => readVideoPref("smart", "0") === "1");
+      const [smartSpeed, setSmartSpeed] = react.useState(() => readVideoPref(VIDEO_PREFS.smart, readVideoPref(VIDEO_LEGACY_BARE_KEYS.smart, "0")) === "1");
       const [smartEffectiveRate, setSmartEffectiveRate] = react.useState(0);
       const [categoryOpen, setCategoryOpen] = react.useState(false);
       const [categoryDraft, setCategoryDraft] = react.useState("");
@@ -35992,8 +40531,8 @@ window.__ModuleLoader__.load({
       react.useEffect(() => { writeVideoPref(VIDEO_PREFS.next, autoplayNext ? "1" : "0"); }, [autoplayNext]);
       react.useEffect(() => { writeVideoPref(VIDEO_PREFS.background, background ? "1" : "0"); }, [background]);
       react.useEffect(() => { writeVideoPref(VIDEO_PREFS.subtitle, subtitleOn ? "1" : "0"); }, [subtitleOn]);
-      react.useEffect(() => { writeVideoPref("bilingual", bilingualOn ? "1" : "0"); }, [bilingualOn]);
-      react.useEffect(() => { writeVideoPref("smart", smartSpeed ? "1" : "0"); }, [smartSpeed]);
+      react.useEffect(() => { writeVideoPref(VIDEO_PREFS.bilingual, bilingualOn ? "1" : "0"); }, [bilingualOn]);
+      react.useEffect(() => { writeVideoPref(VIDEO_PREFS.smart, smartSpeed ? "1" : "0"); }, [smartSpeed]);
       react.useEffect(() => {
         const player = videoRef.current;
         if (!player) return;
@@ -36179,7 +40718,6 @@ window.__ModuleLoader__.load({
           void loadExercise(String(video.id), seq);
         }
       };
-
 
       const loadOutline = async (video, force, previous, options) => {
         if (!video || !video.id) return;
@@ -37463,7 +42001,6 @@ window.__ModuleLoader__.load({
         }, 1200);
         return true;
       };
-
 
       const onTimeUpdate = (event) => {
         if (!selected || closingRef.current) return;
@@ -40776,6 +45313,7 @@ const overviewChoice = videoResumeChoice(videos);
           words: prev.words.map((item) => item.id === active.id ? { ...item, status, reviewedAt: new Date().toISOString() } : item),
           activity: englishBumpActivity(prev, today, "words"),
         }));
+        cwbEvidenceEmitEnglishReview(status, active);
         const nextIndex = review.index + 1;
         if (nextIndex >= review.ids.length) {
           setReview(null);
@@ -40812,6 +45350,7 @@ const overviewChoice = videoResumeChoice(videos);
           sentences: [entry, ...prev.sentences].slice(0, 300),
           activity: englishBumpActivity(prev, today, "sentences"),
         }));
+        cwbEvidenceEmitEnglishCompleted("sentence", entry);
         setSentenceInput("");
         setNotice("已保存到长难句本，并计入今日长难句练习。");
       };
@@ -40861,6 +45400,7 @@ const overviewChoice = videoResumeChoice(videos);
             essays: [entry, ...prev.essays].slice(0, 200),
             activity: englishBumpActivity(prev, today, "essays"),
           }));
+          cwbEvidenceEmitEnglishCompleted("essay", entry);
           setEssayDraft((prev) => ({ ...prev, id: entry.id, title }));
           setNotice("已保存作文草稿，并计入今日写作练习。");
         }
@@ -41640,6 +46180,7 @@ const overviewChoice = videoResumeChoice(videos);
         setTeachResult(result);
         const teach = { ...(progress.teach || {}), [lesson.id]: text };
         commitProgress({ ...progress, last: lesson.id, teach });
+        cwbEvidenceEmitVibeTeach(text, score, lesson, covered, missing);
         if (score >= 80) setNotice("复述覆盖了大部分关键点；可以点「完成这一课」。");
       };
 
@@ -41679,6 +46220,7 @@ const overviewChoice = videoResumeChoice(videos);
         }
         const completed = { ...(progress.completed || {}), [lesson.id]: true };
         const completedAt = { ...(progress.completedAt || {}), [lesson.id]: new Date().toISOString() };
+        cwbEvidenceEmitVibeLessonDone(lesson, true, completedAt[lesson.id]);
         if (vibePrefs.autoNext && lessons.length > 1) {
           const index = lessons.findIndex((item) => item.id === lesson.id);
           const next = lessons[(index + 1) % lessons.length];
@@ -41712,6 +46254,7 @@ const overviewChoice = videoResumeChoice(videos);
         const teach = { ...(progress.teach || {}) };
         delete teach[lesson.id];
         commitProgress({ ...progress, last: lesson.id, completed, completedAt, positions, teach });
+        cwbEvidenceEmitVibeLessonDone(lesson, false);
         setTeachText("");
         setTeachResult(null);
         setStep(0);
@@ -44692,7 +49235,6 @@ const overviewChoice = videoResumeChoice(videos);
       );
     }
 
-
     function NeonCharts(props) {
       const d = (props && props.data) || {};
       const v65ChartStyle = props && props.style === "chatgpt" ? "chatgpt" : props && props.style === "dsh" ? "dsh" : "claude";
@@ -46177,7 +50719,7 @@ const overviewChoice = videoResumeChoice(videos);
     function readWorkbenchBranch() {
       try {
         const raw = window.localStorage.getItem(WB_BRANCH_KEY);
-        if (raw === "home" || raw === "schedule" || raw === "studyhub" || WB_BRANCHES.some((item) => item.id === raw)) return raw;
+        if (raw === "home" || raw === "schedule" || raw === "studyhub" || raw === "board" || WB_BRANCHES.some((item) => item.id === raw)) return raw;
       } catch { /* 本机不可写时退回总览 */ }
       return "home";
     }
@@ -51226,6 +55768,7 @@ const overviewChoice = videoResumeChoice(videos);
         const cur = all[pointKey] && typeof all[pointKey] === "object" ? all[pointKey] : { right: 0, wrong: 0 };
         all[pointKey] = { ...cur, right: (Number(cur.right) || 0) + (right ? 1 : 0), wrong: (Number(cur.wrong) || 0) + (right ? 0 : 1), lastAt: new Date().toISOString() };
         v88WriteJson(storeKey, all);
+        cwbEvidenceEmitHubPractice(selected, q, right);
         if (right) setNotice("答对了：这道题已计入本知识点的页内练习记录。");
         else setNotice("答错了：可以先把错因预览确认后写入错题本，再继续下一题。");
       };
@@ -51282,8 +55825,6541 @@ const overviewChoice = videoResumeChoice(videos);
       );
     }
 
+    /* === BOARD TUTOR START === */
+    // 白板导师纯函数层（不依赖 React / DOM / localStorage，便于 Node 沙盒直接单测）。
+    // 设计参考 Grind（MIT，https://github.com/SenmuuuuW/dsh-grind）的六步教学闭环，代码为本工作台原生实现。
+    const BOARD_BT_MATHML_TAGS = new Set([
+      'mrow', 'mi', 'mn', 'mo', 'mtext', 'mfrac', 'msup', 'msub', 'msubsup',
+      'msqrt', 'mroot', 'munderover', 'munder', 'mover', 'semantics', 'annotation',
+    ]);
+    const BOARD_BT_GREEK = {
+      alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ϵ', varepsilon: 'ε', zeta: 'ζ', eta: 'η', theta: 'θ', vartheta: 'ϑ',
+      iota: 'ι', kappa: 'κ', lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', pi: 'π', varpi: 'ϖ', rho: 'ρ', varrho: 'ϱ', sigma: 'σ', varsigma: 'ς',
+      tau: 'τ', upsilon: 'υ', phi: 'ϕ', varphi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω',
+      Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ', Lambda: 'Λ', Xi: 'Ξ', Pi: 'Π', Sigma: 'Σ', Upsilon: 'Υ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω',
+    };
+    const BOARD_BT_SYMBOLS = {
+      cdot: '⋅', times: '×', div: '÷', pm: '±', mp: '∓', leq: '≤', le: '≤', geq: '≥', ge: '≥', neq: '≠', ne: '≠', approx: '≈', sim: '∼', simeq: '≃', equiv: '≡',
+      infty: '∞', partial: '∂', nabla: '∇', propto: '∝', circ: '∘', angle: '∠', perp: '⊥', parallel: '∥', in: '∈', notin: '∉', subset: '⊂', subseteq: '⊆', supset: '⊃', supseteq: '⊇',
+      cup: '∪', cap: '∩', setminus: '∖', emptyset: '∅', forall: '∀', exists: '∃', neg: '¬', land: '∧', lor: '∨',
+      rightarrow: '→', to: '→', leftarrow: '←', leftrightarrow: '↔', Rightarrow: '⇒', Leftarrow: '⇐', Leftrightarrow: '⇔', mapsto: '↦', implies: '⇒', iff: '⇔',
+      langle: '⟨', rangle: '⟩', lceil: '⌈', rceil: '⌉', lfloor: '⌊', rfloor: '⌋', prime: '′', cdots: '⋯', ldots: '…', dots: '…', vdots: '⋮', ddots: '⋱',
+      therefore: '∴', because: '∵', ell: 'ℓ', hbar: 'ℏ', imath: 'ı', jmath: 'ȷ', Re: 'ℜ', Im: 'ℑ', wp: '℘',
+    };
+    const BOARD_BT_FUNCS = new Set([
+      'sin', 'cos', 'tan', 'cot', 'sec', 'csc', 'arcsin', 'arccos', 'arctan', 'sinh', 'cosh', 'tanh', 'coth',
+      'ln', 'log', 'lg', 'exp', 'lim', 'max', 'min', 'arg', 'det', 'deg', 'dim', 'gcd', 'sup', 'inf', 'ker', 'mod',
+    ]);
+    const BOARD_BT_BB = { R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ' };
+
+    function boardEscHtml(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function boardCleanTexInput(tex) {
+      let s = String(tex == null ? '' : tex).trim();
+      if (!s) return '';
+      s = s.replace(/^\$\$([\s\S]*)?\$\$$/, '$1').replace(/^\$([\s\S]*)\$$/, '$1')
+        .replace(/^\\\(([\s\S]*)\\\)$/, '$1').replace(/^\\\[([\s\S]*)\\\]$/, '$1').trim();
+      // 容错：LLM 偶发把 JSON 转义双反斜杠直接写进 latex 值（字面 \\frac）
+      s = s.replace(/\\\\(?=[a-zA-Z])/g, '\\');
+      return s.slice(0, 500);
+    }
+
+    function boardTexLex(src) {
+      const tokens = [];
+      let i = 0;
+      while (i < src.length) {
+        const ch = src[i];
+        if (/\s/.test(ch)) { tokens.push({ type: 'space', value: ' ' }); i += 1; continue; }
+        if (ch === '\\') {
+          const m = /^\\([a-zA-Z]+)/.exec(src.slice(i));
+          if (m) { tokens.push({ type: 'cmd', value: m[1] }); i += m[0].length; continue; }
+          const next = src[i + 1] || '';
+          if (next === '\\') { tokens.push({ type: 'space', value: ' ; ' }); i += 2; continue; }
+          if (['{', '}', '%', '_', '&', '#', '|'].includes(next)) { tokens.push({ type: 'char', value: next }); i += 2; continue; }
+          tokens.push({ type: 'space', value: ' ' }); i += 2; continue;
+        }
+        if (ch === '{') tokens.push({ type: 'lbrace', value: '{' });
+        else if (ch === '}') tokens.push({ type: 'rbrace', value: '}' });
+        else if (ch === '_') tokens.push({ type: 'sub', value: '_' });
+        else if (ch === '^') tokens.push({ type: 'sup', value: '^' });
+        else tokens.push({ type: 'char', value: ch });
+        i += 1;
+      }
+      return tokens;
+    }
+
+    function boardTexMakeNode(tag, text, attrs, children) {
+      const node = { tag, children: Array.isArray(children) ? children : [] };
+      if (text !== undefined && text !== null) node.text = String(text);
+      const cleanAttrs = {};
+      if (attrs) {
+        for (const k of Object.keys(attrs)) {
+          if (attrs[k] !== undefined && attrs[k] !== null && attrs[k] !== '') cleanAttrs[k] = String(attrs[k]);
+        }
+      }
+      if (Object.keys(cleanAttrs).length) node.attrs = cleanAttrs;
+      return node;
+    }
+
+    function boardTexWrapRow(nodes) {
+      if (!nodes.length) return boardTexMakeNode('mrow', '');
+      if (nodes.length === 1) return nodes[0];
+      return boardTexMakeNode('mrow', undefined, null, nodes);
+    }
+
+    function boardTexApplyVariant(node, variant, bbMap) {
+      if (!node || typeof node !== 'object') return node;
+      if (bbMap && node.tag === 'mi' && node.text && bbMap[node.text]) {
+        return boardTexMakeNode('mi', bbMap[node.text], { mathvariant: 'normal' });
+      }
+      if (['mi', 'mn', 'mo', 'mtext'].includes(node.tag) && !node.attrs?.stretchy) {
+        const attrs = Object.assign({}, node.attrs || {}, { mathvariant: variant });
+        return boardTexMakeNode(node.tag, node.text, attrs, (node.children || []).map((c) => boardTexApplyVariant(c, variant, null)));
+      }
+      return boardTexMakeNode(node.tag, node.text, node.attrs, (node.children || []).map((c) => boardTexApplyVariant(c, variant, null)));
+    }
+
+    function boardTexMapDelimiter(tok) {
+      if (!tok) return null;
+      if (tok.type === 'char') return { '.': '', '(': '(', ')': ')', '[': '[', ']': ']', '|': '|', '{': '{', '}': '}' }[tok.value] ?? null;
+      if (tok.type === 'cmd') {
+        if (tok.value === 'langle') return '⟨';
+        if (tok.value === 'rangle') return '⟩';
+        if (tok.value === 'lbrace') return '{';
+        if (tok.value === 'rbrace') return '}';
+        if (BOARD_BT_SYMBOLS[tok.value]) return BOARD_BT_SYMBOLS[tok.value];
+      }
+      return null;
+    }
+
+    function boardTexToAst(tex) {
+      if (typeof tex !== 'string') return { ok: false, nodes: null };
+      const cleaned = boardCleanTexInput(tex);
+      if (!cleaned) return { ok: false, nodes: null };
+      try {
+        const tokens = boardTexLex(cleaned);
+        if (tokens.length > 2400) throw new Error('formula too long');
+        let pos = 0;
+        let depth = 0;
+        const enter = () => { depth += 1; if (depth > 40) throw new Error('nesting too deep'); };
+        const leave = () => { depth -= 1; };
+        const skipSpace = () => {
+          while (pos < tokens.length) {
+            const t = tokens[pos];
+            if (t.type === 'space') { pos += 1; continue; }
+            if (t.type === 'cmd' && ['displaystyle', 'textstyle', 'scriptstyle', 'limits', 'nolimits'].includes(t.value)) { pos += 1; continue; }
+            break;
+          }
+        };
+        const peek = () => { skipSpace(); return tokens[pos] || null; };
+        const consume = () => { skipSpace(); const t = tokens[pos] || null; if (t) pos += 1; return t; };
+
+        const parseRawTextGroup = () => {
+          const first = consume();
+          if (!first) throw new Error('missing text arg');
+          if (first.type !== 'lbrace') return first.value === ' ' ? ' ' : String(first.value);
+          let level = 1;
+          const parts = [];
+          while (pos < tokens.length && level > 0) {
+            const t = tokens[pos++];
+            if (t.type === 'lbrace') { level += 1; if (level > 1) parts.push('{'); continue; }
+            if (t.type === 'rbrace') { level -= 1; if (level > 0) parts.push('}'); continue; }
+            if (t.type === 'space') parts.push(' ');
+            else if (t.type === 'cmd') parts.push(BOARD_BT_GREEK[t.value] || BOARD_BT_SYMBOLS[t.value] || ('\\' + t.value));
+            else parts.push(t.value);
+          }
+          if (level !== 0) throw new Error('unclosed text group');
+          return parts.join('');
+        };
+
+        const parseScripts = (base) => {
+          let sub = null;
+          let sup = null;
+          let guard = 0;
+          while (guard < 8) {
+            guard += 1;
+            const t = peek();
+            if (!t) break;
+            if (t.type === 'char' && t.value === "'") {
+              let count = 0;
+              while (tokens[pos] && tokens[pos].type === 'char' && tokens[pos].value === "'") { pos += 1; count += 1; }
+              sup = boardTexMakeNode('mrow', undefined, null, Array.from({ length: Math.min(4, count) }, () => boardTexMakeNode('mo', '′')));
+            } else if (t.type === 'sub') {
+              pos += 1;
+              if (sub) throw new Error('double subscript');
+              sub = parseAtom();
+            } else if (t.type === 'sup') {
+              pos += 1;
+              if (sup) throw new Error('double superscript');
+              sup = parseAtom();
+            } else break;
+          }
+          if (!sub && !sup) return base;
+          const limitStyle = Boolean(base.limitStyle);
+          const cleanBase = Object.assign({}, base);
+          delete cleanBase.limitStyle;
+          if (sub && sup) return boardTexMakeNode(limitStyle ? 'munderover' : 'msubsup', undefined, null, [cleanBase, sub, sup]);
+          if (sub) return boardTexMakeNode(limitStyle ? 'munder' : 'msub', undefined, null, [cleanBase, sub]);
+          return boardTexMakeNode(limitStyle ? 'mover' : 'msup', undefined, null, [cleanBase, sup]);
+        };
+
+        const parseAtom = () => {
+          enter();
+          try {
+            const t = consume();
+            if (!t) throw new Error('unexpected end');
+            if (t.type === 'lbrace') {
+              const inner = parseExpr((p) => p && p.type === 'rbrace');
+              const close = consume();
+              if (!close || close.type !== 'rbrace') throw new Error('missing }');
+              return boardTexWrapRow(inner);
+            }
+            if (t.type === 'sub' || t.type === 'sup' || t.type === 'rbrace') throw new Error('stray token ' + t.value);
+            if (t.type === 'cmd') {
+              const cmd = t.value;
+              if (cmd === 'left') {
+                const openTok = consume();
+                const openD = boardTexMapDelimiter(openTok);
+                if (openD === null) throw new Error('bad left delimiter');
+                const inner = parseExpr((p) => p && p.type === 'cmd' && p.value === 'right');
+                const rightTok = consume();
+                if (!rightTok || rightTok.type !== 'cmd' || rightTok.value !== 'right') throw new Error('missing right');
+                const closeD = boardTexMapDelimiter(consume());
+                if (closeD === null) throw new Error('bad right delimiter');
+                const kids = [];
+                if (openD) kids.push(boardTexMakeNode('mo', openD, { stretchy: 'true' }));
+                kids.push(...inner);
+                if (closeD) kids.push(boardTexMakeNode('mo', closeD, { stretchy: 'true' }));
+                return boardTexMakeNode('mrow', undefined, null, kids);
+              }
+              if (cmd === 'right') throw new Error('unexpected right');
+              if (['frac', 'dfrac', 'tfrac'].includes(cmd)) {
+                const num = parseAtom();
+                const den = parseAtom();
+                return boardTexMakeNode('mfrac', undefined, null, [num, den]);
+              }
+              if (cmd === 'sqrt') {
+                skipSpace();
+                let indexNodes = null;
+                if (tokens[pos] && tokens[pos].type === 'char' && tokens[pos].value === '[') {
+                  pos += 1;
+                  indexNodes = parseExpr((p) => p && p.type === 'char' && p.value === ']');
+                  const closeB = tokens[pos];
+                  if (!closeB || closeB.type !== 'char' || closeB.value !== ']') throw new Error('missing ] in sqrt');
+                  pos += 1;
+                }
+                const rad = parseAtom();
+                if (indexNodes) return boardTexMakeNode('mroot', undefined, null, [rad, boardTexWrapRow(indexNodes)]);
+                return boardTexMakeNode('msqrt', undefined, null, [rad]);
+              }
+              if (cmd === 'text' || cmd === 'mbox') {
+                return boardTexMakeNode('mtext', parseRawTextGroup(), { mathvariant: 'normal' });
+              }
+              if (['mathrm', 'textnormal', 'textrm'].includes(cmd)) return boardTexApplyVariant(parseAtom(), 'normal');
+              if (cmd === 'mathbf' || cmd === 'boldsymbol') return boardTexApplyVariant(parseAtom(), 'bold');
+              if (cmd === 'mathit' || cmd === 'textit') return boardTexApplyVariant(parseAtom(), 'italic');
+              if (cmd === 'mathbb') return boardTexApplyVariant(parseAtom(), 'normal', BOARD_BT_BB);
+              if (BOARD_BT_GREEK[cmd]) {
+                const isUpper = cmd[0] === cmd[0].toUpperCase() && !BOARD_BT_GREEK[cmd].match(/^[a-zα-ωϐ-Ͽ]/);
+                return boardTexMakeNode('mi', BOARD_BT_GREEK[cmd], isUpper ? { mathvariant: 'normal' } : null);
+              }
+              if (BOARD_BT_FUNCS.has(cmd)) {
+                const n = boardTexMakeNode('mi', cmd, { mathvariant: 'normal' });
+                if (['lim', 'max', 'min', 'sup', 'inf', 'arg'].includes(cmd)) n.limitStyle = true;
+                return n;
+              }
+              if (cmd === 'sum') { const n = boardTexMakeNode('mo', '∑'); n.limitStyle = true; return n; }
+              if (cmd === 'prod') { const n = boardTexMakeNode('mo', '∏'); n.limitStyle = true; return n; }
+              if (cmd === 'int') return boardTexMakeNode('mo', '∫');
+              if (cmd === 'oint') return boardTexMakeNode('mo', '∮');
+              if (BOARD_BT_SYMBOLS[cmd]) {
+                const ch = BOARD_BT_SYMBOLS[cmd];
+                if (cmd === 'prime') return boardTexMakeNode('mi', ch);
+                if (['infty', 'ell', 'hbar', 'imath', 'jmath', 'Re', 'Im', 'wp'].includes(cmd)) return boardTexMakeNode('mi', ch);
+                return boardTexMakeNode('mo', ch);
+              }
+              return boardTexMakeNode('mtext', '\\' + cmd, { mathvariant: 'normal' });
+            }
+            // char
+            const ch = t.value;
+            if (/[0-9]/.test(ch)) {
+              let digits = ch;
+              while (tokens[pos] && tokens[pos].type === 'char' && /[0-9]/.test(tokens[pos].value)) digits += tokens[pos++].value;
+              if (tokens[pos] && tokens[pos].type === 'char' && tokens[pos].value === '.' && tokens[pos + 1] && tokens[pos + 1].type === 'char' && /[0-9]/.test(tokens[pos + 1].value)) {
+                digits += '.';
+                pos += 1;
+                while (tokens[pos] && tokens[pos].type === 'char' && /[0-9]/.test(tokens[pos].value)) digits += tokens[pos++].value;
+              }
+              return boardTexMakeNode('mn', digits);
+            }
+            if (/[a-zA-Z]/.test(ch) || /[\u0370-\u03ff]/.test(ch)) return boardTexMakeNode('mi', ch);
+            if (/[\u3000-\u9fff]/.test(ch)) return boardTexMakeNode('mtext', ch, { mathvariant: 'normal' });
+            return boardTexMakeNode('mo', ch === '-' ? '−' : ch);
+          } finally {
+            leave();
+          }
+        };
+
+        function parseExpr(stopFn) {
+          const out = [];
+          let guard = 0;
+          while (guard < 2000) {
+            guard += 1;
+            const t = peek();
+            if (!t) break;
+            if (stopFn && stopFn(t)) break;
+            if (t.type === 'cmd' && t.value === 'right' && !stopFn) throw new Error('unmatched right');
+            const atom = parseScripts(parseAtom());
+            out.push(atom);
+          }
+          return out;
+        }
+
+        const nodes = parseExpr(null);
+        skipSpace();
+        if (pos < tokens.length) throw new Error('unparsed trailing tokens');
+        if (!nodes.length) return { ok: false, nodes: null };
+        return { ok: true, nodes };
+      } catch {
+        return { ok: false, nodes: null };
+      }
+    }
+
+    function boardAstToHtmlString(node) {
+      if (!node || typeof node !== 'object') return '';
+      const tag = BOARD_BT_MATHML_TAGS.has(node.tag) ? node.tag : 'mrow';
+      let attrText = '';
+      if (node.attrs) {
+        for (const k of ['display', 'mathvariant', 'stretchy']) {
+          if (node.attrs[k] !== undefined && node.attrs[k] !== null) attrText += ` ${k}="${boardEscHtml(node.attrs[k])}"`;
+        }
+      }
+      const inner = (node.children && node.children.length)
+        ? node.children.map(boardAstToHtmlString).join('')
+        : boardEscHtml(node.text || '');
+      return `<${tag}${attrText}>${inner}</${tag}>`;
+    }
+
+    // 把 **加粗** 与 $LaTeX$ 拆成纯 token，供 React 渲染（绝不走 innerHTML）。
+    function boardRichTextTokens(text) {
+      const s = String(text == null ? '' : text);
+      const out = [];
+      const re = /(\*\*[^*\n]+\*\*|\$[^$\n]+\$|\\\([^()\n]+\\\))/g;
+      let last = 0;
+      let m;
+      while ((m = re.exec(s)) !== null) {
+        if (m.index > last) out.push({ kind: 'text', text: s.slice(last, m.index) });
+        const raw = m[0];
+        if (raw.startsWith('**')) out.push({ kind: 'bold', text: raw.slice(2, -2) });
+        else if (raw.startsWith('$')) out.push({ kind: 'math', text: raw.slice(1, -1) });
+        else out.push({ kind: 'math', text: raw.slice(2, -2) });
+        last = m.index + raw.length;
+      }
+      if (last < s.length) out.push({ kind: 'text', text: s.slice(last) });
+      return out.filter((t) => t.text !== '');
+    }
+
+    function boardFormatNum(n, digits) {
+      if (!Number.isFinite(n)) return '—';
+      if (Math.abs(n) < 1e-9) return '0';
+      const abs = Math.abs(n);
+      const d = digits !== undefined ? digits : (abs >= 100 ? 0 : abs >= 10 ? 1 : abs >= 1 ? 2 : 2);
+      const rounded = Number(n.toFixed(d));
+      return Object.is(rounded, -0) ? '0' : String(rounded);
+    }
+
+    function boardNiceTicks(min, max, targetCount) {
+      const span = Math.max(1e-9, max - min);
+      const rough = span / Math.max(2, targetCount || 5);
+      const pow = Math.pow(10, Math.floor(Math.log10(rough)));
+      const norm = rough / pow;
+      const step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10) * pow;
+      const ticks = [];
+      const first = Math.ceil(min / step - 1e-9) * step;
+      for (let v = first, guard = 0; v <= max + step * 1e-6 && guard < 30; v += step, guard += 1) {
+        const val = Math.abs(v) < step * 1e-9 ? 0 : Number(v.toPrecision(12));
+        ticks.push(val);
+      }
+      return ticks;
+    }
+
+    function boardFirstStepY(t, K, T) {
+      const tt = Math.max(0, Number(t) || 0);
+      const timeC = Math.max(1e-6, Number(T) || 1);
+      return (Number(K) || 1) * (1 - Math.exp(-tt / timeC));
+    }
+
+    function boardSecondStepY(t, zeta, wn) {
+      const time = Number(t) || 0;
+      if (time <= 0) return 0;
+      const z = Number(zeta) || 0.3;
+      const w = Number(wn) || 2;
+      if (Math.abs(z - 1) < 0.015) return 1 - Math.exp(-w * time) * (1 + w * time);
+      if (z < 1) {
+        const wd = w * Math.sqrt(1 - z * z);
+        return 1 - Math.exp(-z * w * time) * (Math.sin(wd * time + Math.acos(z)) / Math.sqrt(1 - z * z));
+      }
+      const root = Math.sqrt(z * z - 1);
+      const p1 = -z * w + w * root;
+      const p2 = -z * w - w * root;
+      return 1 + (p2 * Math.exp(p1 * time) - p1 * Math.exp(p2 * time)) / (p1 - p2);
+    }
+
+    function boardCurveSpec(curveKind, params) {
+      const p = params && typeof params === 'object' ? params : {};
+      const kind = String(curveKind || '');
+      const pick = (v, d, min, max) => {
+        const n = Number(v);
+        return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : d;
+      };
+      if (kind === 'quadratic') {
+        const a0 = pick(p.a, 0.5, -10, 10);
+        const a = Math.abs(a0) < 0.05 ? 0.5 : a0;
+        const h = pick(p.h, 2, -20, 20);
+        const k = pick(p.k, 1, -50, 50);
+        const xMin = pick(p.xMin, h - 3, -60, 60);
+        const xMax = pick(p.xMax, h + 3, xMin + 0.5, 80);
+        return {
+          curveKind: kind, xMin, xMax,
+          yAt: (x) => a * (x - h) * (x - h) + k,
+          dydx: (x) => 2 * a * (x - h),
+          formulaText: `y = ${boardFormatNum(a)}(x − ${boardFormatNum(h)})² + ${boardFormatNum(k)}`,
+          stats: [['顶点', `(${boardFormatNum(h)}, ${boardFormatNum(k)})`], ['开口方向', a > 0 ? '向上（有最小值）' : '向下（有最大值）']],
+        };
+      }
+      if (kind === 'first-step') {
+        const K = pick(p.K, 1, -20, 20) || 1;
+        const T = pick(p.T, 1, 0.1, 20);
+        const xMin = pick(p.xMin, 0, -60, 60);
+        const xMax = pick(p.xMax, Math.max(6, T * 6), xMin + 0.5, 120);
+        return {
+          curveKind: kind, xMin, xMax,
+          yAt: (x) => boardFirstStepY(x, K, T),
+          dydx: (x) => (x < 0 ? 0 : (K / T) * Math.exp(-Math.max(0, x) / T)),
+          formulaText: `y = ${boardFormatNum(K)}·(1 − e^(−x/${boardFormatNum(T)}))`,
+          stats: [['时间常数 T', `${boardFormatNum(T)} s`], ['63.2% 时刻', `t = ${boardFormatNum(T)} s`], ['±2% 调节时间', `≈ ${boardFormatNum(4 * T)} s`]],
+        };
+      }
+      if (kind === 'second-step') {
+        const zeta = pick(p.zeta, 0.3, 0.05, 3);
+        const wn = pick(p.wn, 2, 0.2, 10);
+        const xMin = pick(p.xMin, 0, 0, 60);
+        const xMax = pick(p.xMax, Math.max(4, Math.min(16, 8 / Math.max(0.2, zeta * wn))), xMin + 0.5, 120);
+        const overshoot = zeta < 1 ? Math.exp(-Math.PI * zeta / Math.sqrt(1 - zeta * zeta)) * 100 : 0;
+        const tp = zeta < 1 ? Math.PI / (wn * Math.sqrt(1 - zeta * zeta)) : null;
+        return {
+          curveKind: kind, xMin, xMax,
+          yAt: (x) => boardSecondStepY(x, zeta, wn),
+          dydx: (x) => (boardSecondStepY(x + 0.001, zeta, wn) - boardSecondStepY(Math.max(0, x - 0.001), zeta, wn)) / 0.002,
+          formulaText: `G(s) = ωn²/(s² + 2ζωn·s + ωn²)，ζ=${boardFormatNum(zeta)}，ωn=${boardFormatNum(wn)}`,
+          stats: [
+            ['阻尼比 ζ', boardFormatNum(zeta)],
+            ['自然频率 ωn', `${boardFormatNum(wn)} rad/s`],
+            ['超调量', zeta < 1 ? `${boardFormatNum(overshoot, 1)}%` : '≈ 0%（无超调）'],
+            ['峰值时间', tp !== null ? `${boardFormatNum(tp)} s` : '无超调峰'],
+          ],
+        };
+      }
+      if (kind === 'exp-decay') {
+        const A = pick(p.A, 1, -50, 50);
+        const k = pick(p.k, 1, 0.02, 5);
+        const c = pick(p.c, 0, -50, 50);
+        const xMin = pick(p.xMin, 0, -60, 60);
+        const xMax = pick(p.xMax, 6, xMin + 0.5, 120);
+        return {
+          curveKind: kind, xMin, xMax,
+          yAt: (x) => A * Math.exp(-k * x) + c,
+          dydx: (x) => -k * A * Math.exp(-k * x),
+          formulaText: `y = ${boardFormatNum(A)}·e^(−${boardFormatNum(k)}x) + ${boardFormatNum(c)}`,
+          stats: [['时间常数 1/k', `${boardFormatNum(1 / k)} s`], ['稳态值', boardFormatNum(c)]],
+        };
+      }
+      const A = pick(p.A, 1, 0.1, 50);
+      const w = pick(p.w, 1, 0.05, 10);
+      const phi = pick(p.phi, 0, -6.28, 6.28);
+      const xMin = pick(p.xMin, 0, -60, 60);
+      const xMax = pick(p.xMax, (4 * Math.PI) / Math.abs(w), xMin + 0.5, 120);
+      return {
+        curveKind: kind === 'sine' ? kind : 'sine', xMin, xMax,
+        yAt: (x) => A * Math.sin(w * x + phi),
+        dydx: (x) => A * w * Math.cos(w * x + phi),
+        formulaText: `y = ${boardFormatNum(A)}·sin(${boardFormatNum(w)}x + ${boardFormatNum(phi)})`,
+        stats: [['振幅 A', boardFormatNum(A)], ['周期 T', `${boardFormatNum((2 * Math.PI) / w)}`]],
+      };
+    }
+
+    function boardCurveCompute(curveKind, params) {
+      const spec = boardCurveSpec(curveKind, params);
+      const N = 200;
+      const points = [];
+      let minY = Infinity;
+      let maxY = -Infinity;
+      for (let i = 0; i <= N; i += 1) {
+        const x = spec.xMin + ((spec.xMax - spec.xMin) * i) / N;
+        const y = spec.yAt(x);
+        if (!Number.isFinite(y)) continue;
+        points.push([x, y]);
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+      if (!points.length) { minY = 0; maxY = 1; }
+      // 坐标轴适当包含 0 基准线，留白便于手绘猜测对比
+      let yMin = minY;
+      let yMax = maxY;
+      if (minY > 0 && minY < (maxY - minY) * 0.6 + 0.05) yMin = Math.min(minY, 0);
+      if (maxY < 0 && Math.abs(maxY) < Math.abs(minY - maxY) * 0.6 + 0.05) yMax = Math.max(maxY, 0);
+      const pad = Math.max(0.2, (yMax - yMin) * 0.12);
+      yMin -= pad;
+      yMax += pad;
+      return Object.assign({}, spec, {
+        points, yMin, yMax,
+        xTicks: boardNiceTicks(spec.xMin, spec.xMax, 5),
+        yTicks: boardNiceTicks(yMin, yMax, 4),
+      });
+    }
+
+    // 多项线线性插值：未画到的区间返回 null，绝不替学生脑补曲线。
+    function boardPolylineYAt(pts, x) {
+      if (!Array.isArray(pts) || pts.length < 2) return null;
+      const sorted = pts.filter((p) => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1])).slice().sort((a, b) => a[0] - b[0]);
+      if (sorted.length < 2) return null;
+      const xFirst = sorted[0][0];
+      const xLast = sorted[sorted.length - 1][0];
+      if (x < xFirst - 1e-9 || x > xLast + 1e-9) return null;
+      for (let i = 0; i < sorted.length - 1; i += 1) {
+        const a = sorted[i];
+        const b = sorted[i + 1];
+        if (x >= a[0] && x <= b[0]) {
+          if (Math.abs(b[0] - a[0]) < 1e-9) return a[1];
+          const r = (x - a[0]) / (b[0] - a[0]);
+          return a[1] + r * (b[1] - a[1]);
+        }
+      }
+      return sorted[sorted.length - 1][1];
+    }
+
+    const BOARD_BT_DIR_TEXT = { up: '往上走', down: '往下走', flat: '几乎走平' };
+
+    function boardComparePredictedCurve(userPts, curveKind, params, binCount) {
+      const curve = boardCurveCompute(curveKind, params);
+      const N = Math.max(4, Math.min(20, Number(binCount) || 10));
+      const dx = (curve.xMax - curve.xMin) / N;
+      const ySpan = Math.max(0.2, curve.yMax - curve.yMin);
+      // 用户手画抖动阈值略高（1.8% 量程），真曲线微升微降阈值更低（1% 量程）；只有“用户上/真下”或“用户下/真上”才判方向相反。
+      const userTol = ySpan * 0.018;
+      const trueTol = ySpan * 0.01;
+      const userDirOf = (dy) => (dy > userTol ? 'up' : dy < -userTol ? 'down' : 'flat');
+      const trueDirOf = (dy) => (dy > trueTol ? 'up' : dy < -trueTol ? 'down' : 'flat');
+      const bins = [];
+      for (let i = 0; i < N; i += 1) {
+        const bx0 = curve.xMin + i * dx;
+        const bx1 = bx0 + dx;
+        const u0x = bx0 + dx * 0.04;
+        const u1x = bx1 - dx * 0.04;
+        const uy0 = boardPolylineYAt(userPts, u0x);
+        const uy1 = boardPolylineYAt(userPts, u1x);
+        if (uy0 === null || uy1 === null) {
+          bins.push({ index: i, x0: bx0, x1: bx1, drawn: false, userDir: null, trueDir: null, mismatch: false });
+          continue;
+        }
+        const t0 = curve.yAt(u0x);
+        const t1 = curve.yAt(u1x);
+        const userDir = userDirOf(uy1 - uy0);
+        const trueDir = trueDirOf(t1 - t0);
+        const opposite = (userDir === 'up' && trueDir === 'down') || (userDir === 'down' && trueDir === 'up');
+        bins.push({ index: i, x0: bx0, x1: bx1, drawn: true, userDir, trueDir, mismatch: opposite });
+      }
+      const drawnBins = bins.filter((b) => b.drawn).length;
+      const segments = [];
+      if (drawnBins >= 2) {
+        for (const b of bins) {
+          if (!b.mismatch) continue;
+          const lastSeg = segments[segments.length - 1];
+          if (lastSeg && Math.abs(lastSeg.x1 - b.x0) < dx * 0.05 && lastSeg.userDir === b.userDir && lastSeg.trueDir === b.trueDir) {
+            lastSeg.x1 = b.x1;
+          } else {
+            segments.push({ x0: b.x0, x1: b.x1, userDir: b.userDir, trueDir: b.trueDir });
+          }
+        }
+        for (const seg of segments) {
+          seg.text = `横轴 ${boardFormatNum(seg.x0)} 到 ${boardFormatNum(seg.x1)} 这一段，你画的是${BOARD_BT_DIR_TEXT[seg.userDir]}，其实是${BOARD_BT_DIR_TEXT[seg.trueDir]}。`;
+        }
+      }
+      return {
+        bins, segments, drawnBins, totalBins: N, coverage: drawnBins / N,
+        tooLittle: drawnBins < 2,
+      };
+    }
+
+    // 梯度下降固定模型 L(w)=0.5(w−2)²+1，与后端提示词、仿真卡公式完全一致。
+    const BOARD_BT_GD_LOSS = (w) => 0.5 * (w - 2) * (w - 2) + 1;
+    const BOARD_BT_GD_GRAD = (w) => w - 2;
+
+    function boardGdSequence(params) {
+      const p = params && typeof params === 'object' ? params : {};
+      const w0 = Number.isFinite(Number(p.w0)) ? Math.min(8, Math.max(-8, Number(p.w0))) : 0;
+      const lr = Number.isFinite(Number(p.lr)) ? Math.min(4, Math.max(0.01, Number(p.lr))) : 0.5;
+      const steps = Math.round(Number.isFinite(Number(p.steps)) ? Math.min(30, Math.max(3, Number(p.steps))) : 12);
+      const wSeq = [w0];
+      let divergedNumeric = false;
+      for (let k = 1; k <= steps; k += 1) {
+        const prev = wSeq[k - 1];
+        const next = prev - lr * BOARD_BT_GD_GRAD(prev);
+        if (!Number.isFinite(next) || Math.abs(next) > 1e5) { divergedNumeric = true; break; }
+        wSeq.push(next);
+      }
+      let regime = 'converge-side';
+      if (Math.abs(lr - 1) < 1e-9) regime = 'one-step';
+      else if (lr < 1) regime = 'converge-side';
+      else if (lr < 2) regime = 'converge-oscillate';
+      else if (Math.abs(lr - 2) < 1e-9) regime = 'oscillate-forever';
+      else regime = 'diverge';
+      const regimeText = {
+        'one-step': '学习率恰好是 1：一步就跨到最低点 w = 2（对这个特定抛物线成立，换别的函数不保证一步到）。',
+        'converge-side': '0 < 学习率 < 1：每一步都踩在下降侧，步子温和地逼近谷底，不会跨过谷底。',
+        'converge-oscillate': '1 < 学习率 < 2：步子大，会跨过谷底冲到另一侧，但每步离谷底的距离在缩小（幅度乘 |1−η| < 1），来回摆动中收敛。',
+        'oscillate-forever': '学习率恰好是 2：因子 1−η = −1，位置每次都原样反弹到对称点，永远在原地两边跳，既不收敛也不飞出去。',
+        diverge: '学习率 > 2：因子 |1−η| > 1，每走一步离谷底越远，“越跳越远”（梯度爆炸/发散）。',
+      }[regime];
+      return { w0, lr, steps, wSeq, divergedNumeric, regime, regimeText };
+    }
+
+    function boardPidSimPoints(params) {
+      const p = params && typeof params === 'object' ? params : {};
+      const clamp = (v, lo, hi, d) => { const n = Number(v); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
+      const Kp = clamp(p.Kp, 0.05, 10, 1.6);
+      const Ki = clamp(p.Ki, 0.01, 8, 0.6);
+      const Kd = clamp(p.Kd, 0, 5, 0.25);
+      const span = 12;
+      const N = 240;
+      const dt = span / N;
+      let x1 = 0, x2 = 0, x3 = 0, peak = 0, unstable = false;
+      const deriv = (a, b, c) => [b, c, Ki * (1 - a) - Kp * b - (1 + Kd) * c];
+      const points = [];
+      for (let i = 0; i <= N; i += 1) {
+        const t = i * dt;
+        if (!Number.isFinite(x1) || Math.abs(x1) > 50) { unstable = true; break; }
+        points.push([t, x1]);
+        if (x1 > peak) peak = x1;
+        const k1 = deriv(x1, x2, x3);
+        const k2 = deriv(x1 + dt / 2 * k1[0], x2 + dt / 2 * k1[1], x3 + dt / 2 * k1[2]);
+        const k3 = deriv(x1 + dt / 2 * k2[0], x2 + dt / 2 * k2[1], x3 + dt / 2 * k2[2]);
+        const k4 = deriv(x1 + dt * k3[0], x2 + dt * k3[1], x3 + dt * k3[2]);
+        x1 += dt / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);
+        x2 += dt / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
+        x3 += dt / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]);
+      }
+      const stable = !unstable && Kp > Ki / (1 + Kd);
+      let settle = null;
+      if (stable && points.length) {
+        for (let i = 0; i < points.length; i += 1) {
+          let ok = true;
+          for (let j = i; j < points.length; j += 1) { if (Math.abs(points[j][1] - 1) > 0.02) { ok = false; break; } }
+          if (ok) { settle = points[i][0]; break; }
+        }
+      }
+      return {
+        points, span, Kp, Ki, Kd, peak, unstable, stable, settle,
+        stats: [
+          ['Kp / Ki / Kd', `${boardFormatNum(Kp)} / ${boardFormatNum(Ki)} / ${boardFormatNum(Kd)}`],
+          ['Routh 稳定判据', stable ? '稳定（Kp > Ki/(1+Kd)）' : '不稳定（阶跃发散）'],
+          ['超调量', unstable ? '发散' : `${boardFormatNum(Math.max(0, (peak - 1) * 100), 1)}%`],
+          ['±2% 调节时间', unstable ? '—' : (settle === null ? '12 s 内未进入' : `≈ ${boardFormatNum(settle)} s`)],
+        ],
+      };
+    }
+
+    // 仿真数据：所有坐标、读数、超调、收敛/发散全部由公式算出，绝不使用 LLM 编的数。
+    function boardSimCompute(simKind, params, stepIndex) {
+      const kind = ['gd', 'first', 'second', 'pid'].includes(simKind) ? simKind : 'second';
+      const p = params && typeof params === 'object' ? params : {};
+      if (kind === 'gd') {
+        const seq = boardGdSequence(p);
+        const totalSteps = seq.steps;
+        const k = stepIndex === undefined || stepIndex === null ? totalSteps : Math.max(0, Math.min(totalSteps, Math.round(Number(stepIndex) || 0)));
+        const wNow = seq.wSeq.length > k ? seq.wSeq[k] : seq.wSeq[seq.wSeq.length - 1];
+        const lossNow = BOARD_BT_GD_LOSS(wNow);
+        // 轨迹阶梯：竖直落到新损失，再水平走到新 w
+        const stair = [];
+        for (let i = 0; i < Math.min(k, seq.wSeq.length - 1); i += 1) {
+          const wa = seq.wSeq[i];
+          const wb = seq.wSeq[i + 1];
+          const la = BOARD_BT_GD_LOSS(wa);
+          const lb = BOARD_BT_GD_LOSS(wb);
+          if (!stair.length) stair.push([wa, la]);
+          stair.push([wa, lb], [wb, lb]);
+        }
+        if (k >= seq.wSeq.length - 1 && !seq.divergedNumeric && seq.wSeq.length) {
+          const wl = seq.wSeq[seq.wSeq.length - 1];
+          if (!stair.length) stair.push([wl, BOARD_BT_GD_LOSS(wl)]);
+        }
+        const allW = seq.wSeq.slice();
+        allW.push(2);
+        let xMin = Math.min(-0.6, ...allW.map((w) => w - 0.4));
+        let xMax = Math.max(4.6, ...allW.map((w) => w + 0.4));
+        xMin = Math.max(-30, xMin);
+        xMax = Math.min(40, xMax);
+        const curveParams = { a: 0.5, h: 2, k: 1, xMin, xMax };
+        const baseCurve = boardCurveCompute('quadratic', curveParams);
+        const stairVisible = stair.filter((pt) => Number.isFinite(pt[1]) && pt[1] <= baseCurve.yMax * 1.05 && pt[1] >= baseCurve.yMin);
+        const yPeak = Math.max(5, Math.min(baseCurve.yMax, ...stairVisible.map((pt) => pt[1]) + [baseCurve.yAt(xMin), baseCurve.yAt(xMax)]));
+        const yMax = Number.isFinite(yPeak) ? yPeak : baseCurve.yMax;
+        return {
+          kind: 'gd', title: '梯度下降 · 学习率实验', formulaText: 'L(w) = 0.5(w − 2)² + 1，L′(w) = w − 2，w_next = w − η·L′(w)',
+          xLabel: '权重 w', yLabel: '损失 L(w)',
+          curveKind: 'quadratic', curveParams, points: baseCurve.points, trajectory: stair,
+          xMin: baseCurve.xMin, xMax: baseCurve.xMax, yMin: 0, yMax: Math.max(4, baseCurve.yMin + (yMax - 0) * 1.15),
+          xTicks: boardNiceTicks(baseCurve.xMin, baseCurve.xMax, 5),
+          yTicks: boardNiceTicks(0, Math.max(4, yMax), 4),
+          currentPoint: [wNow, lossNow], step: k, totalSteps, maxStep: totalSteps,
+          stats: [['当前步数 k', `${k} / ${totalSteps}`], ['当前位置 w', boardFormatNum(wNow, 4)], ['当前损失 L(w)', boardFormatNum(lossNow, 4)], ['每步距离缩放 |1−η|', boardFormatNum(Math.abs(1 - seq.lr), 3)]],
+          regime: seq.regime, regimeText: seq.regimeText, diverged: seq.regime === 'diverge', lr: seq.lr, w0: seq.w0,
+        };
+      }
+      if (kind === 'first') {
+        const c = boardCurveCompute('first-step', { K: 1, T: p.T });
+        const totalSteps = 60;
+        const k = stepIndex === undefined || stepIndex === null ? totalSteps : Math.max(0, Math.min(totalSteps, Math.round(Number(stepIndex) || 0)));
+        const tNow = (k / totalSteps) * c.xMax;
+        return {
+          kind: 'first', title: '一阶惯性环节阶跃响应', formulaText: 'G(s) = 1/(Ts + 1)，y(t) = 1 − e^(−t/T)',
+          xLabel: '时间 t (s)', yLabel: '输出 y(t)', curveKind: 'first-step', curveParams: { K: 1, T: p.T },
+          points: c.points, trajectory: c.points.filter((pt) => pt[0] <= tNow + 1e-9),
+          xMin: c.xMin, xMax: c.xMax, yMin: c.yMin, yMax: c.yMax, xTicks: c.xTicks, yTicks: c.yTicks,
+          currentPoint: [tNow, c.yAt(tNow)], step: k, totalSteps,
+          stats: c.stats.concat([['当前时刻 t', `${boardFormatNum(tNow)} s`], ['当前输出 y', boardFormatNum(c.yAt(tNow), 4)]]),
+          regime: 'stable', regimeText: 'T 越大惯性越大：升到 63.2% 需要 1 个 T，升到 ±2% 约需 4T。', diverged: false,
+        };
+      }
+      if (kind === 'second') {
+        const c = boardCurveCompute('second-step', { zeta: p.zeta, wn: p.wn });
+        const totalSteps = 80;
+        const kk = stepIndex === undefined || stepIndex === null ? totalSteps : Math.max(0, Math.min(totalSteps, Math.round(Number(stepIndex) || 0)));
+        const tNow = (kk / totalSteps) * c.xMax;
+        return {
+          kind: 'second', title: '二阶系统 · 阻尼比与超调', formulaText: 'G(s) = ωn²/(s² + 2ζωn·s + ωn²)',
+          xLabel: '时间 t (s)', yLabel: '输出 y(t)', curveKind: 'second-step', curveParams: { zeta: p.zeta, wn: p.wn },
+          points: c.points, trajectory: c.points.filter((pt) => pt[0] <= tNow + 1e-9),
+          xMin: c.xMin, xMax: c.xMax, yMin: c.yMin, yMax: c.yMax, xTicks: c.xTicks, yTicks: c.yTicks,
+          currentPoint: [tNow, c.yAt(tNow)], step: kk, totalSteps,
+          stats: c.stats.concat([['当前时刻 t', `${boardFormatNum(tNow)} s`], ['当前输出 y', boardFormatNum(c.yAt(tNow), 4)]]),
+          regime: c.stats[2][1].startsWith('≈') ? 'no-overshoot' : 'overshoot',
+          regimeText: 'ζ 越小，超调越猛、振荡越明显；ωn 决定整体快慢。稳态值都是 1（单位阶跃）。', diverged: false,
+        };
+      }
+      const pid = boardPidSimPoints(p);
+      const totalSteps = 80;
+      const kp = stepIndex === undefined || stepIndex === null ? totalSteps : Math.max(0, Math.min(totalSteps, Math.round(Number(stepIndex) || 0)));
+      const tNow = (kp / totalSteps) * pid.span;
+      let maxY = 1.4;
+      for (const pt of pid.points) if (pt[1] > maxY && pt[1] < 10) maxY = pt[1];
+      maxY = Math.min(6, maxY * 1.12);
+      return {
+        kind: 'pid', title: 'PID 控制 · 比例积分微分', formulaText: '对象 G(s) = 1/[s(s+1)]，C(s) = Kp + Ki/s + Kd·s',
+        xLabel: '时间 t (s)', yLabel: '输出 y(t)', curveKind: 'second-step', curveParams: { zeta: 0.5, wn: 2 },
+        points: pid.points, trajectory: pid.points.filter((pt) => pt[0] <= tNow + 1e-9),
+        xMin: 0, xMax: pid.span, yMin: -0.2, yMax: maxY, xTicks: boardNiceTicks(0, pid.span, 6), yTicks: boardNiceTicks(-0.2, maxY, 4),
+        currentPoint: [tNow, pid.points.length ? boardPolylineYAt(pid.points, tNow) ?? 0 : 0], step: kp, totalSteps,
+        stats: pid.stats, regime: pid.stable ? 'pid-stable' : 'pid-unstable',
+        regimeText: '固定对象 G(s)=1/[s(s+1)]：P 管反应快慢，I 消除静差但加大会振荡甚至不稳，D 抑制超调。', diverged: !pid.stable,
+      };
+    }
+
+    function boardFeynmanSegments(text, marks) {
+      const s = String(text == null ? '' : text);
+      if (!s) return [];
+      const list = (Array.isArray(marks) ? marks : []).filter((m) => m && typeof m.quote === 'string' && m.quote && (m.status === 'ok' || m.status === 'wrong'));
+      const priority = list.slice().sort((a, b) => (a.status === b.status ? b.quote.length - a.quote.length : (a.status === 'wrong' ? -1 : 1)));
+      const used = [];
+      const chosen = [];
+      for (const m of priority) {
+        let from = 0;
+        while (from <= s.length) {
+          const idx = s.indexOf(m.quote, from);
+          if (idx < 0) break;
+          const end = idx + m.quote.length;
+          const overlap = used.some(([a, b]) => idx < b && end > a);
+          if (!overlap) {
+            used.push([idx, end]);
+            chosen.push({ start: idx, end, status: m.status, note: String(m.note || '') });
+            break;
+          }
+          from = idx + 1;
+        }
+      }
+      chosen.sort((a, b) => a.start - b.start);
+      const out = [];
+      let cursor = 0;
+      for (const c of chosen) {
+        if (c.start > cursor) out.push({ text: s.slice(cursor, c.start), status: null, note: '' });
+        out.push({ text: s.slice(c.start, c.end), status: c.status, note: c.note });
+        cursor = c.end;
+      }
+      if (cursor < s.length) out.push({ text: s.slice(cursor), status: null, note: '' });
+      return out;
+    }
+
+    // 导出讲义：只含老师板书与笔记，绝不包含学生圈选提问、卡点、讲一遍原话（保护隐私，可直接发给别人）。
+    function boardLessonBlocksMarkdown(courseTitle, lessonTitle, intro, blocks, notes, correctionsMap) {
+      const lines = [`# ${courseTitle || '白板导师讲义'}`, '', `## ${lessonTitle || '本节板书'}`, ''];
+      if (intro) lines.push(`> ${intro}`, '');
+      const typeLabel = { text: '', formula: '', curve: '【图】', predict: '【先猜后画】', sim: '【动手实验】', check: '【随堂思考】', note: '' };
+      const blArr = Array.isArray(blocks) ? blocks : [];
+      for (let bi = 0; bi < blArr.length; bi += 1) {
+        const b = blArr[bi];
+        const fix = correctionsMap && correctionsMap[bi] && typeof correctionsMap[bi] === 'object' ? correctionsMap[bi] : null;
+        if (!b || !b.type) continue;
+        if (b.type === 'text') lines.push(fix ? `~~${b.text}~~` : b.text, '');
+        else if (b.type === 'formula') {
+          if (fix) lines.push(`> ~~原式（核对后划掉留痕）：${b.latex}~~`);
+          lines.push(`$$${b.latex}$$`);
+          if (b.label) lines.push(`（${b.label}）`);
+          if (b.note) lines.push(b.crossed ? `> ⚠️ 常见错解辨析：${b.note}` : `> 旁注：${b.note}`);
+          lines.push('');
+        }
+        else if (b.type === 'curve') {
+          const c = boardCurveCompute(b.curveKind, b.params);
+          lines.push(`**${typeLabel.curve} ${b.caption || c.formulaText}**`, '', `- 模型：${c.formulaText}`, `- 横轴：${b.xLabel || 'x'}，纵轴：${b.yLabel || 'y'}`, '');
+        } else if (b.type === 'predict') {
+          const c = boardCurveCompute(b.curveKind, b.params);
+          lines.push(`**${typeLabel.predict} ${b.question}**`, '', `- 参考模型：${c.formulaText}`, '');
+          if (b.answerNote) lines.push(`> 要点：${b.answerNote}`, '');
+        } else if (b.type === 'sim') {
+          const s = boardSimCompute(b.simKind, b.params);
+          lines.push(`**${typeLabel.sim} ${b.caption || s.title}**`, '', `- 模型：${s.formulaText}`, '');
+          if (b.prompt) lines.push(`- 观察提示：${b.prompt}`, '');
+        } else if (b.type === 'check') {
+          lines.push(`**${typeLabel.check} ${b.question}**`, '');
+          if (Array.isArray(b.options) && b.options.length) {
+            b.options.forEach((opt, i) => lines.push(`${'ABCD'[i]}. ${opt}`));
+          }
+          lines.push(`- 参考答案：${b.answer || ''}`);
+          if (b.explanation) lines.push(`- 解析：${b.explanation}`);
+          lines.push('');
+        } else if (b.type === 'note') {
+          const tag = b.tone === 'term' ? '术语' : b.tone === 'key' ? '记住' : '易错';
+          lines.push(`> **[${tag}] ${b.title || ''}** ${fix ? `~~${b.text || ''}~~` : (b.text || '')}`, '');
+        }
+        if (fix) {
+          lines.push('> ✅ **核对后订正**：');
+          if (fix.latex) lines.push(`> $$${fix.latex}$$`);
+          if (fix.text) lines.push(`> ${fix.text}`);
+          lines.push('');
+        }
+      }
+      const n = notes && typeof notes === 'object' ? notes : {};
+      if ((n.words && n.words.length) || (n.learned && n.learned.length) || (n.careful && n.careful.length)) {
+        lines.push('---', '', '## 课后笔记（本节小抄）', '');
+        if (n.words && n.words.length) {
+          lines.push('### 关键词', '');
+          for (const w of n.words) {
+            lines.push(`- **${w.word}${w.en ? `（${w.en}）` : ''}**：${w.def}${w.tex ? ` \` ${w.tex} \`` : ''}`);
+          }
+          lines.push('');
+        }
+        if (n.learned && n.learned.length) {
+          lines.push('### 这节课弄清楚的结论', '');
+          for (const item of n.learned) lines.push(`- ${item}`);
+          lines.push('');
+        }
+        if (n.careful && n.careful.length) {
+          lines.push('### 易错与适用边界', '');
+          for (const item of n.careful) lines.push(`- ${item}`);
+          lines.push('');
+        }
+      }
+      return lines.join('\n');
+    }
+
+    function boardSvgMarkupFromPoints(opts) {
+      const o = opts || {};
+      const W = 460, H = 270;
+      const ml = 46, mr = 16, mt = 18, mb = 34;
+      const pw = W - ml - mr, ph = H - mt - mb;
+      const xMin = Number(o.xMin) || 0, xMax = Number.isFinite(Number(o.xMax)) ? Number(o.xMax) : xMin + 1;
+      const yMin = Number(o.yMin) || 0, yMax = Number.isFinite(Number(o.yMax)) ? Number(o.yMax) : yMin + 1;
+      const sx = (x) => ml + ((x - xMin) / Math.max(1e-9, xMax - xMin)) * pw;
+      const sy = (y) => mt + ph - ((Math.max(yMin, Math.min(yMax, y)) - yMin) / Math.max(1e-9, yMax - yMin)) * ph;
+      const pathOf = (pts) => pts.map((p, i) => `${i ? 'L' : 'M'}${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(' ');
+      const xt = Array.isArray(o.xTicks) && o.xTicks.length ? o.xTicks : boardNiceTicks(xMin, xMax, 5);
+      const yt = Array.isArray(o.yTicks) && o.yTicks.length ? o.yTicks : boardNiceTicks(yMin, yMax, 4);
+      const parts = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:560px;height:auto;display:block;background:#fffdf9;border-radius:8px">`, `<defs><clipPath id="btpc"><rect x="${ml}" y="${mt}" width="${pw}" height="${ph}"/></clipPath></defs>`];
+      for (const x of xt) parts.push(`<line x1="${sx(x).toFixed(1)}" y1="${mt}" x2="${sx(x).toFixed(1)}" y2="${mt + ph}" stroke="#e8e2d5" stroke-width="1"/><text x="${sx(x).toFixed(1)}" y="${mt + ph + 16}" font-size="10" text-anchor="middle" fill="#666">${boardEscHtml(boardFormatNum(x))}</text>`);
+      for (const y of yt) parts.push(`<line x1="${ml}" y1="${sy(y).toFixed(1)}" x2="${ml + pw}" y2="${sy(y).toFixed(1)}" stroke="#e8e2d5" stroke-width="1"/><text x="${ml - 6}" y="${sy(y) + 3.5}" font-size="10" text-anchor="end" fill="#666">${boardEscHtml(boardFormatNum(y))}</text>`);
+      if (yMin < 0 && yMax > 0) parts.push(`<line x1="${ml}" y1="${sy(0).toFixed(1)}" x2="${ml + pw}" y2="${sy(0).toFixed(1)}" stroke="#9b9486" stroke-width="1.2"/>`);
+      if (xMin < 0 && xMax > 0) parts.push(`<line x1="${sx(0).toFixed(1)}" y1="${mt}" x2="${sx(0).toFixed(1)}" y2="${mt + ph}" stroke="#9b9486" stroke-width="1.2"/>`);
+      parts.push(`<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="none" stroke="#c9c2b2"/>`);
+      if (o.formula) parts.push(`<text x="${ml + 6}" y="${mt + 13}" font-size="11" fill="#555">${boardEscHtml(o.formula)}</text>`);
+      parts.push(`<g clip-path="url(#btpc)">`);
+      if (Array.isArray(o.trajectory) && o.trajectory.length) parts.push(`<path d="${pathOf(o.trajectory)}" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4 3"/>`);
+      if (Array.isArray(o.points) && o.points.length) parts.push(`<path d="${pathOf(o.points)}" fill="none" stroke="${o.color || '#2b6cb0'}" stroke-width="2.6"/>`);
+      if (o.currentPoint) parts.push(`<circle cx="${sx(o.currentPoint[0]).toFixed(1)}" cy="${sy(o.currentPoint[1]).toFixed(1)}" r="4.5" fill="#e67e22" stroke="#fff" stroke-width="1.5"/>`);
+      parts.push('</g>');
+      parts.push(`<text x="${ml + pw / 2}" y="${H - 4}" font-size="10.5" text-anchor="middle" fill="#555">${boardEscHtml(o.xLabel || 'x')}</text>`);
+      parts.push(`<text x="12" y="${mt - 3}" font-size="10.5" fill="#555">${boardEscHtml(o.yLabel || 'y')}</text>`);
+      parts.push('</svg>');
+      return parts.join('');
+    }
+
+    function boardTexBlockHtml(tex, inline) {
+      const ast = boardTexToAst(tex);
+      if (ast.ok) return `<span style="display:${inline ? 'inline-block' : 'block'};margin:${inline ? '0' : '6px 0'};font-size:${inline ? '1.15em' : '1.3em'}"><math xmlns="http://www.w3.org/1998/MathML" display="${inline ? 'inline' : 'block'}">${ast.nodes.map(boardAstToHtmlString).join('')}</math></span>`;
+      return `<code style="font-family:Georgia,serif;background:rgba(127,127,127,.1);padding:2px 5px;border-radius:4px">${boardEscHtml(tex)}</code>`;
+    }
+
+    function boardRichHtmlInline(text) {
+      return boardRichTextTokens(text).map((tok) => {
+        if (tok.kind === 'bold') return `<strong>${boardRichHtmlInlinePlain(tok.text)}</strong>`;
+        if (tok.kind === 'math') return boardTexBlockHtml(tok.text, true);
+        return boardRichHtmlInlinePlain(tok.text);
+      }).join('');
+    }
+
+    function boardRichHtmlInlinePlain(text) {
+      return boardEscHtml(text).replace(/\n/g, '<br>');
+    }
+
+    function boardLessonBlocksHtml(courseTitle, lessonTitle, intro, blocks, notes, correctionsMap) {
+      const parts = [];
+      parts.push('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">');
+      parts.push(`<title>${boardEscHtml(lessonTitle || '白板讲义')} · ${boardEscHtml(courseTitle || '白板导师')}</title>`);
+      parts.push(`<style>body{max-width:840px;margin:0 auto;padding:28px 18px 60px;background:#fbf9f3;color:#20242b;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}h1{font-size:22px;margin:0 0 6px}h2{font-size:19px;margin:18px 0 8px}h3{font-size:15px;margin:14px 0 6px}.card{background:#fffdf9;border:1px solid #e4dcc8;border-radius:10px;padding:12px 15px;margin:10px 0}.frow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(140px,.9fr);gap:12px;align-items:center;margin:8px 0}.note{font-family:"Kaiti SC","STKaiti","KaiTi",serif;color:#c83228;font-size:14px;border-left:2px solid rgba(200,50,40,.3);padding-left:9px}.cross{text-decoration:line-through;text-decoration-color:#d43b2e;text-decoration-thickness:2px}details{margin:4px 0}summary{cursor:pointer}ul{margin:4px 0;padding-left:20px}.meta{color:#777;font-size:12px}.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;background:#efe8d8;color:#5c4a2a;margin-bottom:6px}@media(max-width:640px){.frow{grid-template-columns:1fr}}</style></head><body>`);
+      parts.push(`<div class="meta">白板导师讲义（仅含公开板书与课后笔记，不含提问与错题记录） · ${new Date().toISOString().slice(0, 10)}</div>`);
+      parts.push(`<h1>${boardEscHtml(courseTitle || '白板导师讲义')}</h1><h2>${boardEscHtml(lessonTitle || '本节板书')}</h2>`);
+      if (intro) parts.push(`<p class="meta">${boardRichHtmlInline(intro)}</p>`);
+      const hArr = Array.isArray(blocks) ? blocks : [];
+      for (let bi = 0; bi < hArr.length; bi += 1) {
+        const b = hArr[bi];
+        const fix = correctionsMap && correctionsMap[bi] && typeof correctionsMap[bi] === 'object' ? correctionsMap[bi] : null;
+        if (!b || !b.type) continue;
+        if (b.type === 'text') parts.push(`<div class="card${fix ? ' cross' : ''}" data-export-crossed="${fix ? '1' : '0'}">${boardRichHtmlInline(b.text)}</div>`);
+        else if (b.type === 'formula') {
+          parts.push(`<div class="card frow"><div class="${(b.crossed || fix) ? 'cross' : ''}">${b.label ? `<div class="meta">${boardEscHtml(b.label)}</div>` : ''}${boardTexBlockHtml(b.latex, false)}</div>${b.note ? `<div class="note">${boardRichHtmlInline(b.note)}</div>` : '<div></div>'}</div>`);
+          if (fix) parts.push(`<div class="card" style="border-left:4px solid #24804b"><span class="tag">✎ 核对后订正（原行已划掉留痕）</span><div>${boardTexBlockHtml(fix.latex || '', true)}</div><div>${boardRichHtmlInline(fix.text || '')}</div></div>`);
+        }
+        else if (b.type === 'curve') {
+          const c = boardCurveCompute(b.curveKind, b.params);
+          parts.push(`<div class="card"><b>${boardEscHtml(b.caption || '曲线图')}</b>${boardSvgMarkupFromPoints({ points: c.points, xMin: c.xMin, xMax: c.xMax, yMin: c.yMin, yMax: c.yMax, xTicks: c.xTicks, yTicks: c.yTicks, xLabel: b.xLabel || 'x', yLabel: b.yLabel || 'y', formula: c.formulaText })}</div>`);
+        } else if (b.type === 'predict') {
+          const c = boardCurveCompute(b.curveKind, b.params);
+          parts.push(`<div class="card"><span class="tag">先猜后画 · 揭晓版</span><div><b>${boardEscHtml(b.question)}</b></div>${boardSvgMarkupFromPoints({ points: c.points, xMin: c.xMin, xMax: c.xMax, yMin: c.yMin, yMax: c.yMax, xTicks: c.xTicks, yTicks: c.yTicks, xLabel: b.xLabel || 'x', yLabel: b.yLabel || 'y', formula: c.formulaText })}${b.answerNote ? `<p>${boardRichHtmlInline(b.answerNote)}</p>` : ''}</div>`);
+        } else if (b.type === 'sim') {
+          const s = boardSimCompute(b.simKind, b.params);
+          parts.push(`<div class="card"><span class="tag">动手实验 · 默认参数静态图</span><div><b>${boardEscHtml(b.caption || s.title)}</b></div><div class="meta">模型：${boardEscHtml(s.formulaText)}</div>${boardSvgMarkupFromPoints({ points: s.points, trajectory: s.trajectory, currentPoint: s.currentPoint, xMin: s.xMin, xMax: s.xMax, yMin: s.yMin, yMax: s.yMax, xTicks: s.xTicks, yTicks: s.yTicks, xLabel: s.xLabel, yLabel: s.yLabel })}${b.prompt ? `<p>${boardRichHtmlInline(b.prompt)}</p>` : ''}</div>`);
+        } else if (b.type === 'check') {
+          const optsHtml = (Array.isArray(b.options) && b.options.length) ? `<ol type="A">${b.options.map((o) => `<li>${boardRichHtmlInline(o)}</li>`).join('')}</ol>` : '';
+          parts.push(`<div class="card"><span class="tag">随堂思考</span><div><b>${boardRichHtmlInline(b.question)}</b></div>${optsHtml}<details><summary>看参考答案与解析</summary><p>参考答案：${boardRichHtmlInline(b.answer || '')}</p><p>${boardRichHtmlInline(b.explanation || '')}</p></details></div>`);
+        } else if (b.type === 'note') {
+          const color = b.tone === 'term' ? '#2563eb' : b.tone === 'key' ? '#d97706' : '#c83228';
+          parts.push(`<div class="card" style="border-left:4px solid ${color}"><b>${boardEscHtml(b.title || '')}</b><div class="${fix ? 'cross' : ''}">${boardRichHtmlInline(b.text || '')}</div></div>`);
+        }
+        if (fix && b.type !== 'formula') parts.push(`<div class="card" style="border-left:4px solid #24804b"><span class="tag">✎ 核对后订正（原行已划掉留痕）</span><div>${fix.latex ? boardTexBlockHtml(fix.latex, true) : ''}</div><div>${boardRichHtmlInline(fix.text || '')}</div></div>`);
+      }
+      const n = notes && typeof notes === 'object' ? notes : {};
+      if ((n.words && n.words.length) || (n.learned && n.learned.length) || (n.careful && n.careful.length)) {
+        parts.push('<h3>课后笔记（本节小抄）</h3>');
+        if (n.words && n.words.length) parts.push(`<div class="card"><b>关键词</b><ul>${n.words.map((w) => `<li><b>${boardEscHtml(w.word)}${w.en ? `（${boardEscHtml(w.en)}）` : ''}</b>：${boardEscHtml(w.def)}${w.tex ? ' ' + boardTexBlockHtml(w.tex, true) : ''}</li>`).join('')}</ul></div>`);
+        if (n.learned && n.learned.length) parts.push(`<div class="card"><b>核心结论</b><ul>${n.learned.map((x) => `<li>${boardRichHtmlInline(x)}</li>`).join('')}</ul></div>`);
+        if (n.careful && n.careful.length) parts.push(`<div class="card"><b>易错与边界</b><ul>${n.careful.map((x) => `<li>${boardRichHtmlInline(x)}</li>`).join('')}</ul></div>`);
+      }
+      parts.push('<p class="meta">模型公式与数值曲线由白板导师按固定方程计算绘制；离线单文件可直接保存分享。</p>');
+      parts.push('</body></html>');
+      return parts.join('');
+    }
+
+    // ── 课程教程方式纯函数（只操作数据与本机 localStorage，绝不触碰任何外部台账）──
+    const BOARD_SRS_INTERVALS = [1, 3, 7, 14, 30];
+    const BOARD_RECALL_TIER_MIN = { remember: 2, fuzzy: 6, forgot: 12 };
+    const BOARD_LESSON_KINDS_LOCAL = ['idea', 'solve', 'make', 'past', 'keep'];
+
+    function boardPad2Local(n) { return String(n).padStart(2, '0'); }
+
+    function boardLocalDayKey(d) {
+      const dt = d instanceof Date ? d : (d ? new Date(d) : new Date());
+      if (Number.isNaN(dt.getTime())) return '1970-01-01';
+      return dt.getFullYear() + '-' + boardPad2Local(dt.getMonth() + 1) + '-' + boardPad2Local(dt.getDate());
+    }
+
+    function boardParseDayKey(key) {
+      const m = String(key || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return null;
+      const dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0, 0);
+      return Number.isNaN(dt.getTime()) ? null : dt;
+    }
+
+    function boardAddDaysKey(dayKey, days) {
+      const dt = boardParseDayKey(dayKey) || boardParseDayKey(boardLocalDayKey());
+      dt.setDate(dt.getDate() + (Math.round(Number(days)) || 0));
+      return boardLocalDayKey(dt);
+    }
+
+    function boardDayDiff(fromKey, toKey) {
+      const a = boardParseDayKey(fromKey), b = boardParseDayKey(toKey);
+      if (!a || !b) return 0;
+      return Math.round((b.getTime() - a.getTime()) / 86400000);
+    }
+
+    function boardSrsBaseKey(entry) {
+      const e = entry || {};
+      return String(e.key || (String(e.courseId || '') + ':' + String(e.lessonId || '') + ':' + String(e.blockIndex == null ? '' : e.blockIndex) + ':' + String(e.question || '').slice(0, 48)));
+    }
+
+    function boardIsValidDayKey(k) { return /^\d{4}-\d{2}-\d{2}$/.test(String(k || '')); }
+
+    // 阶梯规则：1/3/7/14/30 天；答对晋级，答错归 0 明天重来；同一题当天重复点或刚错又改对都不洗掉“今天错过”
+    function boardSrsTransition(prev, isCorrect, todayKey, source) {
+      const today = boardIsValidDayKey(todayKey) ? todayKey : boardLocalDayKey();
+      const cur = prev && typeof prev === 'object' ? prev : {};
+      const hadPrev = Boolean(prev && prev.id);
+      let step = Number.isFinite(Number(cur.stepIndex)) ? Math.min(BOARD_SRS_INTERVALS.length - 1, Math.max(0, Math.round(Number(cur.stepIndex)))) : 0;
+      const lastWrongDay = cur.lastWrongDay || '';
+      const wrongToday = lastWrongDay === today;
+      const src = source === 'review' ? 'review' : 'practice';
+
+      if (src === 'practice' && cur.lastPracticeDay === today) {
+        if (!isCorrect) {
+          return { stepIndex: 0, dueDay: boardAddDaysKey(today, 1), lastResult: 'wrong', lastPracticeDay: today, lastWrongDay: today, lastReviewDay: cur.lastReviewDay || '' };
+        }
+        return { stepIndex: step, dueDay: cur.dueDay || boardAddDaysKey(today, 1), lastResult: wrongToday ? 'wrong' : 'right', lastPracticeDay: today, lastWrongDay: lastWrongDay, lastReviewDay: cur.lastReviewDay || '' };
+      }
+      if (isCorrect) {
+        if (wrongToday && cur.lastResult === 'wrong') {
+          return { stepIndex: 0, dueDay: boardAddDaysKey(today, 1), lastResult: 'wrong', lastPracticeDay: src === 'practice' ? today : (cur.lastPracticeDay || ''), lastWrongDay: lastWrongDay, lastReviewDay: cur.lastReviewDay || '' };
+        }
+        const nextStep = hadPrev ? Math.min(BOARD_SRS_INTERVALS.length - 1, step + 1) : 0;
+        return {
+          stepIndex: nextStep,
+          dueDay: boardAddDaysKey(today, BOARD_SRS_INTERVALS[nextStep]),
+          lastResult: 'right',
+          lastPracticeDay: src === 'practice' ? today : (cur.lastPracticeDay || ''),
+          lastWrongDay: lastWrongDay,
+          lastReviewDay: src === 'review' ? today : (cur.lastReviewDay || ''),
+        };
+      }
+      return {
+        stepIndex: 0,
+        dueDay: boardAddDaysKey(today, 1),
+        lastResult: 'wrong',
+        lastPracticeDay: src === 'practice' ? today : (cur.lastPracticeDay || ''),
+        lastWrongDay: today,
+        lastReviewDay: src === 'review' ? today : (cur.lastReviewDay || ''),
+      };
+    }
+
+    function boardSrsCleanItem(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const question = String(raw.question || '').slice(0, 500);
+      const options = (Array.isArray(raw.options) ? raw.options : []).map((x) => String(x).slice(0, 240)).slice(0, 4);
+      const answer = String(raw.answer || '').trim().toUpperCase();
+      if (!question || options.length !== 4 || !'ABCD'.includes(answer) || answer.length !== 1) return null;
+      const dueDay = boardIsValidDayKey(raw.dueDay) ? raw.dueDay : boardLocalDayKey();
+      const stepIndex = Math.min(BOARD_SRS_INTERVALS.length - 1, Math.max(0, Math.round(Number(raw.stepIndex) || 0)));
+      const item = {
+        id: String(raw.id || ('srs_' + boardSrsBaseKey(raw).replace(/[^a-zA-Z0-9_]/g, '_').slice(0, 48))),
+        key: boardSrsBaseKey(raw),
+        courseId: String(raw.courseId || '').slice(0, 80),
+        courseTitle: String(raw.courseTitle || '').slice(0, 120),
+        lessonId: String(raw.lessonId || '').slice(0, 80),
+        lessonTitle: String(raw.lessonTitle || '').slice(0, 120),
+        blockIndex: raw.blockIndex === null || raw.blockIndex === undefined ? null : raw.blockIndex,
+        question, options, answer,
+        explanation: String(raw.explanation || '').slice(0, 700),
+        stepIndex, dueDay,
+        lastResult: raw.lastResult === 'wrong' ? 'wrong' : (raw.lastResult === 'right' ? 'right' : ''),
+        lastPracticeDay: boardIsValidDayKey(raw.lastPracticeDay) ? raw.lastPracticeDay : '',
+        lastWrongDay: boardIsValidDayKey(raw.lastWrongDay) ? raw.lastWrongDay : '',
+        lastReviewDay: boardIsValidDayKey(raw.lastReviewDay) ? raw.lastReviewDay : '',
+        createdAt: Number(raw.createdAt) || Date.now(),
+      };
+      return item;
+    }
+
+    function boardNormalizeSrsList(raw) {
+      if (!Array.isArray(raw)) return [];
+      const out = [], seen = new Set();
+      for (const r of raw) {
+        const it = boardSrsCleanItem(r);
+        if (!it || seen.has(it.key)) continue;
+        seen.add(it.key);
+        out.push(it);
+        if (out.length >= 300) break;
+      }
+      return out;
+    }
+
+    function boardSrsUpsertFromAnswer(list, entry, isCorrect, todayKey) {
+      const cleanList = boardNormalizeSrsList(list);
+      const base = boardSrsCleanItem(Object.assign({}, entry, { key: boardSrsBaseKey(entry), dueDay: (entry && entry.dueDay) || (boardIsValidDayKey(todayKey) ? todayKey : boardLocalDayKey()) }));
+      if (!base) return cleanList;
+      const idx = cleanList.findIndex((it) => it.key === base.key);
+      if (idx < 0) {
+        const st = boardSrsTransition(null, Boolean(isCorrect), todayKey, 'practice');
+        return [Object.assign({}, base, st)].concat(cleanList).slice(0, 300);
+      }
+      const cur = cleanList[idx];
+      const st = boardSrsTransition(cur, Boolean(isCorrect), todayKey, 'practice');
+      const merged = Object.assign({}, cur, {
+        courseTitle: base.courseTitle || cur.courseTitle,
+        lessonTitle: base.lessonTitle || cur.lessonTitle,
+        explanation: base.explanation || cur.explanation,
+      }, st);
+      const next = cleanList.slice();
+      next[idx] = merged;
+      return next;
+    }
+
+    function boardSrsApplyReview(list, id, isCorrect, todayKey) {
+      const cleanList = boardNormalizeSrsList(list);
+      return cleanList.map((it) => {
+        if (it.id !== id) return it;
+        return Object.assign({}, it, boardSrsTransition(it, Boolean(isCorrect), todayKey, 'review'));
+      });
+    }
+
+    function boardSrsDueItems(list, todayKey, courseId) {
+      const today = boardIsValidDayKey(todayKey) ? todayKey : boardLocalDayKey();
+      return boardNormalizeSrsList(list).filter((it) => it.dueDay <= today && (!courseId || it.courseId === courseId))
+        .sort((a, b) => (a.dueDay < b.dueDay ? -1 : a.dueDay > b.dueDay ? 1 : a.createdAt - b.createdAt));
+    }
+
+    function boardLessonDisplayMinutes(l) {
+      if (!l || typeof l !== 'object') return 15;
+      if (BOARD_RECALL_TIER_MIN[l.recallTier]) {
+        const tm = Number(l.tierMinutes);
+        return Number.isFinite(tm) && tm > 0 ? Math.round(tm) : BOARD_RECALL_TIER_MIN[l.recallTier];
+      }
+      const m = Number(l.minutes);
+      return Number.isFinite(m) && m > 0 ? Math.round(m) : 15;
+    }
+
+    function boardAssignLessonDays(lessons, perDay) {
+      const per = Math.max(1, Math.round(Number(perDay) || 3));
+      return (Array.isArray(lessons) ? lessons : []).map((l, i) => {
+        const d = Number(l && l.day);
+        const day = Number.isFinite(d) && d >= 1 ? Math.round(d) : Math.floor(i / per) + 1;
+        return Object.assign({}, l, { day });
+      });
+    }
+
+    // 三堆第一步摸底汇总：不打分，只把每块归入还记得/有点忘/忘光了，允许用户手动改堆
+    function boardRecallBucketsSummary(items) {
+      const src = Array.isArray(items) ? items : [];
+      const buckets = { remember: [], fuzzy: [], forgot: [] };
+      const details = [];
+      for (const it of src) {
+        if (!it || !it.concept) continue;
+        let b = ['remember', 'fuzzy', 'forgot'].includes(it.bucket) ? it.bucket : '';
+        if (!b) b = it.forgotClicked ? 'forgot' : '';
+        if (!b) continue;
+        buckets[b].push(String(it.concept).slice(0, 60));
+        details.push({
+          id: String(it.id || ''),
+          concept: String(it.concept).slice(0, 60),
+          bucket: b,
+          firstStepRef: it.forgotClicked ? String(it.firstStepRef || '').slice(0, 200) : '',
+          userFirstStep: String(it.userFirstStep || '').slice(0, 200),
+        });
+      }
+      return {
+        mode: 'recall', skipped: false, total: details.length,
+        buckets,
+        counts: { remember: buckets.remember.length, fuzzy: buckets.fuzzy.length, forgot: buckets.forgot.length },
+        items: details,
+      };
+    }
+
+    // 速通先过 / 先放下手动挪块（已讲过或已备板书的课受保护，不可挪进放下堆）
+    function boardMoveSprintBlock(course, blockId, toActive) {
+      if (!course || typeof course !== 'object') return course;
+      const lessons = Array.isArray(course.lessons) ? course.lessons : [];
+      const deferred = Array.isArray(course.deferredLessons) ? course.deferredLessons : [];
+      if (toActive) {
+        const target = deferred.find((d) => d.id === blockId || d.title === blockId);
+        if (!target) return course;
+        const nl = Object.assign({}, target, {
+          id: target.id && !lessons.some((x) => x.id === target.id) ? target.id : String(target.id || 'l') + '_act' + lessons.length,
+          day: Number(target.day) || (lessons.length ? Number(lessons[lessons.length - 1].day || 1) : 1),
+        });
+        const remainingDef = deferred.filter((d) => !(d.id === blockId || d.title === blockId));
+        return Object.assign({}, course, { lessons: lessons.concat([nl]), deferredLessons: remainingDef, updatedAt: Date.now() });
+      }
+      const target = lessons.find((l) => l.id === blockId || l.title === blockId);
+      if (!target || lessons.length <= 1) return course;
+      const taught = (course.taughtLessonIds || []).includes(target.id) || (course.completedLessonIds || []).includes(target.id) || Boolean(course.boards && course.boards[target.id]);
+      if (taught) return course;
+      const nl = lessons.filter((l) => l.id !== target.id);
+      const defItem = Object.assign({}, target);
+      return Object.assign({}, course, { lessons: nl, deferredLessons: deferred.concat([defItem]).slice(0, 20), updatedAt: Date.now() });
+    }
+
+    // 考前这一页：汇总三堆每块第一步 + 速通先过要点与先放下块的第一步提示
+    function boardBuildExamOnePage(course) {
+      const c = course && typeof course === 'object' ? course : {};
+      const lessons = Array.isArray(c.lessons) ? c.lessons : [];
+      const deferred = Array.isArray(c.deferredLessons) ? c.deferredLessons : [];
+      const sections = [];
+      const isRecall = Boolean(c.recallCourse || (c.diag && c.diag.mode === 'recall'));
+      const tierTag = (l) => l.recallTier === 'remember' ? '还记得 · 约2分钟' : l.recallTier === 'fuzzy' ? '有点忘 · 约6分钟' : l.recallTier === 'forgot' ? '忘光了 · 约12分钟' : '';
+
+      if (isRecall) {
+        const items = lessons.map((l) => ({
+          title: l.title, tag: tierTag(l) || '复习块',
+          firstStep: l.firstStep || (l.points && l.points[0]) || l.goal || '',
+          points: (l.points || []).slice(0, 3),
+        })).filter((x) => x.firstStep);
+        if (items.length) sections.push({ key: 'recall', heading: '每一块的第一步（按三堆节奏过完收在这里）', items });
+      }
+      if (c.subMode === 'sprint' || deferred.length) {
+        const activeItems = lessons.filter((l) => l.firstStep).map((l) => ({
+          title: l.title, tag: l.estPoints ? ('约 ' + l.estPoints + ' 分' + (l.pointsBasis === 'paper' ? '（按材料分值）' : '（导师估分）')) : '',
+          firstStep: l.firstStep, points: (l.points || []).slice(0, 3),
+        }));
+        if (activeItems.length) sections.push({ key: 'sprint-active', heading: '先过哪几块：要点与第一步', items: activeItems });
+        const defItems = deferred.map((d) => ({
+          title: d.title, tag: '先放下 · 只记第一步' + (d.estPoints ? '（约 ' + d.estPoints + ' 分' + (d.pointsBasis === 'paper' ? '·卷面' : '·导师估分') + '）' : ''),
+          firstStep: d.firstStep || (d.points && d.points[0]) || d.goal || '', points: (d.points || []).slice(0, 2),
+        })).filter((x) => x.firstStep);
+        if (defItems.length) sections.push({ key: 'sprint-deferred', heading: '先放下哪几块（第一步提示汇总在这，考前扫一眼）', items: defItems });
+      }
+      if (!sections.length) {
+        const general = lessons.filter((l) => l.firstStep).map((l) => ({
+          title: l.title, tag: (l.day ? '第' + l.day + '天 · ' : '') + boardLessonDisplayMinutes(l) + '分钟',
+          firstStep: l.firstStep, points: (l.points || []).slice(0, 2),
+        }));
+        if (general.length) sections.push({ key: 'general', heading: '全路线各节第一步速查', items: general });
+      }
+
+      const day = boardLocalDayKey();
+      const lines = ['# ' + (c.title || c.topic || '白板课程') + ' · 考前这一页', '', '> 整理日期：' + day + '。只收课程里的第一步与要点供回忆提示，不代表已掌握。'];
+      for (const sec of sections) {
+        lines.push('', '## ' + sec.heading, '');
+        sec.items.forEach((it, i) => {
+          lines.push((i + 1) + '. **' + it.title + '**' + (it.tag ? '（' + it.tag + '）' : '') + '：第一步 — ' + it.firstStep);
+          if (it.points && it.points.length) lines.push('   - 抓手：' + it.points.join(' / '));
+        });
+      }
+      return { day, sections, hasContent: sections.length > 0 && sections.some((s) => s.items.length > 0), text: lines.join('\n') };
+    }
+
+    // 整门课小抄：汇总已备好板书的新词/结论/易错 + 本课答错过的随堂题 + 考前这一页
+    function boardBuildCheatSheet(course) {
+      const c = course && typeof course === 'object' ? course : {};
+      const lessons = Array.isArray(c.lessons) ? c.lessons : [];
+      const boards = c.boards && typeof c.boards === 'object' ? c.boards : {};
+      const words = [], learned = [], careful = [];
+      const wSeen = new Set(), lSeen = new Set(), cSeen = new Set();
+      let preparedCount = 0;
+      for (const l of lessons) {
+        const b = boards[l.id];
+        if (!b || !Array.isArray(b.blocks)) continue;
+        preparedCount += 1;
+        const n = b.notes && typeof b.notes === 'object' ? b.notes : {};
+        (Array.isArray(n.words) ? n.words : []).forEach((w) => {
+          if (!w || !w.word || wSeen.has(w.word)) return;
+          wSeen.add(w.word);
+          words.push({ word: String(w.word).slice(0, 80), en: String(w.en || '').slice(0, 80), def: String(w.def || '').slice(0, 240), tex: String(w.tex || '').slice(0, 200), lessonTitle: l.title });
+        });
+        (Array.isArray(n.learned) ? n.learned : []).forEach((x) => {
+          const t = String(x || '').slice(0, 240);
+          if (!t || lSeen.has(t)) return;
+          lSeen.add(t);
+          learned.push({ text: t, lessonTitle: l.title });
+        });
+        (Array.isArray(n.careful) ? n.careful : []).forEach((x) => {
+          const t = String(x || '').slice(0, 240);
+          if (!t || cSeen.has(t)) return;
+          cSeen.add(t);
+          careful.push({ text: t, lessonTitle: l.title });
+        });
+      }
+      const wrongChecks = [];
+      const wcSeen = new Set();
+      (Array.isArray(c.wrongChecks) ? c.wrongChecks : []).forEach((w) => {
+        if (!w || !w.question || wcSeen.has(w.question)) return;
+        wcSeen.add(w.question);
+        const opts = (Array.isArray(w.options) ? w.options : []).slice(0, 4).map((x) => String(x).slice(0, 240));
+        const ans = String(w.answer || '').slice(0, 20);
+        const ansIdx = 'ABCD'.indexOf(ans);
+        const ansText = opts.length === 4 && ansIdx >= 0 ? (ans + '. ' + opts[ansIdx]) : (ans || '');
+        wrongChecks.push({
+          question: String(w.question).slice(0, 500), options: opts, answer: ans, answerText: ansText,
+          explanation: String(w.explanation || '').slice(0, 600), lessonTitle: String(w.lessonTitle || '').slice(0, 120),
+        });
+      });
+      const exam = boardBuildExamOnePage(c);
+      const examPart = exam.hasContent ? exam : null;
+
+      const md = ['# ' + (c.title || c.topic || '白板课程') + ' · 整门课小抄', '', '> 只收录本机已备课的笔记、你答错过的随堂题与第一步提示；不含圈选提问与口头讲解记录。'];
+      if (examPart) md.push('', examPart.text);
+      if (words.length) {
+        md.push('', '## 关键词（中文 / 英文 / 定义 / 公式）', '');
+        words.forEach((w) => md.push('- **' + w.word + '**' + (w.en ? ' (' + w.en + ')' : '') + '：' + w.def + (w.tex ? '  $' + w.tex + '$' : '') + '（' + w.lessonTitle + '）'));
+      }
+      if (learned.length) {
+        md.push('', '## 核心结论', '');
+        learned.forEach((x) => md.push('- ' + x.text + '（' + x.lessonTitle + '）'));
+      }
+      if (careful.length) {
+        md.push('', '## 易错与适用边界', '');
+        careful.forEach((x) => md.push('- ' + x.text + '（' + x.lessonTitle + '）'));
+      }
+      if (wrongChecks.length) {
+        md.push('', '## 本课答错过的随堂题', '');
+        wrongChecks.forEach((q, i) => {
+          md.push((i + 1) + '. ' + q.question + (q.lessonTitle ? '（' + q.lessonTitle + '）' : ''));
+          md.push('   - 正确答案：' + q.answerText + (q.explanation ? ' — ' + q.explanation : ''));
+        });
+      }
+      const isEmpty = !words.length && !learned.length && !careful.length && !wrongChecks.length && !examPart;
+      return { words, learned, careful, wrongChecks, exam: examPart, preparedCount, totalLessons: lessons.length, markdown: md.join('\n'), isEmpty };
+    }
+
+    // 遮挡自测：遮公式/加粗重点/术语头，留后半句作线索；masked=false 返回原文
+    function boardMaskCheatLine(text, masked) {
+      const s = String(text == null ? '' : text);
+      if (!masked) return s;
+      const out = s.replace(/\$[^$]+\$/g, '〔公式〕').replace(/\*\*[^*]+\*\*/g, '〔重点〕');
+      if (out !== s) return out;
+      const colonIdx = out.search(/[：:，,]/);
+      if (colonIdx >= 2 && colonIdx <= 24) return out.slice(0, colonIdx).replace(/[^\s（(]/g, '＿') + out.slice(colonIdx);
+      const maskLen = Math.min(out.length, Math.max(3, Math.min(10, Math.ceil(out.length * 0.35))));
+      return out.slice(0, maskLen).replace(/[^\s]/g, '＿') + out.slice(maskLen);
+    }
+
+    // 课程包导出：只含课名与路线结构（标题/要点/时长/第几天），绝不含作答、错题、进度、聊天记录与板书正文
+    function boardBuildCourseSharePack(course) {
+      const src = course && typeof course === 'object' ? course : {};
+      const rawLessons = Array.isArray(src.lessons) ? src.lessons : [];
+      const lessons = rawLessons.slice(0, 60).map((l, i) => ({
+        unit: String(l && l.unit || '基础单元').slice(0, 80),
+        title: String(l && l.title || '').slice(0, 120),
+        question: String(l && l.question || '').slice(0, 200),
+        goal: String(l && l.goal || l && l.title || '').slice(0, 240),
+        kind: BOARD_LESSON_KINDS_LOCAL.includes(l && l.kind) ? l.kind : 'idea',
+        minutes: Math.min(60, Math.max(2, Math.round(Number(l && l.minutes) || 15))),
+        day: Math.min(365, Math.max(1, Math.round(Number(l && l.day) || (Math.floor(i / 3) + 1)))),
+        points: (Array.isArray(l && l.points) ? l.points : []).map((x) => String(x).slice(0, 120)).filter(Boolean).slice(0, 6),
+        firstStep: String(l && l.firstStep || '').slice(0, 120),
+      })).filter((l) => l.title.trim());
+      return {
+        format: 'cwb-board-course-pack',
+        version: 1,
+        title: String(src.title || src.topic || '未命名白板课').slice(0, 120),
+        topic: String(src.topic || src.title || '').slice(0, 160),
+        summary: String(src.summary || '').slice(0, 500),
+        goal: String(src.goal || '长期自学').slice(0, 60),
+        style: ['simple', 'direct', 'book'].includes(src.style) ? src.style : 'simple',
+        mode: ['listen', 'try', 'teach'].includes(src.mode) ? src.mode : 'listen',
+        lessons,
+        note: '课程包只含课名与路线（每节标题/要点/时长/第几天），不含任何人的回答、摸底记录、进度与板书正文；导入后从第 1 节未学状态开始，由接收方模型按需重讲。',
+      };
+    }
+
+    function boardParseCourseSharePack(input) {
+      let obj = input;
+      if (typeof input === 'string') {
+        try { obj = JSON.parse(input); } catch { throw new Error('课程包不是合法的 JSON 文本'); }
+      }
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) throw new Error('课程包内容不是 JSON 对象');
+      if (obj.format !== 'cwb-board-course-pack') throw new Error('这不是白板课程包（缺少 format = cwb-board-course-pack 标识）');
+      const list = Array.isArray(obj.lessons) ? obj.lessons : [];
+      const lessons = [];
+      for (const l of list) {
+        if (lessons.length >= 60) break;
+        if (!l || typeof l !== 'object') continue;
+        const title = String(l.title || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 120);
+        if (!title) continue;
+        lessons.push({
+          unit: String(l.unit || '基础单元').slice(0, 80),
+          title,
+          question: String(l.question || l.goal || title).slice(0, 200),
+          goal: String(l.goal || title).slice(0, 240),
+          kind: BOARD_LESSON_KINDS_LOCAL.includes(l.kind) ? l.kind : 'idea',
+          minutes: Math.min(60, Math.max(5, Math.round(Number(l.minutes) || 15))),
+          day: Math.min(365, Math.max(1, Math.round(Number(l.day) || 0))) || (Math.floor(lessons.length / 3) + 1),
+          points: (Array.isArray(l.points) ? l.points : []).map((x) => String(x).slice(0, 120)).filter(Boolean).slice(0, 6),
+          firstStep: String(l.firstStep || '').slice(0, 120),
+        });
+      }
+      if (!lessons.length) throw new Error('课程包里没有任何有效的课程小节');
+      const withDays = boardAssignLessonDays(lessons, 3);
+      return {
+        title: String(obj.title || obj.topic || '导入的白板课程').slice(0, 120),
+        topic: String(obj.topic || obj.title || '导入主题').slice(0, 160),
+        summary: String(obj.summary || '由课程包导入（未学习状态，板书按需生成）。').slice(0, 500),
+        goal: String(obj.goal || '长期自学').slice(0, 60),
+        style: ['simple', 'direct', 'book'].includes(obj.style) ? obj.style : 'simple',
+        mode: ['listen', 'try', 'teach'].includes(obj.mode) ? obj.mode : 'listen',
+        lessons: withDays,
+      };
+    }
+
+    function boardPruneTrash(trash, nowTs) {
+      const now = Number(nowTs) || Date.now();
+      if (!Array.isArray(trash)) return [];
+      return trash.filter((t) => t && typeof t.id === 'string' && t.course && Array.isArray(t.course.lessons) && t.course.lessons.length && (now - (Number(t.deletedAt) || 0)) < 30 * 86400000).slice(0, 8);
+    }
+
+    function boardNormalizeActivityLog(raw) {
+      const out = {};
+      if (!raw || typeof raw !== 'object') return out;
+      const cutoff = boardAddDaysKey(boardLocalDayKey(), -45);
+      for (const k of Object.keys(raw)) {
+        if (!boardIsValidDayKey(k) || k < cutoff) continue;
+        const v = raw[k] || {};
+        out[k] = {
+          doneLessons: Math.max(0, Math.min(200, Math.round(Number(v.doneLessons) || 0))),
+          reviewedRight: Math.max(0, Math.min(500, Math.round(Number(v.reviewedRight) || 0))),
+          reviewedTotal: Math.max(0, Math.min(500, Math.round(Number(v.reviewedTotal) || 0))),
+        };
+      }
+      return out;
+    }
+
+    function boardNormalizeLessonForStore(l, idx) {
+      const tm = Number(l.tierMinutes);
+      return Object.assign({}, l, {
+        day: Number.isFinite(Number(l.day)) && Number(l.day) >= 1 ? Math.round(Number(l.day)) : (Math.floor(idx / 3) + 1),
+        firstStep: String(l.firstStep || '').slice(0, 120),
+        recallTier: ['remember', 'fuzzy', 'forgot'].includes(l.recallTier) ? l.recallTier : '',
+        tierMinutes: Number.isFinite(tm) && tm > 0 ? Math.min(90, Math.round(tm)) : null,
+        estPoints: Number.isFinite(Number(l.estPoints)) ? Math.min(200, Math.max(0, Math.round(Number(l.estPoints)))) : 0,
+        pointsBasis: l.pointsBasis === 'paper' ? 'paper' : 'estimated',
+      });
+    }
+
+    // ── 融合层纯函数：课程学习流规格 / 完成真相源 / 续学定位 / 练习复习中心摘要 / 今日驾驶舱接力摘要 ──
+    const BOARD_BT_PRACTICE_TABS = [
+      { key: "stuck", label: "卡点回考", short: "回头补：攻现在卡住的", desc: "画反、问过、答错、讲漏的地方；只有你亲手确认才移出。" },
+      { key: "srs", label: "防忘回顾", short: "每日回顾：按间隔防忘", desc: "以前答过的选择题按 1/3/7/14/30 天自动排期；答对晋级，答错明天重来。" },
+      { key: "cheat", label: "遮挡小抄", short: "挡住重点考自己", desc: "汇总已备课笔记、第一步抓手与「考前这一页」，点一下对答案。" },
+      { key: "extra", label: "来一道变式", short: "随时练一题", desc: "围绕本节已写板书出一道小变式，客观题自动排进防忘回顾。" },
+    ];
+
+    function boardCourseLearningSpec(course) {
+      const c = course && typeof course === "object" ? course : {};
+      const mode = ["listen", "try", "teach"].includes(c.mode) ? c.mode : "listen";
+      const modeLabels = { listen: "听老师讲", try: "先自己试", teach: "讲一遍" };
+      let flowKey = "long", flowLabel = c.goal || "长期自学";
+      let primaryAction = "feynman", primaryLabel = "这节课讲完了，换你来讲 →";
+      let optionalStages = ["do"];
+      let stageNote = "";
+
+      if (c.recallCourse) {
+        flowKey = "recall"; flowLabel = "三堆复习";
+        primaryAction = "recall-next"; primaryLabel = "这节过完了，下一节 →（不催小测）";
+        optionalStages = ["do", "feynman"];
+        stageNote = "主线是「听课过第一步 → 这节过完了直接下一节」，讲完算过不催小测；六步条里的「动手」「讲一遍」标为可选，想加练仍可随时点。";
+      } else if (c.subMode === "sprint") {
+        flowKey = "sprint"; flowLabel = "速通抢分";
+        primaryAction = "sprint-quiz"; primaryLabel = "来一道抢分变式 →";
+        optionalStages = mode === "teach" ? [] : ["do"];
+        stageNote = "速通先过正课：听完顺手「来一道」验收抢分，客观题自动按 1/3/7/14/30 天排防忘；先放下块抓手都收在小抄「考前这一页」。";
+      } else if (c.goal === "读懂一篇论文") {
+        flowKey = "paper"; flowLabel = "读懂论文";
+        primaryAction = mode === "teach" ? "feynman" : "mark-done-next";
+        primaryLabel = mode === "teach" ? "这节课听完了，换我来讲一遍 →" : "读懂这节了，下一节 →";
+        optionalStages = mode === "teach" ? ["do"] : ["do", "feynman"];
+        stageNote = "围绕论文三问补概念与核心推导：读完一节可直接进下一节，难懂的公式随时圈一下追问或去「来一道」。";
+      } else if (c.goal === "短时间搞懂") {
+        flowKey = "short"; flowLabel = "短时间搞懂";
+        primaryAction = mode === "teach" ? "feynman" : "mark-done-next";
+        primaryLabel = mode === "teach" ? "这节课听完了，换我来讲一遍 →" : "这节懂了，下一节 →";
+        optionalStages = mode === "teach" ? ["do"] : ["do", "feynman"];
+        stageNote = "抓主干快速过：底部一键学完进下一节；想检验是不是真懂，随时点次级「换你来讲一遍」或第 6 步练习复习。";
+      } else {
+        flowKey = c.goal === "复习备考" ? "exam" : (c.goal === "长期自学" ? "long" : "standard");
+        flowLabel = c.goal || "长期自学";
+        primaryAction = "feynman";
+        primaryLabel = mode === "teach" ? "这节课听完了，换我来讲一遍 →" : "这节课讲完了，换你来讲 →";
+        optionalStages = mode === "teach" ? [] : ["do"];
+        stageNote = "稳扎稳打闭环：听课推导 → 去「讲一遍」输出验收，批改后点「这节课算学完了」才记入已学完；卡点和复习统一在第 6 步「练习复习」。";
+      }
+
+      if (mode === "teach" && flowKey !== "recall") {
+        primaryAction = "feynman";
+        primaryLabel = "这节课听完了，换我来讲一遍 →";
+      }
+      const feynmanOptional = primaryAction !== "feynman";
+      if (feynmanOptional && !optionalStages.includes("feynman")) optionalStages = optionalStages.concat(["feynman"]);
+
+      return {
+        flowKey, flowLabel,
+        modeKey: mode, modeLabel: modeLabels[mode] || "听老师讲",
+        primaryAction, primaryLabel, feynmanOptional, optionalStages, stageNote,
+        tryMode: mode === "try",
+        teachSegment: mode === "teach" && flowKey !== "recall",
+        segmentLines: 3,
+      };
+    }
+
+    function boardTryStopKind(block, mode) {
+      if (mode !== "try" || !block || typeof block !== "object") return "";
+      const t = String(block.type || "");
+      if (t === "formula") return "formula";
+      if (t === "predict" || t === "sim" || t === "check") return t;
+      return "";
+    }
+
+    function boardCourseProgressInfo(course) {
+      const c = course && typeof course === "object" ? course : {};
+      const lessons = Array.isArray(c.lessons) ? c.lessons.filter((l) => l && l.id) : [];
+      const doneSet = new Set(Array.isArray(c.completedLessonIds) ? c.completedLessonIds : []);
+      const doneIds = lessons.filter((l) => doneSet.has(l.id)).map((l) => l.id);
+      const total = lessons.length;
+      const doneCount = doneIds.length;
+      const activeLesson = lessons.find((l) => l.id === c.activeLessonId) || lessons[0] || null;
+      const curIdx = activeLesson ? lessons.findIndex((l) => l.id === activeLesson.id) : -1;
+      let nextLesson = null;
+      for (let i = curIdx + 1; i < total; i += 1) {
+        if (!doneSet.has(lessons[i].id)) { nextLesson = lessons[i]; break; }
+      }
+      if (!nextLesson) {
+        for (let i = 0; i <= curIdx && i < total; i += 1) {
+          if (!doneSet.has(lessons[i].id)) { nextLesson = lessons[i]; break; }
+        }
+      }
+      if (curIdx === -1 && !nextLesson && total) nextLesson = doneSet.has(lessons[0].id) ? null : lessons[0];
+      return {
+        doneIds, doneCount, total,
+        percent: total ? Math.round((doneCount / total) * 100) : 0,
+        activeLesson, nextLesson,
+        allDone: total > 0 && doneCount === total,
+      };
+    }
+
+    function boardResolveResumeTarget(course) {
+      const c = course && typeof course === "object" ? course : {};
+      const lessons = Array.isArray(c.lessons) ? c.lessons.filter((l) => l && l.id) : [];
+      if (!lessons.length) return { stage: "plan", lessonId: "", label: "先排路线" };
+      const p = boardCourseProgressInfo(c);
+      const lesson = p.activeLesson || p.nextLesson || lessons[0];
+      const lessonId = lesson ? lesson.id : lessons[0].id;
+      if (!c.routeConfirmed) return { stage: "plan", lessonId, label: "继续确认路线" };
+      const last = String(c.lastStudyStage || "");
+      const labels = { listen: "接着听课", do: "接着做实验", feynman: "接着讲一遍", review: "接着练习复习" };
+      if (Object.prototype.hasOwnProperty.call(labels, last)) {
+        return { stage: last, lessonId, label: labels[last] };
+      }
+      return { stage: "listen", lessonId, label: "接着听课" };
+    }
+
+    function boardMarkLessonCompleted(course, lessonId, nowTs) {
+      const c = course && typeof course === "object" ? course : {};
+      const lessons = Array.isArray(c.lessons) ? c.lessons.filter((l) => l && l.id) : [];
+      const lid = String(lessonId || "");
+      const exists = lessons.some((l) => l.id === lid);
+      const doneList = (Array.isArray(c.completedLessonIds) ? c.completedLessonIds : []).filter((id) => lessons.some((l) => l.id === id));
+      const wasNew = Boolean(exists && !doneList.includes(lid));
+      if (wasNew) doneList.push(lid);
+      const doneSet = new Set(doneList);
+      const taughtList = Array.from(new Set((Array.isArray(c.taughtLessonIds) ? c.taughtLessonIds : []).concat(exists ? [lid] : [])));
+      const idx = lessons.findIndex((l) => l.id === lid);
+      let nextLesson = null;
+      for (let i = idx + 1; i < lessons.length; i += 1) {
+        if (!doneSet.has(lessons[i].id)) { nextLesson = lessons[i]; break; }
+      }
+      if (!nextLesson) {
+        for (let i = 0; i < lessons.length; i += 1) {
+          if (lessons[i].id !== lid && !doneSet.has(lessons[i].id)) { nextLesson = lessons[i]; break; }
+        }
+      }
+      return {
+        course: Object.assign({}, c, { completedLessonIds: doneList, taughtLessonIds: taughtList, updatedAt: Number(nowTs) || Date.now() }),
+        wasNew, nextLesson,
+      };
+    }
+
+    function boardBuildPracticeHubSummary(course, srsList, todayKey) {
+      const c = course && typeof course === "object" ? course : {};
+      const allSrs = Array.isArray(srsList) ? srsList : [];
+      const dueAllItems = boardSrsDueItems(allSrs, todayKey || "");
+      const dueCourseItems = c.id ? dueAllItems.filter((it) => it.courseId === c.id) : [];
+      const stuckList = Array.isArray(c.stuckPoints) ? c.stuckPoints : [];
+      const wrongChecks = Array.isArray(c.wrongChecks) ? c.wrongChecks : [];
+      const lessons = Array.isArray(c.lessons) ? c.lessons : [];
+      const preparedCount = lessons.filter((l) => l && c.boards && c.boards[l.id]).length;
+      return {
+        dueAll: dueAllItems.length,
+        dueCourse: dueCourseItems.length,
+        srsTotal: allSrs.length,
+        pendingStuck: stuckList.filter((s) => s && !s.resolvedByUser).length,
+        resolvedStuck: stuckList.filter((s) => s && s.resolvedByUser).length,
+        wrongCheckCount: wrongChecks.length,
+        preparedLessons: preparedCount,
+        totalLessons: lessons.length,
+      };
+    }
+
+    function boardBuildResumeDockSummary(rawStore, todayKey) {
+      let obj = null;
+      try {
+        obj = typeof rawStore === "string" ? JSON.parse(rawStore) : rawStore;
+      } catch { return null; }
+      if (!obj || typeof obj !== "object") return null;
+      const tk = todayKey || boardLocalDayKey();
+      const srsList = Array.isArray(obj.srs) ? obj.srs : [];
+      const dueSrsCount = boardSrsDueItems(srsList, tk).length;
+      const courses = Array.isArray(obj.courses) ? obj.courses.filter((c) => c && typeof c.id === "string" && Array.isArray(c.lessons) && c.lessons.length) : [];
+      if (!courses.length) {
+        if (dueSrsCount > 0) {
+          return { hasCourse: false, allDone: false, courseId: "", courseTitle: "白板防忘回顾", flowLabel: "间隔复习", doneCount: 0, total: 0, lessonTitle: "", lessonIndex: 0, resumeStage: "daily-review", resumeLabel: "开始今日回顾", dueSrsCount, pendingStuckCount: 0 };
+        }
+        return null;
+      }
+      const unfinished = courses.filter((c) => !boardCourseProgressInfo(c).allDone);
+      let target = null;
+      if (unfinished.length) {
+        target = unfinished.find((c) => c.id === obj.activeCourseId) || unfinished.slice().sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0))[0];
+      } else {
+        target = courses.find((c) => c.id === obj.activeCourseId) || courses[0];
+      }
+      if (!target) return dueSrsCount > 0 ? { hasCourse: false, allDone: false, courseId: "", courseTitle: "白板防忘回顾", flowLabel: "间隔复习", doneCount: 0, total: 0, lessonTitle: "", lessonIndex: 0, resumeStage: "daily-review", resumeLabel: "开始今日回顾", dueSrsCount, pendingStuckCount: 0 } : null;
+      const p = boardCourseProgressInfo(target);
+      const r = boardResolveResumeTarget(target);
+      const spec = boardCourseLearningSpec(target);
+      const lesson = target.lessons.find((l) => l && l.id === r.lessonId) || target.lessons[0];
+      const lessonIndex = target.lessons.findIndex((l) => l && l.id === (lesson && lesson.id)) + 1;
+      const pendingStuckCount = (Array.isArray(target.stuckPoints) ? target.stuckPoints : []).filter((s) => s && !s.resolvedByUser).length;
+      return {
+        hasCourse: true,
+        allDone: p.allDone,
+        courseId: target.id,
+        courseTitle: String(target.title || target.topic || "白板课程").slice(0, 60),
+        flowLabel: spec.flowLabel,
+        doneCount: p.doneCount,
+        total: p.total,
+        lessonTitle: String((lesson && lesson.title) || "").slice(0, 50),
+        lessonIndex: lessonIndex > 0 ? lessonIndex : 1,
+        resumeStage: r.stage,
+        resumeLabel: r.label,
+        dueSrsCount,
+        pendingStuckCount,
+      };
+    }
+
+    function boardTutorNormalizeStore(raw, nowTs) {
+      const base = { version: 1, activeCourseId: null, courses: [], trash: [], srs: [], prefs: { skipPredict: false }, activityLog: {} };
+      const src = raw && typeof raw === 'object' ? raw : {};
+      const trash = boardPruneTrash(src.trash, nowTs);
+      const srs = boardNormalizeSrsList(src.srs);
+      const prefs = { skipPredict: Boolean(src.prefs && src.prefs.skipPredict) };
+      const activityLog = boardNormalizeActivityLog(src.activityLog);
+      if (!Array.isArray(src.courses)) return Object.assign({}, base, { trash, srs, prefs, activityLog });
+      const courses = [];
+      for (const c of src.courses) {
+        if (courses.length >= 8) break;
+        if (!c || typeof c !== 'object' || typeof c.id !== 'string' || !c.id) continue;
+        const rawLessons = (Array.isArray(c.lessons) ? c.lessons : []).filter((l) => l && typeof l.id === 'string' && typeof l.title === 'string' && l.title).slice(0, 80);
+        if (!rawLessons.length) continue;
+        const lessons = rawLessons.map(boardNormalizeLessonForStore);
+        const boards = {};
+        if (c.boards && typeof c.boards === 'object') {
+          for (const l of lessons) {
+            const b = c.boards[l.id];
+            if (b && Array.isArray(b.blocks) && b.blocks.length) boards[l.id] = b;
+          }
+        }
+        const boardMeta = {};
+        if (c.boardMeta && typeof c.boardMeta === 'object') {
+          for (const l of lessons) {
+            if (!boards[l.id]) continue;
+            const m = c.boardMeta[l.id] || {};
+            boardMeta[l.id] = { style: ['simple', 'direct', 'book'].includes(m.style) ? m.style : (c.style || 'simple'), mode: ['listen', 'try', 'teach'].includes(m.mode) ? m.mode : (c.mode || 'listen'), at: Number(m.at) || 0 };
+          }
+        }
+        const boardPrev = {};
+        if (c.boardPrev && typeof c.boardPrev === 'object') {
+          const keys = Object.keys(c.boardPrev).slice(-3);
+          for (const k of keys) {
+            if (lessons.some((l) => l.id === k) && c.boardPrev[k] && Array.isArray(c.boardPrev[k].blocks) && c.boardPrev[k].blocks.length) boardPrev[k] = c.boardPrev[k];
+          }
+        }
+        const corrections = {};
+        if (c.corrections && typeof c.corrections === 'object') {
+          for (const l of lessons) {
+            const map = c.corrections[l.id];
+            if (!map || typeof map !== 'object') continue;
+            const cleanMap = {};
+            for (const bi of Object.keys(map).slice(0, 60)) {
+              const fix = map[bi];
+              if (!fix || typeof fix !== 'object') continue;
+              const tex = String(fix.latex || '').slice(0, 300);
+              const note = String(fix.text || '').slice(0, 500);
+              if (tex || note) cleanMap[String(Number(bi))] = { latex: tex, text: note, at: Number(fix.at) || Date.now() };
+            }
+            if (Object.keys(cleanMap).length) corrections[l.id] = cleanMap;
+          }
+        }
+        const deferredLessons = (Array.isArray(c.deferredLessons) ? c.deferredLessons : []).filter((d) => d && typeof d.title === 'string' && d.title).slice(0, 20).map((d, di) => Object.assign({}, boardNormalizeLessonForStore(Object.assign({}, d, { id: undefined }), di), {
+          id: typeof d.id === 'string' && d.id ? d.id : ('def_' + c.id + '_' + di),
+          minutes: Number(d.minutes) || 15,
+          day: null,
+        }));
+        const wrongChecks = (Array.isArray(c.wrongChecks) ? c.wrongChecks : []).filter((w) => w && typeof w.question === 'string' && w.question).slice(0, 60).map((w) => ({
+          key: String(w.key || w.question).slice(0, 180),
+          question: String(w.question).slice(0, 500),
+          options: (Array.isArray(w.options) ? w.options : []).map((x) => String(x).slice(0, 240)).slice(0, 4),
+          answer: String(w.answer || '').slice(0, 30),
+          explanation: String(w.explanation || '').slice(0, 600),
+          lessonId: String(w.lessonId || '').slice(0, 80),
+          lessonTitle: String(w.lessonTitle || '').slice(0, 120),
+        }));
+        const item = {
+          id: c.id,
+          topic: String(c.topic || '').slice(0, 160),
+          title: String(c.title || c.topic || '未命名课程').slice(0, 120),
+          summary: String(c.summary || '').slice(0, 500),
+          goal: String(c.goal || '长期自学').slice(0, 60),
+          subMode: c.subMode === 'sprint' ? 'sprint' : 'normal',
+          budgetHours: Number(c.budgetHours) || 0,
+          paperProfile: c.paperProfile && typeof c.paperProfile === 'object' ? {
+            purpose: String(c.paperProfile.purpose || '').slice(0, 40),
+            familiarity: String(c.paperProfile.familiarity || '').slice(0, 40),
+            timeText: String(c.paperProfile.timeText || '').slice(0, 40),
+          } : null,
+          materialText: String(c.materialText || '').slice(0, 6000),
+          recallCourse: Boolean(c.recallCourse || (c.diag && c.diag.mode === 'recall')),
+          style: ['simple', 'direct', 'book'].includes(c.style) ? c.style : 'simple',
+          mode: ['listen', 'try', 'teach'].includes(c.mode) ? c.mode : 'listen',
+          pace: ['normal', 'step', 'linger'].includes(c.pace) ? c.pace : 'normal',
+          lastStudyStage: ['listen', 'do', 'feynman', 'review'].includes(c.lastStudyStage) ? c.lastStudyStage : '',
+          lastStudyAt: Number(c.lastStudyAt) || 0,
+          lessons,
+          deferredLessons,
+          boards,
+          boardMeta,
+          boardPrev,
+          corrections,
+          wrongChecks,
+          diag: c.diag && typeof c.diag === 'object' ? c.diag : null,
+          routeConfirmed: Boolean(c.routeConfirmed),
+          activeLessonId: lessons.some((l) => l.id === c.activeLessonId) ? c.activeLessonId : lessons[0].id,
+          completedLessonIds: (Array.isArray(c.completedLessonIds) ? c.completedLessonIds : []).filter((id) => lessons.some((l) => l.id === id)),
+          taughtLessonIds: (Array.isArray(c.taughtLessonIds) ? c.taughtLessonIds : []).filter((id) => lessons.some((l) => l.id === id)),
+          stuckPoints: (Array.isArray(c.stuckPoints) ? c.stuckPoints : []).filter((s) => s && typeof s.id === 'string' && s.title).slice(0, 120),
+          stageFlags: Object.assign({ diag: false, plan: false, listen: false, do: false, feynman: false, review: false }, c.stageFlags || {}),
+          createdAt: Number(c.createdAt) || Date.now(),
+          updatedAt: Number(c.updatedAt) || Date.now(),
+          offlineDemo: Boolean(c.offlineDemo),
+        };
+        if (c.demoKind === 'second' || c.demoKind === 'gd') item.demoKind = c.demoKind;
+        courses.push(item);
+      }
+      const activeCourseId = courses.some((c) => c.id === src.activeCourseId) ? src.activeCourseId : (courses[0] ? courses[0].id : null);
+      return { version: 1, activeCourseId, courses, trash, srs, prefs, activityLog };
+    }
+
+    // 内置离线示例课：明确标注“示例（非 AI 生成）”，用于无宿主 LLM 时也能完整体验六步白板。
+    function boardTutorSampleCourse(kind) {
+      const isSecond = kind === 'second';
+      const id = `demo_${isSecond ? 'second' : 'gd'}_${Date.now().toString(36)}`;
+      if (isSecond) {
+        const lessons = [
+          { id: `${id}_l1`, unit: '时域响应直觉', title: '阻尼比 ζ 到底管什么', question: '同样是二阶系统，为什么有的稳稳升上去，有的一头冲过 1 再弹回来？', kind: 'idea', minutes: 20, goal: '能指着阶跃响应曲线说出 ζ 对超调和振荡的决定作用，并算给定 ζ 的超调量', points: ['标准二阶传递函数分母', '欠阻尼 ζ<1 的振荡来源', '超调量公式 Mp=e^{-πζ/√(1−ζ²)}'] },
+          { id: `${id}_l2`, unit: '时域响应直觉', title: '自然频率 ωn 管快慢还是超调', question: '把 ωn 调大一倍，超调量会不会也跟着翻倍？', kind: 'solve', minutes: 18, goal: '能区分 ζ 和 ωn 各自控制的指标，并完成一道给定 ζ、ωn 的时域指标计算', points: ['ωn 与 ζ 的职责分离', '峰值时间与调节时间的近似式', '常见把 ωn 当超调来源的误区'] },
+          { id: `${id}_l3`, unit: '动手与边界', title: '临界阻尼与过阻尼边界', question: 'ζ=1 和 ζ=2 都不超调，那它们曲线形状差在哪？', kind: 'idea', minutes: 20, goal: '能解释临界阻尼与过阻尼的曲线差异与极点位置关系', points: ['临界阻尼重根', '过阻尼两个不同负实极点', '单调上升与快慢差异'] },
+        ];
+        return {
+          id, topic: '二阶系统阻尼比与超调', title: '二阶系统阻尼比与超调 · 示例课', summary: '内置离线示例（非 AI 生成）：从曲线直觉到超调量公式与参数仿真。',
+          goal: '复习备考', style: 'simple', mode: 'listen', lessons, boards: {}, diag: null, routeConfirmed: true,
+          activeLessonId: lessons[0].id, completedLessonIds: [], taughtLessonIds: [],
+          stageFlags: { diag: false, plan: true, listen: false, do: false, feynman: false, review: false }, offlineDemo: true,
+          createdAt: Date.now(), updatedAt: Date.now(), demoKind: 'second',
+        };
+      }
+      const lessons = [
+        { id: `${id}_l1`, unit: '直觉与方向', title: '学习率：步子迈多大', question: '已经在下坡了，为什么步子迈大了反而会离谷底越来越远？', kind: 'idea', minutes: 22, goal: '能说清梯度下降更新式每一项的含义，并用 |1−η| 判断给定学习率的收敛或发散', points: ['损失曲线与切线斜率', '梯度下降更新式 w←w−ηL′(w)', '学习率三档行为：温和逼近 / 跨谷摆动 / 越跳越远'] },
+        { id: `${id}_l2`, unit: '迭代与发散', title: '学习率三档分界：1 与 2', question: '对这个抛物线，学习率恰好等于 2 会发生什么？', kind: 'solve', minutes: 20, goal: '能手算 w_{k+1}=w_k−η(w_k−2) 的前两步，并找出 |1−η| 这个关键缩放因子', points: ['误差 e_k=w_k−2 的递推 e_{k+1}=(1−η)e_k', '三档边界 0<η<1、η=2、η>2', '先猜终点再拨参数验证'] },
+        { id: `${id}_l3`, unit: '应用到控制', title: '从梯度下降联想到控制器增益', question: '控制器比例增益 Kp 太大时，为什么也会“用力过猛、越调越晃”？', kind: 'past', minutes: 24, goal: '能用自己的话把“修正量正比于当前误差”的共同直觉从梯度下降迁移到反馈控制，并说出比方的边界', points: ['误差反馈与修正步长的类比', '阻尼与振荡的关系', '比方的限度：非线性、饱和与模型差异'] },
+      ];
+      return {
+        id, topic: '梯度下降与学习率', title: '梯度下降与学习率 · 示例课', summary: '内置离线示例（非 AI 生成）：先猜曲线、圈选追问、拖动学习率看发散、再讲一遍。',
+        goal: '短时间搞懂', style: 'simple', mode: 'listen', lessons, boards: {}, diag: null, routeConfirmed: true,
+        activeLessonId: lessons[0].id, completedLessonIds: [], taughtLessonIds: [],
+        stageFlags: { diag: false, plan: true, listen: false, do: false, feynman: false, review: false }, offlineDemo: true,
+        createdAt: Date.now(), updatedAt: Date.now(), demoKind: 'gd',
+      };
+    }
+
+    function boardTutorSampleBoard(lesson, demoKind) {
+      if (demoKind === 'second' || (lesson && String(lesson.id).includes('demo_second'))) {
+        return {
+          title: lesson.title, kind: lesson.kind || 'idea',
+          intro: '【内置示例板书 · 非 AI 生成】先盯准一件事：二阶系统的单位阶跃响应为什么有的冲过头，有的慢慢爬。',
+          feynmanPrompt: '不看书面推导，指着二阶响应曲线，用自己的话讲清：阻尼比 ζ 和自然频率 ωn 分别管什么？当 ζ=0.2、ωn=2 时超调大约多少、为什么？',
+          blocks: [
+            { type: 'text', text: '先看这条**想办到**的目标：让系统输出尽快升到 1 并稳住。如果输出像小车起步一样有惯性，光靠“看到差多少就补多少”会出什么事？' },
+            { type: 'curve', curveKind: 'second-step', params: { zeta: 0.2, wn: 2 }, caption: '阻尼比 ζ=0.2 时，输出冲过了目标值 1 再回落', xLabel: '时间 t (s)', yLabel: '输出 y(t)', markerX: null },
+            { type: 'formula', latex: 'G(s) = \\frac{\\omega_n^2}{s^2 + 2\\zeta\\omega_n s + \\omega_n^2}', label: '标准二阶开环/闭环典型形式', note: '所有二阶时域讨论都先化成这个标准分母' },
+            { type: 'formula', latex: '= \\frac{\\omega_n^2}{(s + \\zeta\\omega_n)^2 + \\omega_d^2},\\quad \\omega_d = \\omega_n\\sqrt{1-\\zeta^2}', label: '配方', note: 'ζ<1 时虚部 ωd 非零，极点成共轭复数对' },
+            { type: 'formula', latex: 'y(t) = 1 - \\frac{e^{-\\zeta\\omega_n t}}{\\sqrt{1-\\zeta^2}}\\sin(\\omega_d t + \\varphi)', label: '单位阶跃响应（0<ζ<1）', note: '指数项管衰减快慢，正弦项管来回振荡' },
+            { type: 'note', tone: 'term', title: '阻尼比（damping ratio）ζ', text: '衡量系统“有多不愿意来回晃”的无量纲数：ζ=1 刚好不晃，ζ<1 会边振荡边衰减，ζ≤0 振荡不衰减甚至发散。' },
+            { type: 'predict', question: '当阻尼比 ζ=0.8 时，单位阶跃响应大概长什么样？先画出你猜的曲线。', curveKind: 'second-step', params: { zeta: 0.8, wn: 2 }, xLabel: '时间 t (s)', yLabel: '输出 y(t)', answerNote: 'ζ=0.8 仍属欠阻尼，但超调只有约 1.5%，远看几乎像平稳升上去；别以为“欠阻尼就一定冲很高”。' },
+            { type: 'formula', latex: 'M_p = e^{-\\frac{\\pi\\zeta}{\\sqrt{1-\\zeta^2}}} \\times 100\\%', label: '超调量公式（仅 0<ζ<1）', note: '超调量只由 ζ 决定，跟 ωn 无关' },
+            { type: 'check', question: '保持 ωn 不变，把阻尼比 ζ 从 0.3 调到 0.7，超调量会怎样变化？', options: ['超调量变大', '超调量变小，但仍可能略大于 0', '超调量不变', '系统立刻变得不稳定'], answer: 'B', explanation: 'ζ 增大使指数衰减速率 ζωn 相对振荡频率更快，Mp 公式值下降；0.7<1 仍有微小超调（约 4.6%）。' },
+            { type: 'note', tone: 'careful', title: '最容易弄混的两件事', text: '“有振荡（欠阻尼 ζ<1）”不等于“不稳定”：只要 ζ>0 包络 $e^{-\\zeta\\omega_n t}$ 就在衰减，最终仍收敛到 1。' },
+          ],
+          notes: {
+            words: [
+              { word: '阻尼比', en: 'damping ratio', def: '二阶系统相对临界阻尼的无量纲比值，决定振荡与超调强弱', tex: '\\zeta' },
+              { word: '自然频率', en: 'natural frequency', def: '无阻尼时系统固有振荡角频率 ωn，决定响应快慢尺度', tex: '\\omega_n' },
+            ],
+            learned: ['0<ζ<1 时超调量 Mp 只由 ζ 决定', '超调只由 ζ 决定，而响应快慢同时受 ζ 与 ωn 影响', 'ζ>0 的欠阻尼系统仍是渐近稳定的'],
+            careful: ['超调量公式只适用于 0<ζ<1；过阻尼 ζ>1 没有超调峰', '别把 ωn 调大误当成“超调变大”的原因'],
+          },
+        };
+      }
+      return {
+        title: lesson ? lesson.title : '学习率：步子迈多大', kind: 'idea',
+        intro: '【内置示例板书 · 非 AI 生成】复刻视频里的经典实验：同一个小球在同一只碗里，只改“步子大小”学习率。',
+        feynmanPrompt: '不看文字推导，只指着曲线和仿真读数，用自己的话讲：学习率分别为 0.5、1.8、2.5 时，从 w=0 出发各会怎么走？为什么走到 w=2 就不动了？',
+        blocks: [
+          { type: 'text', text: '**想办到的事**：碗底在 $w = 2$，我们站在 $w = 0$（左边高处），希望只凭“看脚下往哪边斜”，一步步走到碗底。**手里已有的办法**：沿下坡方向挪一小步，挪多远乘一个系数，这个系数叫**学习率** $\\eta$。' },
+          { type: 'curve', curveKind: 'quadratic', params: { a: 0.5, h: 2, k: 1, xMin: -1, xMax: 5 }, caption: '损失曲线 L(w) = 0.5(w − 2)² + 1：碗底在 (2, 1)', xLabel: '权重 w', yLabel: '损失 L(w)', markerX: 0 },
+          { type: 'formula', latex: 'L(w) = \\frac{1}{2}(w - 2)^2 + 1', label: '损失函数', note: '最小值在 w=2，此时损失 L=1' },
+          { type: 'formula', latex: 'L^{\\prime}(w) = w - 2', label: '求导（切线斜率）', note: 'w<2 时斜率为负，往右走才下坡' },
+          { type: 'formula', latex: 'w_{k+1} = w_k - \\eta \\cdot L^{\\prime}(w_k) = w_k - \\eta(w_k - 2)', label: '梯度下降更新', note: '减号就是逆着坡度走；斜率负则 w 增大' },
+          { type: 'predict', question: '让 $w$ 从 $0$ 走到 $4$，损失 $L(w)$ 会怎样变？先用鼠标或手指画出你猜的曲线。', curveKind: 'quadratic', params: { a: 0.5, h: 2, k: 1, xMin: 0, xMax: 4 }, xLabel: '权重 w', yLabel: '损失 L(w)', answerNote: '很多人只顾着“下坡”把整条线一路画低，但碗底在 w=2：从 0 到 2 确实下降，越过 2 以后（比如 2.8 到 4）是往上爬的！' },
+          { type: 'text', text: '**现在添一个新情形**：一直能走到碗底吗？把误差记成 $e_k = w_k - 2$（离碗底差多少），看看每一步误差怎么变。' },
+          { type: 'formula', latex: 'w_{k+1} - 2 = w_k - \\eta(w_k - 2) - 2', label: '两边同减 2', note: '为了直接看“离碗底还差多远”' },
+          { type: 'formula', latex: '= (1 - \\eta)(w_k - 2)', label: '合并同类项', note: '提出公因子 (w_k−2)' },
+          { type: 'formula', latex: '\\Rightarrow\\ e_{k+1} = (1 - \\eta)\\,e_k', label: '误差递推式', note: '每一步误差只乘一个固定倍数 (1−η)！' },
+          { type: 'note', tone: 'term', title: '学习率（learning rate）η', text: '每次更新乘以负梯度之前的那一步缩放系数，决定步子大小：不是越大越快，超过临界值反而越走越远。' },
+          { type: 'sim', simKind: 'gd', params: { w0: 0, lr: 0.5, steps: 12 }, prompt: '先猜：把学习率 η 分别拨到 1、1.8、2、2.5，轨迹各会怎样？再拖动滑块或点播放验证（点右上角「↺ 回到板书」恢复原始参数）。', caption: '动手实验：调学习率看收敛与发散' },
+          { type: 'check', question: '对这个模型 $w_{k+1}-2=(1-\\eta)(w_k-2)$，学习率调到 $\\eta = 2.5$ 时会发生什么？', options: ['一步到达碗底', '比 η=0.5 更快平稳收敛', '每次跨过碗底且离碗底的距离放大 1.5 倍，越跳越远', '停在当前位置不动'], answer: 'C', explanation: '代入 η=2.5 得 1−η = −1.5：负号表示跨过碗底换到另一侧，绝对值 1.5 > 1 表示离碗底的距离每步放大 1.5 倍，所以越走越开发散。' },
+          { type: 'note', tone: 'careful', title: '适用边界：|1−η| 判据只对二次型精确成立', text: '“η>2 发散”是用这只特定的碗 $L(w)=0.5(w-2)^2+1$ 算出来的精确结论；换更陡的碗（比如 $L(w)=w^2$）临界值就不是 2 了。通用原则是：步子大到跨过谷底且反弹更高就会发散。' },
+        ],
+        notes: {
+          words: [
+            { word: '梯度下降', en: 'gradient descent', def: '沿负梯度方向迭代更新参数以降低损失函数的方法', tex: 'w_{k+1}=w_k-\\eta\\nabla L' },
+            { word: '学习率', en: 'learning rate', def: '梯度更新步长的缩放系数 η', tex: '\\eta' },
+          ],
+          learned: ['w<2 时斜率为负，更新式中的减号让 w 向右增大', '误差递推为 e_{k+1}=(1−η)e_k，收敛条件是 |1−η|<1', 'η=1 一步到 w=2，η=2 原地往返，η>2 越跳越远'],
+          careful: ['学习率与临界倍数取决于损失函数曲率，不能把“2”当普适常数', '跳过猜测直接看答案不算自己答对'],
+        },
+      };
+    }
+    // ── 单课（一门课）学习包导出/导入：含课程结构 + 板书 + 进度 + 卡点/错题/本课防忘安排；深白名单剥离夹带字段 ──
+    const BOARD_COURSE_LEARNPACK_FORMAT = 'cwb-board-course-learnpack';
+    const BOARD_LEARNPACK_FORBIDDEN_KEYS = ['__proto__', 'prototype', 'constructor'];
+    const BOARD_LEARNPACK_CURVE_KINDS = ['quadratic', 'first-step', 'second-step', 'exp-decay', 'sine'];
+    const BOARD_LEARNPACK_SIM_KINDS = ['gd', 'first', 'second', 'pid'];
+
+    function boardLearnPackCleanParams(raw) {
+      const out = {};
+      if (!raw || typeof raw !== 'object') return out;
+      const keys = Object.keys(raw).slice(0, 16);
+      for (const k of keys) {
+        if (BOARD_LEARNPACK_FORBIDDEN_KEYS.includes(k)) continue;
+        const n = Number(raw[k]);
+        if (Number.isFinite(n)) out[k] = n;
+      }
+      return out;
+    }
+
+    function boardLearnPackCleanBlock(b) {
+      if (!b || typeof b !== 'object') return null;
+      const type = String(b.type || '');
+      if (type === 'text') {
+        const text = String(b.text || '').slice(0, 2000);
+        return text ? { type: 'text', text } : null;
+      }
+      if (type === 'formula') {
+        const latex = String(b.latex || '').slice(0, 600);
+        if (!latex) return null;
+        return { type: 'formula', latex, note: String(b.note || '').slice(0, 400), label: String(b.label || '').slice(0, 160), crossed: b.crossed === true };
+      }
+      if (type === 'curve') {
+        const curveKind = BOARD_LEARNPACK_CURVE_KINDS.includes(b.curveKind) ? b.curveKind : '';
+        if (!curveKind) return null;
+        const mxRaw = b.markerX;
+        const markerX = (mxRaw === null || mxRaw === undefined || mxRaw === '' || !Number.isFinite(Number(mxRaw))) ? null : Number(mxRaw);
+        return { type: 'curve', curveKind, params: boardLearnPackCleanParams(b.params), caption: String(b.caption || '').slice(0, 300), xLabel: String(b.xLabel || 'x').slice(0, 60), yLabel: String(b.yLabel || 'y').slice(0, 60), markerX };
+      }
+      if (type === 'predict') {
+        const curveKind = BOARD_LEARNPACK_CURVE_KINDS.includes(b.curveKind) ? b.curveKind : '';
+        const question = String(b.question || '').slice(0, 500);
+        if (!curveKind || !question) return null;
+        return { type: 'predict', curveKind, params: boardLearnPackCleanParams(b.params), question, xLabel: String(b.xLabel || 'x').slice(0, 60), yLabel: String(b.yLabel || 'y').slice(0, 60), answerNote: String(b.answerNote || '').slice(0, 800) };
+      }
+      if (type === 'sim') {
+        const simKind = BOARD_LEARNPACK_SIM_KINDS.includes(b.simKind) ? b.simKind : '';
+        if (!simKind) return null;
+        return { type: 'sim', simKind, params: boardLearnPackCleanParams(b.params), prompt: String(b.prompt || '').slice(0, 400), caption: String(b.caption || '').slice(0, 240) };
+      }
+      if (type === 'check') {
+        const question = String(b.question || '').slice(0, 600);
+        if (!question) return null;
+        const options = (Array.isArray(b.options) ? b.options : []).map((x) => String(x).slice(0, 300)).slice(0, 6);
+        const answer = typeof b.answer === 'string' ? b.answer.slice(0, 600) : String(b.answer == null ? '' : b.answer).slice(0, 60);
+        return { type: 'check', question, options, answer, explanation: String(b.explanation || '').slice(0, 900) };
+      }
+      if (type === 'note') {
+        const tone = ['careful', 'key', 'term'].includes(b.tone) ? b.tone : 'careful';
+        const title = String(b.title || '').slice(0, 200);
+        const text = String(b.text || '').slice(0, 1200);
+        return (title || text) ? { type: 'note', tone, title, text } : null;
+      }
+      return null;
+    }
+
+    function boardLearnPackCleanBoard(raw, lesson) {
+      if (!raw || typeof raw !== 'object' || !Array.isArray(raw.blocks)) return null;
+      const blocks = [];
+      for (const item of raw.blocks) {
+        const b = boardLearnPackCleanBlock(item);
+        if (b) blocks.push(b);
+        if (blocks.length >= 60) break;
+      }
+      if (!blocks.length) return null;
+      const notesRaw = raw.notes && typeof raw.notes === 'object' ? raw.notes : {};
+      const words = (Array.isArray(notesRaw.words) ? notesRaw.words : []).map((w) => ({
+        word: String(w && w.word || '').slice(0, 80),
+        en: String(w && w.en || '').slice(0, 80),
+        def: String(w && w.def || '').slice(0, 240),
+        tex: String(w && w.tex || '').slice(0, 200),
+      })).filter((w) => w.word && w.def).slice(0, 10);
+      const learned = (Array.isArray(notesRaw.learned) ? notesRaw.learned : []).map((x) => String(x).slice(0, 240)).filter(Boolean).slice(0, 8);
+      const careful = (Array.isArray(notesRaw.careful) ? notesRaw.careful : []).map((x) => String(x).slice(0, 240)).filter(Boolean).slice(0, 5);
+      const kind = BOARD_LESSON_KINDS_LOCAL.includes(raw.kind) ? raw.kind : (lesson && BOARD_LESSON_KINDS_LOCAL.includes(lesson.kind) ? lesson.kind : 'idea');
+      return {
+        title: String(raw.title || (lesson && lesson.title) || '本节板书').slice(0, 120),
+        kind,
+        intro: String(raw.intro || '').slice(0, 600),
+        blocks,
+        feynmanPrompt: String(raw.feynmanPrompt || '').slice(0, 600),
+        notes: { words, learned, careful },
+      };
+    }
+
+    function boardLearnPackCleanLesson(l, idx) {
+      if (!l || typeof l !== 'object' || typeof l.id !== 'string' || !l.id || BOARD_LEARNPACK_FORBIDDEN_KEYS.includes(l.id) || typeof l.title !== 'string' || !l.title.trim()) return null;
+      const picked = {
+        id: l.id.slice(0, 100),
+        unit: String(l.unit || '基础单元').slice(0, 80),
+        title: l.title.trim().slice(0, 120),
+        question: String(l.question || l.goal || l.title).slice(0, 240),
+        goal: String(l.goal || l.title).slice(0, 260),
+        kind: BOARD_LESSON_KINDS_LOCAL.includes(l.kind) ? l.kind : 'idea',
+        minutes: Number(l.minutes) || 15,
+        day: Number(l.day) || (Math.floor(idx / 3) + 1),
+        points: (Array.isArray(l.points) ? l.points : []).map((x) => String(x).slice(0, 140)).filter(Boolean).slice(0, 8),
+        firstStep: String(l.firstStep || '').slice(0, 120),
+        recallTier: l.recallTier,
+        tierMinutes: l.tierMinutes,
+        estPoints: l.estPoints,
+        pointsBasis: l.pointsBasis,
+      };
+      return boardNormalizeLessonForStore(picked, idx);
+    }
+
+    function boardLearnPackCleanStuck(s) {
+      if (!s || typeof s !== 'object' || typeof s.id !== 'string' || !s.id || !s.title) return null;
+      const out = {
+        id: s.id.slice(0, 100),
+        key: String(s.key || '').slice(0, 180),
+        kind: String(s.kind || 'manual').slice(0, 40),
+        title: String(s.title).slice(0, 260),
+        detail: String(s.detail || '').slice(0, 500),
+        answer: String(s.answer || '').slice(0, 800),
+        lessonId: String(s.lessonId || '').slice(0, 100),
+        blockIndex: (s.blockIndex === null || s.blockIndex === undefined || !Number.isFinite(Number(s.blockIndex))) ? null : Math.round(Number(s.blockIndex)),
+        resolvedByUser: s.resolvedByUser === true,
+        missCount: Math.max(0, Math.min(999, Math.round(Number(s.missCount) || 0))),
+        createdAt: Number(s.createdAt) || 0,
+      };
+      if (s.resolvedAt !== undefined && Number.isFinite(Number(s.resolvedAt))) out.resolvedAt = Number(s.resolvedAt);
+      return out;
+    }
+
+    function boardLearnPackCleanDiag(d) {
+      if (!d || typeof d !== 'object') return null;
+      const cleanStrList = (arr, max) => (Array.isArray(arr) ? arr : []).map((x) => String(x).slice(0, 200)).filter(Boolean).slice(0, max);
+      const out = {};
+      if (typeof d.mode === 'string') out.mode = d.mode.slice(0, 30);
+      if (typeof d.skipped === 'boolean') out.skipped = d.skipped;
+      if (Number.isFinite(Number(d.total))) out.total = Math.max(0, Math.min(100, Math.round(Number(d.total))));
+      if (d.buckets && typeof d.buckets === 'object') {
+        out.buckets = {
+          remember: cleanStrList(d.buckets.remember, 40),
+          fuzzy: cleanStrList(d.buckets.fuzzy, 40),
+          forgot: cleanStrList(d.buckets.forgot, 40),
+        };
+      }
+      if (d.counts && typeof d.counts === 'object') {
+        out.counts = {
+          remember: Math.max(0, Math.round(Number(d.counts.remember) || 0)),
+          fuzzy: Math.max(0, Math.round(Number(d.counts.fuzzy) || 0)),
+          forgot: Math.max(0, Math.round(Number(d.counts.forgot) || 0)),
+        };
+      }
+      if (Array.isArray(d.wrongConcepts)) out.wrongConcepts = cleanStrList(d.wrongConcepts, 20);
+      return out;
+    }
+
+    // 深白名单归一一门课：先经 boardTutorNormalizeStore 做结构与数值归一，再逐层重建白名单字面量（绝不把夹带字段原样带过）
+    function boardLearnPackSanitizeCourse(rawCourse, nowTs) {
+      const norm = boardTutorNormalizeStore({ version: 1, courses: [rawCourse] }, nowTs);
+      const nc = norm.courses[0];
+      if (!nc) return null;
+      const src = rawCourse && typeof rawCourse === 'object' ? rawCourse : {};
+      const lessons = [];
+      const seenLessonIds = {};
+      for (let i = 0; i < nc.lessons.length; i += 1) {
+        const cl = boardLearnPackCleanLesson(nc.lessons[i], i);
+        if (!cl || seenLessonIds[cl.id]) continue;
+        seenLessonIds[cl.id] = true;
+        lessons.push(cl);
+      }
+      if (!lessons.length) return null;
+      const validIds = {};
+      for (const l of lessons) validIds[l.id] = true;
+      const boards = {};
+      for (const l of lessons) {
+        const b = boardLearnPackCleanBoard(src.boards && src.boards[l.id], l);
+        if (b) boards[l.id] = b;
+      }
+      const boardMeta = {};
+      const bmRaw = src.boardMeta && typeof src.boardMeta === 'object' ? src.boardMeta : {};
+      for (const l of lessons) {
+        if (!boards[l.id] || !bmRaw[l.id] || typeof bmRaw[l.id] !== 'object') continue;
+        const m = bmRaw[l.id];
+        boardMeta[l.id] = { style: ['simple', 'direct', 'book'].includes(m.style) ? m.style : (nc.style || 'simple'), mode: ['listen', 'try', 'teach'].includes(m.mode) ? m.mode : (nc.mode || 'listen'), at: Number(m.at) || 0 };
+      }
+      const boardPrev = {};
+      const bpRaw = src.boardPrev && typeof src.boardPrev === 'object' ? src.boardPrev : {};
+      for (const k of Object.keys(bpRaw).slice(-3)) {
+        if (!validIds[k]) continue;
+        const pb = boardLearnPackCleanBoard(bpRaw[k], lessons.find((l) => l.id === k));
+        if (pb) boardPrev[k] = pb;
+      }
+      const corrections = {};
+      for (const lid of Object.keys(nc.corrections || {})) {
+        if (!validIds[lid]) continue;
+        const map = nc.corrections[lid] || {};
+        const cm = {};
+        for (const bi of Object.keys(map).slice(0, 60)) {
+          const fix = map[bi];
+          if (fix && (fix.latex || fix.text)) cm[String(bi)] = { latex: String(fix.latex || '').slice(0, 300), text: String(fix.text || '').slice(0, 500), at: Number(fix.at) || 0 };
+        }
+        if (Object.keys(cm).length) corrections[lid] = cm;
+      }
+      const stuckPoints = (Array.isArray(src.stuckPoints) ? src.stuckPoints : []).map(boardLearnPackCleanStuck).filter(Boolean).slice(0, 120);
+      const wrongChecks = (Array.isArray(nc.wrongChecks) ? nc.wrongChecks : []).map((w) => ({
+        key: String(w.key || '').slice(0, 180), question: String(w.question || '').slice(0, 500),
+        options: (Array.isArray(w.options) ? w.options : []).map((x) => String(x).slice(0, 240)).slice(0, 4),
+        answer: String(w.answer || '').slice(0, 30), explanation: String(w.explanation || '').slice(0, 600),
+        lessonId: String(w.lessonId || '').slice(0, 100), lessonTitle: String(w.lessonTitle || '').slice(0, 120),
+      })).filter((w) => w.question);
+      const deferredLessons = (Array.isArray(nc.deferredLessons) ? nc.deferredLessons : []).map((l, i) => {
+        const cl = boardLearnPackCleanLesson(Object.assign({}, l, { id: (typeof l.id === 'string' && l.id && !BOARD_LEARNPACK_FORBIDDEN_KEYS.includes(l.id)) ? l.id : ('def_' + i) }), i);
+        return cl ? Object.assign({}, cl, { day: null }) : null;
+      }).filter(Boolean).slice(0, 20);
+      const sf = nc.stageFlags || {};
+      const course = {
+        id: String(nc.id).slice(0, 100),
+        topic: nc.topic, title: nc.title, summary: nc.summary, goal: nc.goal,
+        subMode: nc.subMode, budgetHours: nc.budgetHours,
+        paperProfile: nc.paperProfile ? { purpose: nc.paperProfile.purpose, familiarity: nc.paperProfile.familiarity, timeText: nc.paperProfile.timeText } : null,
+        materialText: String(nc.materialText || '').slice(0, 6000),
+        recallCourse: Boolean(nc.recallCourse),
+        style: nc.style, mode: nc.mode, pace: nc.pace,
+        lastStudyStage: nc.lastStudyStage, lastStudyAt: Number(nc.lastStudyAt) || 0,
+        lessons, deferredLessons, boards, boardMeta, boardPrev, corrections, wrongChecks,
+        diag: boardLearnPackCleanDiag(src.diag),
+        routeConfirmed: Boolean(nc.routeConfirmed),
+        activeLessonId: validIds[nc.activeLessonId] ? nc.activeLessonId : lessons[0].id,
+        completedLessonIds: (nc.completedLessonIds || []).filter((id) => Boolean(validIds[id])),
+        taughtLessonIds: (nc.taughtLessonIds || []).filter((id) => Boolean(validIds[id])),
+        stuckPoints,
+        stageFlags: { diag: Boolean(sf.diag), plan: Boolean(sf.plan), listen: Boolean(sf.listen), do: Boolean(sf.do), feynman: Boolean(sf.feynman), review: Boolean(sf.review) },
+        createdAt: Number(nc.createdAt) || Number(nowTs) || Date.now(),
+        updatedAt: Number(nc.updatedAt) || Number(nowTs) || Date.now(),
+        offlineDemo: Boolean(nc.offlineDemo),
+      };
+      if (src.demoKind === 'second' || src.demoKind === 'gd') course.demoKind = src.demoKind;
+      return course;
+    }
+
+    function boardBuildCourseLearnPack(course, courseSrs, nowTs) {
+      const ts = Number(nowTs) || Date.now();
+      const cleanCourse = boardLearnPackSanitizeCourse(course, ts);
+      if (!cleanCourse) throw new Error('这门白板课没有可导出的有效小节');
+      const srsList = Array.isArray(courseSrs) ? courseSrs : [];
+      const cleanSrs = [];
+      for (const r of srsList) {
+        if (!r || typeof r !== 'object' || String(r.courseId || '') !== String(course.id || '')) continue;
+        const item = boardSrsCleanItem(r);
+        if (item && lessonsHasIdLocal(cleanCourse.lessons, item.lessonId)) cleanSrs.push(item);
+        if (cleanSrs.length >= 300) break;
+      }
+      return {
+        format: BOARD_COURSE_LEARNPACK_FORMAT,
+        version: 1,
+        scope: 'single-course',
+        exportedAt: ts,
+        course: cleanCourse,
+        srs: cleanSrs,
+        note: '单课学习包只含这一门课的结构、已备板书、进度、卡点、错题与本课防忘安排；不含其他课程、最近删除区、跨课今日活动统计、账号信息或本机路径。导入时按白名单清洗字段，若课程 id 与现有课冲突会换新 id，不覆盖任何已有课程。',
+      };
+    }
+
+    function lessonsHasIdLocal(lessons, id) {
+      for (const l of lessons) { if (l.id === id) return true; }
+      return false;
+    }
+
+    function boardParseCourseLearnPack(input, existingStore, nowTs) {
+      let obj = input;
+      if (typeof input === 'string') {
+        try { obj = JSON.parse(input); } catch { throw new Error('单课学习包不是合法的 JSON 文本'); }
+      }
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) throw new Error('单课学习包内容不是 JSON 对象');
+      if (obj.format !== BOARD_COURSE_LEARNPACK_FORMAT) {
+        if (obj.format === 'cwb-board-course-pack') throw new Error('这是不含进度的分享课程包，请用「导入课程包 JSON」导入；这里需要 format 为 cwb-board-course-learnpack 的单课学习包');
+        throw new Error('这不是白板单课学习包（缺少 format = cwb-board-course-learnpack 标识）');
+      }
+      const prev = existingStore && typeof existingStore === 'object' ? existingStore : {};
+      const prevCourses = Array.isArray(prev.courses) ? prev.courses : [];
+      if (prevCourses.length >= 8) {
+        throw new Error('本机最多同时保留 8 门白板课（当前已满 ' + prevCourses.length + ' 门）。请先删除一门不需要的课程再导入——不会替你顶掉现有课程。');
+      }
+      const ts = Number(nowTs) || Date.now();
+      const cleanCourse = boardLearnPackSanitizeCourse(obj.course, ts);
+      if (!cleanCourse) throw new Error('单课学习包里没有任何有效的课程小节');
+      const usedIds = {};
+      for (const c of prevCourses) { if (c && c.id) usedIds[String(c.id)] = true; }
+      if (Array.isArray(prev.trash)) {
+        for (const t of prev.trash) { if (t && t.course && t.course.id) usedIds[String(t.course.id)] = true; }
+      }
+      const oldCourseId = cleanCourse.id;
+      const remappedCourseId = Boolean(usedIds[oldCourseId]);
+      let newCourseId = oldCourseId;
+      if (remappedCourseId) {
+        let attempt = 0;
+        while (true) {
+          newCourseId = 'bc_learn_' + ts.toString(36) + '_' + Math.random().toString(36).slice(2, 6) + (attempt ? '_' + attempt : '');
+          if (!usedIds[newCourseId]) break;
+          attempt += 1;
+        }
+      }
+      const lessonIdMap = {};
+      for (let i = 0; i < cleanCourse.lessons.length; i += 1) {
+        const oldLid = cleanCourse.lessons[i].id;
+        const nextLid = remappedCourseId ? (newCourseId + '_l' + (i + 1)) : oldLid;
+        lessonIdMap[oldLid] = nextLid;
+        cleanCourse.lessons[i].id = nextLid;
+      }
+      const remapMapObj = (objMap, allowOnlyValidLessons) => {
+        const out = {};
+        if (!objMap || typeof objMap !== 'object') return out;
+        for (const k of Object.keys(objMap)) {
+          if (BOARD_LEARNPACK_FORBIDDEN_KEYS.includes(k)) continue;
+          const nk = lessonIdMap[k] || (!remappedCourseId && allowOnlyValidLessons === false ? k : '');
+          if (nk && !BOARD_LEARNPACK_FORBIDDEN_KEYS.includes(nk)) out[nk] = objMap[k];
+        }
+        return out;
+      };
+      cleanCourse.id = newCourseId;
+      cleanCourse.boards = remapMapObj(cleanCourse.boards, true);
+      cleanCourse.boardMeta = remapMapObj(cleanCourse.boardMeta, true);
+      cleanCourse.boardPrev = remapMapObj(cleanCourse.boardPrev, true);
+      cleanCourse.corrections = remapMapObj(cleanCourse.corrections, true);
+      cleanCourse.activeLessonId = lessonIdMap[cleanCourse.activeLessonId] || (lessonIdsSetHas(cleanCourse.lessons, cleanCourse.activeLessonId) ? cleanCourse.activeLessonId : cleanCourse.lessons[0].id);
+      cleanCourse.completedLessonIds = cleanCourse.completedLessonIds.map((id) => lessonIdMap[id] || (lessonIdsSetHas(cleanCourse.lessons, id) ? id : '')).filter(Boolean).filter(lessonsUniqueIdFilter(cleanCourse.lessons));
+      cleanCourse.taughtLessonIds = cleanCourse.taughtLessonIds.map((id) => lessonIdMap[id] || (lessonIdsSetHas(cleanCourse.lessons, id) ? id : '')).filter(Boolean);
+      // 去重 taught/completed
+      cleanCourse.taughtLessonIds = cleanCourse.taughtLessonIds.filter((id, idx, arr) => arr.indexOf(id) === idx);
+      cleanCourse.completedLessonIds = cleanCourse.completedLessonIds.filter((id, idx, arr) => arr.indexOf(id) === idx);
+      cleanCourse.stuckPoints = cleanCourse.stuckPoints.map((sp) => Object.assign({}, sp, { lessonId: lessonIdMap[sp.lessonId] || (lessonIdsSetHas(cleanCourse.lessons, sp.lessonId) ? sp.lessonId : cleanCourse.activeLessonId) }));
+      cleanCourse.wrongChecks = cleanCourse.wrongChecks.map((w) => Object.assign({}, w, { lessonId: lessonIdMap[w.lessonId] || (lessonIdsSetHas(cleanCourse.lessons, w.lessonId) ? w.lessonId : cleanCourse.activeLessonId) }));
+      // SRS：只收 courseId 属于被导出那门课的项，且必须指向本课现有 lesson；重映射到 newCourseId 与新 lessonId
+      const cleanSrs = [];
+      const rawSrs = Array.isArray(obj.srs) ? obj.srs : [];
+      for (const r of rawSrs) {
+        if (!r || typeof r !== 'object' || String(r.courseId || '') !== String(oldCourseId)) continue;
+        const base = boardSrsCleanItem(r);
+        if (!base) continue;
+        const mappedLid = lessonIdMap[base.lessonId] || (lessonIdsSetHas(cleanCourse.lessons, base.lessonId) ? base.lessonId : '');
+        if (!mappedLid) continue;
+        cleanSrs.push(Object.assign({}, base, { courseId: newCourseId, courseTitle: cleanCourse.title, lessonId: mappedLid }));
+        if (cleanSrs.length >= 300) break;
+      }
+      return { course: cleanCourse, srs: boardNormalizeSrsList(cleanSrs), remappedCourseId, oldCourseId };
+    }
+
+    function lessonIdsSetHas(lessons, id) { return lessonsHasIdLocal(lessons, id); }
+    function lessonsUniqueIdFilter(lessons) { return (id) => lessonsHasIdLocal(lessons, id); }
+
+    const BOARD_TUTOR_URL = "api/control-workbench/board-tutor";
+    const BOARD_TUTOR_STORAGE_KEY = "dsh-control-workbench.board-tutor.v1";
+
+    function boardTutorApi(action, payload, signal) {
+      return fetch(BOARD_TUTOR_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action, payload }),
+        signal: signal || undefined,
+      }).then(async (res) => {
+        let body = null;
+        try { body = await res.json(); } catch { body = null; }
+        if (!res.ok || !body || body.ok !== true) {
+          const err = new Error(body && body.error ? body.error : `AI 请求失败（HTTP ${res.status}）`);
+          err.status = res.status;
+          err.unavailable = Boolean(body && body.unavailable);
+          throw err;
+        }
+        return body.model && body.data && typeof body.data === "object" ? Object.assign({}, body.data, { modelName: body.model }) : body.data;
+      });
+    }
+
+    function boardTutorReadLocalStore() {
+      try {
+        const raw = window.localStorage.getItem(BOARD_TUTOR_STORAGE_KEY);
+        return raw ? boardTutorNormalizeStore(JSON.parse(raw)) : boardTutorNormalizeStore(null);
+      } catch { return boardTutorNormalizeStore(null); }
+    }
+
+    function boardTutorWriteLocalStore(store) {
+      try {
+        window.localStorage.setItem(BOARD_TUTOR_STORAGE_KEY, JSON.stringify(store));
+        return true;
+      } catch {
+        try {
+          // 空间紧张时只精简最旧课程的板书缓存（可重新生成），不丢路线与卡点。
+          const cloned = JSON.parse(JSON.stringify(store));
+          if (cloned.courses && cloned.courses.length > 1) {
+            for (let i = 0; i < cloned.courses.length - 1; i += 1) { cloned.courses[i].boards = {}; cloned.courses[i].boardPrev = {}; }
+            window.localStorage.setItem(BOARD_TUTOR_STORAGE_KEY, JSON.stringify(cloned));
+            return false;
+          }
+        } catch { /* ignore */ }
+        return false;
+      }
+    }
+
+    function boardRenderAstNodes(h, nodes, keyPrefix) {
+      return (Array.isArray(nodes) ? nodes : []).map((n, i) => {
+        const key = `${keyPrefix || "n"}_${i}`;
+        const kids = n.children && n.children.length ? boardRenderAstNodes(h, n.children, key) : (n.text != null ? [n.text] : []);
+        return h(n.tag, Object.assign({}, n.attrs || {}, { key }), ...kids);
+      });
+    }
+
+    function BoardTex(props) {
+      const tex = String(props.tex == null ? "" : props.tex);
+      const parsed = react.useMemo(() => boardTexToAst(tex), [tex]);
+      // React 直接 h("math") 会落入 HTML 命名空间；这里用严格标签/属性白名单序列化 + HTML5 原生解析生成真 MathML。
+      // boardAstToHtmlString 仅输出 BOARD_BT_MATHML_TAGS 标签与 display/mathvariant/stretchy 三个转义属性，杜绝脚本注入。
+      const mathHtml = react.useMemo(() => {
+        if (!parsed.ok) return "";
+        const body = parsed.nodes.map(boardAstToHtmlString).join("");
+        return `<math xmlns="http://www.w3.org/1998/Math/MathML" display="${props.inline === false ? "block" : "inline"}">${body}</math>`;
+      }, [parsed, props.inline]);
+      if (!parsed.ok) return h("code", { className: "cwb-bt-math-raw" }, tex);
+      return h("span", {
+        className: "cwb-bt-math" + (props.inline === false ? " is-block" : ""),
+        "data-math-rendered": "true",
+        dangerouslySetInnerHTML: { __html: mathHtml },
+      });
+    }
+
+    function BoardRichText(props) {
+      const toks = boardRichTextTokens(props.text);
+      return h(
+        "span",
+        { className: props.className || undefined },
+        ...toks.map((t, i) => {
+          if (t.kind === "bold") return h("strong", { key: `b${i}` }, t.text);
+          if (t.kind === "math") return h(BoardTex, { key: `m${i}`, tex: t.text, inline: true });
+          return h("span", { key: `t${i}` }, t.text);
+        }),
+      );
+    }
+
+    function boardBlockShortLabel(b, index) {
+      if (!b) return `第 ${index + 1} 行`;
+      if (b.type === "curve") return `图：${b.caption || b.yLabel + "随" + b.xLabel + "的变化"}`.slice(0, 48);
+      if (b.type === "predict") return `猜曲线图：${b.question}`.slice(0, 48);
+      if (b.type === "sim") return `实验：${b.caption || "仿真曲线"}`.slice(0, 48);
+      if (b.type === "formula") return `公式：${b.label || (b.latex || "").slice(0, 26)}`;
+      return `第 ${index + 1} 行板书`;
+    }
+
+    function boardBlockPlainText(b) {
+      if (!b || !b.type) return "";
+      if (b.type === "text") return String(b.text || "").replace(/\*\*/g, "").replace(/\$/g, "");
+      if (b.type === "formula") return `${b.label || "公式"}：${b.latex || ""}${b.note ? `（旁注：${b.note}）` : ""}`;
+      if (b.type === "curve") return `曲线图「${b.caption || ""}」（${boardCurveCompute(b.curveKind, b.params).formulaText}）`;
+      if (b.type === "predict") return `先猜后画问题「${b.question}」（真曲线 ${boardCurveCompute(b.curveKind, b.params).formulaText}）`;
+      if (b.type === "sim") return `动手实验「${b.caption || ""}」（模型 ${boardSimCompute(b.simKind, b.params).formulaText}）`;
+      if (b.type === "check") return `随堂题「${b.question}」答案 ${b.answer || ""}`;
+      if (b.type === "note") return `${b.title || ""}：${b.text || ""}`;
+      return "";
+    }
+
+    function boardPointsPath(pts, sx, sy) {
+      if (!Array.isArray(pts) || !pts.length) return "";
+      let d = "";
+      let started = false;
+      for (const p of pts) {
+        if (!Array.isArray(p) || !Number.isFinite(p[0]) || !Number.isFinite(p[1])) continue;
+        d += `${started ? "L" : "M"}${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)} `;
+        started = true;
+      }
+      return d.trim();
+    }
+
+    function BoardPlotSvg(props) {
+      const W = 480, H = 268, ml = 48, mr = 16, mt = 20, mb = 34;
+      const pw = W - ml - mr, ph = H - mt - mb;
+      const xMin = Number(props.xMin) || 0;
+      const xMax = Number.isFinite(Number(props.xMax)) ? Number(props.xMax) : xMin + 1;
+      const yMin = Number(props.yMin) || 0;
+      const yMax = Number.isFinite(Number(props.yMax)) ? Number(props.yMax) : yMin + 1;
+      const sx = (x) => ml + ((x - xMin) / Math.max(1e-9, xMax - xMin)) * pw;
+      const sy = (y) => mt + ph - ((y - yMin) / Math.max(1e-9, yMax - yMin)) * ph;
+      const rawId = react.useId ? react.useId() : `btp_${Math.random().toString(36).slice(2)}`;
+      const clipId = `btc_${rawId.replace(/[^a-zA-Z0-9]/g, "")}`;
+      const xt = props.xTicks && props.xTicks.length ? props.xTicks : boardNiceTicks(xMin, xMax, 5);
+      const yt = props.yTicks && props.yTicks.length ? props.yTicks : boardNiceTicks(yMin, yMax, 4);
+
+      const internalSvgRef = react.useRef(null);
+      const effectiveSvgRef = props.svgRef || internalSvgRef;
+      const fromEvent = (ev) => {
+        const svg = effectiveSvgRef && effectiveSvgRef.current;
+        if (!svg) return null;
+        const rect = svg.getBoundingClientRect();
+        if (!rect.width || !rect.height) return null;
+        const vx = ((ev.clientX - rect.left) / rect.width) * W;
+        const vy = ((ev.clientY - rect.top) / rect.height) * H;
+        const x = xMin + ((vx - ml) / pw) * (xMax - xMin);
+        const y = yMin + ((mt + ph - vy) / ph) * (yMax - yMin);
+        const cx = Math.min(xMax, Math.max(xMin, x));
+        const cy = Math.min(yMax, Math.max(yMin, y));
+        return [Number(cx.toFixed(4)), Number(cy.toFixed(4))];
+      };
+
+      const pointerHandlers = props.interactive ? {
+        onPointerDown: (ev) => {
+          if (props.onDrawStart) {
+            const pt = fromEvent(ev);
+            if (pt) props.onDrawStart(pt, ev, fromEvent);
+          }
+        },
+        onPointerMove: (ev) => {
+          if (props.onDrawMove) props.onDrawMove(ev, fromEvent);
+        },
+        onPointerUp: (ev) => {
+          if (props.onDrawEnd) props.onDrawEnd(ev);
+        },
+        onPointerCancel: (ev) => {
+          if (props.onDrawEnd) props.onDrawEnd(ev);
+        },
+      } : {};
+
+      const kids = [];
+      kids.push(h("defs", { key: "defs" }, h("clipPath", { id: clipId }, h("rect", { x: ml, y: mt, width: pw, height: ph }))));
+      for (const x of xt) {
+        kids.push(h("line", { key: `gx${x}`, x1: sx(x), y1: mt, x2: sx(x), y2: mt + ph, stroke: "#ebe5d8", strokeWidth: 1 }));
+        kids.push(h("text", { key: `tx${x}`, x: sx(x), y: mt + ph + 16, fontSize: 10, textAnchor: "middle", fill: "#6d6658" }, boardFormatNum(x)));
+      }
+      for (const y of yt) {
+        kids.push(h("line", { key: `gy${y}`, x1: ml, y1: sy(y), x2: ml + pw, y2: sy(y), stroke: "#ebe5d8", strokeWidth: 1 }));
+        kids.push(h("text", { key: `ty${y}`, x: ml - 6, y: sy(y) + 3.5, fontSize: 10, textAnchor: "end", fill: "#6d6658" }, boardFormatNum(y)));
+      }
+      if (yMin < 0 && yMax > 0) kids.push(h("line", { key: "ax0", x1: ml, y1: sy(0), x2: ml + pw, y2: sy(0), stroke: "#9b9486", strokeWidth: 1.2 }));
+      if (xMin < 0 && xMax > 0) kids.push(h("line", { key: "ay0", x1: sx(0), y1: mt, x2: sx(0), y2: mt + ph, stroke: "#9b9486", strokeWidth: 1.2 }));
+      kids.push(h("rect", { key: "frame", x: ml, y: mt, width: pw, height: ph, fill: "none", stroke: "#cfc7b6", strokeWidth: 1 }));
+      if (props.formulaText) kids.push(h("text", { key: "ftext", x: ml + 8, y: mt + 14, fontSize: 11, fill: "#595246" }, props.formulaText.slice(0, 58)));
+
+      const clipped = [];
+      if (Array.isArray(props.mismatchBands)) {
+        for (const seg of props.mismatchBands) {
+          clipped.push(h("rect", { key: `mm${seg.x0}`, x: sx(seg.x0), y: mt, width: Math.max(2, sx(seg.x1) - sx(seg.x0)), height: ph, fill: "rgba(220,53,69,.14)" }));
+        }
+      }
+      if (props.curveD) clipped.push(h("path", { d: props.curveD, fill: "none", stroke: props.curveColor || "#2b6cb0", strokeWidth: props.curveWidth || 2.6, strokeLinecap: "round" }));
+      else if (Array.isArray(props.points) && props.points.length) clipped.push(h("path", { d: boardPointsPath(props.points, sx, sy), fill: "none", stroke: props.curveColor || "#2b6cb0", strokeWidth: 2.6, strokeLinecap: "round" }));
+      if (Array.isArray(props.trajectory) && props.trajectory.length) {
+        clipped.push(h("path", { d: boardPointsPath(props.trajectory, sx, sy), fill: "none", stroke: "#7c3aed", strokeWidth: 2, strokeDasharray: "4 3" }));
+      }
+      if (Array.isArray(props.markerSegment)) {
+        clipped.push(h("line", { x1: sx(props.markerSegment[0]), y1: sy(props.markerSegment[1]), x2: sx(props.markerSegment[2]), y2: sy(props.markerSegment[3]), stroke: "#d97706", strokeWidth: 2, strokeDasharray: "5 3" }));
+        clipped.push(h("circle", { cx: sx(props.markerSegment[0]), cy: sy(props.markerSegment[1]), r: 4, fill: "#d97706" }));
+      }
+      if (Array.isArray(props.currentPoint) && Number.isFinite(props.currentPoint[0]) && Number.isFinite(props.currentPoint[1])) {
+        if (props.currentPoint[1] >= yMin - (yMax - yMin) * 0.1 && props.currentPoint[1] <= yMax + (yMax - yMin) * 0.1) {
+          clipped.push(h("circle", { cx: sx(props.currentPoint[0]), cy: sy(props.currentPoint[1]), r: 4.6, fill: "#e67e22", stroke: "#fff", strokeWidth: 1.5 }));
+        }
+      }
+      if (Array.isArray(props.strokes)) {
+        props.strokes.forEach((st, si) => {
+          if (st && st.length > 1) clipped.push(h("path", { key: `us${si}`, d: boardPointsPath(st, sx, sy), fill: "none", stroke: "#e67e22", strokeWidth: 2.6, strokeLinecap: "round", strokeLinejoin: "round" }));
+        });
+      }
+      kids.push(h("g", { key: "clipped", clipPath: `url(#${clipId})` }, ...clipped));
+      kids.push(h("text", { key: "xl", x: ml + pw / 2, y: H - 5, fontSize: 10.5, textAnchor: "middle", fill: "#4b463c" }, props.xLabel || "x"));
+      kids.push(h("text", { key: "yl", x: 12, y: mt - 5, fontSize: 10.5, fill: "#4b463c" }, props.yLabel || "y"));
+
+      return h("svg", Object.assign({
+        ref: effectiveSvgRef,
+        className: "cwb-bt-svg",
+        viewBox: `0 0 ${W} ${H}`,
+        role: "img",
+        "aria-label": props.ariaLabel || "曲线图",
+        style: { touchAction: props.interactive ? "none" : "auto", cursor: props.interactive ? "crosshair" : "default" },
+      }, pointerHandlers), ...kids);
+    }
+
+    function BoardCurveBlock(props) {
+      const b = props.block;
+      const c = boardCurveCompute(b.curveKind, b.params);
+      let markerSegment = null;
+      let tangentNote = "";
+      if (b.markerX !== null && b.markerX !== undefined && Number.isFinite(Number(b.markerX))) {
+        const mx = Math.min(c.xMax, Math.max(c.xMin, Number(b.markerX)));
+        const my = c.yAt(mx);
+        const slope = c.dydx ? c.dydx(mx) : 0;
+        markerSegment = [mx - 0.8, my + slope * (-0.8), mx + 0.8, my + slope * 0.8];
+        tangentNote = `在 ${b.xLabel || "x"} = ${boardFormatNum(mx)} 处，函数值 y = ${boardFormatNum(my)}，切线斜率 = ${boardFormatNum(slope)}`;
+      }
+      return h(
+        "div",
+        { className: "cwb-bt-plot", "data-curve-kind": b.curveKind },
+        h("div", { className: "cwb-bt-plot-title" }, h("span", null, h(BoardRichText, { text: b.caption || c.formulaText })), h("span", { className: "cwb-bt-muted" }, c.formulaText)),
+        h(BoardPlotSvg, {
+          xMin: c.xMin, xMax: c.xMax, yMin: c.yMin, yMax: c.yMax, xTicks: c.xTicks, yTicks: c.yTicks,
+          xLabel: b.xLabel, yLabel: b.yLabel, points: c.points, markerSegment, ariaLabel: b.caption || "函数曲线",
+        }),
+        h("div", { className: "cwb-bt-stats" }, ...c.stats.map((st, i) => h("span", { key: i, className: "cwb-bt-stat" }, `${st[0]}：${st[1]}`))),
+        tangentNote ? h("div", { className: "cwb-bt-muted", style: { marginTop: 5, color: "#b45309" } }, tangentNote) : null,
+        props.onPointTo ? h("div", { style: { marginTop: 6 } }, h("button", {
+          type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-point-to": String(props.blockIndex),
+          onClick: () => props.onPointTo(boardBlockShortLabel(b, props.blockIndex)),
+        }, "☝ 指着这张图去讲")) : null,
+      );
+    }
+
+    function BoardPredictBlock(props) {
+      const b = props.block;
+      const c = react.useMemo(() => boardCurveCompute(b.curveKind, b.params), [b.curveKind, b.params]);
+      const [strokes, setStrokes] = react.useState([]);
+      const [revealed, setRevealed] = react.useState(false);
+      const [skipped, setSkipped] = react.useState(false);
+      const [compare, setCompare] = react.useState(null);
+      const [msg, setMsg] = react.useState("");
+      const drawingRef = react.useRef(false);
+      const svgRef = react.useRef(null);
+
+      react.useEffect(() => {
+        if (!props.skipPredictPref) return;
+        setRevealed(true); setSkipped(true);
+        setMsg("已按你的「以后都这样」设置跳过先猜，直接亮出真曲线；想改回自己画点「重来」或取消下方勾选。");
+      }, [props.skipPredictPref, props.lessonId]);
+
+      react.useEffect(() => {
+        setStrokes([]); setRevealed(false); setSkipped(false); setCompare(null); setMsg("");
+        drawingRef.current = false;
+      }, [b, props.lessonId]);
+
+      const flatPts = react.useMemo(() => strokes.reduce((acc, st) => acc.concat(st), []), [strokes]);
+
+      const reveal = (skipMode) => {
+        if (skipMode) {
+          setRevealed(true);
+          setSkipped(true);
+          setCompare(null);
+          setMsg("已跳过猜测：直接看真曲线与讲解（跳过不算答错，不记入卡点）。");
+          return;
+        }
+        const count = flatPts.length;
+        if (count < 8) {
+          setMsg("还没画够曲线：先用鼠标按住（或手指）在图里从左往右画一条，也可以点「不猜了，直接听」。");
+          return;
+        }
+        const res = boardComparePredictedCurve(flatPts, b.curveKind, b.params, 10);
+        setRevealed(true);
+        setSkipped(false);
+        setCompare(res);
+        setMsg("");
+        if (!res.tooLittle && res.segments.length && props.onAddStuck) {
+          res.segments.forEach((seg, i) => {
+            props.onAddStuck({
+              key: `predict:${props.lessonId}:${props.blockIndex}:${seg.x0.toFixed(2)}-${seg.x1.toFixed(2)}:${i}`,
+              kind: "predict",
+              title: `猜曲线方向画反：${seg.text}`,
+              detail: `题目「${b.question}」：${seg.text}`,
+              answer: `${seg.text}（模型：${c.formulaText}）${b.answerNote ? " " + b.answerNote : ""}`,
+              lessonId: props.lessonId,
+              blockIndex: props.blockIndex,
+            });
+          });
+        }
+      };
+
+      return h(
+        "div",
+        { className: "cwb-bt-plot", "data-predict-block": String(props.blockIndex), "data-revealed": revealed ? "true" : "false" },
+        h("div", { className: "cwb-bt-plot-title" },
+          h("span", null, "✎ 先猜后画 · ", h(BoardRichText, { text: b.question })),
+          h("span", { className: "cwb-bt-muted" }, revealed ? (skipped ? "已直接揭晓" : "橙色＝你猜的线，蓝色＝真曲线，红底＝方向画反区间") : "在图上按住画线（鼠标 / 触屏均可）"),
+        ),
+        h(BoardPlotSvg, {
+          xMin: c.xMin, xMax: c.xMax, yMin: c.yMin, yMax: c.yMax, xTicks: c.xTicks, yTicks: c.yTicks,
+          svgRef,
+          xLabel: b.xLabel, yLabel: b.yLabel,
+          points: revealed ? c.points : null,
+          strokes: strokes,
+          mismatchBands: revealed && compare ? compare.segments : [],
+          interactive: !revealed,
+          ariaLabel: `先猜后画：${b.question}`,
+          onDrawStart: (pt, ev) => {
+            if (revealed) return;
+            drawingRef.current = true;
+            try { ev.currentTarget.setPointerCapture(ev.pointerId); } catch { /* ignore */ }
+            setStrokes((prev) => prev.concat([[pt]]));
+            setMsg("");
+          },
+          onDrawMove: (ev, toData) => {
+            if (!drawingRef.current || revealed) return;
+            const pt = toData(ev);
+            if (!pt) return;
+            setStrokes((prev) => {
+              if (!prev.length) return prev;
+              const next = prev.slice();
+              const cur = next[next.length - 1].slice();
+              const last = cur[cur.length - 1];
+              if (last && Math.abs(last[0] - pt[0]) < 1e-4 && Math.abs(last[1] - pt[1]) < 1e-4) return prev;
+              cur.push(pt);
+              next[next.length - 1] = cur;
+              return next;
+            });
+          },
+          onDrawEnd: () => { drawingRef.current = false; },
+        }),
+        msg ? h("div", { className: "cwb-bt-mismatch", "data-predict-msg": "true" }, msg) : null,
+        revealed && compare ? h("div", { className: "cwb-bt-mismatch", "data-mismatch-list": "true" },
+          compare.tooLittle
+            ? h("div", null, "画的线太短，只比对了你画到的部分。")
+            : compare.segments.length
+              ? h("ul", { style: { margin: 0, paddingLeft: 18 } }, ...compare.segments.map((s, i) => h("li", { key: i }, s.text)))
+              : h("div", null, "方向没画反！你画在横轴各段的方向跟真曲线一致；再看看弯度和陡峭程度差在哪。"),
+          compare.segments.length ? h("div", { style: { marginTop: 4, fontSize: 11.5 } }, "已自动把这几段记入「回头补」（不会重复记）。") : null,
+        ) : null,
+        revealed && b.answerNote ? h("div", { className: "cwb-bt-text", style: { marginTop: 8, fontSize: 13, lineHeight: 1.6 } },
+          h(BoardRichText, { text: `看真曲线时抓住这一点：${b.answerNote}` }),
+        ) : null,
+        h("div", { className: "cwb-bt-predict-opts" },
+          !revealed ? h("button", { type: "button", className: "cwb-bt-btn is-primary cwb-bt-btn-sm", "data-action": "predict-reveal", onClick: () => reveal(false) }, "看真的") : null,
+          h("button", {
+            type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "predict-redo",
+            onClick: () => { setStrokes([]); setRevealed(false); setSkipped(false); setCompare(null); setMsg("已擦掉，再画一次你猜的曲线。"); drawingRef.current = false; },
+          }, "重来"),
+          !revealed ? h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "predict-skip", onClick: () => reveal(true) }, "不猜了，直接听") : null,
+          props.onToggleSkipPredict ? h("label", { className: "cwb-bt-muted", style: { display: "inline-flex", alignItems: "center", gap: 4, fontSize: 11.5, cursor: "pointer", marginLeft: 2 } },
+            h("input", { type: "checkbox", "data-skip-predict-pref": "true", checked: Boolean(props.skipPredictPref), onChange: (e) => props.onToggleSkipPredict(Boolean(e.target.checked)) }),
+            "以后都这样（跳过先猜直接听）",
+          ) : null,
+          props.onPointTo && revealed ? h("button", {
+            type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-point-to": String(props.blockIndex),
+            onClick: () => props.onPointTo(boardBlockShortLabel(b, props.blockIndex)),
+          }, "☝ 指着这张图讲") : null,
+        ),
+      );
+    }
+
+    function boardSimSliders(simKind) {
+      if (simKind === "gd") return [
+        { key: "lr", label: "学习率 η", min: 0.05, max: 3.2, step: 0.05, digits: 2 },
+        { key: "w0", label: "起点 w₀", min: -4, max: 4, step: 0.1, digits: 1 },
+      ];
+      if (simKind === "first") return [{ key: "T", label: "时间常数 T", min: 0.2, max: 6, step: 0.1, digits: 1 }];
+      if (simKind === "second") return [
+        { key: "zeta", label: "阻尼比 ζ", min: 0.05, max: 1.6, step: 0.05, digits: 2 },
+        { key: "wn", label: "自然频率 ωn", min: 0.5, max: 6, step: 0.1, digits: 1 },
+      ];
+      return [
+        { key: "Kp", label: "比例 Kp", min: 0.05, max: 6, step: 0.05, digits: 2 },
+        { key: "Ki", label: "积分 Ki", min: 0.01, max: 5, step: 0.05, digits: 2 },
+        { key: "Kd", label: "微分 Kd", min: 0, max: 4, step: 0.05, digits: 2 },
+      ];
+    }
+
+    function BoardSimBlock(props) {
+      const b = props.block;
+      const initialParams = react.useMemo(() => Object.assign({}, b.params || {}), [b]);
+      const [curParams, setCurParams] = react.useState(initialParams);
+      const [step, setStep] = react.useState(null);
+      const [playing, setPlaying] = react.useState(false);
+      const [resetNote, setResetNote] = react.useState("");
+      const sliders = boardSimSliders(b.simKind);
+      const sim = boardSimCompute(b.simKind, curParams, step === null ? undefined : step);
+      const effectiveStep = step === null ? sim.totalSteps : Math.min(step, sim.totalSteps);
+
+      react.useEffect(() => {
+        setCurParams(Object.assign({}, b.params || {}));
+        setStep(null);
+        setPlaying(false);
+        setResetNote("");
+      }, [b, props.lessonId]);
+
+      react.useEffect(() => {
+        if (!playing) return undefined;
+        const timer = window.setInterval(() => {
+          setStep((prev) => {
+            const cur = prev === null ? 0 : prev;
+            if (cur >= sim.totalSteps) {
+              window.clearInterval(timer);
+              return sim.totalSteps;
+            }
+            return cur + 1;
+          });
+        }, b.simKind === "gd" ? 380 : 45);
+        return () => window.clearInterval(timer);
+      }, [playing, b.simKind, sim.totalSteps]);
+
+      react.useEffect(() => {
+        if (playing && step !== null && step >= sim.totalSteps) setPlaying(false);
+      }, [playing, step, sim.totalSteps]);
+
+      const doReset = () => {
+        setPlaying(false);
+        setCurParams(Object.assign({}, b.params || {}));
+        setStep(null);
+        setResetNote("已恢复原始题设与学习率/参数（回到板书这一行）。");
+        if (props.lineRef && props.lineRef.current) {
+          try { props.lineRef.current.scrollIntoView({ behavior: "smooth", block: "center" }); } catch { /* ignore */ }
+        }
+      };
+
+      return h(
+        "div",
+        { className: "cwb-bt-sim", "data-sim-kind": b.simKind, "data-sim-regime": sim.regime, "data-diverged": sim.diverged ? "true" : "false" },
+        h("div", { className: "cwb-bt-sim-head" },
+          h("b", null, "🧪 ", h(BoardRichText, { text: b.caption || sim.title })),
+          h("div", { className: "cwb-bt-row" },
+            h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "sim-reset", onClick: doReset, title: "恢复板书原始参数并回到这一行" }, "↺ 回到板书"),
+            h("button", {
+              type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "sim-play",
+              onClick: () => {
+                if (playing) { setPlaying(false); return; }
+                setResetNote("");
+                if (effectiveStep >= sim.totalSteps) setStep(0);
+                setPlaying(true);
+              },
+            }, playing ? "⏸ 暂停" : "▶ 播放过程"),
+            h("button", {
+              type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "sim-step",
+              onClick: () => { setPlaying(false); setStep(effectiveStep >= sim.totalSteps ? sim.totalSteps : effectiveStep + Math.max(1, Math.round(sim.totalSteps / 10))); },
+            }, "单步 +"),
+          ),
+        ),
+        h("div", { className: "cwb-bt-sim-formula" }, sim.formulaText),
+        b.prompt ? h("div", { className: "cwb-bt-text", style: { fontSize: 12.5, marginBottom: 6, lineHeight: 1.5 } }, h(BoardRichText, { text: b.prompt })) : null,
+        ...sliders.map((s) => {
+          const rawVal = curParams[s.key] !== undefined && curParams[s.key] !== null ? Number(curParams[s.key]) : Number(b.params && b.params[s.key]) || s.min;
+          return h("label", { key: s.key, className: "cwb-bt-slider" },
+            h("span", null, s.label),
+            h("input", {
+              type: "range", min: s.min, max: s.max, step: s.step, value: rawVal,
+              "data-sim-param": s.key, "aria-label": s.label,
+              onChange: (e) => {
+                const val = Number(e.target.value);
+                setPlaying(false);
+                setResetNote("");
+                setStep(null);
+                setCurParams((prev) => Object.assign({}, prev, { [s.key]: val }));
+              },
+            }),
+            h("output", null, Number(rawVal).toFixed(s.digits)),
+          );
+        }),
+        h(BoardPlotSvg, {
+          xMin: sim.xMin, xMax: sim.xMax, yMin: sim.yMin, yMax: sim.yMax, xTicks: sim.xTicks, yTicks: sim.yTicks,
+          xLabel: sim.xLabel, yLabel: sim.yLabel, points: sim.points,
+          trajectory: b.simKind === "gd" ? sim.trajectory : null,
+          currentPoint: sim.currentPoint, curveColor: b.simKind === "gd" ? "#2b6cb0" : "#2b6cb0",
+          ariaLabel: sim.title,
+        }),
+        b.simKind !== "gd" ? h("div", { className: "cwb-bt-muted", style: { marginTop: 3 } }, "蓝灰细线为完整理论曲线，亮线/圆点为当前播放时刻之前的轨迹。") : null,
+        h("div", { className: "cwb-bt-stats" }, ...sim.stats.map((st, i) => h("span", { key: i, className: "cwb-bt-stat", "data-stat-key": String(i) }, `${st[0]}：${st[1]}`))),
+        h("div", {
+          className: "cwb-bt-mismatch", style: sim.diverged ? { background: "rgba(220,53,69,.12)", borderLeftColor: "#dc3545", color: "#9c2230" } : { background: "rgba(46,160,101,.1)", borderLeftColor: "#27ae60", color: "#1e6b3c" },
+          "data-sim-verdict": "true",
+        }, sim.regimeText),
+        h("div", { className: "cwb-bt-row", style: { marginTop: 6, justifyContent: "space-between" } },
+          resetNote ? h("span", { className: "cwb-bt-pill is-ok", "data-sim-reset-note": "true" }, resetNote) : h("span", { className: "cwb-bt-muted" }, "滑块改的是本地仿真实验，不会改动你的台账。"),
+          h("div", { className: "cwb-bt-row" },
+            props.onAddStuck ? h("button", {
+              type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "sim-add-stuck",
+              onClick: () => {
+                props.onAddStuck({
+                  key: `sim:${props.lessonId}:${props.blockIndex}`,
+                  kind: "sim",
+                  title: `实验疑问：${b.caption || sim.title}（当前 η/参数：${sliders.map((s) => `${s.label}=${curParams[s.key]}`).join("，")}）`,
+                  detail: `${sim.formulaText}；现象：${sim.regimeText}`,
+                  answer: `回到板书看这一行前后的推导；${sim.formulaText}`,
+                  lessonId: props.lessonId,
+                  blockIndex: props.blockIndex,
+                });
+                setResetNote("已记入「回头补」（可去那边定向回考）。");
+              },
+            }, "这个现象没懂 → 记入回头补") : null,
+            props.onPointTo ? h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-point-to": String(props.blockIndex), onClick: () => props.onPointTo(boardBlockShortLabel(b, props.blockIndex)) }, "☝ 指着它讲") : null,
+          ),
+        ),
+      );
+    }
+
+    function BoardCheckBlock(props) {
+      const b = props.block;
+      const isMcq = Array.isArray(b.options) && b.options.length === 4;
+      const [picked, setPicked] = react.useState(null);
+      const [openText, setOpenText] = react.useState("");
+      const [showRef, setShowRef] = react.useState(false);
+      const [aiFb, setAiFb] = react.useState("");
+      const [aiBusy, setAiBusy] = react.useState(false);
+
+      react.useEffect(() => {
+        setPicked(null); setOpenText(""); setShowRef(false); setAiFb(""); setAiBusy(false);
+      }, [b, props.lessonId]);
+
+      const askAiGrade = () => {
+        if (!openText.trim() || aiBusy) return;
+        setAiBusy(true);
+        setAiFb("");
+        boardTutorApi("ask", {
+          topic: props.topic || "",
+          lessonTitle: props.lessonTitle || "",
+          selectedText: `随堂思考题：${b.question}${Array.isArray(b.options) && b.options.length ? " 选项：" + b.options.join(" / ") : ""} 参考要点：${b.answer || b.explanation || ""}`,
+          question: `学生在这道题上写了自己的答案：「${openText.slice(0, 600)}」。请严格批改他的答案对不对、漏了哪一点，3～5 句给出结论与理由，只输出 answer 字段。`,
+          contextBefore: "", contextAfter: "",
+        }).then((data) => {
+          setAiFb(data.answer || "AI 没有给出批改内容");
+          setShowRef(true);
+        }).catch((err) => {
+          setAiFb(`AI 批改暂不可用（${err.message || err}），可先点「对照参考答案」自己核对，或点「发到对话批改」。`);
+        }).finally(() => setAiBusy(false));
+      };
+
+      return h(
+        "div",
+        { className: "cwb-bt-check", "data-check-block": String(props.blockIndex) },
+        h("div", { className: "cwb-bt-check-tag" }, isMcq ? "💡 随堂想一想 · 选择题（当场判对错）" : "💡 随堂想一想 · 先写你的想法"),
+        h("div", { className: "cwb-bt-text", style: { fontWeight: 600, fontSize: 13.5 } }, h(BoardRichText, { text: b.question })),
+        isMcq ? b.options.map((opt, i) => {
+          const letter = "ABCD"[i];
+          let cls = "";
+          if (picked !== null) {
+            if (letter === b.answer) cls = " is-right";
+            else if (letter === picked) cls = " is-wrong";
+          }
+          return h("button", {
+            key: letter, type: "button", className: `cwb-bt-opt${cls}`, "data-check-opt": letter,
+            onClick: () => {
+              setPicked(letter);
+              if (props.onRecordCheckAnswer) props.onRecordCheckAnswer({ isCorrect: letter === b.answer, picked: letter });
+              if (letter !== b.answer && props.onAddStuck) {
+                props.onAddStuck({
+                  key: `check:${props.lessonId}:${props.blockIndex}:${b.question.slice(0, 30)}`,
+                  kind: "check",
+                  title: `随堂题答错：${b.question.slice(0, 52)}`,
+                  detail: `你选了 ${letter}（${opt}），正确选项是 ${b.answer}。${b.explanation || ""}`,
+                  answer: `正确答案 ${b.answer}：${b.explanation || b.answer}`,
+                  lessonId: props.lessonId,
+                  blockIndex: props.blockIndex,
+                });
+              }
+            },
+          },
+            h("span", { className: "cwb-bt-opt-key" }, letter),
+            h("span", null, h(BoardRichText, { text: opt })),
+          );
+        }) : h("div", { style: { marginTop: 8 } },
+          h("textarea", { className: "cwb-bt-textarea", value: openText, placeholder: "先写下你的推导或答案再对照……", "data-check-open-input": String(props.blockIndex), onChange: (e) => setOpenText(e.target.value) }),
+          h("div", { className: "cwb-bt-row", style: { marginTop: 6 } },
+            h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm is-primary", "data-action": "check-show-ref", onClick: () => setShowRef(true) }, "写完，对照参考"),
+            h("button", {
+              type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "check-stuck",
+              onClick: () => {
+                setShowRef(true);
+                if (props.onAddStuck) props.onAddStuck({ key: `check-open:${props.lessonId}:${props.blockIndex}`, kind: "check-open", title: `思考题卡住：${b.question.slice(0, 52)}`, detail: openText ? `你写的：${openText.slice(0, 120)}` : "当时没写出答案", answer: `参考要点：${b.answer}。${b.explanation || ""}`, lessonId: props.lessonId, blockIndex: props.blockIndex });
+              },
+            }, "我卡住了，看参考并记入回头补"),
+            props.llmAvailable ? h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", disabled: aiBusy || !openText.trim(), onClick: askAiGrade }, aiBusy ? "批改中…" : "让 AI 批改") : null,
+            props.onAskAI && openText.trim() ? h("button", {
+              type: "button", className: "cwb-bt-btn cwb-bt-btn-sm",
+              onClick: () => props.onAskAI({ prompt: `请批改我在「${props.lessonTitle || props.topic || "白板课"}」的随堂思考题答案。\n题目：${b.question}\n参考要点：${b.answer || ""}\n我的作答：${openText}\n请指出对的地方、错在哪、怎么改。`, source: "board-tutor-check" }),
+            }, "发到对话批改") : null,
+          ),
+          aiFb ? h("div", { className: "cwb-bt-notice", style: { marginTop: 8 } }, h(BoardRichText, { text: aiFb })) : null,
+        ),
+        isMcq && picked !== null ? h("div", { className: picked === b.answer ? "cwb-bt-notice" : "cwb-bt-mismatch", style: { marginTop: 8 }, "data-check-feedback": picked === b.answer ? "right" : "wrong" },
+          h("b", null, picked === b.answer ? "答对了。" : `答错了（正确选项是 ${b.answer}）。`), " ", h(BoardRichText, { text: b.explanation || "" }),
+          h("div", { className: "cwb-bt-muted", style: { marginTop: 3 } }, "已排进每日回顾（1 / 3 / 7 / 14 / 30 天阶梯；答错的明天重来）。"),
+          picked !== b.answer ? h("div", { className: "cwb-bt-muted", style: { marginTop: 3 } }, "已记入「回头补」（不会自动说你已掌握，要你自己点弄懂）。 ") : null,
+        ) : null,
+        isMcq && picked !== null ? h("div", { style: { marginTop: 6 } }, h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: () => setPicked(null) }, "换选项再试一次")) : null,
+        !isMcq && showRef ? h("div", { className: "cwb-bt-notice", style: { marginTop: 8 }, "data-check-ref": "true" },
+          h("div", null, h("b", null, "参考要点："), h(BoardRichText, { text: b.answer || "" })),
+          b.explanation ? h("div", { style: { marginTop: 4 } }, h(BoardRichText, { text: b.explanation })) : null,
+          h("div", { className: "cwb-bt-row", style: { marginTop: 6 } },
+            h("button", {
+              type: "button", className: "cwb-bt-btn cwb-bt-btn-sm",
+              onClick: () => {
+                if (props.onAddStuck) props.onAddStuck({ key: `check-open:${props.lessonId}:${props.blockIndex}`, kind: "check-open", title: `对照后仍需巩固：${b.question.slice(0, 52)}`, detail: `参考答案：${b.answer}`, answer: `参考要点：${b.answer}。${b.explanation || ""}`, lessonId: props.lessonId, blockIndex: props.blockIndex });
+              },
+            }, "我没答对，记入回头补"),
+          ),
+        ) : null,
+      );
+    }
+
+    // 内置示例课的后两节也给出对应的精确板书（离线示例非 AI 生成，模型参数与曲线一致）。
+    function boardTutorSampleBoardForLesson(course, lesson) {
+      const idx = Math.max(0, (course.lessons || []).findIndex((l) => l.id === lesson.id));
+      if (course.demoKind === "second" && idx === 1) {
+        return {
+          title: lesson.title, kind: lesson.kind || "solve",
+          intro: "【内置示例板书 · 非 AI 生成】分清两个参数各管哪件事：ζ 管超调，ωn 管快慢。",
+          feynmanPrompt: '指着两条不同 ωn 的曲线，讲清“为什么 ωn 翻倍后超调不变而响应变快”。',
+          blocks: [
+            { type: "text", text: "先看一组容易猜错的对比：保持 $\\zeta = 0.3$ 不变，把 $\\omega_n$ 从 $2$ 翻倍到 $4$，曲线会变高还是只变快？" },
+            { type: "curve", curveKind: "second-step", params: { zeta: 0.3, wn: 2 }, caption: "ζ = 0.3，ωn = 2：超调约 37.2%", xLabel: "时间 t (s)", yLabel: "输出 y(t)", markerX: null },
+            { type: "curve", curveKind: "second-step", params: { zeta: 0.3, wn: 4 }, caption: "ζ = 0.3，ωn = 4：超调仍约 37.2%，但峰值时间减半", xLabel: "时间 t (s)", yLabel: "输出 y(t)", markerX: null },
+            { type: "formula", latex: "M_p = e^{-\\frac{\\pi\\zeta}{\\sqrt{1-\\zeta^2}}}", label: "超调量表达式", note: "式子里只有 ζ，根本没有 ωn！" },
+            { type: "formula", latex: "t_p = \\frac{\\pi}{\\omega_d} = \\frac{\\pi}{\\omega_n\\sqrt{1-\\zeta^2}}", label: "峰值时间", note: "ωn 翻倍 → ωd 翻倍 → tp 减半" },
+            { type: "check", question: "某系统超调太大想压低超调，光把 $\\omega_n$ 调大能不能解决？", options: ["能，ωn 越大超调越小", "不能，超调只由 ζ 决定；要降超调得增大 ζ", "能，ωn 越大曲线越平", "只会改变稳态值"], answer: "B", explanation: "Mp 只含 ζ；调大 ωn 只是让整个响应更快（更早到达峰值），超调百分比不变。" },
+            { type: "predict", question: "阻尼比 ζ=0.5，自然频率 ωn=3 时，曲线超调大约落在哪个区间？画出你猜的曲线。", curveKind: "second-step", params: { zeta: 0.5, wn: 3 }, xLabel: "时间 t (s)", yLabel: "输出 y(t)", answerNote: "ζ=0.5 对应超调约 16.3%，峰值时间 tp≈1.21 s。" },
+            { type: "note", tone: "key", title: "一句话记住", text: "ζ 决定“冲多高”（超调），ωn 决定“跑多快”（时间尺度）。" },
+          ],
+          notes: { words: [{ word: "超调量", en: "overshoot", def: "最大峰值超出稳态值的百分比 Mp", tex: "M_p=e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}" }], learned: ["Mp 只与 ζ 有关", "tp 与 ωn 成反比"], careful: ["把 ωn 当超调来源是最常见错因"] },
+        };
+      }
+      if (course.demoKind === "second" && idx === 2) {
+        return {
+          title: lesson.title, kind: lesson.kind || "idea",
+          intro: "【内置示例板书 · 非 AI 生成】临界阻尼 ζ=1 与过阻尼 ζ>1 都不超调，差别在快慢与形状。",
+          feynmanPrompt: "用自己的话讲：为什么 ζ=1 叫“临界”阻尼？它对应的极点是什么形式？",
+          blocks: [
+            { type: "text", text: "把 $\\zeta$ 从小于 1 一直调大到 1 再到大于 1，正弦项 $\\omega_d = \\omega_n\\sqrt{1-\\zeta^2}$ 会发生什么？它在 $\\zeta = 1$ 时变成 0——振荡彻底消失。" },
+            { type: "curve", curveKind: "second-step", params: { zeta: 1, wn: 2 }, caption: "临界阻尼 ζ = 1（恰好不振荡，最快单调到达）", xLabel: "时间 t (s)", yLabel: "输出 y(t)", markerX: null },
+            { type: "curve", curveKind: "second-step", params: { zeta: 2, wn: 2 }, caption: "过阻尼 ζ = 2（拖着更慢的惯性上去）", xLabel: "时间 t (s)", yLabel: "输出 y(t)", markerX: null },
+            { type: "formula", latex: "s^2 + 2\\zeta\\omega_n s + \\omega_n^2 = (s+\\omega_n)^2 \\quad (\\zeta=1)", label: "临界阻尼特征方程", note: "两个相等的负实极点 s = −ωn（重根）" },
+            { type: "formula", latex: "\\zeta > 1:\\ s_{1,2} = -\\zeta\\omega_n \\pm \\omega_n\\sqrt{\\zeta^2-1} < 0", label: "过阻尼两个不等负实极点", note: "靠原点的极点（慢极点）拖慢整条曲线" },
+            { type: "sim", simKind: "second", params: { zeta: 1, wn: 2 }, prompt: "把 ζ 从 1 往上拨到 1.6，观察曲线为什么越往上反而升得越慢。", caption: "拖动阻尼比越过临界值" },
+            { type: "check", question: "ζ=1.8 的过阻尼系统阶跃响应包含振荡吗？", options: ["包含高频振荡", "包含小幅振荡后衰减", "不含振荡，单调上升趋于 1", "发散到无穷"], answer: "C", explanation: "ζ>1 时两个闭环极点都是负实数，阶跃响应是两个衰减指数的组合，单调无超调地趋于稳态值 1。" },
+            { type: "note", tone: "careful", title: "工程上的取舍", text: "阻尼太小超调猛，阻尼过大响应肉；很多随动系统折中在 ζ≈0.4～0.7 之间，兼顾速度与平稳。" },
+          ],
+          notes: { words: [{ word: "临界阻尼", en: "critical damping", def: "ζ=1 时系统刚好不产生超调与振荡的阻尼状态", tex: "\\zeta=1" }], learned: ["临界阻尼为二重实极点", "过阻尼由慢极点主导、响应更迟缓"], careful: ["临界阻尼不一定稳态误差小，别混淆瞬态与稳态指标"] },
+        };
+      }
+      if (course.demoKind !== "second" && idx === 1) {
+        return {
+          title: lesson.title, kind: lesson.kind || "solve",
+          intro: "【内置示例板书 · 非 AI 生成】把递推式算成闭式，一眼看清为什么临界值是 1 和 2。",
+          feynmanPrompt: "合上书推一遍闭式 w_k − 2 = (1−η)^k (w_0 − 2)，并解释 η=1 和 η=2 分别对应什么几何画面。",
+          blocks: [
+            { type: "text", text: "上一节我们得到 $e_{k+1} = (1-\\eta)e_k$（$e_k = w_k - 2$）。误差每次乘同一个数，这样的序列叫什么？等比数列！" },
+            { type: "formula", latex: "e_k = (1 - \\eta)^k e_0", label: "等比数列第 k 项", note: "首项 e_0 = w_0−2，公比 q = 1−η" },
+            { type: "formula", latex: "\\Rightarrow\\ w_k = 2 + (1-\\eta)^k(w_0 - 2)", label: "闭式通项（不用一步步迭代也能直接算第 k 步）", note: "想让它收敛到 2，只需要 (1−η)^k → 0" },
+            { type: "formula", latex: "|1 - \\eta| < 1\\ \\Longleftrightarrow\\ -1 < 1-\\eta < 1\\ \\Longleftrightarrow\\ 0 < \\eta < 2", label: "收敛的充要条件", note: "解不等式 −1 < 1−η 得 η < 2；解 1−η < 1 得 η > 0" },
+            { type: "sim", simKind: "gd", params: { w0: 0, lr: 2, steps: 12 }, prompt: "初始已经给了 η=2（永动振荡）：先按「单步 +」看 w 在 0 和 4 之间怎么跳，再把 η 改成 0.5 看收敛。", caption: "实验：亲眼验证 η=2 永动与 η=2.5 发散" },
+            { type: "check", question: "起点 $w_0 = 0$、$\\eta = 2$ 时，前两步 $w_1$ 和 $w_2$ 分别是多少？", options: ["w₁=2，w₂=2", "w₁=4，w₂=0", "w₁=0，w₂=4", "w₁=2，w₂=4"], answer: "B", explanation: "w₁ = 0 − 2(0−2) = 4；w₂ = 4 − 2(4−2) = 4 − 4 = 0。永远在 0 和 4 之间对称弹跳。" },
+            { type: "note", tone: "key", title: "闭式公式的好处", text: "有了 w_k = 2 + (1−η)^k(w_0−2)，不用真的算 100 步，代入 k=100 就能预判稳到哪、卡在哪或炸到哪。" },
+          ],
+          notes: { words: [{ word: "收敛因子", en: "contraction factor", def: "误差递推公比 |1−η|，小于 1 才收敛", tex: "|1-\\eta|<1" }], learned: ["e_k=(1−η)^k e_0", "η∈(0,2) 才收敛，η=2 周期振荡，η>2 发散"], careful: ["η=1 一步到 w=2 是这只碗的特殊巧合，普适判据是 |1−η|<1"] },
+        };
+      }
+      if (course.demoKind !== "second" && idx === 2) {
+        return {
+          title: lesson.title, kind: lesson.kind || "past",
+          intro: "【内置示例板书 · 非 AI 生成】把“学习率太大越调越晃”与自控里的“比例增益 Kp 太大超调振荡”连起来，同时说清比方的边界。",
+          feynmanPrompt: "请讲清“梯度下降步长 η”和“反馈比例增益 Kp”哪里像、哪里根本不一样，不能混用公式。",
+          blocks: [
+            { type: "text", text: "你在《自动控制原理》里已经见过几乎同款现象：比例控制器 $u = K_p e$，$K_p$ 太小响应慢，$K_p$ 太大超调和振荡变大。" },
+            { type: "formula", latex: "w_{k+1} - w_k = -\\eta\\,(w_k - 2)", label: "梯度下降的一步修正量", note: "修正量正比于“离目标的偏差”，系数 η 控制力度" },
+            { type: "formula", latex: "u(t) = K_p\\,(r - y(t)) = K_p e(t)", label: "比例反馈控制律", note: "控制量也正比于当前误差 e=r−y，Kp 控制力度" },
+            { type: "sim", simKind: "second", params: { zeta: 0.2, wn: 3 }, prompt: "把阻尼比 ζ 调小（相当于“阻尼跟不上增益、容易冲过头”），看超调如何变大。", caption: "反馈系统视角：阻尼不足导致超调振荡" },
+            { type: "note", tone: "careful", title: "比方只是桥，不是等号（适用边界）", text: "梯度下降是参数空间的离散迭代（静态优化问题），闭环反馈是连续时间微分方程的动力学过程；两者的状态方程不同，所以 η 的临界值 2 绝不能直接换算成某个系统的 Kp 临界增益——后者要用劳斯判据或根轨迹求！" },
+            { type: "check", question: "要把“比例增益 Kp 多大闭环稳定”算成严格数值结论，应该用哪个工具？", options: ["梯度下降的 |1−η|<1 公式直接代入", "劳斯稳定判据或闭环特征根位置", "看一步超调就下结论", "看 y(t) 前两秒曲线"], answer: "B", explanation: "连续闭环系统的稳定性取决于闭环特征根是否全在左半平面（劳斯判据/根轨迹），与离散参数迭代的 η 判据对象不同。" },
+          ],
+          notes: { words: [{ word: "比例增益", en: "proportional gain", def: "比例控制环节对误差信号的放大倍数 Kp", tex: "K_p" }], learned: ["步长 η 与增益 Kp 都有“过小慢、过大振荡”的共性直觉", "梯度下降迭代与连续闭环动力学方程不同，判稳方法不能混用"], careful: ["不能把 η=2 的发散阈值当成具体自控系统的 Kp 临界值"] },
+        };
+      }
+      return boardTutorSampleBoard(lesson, course.demoKind || "gd");
+    }
+    const BOARD_BT_STAGE_DEFS = [
+      { id: "diag", label: "摸底", idx: 1, hint: "几道选择题找出缺的前置概念" },
+      { id: "plan", label: "排课", idx: 2, hint: "按学法与摸底排出路线，你确认才开课" },
+      { id: "listen", label: "听课", idx: 3, hint: "白板一行行写，圈哪讲哪" },
+      { id: "do", label: "动手", idx: 4, hint: "拨参数做小实验，随时回到板书" },
+      { id: "feynman", label: "讲一遍", idx: 5, hint: "收起文字只看图和数，讲错标红" },
+      { id: "review", label: "练习复习", idx: 6, hint: "练习与复习中心：回头补考卡点 + 每日回顾防忘 + 遮挡小抄 + 来一道" },
+    ];
+    const BOARD_BT_LESSON_KIND_TEXT = { idea: "弄懂一个道理", solve: "会解这类题", make: "会动手做", past: "看懂来龙去脉", keep: "记得住用得上" };
+    const BOARD_BT_STUCK_KIND_TEXT = { predict: "猜曲线画反", circle: "圈选提问", check: "随堂答错", "check-open": "思考题卡点", sim: "实验疑问", feynman: "讲一遍被标红", "feynman-miss": "漏讲的点", manual: "手动记下" };
+
+    function boardDownloadTextFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      window.setTimeout(() => { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch { /* ignore */ } }, 2000);
+    }
+
+    function BoardAskCard(props) {
+      const a = props.askState;
+      const [q, setQ] = react.useState(a.question || "");
+      react.useEffect(() => { setQ(a.question || ""); }, [a.selectedText, a.anchorIndex]);
+      const setQuestionAndKeep = (val) => { setQ(val); props.onUpdateQuestion(val); };
+      const chips = ["打个比方", "讲简单点", "这里讲错了吧？", "为什么这一步成立？", "换个具体数字算一遍", "这里没看懂，往回找一个前提"];
+      const quickDirect = ["打个比方", "讲简单点", "这里讲错了吧？"];
+
+      return h(
+        "div",
+        { className: "cwb-bt-ask-inline", "data-ask-card": "true" },
+        h("h4", null, h("span", null, `💬 圈选局部追问（第 ${a.indices.map((i) => i + 1).join("、")} 行）· 板书已暂停`),
+          h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: props.onClose, "aria-label": "关闭提问卡" }, "✕")),
+        h("div", { className: "cwb-bt-ask-quote" }, a.selectedText.slice(0, 600)),
+        h("input", {
+          type: "text", className: "cwb-bt-input", value: q, placeholder: "针对圈住的这里问一句，或者直接点下面的快捷问题…",
+          "data-ask-input": "true", onChange: (e) => setQuestionAndKeep(e.target.value),
+          onKeyDown: (e) => { if (e.key === "Enter" && !a.loading) { e.preventDefault(); props.onSubmit(q); } },
+        }),
+        h("div", { className: "cwb-bt-row", style: { marginTop: 7 } },
+          ...chips.map((c, i) => h("button", {
+            key: i, type: "button",
+            className: `cwb-bt-btn cwb-bt-btn-sm${c === "这里讲错了吧？" ? " is-on" : ""}`,
+            "data-quick-ask": c, "data-action": c === "这里讲错了吧？" ? "ask-verify-line" : undefined,
+            disabled: Boolean(a.loading),
+            onClick: () => {
+              setQuestionAndKeep(c);
+              if (props.onQuickAsk && quickDirect.includes(c)) props.onQuickAsk(c);
+            },
+            title: quickDirect.includes(c) ? "点一下直接让导师做" : "填入输入框，可改几个字再点下方按钮",
+          }, c)),
+        ),
+        a.error ? h("div", { className: "cwb-bt-err", style: { marginTop: 8 }, "data-ask-error": "true" },
+          a.error,
+          props.onAskAI ? h("div", { style: { marginTop: 6 } },
+            h("button", {
+              type: "button", className: "cwb-bt-btn cwb-bt-btn-sm",
+              onClick: () => props.onAskAI({
+                prompt: `我在白板课「${props.lessonTitle || props.topic || ""}」里圈住了下面这段板书：\n${a.selectedText}\n我的问题：${q || "请讲讲这一步为什么成立"}。\n请像私人家教一样先直接回答，如果涉及缺失前提请用一个具体小数字例子讲清，并指出它对应原板书的哪一步。`,
+                source: "board-tutor-ask",
+              }),
+            }, "发到 DSH 对话提问（自动带圈选原文）"),
+          ) : null,
+        ) : null,
+        a.result ? h("div", { className: "cwb-bt-ask-answer", "data-ask-result": "true" },
+          h("div", { className: "cwb-bt-text", style: { lineHeight: 1.7 } }, h(BoardRichText, { text: a.result.answer || "" })),
+          Array.isArray(a.result.steps) && a.result.steps.length ? h("div", { style: { marginTop: 8 } },
+            ...a.result.steps.map((s, i) => h("div", { key: i, style: { marginBottom: 6, padding: "4px 8px", borderRadius: 8, background: "rgba(255,255,255,.75)" } },
+              s.latex ? h(BoardTex, { tex: s.latex, inline: false }) : null,
+              s.text ? h("div", { style: { fontSize: 12, color: "#4a4236", lineHeight: 1.5 } }, h(BoardRichText, { text: s.text })) : null,
+            )),
+          ) : null,
+          a.result.checkBack ? h("div", { className: "cwb-bt-muted", style: { marginTop: 6, color: "#8a4b12" } }, "接回原处：", h(BoardRichText, { text: a.result.checkBack })) : null,
+          h("div", { className: "cwb-bt-muted", style: { marginTop: 4 }, "data-ask-stuck-note": "true" }, (a.isVerify || a.result.verdict === "wrong" || a.result.verdict === "correct" || /讲错了吧|核对这一行|有没有写错|写错了/.test(a.question || "")) ? "核对类问题只帮你独立验算板书，不计入你的错题与「回头补」。" : "这次圈选提问已记入「回头补」这节课停下来的地方（在「回头补」可点「我弄懂了，移出待考」移出）。"),
+        ) : null,
+        h("div", { className: "cwb-bt-row", style: { marginTop: 10, justifyContent: "space-between" } },
+          h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm is-primary", disabled: a.loading, "data-action": "ask-submit", onClick: () => props.onSubmit(q) },
+            a.loading ? "正在想怎么讲…" : (a.result ? "换个问法再问" : "停下板书，讲这里")),
+          h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "ask-continue", onClick: props.onContinue }, "继续板书 ▶（从原处接着写）"),
+        ),
+      );
+    }
+
+    function BoardLessonView(props) {
+      const { course, lesson, board } = props;
+      const learnSpec = boardCourseLearningSpec(course);
+      const blocks = board && Array.isArray(board.blocks) ? board.blocks : [];
+      const lessonId = lesson ? lesson.id : "";
+      const cacheKey = (course && course.id ? course.id : "c") + ":" + lessonId;
+      const [revealedCount, setRevealedCount] = react.useState(0);
+      const [playing, setPlaying] = react.useState(false);
+      const [lassoMode, setLassoMode] = react.useState(false);
+      const [dragRect, setDragRect] = react.useState(null);
+      const [ellipseBox, setEllipseBox] = react.useState(null);
+      const [askState, setAskState] = react.useState(null);
+      const [flashIndex, setFlashIndex] = react.useState(null);
+      const [hint, setHint] = react.useState("");
+      const [pace, setPace] = react.useState(course.pace || "normal");
+      const [extraState, setExtraState] = react.useState(null);
+      const [tryPauseIndex, setTryPauseIndex] = react.useState(null);
+      const [teachPauseIndex, setTeachPauseIndex] = react.useState(null);
+      const teachSegmentStartRef = react.useRef(0);
+      const localRevealedMapRef = react.useRef({});
+      const [selText, setSelText] = react.useState("");
+      const sheetRef = react.useRef(null);
+      const lassoSvgRef = react.useRef(null);
+      const lassoStartRef = react.useRef(null);
+      const lineRefsMap = react.useRef({});
+      const revealedMapRef = props.progressRef || localRevealedMapRef;
+      const handledJumpRef = react.useRef(0);
+      const lessonIdRef = react.useRef(lessonId);
+
+      // 切换课次：恢复该课上次讲到哪一行，或从头自动写
+      react.useEffect(() => {
+        lessonIdRef.current = lessonId;
+        setAskState(null); setLassoMode(false); setEllipseBox(null); setDragRect(null); setFlashIndex(null); setHint("");
+        setExtraState(null); setSelText(""); setPace(course.pace || "normal");
+        setTryPauseIndex(null); setTeachPauseIndex(null);
+        const saved = revealedMapRef.current[cacheKey];
+        const hasSaved = Number.isFinite(saved) && saved > 0;
+        const startCount = hasSaved && blocks.length ? Math.min(Math.max(1, saved), blocks.length) : Math.min(3, blocks.length || 0);
+        teachSegmentStartRef.current = startCount;
+        setRevealedCount(startCount);
+        setPlaying(!hasSaved && Boolean(board && blocks.length > startCount && props.scopeMode !== "do"));
+        if (hasSaved && props.scopeMode !== "do" && startCount < blocks.length) {
+          setHint("已回到上次听到断点（已写 " + startCount + " / " + blocks.length + " 行），点「▶ 自动写」、空格或「下一行」继续。");
+        }
+      }, [lessonId, Boolean(board), props.scopeMode, cacheKey]);
+
+      react.useEffect(() => {
+        if (playing) { setTryPauseIndex(null); setTeachPauseIndex(null); }
+      }, [playing]);
+
+      // 初次拿到本节 board（从空变为有数据）时触发一次起始播放
+      react.useEffect(() => {
+        if (!board || !blocks.length) return;
+        if (lessonIdRef.current !== lessonId) return;
+        if (props.scopeMode === "do") {
+          const firstSim = blocks.findIndex((b) => b.type === "sim" || b.type === "predict");
+          const target = firstSim >= 0 ? firstSim + 1 : blocks.length;
+          setRevealedCount((prev) => Math.max(prev, target));
+          setPlaying(false);
+          setHint(firstSim >= 0 ? "已定位到本节动手环节：拨滑块试出感觉后，点「回到听课」接着讲。" : "本节没有独立实验块，可直接跟着下方互动题动手。");
+        }
+      }, [Boolean(board), props.scopeMode]);
+
+      // 卡点跳转：确保揭示到目标行并闪高亮滚动
+      react.useEffect(() => {
+        const jr = props.jumpRequest;
+        if (!jr || !board || jr.nonce === handledJumpRef.current) return;
+        if (jr.lessonId !== lessonId) return;
+        handledJumpRef.current = jr.nonce;
+        const target = Math.min(blocks.length, Math.max(1, (Number(jr.blockIndex) || 0) + 1));
+        setRevealedCount(target);
+        revealedMapRef.current[cacheKey] = target;
+        setPlaying(false);
+        setAskState(null); setLassoMode(false); setEllipseBox(null);
+        setFlashIndex(Number(jr.blockIndex) || 0);
+        const idx = Number(jr.blockIndex) || 0;
+        window.setTimeout(() => {
+          const ref = lineRefsMap.current[idx];
+          if (ref && ref.current) {
+            try { ref.current.scrollIntoView({ behavior: "smooth", block: "center" }); } catch { /* ignore */ }
+          }
+        }, 120);
+      }, [props.jumpRequest, board, blocks.length, lessonId]);
+
+      // 自动逐行写：交互块前停下等学生动手，绝不替学生一路冲完
+      react.useEffect(() => {
+        if (!playing || lassoMode || askState || !blocks.length) return undefined;
+        if (revealedCount >= blocks.length) { setPlaying(false); return undefined; }
+        const nextBlock = blocks[revealedCount];
+        const baseDelay = nextBlock.type === "formula" ? 1050 : nextBlock.type === "text" ? 1350 : 900;
+        const delay = pace === "linger" ? Math.round(baseDelay * 2.4) : baseDelay;
+        const timer = window.setTimeout(() => {
+          const tryStop = boardTryStopKind(nextBlock, course.mode);
+          if (nextBlock.type === "predict" || nextBlock.type === "sim" || nextBlock.type === "check") {
+            const nReveal = Math.min(blocks.length, revealedCount + 1);
+            revealedMapRef.current[cacheKey] = nReveal;
+            setRevealedCount(nReveal);
+            setPlaying(false);
+            setHint("动手环节到了，板书先停下来等你：完成这张卡后可以点「下一行 ▶」或「▶ 继续写」。");
+          } else if (tryStop === "formula" && !course.recallCourse) {
+            const nReveal = Math.min(blocks.length, revealedCount + 1);
+            revealedMapRef.current[cacheKey] = nReveal;
+            setRevealedCount(nReveal);
+            setPlaying(false);
+            setTryPauseIndex(revealedCount);
+            setHint("「先自己试」学法：公式行已写出，先停在这里让你自己推一遍依据，想好再往下。");
+          } else {
+            setRevealedCount((c) => {
+              const n = Math.min(blocks.length, c + 1);
+              revealedMapRef.current[cacheKey] = n;
+              return n;
+            });
+            const segmentDone = learnSpec.teachSegment && (revealedCount + 1 - teachSegmentStartRef.current) >= learnSpec.segmentLines && revealedCount + 1 < blocks.length;
+            if (segmentDone) {
+              setPlaying(false);
+              setTeachPauseIndex(revealedCount);
+              teachSegmentStartRef.current = revealedCount + 1;
+              setHint("「讲一遍」学法：这一段 3 行写完了，先合上书换你指着这几行讲。");
+            } else if (pace === "step" || revealedCount + 1 >= blocks.length) {
+              setPlaying(false);
+              if (revealedCount + 1 < blocks.length && pace === "step") setHint("一步一停：已写好这一行，点空格或「下一行 ▶」接着讲。");
+            }
+          }
+        }, delay);
+        return () => window.clearTimeout(timer);
+      }, [playing, lassoMode, askState, revealedCount, blocks, lessonId, cacheKey, pace, course.mode, course.recallCourse, learnSpec.teachSegment, learnSpec.segmentLines]);
+
+      const nextSingleLine = () => {
+        setPlaying(false);
+        setTryPauseIndex(null); setTeachPauseIndex(null);
+        setHint("");
+        setRevealedCount((c) => {
+          const n = Math.min(blocks.length, c + 1);
+          revealedMapRef.current[cacheKey] = n;
+          return n;
+        });
+      };
+
+      const prevSingleLine = () => {
+        setPlaying(false);
+        setTryPauseIndex(null); setTeachPauseIndex(null);
+        setRevealedCount((c) => {
+          const n = Math.max(1, Math.min(c, blocks.length) - 1);
+          revealedMapRef.current[cacheKey] = n;
+          return n;
+        });
+        setHint("已往回退一行，慢慢看。");
+      };
+
+      const openAskForIndices = (indices, presetQuestion, autoSubmit) => {
+        const valid = (Array.isArray(indices) ? indices : []).filter((i) => i >= 0 && i < revealedCount && blocks[i]).sort((a, b) => a - b);
+        if (!valid.length) {
+          setHint("还没圈到已写出来的板书行——先点「全部展开」让这几行写出来，或悬停点某行左侧行号下方的「问」。");
+          window.setTimeout(() => setHint(""), 3200);
+          return;
+        }
+        const selectedText = valid.map((i) => boardBlockPlainText(blocks[i])).join("\n").slice(0, 1800);
+        const pq = presetQuestion ? String(presetQuestion).trim() : "";
+        const isVerify = Boolean(pq && /讲错了吧|核对这行|核对这一行|写错了/.test(pq));
+        const st = { selectedText, indices: valid, anchorIndex: valid[valid.length - 1], question: pq, loading: false, result: null, error: "", stuckSaved: false, isVerify };
+        setPlaying(false);
+        setLassoMode(false);
+        setEllipseBox(null);
+        setAskState(st);
+        setHint(`已定位 ${valid.length} 行板书，自动板书已暂停；问完点「继续板书」从第 ${valid[valid.length - 1] + 1} 行后接着写。`);
+        if (pq && autoSubmit) submitAsk(pq, st);
+      };
+
+      const askExtraQuiz = () => {
+        if (extraState && extraState.loading) return;
+        setPlaying(false);
+        const upto = Math.max(1, Math.min(revealedCount, blocks.length));
+        const targetIdx = Math.min(upto - 1, Math.max(0, askState && Number.isInteger(askState.anchorIndex) ? askState.anchorIndex : upto - 1));
+        const selectedText = blocks.slice(Math.max(0, upto - 8), upto).map((b) => boardBlockPlainText(b)).join("\n").slice(0, 1500);
+        setExtraState({ loading: true, error: "", quiz: null, nonce: Date.now() });
+        boardTutorApi("ask", {
+          topic: course.topic,
+          lessonTitle: lesson.title,
+          question: "来一道围绕刚写出来的板书的小变式题",
+          selectedText,
+          askKind: "extra-quiz",
+          contextBefore: "",
+          contextAfter: "",
+        }).then((data) => {
+          if (!data || !data.quiz || !data.quiz.question) {
+            setExtraState({ loading: false, error: "返回里没有可作答的小题，点「换一道」再出一次。", quiz: null, nonce: Date.now() });
+            return;
+          }
+          setExtraState({ loading: false, error: "", quiz: data.quiz, nonce: Date.now() });
+        }).catch((e) => {
+          const msg = e && e.message ? String(e.message) : "请求失败";
+          setExtraState({ loading: false, error: msg, quiz: null, nonce: Date.now() });
+        });
+      };
+
+      const onLassoDown = (ev) => {
+        if (!lassoMode) return;
+        ev.preventDefault();
+        const svgRect = lassoSvgRef.current ? lassoSvgRef.current.getBoundingClientRect() : (sheetRef.current ? sheetRef.current.getBoundingClientRect() : { left: 0, top: 0 });
+        lassoStartRef.current = { cx: ev.clientX, cy: ev.clientY, lx: ev.clientX - svgRect.left, ly: ev.clientY - svgRect.top };
+        try { ev.currentTarget.setPointerCapture(ev.pointerId); } catch { /* ignore */ }
+        setDragRect({ x0: ev.clientX - svgRect.left, y0: ev.clientY - svgRect.top, x1: ev.clientX - svgRect.left, y1: ev.clientY - svgRect.top });
+      };
+
+      const onLassoMove = (ev) => {
+        if (!lassoStartRef.current || !lassoMode) return;
+        const svgRect = lassoSvgRef.current ? lassoSvgRef.current.getBoundingClientRect() : { left: 0, top: 0 };
+        const lx = ev.clientX - svgRect.left;
+        const ly = ev.clientY - svgRect.top;
+        const s = lassoStartRef.current;
+        setDragRect({ x0: Math.min(s.lx, lx), y0: Math.min(s.ly, ly), x1: Math.max(s.lx, lx), y1: Math.max(s.ly, ly) });
+      };
+
+      const onLassoUp = (ev) => {
+        if (!lassoStartRef.current) return;
+        const s = lassoStartRef.current;
+        lassoStartRef.current = null;
+        setDragRect(null);
+        try { ev.currentTarget.releasePointerCapture(ev.pointerId); } catch { /* ignore */ }
+        const isClick = Math.abs(ev.clientX - s.cx) < 8 && Math.abs(ev.clientY - s.cy) < 8;
+        const left = Math.min(s.cx, ev.clientX), right = Math.max(s.cx, ev.clientX);
+        const top = Math.min(s.cy, ev.clientY), bottom = Math.max(s.cy, ev.clientY);
+        const nodes = sheetRef.current ? sheetRef.current.querySelectorAll(".cwb-bt-line[data-bt-index]") : [];
+        const hits = [];
+        let minL = Infinity, minT = Infinity, maxR = -Infinity, maxB = -Infinity;
+        const sheetBox = sheetRef.current ? sheetRef.current.getBoundingClientRect() : { left: 0, top: 0 };
+        nodes.forEach((node) => {
+          const idx = Number(node.getAttribute("data-bt-index"));
+          const r = node.getBoundingClientRect();
+          const overlap = !(r.right < left || r.left > right || r.bottom < top || r.top > bottom);
+          const hit = isClick ? (s.cx >= r.left && s.cx <= r.right && s.cy >= r.top && s.cy <= r.bottom) : (overlap && Math.min(r.right, right) - Math.max(r.left, left) > 6);
+          if (hit && !Number.isNaN(idx)) {
+            hits.push(idx);
+            if (r.left < minL) minL = r.left;
+            if (r.top < minT) minT = r.top;
+            if (r.right > maxR) maxR = r.right;
+            if (r.bottom > maxB) maxB = r.bottom;
+          }
+        });
+        if (hits.length) {
+          setEllipseBox({ x: minL - sheetBox.left - 5, y: minT - sheetBox.top - 3, w: (maxR - minL) + 10, h: (maxB - minT) + 6 });
+          openAskForIndices(hits);
+        } else {
+          setEllipseBox(null);
+          setHint("刚才没圈到板书行——把圈画在公式或文字上，也可以悬停点某行左侧行号下方的「问」。");
+        }
+      };
+
+      const submitAsk = (questionText, explicitState) => {
+        const cur = explicitState || askState;
+        if (!cur || cur.loading) return;
+        const q = (questionText || cur.question || "").trim() || "请讲讲这一步为什么成立";
+        const verifyMode = Boolean(cur.isVerify || /讲错了吧|核对这一行|核对这行有没有写错|有没有写错|写错了/.test(q));
+        setAskState((prev) => prev ? Object.assign({}, prev, { question: q, loading: true, error: "" }) : prev);
+        const curIndices = cur.indices && cur.indices.length ? cur.indices : [Math.max(0, cur.anchorIndex || 0)];
+        const beforeIdx = curIndices[0] - 1;
+        const afterIdx = curIndices[curIndices.length - 1] + 1;
+        boardTutorApi("ask", {
+          topic: course.topic,
+          lessonTitle: lesson.title,
+          selectedText: cur.selectedText,
+          question: verifyMode && !/核对|讲错/.test(q) ? "核对这一行有没有写错：" + q : q,
+          contextBefore: beforeIdx >= 0 && blocks[beforeIdx] ? boardBlockPlainText(blocks[beforeIdx]) : "",
+          contextAfter: afterIdx < blocks.length ? boardBlockPlainText(blocks[afterIdx]) : "",
+        }).then((data) => {
+          setAskState((prev) => {
+            if (!prev) return prev;
+            if (!prev.stuckSaved && !verifyMode && data.verdict !== "wrong" && data.verdict !== "correct") {
+              props.onAddStuck({
+                key: `circle:${course.id}:${lessonId}:${cur.anchorIndex}:${q.slice(0, 24)}`,
+                kind: "circle",
+                title: `你圈选问：${q.slice(0, 42)}`,
+                detail: `圈住第 ${cur.indices.map((i) => i + 1).join("、")} 行：${cur.selectedText.slice(0, 100)}`,
+                answer: data.answer || "",
+                lessonId, blockIndex: cur.anchorIndex,
+              });
+            }
+            return Object.assign({}, prev, { question: q, loading: false, result: data, error: "", stuckSaved: true });
+          });
+          props.onTouchStage && props.onTouchStage("listen");
+        }).catch((err) => {
+          setAskState((prev) => prev ? Object.assign({}, prev, { loading: false, error: err && err.message ? err.message : "提问没发出去，请稍后重试或发到对话" }) : prev);
+        });
+      };
+
+      const kbRef = react.useRef({});
+      kbRef.current = {
+        playing, lassoMode, pace, blocksLen: blocks.length, revealedCount,
+        extraLoading: Boolean(extraState && extraState.loading), askLoading: Boolean(askState && askState.loading),
+        nextSingleLine, prevSingleLine, hasBoard: Boolean(board),
+      };
+      react.useEffect(() => {
+        const onKey = (ev) => {
+          if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+          if (props.isPanelVisible === false) return;
+          if (!sheetRef.current || sheetRef.current.offsetParent === null) return;
+          const tag = ev.target && ev.target.tagName ? String(ev.target.tagName).toUpperCase() : "";
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (ev.target && ev.target.isContentEditable)) return;
+          const st = kbRef.current;
+          if (!st.hasBoard) return;
+          if (ev.key === " " || ev.code === "Space") {
+            if (tag === "BUTTON" || tag === "A" || tag === "SUMMARY") return;
+            ev.preventDefault();
+            if (st.lassoMode || st.askLoading || st.extraLoading) return;
+            if (st.playing) setPlaying(false);
+            else if (st.pace === "step") st.nextSingleLine();
+            else if (st.revealedCount < st.blocksLen) setPlaying(true);
+          } else if (ev.key === "ArrowLeft") {
+            ev.preventDefault();
+            st.prevSingleLine();
+          } else if (ev.key === "ArrowRight") {
+            ev.preventDefault();
+            st.nextSingleLine();
+          }
+        };
+        document.addEventListener("keydown", onKey);
+        return () => document.removeEventListener("keydown", onKey);
+      }, []);
+
+      const continueBoard = () => {
+        const anchor = askState ? askState.anchorIndex : null;
+        setAskState(null); setEllipseBox(null); setLassoMode(false); setDragRect(null);
+        if (anchor !== null) setRevealedCount((c) => Math.max(c, Math.min(blocks.length, anchor + 2)));
+        if (blocks.length > revealedCount) setPlaying(true);
+        setHint("已接回原处继续写板书。");
+      };
+
+      const pointerTargetHandler = (label) => {
+        if (props.onPointTo) props.onPointTo(label);
+      };
+
+      const lessonFixes = (course.corrections && course.corrections[lessonId]) || {};
+      const boardMetaCur = (course.boardMeta && course.boardMeta[lessonId]) || null;
+      const hasPrevBoard = Boolean(course.boardPrev && course.boardPrev[lessonId]);
+
+      const renderBlockBody = (b, i) => {
+        if (b.type === "text") return h("div", { className: "cwb-bt-text" }, h(BoardRichText, { text: b.text }));
+        if (b.type === "formula") {
+          const hasFix = Boolean(b.crossed || lessonFixes[i]);
+          return h("div", { className: "cwb-bt-formula-row" },
+            h("div", { className: "cwb-bt-formula-main" + (hasFix ? " is-crossed" : "") },
+              b.label ? h("div", { className: "cwb-bt-formula-label" }, h(BoardRichText, { text: b.label })) : null,
+              h(BoardTex, { tex: b.latex, inline: false }),
+            ),
+            b.note ? h("div", { className: "cwb-bt-red-note" }, h(BoardRichText, { text: b.note })) : h("div"),
+          );
+        }
+        if (b.type === "curve") return h(BoardCurveBlock, { block: b, blockIndex: i, onPointTo: pointerTargetHandler });
+        if (b.type === "predict") return h(BoardPredictBlock, { block: b, lessonId, blockIndex: i, skipPredictPref: props.skipPredictPref, onToggleSkipPredict: props.onToggleSkipPredict, onAddStuck: (sp) => props.onAddStuck(sp), onPointTo: pointerTargetHandler });
+        if (b.type === "sim") return h(BoardSimBlock, { block: b, lessonId, blockIndex: i, onAddStuck: (sp) => props.onAddStuck(sp), onPointTo: pointerTargetHandler, lineRef: lineRefsMap.current[i] });
+        if (b.type === "check") return h(BoardCheckBlock, { block: b, lessonId, lessonTitle: lesson.title, topic: course.topic, blockIndex: i, onAddStuck: (sp) => props.onAddStuck(sp), onRecordCheckAnswer: (info) => props.onRecordCheckAnswer && props.onRecordCheckAnswer(info, b, i), llmAvailable: props.llmAvailable, onAskAI: props.onAskAI });
+        if (b.type === "note") return h("div", { className: `cwb-bt-note tone-${b.tone || "careful"}` },
+          h("div", { className: "cwb-bt-note-title" }, h(BoardRichText, { text: (b.tone === "term" ? "术语：" : b.tone === "key" ? "记住这一句：" : "易错与边界：") + (b.title || "") })),
+          h("div", { className: "cwb-bt-text" }, h(BoardRichText, { text: b.text })),
+        );
+        return null;
+      };
+
+      const lessonIndex = course.lessons.findIndex((l) => l.id === lesson.id);
+      const nextLesson = lessonIndex >= 0 && lessonIndex < course.lessons.length - 1 ? course.lessons[lessonIndex + 1] : null;
+      const activeStuckCount = (course.stuckPoints || []).filter((s) => !s.resolvedByUser && s.lessonId === lessonId).length;
+      const nNotes = board && board.notes ? board.notes : { words: [], learned: [], careful: [] };
+      const hasNotes = (nNotes.words && nNotes.words.length) || (nNotes.learned && nNotes.learned.length) || (nNotes.careful && nNotes.careful.length);
+
+      const nodes = [
+        h("div", { key: "head", className: "cwb-bt-lesson-head" },
+          h("div", { className: "cwb-bt-row", style: { justifyContent: "space-between" } },
+            h("div", { className: "cwb-bt-row" },
+              h("span", { className: "cwb-bt-pill" }, lesson.unit || "基础单元"),
+              h("span", { className: "cwb-bt-pill is-warn" }, BOARD_BT_LESSON_KIND_TEXT[lesson.kind] || "弄懂一个道理"),
+              h("span", { className: "cwb-bt-pill" }, `第 ${lessonIndex + 1} / ${course.lessons.length} 节 · 第 ${lesson.day || 1} 天 · 约 ${boardLessonDisplayMinutes(lesson)} 分钟`),
+              lesson.recallTier ? h("span", { className: "cwb-bt-pill is-warn" }, lesson.recallTier === "remember" ? "还记得 · 2分钟快过" : lesson.recallTier === "fuzzy" ? "有点忘 · 6分钟带做" : "忘光了 · 12分钟重讲") : null,
+              course.offlineDemo ? h("span", { className: "cwb-bt-pill is-bad" }, "内置离线示例 · 非 AI 生成") : null,
+            ),
+            props.onBackPlan ? h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: props.onBackPlan }, "看整门课路线（课程页）") : null,
+          ),
+          h("h3", null, lesson.title),
+          boardMetaCur ? h("p", { className: "cwb-bt-meta", style: { margin: "2px 0 0" } }, `本课板书按当时设置生成（讲法：${(BOARD_BT_STYLE_OPTS.find((x) => x.key === boardMetaCur.style) || {}).label || boardMetaCur.style} / 学法：${(BOARD_BT_MODE_OPTS.find((x) => x.key === boardMetaCur.mode) || {}).label || boardMetaCur.mode}）；下方随时切换讲法/学法只影响还没备课的节，这一份已备好的保持不变。`) : null,
+          lesson.question ? h("p", { className: "cwb-bt-lesson-q" }, `核心问题：${lesson.question}`) : null,
+          lesson.goal ? h("p", { className: "cwb-bt-sub", style: { marginTop: 4 } }, `学完要能做到：${lesson.goal}`) : null,
+        ),
+      ];
+
+      if (!board && props.boardLoading) {
+        nodes.push(h("div", { key: "loading", className: "cwb-bt-card", "data-board-loading": "true" },
+          h("b", null, "导师正在备这节课的板书（拆行、配曲线与实验参数）…"),
+          h("p", { className: "cwb-bt-muted" }, "AI 正在生成结构化板书，通常需要 20～60 秒。备好后会自动一行行写在这张白板上。"),
+          h("div", { className: "cwb-bt-row" }, h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: () => props.onLoadOfflineBoard && props.onLoadOfflineBoard() }, "不想等？先用同课型内置示例板书看交互")),
+        ));
+        return h("div", { className: "cwb-bt-lesson-main-col" }, ...nodes);
+      }
+
+      if (!board) {
+        nodes.push(h("div", { key: "err", className: "cwb-bt-card" },
+          h("div", { className: "cwb-bt-err", "data-board-error": "true" }, props.boardError || "这节课还没有板书内容。"),
+          h("div", { className: "cwb-bt-row", style: { marginTop: 10 } },
+            h("button", { type: "button", className: "cwb-bt-btn is-primary", onClick: () => props.onRetryBoard && props.onRetryBoard(true) }, "重新生成这节课板书"),
+            props.onLoadOfflineBoard ? h("button", { type: "button", className: "cwb-bt-btn", onClick: () => props.onLoadOfflineBoard() }, "加载离线示例板书（标注非 AI）") : null,
+            props.onAskAI ? h("button", {
+              type: "button", className: "cwb-bt-btn",
+              onClick: () => props.onAskAI({ prompt: `请按白板导师方式给我讲这节课「${lesson.title}」（主题：${course.topic}）。\n核心问题：${lesson.question || ""}\n验收目标：${lesson.goal || ""}\n请一行行给板书推导（每行配“凭什么”旁注），有图形就先用文字描述曲线走向，中途留出先猜后画与随堂题让我答，不要一口气把答案全倒给我。`, source: "board-tutor-fallback" }),
+            }, "发到对话逐行讲") : null,
+          ),
+        ));
+        return h("div", { className: "cwb-bt-lesson-main-col" }, ...nodes);
+      }
+
+      nodes.push(h("div", { key: "bar", className: "cwb-bt-toolbar" },
+        h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: () => { setPlaying(false); setRevealedCount(1); revealedMapRef.current[cacheKey] = 1; setAskState(null); setEllipseBox(null); setTryPauseIndex(null); setTeachPauseIndex(null); teachSegmentStartRef.current = 1; }, title: "从第一行重讲" }, "⏮ 重讲"),
+        h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", disabled: revealedCount >= blocks.length, "data-action": "board-next-line", onClick: nextSingleLine }, "下一行 ▶"),
+        h("button", {
+          type: "button", className: `cwb-bt-btn cwb-bt-btn-sm${playing ? " is-on" : ""}`, "data-action": "board-play",
+          disabled: lassoMode || Boolean(askState),
+          onClick: () => {
+            if (revealedCount >= blocks.length) setRevealedCount(Math.min(3, blocks.length));
+            teachSegmentStartRef.current = revealedCount;
+            setTryPauseIndex(null); setTeachPauseIndex(null);
+            setPlaying(!playing);
+          },
+        }, playing ? "⏸ 暂停" : "▶ 自动写"),
+        h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "reveal-all", onClick: () => { setPlaying(false); setRevealedCount(blocks.length); revealedMapRef.current[cacheKey] = blocks.length; setTryPauseIndex(null); setTeachPauseIndex(null); setHint(""); } }, "全部展开"),
+        h("button", {
+          type: "button", className: `cwb-bt-btn cwb-bt-btn-sm${lassoMode ? " is-on" : ""}`, id: "cwb-bt-lasso-btn", "data-lasso-toggle": "true",
+          "aria-pressed": lassoMode ? "true" : "false",
+          onClick: () => { setLassoMode(!lassoMode); setAskState(null); setEllipseBox(null); if (!lassoMode) { setPlaying(false); setHint("圈选模式已开启：在白板公式或文字上按住拖一个椭圆，松手后针对它提问。"); } },
+        }, lassoMode ? "✎ 正在圈选（点图取消）" : "✎ 圈一下"),
+        h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "toggle-surface", onClick: props.onToggleSurface }, props.surface === "dark" ? "◐ 切纸面" : "◐ 切黑板"),
+        h("select", { className: "cwb-bt-select-xs", "data-pace-select": "true", value: pace, title: "听课节奏：一步一停 / 自动往下写 / 自动停两三秒再写", onChange: (e) => { const v = e.target.value; setPace(v); if (v === "step") setPlaying(false); if (props.onSetCoursePace) props.onSetCoursePace(v); } },
+          h("option", { value: "normal" }, "节奏：自动写"),
+          h("option", { value: "step" }, "节奏：一步一停"),
+          h("option", { value: "linger" }, "节奏：停两三秒再讲"),
+        ),
+        h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "bt-raise-hand", title: "举手问当前这一行", onClick: () => openAskForIndices([Math.max(0, Math.min(revealedCount, blocks.length) - 1)]) }, "✋ 举手"),
+        h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "lesson-open-cheatsheet", onClick: () => props.onOpenCheatSheet && props.onOpenCheatSheet(lessonId) }, "小抄"),
+        h("span", { className: "cwb-bt-progress", "data-bt-progress": "true" }, `已写 ${revealedCount} / ${blocks.length} 行`),
+      ));
+
+      nodes.push(h("div", { key: "pacebar", className: "cwb-bt-pace-bar" },
+        h("div", { className: "cwb-bt-row", style: { gap: 6 } },
+          h("span", { className: "cwb-bt-muted" }, "讲法/学法："),
+          h("select", { className: "cwb-bt-select-xs", "data-lesson-style": "true", value: course.style || "direct", disabled: Boolean(props.busy), onChange: (e) => props.onChangeCourseStyleMode && props.onChangeCourseStyleMode("style", e.target.value) },
+            ...BOARD_BT_STYLE_OPTS.map((o) => h("option", { key: o.key, value: o.key }, o.label))),
+          h("select", { className: "cwb-bt-select-xs", "data-lesson-mode": "true", value: course.mode || "listen", disabled: Boolean(props.busy), onChange: (e) => props.onChangeCourseStyleMode && props.onChangeCourseStyleMode("mode", e.target.value) },
+            ...BOARD_BT_MODE_OPTS.map((o) => h("option", { key: o.key, value: o.key }, o.label))),
+          h("span", { className: "cwb-bt-mode-inline-pill", "data-lesson-mode-behavior": learnSpec.modeKey }, learnSpec.modeKey === "try" ? "学法生效中：公式行自动停下让你先试" : learnSpec.modeKey === "teach" ? "学法生效中：每 3 行停下换你讲" : "听老师讲：逐行推导（动手卡前停）"),
+          !course.offlineDemo ? h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "reprepare-lesson", disabled: Boolean(props.busy), title: "只有显式点这里才会按当前讲法/学法重备本节；旧板书会自动备份可还原", onClick: () => props.onReprepareLesson && props.onReprepareLesson(lessonId) }, props.busy === "teach" ? "备课中…" : "重备本节") : null,
+          hasPrevBoard ? h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "restore-prev-board", onClick: () => props.onRestorePrevBoard && props.onRestorePrevBoard(lessonId) }, "恢复上次板书") : null,
+        ),
+        h("div", { className: "cwb-bt-row", style: { gap: 6 } },
+          h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "pace-faster", title: "直接展开后面全部板书（不替你标已掌握）", onClick: () => { setPlaying(false); setTryPauseIndex(null); setTeachPauseIndex(null); setRevealedCount(blocks.length); revealedMapRef.current[cacheKey] = blocks.length; } }, "这块我会，快点"),
+          h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "pace-slower", title: "往回退一行慢慢看", onClick: prevSingleLine }, "没跟上，慢点"),
+          !course.offlineDemo ? h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "ask-extra-quiz", disabled: Boolean(extraState && extraState.loading), onClick: askExtraQuiz }, "来一道") : null,
+          h("span", { className: "cwb-bt-cheat-meta" }, "空格暂停/继续 · ←/→翻行 · 选中文字可问这段"),
+        ),
+      ));
+
+      if (extraState) {
+        nodes.push(h(BoardExtraQuizCard, {
+          key: "extra_card_" + (extraState.nonce || 0),
+          state: extraState,
+          onClose: () => setExtraState(null),
+          onRetry: askExtraQuiz,
+          onAnswer: (ok) => {
+            const qz = extraState.quiz;
+            if (qz && props.onRecordExtraAnswer) props.onRecordExtraAnswer(ok, qz, lessonId, lesson.title);
+          },
+          onAskAI: () => {
+            if (props.onAskAI) props.onAskAI({ prompt: "围绕这节课「" + lesson.title + "」再出一道带 A/B/C/D 与解析的小变式选择题：\n" + blocks.slice(0, Math.min(revealedCount, 6)).map((b) => boardBlockPlainText(b)).join("\n"), source: "board-extra-quiz-fallback" });
+          },
+        }));
+      }
+
+      if (hint || (props.scopeMode === "do" && hint)) {
+        nodes.push(h("div", { key: "hint", className: "cwb-bt-notice", "data-board-hint": "true" },
+          h("div", null, hint),
+          props.scopeMode === "do" ? h("div", { style: { marginTop: 6 } }, h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: () => props.onGoStage("listen") }, "回到听课 ▶")) : null,
+        ));
+      }
+
+      const boardChildren = [];
+      for (let i = 0; i < revealedCount && i < blocks.length; i += 1) {
+        const b = blocks[i];
+        const isSelected = askState && askState.indices.includes(i);
+        const lineRefObj = lineRefsMap.current[i] || (lineRefsMap.current[i] = react.createRef());
+        boardChildren.push(h("div", {
+          key: `bl_${i}`, className: `cwb-bt-line${i === revealedCount - 1 && playing ? " is-current" : ""}${isSelected ? " is-selected" : ""}${flashIndex === i ? " is-flash" : ""}${lessonFixes[i] && b.type !== "formula" ? " is-user-crossed" : ""}`,
+          "data-bt-index": String(i), "data-bt-type": b.type, "data-has-fix": (lessonFixes[i] || lessonFixes[String(i)]) ? "1" : "0",
+          ref: (el) => { lineRefObj.current = el; },
+        },
+          h("div", { className: "cwb-bt-line-no" }, String(i + 1)),
+          h("div", { className: "cwb-bt-line-body" }, renderBlockBody(b, i)),
+          h("button", {
+            type: "button", className: "cwb-bt-ask-hover", "data-bt-ask-line": String(i),
+            title: "问这行：就这一行提问（不用圈）", "aria-label": "问这行",
+            onClick: (ev) => { ev.stopPropagation(); openAskForIndices([i]); },
+          }, "问"),
+        ));
+        const fix = lessonFixes[i] || lessonFixes[String(i)];
+        if (fix) {
+          boardChildren.push(h("div", { key: "fix_" + i, className: "cwb-bt-fix-box", "data-board-fix": String(i) },
+            h("div", { className: "cwb-bt-fix-head" },
+              h("span", null, "✎ 核对订正（上面原行划红线留痕，没有偷偷抹掉）"),
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-revert-fix": String(i), onClick: () => props.onRevertBoardFix && props.onRevertBoardFix(lessonId, i) }, "撤销订正"),
+            ),
+            fix.latex ? h(BoardTex, { tex: fix.latex, inline: false }) : null,
+            fix.text ? h("div", { className: "cwb-bt-muted" }, h(BoardRichText, { text: fix.text })) : null,
+          ));
+        }
+        if (askState && askState.anchorIndex === i) {
+          boardChildren.push(h(BoardAskCard, {
+            key: "ask_inline",
+            askState,
+            topic: course.topic,
+            lessonTitle: lesson.title,
+            onAskAI: props.onAskAI,
+            onUpdateQuestion: (q) => setAskState((prev) => prev ? Object.assign({}, prev, { question: q }) : prev),
+            onSubmit: (q) => submitAsk(q),
+            onQuickAsk: (q) => submitAsk(q),
+            onClose: () => { setAskState(null); setEllipseBox(null); },
+            onContinue: continueBoard,
+          }));
+          if (askState.result) {
+            boardChildren.push(h(BoardFixPanel, {
+              key: "fix_panel_" + i + "_" + (askState.result.verdict || "plain"),
+              askState,
+              hasFix: Boolean(lessonFixes[i]),
+              onApply: (latex, text) => props.onApplyBoardFix && props.onApplyBoardFix(lessonId, i, latex, text),
+              onRevert: () => props.onRevertBoardFix && props.onRevertBoardFix(lessonId, i),
+            }));
+          }
+        }
+      }
+
+      if (!boardChildren.length) boardChildren.push(h("p", { key: "empty", className: "cwb-bt-muted" }, "点「下一行」或「▶ 自动写」开始写板书。"));
+
+      const svgKids = [];
+      if (dragRect) {
+        const cx = (dragRect.x0 + dragRect.x1) / 2, cy = (dragRect.y0 + dragRect.y1) / 2;
+        const rx = Math.max(4, (dragRect.x1 - dragRect.x0) / 2), ry = Math.max(4, (dragRect.y1 - dragRect.y0) / 2);
+        svgKids.push(h("ellipse", { key: "e1", cx, cy, rx, ry, fill: "rgba(230,126,34,.12)", stroke: "#e67e22", strokeWidth: 2.6 }));
+        svgKids.push(h("ellipse", { key: "e2", cx: cx + 1.5, cy: cy - 1, rx: rx * 1.02, ry: ry * 0.97, fill: "none", stroke: "rgba(230,126,34,.55)", strokeWidth: 1.2 }));
+      }
+      if (ellipseBox) {
+        svgKids.push(h("ellipse", { key: "keep", cx: ellipseBox.x + ellipseBox.w / 2, cy: ellipseBox.y + ellipseBox.h / 2, rx: ellipseBox.w / 2, ry: ellipseBox.h / 2, fill: "rgba(230,126,34,.06)", stroke: "#e67e22", strokeWidth: 2.6, "data-lasso-ellipse": "true" }));
+      }
+
+      if (selText) {
+        nodes.push(h("div", { key: "selbar", className: "cwb-bt-notice", style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, fontSize: 12 } },
+          h("span", null, "选中：「" + (selText.length > 56 ? selText.slice(0, 56) + "…" : selText) + "」"),
+          h("div", { className: "cwb-bt-row" },
+            h("button", {
+              type: "button", className: "cwb-bt-btn cwb-bt-btn-sm is-primary", "data-action": "ask-selected-text",
+              onClick: () => {
+                let idx = -1;
+                const probe = selText.replace(/\s+/g, "").slice(0, 10);
+                if (probe) {
+                  for (let k = 0; k < Math.min(revealedCount, blocks.length); k++) {
+                    const t = boardBlockPlainText(blocks[k]).replace(/\s+/g, "");
+                    if (t && (t.indexOf(probe) >= 0 || probe.indexOf(t.slice(0, 10)) >= 0)) idx = k;
+                  }
+                }
+                if (idx < 0) idx = Math.max(0, Math.min(revealedCount, blocks.length) - 1);
+                setPlaying(false);
+                setSelText("");
+                setAskState({ selectedText: selText, indices: [idx], anchorIndex: idx, question: "", loading: false, result: null, error: "", stuckSaved: false });
+              },
+            }, "问这段"),
+            h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: () => setSelText("") }, "取消"),
+          ),
+        ));
+      }
+
+      nodes.push(h("div", {
+        key: "sheet", ref: sheetRef,
+        onMouseUp: () => {
+          try {
+            const st = typeof window !== "undefined" && window.getSelection ? window.getSelection() : null;
+            const txt = st ? String(st.toString() || "").replace(/\s+/g, " ").trim() : "";
+            if (txt.length >= 2 && txt.length <= 400 && sheetRef.current && sheetRef.current.contains(st.anchorNode)) setSelText(txt);
+            else setSelText("");
+          } catch (err) { /* ignore */ }
+        },
+        className: "cwb-bt-sheet" + (lassoMode ? " is-lasso" : ""), "data-surface": props.surface || "paper",
+        "data-revealed": String(revealedCount), "data-total": String(blocks.length), "data-lasso": lassoMode ? "1" : "0",
+      },
+        ...boardChildren,
+        h("svg", {
+          ref: lassoSvgRef, className: "cwb-bt-lasso-layer", "data-lasso-layer": "true",
+          onPointerDown: onLassoDown, onPointerMove: onLassoMove, onPointerUp: onLassoUp, onPointerCancel: onLassoUp,
+        }, ...svgKids),
+      ));
+
+      if (tryPauseIndex !== null && tryPauseIndex >= 0 && tryPauseIndex < blocks.length && !playing) {
+        nodes.push(h("div", { key: "try_pause", className: "cwb-bt-card cwb-bt-interact-card", "data-try-pause-card": "true" },
+          h("div", { className: "cwb-bt-kicker" }, "先自己试 · 公式推导停顿点（自动停，不替你往下讲）"),
+          h("h3", { style: { margin: "4px 0 6px" } }, "第 " + (tryPauseIndex + 1) + " 行公式刚写出来：先自己推一推它凭什么成立"),
+          h("p", { className: "cwb-bt-muted", style: { margin: "0 0 8px" } }, "试着不看红字旁注说出这一步用了哪个条件或变形；卡壳了再点「圈这行问导师」只问这一行。"),
+          lesson && Array.isArray(lesson.points) && lesson.points.length ? h("div", { className: "cwb-bt-notice", style: { marginBottom: 8 } }, "抓手提示（不直接泄底）：" + lesson.points[0]) : null,
+          h("div", { className: "cwb-bt-row" },
+            h("button", { type: "button", className: "cwb-bt-btn is-primary", "data-action": "try-continue", onClick: () => { setTryPauseIndex(null); nextSingleLine(); } }, "我想好了，继续往下写 →"),
+            h("button", { type: "button", className: "cwb-bt-btn", "data-action": "try-ask-line", onClick: () => { const idx = tryPauseIndex; setTryPauseIndex(null); openAskForIndices([idx]); } }, "这步卡住了，圈这行问导师"),
+          ),
+        ));
+      }
+      if (teachPauseIndex !== null && teachPauseIndex >= 0 && teachPauseIndex < blocks.length && !playing) {
+        nodes.push(h("div", { key: "teach_pause", className: "cwb-bt-card cwb-bt-interact-card is-teach", "data-teach-pause-card": "true" },
+          h("div", { className: "cwb-bt-kicker" }, "讲一遍学法 · 分段输出时刻（每 3 行一段）"),
+          h("h3", { style: { margin: "4px 0 6px" } }, "这一段写到第 " + (teachPauseIndex + 1) + " 行：现在换你指着这几行讲"),
+          h("p", { className: "cwb-bt-muted", style: { margin: "0 0 8px" } }, "去「讲一遍」把这 3 行的来龙去脉讲给导师听，导师只批错漏不代讲；讲完从断点回来接着听下一段，不会重播前面。"),
+          h("div", { className: "cwb-bt-row" },
+            h("button", {
+              type: "button", className: "cwb-bt-btn is-primary", "data-action": "teach-segment-feynman",
+              onClick: () => {
+                const endIdx = teachPauseIndex + 1;
+                const startIdx = Math.max(1, endIdx - learnSpec.segmentLines + 1);
+                setTeachPauseIndex(null);
+                if (props.onPointTo) props.onPointTo("第 " + startIdx + "–" + endIdx + " 行推导");
+                props.onGoStage("feynman");
+              },
+            }, "☝ 指着这几行去讲一遍 →"),
+            h("button", { type: "button", className: "cwb-bt-btn", "data-action": "teach-segment-continue", onClick: () => { const nextStart = teachPauseIndex + 1; setTeachPauseIndex(null); teachSegmentStartRef.current = nextStart; setPlaying(true); } }, "先接着听下一段"),
+          ),
+        ));
+      }
+
+      // 底部操作与课后小抄
+      nodes.push(h("div", { key: "foot", className: "cwb-bt-card" },
+        h("div", { className: "cwb-bt-row", style: { justifyContent: "space-between" } },
+          h("div", { className: "cwb-bt-row", "data-bt-foot-primary": learnSpec.primaryAction, style: { flexWrap: "wrap" } },
+            learnSpec.primaryAction === "recall-next"
+              ? h("button", { type: "button", className: "cwb-bt-btn is-primary", "data-action": "recall-finish-next", title: "复习课讲完算过、不催小测，直接下一节", onClick: () => props.onFinishRecallLesson && props.onFinishRecallLesson() }, learnSpec.primaryLabel)
+              : null,
+            learnSpec.primaryAction === "feynman"
+              ? h("button", { type: "button", className: "cwb-bt-btn is-primary", "data-action": "go-feynman", onClick: () => props.onMarkLessonDone(false) }, "这节课讲完了，换你来讲 →")
+              : null,
+            learnSpec.primaryAction === "sprint-quiz"
+              ? h("button", { type: "button", className: "cwb-bt-btn is-primary", "data-action": "sprint-quiz-main", disabled: Boolean(extraState && extraState.loading), onClick: () => { askExtraQuiz(); setHint("抢分变式已在上方的来一道题卡中生成，答完后再挑下一节先过。"); } }, learnSpec.primaryLabel)
+              : null,
+            learnSpec.primaryAction === "mark-done-next"
+              ? h("button", { type: "button", className: "cwb-bt-btn is-primary", "data-action": "mark-done-next", onClick: () => props.onCompleteAndNext && props.onCompleteAndNext() }, learnSpec.primaryLabel)
+              : null,
+            learnSpec.feynmanOptional
+              ? h("button", { type: "button", className: "cwb-bt-btn", "data-action": "go-feynman", onClick: () => props.onMarkLessonDone(false) }, "换你来讲一遍（可选）→")
+              : null,
+            !course.recallCourse && learnSpec.primaryAction !== "mark-done-next"
+              ? h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "mark-lesson-done", title: "由你确认本节已学完并前进到下一节（讲一遍验收可选）", onClick: () => props.onCompleteAndNext && props.onCompleteAndNext() }, "直接标学完，下一节")
+              : null,
+            nextLesson ? h("button", { type: "button", className: "cwb-bt-btn", "data-action": "next-lesson", onClick: () => props.onOpenLesson(nextLesson.id) }, `下一节：${nextLesson.title}`) : h("span", { className: "cwb-bt-pill is-ok" }, "已是最后一节"),
+          ),
+          h("div", { className: "cwb-bt-row" },
+            h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "export-html", onClick: () => {
+              const html = boardLessonBlocksHtml(course.title, lesson.title, board.intro, board.blocks, board.notes, lessonFixes);
+              boardDownloadTextFile(`白板讲义-${lesson.title.replace(/[\\/:*?"<>|]/g, "_").slice(0, 30)}.html`, html, "text/html;charset=utf-8");
+            } }, "导出讲义 HTML（不含提问）"),
+            h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "copy-md", onClick: () => props.onCopyMarkdown && props.onCopyMarkdown(boardLessonBlocksMarkdown(course.title, lesson.title, board.intro, board.blocks, board.notes, lessonFixes)) }, "复制板书 Markdown"),
+            h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: () => props.onOpenCheatSheet && props.onOpenCheatSheet(lessonId) }, "整门课小抄"),
+          ),
+        ),
+        activeStuckCount > 0 ? h("div", { className: "cwb-bt-row", style: { marginTop: 8 } },
+          h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: () => props.onGoStage("review") }, `去「回头补」看本节停下来的 ${activeStuckCount} 处 →`),
+        ) : null,
+        props.boardError ? h("div", { className: "cwb-bt-muted", style: { marginTop: 6 } }, `提示：${props.boardError}`) : null,
+      ));
+
+      if (hasNotes) {
+        nodes.push(h("details", { key: "notes", className: "cwb-bt-card" },
+          h("summary", { style: { cursor: "pointer", fontWeight: 650, fontSize: 13 } }, "课后笔记（本节小抄：术语 / 结论 / 易错）· 点开查看，讲一遍时可合上"),
+          h("div", { style: { marginTop: 10 } },
+            h("div", { className: "cwb-bt-notes-grid" },
+              nNotes.words && nNotes.words.length ? h("div", null, h("b", null, "关键词（中英文名与定义）"), h("ul", null,
+                ...nNotes.words.map((w, i) => h("li", { key: i, style: { marginBottom: 6 } },
+                  h("b", null, w.word), w.en ? ` (${w.en})` : "", "：", w.def,
+                  w.tex ? h("div", { style: { marginTop: 2 } }, h(BoardTex, { tex: w.tex, inline: false })) : null,
+                )),
+              )) : null,
+              nNotes.learned && nNotes.learned.length ? h("div", null, h("b", null, "核心结论"), h("ul", null, ...nNotes.learned.map((x, i) => h("li", { key: i }, h(BoardRichText, { text: x }))))) : null,
+              nNotes.careful && nNotes.careful.length ? h("div", null, h("b", null, "易错与适用边界"), h("ul", null, ...nNotes.careful.map((x, i) => h("li", { key: i }, h(BoardRichText, { text: x }))))) : null,
+            ),
+          ),
+        ));
+      }
+
+      return h("div", { className: "cwb-bt-lesson-main-col" }, ...nodes);
+    }
+
+    function BoardFeynmanPanel(props) {
+      const { course, lesson, board } = props;
+      const [hideText, setHideText] = react.useState(true);
+      const [showFormulas, setShowFormulas] = react.useState(true);
+      const [pointerLabel, setPointerLabel] = react.useState(props.pointerLabel || "");
+      const [speech, setSpeech] = react.useState("");
+      const [interim, setInterim] = react.useState("");
+      const [listening, setListening] = react.useState(false);
+      const [voiceMsg, setVoiceMsg] = react.useState("");
+      const [busy, setBusy] = react.useState(false);
+      const [error, setError] = react.useState("");
+      const [result, setResult] = react.useState(null);
+      const recRef = react.useRef(null);
+
+      react.useEffect(() => {
+        setResult(null); setSpeech(""); setError(""); setPointerLabel(""); setListening(false); setVoiceMsg(""); setInterim("");
+        return () => { try { if (recRef.current) recRef.current.stop(); } catch { /* ignore */ } };
+      }, [lesson.id]);
+
+      react.useEffect(() => {
+        if (props.pointerLabel) setPointerLabel(props.pointerLabel);
+      }, [props.pointerLabel]);
+
+      const toggleVoice = () => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          setVoiceMsg("当前浏览器不支持内置语音识别，请直接打字；工作台不会录音或上传音频。");
+          return;
+        }
+        if (listening && recRef.current) {
+          try { recRef.current.stop(); } catch { /* ignore */ }
+          setListening(false);
+          return;
+        }
+        try {
+          const rec = new SR();
+          rec.lang = "zh-CN";
+          rec.continuous = true;
+          rec.interimResults = true;
+          rec.onresult = (ev) => {
+            let interimText = "";
+            let finalAdd = "";
+            for (let i = ev.resultIndex; i < ev.results.length; i += 1) {
+              const t = ev.results[i][0].transcript;
+              if (ev.results[i].isFinal) finalAdd += t;
+              else interimText += t;
+            }
+            setInterim(interimText);
+            if (finalAdd) setSpeech((prev) => (prev && !prev.endsWith(" ") && !prev.endsWith("，") ? prev + "，" : prev) + finalAdd);
+          };
+          rec.onerror = (ev) => { setVoiceMsg(`语音识别未成功（${ev.error || "未知原因"}），可直接打字。`); setListening(false); };
+          rec.onend = () => { setListening(false); setInterim(""); };
+          recRef.current = rec;
+          rec.start();
+          setListening(true);
+          setVoiceMsg("正在本地浏览器语音识别为文字（不生成、不保存录音文件）……说完点「停止收音」。");
+        } catch (err) {
+          setVoiceMsg("语音启动失败，请直接打字。 ");
+          setListening(false);
+        }
+      };
+
+      const submit = () => {
+        if (busy || speech.trim().length < 2 || !board) return;
+        setBusy(true); setError(""); setResult(null);
+        if (listening && recRef.current) { try { recRef.current.stop(); } catch { /* ignore */ } setListening(false); }
+        const referenceFacts = board.blocks.map(boardBlockPlainText).filter(Boolean).join("\n").slice(0, 3400);
+        boardTutorApi("feynman", {
+          topic: course.topic,
+          lessonTitle: lesson.title,
+          prompt: board.feynmanPrompt,
+          speechText: speech,
+          pointerLabel,
+          referenceFacts,
+        }).then((data) => {
+          setResult(data);
+          const wrongMarks = (data.marks || []).filter((m) => m.status === "wrong");
+          wrongMarks.forEach((m, i) => {
+            props.onAddStuck({
+              key: `feynman:${lesson.id}:${m.quote.slice(0, 28)}`,
+              kind: "feynman",
+              title: `讲一遍说错：「${m.quote.slice(0, 26)}${m.quote.length > 26 ? "…" : ""}」`,
+              detail: `你说：${m.quote} → 导师指出：${m.note}`,
+              answer: m.note,
+              lessonId: lesson.id, blockIndex: null,
+            });
+          });
+          (data.missing || []).forEach((m, i) => {
+            props.onAddStuck({
+              key: `feynman-miss:${lesson.id}:${m.slice(0, 28)}`,
+              kind: "feynman-miss",
+              title: `讲一遍漏讲：${m.slice(0, 40)}`,
+              detail: `这节核心应该讲到但你没提到的点：${m}`,
+              answer: m,
+              lessonId: lesson.id, blockIndex: null,
+            });
+          });
+                      props.onFeynmanDone && props.onFeynmanDone(data.verdict, data, speech);
+        }).catch((err) => {
+          setError(err && err.message ? err.message : "讲一遍批改失败");
+        }).finally(() => setBusy(false));
+      };
+
+      const figBlocks = board ? board.blocks.map((b, i) => ({ b, i })).filter((x) => x.b.type === "curve" || x.b.type === "predict" || x.b.type === "sim" || (showFormulas && x.b.type === "formula")) : [];
+      const segments = result ? boardFeynmanSegments(speech, result.marks || []) : [];
+      const wrongMarks = result ? (result.marks || []).filter((m) => m.status === "wrong") : [];
+      const okMarks = result ? (result.marks || []).filter((m) => m.status === "ok") : [];
+      const verdictLabel = result ? ({ pass: "核心因果讲通了", partial: "主干有了，有错/漏要补", retry: "核心讲反了，建议回看这几行" }[result.verdict] || result.verdict) : "";
+
+      return h("div", { className: "cwb-bt-lesson-main-col", "data-feynman-panel": "true" },
+        h("div", { className: "cwb-bt-card" },
+          h("div", { className: "cwb-bt-row", style: { justifyContent: "space-between" } },
+            h("h3", { style: { margin: 0 } }, "换你来讲给我听"),
+            h("label", { className: "cwb-bt-muted", style: { display: "inline-flex", alignItems: "center", gap: 6, cursor: "pointer" } },
+              h("input", { type: "checkbox", checked: hideText, "data-action": "feynman-hide-text", onChange: (e) => setHideText(e.target.checked) }), "收起文字推导，只看图和数"),
+            h("label", { className: "cwb-bt-muted", style: { display: "inline-flex", alignItems: "center", gap: 6, cursor: "pointer" } },
+              h("input", { type: "checkbox", checked: showFormulas, onChange: (e) => setShowFormulas(e.target.checked) }), "露出公式符号"),
+          ),
+          !board ? h("div", { className: "cwb-bt-muted", style: { marginTop: 8 } }, "本节还没有板书，可先去「听课」生成板书，或直接讲你想复习的内容。") : null,
+          board && !hideText ? h("div", { className: "cwb-bt-muted", style: { marginTop: 8, padding: "8px 10px", borderRadius: 8, background: "rgba(127,127,127,.08)" } },
+            `已展开文字参考：${board.blocks.filter((b) => b.type === "text" || b.type === "note").map((b) => boardBlockPlainText(b)).join("；").slice(0, 420)}…`) : null,
+          board ? h("div", { style: { marginTop: 10, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 10 } },
+            ...figBlocks.slice(0, 6).map(({ b, i }) => h("div", { key: i, style: { border: pointerLabel === boardBlockShortLabel(b, i) ? "2px solid #e67e22" : "1px solid rgba(127,127,127,.22)", borderRadius: 10, padding: 8, background: "#fbf9f3", color: "#222" } },
+              b.type === "formula"
+                ? h(BoardTex, { tex: b.latex, inline: false })
+                : (() => {
+                  const isCurve = b.type === "curve" || b.type === "predict";
+                  const cc = isCurve ? boardCurveCompute(b.curveKind, b.params) : boardSimCompute(b.simKind, b.params);
+                  return h(BoardPlotSvg, { xMin: cc.xMin, xMax: cc.xMax, yMin: cc.yMin, yMax: cc.yMax, xTicks: cc.xTicks, yTicks: cc.yTicks, xLabel: b.xLabel || cc.xLabel, yLabel: b.yLabel || cc.yLabel, points: cc.points, curveColor: isCurve ? "#2b6cb0" : "#2563eb" });
+                })(),
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", style: { marginTop: 4 }, "data-point-to": String(i), onClick: () => setPointerLabel(boardBlockShortLabel(b, i)) }, pointerLabel === boardBlockShortLabel(b, i) ? "☝ 正指着这个讲" : "☝ 指着它讲"),
+            )),
+          ) : null,
+          board && board.feynmanPrompt ? h("div", { className: "cwb-bt-mismatch", style: { marginTop: 10 } }, h("b", null, "给学生的题目："), h(BoardRichText, { text: board.feynmanPrompt })) : null,
+        ),
+        h("div", { className: "cwb-bt-card" },
+          h("div", { className: "cwb-bt-row", style: { justifyContent: "space-between" } },
+            h("div", { className: "cwb-bt-row" },
+              h("span", { className: "cwb-bt-muted" }, "指着什么讲："),
+              pointerLabel ? h("span", { className: "cwb-bt-pill is-warn", "data-feynman-pointer": "true" }, `☝ ${pointerLabel}`, h("button", { type: "button", style: { border: 0, background: "none", cursor: "pointer", marginLeft: 4, color: "inherit" }, onClick: () => setPointerLabel("") }, "✕")) : h("span", { className: "cwb-bt-pill" }, "整体讲解（未指定图）"),
+            ),
+            h("div", { className: "cwb-bt-row" },
+              h("button", { type: "button", className: `cwb-bt-btn cwb-bt-btn-sm${listening ? " is-danger" : ""}`, "data-action": "feynman-voice", onClick: toggleVoice }, listening ? "⏹ 停止收音" : "🎙 开口说"),
+            ),
+          ),
+          h("textarea", { className: "cwb-bt-textarea", style: { marginTop: 8, minHeight: 120 }, value: speech, "data-feynman-input": "true", placeholder: "把你想说的讲出来或打在这里——导师只在你真说过的原话上标对（绿）或标错（红），不会替你编话。", onChange: (e) => setSpeech(e.target.value) }),
+          interim ? h("div", { className: "cwb-bt-muted" }, `识别中：${interim}`) : null,
+          voiceMsg ? h("div", { className: "cwb-bt-muted", style: { marginTop: 4 } }, voiceMsg) : null,
+          error ? h("div", { className: "cwb-bt-err", style: { marginTop: 8 }, "data-feynman-error": "true" },
+            error,
+            props.onAskAI ? h("div", { style: { marginTop: 6 } },
+              h("button", {
+                type: "button", className: "cwb-bt-btn cwb-bt-btn-sm",
+                onClick: () => props.onAskAI({ prompt: `这是我学完「${lesson.title}」后“讲一遍”的原话，请逐句指出哪句对（不用夸）、哪句错（直接标出我原话的错误片段和正确说法）、漏了哪些关键点：\n${speech}\n${pointerLabel ? "我指着：" + pointerLabel : ""}`, source: "board-tutor-feynman" }),
+              }, "发到 DSH 对话挑错"),
+            ) : null,
+          ) : null,
+          h("div", { className: "cwb-bt-row", style: { marginTop: 10 } },
+            h("button", { type: "button", className: "cwb-bt-btn is-primary", "data-action": "feynman-submit", disabled: busy || speech.trim().length < 2, onClick: submit }, busy ? "导师正在逐句核对…" : "讲完了，请导师挑错"),
+            h("button", { type: "button", className: "cwb-bt-btn", onClick: () => props.onGoStage("listen") }, "还没讲明白，回看板书"),
+          ),
+        ),
+        result ? h("div", { className: "cwb-bt-card", "data-feynman-result": "true", "data-verdict": result.verdict },
+          h("div", { className: "cwb-bt-row", style: { justifyContent: "space-between" } },
+            h("h3", { style: { margin: 0 } }, "导师批改（红＝说错的原话，绿＝讲对的原话）"),
+            h("span", { className: `cwb-bt-pill ${result.verdict === "pass" ? "is-ok" : result.verdict === "retry" ? "is-bad" : "is-warn"}` }, verdictLabel),
+          ),
+          h("div", { className: "cwb-bt-feynman-text", style: { marginTop: 10 }, "data-feynman-text": "true" },
+            ...segments.map((seg, i) => seg.status
+              ? h("mark", { key: i, "data-mark-status": seg.status, title: seg.note }, seg.text)
+              : h("span", { key: i }, seg.text)),
+          ),
+          result.summary ? h("p", { style: { lineHeight: 1.6, fontSize: 13 } }, h("b", null, "总评："), h(BoardRichText, { text: result.summary })) : null,
+          h("div", { className: "cwb-bt-muted" }, `标对 ${okMarks.length} 处，标红 ${wrongMarks.length} 处，漏讲 ${(result.missing || []).length} 处${result.generalNotes && result.generalNotes.length ? `；另有 ${result.generalNotes.length} 条不属于你原话的提醒已移到下方，未强行标红` : ""}。`),
+          wrongMarks.length ? h("div", { style: { marginTop: 8 } },
+            h("b", null, "标红处怎么改："),
+            ...wrongMarks.map((m, i) => h("div", { key: i, className: "cwb-bt-mismatch", style: { background: "rgba(220,53,69,.09)", borderLeftColor: "#dc3545", color: "#8f2430" } },
+              h("div", null, "你的原话：「", m.quote, "」"),
+              h("div", { style: { marginTop: 3 } }, h("b", null, "正确说法："), h(BoardRichText, { text: m.note })),
+            )),
+          ) : null,
+          result.missing && result.missing.length ? h("div", { style: { marginTop: 10 }, "data-feynman-missing": "true" },
+            h("b", null, "漏掉的点（橙色，不涂进你的原话里）："),
+            ...result.missing.map((m, i) => h("div", { key: i, className: "cwb-bt-missing-item" }, h(BoardRichText, { text: m }))),
+          ) : null,
+          result.generalNotes && result.generalNotes.length ? h("div", { style: { marginTop: 10 } },
+            h("b", { className: "cwb-bt-muted" }, "导师补充提醒（这些不是你原话里的错句，所以不往原话上标红）："),
+            ...result.generalNotes.map((n, i) => h("div", { key: i, className: "cwb-bt-muted", style: { marginTop: 3 } }, `· ${n}`)),
+          ) : null,
+          result.followUp ? h("div", { className: "cwb-bt-notice", style: { marginTop: 10 } },
+            h("div", null, h("b", null, "再来一个追问："), h(BoardRichText, { text: result.followUp })),
+            props.onAskAI ? h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", style: { marginTop: 6 }, onClick: () => props.onAskAI({ prompt: `关于「${lesson.title}」，导师追问我：${result.followUp}\n请等我先回答，不要直接给完整答案；如果我答错，请只指出错的那一句。`, source: "board-tutor-followup" }) }, "发到对话回答追问 →") : null,
+          ) : null,
+          h("div", { className: "cwb-bt-row", style: { marginTop: 10, flexWrap: "wrap" } },
+            h("button", { type: "button", className: "cwb-bt-btn", onClick: () => { setResult(null); } }, "修改后再讲一遍"),
+            props.onCompleteAndNext ? h("button", { type: "button", className: "cwb-bt-btn is-primary", "data-action": "feynman-complete-next", onClick: () => props.onCompleteAndNext() }, "这节课算学完了，下一节 →") : null,
+            h("button", { type: "button", className: "cwb-bt-btn", onClick: () => props.onGoStage("review") }, "去「练习复习」考这几处 →"),
+          ),
+        ) : null,
+      );
+    }
+
+    function BoardReviewPanel(props) {
+      const { course, lesson } = props;
+      const [scope, setScope] = react.useState("lesson");
+      const [includeResolved, setIncludeResolved] = react.useState(false);
+      const [maxCount, setMaxCount] = react.useState(10);
+      const [quizBusy, setQuizBusy] = react.useState(false);
+      const [quizError, setQuizError] = react.useState("");
+      const [quiz, setQuiz] = react.useState(null);
+      const [expandAnswer, setExpandAnswer] = react.useState({});
+
+      react.useEffect(() => { setQuiz(null); setQuizError(""); }, [course.id]);
+
+      const allStuck = Array.isArray(course.stuckPoints) ? course.stuckPoints : [];
+      const inScope = allStuck.filter((s) => scope === "all" || (lesson && s.lessonId === lesson.id));
+      const visibleStuck = inScope.filter((s) => includeResolved || !s.resolvedByUser);
+      const pendingCount = inScope.filter((s) => !s.resolvedByUser).length;
+      const testItems = visibleStuck.slice(0, maxCount);
+      const N = testItems.length;
+
+      const startQuiz = () => {
+        if (!N || quizBusy) return;
+        setQuizBusy(true); setQuizError("");
+        const pool = testItems.slice();
+        boardTutorApi("review", {
+          topic: course.topic,
+          items: pool.map((s) => ({ id: s.id, kind: s.kind, title: s.title, detail: s.detail, answer: s.answer })),
+        }).then((data) => {
+          const allowedMap = {};
+          pool.forEach((s) => { allowedMap[s.id] = s; });
+          const seen = new Set();
+          const items = (data && Array.isArray(data.items) ? data.items : []).filter((it) => {
+            if (!it || !allowedMap[it.stuckId] || seen.has(it.stuckId)) return false;
+            if (!Array.isArray(it.options) || it.options.length !== 4 || !"ABCD".includes(it.answer)) return false;
+            seen.add(it.stuckId);
+            return true;
+          });
+          if (!items.length) {
+            setQuizError("AI 没有返回严格对应这些卡点的题目，没有拿别的题凑数。请重试，或点下方「发到对话考」。");
+            return;
+          }
+          setQuiz({ items, picked: {}, submitted: false, score: null, requestedN: pool.length });
+        }).catch((err) => {
+          setQuizError(err && err.message ? err.message : "生成定向回考失败");
+        }).finally(() => setQuizBusy(false));
+      };
+
+      const submitQuiz = () => {
+        if (!quiz || quiz.submitted || !quiz.items.length) return;
+        let right = 0;
+        const wrongIds = [];
+        for (const it of quiz.items) {
+          if (quiz.picked[it.stuckId] === it.answer) right += 1;
+          else wrongIds.push(it.stuckId);
+        }
+        const doneInfo = props.onQuizDone ? props.onQuizDone(quiz.items, wrongIds) : null;
+        setQuiz(Object.assign({}, quiz, { submitted: true, score: { right, total: quiz.items.length }, srsQueued: doneInfo && Number(doneInfo.srsQueued) ? doneInfo.srsQueued : 0 }));
+      };
+
+      const answeredCount = quiz ? Object.keys(quiz.picked).filter((k) => quiz.items.some((it) => it.stuckId === k)).length : 0;
+
+      return h("div", { className: "cwb-bt-lesson-main-col", "data-review-panel": "true" },
+        h("div", { className: "cwb-bt-card" },
+          h("div", { className: "cwb-bt-row", style: { justifyContent: "space-between" } },
+            h("div", { className: "cwb-bt-row" },
+              h("button", { type: "button", className: `cwb-bt-btn cwb-bt-btn-sm${scope === "lesson" ? " is-primary" : ""}`, "data-review-scope": "lesson", onClick: () => setScope("lesson") }, `这节课（${lesson ? allStuck.filter((s) => s.lessonId === lesson.id && !s.resolvedByUser).length : 0} 处待考）`),
+              h("button", { type: "button", className: `cwb-bt-btn cwb-bt-btn-sm${scope === "all" ? " is-primary" : ""}`, "data-review-scope": "all", onClick: () => setScope("all") }, `全部（${allStuck.filter((s) => !s.resolvedByUser).length} 处待考）`),
+            ),
+            h("label", { className: "cwb-bt-muted", style: { display: "inline-flex", alignItems: "center", gap: 4, cursor: "pointer" } },
+              h("input", { type: "checkbox", checked: includeResolved, onChange: (e) => setIncludeResolved(e.target.checked) }), "也显示我已标弄懂的"),
+          ),
+          h("h3", { style: { marginTop: 12 } }, "这节课停下来的地方"),
+          h("p", { className: "cwb-bt-muted", style: { margin: "0 0 10px" } },
+            "自动收集：画反的曲线段、圈选问过的问题、随堂答错的题、讲一遍被标红或漏讲的点。只有你亲手点「我弄懂了」才移出待考，系统绝不自动宣布掌握。当前待考 ", h("b", { "data-review-pending": "true" }, pendingCount), " 处。"),
+          !visibleStuck.length ? h("div", { className: "cwb-bt-notice" },
+            pendingCount === 0 ? "当前范围没有待考卡点。去「听课」画错一次曲线、圈一句问导师，或在「讲一遍」讲错一处，真实卡住的点才会出现在这里——我们不会编几道假错题充数。" : "当前显示范围为空。",
+          ) : null,
+          ...visibleStuck.map((s) => h("div", { key: s.id, className: `cwb-bt-stuck-item${s.resolvedByUser ? " is-resolved" : ""}`, "data-stuck-id": s.id },
+            h("div", { className: "cwb-bt-stuck-head" },
+              h("div", { className: "cwb-bt-stuck-title" },
+                h("span", { className: "cwb-bt-pill is-warn", style: { marginRight: 6 } }, BOARD_BT_STUCK_KIND_TEXT[s.kind] || "卡点"),
+                s.title,
+              ),
+              s.resolvedByUser ? h("span", { className: "cwb-bt-pill is-ok" }, "已亲手标弄懂") : null,
+            ),
+            s.detail ? h("div", { className: "cwb-bt-muted", style: { marginTop: 5, color: "inherit", opacity: 0.82 } }, s.detail) : null,
+            s.missCount ? h("div", { className: "cwb-bt-muted", style: { marginTop: 3, color: "#c0392b" } }, `回考错过 ${s.missCount} 次`) : null,
+            expandAnswer[s.id] && s.answer ? h("div", { className: "cwb-bt-notice", style: { marginTop: 8 }, "data-stuck-answer": s.id },
+              h(BoardRichText, { text: s.answer })) : null,
+            h("div", { className: "cwb-bt-row", style: { marginTop: 8 } },
+              s.lessonId && Number.isFinite(Number(s.blockIndex)) && s.blockIndex !== null ? h("button", {
+                type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "stuck-jump",
+                onClick: () => props.onJumpToStuck(s),
+              }, "↩ 回到板书这一行") : null,
+              s.answer ? h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: () => setExpandAnswer((prev) => Object.assign({}, prev, { [s.id]: !prev[s.id] })) }, expandAnswer[s.id] ? "收起讲解" : "看当时怎么讲") : null,
+              h("button", {
+                type: "button", className: `cwb-bt-btn cwb-bt-btn-sm${s.resolvedByUser ? "" : " is-primary"}`, "data-action": "stuck-resolve",
+                onClick: () => props.onResolveStuck(s.id, !s.resolvedByUser),
+              }, s.resolvedByUser ? "恢复待考" : "我弄懂了，移出待考"),
+            ),
+          )),
+        ),
+        h("div", { className: "cwb-bt-card" },
+          h("div", { className: "cwb-bt-row", style: { justifyContent: "space-between" } },
+            h("div", { className: "cwb-bt-row" },
+              h("button", {
+                type: "button", className: "cwb-bt-btn is-primary", "data-action": "review-start", disabled: !N || quizBusy, onClick: startQuiz,
+              }, quizBusy ? "正在按卡点出题…" : `考我这 ${N} 处`),
+              h("select", { className: "cwb-bt-select", value: maxCount, "aria-label": "单次回考上限", onChange: (e) => setMaxCount(Number(e.target.value) || 10) },
+                h("option", { value: 5 }, "单次最多 5 题"), h("option", { value: 10 }, "单次最多 10 题"),
+              ),
+            ),
+            h("span", { className: "cwb-bt-muted" }, N ? `只考当前列表这 ${N} 处，绝不考清单外的题` : "没有待考卡点时不编造题目"),
+          ),
+          quizError ? h("div", { className: "cwb-bt-err", style: { marginTop: 10 }, "data-quiz-error": "true" },
+            h("div", null, quizError),
+            N && props.onAskAI ? h("button", {
+              type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", style: { marginTop: 6 },
+              onClick: () => props.onAskAI({
+                prompt: `请只考我下面这 ${N} 个学习卡点（绝不要考清单以外的知识点），一次问我 1 道选择题，等我答完判对错再出下一道，直到这 ${N} 处全部问完：\n` + testItems.map((s, i) => `${i + 1}. [${s.id}] ${s.title} — 卡点背景：${s.detail || s.title}`).join("\n"),
+                source: "board-tutor-review",
+              }),
+            }, "发到 DSH 对话考这几处") : null,
+          ) : null,
+          quiz ? h("div", { style: { marginTop: 12 }, "data-quiz-area": "true" },
+            ...quiz.items.map((it, qi) => {
+              const stuck = allStuck.find((s) => s.id === it.stuckId);
+              const picked = quiz.picked[it.stuckId] || null;
+              return h("div", { key: it.stuckId, className: "cwb-bt-check", style: { marginTop: 10 }, "data-quiz-item": it.stuckId },
+                h("div", { className: "cwb-bt-muted" }, `第 ${qi + 1} 题 / 共 ${quiz.items.length} 题`, stuck ? ` · 对应卡点：${stuck.title.slice(0, 36)}` : ""),
+                h("div", { className: "cwb-bt-text", style: { fontWeight: 650, marginTop: 4 } }, h(BoardRichText, { text: it.question })),
+                ...it.options.map((opt, oi) => {
+                  const letter = "ABCD"[oi];
+                  let cls = "";
+                  if (quiz.submitted || picked === letter) {
+                    if (letter === it.answer && (quiz.submitted || picked === letter)) { if (quiz.submitted) cls = " is-right"; }
+                    if (quiz.submitted) {
+                      if (letter === it.answer) cls = " is-right";
+                      else if (letter === picked) cls = " is-wrong";
+                    } else if (picked === letter) cls = " is-picked";
+                  }
+                  return h("button", {
+                    key: letter, type: "button", className: `cwb-bt-opt${cls}`, "data-quiz-opt": letter,
+                    onClick: () => { if (!quiz.submitted) setQuiz(Object.assign({}, quiz, { picked: Object.assign({}, quiz.picked, { [it.stuckId]: letter }) })); },
+                  }, h("span", { className: "cwb-bt-opt-key" }, letter), h("span", null, h(BoardRichText, { text: opt })));
+                }),
+                quiz.submitted ? h("div", { className: picked === it.answer ? "cwb-bt-notice" : "cwb-bt-mismatch", style: { marginTop: 8 }, "data-quiz-item-result": picked === it.answer ? "right" : "wrong" },
+                  h("b", null, picked === it.answer ? "答对" : `答错（正确答案 ${it.answer}）`), "：", h(BoardRichText, { text: it.explanation || "" }),
+                ) : null,
+              );
+            }),
+            h("div", { className: "cwb-bt-row", style: { marginTop: 12, justifyContent: "space-between" } },
+              !quiz.submitted
+                ? h("button", { type: "button", className: "cwb-bt-btn is-primary", "data-action": "review-submit", disabled: answeredCount < quiz.items.length, onClick: submitQuiz }, `交卷（已答 ${answeredCount} / ${quiz.items.length}）`)
+                : h("div", { className: "cwb-bt-row" },
+                  h("b", { "data-quiz-score": "true" }, `得分：答对 ${quiz.score.right} / 共 ${quiz.score.total} 题`),
+                  quiz.srsQueued ? h("span", { className: "cwb-bt-pill is-ok", "data-review-srs-queued": "true" }, quiz.srsQueued + " 道客观回考题已同步防忘回顾") : null,
+                  h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: startQuiz, disabled: quizBusy || !N }, "再考一轮当前待考"),
+                ),
+              quiz.submitted ? h("span", { className: "cwb-bt-muted", "data-review-srs-note": "true" }, "答错与已答对的卡点仍由你亲手确认才移出；答对/答错的客观回考题已顺手同步进「防忘回顾」按间隔再考（同日不刷阶梯）。") : null,
+            ),
+          ) : null,
+        ),
+      );
+    }
+
+    const BOARD_BT_GOAL_CARDS = [
+      { key: "short", title: "短时间搞懂", desc: "8 小时内抓主干，砍掉冷门旁支，先能上手" },
+      { key: "long", title: "长期自学", desc: "从零搭一门课的体系，分单元稳扎稳打" },
+      { key: "exam", title: "复习备考", desc: "真题题型、易错辨析、计算不丢分" },
+      { key: "paper", title: "读懂一篇论文", desc: "围绕论文核心公式补数学与专业概念" },
+    ];
+    const BOARD_BT_STYLE_OPTS = [
+      { key: "simple", label: "简单上手", desc: "先用白话和数试，用过了再讲学名" },
+      { key: "direct", label: "直接上手", desc: "可用专业词，但新词一出现就用一次" },
+      { key: "book", label: "按书上的来", desc: "正式定义 + 条件 + 一行行推导" },
+    ];
+    const BOARD_BT_MODE_OPTS = [
+      { key: "listen", label: "听老师讲", desc: "逐行推导自动写，动手/随堂题前停下" },
+      { key: "try", label: "先自己试", desc: "每到公式行自动停，你推完再往下写" },
+      { key: "teach", label: "讲一遍", desc: "每写 3 行停一段，换你指着这段讲" },
+    ];
+
+    function BoardWelcomeView(props) {
+      const savedCourses = props.store.courses || [];
+      const weakChips = (Array.isArray(props.weakPoints) ? props.weakPoints : []).map((w) => {
+        if (typeof w === "string") return w;
+        if (w && typeof w === "object") return String(w.title || w.name || w.label || w.point || "");
+        return "";
+      }).filter(Boolean).slice(0, 6);
+
+      const isSprint = props.goal === "复习备考" && props.examSub === "sprint";
+      const paperOpts = {
+        purpose: ["好奇看看", "考试要用", "组会或课堂讨论", "照着复现做"],
+        fam: ["刚接触这方向", "懂基础概念", "做过相近工作"],
+        time: ["约 30 分钟", "约 2 小时", "半天以上细啃"],
+      };
+      const chipRow = (label, opts, cur, attr, onPick) => h("div", { className: "cwb-bt-row", style: { marginTop: 6 } },
+        h("span", { className: "cwb-bt-muted", style: { minWidth: 76 } }, label),
+        ...opts.map((o) => h("button", {
+          key: o, type: "button", className: "cwb-bt-btn cwb-bt-btn-sm" + (cur === o ? " is-on" : ""),
+          [attr]: o, onClick: () => onPick(o),
+        }, o)),
+      );
+
+      return h("div", { className: "cwb-bt-lesson-main-col", style: { maxWidth: 1040, margin: "0 auto", width: "100%" }, "data-board-welcome": "true" },
+        props.intentNotice ? h("div", { className: "cwb-bt-notice" }, props.intentNotice) : null,
+        props.homeHeader || null,
+        h("div", { className: "cwb-bt-card", style: { padding: "20px 22px" } },
+          h("div", { className: "cwb-bt-kicker" }, "WHITEBOARD TUTOR · 六步私人家教"),
+          h("h2", { style: { margin: "6px 0 6px", fontSize: 25, lineHeight: 1.25 } }, "今天想学点什么？"),
+          h("p", { className: "cwb-bt-sub" }, "不直接扔给你一堆资料。先做几道题摸底，排出一条你点头才开课的路线；然后在白板上逐行推导、猜曲线、圈哪讲哪、动手拨参数，最后换你讲给我听、只考你卡住的地方。"),
+          h("div", { style: { marginTop: 14, fontWeight: 700, fontSize: 13 } }, "1. 选一个学法（决定课程长度与讲法重心）"),
+          h("div", { className: "cwb-bt-goal-grid", role: "group", "aria-label": "选择学法目标" },
+            ...BOARD_BT_GOAL_CARDS.map((g) => h("button", {
+              key: g.key, type: "button", className: `cwb-bt-goal${props.goal === g.title ? " is-on" : ""}`,
+              "data-bt-goal": g.title, "aria-pressed": props.goal === g.title ? "true" : "false",
+              onClick: () => (props.onSelectGoal ? props.onSelectGoal(g.title) : props.setGoal(g.title)),
+            }, h("b", null, g.title), h("span", null, g.desc))),
+          ),
+          h("div", { className: "cwb-bt-row", style: { marginTop: 10, gap: 16 } },
+            h("div", null,
+              h("div", { className: "cwb-bt-muted", style: { fontWeight: 650, marginBottom: 5 } }, "2. 讲法"),
+              h("div", { className: "cwb-bt-row" }, ...BOARD_BT_STYLE_OPTS.map((s) => h("button", {
+                key: s.key, type: "button", className: `cwb-bt-btn cwb-bt-btn-sm${props.styleKey === s.key ? " is-on" : ""}`,
+                "data-bt-style": s.key, title: s.desc, onClick: () => props.setStyleKey(s.key),
+              }, s.label))),
+            ),
+            h("div", null,
+              h("div", { className: "cwb-bt-muted", style: { fontWeight: 650, marginBottom: 5 } }, "3. 学法"),
+              h("div", { className: "cwb-bt-row" }, ...BOARD_BT_MODE_OPTS.map((m) => h("button", {
+                key: m.key, type: "button", className: `cwb-bt-btn cwb-bt-btn-sm${props.modeKey === m.key ? " is-on" : ""}`,
+                "data-bt-mode": m.key, title: m.desc, onClick: () => props.setModeKey(m.key),
+              }, m.label))),
+            ),
+          ),
+
+          props.goal === "复习备考" ? h("div", { className: "cwb-bt-card", style: { marginTop: 12, background: "rgba(230,126,34,.05)" }, "data-exam-sub-panel": "true" },
+            h("div", { className: "cwb-bt-row" },
+              h("span", { style: { fontSize: 12.5, fontWeight: 650 } }, "备考方式："),
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm" + (!isSprint ? " is-on" : ""), "data-exam-sub": "normal", onClick: () => props.onExamSubChange("normal") }, "普通复习（三堆摸底查漏）"),
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm" + (isSprint ? " is-on" : ""), "data-exam-sub": "sprint", onClick: () => props.onExamSubChange("sprint") }, "速通抢分（先过 / 先放下）"),
+            ),
+            isSprint ? h("div", { style: { marginTop: 10 } },
+              h("div", { className: "cwb-bt-row" },
+                h("span", { style: { fontSize: 12.5, fontWeight: 650 } }, "一共能拿出几小时？"),
+                h("input", { type: "number", min: 0.5, max: 72, step: 0.5, className: "cwb-bt-day-input", style: { width: 66 }, "data-budget-hours": "true", value: props.budgetHours, onChange: (e) => props.onBudgetHoursChange(Number(e.target.value)) }),
+                h("span", { className: "cwb-bt-muted" }, "小时（速通按「分值高、补得快」排先过与先放下）"),
+              ),
+              h("div", { className: "cwb-bt-muted", style: { marginTop: 6 } },
+                "排课后课程页会分两栏：先过哪几块、先放下哪几块，每块标「大概值几分 · 讲几分钟」并写明是卷面分值还是导师估分；你可以手动把块在两栏间换。先放下块的第一步会收进「考前这一页」，有富余随时点「把这次没讲的补上」。完全没学过也能不考试直接按单子从头讲。"),
+            ) : null,
+          ) : null,
+
+          props.goal === "读懂一篇论文" ? h("div", { className: "cwb-bt-card", style: { marginTop: 12, background: "rgba(46,125,180,.05)" }, "data-paper-panel": "true" },
+            h("div", { style: { fontSize: 12.5, fontWeight: 700 } }, "读论文先答三句（决定讲多细、讲哪些）："),
+            chipRow("① 为什么读", paperOpts.purpose, props.paperPurpose, "data-paper-purpose", props.onPaperPurposeChange),
+            chipRow("② 方向熟不熟", paperOpts.fam, props.paperFam, "data-paper-fam", props.onPaperFamChange),
+            chipRow("③ 有多少时间", paperOpts.time, props.paperTime, "data-paper-time", props.onPaperTimeChange),
+          ) : null,
+
+          h("div", { className: "cwb-bt-row", style: { marginTop: 12 }, "data-diag-path-row": "true" },
+            h("span", { style: { fontSize: 12.5, fontWeight: 650 } }, "摸底走哪条路："),
+            h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm" + (props.diagPath !== "recall" ? " is-on" : ""), "data-diag-path": "fresh", onClick: () => props.onDiagPathChange("fresh") }, "没学过 · 选择题摸底"),
+            h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm" + (props.diagPath === "recall" ? " is-on" : ""), "data-diag-path": "recall", onClick: () => props.onDiagPathChange("recall") }, "学过 · 只问第一步分三堆（约5分钟）"),
+          ),
+
+          h("details", { style: { marginTop: 10 } },
+            h("summary", { className: "cwb-bt-muted", style: { cursor: "pointer", fontSize: 12 } }, "手头有教材目录 / 考试范围 / 论文摘要？粘贴进来排课更准（可选，只存本机浏览器）"),
+            h("textarea", {
+              className: "cwb-bt-textarea", style: { marginTop: 6, minHeight: 88 }, "data-material-input": "true",
+              placeholder: "例如教材目录第 3 章…，或老师画的考试范围、往年卷大题分布，或论文摘要 abstract……最多 6000 字。粘贴后只作为排课参考，不保存为外部文件。",
+              value: props.materialText || "", onChange: (e) => props.onMaterialTextChange(e.target.value),
+            }),
+          ),
+          h("div", { style: { marginTop: 12, fontWeight: 700, fontSize: 13 } }, props.goal === "读懂一篇论文" ? "4. 写下论文题目、链接或读不懂的方法/公式" : "4. 写下你想学的课、章节或专题"),
+          h("textarea", {
+            id: "cwb-bt-topic-input", className: "cwb-bt-textarea", style: { marginTop: 6, minHeight: 74 },
+            value: props.topicInput, placeholder: props.goal === "读懂一篇论文" ? "比如：SAC 算法论文里 Q 函数 soft Bellman 备份那块看不懂……" : "比如：自动控制原理的根轨迹、深度学习里的梯度下降与学习率、傅里叶变换……",
+            onChange: (e) => props.setTopicInput(e.target.value),
+          }),
+          weakChips.length ? h("div", { style: { marginTop: 8 } },
+            h("div", { className: "cwb-bt-muted" }, `来自当前薄弱点快照（只读，点击填入主题${props.weakSubjectLabel ? ` · ${props.weakSubjectLabel}` : ""}）：`),
+            h("div", { className: "cwb-bt-row", style: { marginTop: 4 } }, ...weakChips.map((w, i) => h("button", {
+              key: i, type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-weak-chip": String(i), onClick: () => props.setTopicInput(w),
+            }, w))),
+          ) : null,
+          props.error ? h("div", { className: "cwb-bt-err", style: { marginTop: 10 }, "data-board-global-error": "true" },
+            h("div", null, props.error),
+            h("div", { className: "cwb-bt-row", style: { marginTop: 6 } },
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: props.onClearError }, "知道了"),
+              props.onAskAI && props.topicInput.trim() ? h("button", {
+                type: "button", className: "cwb-bt-btn cwb-bt-btn-sm",
+                onClick: () => props.onAskAI({ prompt: `我想学「${props.topicInput.trim()}」，目标是「${props.goal}」。请先用 4 道选择题摸底我的基础（一次发我让我答，或集中让我做 4 题后判分），等我确认路线后再逐行板书推导，每行配“凭什么”的红字旁注。`, source: "board-tutor-welcome" }),
+              }, "改走 DSH 对话版六步带学") : null,
+            ),
+          ) : null,
+          h("div", { className: "cwb-bt-row", style: { marginTop: 14 } },
+            h("button", { type: "button", id: "cwb-bt-start-diag", className: "cwb-bt-btn is-primary", disabled: Boolean(props.busy), onClick: () => props.onStartDiagnose(false) },
+              props.busy === "diagnose" ? (props.diagPath === "recall" ? "正在出「第一步」题…" : "正在出摸底题…") : (props.diagPath === "recall" ? "开始第一步摸底（约 5 分钟）" : "先摸底，再排课（推荐）")),
+            h("button", { type: "button", id: "cwb-bt-skip-diag", className: "cwb-bt-btn", disabled: Boolean(props.busy), "data-action": "plan-skip-diag", onClick: () => props.onPlanDirect() }, props.busy === "plan" ? "正在排课…" : "跳过摸底，直接排课"),
+            h("span", { className: `cwb-bt-pill ${props.llmAvailable ? "is-ok" : "is-warn"}` }, props.llmAvailable ? `AI 已就绪（${props.llmModelCount || "可用"} 个模型）` : "未检测到宿主 AI · 可试离线示例或发到对话"),
+          ),
+          props.llmAvailable === false ? h("p", { className: "cwb-bt-muted", style: { marginTop: 8 } }, "提示：宿主 LLM 通道不可用时会如实报错，绝不伪造 AI 输出。下方两门「内置离线示例课」使用真实公式计算曲线与仿真，可以完整体验圈选、先猜后画、实验复位、回考列表和讲义导出；只有 AI 批改/AI 圈选讲解按钮需要模型。") : null,
+        ),
+
+        h("div", { className: "cwb-bt-card" },
+          h("h3", { style: { marginBottom: 4 } }, "不用等 AI：先玩两节内置离线示例课"),
+          h("p", { className: "cwb-bt-muted" }, "内置示例全部基于固定方程计算（L(w)=0.5(w−2)²+1 与标准二阶阶跃响应），界面显著标注“示例 · 非 AI 生成”，只保存在浏览器本地。"),
+          h("div", { className: "cwb-bt-row", style: { marginTop: 10 } },
+            h("button", { type: "button", className: "cwb-bt-btn", "data-action": "demo-gd", onClick: () => props.onLoadDemo("gd") }, "▶ 示例课：梯度下降与学习率（3 节）"),
+            h("button", { type: "button", className: "cwb-bt-btn", "data-action": "demo-second", onClick: () => props.onLoadDemo("second") }, "▶ 示例课：阻尼比 ζ 与超调（3 节）"),
+          ),
+        ),
+
+        savedCourses.length ? h("div", { className: "cwb-bt-card" },
+          h("h3", null, `已保存的课程（${savedCourses.length} 门，存于本机浏览器）`),
+          ...savedCourses.map((c) => {
+            const pending = (c.stuckPoints || []).filter((s) => !s.resolvedByUser).length;
+            return h("div", { key: c.id, className: "cwb-bt-lesson-row" },
+              h("div", { style: { flex: 1, minWidth: 0 } },
+                h("b", { style: { display: "block", fontSize: 13.5 } }, c.title),
+                h("div", { className: "cwb-bt-muted" }, `共 ${c.lessons.length} 节${c.lessons.some((l) => l.day) ? `（排到第 ${Math.max(...c.lessons.map((l) => Number(l.day) || 1))} 天）` : ""} · 已学完 ${c.completedLessonIds.length} 节（确认完成口径） · 待考卡点 ${pending} 处${c.subMode === "sprint" ? " · 速通" : ""}${c.recallCourse ? " · 三堆复习" : ""}${c.offlineDemo ? " · 内置示例" : ""}${c.routeConfirmed ? " · 路线已确认" : " · 待确认路线"}`),
+              ),
+              h("button", {
+                type: "button", className: "cwb-bt-btn cwb-bt-btn-sm is-primary", "data-resume-course": c.id,
+                onClick: () => props.onResumeCourse(c.id),
+              }, c.routeConfirmed ? "继续学习" : "继续看路线"),
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-course-cheat": c.id, onClick: () => props.onOpenCheatForCourse(c.id) }, "小抄"),
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-course-share": c.id, onClick: () => props.onShareCoursePack(c.id), title: "导出纯净课程包 JSON（不含你的作答与板书）" }, "分享"),
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-course-learnpack": c.id, onClick: () => props.onShareCourseLearnPack(c.id), title: "导出这一门课的学习包 JSON：含课程结构、已备板书、进度、卡点与本课防忘安排；不含其他课程" }, "导出学习包"),
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-delete-course": c.id, onClick: () => props.onDeleteCourse(c.id), title: "移入「最近删除」，30 天内可恢复" }, "删除（可恢复）"),
+            );
+          }),
+        ) : null,
+
+        h("div", { className: "cwb-bt-card", "data-course-io-panel": "true" },
+          h("div", { className: "cwb-bt-row", style: { justifyContent: "space-between" } },
+            h("b", { style: { fontSize: 13 } }, "课程包分享与最近删除（只在本机，不联网上传）"),
+            h("div", { className: "cwb-bt-row" },
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "open-import-pack", onClick: props.onToggleImport }, props.importOpen ? "收起导入框" : "导入课程包 JSON"),
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "open-learn-import", onClick: props.onToggleLearnImport }, props.learnImportOpen ? "收起学习包导入" : "导入单课学习包（含进度）"),
+            ),
+          ),
+          h("p", { className: "cwb-bt-muted", style: { marginTop: 4 } }, "分享出去的课程包只有课名和路线（每节标题、要点、时长、第几天），不含任何人的回答、错题、进度或板书；导入后从第 1 节未学状态开始，由你的模型按需重讲。"),
+          h("p", { className: "cwb-bt-muted", style: { marginTop: 4 }, "data-learnpack-note": "true" }, "本机备份/换机迁移请用每门课的「导出学习包」：单课学习包（format = cwb-board-course-learnpack）含这一门课的路线、已备板书、断点进度、卡点与本课防忘安排（不含其他课与跨课活动统计）；导入按字段白名单清洗隐私字段，课程 id 相同自动换新 id，不会覆盖已有课（最多 8 门）。"),
+          props.learnImportOpen ? h("div", { style: { marginTop: 8 }, "data-learn-import-box": "true" },
+            h("div", { className: "cwb-bt-row" },
+              h("label", { className: "cwb-bt-btn cwb-bt-btn-sm", style: { cursor: "pointer" } },
+                "选择单课学习包 .json",
+                h("input", {
+                  type: "file", accept: ".json,application/json", style: { display: "none" }, "data-learn-import-file": "true",
+                  onChange: (e) => {
+                    const f = e.target.files && e.target.files[0];
+                    if (!f) return;
+                    const reader = new FileReader();
+                    reader.onload = () => props.onLearnImportTextChange(String(reader.result || ""));
+                    reader.readAsText(f, "utf-8");
+                  },
+                }),
+              ),
+              h("span", { className: "cwb-bt-muted" }, "或粘贴「导出学习包」得到的 JSON"),
+            ),
+            h("textarea", { className: "cwb-bt-textarea", style: { marginTop: 6, minHeight: 88 }, "data-learn-import-text": "true", placeholder: "粘贴单课学习包 JSON（format 为 cwb-board-course-learnpack，含板书/进度/卡点）…", value: props.learnImportText || "", onChange: (e) => props.onLearnImportTextChange(e.target.value) }),
+            props.learnImportError ? h("div", { className: "cwb-bt-err", style: { marginTop: 6 }, "data-learn-import-error": "true" }, props.learnImportError) : null,
+            h("div", { className: "cwb-bt-row", style: { marginTop: 8 } },
+              h("button", { type: "button", className: "cwb-bt-btn is-primary cwb-bt-btn-sm", "data-action": "confirm-import-learnpack", disabled: !(props.learnImportText || "").trim(), onClick: props.onConfirmLearnImport }, "导入这门课（恢复板书/进度/卡点）"),
+            ),
+          ) : null,
+          props.importOpen ? h("div", { style: { marginTop: 8 }, "data-import-box": "true" },
+            h("div", { className: "cwb-bt-row" },
+              h("label", { className: "cwb-bt-btn cwb-bt-btn-sm", style: { cursor: "pointer" } },
+                "选择 .json 文件",
+                h("input", {
+                  type: "file", accept: ".json,application/json", style: { display: "none" }, "data-import-file": "true",
+                  onChange: (e) => {
+                    const f = e.target.files && e.target.files[0];
+                    if (!f) return;
+                    const reader = new FileReader();
+                    reader.onload = () => props.onImportTextChange(String(reader.result || ""));
+                    reader.readAsText(f, "utf-8");
+                  },
+                }),
+              ),
+              h("span", { className: "cwb-bt-muted" }, "或把课程包 JSON 直接粘贴到下面"),
+            ),
+            h("textarea", { className: "cwb-bt-textarea", style: { marginTop: 6, minHeight: 88 }, "data-import-text": "true", placeholder: "粘贴课程包 JSON（format 为 cwb-board-course-pack）…", value: props.importText || "", onChange: (e) => props.onImportTextChange(e.target.value) }),
+            props.importError ? h("div", { className: "cwb-bt-err", style: { marginTop: 6 }, "data-import-error": "true" }, props.importError) : null,
+            h("div", { className: "cwb-bt-row", style: { marginTop: 8 } },
+              h("button", { type: "button", className: "cwb-bt-btn is-primary cwb-bt-btn-sm", "data-action": "confirm-import-pack", disabled: !(props.importText || "").trim(), onClick: props.onConfirmImport }, "导入这门课（未学状态）"),
+            ),
+          ) : null,
+          h("details", { style: { marginTop: 10 }, "data-trash-panel": "true" },
+            h("summary", { className: "cwb-bt-muted", style: { cursor: "pointer", fontSize: 12 } }, "最近删除（" + ((props.store.trash || []).length) + " 门 · 保留 30 天，可恢复）"),
+            ...((props.store.trash || []).length === 0
+              ? [h("div", { className: "cwb-bt-muted", style: { marginTop: 6 } }, "最近删除是空的。删掉课程不会立刻销毁，会先放在这里 30 天。")]
+              : (props.store.trash || []).map((t) => h("div", { key: t.id, className: "cwb-bt-row", style: { marginTop: 6, justifyContent: "space-between" }, "data-trash-item": t.id },
+                  h("span", { style: { fontSize: 12 } }, t.course.title + " · 删除于 " + boardLocalDayKey(t.deletedAt)),
+                  h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-restore-trash": t.id, onClick: () => props.onRestoreTrash(t.id) }, "恢复这门课"),
+                ))),
+          ),
+        ),
+
+        props.activeCourse ? h("div", { className: "cwb-bt-card", style: { fontSize: 12 } },
+          h("div", { className: "cwb-bt-muted" }, `当前选中的课程是「${props.activeCourse.title}」，直接点上方「听课」可从上次位置继续，或点「排课」查看路线。`),
+        ) : null,
+      );
+    }
+
+    function BoardDiagView(props) {
+      const { draft } = props;
+      if (!draft) {
+        return h("div", { className: "cwb-bt-card" },
+          h("h3", null, "① 摸底：先找缺哪几块砖"),
+          h("p", { className: "cwb-bt-muted" }, "还没有进行中的摸底。回首页输入主题点「先摸底，再排课」，或对当前已建好的课重新摸底。"),
+          h("div", { className: "cwb-bt-row" },
+            h("button", { type: "button", className: "cwb-bt-btn is-primary", onClick: props.onBackWelcome }, "回首页出题摸底"),
+            props.activeCourse ? h("button", { type: "button", className: "cwb-bt-btn", disabled: Boolean(props.busy), onClick: () => props.onReDiagnoseCourse(props.activeCourse) }, "重新给当前课程摸底") : null,
+          ),
+        );
+      }
+      const qs = draft.questions || [];
+      const answered = qs.filter((q) => draft.answers && draft.answers[q.id]).length;
+      if (draft.diagMode === "recall") return renderBoardRecallDiag(props, draft);
+      return h("div", { className: "cwb-bt-card", style: { maxWidth: 920, width: "100%", margin: "0 auto" }, "data-diag-panel": "true" },
+        h("div", { className: "cwb-bt-row", style: { justifyContent: "space-between" } },
+          h("h3", { style: { margin: 0 } }, `① 摸底：${draft.topic}`),
+          draft.skipped ? h("span", { className: "cwb-bt-pill" }, "未摸底") : h("span", { className: "cwb-bt-pill is-warn" }, `已答 ${answered} / ${qs.length}`),
+        ),
+        draft.summary ? h("p", { className: "cwb-bt-muted" }, draft.summary) : null,
+        draft.loading ? h("div", { className: "cwb-bt-notice", style: { marginTop: 10 } }, "导师正在围绕前置概念出 5 道客观题……") : null,
+        draft.error ? h("div", { className: "cwb-bt-err", style: { marginTop: 10 } },
+          draft.error,
+          h("div", { className: "cwb-bt-row", style: { marginTop: 8 } },
+            h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: () => props.onRetryDiagnose(draft) }, "重试出题"),
+            h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", disabled: Boolean(props.busy), onClick: () => props.onSkipFromDiag(draft) }, props.busy === "plan" ? "排课中…" : "跳过摸底，直接排课"),
+          ),
+        ) : null,
+        ...qs.map((q, qi) => h("div", { key: q.id, style: { marginTop: 14, paddingTop: 12, borderTop: qi ? "1px dashed rgba(127,127,127,.22)" : "none" }, "data-diag-q": q.id },
+          h("div", { className: "cwb-bt-row", style: { justifyContent: "space-between" } },
+            h("b", { style: { fontSize: 13.5 } }, `${qi + 1}. `, q.question),
+            h("span", { className: "cwb-bt-pill" }, q.concept),
+          ),
+          ...q.options.map((opt, oi) => {
+            const letter = "ABCD"[oi];
+            const picked = draft.answers && draft.answers[q.id] === letter;
+            return h("button", {
+              key: letter, type: "button", className: `cwb-bt-opt${picked ? " is-picked" : ""}`,
+              "data-diag-question": q.id, "data-diag-opt": letter,
+              onClick: () => props.onSelectDiag(q.id, letter),
+            }, h("span", { className: "cwb-bt-opt-key" }, letter), h("span", null, opt));
+          }),
+        )),
+        qs.length && !draft.error ? h("div", { className: "cwb-bt-row", style: { marginTop: 16, justifyContent: "space-between" } },
+          h("div", { className: "cwb-bt-row" },
+            h("button", { type: "button", className: "cwb-bt-btn is-primary", id: "cwb-bt-diag-submit", disabled: answered < qs.length || props.busy === "plan", onClick: () => props.onSubmitDiagnose(draft) }, props.busy === "plan" ? "正在按摸底排课…" : answered < qs.length ? `答完这 ${qs.length} 题后自动排课（还差 ${qs.length - answered} 题）` : "交摸底，按结果排课 →"),
+            h("button", { type: "button", className: "cwb-bt-btn", disabled: props.busy === "plan", onClick: () => props.onSkipFromDiag(draft) }, "跳过摸底直接排课"),
+          ),
+          h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: props.onBackWelcome }, "返回重选主题"),
+        ) : null,
+      );
+    }
+
+    function BoardPlanView(props) {
+      const { course } = props;
+      const [viewMode, setViewMode] = react.useState("list");
+      const [adjustText, setAdjustText] = react.useState("");
+      const [addOpen, setAddOpen] = react.useState(false);
+      const [nt, setNt] = react.useState("");
+      const [ng, setNg] = react.useState("");
+      const [nu, setNu] = react.useState("");
+      const [expandedId, setExpandedId] = react.useState("");
+      const [renameMap, setRenameMap] = react.useState({});
+      const [supplementText, setSupplementText] = react.useState("");
+
+      react.useEffect(() => { setExpandedId(""); setSupplementText(""); }, [course.id]);
+      if (!course) return null;
+
+      const totalMin = course.lessons.reduce((sum, l) => sum + boardLessonDisplayMinutes(l), 0);
+      const maxDay = Math.max(1, ...course.lessons.map((l) => Number(l.day) || 1));
+      const deferredList = course.deferredLessons || [];
+      const isSprintCourse = course.subMode === "sprint" || deferredList.length > 0;
+      const estTag = (x) => x && x.estPoints ? ("约 " + x.estPoints + " 分（" + (x.pointsBasis === "paper" ? "卷面分值" : "导师估分") + "）") : "";
+      const units = [];
+      course.lessons.forEach((l, idx) => {
+        const u = l.unit || "基础单元";
+        let found = units.find((x) => x.unit === u);
+        if (!found) { found = { unit: u, items: [] }; units.push(found); }
+        found.items.push({ lesson: l, index: idx });
+      });
+
+      const diag = course.diag;
+      const diagSummaryText = diag
+        ? (diag.skipped ? "未做摸底（你选择了跳过，按通用顺序排课）"
+          : diag.mode === "recall" ? ("第一步三堆摸底（不打分）：还记得 " + ((diag.counts && diag.counts.remember) || 0) + " 块（约2分钟快过） · 有点忘 " + ((diag.counts && diag.counts.fuzzy) || 0) + " 块（约6分钟带做） · 忘光了 " + ((diag.counts && diag.counts.forgot) || 0) + " 块（约12分钟重讲）")
+          : `摸底实测：${diag.total} 题答对 ${diag.correct} 题${diag.wrongConcepts && diag.wrongConcepts.length ? `；薄弱概念：${diag.wrongConcepts.join("、")}` : "；前置基础扎实"}（展示的是你的真实答题记录，未夸大）`)
+        : "未做摸底";
+
+      return h("div", { className: "cwb-bt-lesson-main-col", "data-plan-panel": "true" },
+        h("div", { className: "cwb-bt-card" },
+          h("div", { className: "cwb-bt-row", style: { justifyContent: "space-between" } },
+            h("div", null,
+              h("div", { className: "cwb-bt-kicker" }, "② 排课 · 你确认之前不开课"),
+              h("h2", { style: { margin: "4px 0", fontSize: 21 } }, "导师给你排好了，看看行不行"),
+            ),
+            h("div", { className: "cwb-bt-row" },
+              h("button", { type: "button", className: `cwb-bt-btn cwb-bt-btn-sm${viewMode === "list" ? " is-primary" : ""}`, "data-plan-view": "list", onClick: () => setViewMode("list") }, "目录"),
+              h("button", { type: "button", className: `cwb-bt-btn cwb-bt-btn-sm${viewMode === "map" ? " is-primary" : ""}`, "data-plan-view": "map", onClick: () => setViewMode("map") }, "地图"),
+            ),
+          ),
+          h("h3", { style: { margin: "8px 0 4px", fontSize: 16 } }, course.title),
+          course.summary ? h("p", { className: "cwb-bt-sub" }, course.summary) : null,
+          h("div", { className: "cwb-bt-row", style: { marginTop: 8 } },
+            h("span", { className: "cwb-bt-pill is-warn", "data-route-total": "true" }, `共 ${course.lessons.length} 节 · 约 ${totalMin} 分钟`),
+            h("span", { className: "cwb-bt-pill" }, `学法：${course.goal}`),
+            h("span", { className: "cwb-bt-pill" }, course.routeConfirmed ? "路线已确认（手动增删/排序仍可用）" : "待你确认"),
+            h("span", { className: "cwb-bt-pill" }, "共排到第 " + maxDay + " 天"),
+          ),
+          h("div", { className: "cwb-bt-muted", style: { marginTop: 6 } }, diagSummaryText),
+          course.recallCourse ? h("div", { className: "cwb-bt-notice", style: { marginTop: 8 } }, "这是三堆摸底复习课：每节按「还记得 2 分钟 / 有点忘 6 分钟 / 忘光了 12 分钟」节奏讲，讲完算过、不催你做小测；全部过完后，各块「第一步」都在小抄里的「考前这一页」。") : null,
+
+          viewMode === "list" && isSprintCourse ? h("div", { className: "cwb-bt-notice", style: { marginTop: 10 }, "data-sprint-panel": "true" },
+            h("div", { style: { fontWeight: 650 } }, "速通先过哪几块（" + course.lessons.length + " 块 · 共约 " + totalMin + " 分钟）" + (course.budgetHours ? " · 你的预算 " + course.budgetHours + " 小时" : "")),
+            h("div", { className: "cwb-bt-muted", style: { marginTop: 4 } },
+              "按「分值高、补得快」排在下面。未注明「卷面分值」的分值均为导师估分。每块右侧「放下」可手动挪到先放下栏；已讲或已备课的块受保护不动。" + (course.materialText ? " 已参考你粘贴的材料范围。" : "")),
+          ) : null,
+
+          viewMode === "list" ? h("div", { style: { marginTop: 10 } },
+            ...units.map((u) => h("div", { key: u.unit, className: "cwb-bt-unit-block" },
+              h("div", { className: "cwb-bt-unit-title" }, h("span", null, `单元 · ${u.unit}`), h("span", null, `${u.items.length} 节`)),
+              ...u.items.map(({ lesson: l, index }) => {
+                const done = (course.completedLessonIds || []).includes(l.id);
+                const taught = done || (course.taughtLessonIds || []).includes(l.id) || Boolean(course.boards && course.boards[l.id]);
+                const open = expandedId === l.id;
+                return h("div", { key: l.id, className: `cwb-bt-lesson-row${course.activeLessonId === l.id ? " is-active" : ""}`, "data-lesson-id": l.id },
+                  h("button", {
+                    type: "button", className: "cwb-bt-lesson-main",
+                    onClick: () => setExpandedId(open ? "" : l.id),
+                  },
+                    h("b", null, `${index + 1}. ${l.title}`, done ? "  ✓" : "", estTag(l) ? ("  · " + estTag(l)) : ""),
+                    h("span", null, l.question || l.goal),
+                    h("span", { style: { color: "inherit", opacity: 0.75 } },
+                      `第 ${l.day || 1} 天 · ${BOARD_BT_LESSON_KIND_TEXT[l.kind] || "弄懂一个道理"} · ${boardLessonDisplayMinutes(l)} 分钟` + (l.recallTier ? "（" + (l.recallTier === "remember" ? "还记得" : l.recallTier === "fuzzy" ? "有点忘" : "忘光了") + "）" : "") + ` · 验收：${l.goal}`),
+                    l.firstStep ? h("span", { style: { color: "#8a4b12" } }, "第一步：" + l.firstStep) : null,
+                    open ? h("span", { style: { marginTop: 4, color: "inherit" } }, `要点：${(l.points || []).join(" / ") || "围绕本节目标"}`) : null,
+                  ),
+                  h("div", { className: "cwb-bt-row", style: { flexWrap: "wrap", justifyContent: "flex-end", maxWidth: 250 } },
+                    h("label", { className: "cwb-bt-muted", style: { fontSize: 11, display: "inline-flex", alignItems: "center", gap: 2 } },
+                      "第", h("input", { type: "number", min: 1, max: 365, className: "cwb-bt-day-input", "data-lesson-day": l.id, title: "第几天上这节课（改日子）", value: l.day || 1, onChange: (e) => props.onSetLessonDay && props.onSetLessonDay(l.id, Number(e.target.value)) }), "天"),
+                    isSprintCourse ? h("button", {
+                      type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", title: "手动把这一块放到「先放下」（已讲/已备课的不会动）",
+                      "data-defer-lesson": l.id, disabled: taught, onClick: () => props.onToggleDeferLesson && props.onToggleDeferLesson(l.id, false),
+                    }, "放下") : null,
+                    h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", title: "上移一节", "data-move-up": l.id, onClick: () => props.onMoveLesson(l.id, -1), disabled: index === 0 }, "↑"),
+                    h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", title: "下移一节", "data-move-down": l.id, onClick: () => props.onMoveLesson(l.id, 1), disabled: index === course.lessons.length - 1 }, "↓"),
+                    h("button", {
+                      type: "button", className: "cwb-bt-btn cwb-bt-btn-sm is-danger", title: taught ? "已讲过的节不可删除（保护学习现场）" : "移除这一节",
+                      "data-remove-lesson": l.id, disabled: taught || course.lessons.length <= 1, onClick: () => props.onRemoveLesson(l.id),
+                    }, "删"),
+                  ),
+                );
+              }),
+            )),
+            expandedId ? (() => {
+              const l = course.lessons.find((x) => x.id === expandedId);
+              if (!l) return null;
+              const curName = renameMap[l.id] !== undefined ? renameMap[l.id] : l.title;
+              return h("div", { className: "cwb-bt-card", style: { marginTop: 10 }, "data-lesson-editor": l.id },
+                h("div", { className: "cwb-bt-muted", style: { marginBottom: 6 } }, "选中的节：" + l.title + "（第 " + (l.day || 1) + " 天）"),
+                h("div", { className: "cwb-bt-row" },
+                  h("input", { type: "text", className: "cwb-bt-input", style: { flex: 1, minWidth: 180, width: "auto" }, "data-rename-input": l.id, value: curName, placeholder: "新的节名", onChange: (e) => setRenameMap((p) => Object.assign({}, p, { [l.id]: e.target.value })) }),
+                  h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-rename-save": l.id, disabled: !curName.trim() || curName.trim() === l.title, onClick: () => { props.onRenameLesson && props.onRenameLesson(l.id, curName.trim()); setRenameMap((p) => Object.assign({}, p, { [l.id]: undefined })); } }, "改名"),
+                ),
+                h("div", { className: "cwb-bt-muted", style: { marginTop: 6 } }, l.firstStep ? ("这节课的第一步提示：" + l.firstStep) : "这一节还没写第一步提示，开课后笔记会自动补。"),
+              );
+            })() : null,
+            deferredList.length ? h("div", { className: "cwb-bt-card", style: { marginTop: 14, background: "rgba(127,127,127,.05)" }, "data-deferred-panel": "true" },
+              h("div", { className: "cwb-bt-row", style: { justifyContent: "space-between" } },
+                h("b", { style: { fontSize: 13.5 } }, "先放下哪几块（" + deferredList.length + " 块 · 不进本轮正课，第一步已收进「考前这一页」）"),
+                h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm is-primary", "data-action": "include-all-deferred", onClick: () => props.onIncludeAllDeferred && props.onIncludeAllDeferred() }, "把这次没讲的补上（全部挪回先过）"),
+              ),
+              ...deferredList.map((d) => h("div", { key: d.id, className: "cwb-bt-lesson-row", "data-deferred-id": d.id, style: { marginTop: 8, marginBottom: 0 } },
+                h("div", { style: { flex: 1, minWidth: 0 } },
+                  h("b", { style: { fontSize: 13 } }, d.title + (estTag(d) ? " · " + estTag(d) : "") + " · 约 " + boardLessonDisplayMinutes(d) + " 分钟"),
+                  h("div", { className: "cwb-bt-muted" }, d.firstStep ? ("第一步提示：" + d.firstStep) : (d.goal || "")),
+                ),
+                h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-activate-deferred": d.id, onClick: () => props.onToggleDeferLesson && props.onToggleDeferLesson(d.id, true) }, "挪进先过"),
+              )),
+            ) : null,
+            !deferredList.length && isSprintCourse ? h("div", { className: "cwb-bt-muted", style: { marginTop: 10 } }, "当前「先放下」栏是空的（所有块都在先过里，或你已经把放下的补回来了）。") : null,
+          ) : (() => {
+            const colW = 210, rowH = 92, topPad = 46;
+            const maxRows = Math.max(1, ...units.map((u) => u.items.length));
+            const W = Math.max(680, units.length * colW + 40);
+            const H = maxRows * rowH + topPad + 40;
+            const kids = [];
+            units.forEach((u, ui) => {
+              const x = 24 + ui * colW;
+              kids.push(h("text", { key: `ut${ui}`, x: x + 80, y: 26, fontSize: 13, fontWeight: 700, textAnchor: "middle", fill: "currentColor" }, u.unit.slice(0, 10)));
+              u.items.forEach(({ lesson: l, index }, ri) => {
+                const y = topPad + ri * rowH;
+                if (ri > 0) kids.push(h("line", { key: `ln${l.id}`, x1: x + 85, y1: y - 20, x2: x + 85, y2: y, stroke: "#d97706", strokeWidth: 2 }));
+                const isSel = expandedId === l.id || course.activeLessonId === l.id;
+                kids.push(h("g", { key: l.id, style: { cursor: "pointer" }, onClick: () => setExpandedId(expandedId === l.id ? "" : l.id), "data-map-node": l.id },
+                  h("rect", { x, y, width: 172, height: 72, rx: 12, fill: isSel ? "#fff3e0" : "rgba(127,127,127,.08)", stroke: isSel ? "#e67e22" : "#9ca3af", strokeWidth: isSel ? 2 : 1.2 }),
+                  h("text", { x: x + 10, y: y + 22, fontSize: 12, fontWeight: 700, fill: "#7c2d12" }, `第 ${index + 1} 节 · ${l.minutes} 分钟`),
+                  h("text", { x: x + 10, y: y + 44, fontSize: 12, fill: "currentColor" }, l.title.slice(0, 12) + (l.title.length > 12 ? "…" : "")),
+                  h("text", { x: x + 10, y: y + 61, fontSize: 10.5, fill: "#6b7280" }, (BOARD_BT_LESSON_KIND_TEXT[l.kind] || "idea").slice(0, 7)),
+                ));
+              });
+            });
+            return h("div", { style: { marginTop: 10, overflowX: "auto", padding: "8px 4px" } },
+              h("svg", { className: "cwb-bt-map-svg", viewBox: `0 0 ${W} ${H}`, style: { minWidth: Math.min(W, 680), maxWidth: "none" }, role: "img", "aria-label": "课程路线图" }, ...kids),
+              expandedId ? (() => {
+                const l = course.lessons.find((x) => x.id === expandedId);
+                return l ? h("div", { className: "cwb-bt-notice", style: { marginTop: 6 } }, h("b", null, l.title), `：${l.question || ""} 验收目标：${l.goal}`) : null;
+              })() : h("div", { className: "cwb-bt-muted", style: { marginTop: 4 } }, "点任一节点查看核心问题与验收目标；按单元从左到右推进。"),
+            );
+          })(),
+
+          props.error ? h("div", { className: "cwb-bt-err", style: { marginTop: 10 } }, props.error) : null,
+
+          h("div", { style: { marginTop: 14, paddingTop: 12, borderTop: "1px dashed rgba(127,127,127,.25)" } },
+            h("div", { className: "cwb-bt-muted", style: { marginBottom: 6 } }, "想改路线？说一句让导师改：先生成新路线预览给你看，你点「确认应用」才生效；已讲过的课永远不动。"),
+            h("div", { className: "cwb-bt-row" },
+              h("input", { type: "text", className: "cwb-bt-input", style: { flex: 1, minWidth: 200, width: "auto" }, "data-adjust-input": "true", value: adjustText, placeholder: "例如：第 1 天少讲点，分两天；或我想少讲历史多练题……", onChange: (e) => setAdjustText(e.target.value) }),
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "preview-adjust", disabled: !adjustText.trim() || props.busy === "plan", onClick: () => { props.onAdjustPlan(course.id, adjustText); setAdjustText(""); } }, props.busy === "plan" ? "生成预览中…" : "生成调整预览"),
+            ),
+            props.pendingAdjust && props.pendingAdjust.courseId === course.id ? h("div", { className: "cwb-bt-notice", style: { marginTop: 10 }, "data-adjust-preview": "true" },
+              h("b", null, "路线调整预览（尚未写入，确认才生效）"),
+              h("div", { style: { marginTop: 4 } }, "新排未讲部分 " + props.pendingAdjust.lessons.length + " 节，前面已讲过/已备课的 " + props.pendingAdjust.keepCount + " 节原样保留。" + (props.pendingAdjust.summary ? " 导师说明：" + props.pendingAdjust.summary : "")),
+              h("ul", { style: { margin: "6px 0", paddingLeft: 20, fontSize: 12.5 } },
+                ...props.pendingAdjust.lessons.slice(0, 8).map((l, i) => h("li", { key: i }, "第" + (l.day || 1) + "天 · " + l.title + "（约" + (l.minutes || 15) + "分钟）")),
+                props.pendingAdjust.lessons.length > 8 ? h("li", null, "……另有 " + (props.pendingAdjust.lessons.length - 8) + " 节") : null,
+              ),
+              h("div", { className: "cwb-bt-row" },
+                h("button", { type: "button", className: "cwb-bt-btn is-primary cwb-bt-btn-sm", "data-action": "apply-adjust", onClick: props.onApplyAdjust }, "确认应用这次调整"),
+                h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "cancel-adjust", onClick: props.onCancelAdjust }, "取消预览（不改路线）"),
+              ),
+            ) : null,
+            !course.offlineDemo ? h("div", { style: { marginTop: 10 } },
+              h("div", { className: "cwb-bt-muted", style: { marginBottom: 4 } }, "没找到对应讲解？补讲一个知识点（加入路线末尾并马上备课开讲）："),
+              h("div", { className: "cwb-bt-row" },
+                h("input", { type: "text", className: "cwb-bt-input", style: { flex: 1, minWidth: 200, width: "auto" }, "data-supplement-input": "true", value: supplementText, placeholder: "例如：根轨迹里分离点为什么满足 dK/ds=0 我没听懂……", onChange: (e) => setSupplementText(e.target.value) }),
+                h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "add-supplement", disabled: !supplementText.trim(), onClick: () => { props.onAddSupplement(course.id, supplementText.trim()); setSupplementText(""); } }, "补讲这一处"),
+              ),
+            ) : null,
+            addOpen ? h("div", { className: "cwb-bt-row", style: { marginTop: 8 } },
+              h("input", { type: "text", className: "cwb-bt-input", style: { width: 110, flex: "0 0 110px" }, placeholder: "单元名（可空）", value: nu, onChange: (e) => setNu(e.target.value) }),
+              h("input", { type: "text", className: "cwb-bt-input", style: { flex: 1, minWidth: 140, width: "auto" }, placeholder: "新增一节标题", value: nt, "data-add-title": "true", onChange: (e) => setNt(e.target.value) }),
+              h("input", { type: "text", className: "cwb-bt-input", style: { flex: 1, minWidth: 140, width: "auto" }, placeholder: "学完要能做到什么", value: ng, onChange: (e) => setNg(e.target.value) }),
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm is-primary", disabled: !nt.trim(), onClick: () => { props.onAddLesson(course.id, { unit: nu.trim() || (course.lessons[course.lessons.length - 1] || {}).unit || "补充节", title: nt.trim(), goal: ng.trim() || nt.trim() }); setNt(""); setNg(""); setNu(""); setAddOpen(false); } }, "加上"),
+            ) : null,
+          ),
+
+          h("div", { className: "cwb-bt-row", style: { marginTop: 16, justifyContent: "space-between" } },
+            h("div", { className: "cwb-bt-row" },
+              h("button", { type: "button", id: "cwb-bt-plan-confirm", className: "cwb-bt-btn is-primary", "data-action": "plan-confirm", onClick: () => props.onConfirmPlan(course.id) },
+                course.routeConfirmed ? "去听课，继续这一课 →" : `确认路线，开始第 1 节（共 ${course.lessons.length} 节）→`),
+              !course.offlineDemo ? h("button", { type: "button", className: "cwb-bt-btn", disabled: Boolean(props.busy), onClick: () => props.onReDiagnoseCourse(course) }, "重新摸底校准") : null,
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: () => setAddOpen(!addOpen) }, "+ 手动加一节"),
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "plan-open-cheatsheet", onClick: props.onOpenCheatSheet }, course.subMode === "sprint" || course.recallCourse ? "小抄 / 考前这一页" : "整门课小抄"),
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "plan-export-pack", onClick: () => props.onExportPack && props.onExportPack(course.id) }, "导出课程包"),
+            ),
+            h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: props.onBackWelcome }, "另学一个主题"),
+          ),
+        ),
+      );
+    }
+
+    // ── 课程教程方式：三层导航 / 主页续学 / 每日回顾 / 小抄 / 核对订正 / 第一步三堆摸底 ──
+    function BoardBreadcrumb(props) {
+      const { course, lesson, stage } = props;
+      const lessonStages = ["listen", "do", "feynman", "review"];
+      const idx = course && lesson ? course.lessons.findIndex((l) => l.id === lesson.id) : -1;
+      const showCourse = Boolean(course) && stage !== "welcome";
+      const showLesson = showCourse && lesson && (lessonStages.includes(stage) || stage === "cheatsheet");
+      const kids = [
+        h("button", { key: "home", type: "button", className: "cwb-bt-crumb-link", "data-crumb": "home", onClick: props.onHome }, "主页"),
+      ];
+      if (showCourse) {
+        kids.push(h("span", { key: "sep1", className: "cwb-bt-crumb-sep" }, "›"));
+        if (stage === "plan") kids.push(h("span", { key: "cur", className: "cwb-bt-crumb-cur", "data-crumb": "course", title: course.title }, "课程：" + course.title));
+        else kids.push(h("button", { key: "course", type: "button", className: "cwb-bt-crumb-link", "data-crumb": "course", onClick: props.onCoursePage, title: "回这门课的课程页" }, "课程：" + course.title));
+      } else if (stage === "daily-review") {
+        kids.push(h("span", { key: "sepdr", className: "cwb-bt-crumb-sep" }, "›"));
+        kids.push(h("span", { key: "curdr", className: "cwb-bt-crumb-cur" }, "每日回顾"));
+      }
+      if (showLesson) {
+        kids.push(h("span", { key: "sep2", className: "cwb-bt-crumb-sep" }, "›"));
+        kids.push(h("span", { key: "curl", className: "cwb-bt-crumb-cur", "data-crumb": "lesson", title: lesson.title }, "第 " + ((idx >= 0 ? idx : 0) + 1) + " 节 " + lesson.title.slice(0, 26) + (stage === "cheatsheet" ? "（小抄）" : "")));
+      }
+      kids.push(h("div", { key: "right", className: "cwb-bt-crumb-right" },
+        h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm" + (stage === "daily-review" ? " is-on" : ""), "data-action": "nav-daily-review", onClick: props.onOpenDailyReview },
+          "每日回顾" + (props.dueCount ? "（" + props.dueCount + "）" : "")),
+      ));
+      return h("div", { className: "cwb-bt-crumb", "data-bt-breadcrumb": stage }, ...kids);
+    }
+
+    function BoardHomeStrip(props) {
+      const c = props.course || null;
+      const act = props.activity || { doneLessons: 0, reviewedRight: 0, reviewedTotal: 0 };
+      const due = props.dueItems || [];
+      const lastLesson = c ? (c.lessons.find((l) => l.id === c.activeLessonId) || c.lessons[0]) : null;
+      const lIdx = c && lastLesson ? c.lessons.findIndex((l) => l.id === lastLesson.id) : -1;
+      return h("div", { className: "cwb-bt-home-grid", "data-home-strip": "true" },
+        h("div", { className: "cwb-bt-home-card is-main" },
+          h("div", { className: "cwb-bt-kicker" }, "接着上 · 不用重新找位置"),
+          c ? h("div", null,
+              h("b", { style: { fontSize: 13.5, display: "block" } }, c.title),
+              h("div", { className: "cwb-bt-muted", style: { marginTop: 3 } }, "上次停在：第 " + (lIdx + 1) + " 节「" + (lastLesson ? lastLesson.title : "") + "」" + (lastLesson && lastLesson.day ? " · 排在第 " + lastLesson.day + " 天" : "")),
+            ) : h("div", { className: "cwb-bt-muted" }, "还没有在学的课：在下面输入主题开一门，或导入别人分享的课程包。"),
+          h("div", { className: "cwb-bt-row" },
+            c ? h("button", { type: "button", className: "cwb-bt-btn is-primary", "data-action": "resume-last", onClick: props.onResumeLast },
+              (c.routeConfirmed ? "▶ 接着上这一节" : "接着确认路线 →")) : h("button", { type: "button", className: "cwb-bt-btn is-primary", disabled: true }, "▶ 接着上"),
+            c ? h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "home-open-plan", onClick: props.onOpenCoursePage }, "看课程页") : null,
+          ),
+        ),
+        h("div", { className: "cwb-bt-home-card" + (due.length ? " is-due" : "") },
+          h("div", { className: "cwb-bt-kicker" }, "每日回顾 · 1 / 3 / 7 / 14 / 30 天"),
+          h("div", { style: { fontSize: 13.5 } }, due.length ? h("b", null, "今天有 " + due.length + " 道题到期了") : h("span", null, "今天没有到期的回顾题")),
+          h("div", { className: "cwb-bt-muted" }, "队列里共 " + (props.srsTotal || 0) + " 道题；答对晋级，答错的明天重来。本地判分，不烧 AI 额度。"),
+          h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm" + (due.length ? " is-primary" : ""), "data-action": "start-daily-review", onClick: props.onStartDailyReview },
+            due.length ? "开始今日回顾（" + due.length + " 题）→" : "查看每日回顾队列"),
+        ),
+        h("div", { className: "cwb-bt-home-card" },
+          h("div", { className: "cwb-bt-kicker" }, "今天的真实学习记录 · " + props.todayKey),
+          h("div", { style: { fontSize: 12.5, lineHeight: 1.6 } },
+            "手动标学完：", h("b", null, String(act.doneLessons || 0)), " 节",
+            h("br"),
+            "每日回顾判分：", h("b", null, String(act.reviewedTotal || 0)), " 题（答对 ", h("b", null, String(act.reviewedRight || 0)), " 题）"),
+          h("div", { className: "cwb-bt-muted" }, "只记录你在本机点过的动作，不推算掌握率，也不改任何外部台账。"),
+        ),
+      );
+    }
+
+    function BoardDailyReviewView(props) {
+      const todayKey = props.todayKey || boardLocalDayKey();
+      const [results, setResults] = react.useState({});
+      react.useEffect(() => { setResults({}); }, [props.resetNonce || 0]);
+      const items = props.items || [];
+      const doneCount = items.filter((it) => results[it.id]).length;
+
+      return h("div", { className: "cwb-bt-lesson-main-col", style: { maxWidth: 920, width: "100%", margin: "0 auto" }, "data-daily-review-panel": "true" },
+        h("div", { className: "cwb-bt-card" },
+          h("div", { className: "cwb-bt-row", style: { justifyContent: "space-between" } },
+            h("div", null,
+              h("div", { className: "cwb-bt-kicker" }, "间隔重复 · 阶梯 1 / 3 / 7 / 14 / 30 天"),
+              h("h2", { style: { margin: "4px 0", fontSize: 20 } }, "每日回顾（到期的题）"),
+            ),
+            h("div", { className: "cwb-bt-row" },
+              h("span", { className: "cwb-bt-pill is-warn", "data-srs-progress": "true" }, "已判分 " + doneCount + " / " + items.length + " 题"),
+              props.embedded ? null : h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: props.onBack }, "返回"),
+            ),
+          ),
+          h("p", { className: "cwb-bt-muted" }, "下面都是你以前答过的随堂选择题，题干和答案已存在本机，判分不调用模型。答对按 1→3→7→14→30 天推进阶梯；答错的明天重来。每题判完一次后锁定，防止反复点刷天数。"),
+          items.length === 0 ? h("div", { className: "cwb-bt-notice", style: { marginTop: 10 }, "data-srs-empty": "true" },
+            h("b", null, "今天没有到期的回顾题。"),
+            h("div", { style: { marginTop: 4 } }, "去白板听课做几道「随堂想一想」选择题，答过的题会按 1 / 3 / 7 / 14 / 30 天自动排进这里（答错的明天就来）。" + (props.totalCount ? " 目前队列共 " + props.totalCount + " 题，尚未到期。" : "")),
+          ) : null,
+          ...items.map((it, qi) => {
+            const r = results[it.id] || null;
+            return h("div", { key: it.id, className: "cwb-bt-stuck-item", "data-srs-card": it.id, style: { marginTop: 12 } },
+              h("div", { className: "cwb-bt-row" },
+                h("span", { className: "cwb-bt-pill" }, it.courseTitle ? it.courseTitle.slice(0, 20) : "白板课"),
+                h("span", { className: "cwb-bt-pill" }, "阶梯 " + (it.stepIndex + 1) + " / 5"),
+                h("span", { className: "cwb-bt-pill is-warn" }, "排到 " + it.dueDay),
+                it.lessonTitle ? h("span", { className: "cwb-bt-muted" }, it.lessonTitle) : null,
+              ),
+              h("div", { className: "cwb-bt-text", style: { fontWeight: 650, marginTop: 6 } }, h(BoardRichText, { text: (qi + 1) + ". " + it.question })),
+              ...it.options.map((opt, oi) => {
+                const letter = "ABCD"[oi];
+                let cls = "cwb-bt-opt";
+                if (r) {
+                  if (letter === it.answer) cls += " is-right";
+                  else if (letter === r.picked) cls += " is-wrong";
+                }
+                return h("button", {
+                  key: letter, type: "button", className: cls, "data-srs-opt": it.id + ":" + letter, disabled: Boolean(r),
+                  onClick: () => {
+                    if (results[it.id]) return;
+                    const isCorrect = letter === it.answer;
+                    const nextItem = boardSrsApplyReview([it], it.id, isCorrect, todayKey)[0];
+                    const days = boardDayDiff(todayKey, nextItem.dueDay);
+                    setResults((prev) => Object.assign({}, prev, { [it.id]: { picked: letter, isCorrect, nextDue: nextItem.dueDay, days } }));
+                    props.onGrade(it.id, isCorrect);
+                  },
+                }, h("span", { className: "cwb-bt-opt-key" }, letter), h("span", null, h(BoardRichText, { text: opt })));
+              }),
+              r ? h("div", { className: r.isCorrect ? "cwb-bt-notice" : "cwb-bt-mismatch", style: { marginTop: 8 }, "data-srs-result": r.isCorrect ? "right" : "wrong" },
+                h("b", null, r.isCorrect ? ("答对了，" + r.days + " 天后（" + r.nextDue + "）再考你。") : ("答错了，明天（" + r.nextDue + "）重来。")),
+                it.explanation ? h("div", { style: { marginTop: 4 } }, h(BoardRichText, { text: it.explanation })) : null,
+              ) : null,
+            );
+          }),
+          items.length && doneCount === items.length ? h("div", { className: "cwb-bt-row", style: { marginTop: 12 } },
+            h("span", { className: "cwb-bt-pill is-ok" }, "今天到期的题已全部过完"),
+            h("button", { type: "button", className: "cwb-bt-btn is-primary", "data-action": props.embedded ? "practice-srs-to-stuck" : "finish-daily-review", onClick: props.onBack }, props.embedded ? "回「卡点回考」继续 →" : "回到刚才的页面 →"),
+          ) : null,
+        ),
+      );
+    }
+
+    function boardCheatExportHtml(courseTitle, sheet, maskOn) {
+      const esc = (x) => boardEscHtml(String(x == null ? "" : x));
+      const fold = (summary, inner) => maskOn
+        ? '<details class="row"><summary>' + summary + '</summary><div class="body">' + inner + '</div></details>'
+        : '<div class="row open">' + summary + '<div class="body">' + inner + '</div></div>';
+      const parts = ['<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
+        '<title>' + esc(courseTitle) + ' · 小抄</title>',
+        '<style>body{max-width:860px;margin:0 auto;padding:24px 16px 50px;background:#fbf9f3;color:#20242b;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}h1{font-size:22px}h2{font-size:17px;margin:20px 0 8px;border-left:4px solid #d97706;padding-left:8px}.row{background:#fff;border:1px solid #e6dfcf;border-radius:9px;padding:8px 12px;margin:6px 0}summary{cursor:pointer;font-weight:600}.body{margin-top:6px;padding-top:6px;border-top:1px dashed #e6dfcf}.meta{color:#6b7280;font-size:12px}.tag{font-size:11px;color:#9a4e0a}</style></head><body>',
+        '<h1>' + esc(courseTitle) + ' · 整门课小抄</h1>',
+        '<div class="meta">只含已备课笔记、第一步提示与本课答错的随堂题；不含个人提问与讲解记录。' + (maskOn ? '当前为「遮挡自测」版：点击每条问题可展开核对答案。' : '') + '</div>'];
+      if (sheet.exam && sheet.exam.hasContent) {
+        parts.push('<h2>考前这一页</h2>');
+        sheet.exam.sections.forEach((sec) => {
+          parts.push('<h3 style="font-size:14px;margin:10px 0 4px">' + esc(sec.heading) + '</h3>');
+          sec.items.forEach((it) => {
+            parts.push(fold(esc(it.title + (it.tag ? '（' + it.tag + '）' : '')), '<div>第一步：<b>' + esc(it.firstStep) + '</b></div>' + (it.points && it.points.length ? '<div class="meta">抓手：' + esc(it.points.join(' / ')) + '</div>' : '')));
+          });
+        });
+      }
+      if (sheet.words.length) {
+        parts.push('<h2>关键词（中英文名 / 定义 / 公式）</h2>');
+        sheet.words.forEach((w) => parts.push(fold(esc(w.word + (w.en ? '（' + w.en + '）' : '')) + ' <span class="tag">' + esc(w.lessonTitle || '') + '</span>',
+          '<div>' + esc(w.def) + '</div>' + (w.tex ? '<div>' + boardTexBlockHtml(w.tex, true) + '</div>' : ''))));
+      }
+      if (sheet.learned.length) {
+        parts.push('<h2>核心结论</h2>');
+        sheet.learned.forEach((x) => parts.push(fold(esc('回忆这一条（' + (x.lessonTitle || '') + '）'), '<div>' + boardRichHtmlInline(x.text) + '</div>')));
+      }
+      if (sheet.careful.length) {
+        parts.push('<h2>易错与适用边界</h2>');
+        sheet.careful.forEach((x) => parts.push(fold(esc('回忆易错点（' + (x.lessonTitle || '') + '）'), '<div>' + boardRichHtmlInline(x.text) + '</div>')));
+      }
+      if (sheet.wrongChecks.length) {
+        parts.push('<h2>本课答错过的随堂题</h2>');
+        sheet.wrongChecks.forEach((q) => parts.push(fold(boardRichHtmlInline(q.question) + ' <span class="tag">' + esc(q.lessonTitle || '') + '</span>',
+          '<div>正确答案：<b>' + esc(q.answerText) + '</b></div>' + (q.explanation ? '<div>' + boardRichHtmlInline(q.explanation) + '</div>' : ''))));
+      }
+      parts.push('</body></html>');
+      return parts.join('');
+    }
+
+    function BoardCheatSheetView(props) {
+      const course = props.course;
+      const sheet = react.useMemo(() => boardBuildCheatSheet(course || {}), [course]);
+      const [maskOn, setMaskOn] = react.useState(false);
+      const [overrides, setOverrides] = react.useState({});
+
+      if (!course) return null;
+      const baseUncovered = !maskOn || Boolean(overrides.__all);
+      const isUncovered = (id) => Object.prototype.hasOwnProperty.call(overrides, id) ? Boolean(overrides[id]) : baseUncovered;
+      const toggleOne = (id) => {
+        setOverrides((prev) => Object.assign({}, prev, { [id]: !isUncovered(id) }));
+      };
+      const maskChip = (id, chipLabel) => h("button", {
+        type: "button", className: "cwb-bt-mask-chip", "data-mask-line": id,
+        title: "挡住重点考自己：先自己想，点一下揭开",
+        onClick: () => toggleOne(id),
+      }, chipLabel);
+      const secTitle = (t, sub) => h("div", { style: { marginBottom: 8 } }, h("b", { style: { fontSize: 14 } }, t), sub ? h("span", { className: "cwb-bt-muted", style: { marginLeft: 8 } }, sub) : null);
+
+      return h("div", { className: "cwb-bt-lesson-main-col", style: { maxWidth: 960, width: "100%", margin: "0 auto" }, "data-cheatsheet-panel": "true" },
+        h("div", { className: "cwb-bt-card" },
+          h("div", { className: "cwb-bt-row", style: { justifyContent: "space-between" } },
+            h("div", null,
+              h("div", { className: "cwb-bt-kicker" }, "课后三件套 · 整门课小抄"),
+              h("h2", { style: { margin: "4px 0", fontSize: 20 } }, course.title + " · 小抄"),
+            ),
+            h("div", { className: "cwb-bt-row" },
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm" + (maskOn ? " is-on" : ""), "data-action": "cheatsheet-mask", "aria-pressed": maskOn ? "true" : "false",
+                onClick: () => { setMaskOn(!maskOn); setOverrides({}); } },
+                maskOn ? "退出遮挡（全显示）" : "挡住重点考自己"),
+              maskOn ? h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "cheatsheet-toggle-all",
+                onClick: () => {
+                  if (overrides.__all || Object.keys(overrides).some((k) => k !== "__all" && overrides[k])) setOverrides({});
+                  else setOverrides({ __all: true });
+                } },
+                (overrides.__all || Object.keys(overrides).some((k) => k !== "__all" && overrides[k])) ? "重新挡住" : "全部揭开") : null,
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "copy-cheatsheet", onClick: () => props.onCopy(sheet.markdown) }, "复制小抄"),
+              h("button", {
+                type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "export-cheatsheet-html",
+                onClick: () => {
+                  const html = boardCheatExportHtml(course.title, sheet, maskOn);
+                  boardDownloadTextFile("小抄-" + String(course.title).replace(/[\\/:*?"<>|]/g, "_").slice(0, 24) + (maskOn ? "-自测版" : "") + ".html", html, "text/html;charset=utf-8");
+                },
+              }, "导出小抄 HTML"),
+              props.embedded ? null : h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: props.onBack }, "返回"),
+            ),
+          ),
+          h("div", { className: "cwb-bt-muted", style: { marginTop: 4 } },
+            "来源：已备好板书 " + sheet.preparedCount + " / " + sheet.totalLessons + " 节的课后笔记（未备课的课不编造笔记塞进来），加上你答错过的随堂题与第一步提示。" + (maskOn ? " 遮挡中：点橙色标签逐条对答案。" : "")),
+        ),
+
+        sheet.isEmpty ? h("div", { className: "cwb-bt-card", "data-cheat-empty": "true" },
+          h("div", { className: "cwb-bt-notice" },
+            h("b", null, "小抄暂时还是空的——因为还没有备课笔记或答错的题。"),
+            h("div", { style: { marginTop: 4 } }, "去「听课」让导师备几节课、做几道随堂题后，这里会自动收齐关键词、结论、易错点、错题和你的「考前这一页」，不会拿空模板冒充满满一屏。")),
+          h("div", { className: "cwb-bt-row", style: { marginTop: 10 } },
+            h("button", { type: "button", className: "cwb-bt-btn is-primary", onClick: props.onGoLesson }, "去听课攒板书 →")),
+        ) : null,
+
+        sheet.exam && sheet.exam.hasContent ? h("div", { className: "cwb-bt-card", "data-cheat-section": "exam", id: "cwb-bt-exam-onepage" },
+          secTitle("考前这一页", "速通取舍与三堆复习的第一步汇总"),
+          ...sheet.exam.sections.map((sec, si) => h("div", { key: si, style: { marginBottom: 10 } },
+            h("div", { className: "cwb-bt-unit-title" }, h("span", null, sec.heading)),
+            ...sec.items.map((it, ii) => {
+              const id = "e" + si + "_" + ii;
+              return h("div", { key: id, className: "cwb-bt-cheat-line" },
+                h("b", null, it.title),
+                it.tag ? h("span", { className: "cwb-bt-cheat-meta" }, "（" + it.tag + "）") : null,
+                h("div", { style: { width: "100%", marginTop: 2 } },
+                  "第一步：", (maskOn && !isUncovered(id)) ? maskChip(id, boardMaskCheatLine(it.firstStep, true)) : h(BoardRichText, { text: it.firstStep })),
+                (baseUncovered || isUncovered(id)) && it.points && it.points.length ? h("div", { className: "cwb-bt-cheat-meta" }, "抓手：" + it.points.join(" / ")) : null,
+              );
+            }),
+          )),
+        ) : null,
+
+        sheet.words.length ? h("div", { className: "cwb-bt-card", "data-cheat-section": "words" },
+          secTitle("关键词（中文 / 英文 / 定义 / 公式）", sheet.words.length + " 个 · 看着中文名回忆定义和公式"),
+          ...sheet.words.map((w, i) => h("div", { key: i, className: "cwb-bt-cheat-line" },
+            h("b", null, w.word), w.en ? h("span", { className: "cwb-bt-cheat-meta" }, "(" + w.en + ")") : null,
+            h("span", { className: "cwb-bt-cheat-meta" }, w.lessonTitle || ""),
+            h("div", { style: { width: "100%", marginTop: 3 } },
+              "定义：", (maskOn && !isUncovered("w" + i)) ? maskChip("w" + i, boardMaskCheatLine(w.def || "这段定义", true)) : h(BoardRichText, { text: w.def || "" })),
+            w.tex ? h("div", { style: { marginTop: 4 } },
+              "公式：", (maskOn && !isUncovered("wt" + i)) ? maskChip("wt" + i, "〔公式已挡住 · 点我默写核对〕") : h(BoardTex, { tex: w.tex, inline: false })) : null,
+          )),
+        ) : null,
+
+        sheet.learned.length ? h("div", { className: "cwb-bt-card", "data-cheat-section": "learned" },
+          secTitle("核心结论", sheet.learned.length + " 条"),
+          ...sheet.learned.map((x, i) => h("div", { key: i, className: "cwb-bt-cheat-line" },
+            h("span", { className: "cwb-bt-cheat-meta" }, x.lessonTitle || ""),
+            h("div", { style: { width: "100%", marginTop: 2 } }, (maskOn && !isUncovered("l" + i)) ? maskChip("l" + i, boardMaskCheatLine(x.text, true)) : h(BoardRichText, { text: x.text })),
+          )),
+        ) : null,
+
+        sheet.careful.length ? h("div", { className: "cwb-bt-card", "data-cheat-section": "careful" },
+          secTitle("易错与适用边界", sheet.careful.length + " 条"),
+          ...sheet.careful.map((x, i) => h("div", { key: i, className: "cwb-bt-cheat-line" },
+            h("span", { className: "cwb-bt-cheat-meta" }, x.lessonTitle || ""),
+            h("div", { style: { width: "100%", marginTop: 2 } }, (maskOn && !isUncovered("c" + i)) ? maskChip("c" + i, boardMaskCheatLine(x.text, true)) : h(BoardRichText, { text: x.text })),
+          )),
+        ) : null,
+
+        sheet.wrongChecks.length ? h("div", { className: "cwb-bt-card", "data-cheat-section": "wrong" },
+          secTitle("本课答错过的随堂题", "看着题干先重新想，点一下对正确答案（不会自动算你掌握）"),
+          ...sheet.wrongChecks.map((q, i) => h("div", { key: i, className: "cwb-bt-cheat-line", style: { flexDirection: "column", alignItems: "flex-start" } },
+            h("div", { className: "cwb-bt-text", style: { fontWeight: 650 } }, h(BoardRichText, { text: (i + 1) + ". " + q.question })),
+            q.lessonTitle ? h("span", { className: "cwb-bt-cheat-meta" }, q.lessonTitle) : null,
+            h("div", { style: { width: "100%", marginTop: 4 } }, (maskOn && !isUncovered("q" + i))
+              ? maskChip("q" + i, "正确答案与解析已挡住 · 想好后点我对答案")
+              : h("div", null,
+                  h("b", { style: { color: "#24804b" } }, "正确答案：" + q.answerText),
+                  q.explanation ? h("div", { className: "cwb-bt-muted", style: { marginTop: 3 } }, h(BoardRichText, { text: q.explanation })) : null)),
+          )),
+        ) : null,
+      );
+    }
+
+    function BoardExtraQuizCard(props) {
+      const st = props.state || {};
+      const quiz = st.quiz || null;
+      const [picked, setPicked] = react.useState(null);
+      const [showOpenAns, setShowOpenAns] = react.useState(false);
+      const hasOpts = Boolean(quiz && Array.isArray(quiz.options) && quiz.options.length === 4);
+      return h("div", { className: "cwb-bt-check", "data-extra-quiz": "true", style: { borderColor: "rgba(230,126,34,.45)" } },
+        h("div", { className: "cwb-bt-row", style: { justifyContent: "space-between" } },
+          h("div", { className: "cwb-bt-check-tag" }, "🎯 来一道 · 针对刚写出来的板书出小变式（学完这题不替你盖章）"),
+          h("div", { className: "cwb-bt-row" },
+            h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", disabled: Boolean(st.loading), onClick: props.onRetry }, st.loading ? "出题中…" : "换一道"),
+            h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: props.onClose }, "收起"),
+          ),
+        ),
+        st.loading ? h("div", { className: "cwb-bt-notice", style: { marginTop: 8 } }, "导师正在看你刚写的板书，围绕还没考过的角度出一道小变式题…") : null,
+        st.error ? h("div", { className: "cwb-bt-err", style: { marginTop: 8 } },
+          "这道题没出出来：" + st.error,
+          props.onAskAI ? h("div", { style: { marginTop: 6 } },
+            h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: props.onAskAI }, "发到 DSH 对话让它出一道")) : null,
+        ) : null,
+        !st.loading && quiz ? h("div", { style: { marginTop: 8 } },
+          h("div", { className: "cwb-bt-text", style: { fontWeight: 650 } }, h(BoardRichText, { text: quiz.question })),
+          hasOpts ? quiz.options.map((opt, i) => {
+            const letter = "ABCD"[i];
+            let cls = "cwb-bt-opt";
+            if (picked !== null) {
+              if (letter === quiz.answer) cls += " is-right";
+              else if (letter === picked) cls += " is-wrong";
+            }
+            return h("button", {
+              key: letter, type: "button", className: cls, "data-extra-opt": letter, disabled: picked !== null,
+              onClick: () => {
+                if (picked !== null) return;
+                setPicked(letter);
+                if (props.onAnswer) props.onAnswer(letter === quiz.answer);
+              },
+            }, h("span", { className: "cwb-bt-opt-key" }, letter), h("span", null, h(BoardRichText, { text: opt })));
+          }) : h("div", { style: { marginTop: 8 } },
+            h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "extra-reveal-open", onClick: () => setShowOpenAns(!showOpenAns) }, showOpenAns ? "收起参考要点" : "我在纸上做完了，看参考要点"),
+            showOpenAns ? h("div", { className: "cwb-bt-notice", style: { marginTop: 6 }, "data-extra-open-ans": "true" },
+              h("div", null, h("b", null, "参考要点："), h(BoardRichText, { text: quiz.answer || "" })),
+              quiz.explanation ? h("div", { style: { marginTop: 4 } }, h(BoardRichText, { text: quiz.explanation })) : null,
+              h("div", { className: "cwb-bt-muted", style: { marginTop: 4 } }, "开放题不自动判对错，所以也不塞进每日回顾；你可以自己对答案，或点上方「换一道」出选择题。"),
+            ) : null,
+          ),
+          picked !== null ? h("div", { className: picked === quiz.answer ? "cwb-bt-notice" : "cwb-bt-mismatch", style: { marginTop: 8 }, "data-extra-feedback": picked === quiz.answer ? "right" : "wrong" },
+            h("b", null, picked === quiz.answer ? "答对了（已按 1/3/7/14/30 天排进每日回顾）。" : ("答错了（明天在每日回顾里重来）。正确答案 " + quiz.answer)),
+            quiz.explanation ? h("div", { style: { marginTop: 4 } }, h(BoardRichText, { text: quiz.explanation })) : null,
+          ) : null,
+        ) : null,
+      );
+    }
+
+    function BoardFixPanel(props) {
+      const a = props.askState || {};
+      const res = a.result || {};
+      const [tex, setTex] = react.useState(res.correctionLatex || "");
+      const [note, setNote] = react.useState("");
+      const [hintErr, setHintErr] = react.useState("");
+      if (!res || (res.verdict !== "wrong" && res.verdict !== "correct")) return null;
+      if (res.verdict === "correct") {
+        return h("div", { className: "cwb-bt-fix-panel is-correct", "data-fix-panel": "correct" },
+          h("b", null, "核对结论：这行没错，不划行、保留原板书。"),
+          h("div", { className: "cwb-bt-muted", style: { marginTop: 4, color: "#334155" } }, "导师已独立从头验算；上面的卡片里写了最容易看着别扭的那一步凭什么成立。"),
+        );
+      }
+      return h("div", { className: "cwb-bt-fix-panel", "data-fix-panel": "wrong" },
+        h("div", { className: "cwb-bt-row", style: { justifyContent: "space-between" } },
+          h("b", { style: { color: "#b02a37" } }, "核对结论：这里确实写错了。可以把原行划掉写上对的（留痕可撤销）"),
+          props.hasFix ? h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "revert-board-fix", onClick: props.onRevert }, "撤销已有订正") : null,
+        ),
+        h("div", { className: "cwb-bt-muted", style: { marginTop: 6, color: "#334155" } }, "正确式子（LaTeX，可直接改准；原行会画红线划掉，订正写在它下面）："),
+        h("input", { type: "text", className: "cwb-bt-input", style: { marginTop: 4, fontFamily: "Cambria Math, Consolas, monospace" }, "data-fix-latex-input": "true", value: tex, placeholder: "填正确的单行 LaTeX 式子（可照着卡片里的正确式子改准）", onChange: (e) => { setTex(e.target.value); setHintErr(""); } }),
+        tex.trim() ? h("div", { style: { marginTop: 4, background: "rgba(255,255,255,.8)", borderRadius: 8, padding: "2px 6px" } }, h(BoardTex, { tex: tex.trim(), inline: false })) : null,
+        h("input", { type: "text", className: "cwb-bt-input", style: { marginTop: 6 }, "data-fix-note-input": "true", value: note, placeholder: "订正说明（错因一句话，可空）", onChange: (e) => setNote(e.target.value) }),
+        h("div", { className: "cwb-bt-row", style: { marginTop: 8 } },
+          h("button", {
+            type: "button", className: "cwb-bt-btn is-primary cwb-bt-btn-sm", "data-action": "apply-board-fix",
+            onClick: () => {
+              if (!tex.trim()) { setHintErr("请先把正确的式子填进输入框（不能为空），再划行写上对的。"); return; }
+              props.onApply(tex.trim(), note.trim());
+            },
+          }, "把原行划掉，写上对的（留痕）"),
+          hintErr ? h("span", { style: { fontSize: 12, color: "#b02a37" } }, hintErr) : null,
+        ),
+      );
+    }
+
+    function renderBoardRecallDiag(props, draft) {
+      const items = draft.recallItems || [];
+      const buckets = draft.recallBuckets || {};
+      const answers = draft.recallAnswers || {};
+      const forgotMap = draft.recallForgot || {};
+      const validB = (b) => ["remember", "fuzzy", "forgot"].includes(b);
+      const cR = items.filter((it) => buckets[it.id] === "remember").length;
+      const cF = items.filter((it) => buckets[it.id] === "fuzzy").length;
+      const cG = items.filter((it) => buckets[it.id] === "forgot").length;
+      const assigned = cR + cF + cG;
+      const missing = Math.max(0, items.length - assigned);
+
+      return h("div", { className: "cwb-bt-card", style: { maxWidth: 920, width: "100%", margin: "0 auto" }, "data-diag-panel": "true", "data-diag-mode": "recall" },
+        h("div", { className: "cwb-bt-row", style: { justifyContent: "space-between" } },
+          h("h3", { style: { margin: 0 } }, "① 第一步摸底（学过版）：" + draft.topic),
+          h("span", { className: "cwb-bt-pill is-ok" }, "约 5 分钟 · 只问第一步，不打分"),
+        ),
+        h("p", { className: "cwb-bt-muted", style: { marginTop: 8 } },
+          "不出选择题、不考计算、不打分。每一块只问「拿到手第一步做什么」：凭印象点「还记得 / 有点忘 / 忘光了」（分完还能手动改堆），实在想不起点「想不起来了」看参考第一步。排课会按：还记得约 2 分钟快过、有点忘约 6 分钟带做讲错、忘光了约 12 分钟从用途重讲。"),
+        draft.summary ? h("p", { className: "cwb-bt-muted" }, draft.summary) : null,
+        draft.loading ? h("div", { className: "cwb-bt-notice", style: { marginTop: 10 } }, "导师正在把这个主题拆成 6 个核心知识块，只出「第一步」问题……") : null,
+        draft.error ? h("div", { className: "cwb-bt-err", style: { marginTop: 10 } },
+          draft.error,
+          h("div", { className: "cwb-bt-row", style: { marginTop: 8 } },
+            h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: () => props.onRetryDiagnose(draft) }, "重试出题"),
+            h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", disabled: Boolean(props.busy), onClick: () => props.onSkipFromDiag(draft) }, props.busy === "plan" ? "排课中…" : "跳过摸底，直接排课"),
+          ),
+        ) : null,
+        ...items.map((it, qi) => {
+          const curB = buckets[it.id];
+          return h("div", { key: it.id, "data-recall-item": it.id, style: { marginTop: 14, paddingTop: 12, borderTop: qi ? "1px dashed rgba(127,127,127,.22)" : "none" } },
+            h("div", { className: "cwb-bt-row", style: { justifyContent: "space-between" } },
+              h("b", { style: { fontSize: 13.5 } }, (qi + 1) + ". " + it.question),
+              h("span", { className: "cwb-bt-pill" }, it.concept),
+            ),
+            h("input", {
+              type: "text", className: "cwb-bt-input", style: { marginTop: 8 },
+              placeholder: "（可选，写得出更准）凭记忆写一句：你第一步先做什么？",
+              "data-recall-input": it.id, value: answers[it.id] || "",
+              onChange: (e) => props.onRecallText(it.id, e.target.value),
+            }),
+            forgotMap[it.id] ? h("div", { className: "cwb-bt-notice", style: { marginTop: 6 }, "data-recall-ref": it.id },
+              it.firstStepRef ? h("div", null, h("b", null, "参考第一步："), h(BoardRichText, { text: it.firstStepRef })) : null,
+              h("div", { className: "cwb-bt-muted" }, "已先帮你放进「忘光了」（不会扣分，因为这里根本不打分）；看完觉得其实记得，随时点下面改堆。"),
+            ) : null,
+            h("div", { className: "cwb-bt-row", style: { marginTop: 8 } },
+              h("button", {
+                type: "button", className: "cwb-bt-btn cwb-bt-btn-sm" + (forgotMap[it.id] ? " is-on" : ""),
+                "data-recall-forgot": it.id, onClick: () => props.onRecallForgot(it.id),
+              }, forgotMap[it.id] ? "已看参考（想不起来）" : "想不起来了"),
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm" + (curB === "remember" ? " is-on" : ""), "data-recall-bucket": it.id + ":remember", onClick: () => props.onRecallBucket(it.id, "remember") }, "还记得 · 2分钟"),
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm" + (curB === "fuzzy" ? " is-on" : ""), "data-recall-bucket": it.id + ":fuzzy", onClick: () => props.onRecallBucket(it.id, "fuzzy") }, "有点忘 · 6分钟"),
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm" + (curB === "forgot" ? " is-on" : ""), "data-recall-bucket": it.id + ":forgot", onClick: () => props.onRecallBucket(it.id, "forgot") }, "忘光了 · 12分钟"),
+            ),
+          );
+        }),
+        items.length && !draft.error ? h("div", { style: { marginTop: 16, paddingTop: 12, borderTop: "1px solid rgba(127,127,127,.2)" } },
+          h("div", { className: "cwb-bt-row", style: { justifyContent: "space-between" } },
+            h("span", { className: "cwb-bt-pill is-warn", "data-recall-summary": "true" },
+              "已分堆 " + assigned + " / " + items.length + "（还记得 " + cR + " · 有点忘 " + cF + " · 忘光了 " + cG + "）"),
+            missing > 0 ? h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "recall-rest-fuzzy", onClick: () => props.onRecallRestFuzzy() }, "剩下没选的 " + missing + " 块先归「有点忘」") : null,
+          ),
+          h("div", { className: "cwb-bt-row", style: { marginTop: 10 } },
+            h("button", { type: "button", id: "cwb-bt-recall-submit", className: "cwb-bt-btn is-primary", "data-action": "submit-recall-diag", disabled: missing > 0 || props.busy === "plan", onClick: () => props.onSubmitDiagnose(draft) },
+              props.busy === "plan" ? "正在按三堆排复习课…" : (missing > 0 ? "把每块分进三堆后开课（还差 " + missing + " 块）" : "按这三堆排复习路线 →")),
+            h("button", { type: "button", className: "cwb-bt-btn", disabled: props.busy === "plan", onClick: () => props.onSkipFromDiag(draft) }, "跳过摸底直接排课"),
+            h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: props.onBackWelcome }, "返回重选"),
+          ),
+        ) : null,
+      );
+    }
+
+    function BoardPracticeHub(props) {
+      const course = props.course;
+      const lesson = props.lesson;
+      const allSrs = Array.isArray(props.allSrs) ? props.allSrs : [];
+      const todayKey = props.todayKey || boardLocalDayKey();
+      const tab = BOARD_BT_PRACTICE_TABS.some((t) => t.key === props.tab) ? props.tab : "stuck";
+      const sum = boardBuildPracticeHubSummary(course, allSrs, todayKey);
+      const [srsIncludeAll, setSrsIncludeAll] = react.useState(false);
+
+      const computeSnapshot = (wantAll) => {
+        const courseDue = boardSrsDueItems(allSrs, todayKey, course && course.id ? course.id : "");
+        const allDue = boardSrsDueItems(allSrs, todayKey);
+        const picked = (!wantAll && courseDue.length) ? courseDue : allDue;
+        return { ids: picked.map((x) => x.id), scopeUsed: (!wantAll && courseDue.length) ? "course" : "all" };
+      };
+      const [srsSnap, setSrsSnap] = react.useState(() => computeSnapshot(false));
+      const [hubSrsNonce, setHubSrsNonce] = react.useState(0);
+      const refreshSrsSnap = (wantAll) => {
+        setSrsSnap(computeSnapshot(Boolean(wantAll)));
+        setHubSrsNonce((n) => n + 1);
+      };
+      react.useEffect(() => { refreshSrsSnap(srsIncludeAll); }, [course && course.id]);
+
+      const hubSrsItems = (srsSnap.ids || []).map((id) => allSrs.find((x) => x.id === id)).filter(Boolean);
+      const [hubExtra, setHubExtra] = react.useState(null);
+      const hubExtraBusyRef = react.useRef(false);
+
+      const startHubExtra = () => {
+        if (hubExtraBusyRef.current) return;
+        hubExtraBusyRef.current = true;
+        const targetLesson = lesson || (course.lessons && course.lessons[0]);
+        const b = targetLesson && course.boards ? course.boards[targetLesson.id] : null;
+        const blocks = b && Array.isArray(b.blocks) ? b.blocks : [];
+        const selectedText = blocks.slice(0, Math.max(4, blocks.length)).map((blk) => boardBlockPlainText(blk)).filter(Boolean).join("\n").slice(0, 1500);
+        setHubExtra({ loading: true, error: "", quiz: null, nonce: Date.now() });
+        boardTutorApi("ask", {
+          topic: course.topic || course.title,
+          lessonTitle: targetLesson ? targetLesson.title : course.title,
+          question: "来一道围绕这节课板书的小变式题",
+          selectedText,
+          askKind: "extra-quiz",
+          contextBefore: "",
+          contextAfter: "",
+        }).then((data) => {
+          if (!data || !data.quiz || !data.quiz.question) {
+            setHubExtra({ loading: false, error: "模型没有返回可作答的小题，点「换一道」再试一次。", quiz: null, nonce: Date.now() });
+            return;
+          }
+          setHubExtra({ loading: false, error: "", quiz: data.quiz, nonce: Date.now() });
+        }).catch((err) => {
+          setHubExtra({ loading: false, error: (err && err.message) ? err.message : "出题请求未成功", quiz: null, nonce: Date.now() });
+        }).finally(() => { hubExtraBusyRef.current = false; });
+      };
+
+      const badgeOf = (key) => {
+        if (key === "stuck") return sum.pendingStuck ? `（${sum.pendingStuck}）` : "";
+        if (key === "srs") return sum.dueAll ? `（${sum.dueAll}）` : "";
+        if (key === "cheat") return sum.wrongCheckCount ? `（错题${sum.wrongCheckCount}）` : "";
+        return "";
+      };
+
+      return h("div", { className: "cwb-bt-lesson-main-col", "data-practice-hub": "true", style: { minWidth: 0, flex: 1 } },
+        h("div", { className: "cwb-bt-card" },
+          h("div", { className: "cwb-bt-row", style: { justifyContent: "space-between" } },
+            h("div", null,
+              h("div", { className: "cwb-bt-kicker" }, "第 6 步 · 练习与复习中心（回头补 · 每日回顾 · 小抄合一）"),
+              h("h2", { style: { margin: "4px 0", fontSize: 20 } }, "分清「攻卡点」与「防回生」，不再四个地方来回找"),
+            ),
+            h("span", { className: "cwb-bt-pill is-ok" }, `已备板书 ${sum.preparedLessons}/${sum.totalLessons} 节`),
+          ),
+          h("p", { className: "cwb-bt-muted", style: { margin: "4px 0 0" } },
+            "「卡点回考（回头补）」＝现在还没弄懂的地方，你亲手点「我弄懂了」才移出；「防忘回顾（每日回顾）」＝以前答过的选择题按 1/3/7/14/30 天再考防忘；「遮挡小抄」挡住重点自测；「来一道」随时出变式。四个页签来回切，已答的题与判分结果都保留不丢。"),
+          h("div", { className: "cwb-bt-hub-tabs", role: "tablist", "aria-label": "练习与复习分类" },
+            ...BOARD_BT_PRACTICE_TABS.map((t) => h("button", {
+              key: t.key, type: "button", role: "tab", "aria-selected": tab === t.key ? "true" : "false",
+              className: `cwb-bt-btn cwb-bt-btn-sm cwb-bt-hub-tab${tab === t.key ? " is-on" : ""}`,
+              "data-practice-tab": t.key, title: t.desc, onClick: () => props.onTabChange(t.key),
+            }, `${t.label}${badgeOf(t.key)}`)),
+          ),
+        ),
+
+        h("div", { className: "cwb-bt-hub-pane", "data-practice-pane": "stuck", hidden: tab !== "stuck" },
+          (sum.dueCourse > 0 || sum.dueAll > 0) ? h("div", { className: "cwb-bt-notice", style: { marginBottom: 10, display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 } },
+            h("span", null, sum.dueCourse ? `顺手提醒：本课还有 ${sum.dueCourse} 道防忘回顾题今天到期（不是新卡点，按间隔再考防回生）。` : `顺手提醒：今日全机共有 ${sum.dueAll} 道白板防忘题到期。`),
+            h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "practice-goto-srs", onClick: () => props.onTabChange("srs") }, "切到防忘回顾 →"),
+          ) : null,
+          h(BoardReviewPanel, {
+            course, lesson,
+            onJumpToStuck: props.onJumpToStuck, onResolveStuck: props.onResolveStuck, onQuizDone: props.onQuizDone, onAskAI: props.onAskAI,
+          }),
+        ),
+
+        h("div", { className: "cwb-bt-hub-pane", "data-practice-pane": "srs", hidden: tab !== "srs" },
+          h("div", { className: "cwb-bt-card", style: { padding: "10px 12px", marginBottom: 4 } },
+            h(WbReviewDerivedStat, { key: "review-derived-stat" }),
+            h("div", { className: "cwb-bt-row", style: { justifyContent: "space-between" } },
+              h("label", { className: "cwb-bt-muted", style: { display: "inline-flex", alignItems: "center", gap: 6, cursor: "pointer" } },
+                h("input", {
+                  type: "checkbox", checked: srsIncludeAll, "data-practice-srs-all": "true",
+                  onChange: (e) => { const v = Boolean(e.target.checked); setSrsIncludeAll(v); refreshSrsSnap(v); },
+                }),
+                "连同其他白板课的到期题一起复习"),
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "hub-refresh-srs", onClick: () => refreshSrsSnap(srsIncludeAll) }, "↻ 重新收集到期题"),
+            ),
+            h("div", { className: "cwb-bt-muted", style: { marginTop: 4 } },
+              (srsSnap.scopeUsed === "all" && !srsIncludeAll ? "本课今天暂无到期题，已自动列出全部课程的今日到期题。 " : "当前列出今日到期的题。 ") + "本组清单已快照固定：判完一题卡片留在原位看解析，不会边做边消失；勾选上面开关或点「重新收集」才换下一组。"),
+          ),
+          h(BoardDailyReviewView, {
+            embedded: true, todayKey, items: hubSrsItems, totalCount: allSrs.length, resetNonce: hubSrsNonce,
+            onGrade: props.onGradeSrs, onBack: () => props.onTabChange("stuck"),
+          }),
+        ),
+
+        h("div", { className: "cwb-bt-hub-pane", "data-practice-pane": "cheat", hidden: tab !== "cheat" },
+          h(BoardCheatSheetView, {
+            embedded: true, course,
+            onCopy: props.onCopyCheat, onGoLesson: props.onGoLesson,
+          }),
+        ),
+
+        h("div", { className: "cwb-bt-hub-pane", "data-practice-pane": "extra", hidden: tab !== "extra" },
+          h("div", { className: "cwb-bt-card", "data-practice-extra": "true" },
+            h("h3", { style: { marginTop: 0 } }, "来一道变式 · 趁热打铁"),
+            h("p", { className: "cwb-bt-muted" }, `围绕当前这节课「${lesson ? lesson.title : course.title}」已写出的板书出一道小变式；4 选项选择题自动进「防忘回顾」，答错也会记入本课小抄的错题清单。开放题只给参考要点，不冒充自动判分。`),
+            !hubExtra ? h("button", { type: "button", className: "cwb-bt-btn is-primary", "data-action": "hub-extra-start", onClick: startHubExtra }, "给这节课来一道 →") : null,
+            hubExtra ? h(BoardExtraQuizCard, {
+              key: "hub_extra_" + (hubExtra.nonce || 0), state: hubExtra,
+              onClose: () => setHubExtra(null), onRetry: startHubExtra,
+              onAnswer: (ok) => {
+                const qz = hubExtra && hubExtra.quiz;
+                if (qz && props.onRecordExtraAnswer) props.onRecordExtraAnswer(ok, qz, lesson ? lesson.id : "", lesson ? lesson.title : "");
+              },
+              onAskAI: props.onAskAI ? () => props.onAskAI({ prompt: `围绕「${lesson ? lesson.title : course.topic}」出一道 A/B/C/D 四选一的小变式题，附答案与一句解析。`, source: "board-hub-extra" }) : null,
+            }) : null,
+            hubExtra && hubExtra.error && !hubExtra.loading ? h("div", { className: "cwb-bt-muted", style: { marginTop: 6 } }, "可点上方「换一道」重试，或点题卡内「发到 DSH 对话让它出一道」。") : null,
+          ),
+        ),
+      );
+    }
+
+    function BoardTutorPage(props) {
+      const [store, setStore] = react.useState(boardTutorReadLocalStore);
+      const [stage, setStage] = react.useState("welcome");
+      const [practiceTab, setPracticeTab] = react.useState("stuck");
+      const boardRevealedProgressRef = react.useRef({});
+      const [topicInput, setTopicInput] = react.useState("");
+      const [goal, setGoal] = react.useState("长期自学");
+      const [styleKey, setStyleKey] = react.useState("simple");
+      const [modeKey, setModeKey] = react.useState("listen");
+      const [busy, setBusy] = react.useState("");
+      const [globalError, setGlobalError] = react.useState("");
+      const [planError, setPlanError] = react.useState("");
+      const [draft, setDraft] = react.useState(null);
+      const [boardLoadingMap, setBoardLoadingMap] = react.useState({});
+      const [boardErrorMap, setBoardErrorMap] = react.useState({});
+      const [engine, setEngine] = react.useState({ checked: false, llmAvailable: false, modelCount: 0 });
+      const [surface, setSurface] = react.useState(() => {
+        try { return window.localStorage.getItem("dsh-control-workbench.board-surface") === "dark" ? "dark" : "paper"; } catch { return "paper"; }
+      });
+      const [jumpRequest, setJumpRequest] = react.useState(null);
+      const [pointerLabel, setPointerLabel] = react.useState("");
+      const [intentNotice, setIntentNotice] = react.useState("");
+      const [toast, setToast] = react.useState("");
+      const [diagPath, setDiagPath] = react.useState("fresh");
+      const [examSub, setExamSub] = react.useState("normal");
+      const [budgetHours, setBudgetHours] = react.useState(3);
+      const [paperPurpose, setPaperPurpose] = react.useState("好奇看看");
+      const [paperFam, setPaperFam] = react.useState("刚接触这方向");
+      const [paperTime, setPaperTime] = react.useState("约 2 小时");
+      const [materialText, setMaterialText] = react.useState("");
+      const [pendingAdjust, setPendingAdjust] = react.useState(null);
+      const [importOpen, setImportOpen] = react.useState(false);
+      const [importText, setImportText] = react.useState("");
+      const [importError, setImportError] = react.useState("");
+      const [learnImportOpen, setLearnImportOpen] = react.useState(false);
+      const [learnImportText, setLearnImportText] = react.useState("");
+      const [learnImportError, setLearnImportError] = react.useState("");
+      const [cheatView, setCheatView] = react.useState(null);
+      const [dailyReviewResetNonce, setDailyReviewResetNonce] = react.useState(0);
+      const [reviewSessionIds, setReviewSessionIds] = react.useState([]);
+      const reviewBackRef = react.useRef("welcome");
+      const storeRef = react.useRef(store);
+      storeRef.current = store;
+      const abortRef = react.useRef(null);
+
+      react.useEffect(() => {
+        const ok = boardTutorWriteLocalStore(store);
+        if (!ok && toast !== "本地浏览器存储空间不足，旧课程板书缓存已自动精简") setToast("本地浏览器存储空间不足，部分旧板书缓存未能保存（路线与卡点已尽量保留）");
+      }, [store]);
+
+      // 检查宿主 LLM 可用性（GET 只读，不生成内容）
+      react.useEffect(() => {
+        if (props.visible === false) return undefined;
+        let alive = true;
+        fetch(BOARD_TUTOR_URL, { method: "GET" }).then(async (r) => {
+          let b = null;
+          try { b = await r.json(); } catch { b = null; }
+          if (alive) {
+            const ok = Boolean(b && b.ok && b.data && b.data.llmAvailable);
+            setEngine({ checked: true, llmAvailable: ok, modelCount: ok ? (b.data.modelCount || 1) : 0 });
+          }
+        }).catch(() => { if (alive) setEngine({ checked: true, llmAvailable: false, modelCount: 0 }); });
+        return () => { alive = false; };
+      }, [props.visible]);
+
+      // 跨面板 intent 统一在 openDailyReview / openCheatForCourse 定义后处理（支持课程/阶段/复习直达）
+
+      react.useEffect(() => {
+        if (!toast) return undefined;
+        const t = window.setTimeout(() => setToast(""), 4200);
+        return () => window.clearTimeout(t);
+      }, [toast]);
+
+      react.useEffect(() => () => { try { if (abortRef.current) abortRef.current.abort(); } catch { /* ignore */ } }, []);
+
+      const courses = store.courses || [];
+      const activeCourse = courses.find((c) => c.id === store.activeCourseId) || null;
+      const activeLesson = activeCourse ? (activeCourse.lessons.find((l) => l.id === activeCourse.activeLessonId) || activeCourse.lessons[0]) : null;
+      const activeBoard = activeCourse && activeLesson ? (activeCourse.boards[activeLesson.id] || null) : null;
+      const todayKey = boardLocalDayKey();
+      const dueSrsItems = boardSrsDueItems(store.srs || [], todayKey);
+      const reviewSessionItems = reviewSessionIds.map((id) => (store.srs || []).find((x) => x.id === id)).filter(Boolean);
+      const cheatCourse = cheatView ? (courses.find((c) => c.id === cheatView.courseId) || activeCourse) : activeCourse;
+
+      const updateCourseLocal = (courseId, updater) => {
+        setStore((prev) => Object.assign({}, prev, {
+          courses: prev.courses.map((c) => (c.id === courseId ? updater(c) : c)),
+        }));
+      };
+
+      const bumpTodayActivity = (logObj, field, amount, rightAmount) => {
+        const next = Object.assign({}, logObj || {});
+        const cur = next[todayKey] || { doneLessons: 0, reviewedRight: 0, reviewedTotal: 0 };
+        next[todayKey] = {
+          doneLessons: (cur.doneLessons || 0) + (field === "doneLessons" ? amount : 0),
+          reviewedRight: (cur.reviewedRight || 0) + (rightAmount || 0),
+          reviewedTotal: (cur.reviewedTotal || 0) + (field === "reviewed" ? 1 : 0),
+        };
+        return next;
+      };
+
+      const courseDiagSummaryText = (course) => {
+        const d = course && course.diag;
+        if (!d || d.skipped) return "未摸底";
+        if (d.mode === "recall") return "第一步摸底三堆（不打分）：还记得 " + ((d.counts && d.counts.remember) || 0) + " 块、有点忘 " + ((d.counts && d.counts.fuzzy) || 0) + " 块、忘光了 " + ((d.counts && d.counts.forgot) || 0) + " 块；有点忘/忘光了的概念：" + ((d.wrongConcepts || []).slice(0, 6).join("、") || "无");
+        return "摸底对 " + d.correct + "/" + d.total + "，薄弱：" + ((d.wrongConcepts || []).join("、") || "无");
+      };
+
+      const copyTextWithMsg = (text, msg) => {
+        const done = () => setToast(msg || "已复制。");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopyText(text, done));
+        } else fallbackCopyText(text, done);
+      };
+
+      const touchStageFlag = (courseId, flag) => {
+        setStore((prev) => Object.assign({}, prev, {
+          courses: prev.courses.map((c) => c.id === courseId ? Object.assign({}, c, { stageFlags: Object.assign({}, c.stageFlags, { [flag]: true }) }) : c),
+        }));
+      };
+
+      const addStuckToCourse = (courseId, point) => {
+        if (!point || !point.title) return;
+        setStore((prev) => Object.assign({}, prev, {
+          courses: prev.courses.map((c) => {
+            if (c.id !== courseId) return c;
+            const list = Array.isArray(c.stuckPoints) ? c.stuckPoints : [];
+            if (point.key && list.some((s) => s.key === point.key)) return c;
+            const item = {
+              id: "sp_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+              key: point.key || "",
+              kind: point.kind || "manual",
+              title: String(point.title).slice(0, 260),
+              detail: String(point.detail || "").slice(0, 500),
+              answer: String(point.answer || "").slice(0, 800),
+              lessonId: point.lessonId || (c.activeLessonId || ""),
+              blockIndex: point.blockIndex === undefined || point.blockIndex === null ? null : Number(point.blockIndex),
+              resolvedByUser: false,
+              missCount: 0,
+              createdAt: Date.now(),
+            };
+            return Object.assign({}, c, { stuckPoints: [item].concat(list).slice(0, 120) });
+          }),
+        }));
+      };
+
+      const ensureBoard = (courseId, lessonId, force) => {
+        const cur = storeRef.current;
+        const course = cur.courses.find((c) => c.id === courseId);
+        if (!course) return;
+        const lesson = course.lessons.find((l) => l.id === lessonId);
+        if (!lesson) return;
+        if (!force && course.boards && course.boards[lessonId]) {
+          setBoardErrorMap((prev) => Object.assign({}, prev, { [lessonId]: "" }));
+          return;
+        }
+        if (course.offlineDemo) {
+          const demoBoard = boardTutorSampleBoardForLesson(course, lesson);
+          setStore((prev) => Object.assign({}, prev, {
+            courses: prev.courses.map((c) => {
+              if (c.id !== courseId) return c;
+              const taught = Array.from(new Set((c.taughtLessonIds || []).concat([lessonId])));
+              return Object.assign({}, c, { boards: Object.assign({}, c.boards, { [lessonId]: demoBoard }), taughtLessonIds: taught, activeLessonId: lessonId, updatedAt: Date.now() });
+            }),
+          }));
+          setBoardErrorMap((prev) => Object.assign({}, prev, { [lessonId]: "" }));
+          touchStageFlag(courseId, "listen");
+          return;
+        }
+        if (boardLoadingMap[lessonId]) return;
+        setBoardLoadingMap((prev) => Object.assign({}, prev, { [lessonId]: true }));
+        setBoardErrorMap((prev) => Object.assign({}, prev, { [lessonId]: "" }));
+        const beforeIdx = course.lessons.findIndex((l) => l.id === lessonId);
+        const pastTitles = course.lessons.slice(0, Math.max(0, beforeIdx)).map((l) => l.title).slice(-4);
+        boardTutorApi("teach", {
+          topic: course.topic,
+          lesson: Object.assign({}, lesson, { recallTier: lesson.recallTier || "", supplementFocus: lesson.supplementFocus || lesson.manualAddedNote || "" }),
+          style: course.style, mode: course.mode,
+          diagnosisSummary: courseDiagSummaryText(course),
+          prevLessonTitles: pastTitles,
+        }).then((data) => {
+          if (!data || !Array.isArray(data.blocks) || !data.blocks.length) throw new Error("AI 返回的板书为空");
+          setStore((prev) => Object.assign({}, prev, {
+            courses: prev.courses.map((c) => {
+              if (c.id !== courseId) return c;
+              const taught = Array.from(new Set((c.taughtLessonIds || []).concat([lessonId])));
+              const prevBoards = c.boards || {};
+              const boardPrev = Object.assign({}, c.boardPrev || {});
+              if (prevBoards[lessonId]) boardPrev[lessonId] = prevBoards[lessonId];
+              const boardMeta = Object.assign({}, c.boardMeta || {}, { [lessonId]: { style: c.style || "simple", mode: c.mode || "listen", at: Date.now() } });
+              return Object.assign({}, c, { boards: Object.assign({}, prevBoards, { [lessonId]: data }), boardPrev, boardMeta, taughtLessonIds: taught, updatedAt: Date.now() });
+            }),
+          }));
+          touchStageFlag(courseId, "listen");
+        }).catch((err) => {
+          const msg = err && err.message ? err.message : "备课失败";
+          setBoardErrorMap((prev) => Object.assign({}, prev, { [lessonId]: msg }));
+          setToast(`这节课板书没生成成功：${msg}`);
+        }).finally(() => {
+          setBoardLoadingMap((prev) => Object.assign({}, prev, { [lessonId]: false }));
+        });
+      };
+
+      const openLessonIn = (courseId, lessonId, targetStage) => {
+        const st = targetStage || "listen";
+        setStore((prev) => Object.assign({}, prev, {
+          activeCourseId: courseId,
+          courses: prev.courses.map((c) => c.id === courseId ? Object.assign({}, c, { activeLessonId: lessonId, lastStudyStage: st, lastStudyAt: Date.now() }) : c),
+        }));
+        setStage(st);
+        setPlanError("");
+        ensureBoard(courseId, lessonId, false);
+      };
+
+      const loadDemo = (kind) => {
+        const demo = boardTutorSampleCourse(kind);
+        setStore((prev) => {
+          // 不重复堆叠同一门示例课，已有则直接打开并保留已有卡点
+          const existing = prev.courses.find((c) => c.demoKind === demo.demoKind);
+          if (existing) return Object.assign({}, prev, { activeCourseId: existing.id });
+          return Object.assign({}, prev, { activeCourseId: demo.id, courses: [demo].concat(prev.courses).slice(0, 8) });
+        });
+        setPlanError("");
+        setGlobalError("");
+        setToast("");
+        setStage("listen");
+        window.setTimeout(() => {
+          const found = storeRef.current.courses.find((c) => c.demoKind === (kind === "second" ? "second" : "gd")) || demo;
+          const lid = (found.activeLessonId) || (found.lessons[0] && found.lessons[0].id);
+          if (lid) ensureBoard(found.id, lid, false);
+        }, 30);
+      };
+
+      const startDiagnose = (fields, replaceCourseId) => {
+        const topic = String(fields.topic || "").trim();
+        if (!topic) { setGlobalError("请先写下你想学的主题，或点下方「内置离线示例课」。"); return; }
+        setGlobalError("");
+        const payload = { topic, goal: fields.goal || goal, style: fields.style || styleKey, mode: (fields.mode === "listen" || fields.mode === "try" || fields.mode === "teach") ? fields.mode : modeKey };
+        const dp = fields.diagPath || diagPath || "fresh";
+        const subMode = fields.subMode || (payload.goal === "复习备考" ? examSub : "normal");
+        const paperProfile = fields.paperProfile || { purpose: paperPurpose, familiarity: paperFam, timeText: paperTime };
+        const matText = fields.materialText !== undefined ? fields.materialText : materialText;
+        const nextDraft = Object.assign({}, payload, {
+          diagPath: dp, diagMode: dp === "recall" ? "recall" : "mcq",
+          questions: [], recallItems: [], recallAnswers: {}, recallBuckets: {}, recallForgot: {}, answers: {},
+          subMode, budgetHours: fields.budgetHours || budgetHours, paperProfile, materialText: matText,
+          loading: true, error: "", summary: "", replaceCourseId: replaceCourseId || null,
+        });
+        setDraft(nextDraft);
+        setStage("diag");
+        setBusy("diagnose");
+        boardTutorApi("diagnose", { topic, goal: payload.goal, style: payload.style, diagnosePath: dp }).then((data) => {
+          setDraft((prev) => prev && prev.topic === topic ? Object.assign({}, prev, {
+            questions: data.questions || [],
+            recallItems: Array.isArray(data.recallItems) ? data.recallItems : [],
+            diagMode: (data.mode === "recall" || dp === "recall") ? "recall" : "mcq",
+            summary: data.summary || "", loading: false,
+          }) : prev);
+        }).catch((err) => {
+          setDraft((prev) => prev && prev.topic === topic ? Object.assign({}, prev, { loading: false, error: err && err.message ? err.message : "摸底出题失败" }) : prev);
+        }).finally(() => setBusy(""));
+      };
+
+      const buildCourseFromPlan = (planData, diagInfo, spec, replaceCourseId) => {
+        const cid = replaceCourseId || ("bc_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5));
+        const existing = replaceCourseId ? storeRef.current.courses.find((c) => c.id === replaceCourseId) : null;
+        const rawLessons = (planData.lessons || []).map((l, i) => Object.assign({}, l, { id: `${cid}_l${i + 1}_${Math.random().toString(36).slice(2, 5)}` }));
+        // 保护已讲过的课：重排/重摸底时已讲过的保持原顺序与 id 在最前，只排后面未讲的
+        let lessons = rawLessons;
+        const boards = Object.assign({}, existing ? existing.boards : {});
+        let completed = existing ? existing.completedLessonIds.slice() : [];
+        if (existing) {
+          const taughtSet = new Set((existing.taughtLessonIds || []).concat(existing.completedLessonIds || [], Object.keys(existing.boards || {})));
+          const kept = existing.lessons.filter((l) => taughtSet.has(l.id));
+          const usedTitles = new Set(kept.map((l) => l.title));
+          const keptIds = new Set(kept.map((l) => l.id));
+          const fresh = rawLessons.filter((l) => !usedTitles.has(l.title));
+          lessons = kept.concat(fresh.map((l, i) => Object.assign({}, l, { id: `${cid}_n${i}_${Math.random().toString(36).slice(2, 4)}` }))).slice(0, 80);
+          // 清理被替换掉的未讲课程板书缓存，避免孤立缓存
+          const keepIds = new Set(lessons.map((l) => l.id));
+          for (const k of Object.keys(boards)) if (!keepIds.has(k)) delete boards[k];
+          completed = completed.filter((id) => keepIds.has(id));
+          void keptIds;
+        }
+        if (lessons.length < 3) throw new Error("排课有效节数不足 3 节");
+        const firstUnfinished = lessons.find((l) => !completed.includes(l.id)) || lessons[0];
+        const courseObj = {
+          id: cid, topic: spec.topic, title: planData.title || `${spec.topic} · 白板专题课`,
+          summary: planData.summary || "", goal: spec.goal, style: spec.style, mode: spec.mode,
+          lessons, boards,
+          diag: diagInfo || null,
+          routeConfirmed: Boolean(existing && existing.routeConfirmed && completed.length > 0) ? true : false,
+          activeLessonId: firstUnfinished.id,
+          completedLessonIds: completed,
+          taughtLessonIds: existing ? existing.taughtLessonIds || [] : [],
+          stuckPoints: existing ? existing.stuckPoints || [] : [],
+          stageFlags: Object.assign({ diag: Boolean(diagInfo && !diagInfo.skipped), plan: false, listen: false, do: false, feynman: false, review: false }, existing ? existing.stageFlags : {}, { diag: Boolean(diagInfo && !diagInfo.skipped) }),
+          offlineDemo: false, createdAt: existing ? existing.createdAt : Date.now(), updatedAt: Date.now(),
+          subMode: spec.subMode || (planData.deferred && planData.deferred.length ? "sprint" : "normal"),
+          budgetHours: Number(spec.budgetHours || 0) || 0,
+          paperProfile: spec.paperProfile || null,
+          materialText: String(spec.materialText || "").slice(0, 6000),
+          recallCourse: Boolean(diagInfo && diagInfo.mode === "recall" && !diagInfo.skipped),
+          deferredLessons: (planData.deferred || []).map((l, i) => Object.assign({}, l, { id: `${cid}_d${i + 1}` })),
+          pace: existing ? (existing.pace || "normal") : "normal",
+          boardMeta: existing ? (existing.boardMeta || {}) : {},
+          boardPrev: existing ? (existing.boardPrev || {}) : {},
+          corrections: existing ? (existing.corrections || {}) : {},
+          wrongChecks: existing ? (existing.wrongChecks || []) : [],
+        };
+        courseObj.lessons = courseObj.lessons.map((l, i) => Object.assign({}, l, { day: Number(l.day) > 0 ? Number(l.day) : Math.floor(i / 3) + 1 }));
+        setStore((prev) => {
+          const rest = prev.courses.filter((c) => c.id !== cid);
+          return Object.assign({}, prev, { activeCourseId: cid, courses: [courseObj].concat(rest).slice(0, 8) });
+        });
+        setDraft(null);
+        setPlanError("");
+        setStage("plan");
+        return courseObj;
+      };
+
+      const runPlan = (spec, diagInfo, replaceCourseId) => {
+        setPlanError(""); setGlobalError("");
+        setBusy("plan");
+        const subMode = spec.subMode || (spec.goal === "复习备考" ? examSub : "normal");
+        const diagPayload = diagInfo && !diagInfo.skipped
+          ? (diagInfo.mode === "recall"
+            ? { mode: "recall", buckets: diagInfo.buckets, counts: diagInfo.counts, wrongConcepts: diagInfo.wrongConcepts }
+            : { correct: diagInfo.correct, total: diagInfo.total, wrongConcepts: diagInfo.wrongConcepts })
+          : null;
+        const payload = {
+          topic: spec.topic, goal: spec.goal, style: spec.style, mode: spec.mode,
+          diagnosis: diagPayload,
+          adjust: spec.adjust || "",
+          subMode,
+        };
+        if (subMode === "sprint") payload.budgetHours = Number(spec.budgetHours || budgetHours) || 3;
+        if (spec.goal === "读懂一篇论文") payload.paperProfile = spec.paperProfile || { purpose: paperPurpose, familiarity: paperFam, timeText: paperTime };
+        const mat = String(spec.materialText !== undefined ? spec.materialText : (materialText || "")).trim();
+        if (mat) payload.materialText = mat.slice(0, 6000);
+        boardTutorApi("plan", payload).then((data) => {
+          buildCourseFromPlan(data, diagInfo, spec, replaceCourseId);
+        }).catch((err) => {
+          const msg = err && err.message ? err.message : "排课失败";
+          if (stage === "welcome" || !replaceCourseId) setGlobalError(msg);
+          setPlanError(msg);
+          setToast(`排课失败：${msg}`);
+        }).finally(() => setBusy(""));
+      };
+
+      const updateRecallItemField = (id, updater) => {
+        setDraft((prev) => {
+          if (!prev || prev.diagMode !== "recall") return prev;
+          return updater(prev);
+        });
+      };
+      const recallSetText = (id, text) => updateRecallItemField(id, (prev) => Object.assign({}, prev, {
+        recallAnswers: Object.assign({}, prev.recallAnswers || {}, { [id]: String(text || "").slice(0, 300) }),
+      }));
+      const recallSetBucket = (id, bucket) => {
+        if (!["remember", "fuzzy", "forgot"].includes(bucket)) return;
+        updateRecallItemField(id, (prev) => Object.assign({}, prev, {
+          recallBuckets: Object.assign({}, prev.recallBuckets || {}, { [id]: bucket }),
+        }));
+      };
+      const recallMarkForgot = (id) => {
+        updateRecallItemField(id, (prev) => Object.assign({}, prev, {
+          recallForgot: Object.assign({}, prev.recallForgot || {}, { [id]: true }),
+          recallBuckets: Object.assign({}, prev.recallBuckets || {}, { [id]: "forgot" }),
+        }));
+      };
+      const recallRestFuzzy = () => {
+        updateRecallItemField(0, (prev) => {
+          const nextB = Object.assign({}, prev.recallBuckets || {});
+          for (const it of (prev.recallItems || [])) {
+            if (!["remember", "fuzzy", "forgot"].includes(nextB[it.id])) nextB[it.id] = "fuzzy";
+          }
+          return Object.assign({}, prev, { recallBuckets: nextB });
+        });
+      };
+
+      const submitDiagnosisDraft = (d, skipped) => {
+        const ctxSpec = {
+          topic: d.topic, goal: d.goal, style: d.style, mode: d.mode,
+          subMode: d.subMode || (d.goal === "复习备考" ? examSub : "normal"),
+          budgetHours: d.budgetHours || budgetHours,
+          paperProfile: d.paperProfile || { purpose: paperPurpose, familiarity: paperFam, timeText: paperTime },
+          materialText: d.materialText !== undefined ? d.materialText : materialText,
+        };
+        if (!skipped && d.diagMode === "recall") {
+          const rawItems = (d.recallItems || []).map((it) => ({
+            id: it.id, concept: it.concept,
+            bucket: ["remember", "fuzzy", "forgot"].includes((d.recallBuckets || {})[it.id]) ? (d.recallBuckets || {})[it.id] : "fuzzy",
+            forgotClicked: Boolean((d.recallForgot || {})[it.id]),
+            firstStepRef: it.firstStepRef || "",
+            userFirstStep: (d.recallAnswers || {})[it.id] || "",
+          }));
+          const sum = boardRecallBucketsSummary(rawItems);
+          const diagInfo = Object.assign({}, sum, { wrongConcepts: sum.buckets.forgot.concat(sum.buckets.fuzzy), correct: 0, total: 0, details: [] });
+          runPlan(ctxSpec, diagInfo, d.replaceCourseId);
+          return;
+        }
+        const qs = d.questions || [];
+        let diagInfo = null;
+        if (!skipped && qs.length) {
+          const details = qs.map((q) => {
+            const chosen = (d.answers && d.answers[q.id]) || "";
+            return { q: q.question, chosen, answer: q.answer, correct: chosen === q.answer, explanation: q.explanation, concept: q.concept };
+          });
+          const correct = details.filter((x) => x.correct).length;
+          diagInfo = {
+            correct, total: qs.length, wrongConcepts: Array.from(new Set(details.filter((x) => !x.correct).map((x) => x.concept))),
+            details, skipped: false,
+          };
+        } else {
+          diagInfo = { correct: 0, total: 0, wrongConcepts: [], details: [], skipped: true };
+        }
+        runPlan(ctxSpec, diagInfo, d.replaceCourseId);
+      };
+
+      const onGoStage = (target) => {
+        if (target === "welcome") { setStage("welcome"); return; }
+        if (target === "diag") {
+          if (!draft && activeCourse && !activeCourse.diag) {
+            // 进入摸底空状态页，用户可一键重摸底
+            setStage("diag");
+            return;
+          }
+          setStage("diag");
+          return;
+        }
+        if (target === "plan") {
+          if (!activeCourse) { setStage("welcome"); setIntentNotice("先输入主题排一门课，再进入「排课」确认路线。"); return; }
+          setStage("plan"); return;
+        }
+        if (!activeCourse || !activeLesson) {
+          setStage("welcome");
+          setIntentNotice("请先在首页选择或新建一门课，再进入这一步。");
+          return;
+        }
+        if (target === "do") {
+          touchStageFlag(activeCourse.id, "do");
+          if (!activeCourse.boards[activeLesson.id]) ensureBoard(activeCourse.id, activeLesson.id, false);
+          setStage("do"); return;
+        }
+        if (target === "listen") {
+          if (!activeCourse.boards[activeLesson.id]) ensureBoard(activeCourse.id, activeLesson.id, false);
+          touchStageFlag(activeCourse.id, "listen");
+          setStage("listen"); return;
+        }
+        if (target === "feynman") {
+          if (!activeCourse.boards[activeLesson.id]) ensureBoard(activeCourse.id, activeLesson.id, false);
+          setStage("feynman"); return;
+        }
+        if (target === "review") { setStage("review"); return; }
+        setStage(target);
+      };
+
+      const confirmPlan = (courseId) => {
+        const c = storeRef.current.courses.find((x) => x.id === courseId);
+        if (!c || !c.lessons.length) return;
+        const firstUnfinished = c.lessons.find((l) => !(c.completedLessonIds || []).includes(l.id)) || c.lessons[0];
+        setStore((prev) => Object.assign({}, prev, {
+          activeCourseId: courseId,
+          courses: prev.courses.map((x) => x.id === courseId ? Object.assign({}, x, {
+            routeConfirmed: true, activeLessonId: firstUnfinished.id,
+            stageFlags: Object.assign({}, x.stageFlags, { plan: true }),
+          }) : x),
+        }));
+        setPlanError("");
+        setStage("listen");
+        ensureBoard(courseId, firstUnfinished.id, false);
+      };
+
+      const moveLesson = (lessonId, delta) => {
+        if (!activeCourse) return;
+        setStore((prev) => Object.assign({}, prev, {
+          courses: prev.courses.map((c) => {
+            if (c.id !== activeCourse.id) return c;
+            const list = c.lessons.slice();
+            const i = list.findIndex((l) => l.id === lessonId);
+            const j = i + delta;
+            if (i < 0 || j < 0 || j >= list.length) return c;
+            const tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+            return Object.assign({}, c, { lessons: list });
+          }),
+        }));
+      };
+
+      const removeLesson = (lessonId) => {
+        if (!activeCourse) return;
+        setStore((prev) => Object.assign({}, prev, {
+          courses: prev.courses.map((c) => {
+            if (c.id !== activeCourse.id) return c;
+            const target = c.lessons.find((l) => l.id === lessonId);
+            const taught = (c.taughtLessonIds || []).includes(lessonId) || (c.completedLessonIds || []).includes(lessonId) || Boolean(c.boards && c.boards[lessonId]);
+            if (!target || taught || c.lessons.length <= 1) return c;
+            const lessons = c.lessons.filter((l) => l.id !== lessonId);
+            const boards = Object.assign({}, c.boards || {});
+            delete boards[lessonId];
+            const activeLessonId = c.activeLessonId === lessonId ? lessons[0].id : c.activeLessonId;
+            return Object.assign({}, c, { lessons, boards, activeLessonId });
+          }),
+        }));
+      };
+
+      const addLesson = (courseId, item) => {
+        setStore((prev) => Object.assign({}, prev, {
+          courses: prev.courses.map((c) => {
+            if (c.id !== courseId) return c;
+            const l = { id: `${courseId}_manual_${Date.now().toString(36)}`, unit: item.unit, title: item.title, question: item.goal, goal: item.goal, kind: "idea", minutes: 15, points: [item.goal], manualAdded: true };
+            return Object.assign({}, c, { lessons: c.lessons.concat([l]) });
+          }),
+        }));
+        setToast("已在路线末尾加了一节（未开课节，可随时调整顺序）。");
+      };
+
+      const adjustPlan = (courseId, text) => {
+        const c = storeRef.current.courses.find((x) => x.id === courseId);
+        if (!c || !text.trim()) return;
+        setBusy("plan"); setPlanError(""); setPendingAdjust(null);
+        const taughtSet = new Set((c.taughtLessonIds || []).concat(c.completedLessonIds || [], Object.keys(c.boards || {})));
+        const keptBefore = c.lessons.filter((l) => taughtSet.has(l.id));
+        const currentLessons = c.lessons.filter((l) => !taughtSet.has(l.id)).map((l) => ({ day: l.day || 1, title: l.title, minutes: l.minutes || 15 }));
+        boardTutorApi("plan", {
+          topic: c.topic, goal: c.goal, style: c.style, mode: c.mode, adjust: text.trim(),
+          currentLessons, subMode: c.subMode || undefined, budgetHours: c.subMode === "sprint" ? (c.budgetHours || 3) : undefined,
+        }).then((data) => {
+          const rawNew = data.lessons || [];
+          const latest = storeRef.current.courses.find((x) => x.id === courseId) || c;
+          const curTaught = new Set((latest.taughtLessonIds || []).concat(latest.completedLessonIds || [], Object.keys(latest.boards || {})));
+          const kept = latest.lessons.filter((l) => curTaught.has(l.id));
+          const usedTitles = new Set(kept.map((l) => l.title));
+          const maxDayKept = Math.max(0, ...kept.map((l) => Number(l.day) || 0));
+          const fresh = rawNew.filter((l) => !usedTitles.has(l.title)).map((l, i) => Object.assign({}, l, {
+            id: `${courseId}_adj_${i}_${Math.random().toString(36).slice(2, 5)}`,
+            day: Number(l.day) > 0 ? Number(l.day) : (maxDayKept + Math.floor(i / 3) + 1),
+          }));
+          const merged = kept.concat(fresh).slice(0, 80);
+          setPendingAdjust({ courseId, lessons: merged, newLessons: fresh, keepCount: kept.length, summary: data.summary || "", adjustText: text });
+          void keptBefore;
+          setToast("已生成路线调整预览（还没写入路线），满意再点「确认应用」。");
+        }).catch((err) => setPlanError(err && err.message ? err.message : "生成调整预览失败")).finally(() => setBusy(""));
+      };
+
+      const applyPendingAdjust = () => {
+        if (!pendingAdjust) return;
+        const pa = pendingAdjust;
+        setStore((prev) => Object.assign({}, prev, {
+          courses: prev.courses.map((x) => x.id === pa.courseId ? Object.assign({}, x, { lessons: pa.lessons, updatedAt: Date.now() }) : x),
+        }));
+        setPendingAdjust(null);
+        setToast("已应用这次路线调整：已讲过的课原样保留，未讲部分已按预览更新。");
+      };
+
+      const commitLessonCompletion = (courseId, lessonId, opts) => {
+        const prev = storeRef.current;
+        const target = prev.courses.find((c) => c.id === courseId);
+        if (!target || !lessonId) return { wasNew: false, nextLesson: null };
+        const now = Date.now();
+        const res = boardMarkLessonCompleted(target, lessonId, now);
+        const updatedCourse = Object.assign({}, res.course, { lastStudyStage: target.lastStudyStage || "listen", lastStudyAt: now });
+        const nextStore = Object.assign({}, prev, {
+          courses: prev.courses.map((c) => c.id === target.id ? updatedCourse : c),
+          activityLog: res.wasNew && !(opts && opts.skipActivity) ? bumpTodayActivity(prev.activityLog, "doneLessons", 1, 0) : prev.activityLog,
+        });
+        storeRef.current = nextStore;
+        setStore(nextStore);
+        if (res.wasNew && !(opts && opts.skipEvent)) {
+          const lesDone = (target.lessons || []).find((l) => l && l.id === lessonId) || { id: lessonId, title: lessonId };
+          cwbEvidenceEmitBoardLessonDone(target, lesDone, true);
+        }
+        return res;
+      };
+
+      const uncommitLessonCompletion = (courseId, lessonId, opts) => {
+        const prev = storeRef.current;
+        const target = prev.courses.find((c) => c.id === courseId);
+        if (!target || !lessonId) return false;
+        const hadLocal = (target.completedLessonIds || []).includes(lessonId);
+        const les = (target.lessons || []).find((l) => l && l.id === lessonId) || { id: lessonId, title: lessonId };
+        if (hadLocal) {
+          const updatedCourse = Object.assign({}, target, { completedLessonIds: (target.completedLessonIds || []).filter((x) => x !== lessonId), updatedAt: Date.now() });
+          const nextStore = Object.assign({}, prev, { courses: prev.courses.map((c) => c.id === target.id ? updatedCourse : c) });
+          storeRef.current = nextStore;
+          setStore(nextStore);
+        }
+        if (!(opts && opts.skipEvent)) {
+          cwbEvidenceEmitBoardLessonDone(target, les, false);
+          setIntentNotice("已取消课节「" + les.title + "」的完成确认（已写 reopened 事件）。");
+        }
+        return hadLocal;
+      };
+
+      // 真正的「这节课算学完了」：写 completedLessonIds（去重、同日不刷次数）并推进下一节
+      const completeLessonAndNext = (courseId, lessonId) => {
+        const targetId = courseId || (activeCourse && activeCourse.id);
+        const target = courses.find((c) => c.id === targetId);
+        const lid = lessonId || (activeLesson && activeLesson.id);
+        if (!target || !lid) return;
+        const res = commitLessonCompletion(target.id, lid);
+        const title = (target.lessons.find((l) => l.id === lid) || {}).title || lid;
+        if (res.nextLesson && res.nextLesson.id !== lid) {
+          setIntentNotice((res.wasNew ? "已把「" + title + "」记入已学完。" : "「" + title + "」此前已记过完成（不重复计数）。") + "接着进入下一节「" + res.nextLesson.title + "」。");
+          openLessonIn(target.id, res.nextLesson.id, "listen");
+        } else {
+          setIntentNotice((res.wasNew ? "已把「" + title + "」记入已学完。" : "这节课已在已学完列表里。") + "去第 6 步「练习复习」防回生，或回课程路线看看后续安排。");
+        }
+      };
+
+      // 听课页「换你来讲一遍」只进入讲一遍验收，绝不提前标学完
+      const handleMarkLessonDone = (markedByUser, courseId, lessonId) => {
+        if (markedByUser === true) { completeLessonAndNext(courseId, lessonId); return; }
+        const targetId = courseId || (activeCourse && activeCourse.id);
+        const lid = lessonId || (activeLesson && activeLesson.id);
+        if (!targetId || !lid) return;
+        setIntentNotice("进入「讲一遍」验收：讲完批改后点「这节课算学完了」才正式记入完成；听课结束不提前盖章。");
+        openLessonIn(targetId, lid, "feynman");
+      };
+
+      // 三堆复习课制度：讲完算过、不催小测；去重防刷，只有真新增才累加今日已学完
+      const finishRecallLesson = (courseId, lessonId) => {
+        const target = courses.find((c) => c.id === (courseId || (activeCourse && activeCourse.id))) || activeCourse;
+        const lid = lessonId || (activeLesson && activeLesson.id);
+        if (!target || !lid) return;
+        const idx = target.lessons.findIndex((l) => l.id === lid);
+        const next = idx >= 0 && idx < target.lessons.length - 1 ? target.lessons[idx + 1] : null;
+        commitLessonCompletion(target.id, lid);
+        if (next) openLessonIn(target.id, next.id, "listen");
+        else { setStage("plan"); setToast("这门复习课全部过完了！可点「小抄 / 考前这一页」汇总回顾各块第一步。"); }
+      };
+
+      // 练习与复习互通：答错卡点计数与放回待考照旧；客观回考题顺手同步防忘队列（同日防刷、原卡点不自动移出）
+      const onQuizDone = (items, wrongIds) => {
+        if (!activeCourse || !Array.isArray(items) || !items.length) return { srsQueued: 0 };
+        const now = Date.now();
+        const tk = boardLocalDayKey(now);
+        const wrongSet = new Set(wrongIds || []);
+        const courseId = activeCourse.id;
+        const courseTitle = activeCourse.title || activeCourse.topic || "";
+        let srsList = storeRef.current.srs || [];
+        let syncCount = 0;
+        for (const it of items) {
+          if (!it || !it.stuckId) continue;
+          const optsOk = Array.isArray(it.options) && it.options.length === 4 && "ABCD".includes(String(it.answer || "").trim().toUpperCase());
+          if (optsOk && it.question) {
+            const lid = it.lessonId || (activeLesson && activeLesson.id) || "";
+            const les = (activeCourse.lessons || []).find((l) => l.id === lid);
+            srsList = boardSrsUpsertFromAnswer(srsList, {
+              key: "stuck:" + courseId + ":" + String(it.stuckId || (lid + ":" + String(it.question).slice(0, 32))),
+              courseId, courseTitle, lessonId: lid, lessonTitle: les ? les.title : (activeLesson ? activeLesson.title : ""),
+              blockIndex: null, question: String(it.question).slice(0, 500), options: it.options.map((x) => String(x)), answer: String(it.answer).trim().toUpperCase(),
+              explanation: String(it.explain || it.explanation || "").slice(0, 700),
+            }, !wrongSet.has(it.stuckId), tk);
+            syncCount += 1;
+          }
+        }
+        const prev = storeRef.current;
+        const nextStore = Object.assign({}, prev, {
+          srs: srsList,
+          courses: (prev.courses || []).map((c) => {
+            if (c.id !== courseId) return c;
+            const stuckPoints = (c.stuckPoints || []).map((s) => {
+              if (!items.some((it) => it.stuckId === s.id)) return s;
+              if (wrongSet.has(s.id)) return Object.assign({}, s, { resolvedByUser: false, missCount: (s.missCount || 0) + 1, lastMissedAt: now });
+              return s;
+            });
+            return Object.assign({}, c, { stuckPoints, stageFlags: Object.assign({}, c.stageFlags, { review: true }) });
+          }),
+        });
+        storeRef.current = nextStore;
+        setStore(nextStore);
+        cwbEvidenceEmitBoardQuizBatch(items, wrongIds, activeCourse, activeLesson);
+        return { srsQueued: syncCount };
+      };
+      const resolveStuck = (stuckId, resolved) => {
+        if (!activeCourse) return;
+        setStore((prev) => Object.assign({}, prev, {
+          courses: prev.courses.map((c) => c.id === activeCourse.id ? Object.assign({}, c, {
+            stuckPoints: (c.stuckPoints || []).map((s) => s.id === stuckId ? Object.assign({}, s, { resolvedByUser: Boolean(resolved) }) : s),
+          }) : c),
+        }));
+      };
+
+      const jumpToStuck = (s) => {
+        if (!activeCourse) return;
+        const targetLesson = activeCourse.lessons.find((l) => l.id === s.lessonId) || activeLesson;
+        if (!targetLesson) return;
+        setStore((prev) => Object.assign({}, prev, {
+          courses: prev.courses.map((c) => c.id === activeCourse.id ? Object.assign({}, c, { activeLessonId: targetLesson.id }) : c),
+        }));
+        setStage("listen");
+        ensureBoard(activeCourse.id, targetLesson.id, false);
+        if (s.blockIndex !== null && Number.isFinite(Number(s.blockIndex))) {
+          setJumpRequest({ lessonId: targetLesson.id, blockIndex: Number(s.blockIndex), nonce: Date.now() + Math.random() });
+        } else {
+          setToast("这条卡点来自口头讲解，没有固定板书行，已回到本节白板。");
+        }
+      };
+
+      const copyMarkdown = (md) => {
+        const done = () => setToast("已复制本节板书 Markdown（不含圈选提问、卡点和讲一遍原话）。");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(md).then(done).catch(() => fallbackCopyText(md, done));
+        } else fallbackCopyText(md, done);
+      };
+
+      const fallbackCopyText = (text, cb) => {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.left = "-9999px";
+          document.body.appendChild(ta); ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          cb();
+        } catch { setToast("浏览器禁止自动复制，请使用「导出讲义 HTML」。"); }
+      };
+
+      const deleteCourse = (courseId) => {
+        setStore((prev) => {
+          const target = prev.courses.find((c) => c.id === courseId);
+          if (!target) return prev;
+          const nextCourses = prev.courses.filter((c) => c.id !== courseId);
+          const nextActive = prev.activeCourseId === courseId ? (nextCourses[0] ? nextCourses[0].id : null) : prev.activeCourseId;
+          const trashEntry = { id: "tr_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 4), deletedAt: Date.now(), course: target };
+          const nextTrash = [trashEntry].concat(boardPruneTrash(prev.trash || [])).slice(0, 8);
+          return Object.assign({}, prev, { courses: nextCourses, activeCourseId: nextActive, trash: nextTrash });
+        });
+        if (stage !== "welcome") setStage("welcome");
+        setToast("已移入「最近删除」（30 天内可在首页底部恢复；只写本机浏览器，不动任何学习台账）。");
+      };
+
+      const restoreTrashCourse = (trashId) => {
+        setStore((prev) => {
+          const tr = prev.trash || [];
+          const entry = tr.find((t) => t.id === trashId);
+          if (!entry) return prev;
+          if (prev.courses.length >= 8) {
+            setToast("本机同时最多保留 8 门白板课（已满），请先删一门再恢复。");
+            return prev;
+          }
+          return Object.assign({}, prev, {
+            courses: [entry.course].concat(prev.courses),
+            trash: tr.filter((t) => t.id !== trashId),
+            activeCourseId: entry.course.id,
+          });
+        });
+      };
+
+      const openDailyReview = () => {
+        reviewBackRef.current = stage === "daily-review" ? (reviewBackRef.current || "welcome") : stage;
+        setReviewSessionIds(dueSrsItems.map((x) => x.id));
+        setDailyReviewResetNonce((n) => n + 1);
+        setStage("daily-review");
+      };
+
+      // 融合跨面板接力：驾驶舱接力卡 / 知识点中心主题 / 指定课程与阶段续学 / 今日回顾直达
+      const handledIntentRef = react.useRef(null);
+      react.useEffect(() => {
+        const intent = props.intent;
+        if (!intent || handledIntentRef.current === intent) return;
+        handledIntentRef.current = intent;
+        if (typeof intent === "object") {
+          if (intent.action === "daily-review") {
+            openDailyReview();
+            return;
+          }
+          if (intent.courseId) {
+            const c = courses.find((x) => x.id === intent.courseId);
+            if (c) {
+              let st = intent.targetStage || "";
+              if (st === "resume" || !st) st = boardResolveResumeTarget(c).stage;
+              if (st === "daily-review") { openDailyReview(); return; }
+              if (st === "cheatsheet") { openCheatForCourse(c.id, stage); return; }
+              const r = boardResolveResumeTarget(c);
+              const lessonId = intent.lessonId || r.lessonId || (c.lessons[0] && c.lessons[0].id) || "";
+              const stageLabel = ({ plan: "排课确认", listen: "听课", do: "动手实验", feynman: "讲一遍验收", review: "练习复习中心" })[st] || "听课";
+              if (lessonId) {
+                openLessonIn(c.id, lessonId, ["plan", "listen", "do", "feynman", "review"].includes(st) ? st : "listen");
+                if (intent.targetTab && ["stuck", "srs", "cheat", "extra"].includes(intent.targetTab)) setPracticeTab(String(intent.targetTab));
+                setIntentNotice("已从工作台接力入口接回「" + c.title + "」· " + stageLabel + "。");
+              }
+              return;
+            }
+          }
+        }
+        const t = typeof intent === "string" ? intent : (intent.topic || intent.title || "");
+        if (t) {
+          setTopicInput(String(t));
+          setStage("welcome");
+          setIntentNotice("已从知识点中心带入主题「" + String(t).slice(0, 60) + "」。选好学法后点「先摸底，再排课」或直接排课；不会自动改动知识地图状态。");
+        }
+      }, [props.intent]);
+
+      const openCheatForCourse = (courseId, backStage) => {
+        const c = courses.find((x) => x.id === courseId) || activeCourse;
+        if (!c) return;
+        setCheatView({ courseId: c.id, backStage: backStage || (stage === "cheatsheet" ? "welcome" : stage) });
+        setStage("cheatsheet");
+      };
+
+      const shareCoursePack = (courseId) => {
+        const c = courses.find((x) => x.id === courseId) || activeCourse;
+        if (!c) return;
+        const pack = boardBuildCourseSharePack(c);
+        if (!pack.lessons.length) { setToast("这门课还没有可导出的路线小节。"); return; }
+        const fname = "课程包-" + String(c.title).replace(/[\\/:*?"<>|]/g, "_").slice(0, 24) + ".json";
+        boardDownloadTextFile(fname, JSON.stringify(pack, null, 2), "application/json;charset=utf-8");
+        setToast("已导出纯净课程包 JSON（只含课名与每节标题/要点/时长/第几天，不含作答、卡点与板书）。");
+      };
+
+      const confirmImportPack = () => {
+        setImportError("");
+        let parsed = null;
+        try {
+          parsed = boardParseCourseSharePack(importText);
+        } catch (err) {
+          setImportError(err && err.message ? err.message : "课程包格式无法识别");
+          return;
+        }
+        if (courses.length >= 8) {
+          setImportError("本机最多同时保留 8 门白板课（当前已满 " + courses.length + " 门）。请先删除一门不需要的课程再导入——不会替你顶掉现有课程。");
+          return;
+        }
+        const cid = "bc_import_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5);
+        const lessons = parsed.lessons.map((l, i) => Object.assign({}, l, { id: `${cid}_l${i + 1}` }));
+        const courseObj = {
+          id: cid, topic: parsed.topic, title: parsed.title, summary: parsed.summary, goal: parsed.goal, style: parsed.style, mode: parsed.mode,
+          lessons, boards: {}, boardMeta: {}, boardPrev: {}, corrections: {}, wrongChecks: [], deferredLessons: [],
+          diag: null, routeConfirmed: false, activeLessonId: lessons[0].id, completedLessonIds: [], taughtLessonIds: [], stuckPoints: [],
+          stageFlags: { diag: false, plan: false, listen: false, do: false, feynman: false, review: false },
+          subMode: "normal", pace: "normal", offlineDemo: false, importedFromPack: true,
+          createdAt: Date.now(), updatedAt: Date.now(),
+        };
+        setStore((prev) => Object.assign({}, prev, { activeCourseId: cid, courses: [courseObj].concat(prev.courses) }));
+        setImportText(""); setImportOpen(false); setImportError("");
+        setStage("plan");
+        setToast("已导入课程包（从第 1 节未学状态开始，板书由你的模型确认路线后按需生成）。");
+      };
+
+      const exportCourseLearnPack = (courseId) => {
+        const c = courses.find((x) => x.id === courseId) || activeCourse;
+        if (!c) { setToast("没有可导出的白板课程。"); return; }
+        try {
+          const pack = boardBuildCourseLearnPack(c, store.srs, Date.now());
+          const fname = "白板单课学习包-" + String(c.title).replace(/[\\/:*?"<>|]/g, "_").slice(0, 24) + ".json";
+          boardDownloadTextFile(fname, JSON.stringify(pack, null, 2), "application/json;charset=utf-8");
+          setToast("已导出「" + c.title + "」单课学习包（含本课结构、板书、进度、卡点与本课防忘安排；不含其他课程）。");
+        } catch (err) {
+          setToast("导出单课学习包失败：" + (err && err.message ? err.message : String(err)));
+        }
+      };
+
+      const confirmImportCourseLearnPack = () => {
+        setLearnImportError("");
+        let parsed = null;
+        try {
+          parsed = boardParseCourseLearnPack(learnImportText, storeRef.current || store, Date.now());
+        } catch (err) {
+          setLearnImportError(err && err.message ? err.message : "单课学习包格式无法识别");
+          return;
+        }
+        const mergedCourse = parsed.course;
+        setStore((prev) => {
+          const prevSrs = Array.isArray(prev.srs) ? prev.srs : [];
+          const prevKeys = new Set(prevSrs.map((it) => it.key));
+          const prevIds = new Set(prevSrs.map((it) => it.id));
+          const addSrs = parsed.srs.filter((s) => !prevKeys.has(s.key)).map((s, i) => (prevIds.has(s.id) ? Object.assign({}, s, { id: s.id + "_imp" + i }) : s));
+          return Object.assign({}, prev, {
+            activeCourseId: mergedCourse.id,
+            courses: [mergedCourse].concat(prev.courses).slice(0, 8),
+            srs: prevSrs.concat(addSrs).slice(0, 300),
+          });
+        });
+        setLearnImportText(""); setLearnImportOpen(false); setLearnImportError("");
+        const nextStage = mergedCourse.lastStudyStage && ["listen", "do", "feynman", "review"].includes(mergedCourse.lastStudyStage) ? mergedCourse.lastStudyStage : (mergedCourse.routeConfirmed ? "plan" : "plan");
+        setStage(nextStage);
+        setToast("已导入单课学习包「" + mergedCourse.title + "」：板书、进度、卡点与本课防忘安排已恢复" + (parsed.remappedCourseId ? "（因课程 id 相同已自动换新 id，原课保留）" : "（未覆盖任何原课程）") + "。");
+      };
+      const moveLessonDay = (lessonId, day) => {
+        const d = Math.max(1, Math.min(365, Math.round(Number(day) || 1)));
+        if (!activeCourse) return;
+        updateCourseLocal(activeCourse.id, (c) => Object.assign({}, c, {
+          lessons: c.lessons.map((l) => l.id === lessonId ? Object.assign({}, l, { day: d }) : l),
+          updatedAt: Date.now(),
+        }));
+      };
+
+      const renameLessonTitle = (lessonId, title) => {
+        if (!activeCourse || !title) return;
+        updateCourseLocal(activeCourse.id, (c) => Object.assign({}, c, {
+          lessons: c.lessons.map((l) => l.id === lessonId ? Object.assign({}, l, { title: String(title).slice(0, 120) }) : l),
+          updatedAt: Date.now(),
+        }));
+        setToast("节名已改（已备好的这节课板书内容不变）。");
+      };
+
+      const toggleDeferLesson = (blockId, toActive) => {
+        if (!activeCourse) return;
+        const cur = storeRef.current.courses.find((x) => x.id === activeCourse.id) || activeCourse;
+        const probed = boardMoveSprintBlock(cur, blockId, Boolean(toActive));
+        if (probed === cur) { setToast("这一块没找到、已开讲，或正课只剩这 1 节，没有挪动它。"); return; }
+        updateCourseLocal(activeCourse.id, (c) => boardMoveSprintBlock(c, blockId, Boolean(toActive)));
+        setToast(toActive ? "已把这一块挪进「先过」正课列表。" : "已把这一块放到「先放下」（它的第一步提示仍在小抄的「考前这一页」里）。");
+      };
+
+      const includeAllDeferred = (courseId) => {
+        updateCourseLocal(courseId, (c) => {
+          let cur = c;
+          for (let guard = 0; guard < 80; guard += 1) {
+            const list = cur.deferredLessons || [];
+            if (!list.length) break;
+            const next = boardMoveSprintBlock(cur, list[0].id, true);
+            if (next === cur || next.lessons.length === cur.lessons.length) break;
+            cur = next;
+          }
+          return cur;
+        });
+        setToast("已把「先放下」里没讲的块全部补回正课末尾。");
+      };
+
+      const addSupplementLesson = (courseId, text) => {
+        const c = storeRef.current.courses.find((x) => x.id === courseId);
+        if (!c || !text) return;
+        const lid = `${courseId}_sup_${Date.now().toString(36)}`;
+        const maxDay = Math.max(1, ...c.lessons.map((l) => Number(l.day) || 1));
+        const newLesson = {
+          id: lid, unit: "针对补讲", title: text.slice(0, 42), question: text.slice(0, 140),
+          goal: "把这一点讲到能独立讲清来龙去脉", kind: "idea", minutes: 15, day: maxDay,
+          points: [text.slice(0, 80)], firstStep: "先写出这个概念成立的前提或对应定义",
+          supplementFocus: text, manualAdded: true,
+        };
+        setStore((prev) => Object.assign({}, prev, {
+          activeCourseId: courseId,
+          courses: prev.courses.map((x) => x.id === courseId ? Object.assign({}, x, {
+            lessons: x.lessons.concat([newLesson]), activeLessonId: lid, routeConfirmed: true, updatedAt: Date.now(),
+          }) : x),
+        }));
+        setStage("listen");
+        setBoardErrorMap((prev) => Object.assign({}, prev, { [lid]: "" }));
+        window.setTimeout(() => ensureBoard(courseId, lid, false), 60);
+      };
+
+      const changeCourseStyleMode = (field, value) => {
+        if (!activeCourse) return;
+        updateCourseLocal(activeCourse.id, (c) => Object.assign({}, c, { [field]: value, updatedAt: Date.now() }));
+        const prepared = Object.keys(activeCourse.boards || {}).length;
+        const unprepared = Math.max(0, activeCourse.lessons.length - prepared);
+        setToast("已切换" + (field === "style" ? "讲法" : "学法") + "：已备好的 " + prepared + " 节板书保持原样不变；后续未备课的 " + unprepared + " 节按新设置生成（当前节要重备可点上方「重备本节」）。");
+      };
+
+      const restorePrevBoard = (lessonId) => {
+        updateCourseLocal(activeCourse.id, (c) => {
+          const old = c.boardPrev && c.boardPrev[lessonId];
+          if (!old) return c;
+          const cur = c.boards[lessonId];
+          return Object.assign({}, c, {
+            boards: Object.assign({}, c.boards, { [lessonId]: old }),
+            boardPrev: Object.assign({}, c.boardPrev, { [lessonId]: cur }),
+            updatedAt: Date.now(),
+          });
+        });
+        setToast("已恢复上一份板书（刚替换下来的这份也留在了可恢复备份里）。");
+      };
+
+      const applyBoardFix = (lessonId, blockIndex, latex, text) => {
+        if (!activeCourse) return;
+        updateCourseLocal(activeCourse.id, (c) => {
+          const fixes = Object.assign({}, c.corrections || {});
+          fixes[lessonId] = Object.assign({}, fixes[lessonId] || {}, { [String(blockIndex)]: { latex: String(latex || ""), text: String(text || ""), at: Date.now() } });
+          return Object.assign({}, c, { corrections: fixes, updatedAt: Date.now() });
+        });
+        setToast("已在原行下方写上订正，原行画红线留痕（导出讲义也会带上）。");
+      };
+
+      const revertBoardFix = (lessonId, blockIndex) => {
+        if (!activeCourse) return;
+        updateCourseLocal(activeCourse.id, (c) => {
+          const fixes = Object.assign({}, c.corrections || {});
+          const lessonFix = Object.assign({}, fixes[lessonId] || {});
+          delete lessonFix[String(blockIndex)];
+          fixes[lessonId] = lessonFix;
+          return Object.assign({}, c, { corrections: fixes, updatedAt: Date.now() });
+        });
+        setToast("已撤销这条订正，恢复只显示原行。");
+      };
+
+      const pushWrongCheckLocal = (course, item) => {
+        if (!course || !item || !item.question) return [];
+        const list = Array.isArray(course.wrongChecks) ? course.wrongChecks : [];
+        if (list.some((x) => x.question === item.question)) return list;
+        return [Object.assign({ key: "wc_" + Date.now().toString(36), lessonId: activeCourse ? activeCourse.id : "", lessonTitle: "" }, item)].concat(list).slice(0, 80);
+      };
+
+      const recordCheckAnswerForSrs = (info, b, blockIdx) => {
+        if (!activeCourse || !activeLesson) return;
+        const opts = Array.isArray(b.options) ? b.options.slice(0, 4).map((x) => String(x)) : [];
+        const ans = String(b.answer || "").trim();
+        setStore((prev) => {
+          let srsNext = prev.srs || [];
+          if (opts.length === 4 && /^[ABCD]$/.test(ans)) {
+            srsNext = boardSrsUpsertFromAnswer(srsNext, {
+              key: "check:" + activeCourse.id + ":" + activeLesson.id + ":" + blockIdx + ":" + String(b.question || "").slice(0, 40),
+              courseId: activeCourse.id, courseTitle: activeCourse.title, lessonId: activeLesson.id, lessonTitle: activeLesson.title,
+              blockIndex: blockIdx, question: b.question || "随堂题", options: opts, answer: ans, explanation: b.explanation || "",
+            }, Boolean(info.isCorrect), todayKey);
+          }
+          const newCourses = prev.courses.map((c) => {
+            if (c.id !== activeCourse.id) return c;
+            if (info.isCorrect) return c;
+            return Object.assign({}, c, { wrongChecks: pushWrongCheckLocal(c, { question: b.question || "随堂题", options: opts, answer: ans, explanation: b.explanation || "", lessonId: activeLesson.id, lessonTitle: activeLesson.title }) });
+          });
+          return Object.assign({}, prev, { courses: newCourses, srs: srsNext });
+        });
+        cwbEvidenceEmitBoardCheck(info, b, blockIdx, activeCourse, activeLesson);
+      };
+
+      const recordExtraAnswerForSrs = (ok, qz, lessonId, lessonTitle) => {
+        if (!activeCourse || !qz) return;
+        const opts = Array.isArray(qz.options) ? qz.options.slice(0, 4).map((x) => String(x)) : [];
+        const ans = String(qz.answer || "").trim();
+        setStore((prev) => {
+          let srsNext = prev.srs || [];
+          if (opts.length === 4 && /^[ABCD]$/.test(ans)) {
+            srsNext = boardSrsUpsertFromAnswer(srsNext, {
+              key: "extra:" + activeCourse.id + ":" + lessonId + ":" + String(qz.question || "").slice(0, 48),
+              courseId: activeCourse.id, courseTitle: activeCourse.title, lessonId, lessonTitle,
+              blockIndex: null, question: qz.question, options: opts, answer: ans, explanation: qz.explanation || "",
+            }, Boolean(ok), todayKey);
+          }
+          const newCourses = prev.courses.map((c) => {
+            if (c.id !== activeCourse.id || ok) return c;
+            return Object.assign({}, c, { wrongChecks: pushWrongCheckLocal(c, { question: qz.question, options: opts, answer: ans, explanation: qz.explanation || "", lessonId, lessonTitle }) });
+          });
+          return Object.assign({}, prev, { courses: newCourses, srs: srsNext });
+        });
+        cwbEvidenceEmitBoardExtra(ok, qz, lessonId, lessonTitle, activeCourse);
+      };
+
+      const gradeSrsCard = (id, isCorrect) => {
+        const cardSnapForEv = ((storeRef.current && storeRef.current.srs) || []).find((x) => x && x.id === id) || null;
+        setStore((prev) => Object.assign({}, prev, {
+          srs: boardSrsApplyReview(prev.srs || [], id, Boolean(isCorrect), todayKey),
+          activityLog: bumpTodayActivity(prev.activityLog, "reviewed", 0, isCorrect ? 1 : 0),
+        }));
+        cwbEvidenceEmitSrsReview(id, isCorrect, cardSnapForEv, activeCourse && activeCourse.id);
+      };
+
+      const onPointToFromBoard = (label) => {
+        setPointerLabel(label);
+        setToast(`已标记指着「${label.slice(0, 24)}」，切到「讲一遍」即可开讲。`);
+      };
+
+      const stepDoneFlags = activeCourse ? {
+        diag: Boolean(activeCourse.diag && !activeCourse.diag.skipped),
+        plan: Boolean(activeCourse.routeConfirmed),
+        listen: Boolean(activeCourse.completedLessonIds.length || (activeCourse.stageFlags && activeCourse.stageFlags.listen)),
+        do: Boolean(activeCourse.stageFlags && activeCourse.stageFlags.do),
+        feynman: Boolean(activeCourse.stageFlags && activeCourse.stageFlags.feynman),
+        review: Boolean(activeCourse.stageFlags && activeCourse.stageFlags.review),
+      } : {};
+
+      react.useEffect(() => {
+        if (!activeCourse || !activeLesson) return;
+        if (!["listen", "do", "feynman", "review"].includes(stage)) return;
+        const cid = activeCourse.id, lid = activeLesson.id, st = stage;
+        setStore((prev) => {
+          const cur = (prev.courses || []).find((c) => c.id === cid);
+          if (!cur || (cur.lastStudyStage === st && cur.activeLessonId === lid)) return prev;
+          return Object.assign({}, prev, {
+            courses: prev.courses.map((c) => c.id === cid ? Object.assign({}, c, { lastStudyStage: st, lastStudyAt: Date.now() }) : c),
+          });
+        });
+      }, [stage, activeCourse && activeCourse.id, activeLesson && activeLesson.id]);
+
+      const learningSpec = activeCourse ? boardCourseLearningSpec(activeCourse) : boardCourseLearningSpec({});
+      const progressInfo = activeCourse ? boardCourseProgressInfo(activeCourse) : { doneCount: 0, total: 0, percent: 0 };
+      const stepActiveId = stage === "welcome" ? "" : ((stage === "cheatsheet" || stage === "daily-review") ? (activeCourse ? "review" : "") : stage);
+
+      return h("div", { className: "cwb-bt-root", "data-bt-stage": stage, "data-active-course": activeCourse ? activeCourse.id : "" },
+        h("div", { className: "cwb-bt-head" },
+          h("div", null,
+            h("div", { className: "cwb-bt-kicker" }, "WB TUTOR · 白板导师（Grind 教学思路）"),
+            h("h1", { className: "cwb-bt-title" }, activeCourse && stage !== "welcome" ? activeCourse.title : "白板导师 · 私人家教"),
+            h("p", { className: "cwb-bt-sub" }, "摸底 → 排课 → 听课（逐行板书 / 先猜后画 / 圈哪讲哪）→ 动手（回得去板书）→ 讲一遍（原话标红）→ 回头补（只考卡点）。数据只存浏览器本地，不改台账。"),
+          ),
+          h("div", { className: "cwb-bt-row" },
+            h("button", { type: "button", className: `cwb-bt-btn cwb-bt-btn-sm${stage === "welcome" ? " is-on" : ""}`, "data-action": "go-welcome", onClick: () => { setStage("welcome"); setIntentNotice(""); } }, "⌂ 首页选课"),
+            h("span", { className: `cwb-bt-pill ${engine.llmAvailable ? "is-ok" : "is-warn"}`, title: engine.llmAvailable ? "宿主 LLM 可用" : "宿主 LLM 未就绪，可试离线示例或发到对话" },
+              engine.llmAvailable ? `AI 引擎就绪${engine.modelCount ? `（${engine.modelCount} 模型）` : ""}` : (engine.checked ? "AI 引擎未就绪" : "AI 引擎检测中…")),
+          ),
+        ),
+
+        h("div", { className: "cwb-bt-stepbar", role: "tablist", "aria-label": "白板六步流程（按当前课程学法标核心与可选）" },
+          ...BOARD_BT_STAGE_DEFS.map((st) => {
+            const active = stepActiveId === st.id;
+            const done = Boolean(stepDoneFlags[st.id]);
+            const optional = Boolean(activeCourse) && learningSpec.optionalStages.includes(st.id);
+            return h("button", {
+              key: st.id, type: "button", role: "tab", "aria-selected": active ? "true" : "false",
+              className: `cwb-bt-step${active ? " is-active" : ""}${done ? " is-done" : ""}${optional && !active ? " is-optional" : ""}`,
+              "data-bt-step": st.id, "data-bt-optional": optional ? "1" : "0",
+              title: optional ? st.hint + "（对当前这门课为可选环节，不强制；仍可随时点）" : st.hint,
+              onClick: () => onGoStage(st.id),
+            },
+              h("span", { className: "cwb-bt-step-idx" }, done && !active ? "✓" : String(st.idx)),
+              h("span", null, st.label + (optional && !active ? "·可选" : "")),
+            );
+          }),
+        ),
+
+        activeCourse && stage !== "welcome" ? h("div", { className: "cwb-bt-flow-strip", "data-board-flow-strip": learningSpec.flowKey },
+          h("div", { className: "cwb-bt-flow-strip-main" },
+            h("span", { className: "cwb-bt-flow-strip-tag" }, `本课主线 · ${learningSpec.flowLabel} × ${learningSpec.modeLabel}`),
+            h("span", null, h(WbBoardFlowLessonCount, { course: activeCourse, progressInfo }), ` ${learningSpec.stageNote}`),
+          ),
+          stage === "review" ? null : h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", "data-action": "flow-open-practice", onClick: () => { setPracticeTab("stuck"); setStage("review"); } }, "去练习复习中心 →"),
+        ) : null,
+
+        h(BoardBreadcrumb, {
+          course: activeCourse, lesson: activeLesson, stage, dueCount: dueSrsItems.length,
+          onHome: () => { setStage("welcome"); setIntentNotice(""); },
+          onCoursePage: () => { if (activeCourse) setStage("plan"); else setStage("welcome"); },
+          onLessonPage: () => { onGoStage("listen"); },
+          onOpenDailyReview: openDailyReview,
+        }),
+
+        toast ? h("div", { className: /失败|出错|异常/.test(toast) ? "cwb-bt-err" : "cwb-bt-notice", "data-board-toast": "true", role: /失败|出错|异常/.test(toast) ? "alert" : "status" }, toast) : null,
+
+        stage === "welcome" ? h(BoardWelcomeView, {
+          store, activeCourse,
+          topicInput, setTopicInput, goal, setGoal, styleKey, setStyleKey, modeKey, setModeKey,
+          weakPoints: props.weakPoints || [], weakSubjectLabel: props.activeSubject || "",
+          intentNotice, busy, error: globalError, onClearError: () => setGlobalError(""),
+          llmAvailable: engine.checked ? engine.llmAvailable : null, llmModelCount: engine.modelCount, onAskAI: props.onAskAI,
+          onStartDiagnose: () => startDiagnose({ topic: topicInput, goal, style: styleKey, mode: modeKey, diagPath, subMode: goal === "复习备考" ? examSub : "normal", budgetHours, paperProfile: { purpose: paperPurpose, familiarity: paperFam, timeText: paperTime }, materialText }, null),
+          onPlanDirect: () => {
+            const t = topicInput.trim();
+            if (!t) { setGlobalError("请先填写想学的主题，或点击下方内置离线示例课。"); return; }
+            setGlobalError("");
+            runPlan({ topic: t, goal, style: styleKey, mode: modeKey, subMode: goal === "复习备考" ? examSub : "normal", budgetHours, paperProfile: { purpose: paperPurpose, familiarity: paperFam, timeText: paperTime }, materialText }, { correct: 0, total: 0, wrongConcepts: [], details: [], skipped: true }, null);
+          },
+          onLoadDemo: loadDemo,
+          onResumeCourse: (cid) => {
+            const c = storeRef.current.courses.find((x) => x.id === cid);
+            if (!c) return;
+            setStore((prev) => Object.assign({}, prev, { activeCourseId: cid }));
+            const r = boardResolveResumeTarget(c);
+            if (r.stage !== "plan" && r.lessonId) openLessonIn(c.id, r.lessonId, r.stage);
+            else { setStage("plan"); setPlanError(""); }
+          },
+          onDeleteCourse: deleteCourse,
+          diagPath, onDiagPathChange: setDiagPath,
+          onSelectGoal: (g) => {
+            setGoal(g);
+            if (g === "复习备考") setDiagPath(examSub === "sprint" ? "fresh" : "recall");
+            else setDiagPath("fresh");
+          },
+          examSub, onExamSubChange: (sub) => {
+            setExamSub(sub);
+            if (sub === "sprint") setDiagPath("fresh");
+            else if (goal === "复习备考") setDiagPath("recall");
+          },
+          budgetHours, onBudgetHoursChange: (v) => setBudgetHours(Math.max(0.5, Math.min(72, Number(v) || 0.5))),
+          paperPurpose, onPaperPurposeChange: setPaperPurpose, paperFam, onPaperFamChange: setPaperFam, paperTime, onPaperTimeChange: setPaperTime,
+          materialText, onMaterialTextChange: setMaterialText,
+          homeHeader: h(BoardHomeStrip, {
+            todayKey, activity: (store.activityLog && store.activityLog[todayKey]) || null,
+            course: activeCourse || (courses.length ? courses.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[0] : null),
+            dueItems: dueSrsItems, srsTotal: (store.srs || []).length,
+            onResumeLast: () => {
+              const target = activeCourse || (courses.length ? courses.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[0] : null);
+              if (!target) return;
+              setStore((prev) => Object.assign({}, prev, { activeCourseId: target.id }));
+              const r = boardResolveResumeTarget(target);
+              if (r.stage !== "plan" && r.lessonId) openLessonIn(target.id, r.lessonId, r.stage);
+              else { setStage("plan"); setPlanError(""); }
+            },
+            onOpenCoursePage: () => { setStage(activeCourse && activeCourse.routeConfirmed ? "plan" : "plan"); },
+            onStartDailyReview: openDailyReview,
+          }),
+          store, importOpen, importText, importError,
+          onToggleImport: () => { setImportOpen(!importOpen); setImportError(""); },
+          onImportTextChange: (t) => { setImportText(t); setImportError(""); },
+          onConfirmImport: confirmImportPack,
+          learnImportOpen, learnImportText, learnImportError,
+          onToggleLearnImport: () => { setLearnImportOpen(!learnImportOpen); setLearnImportError(""); },
+          onLearnImportTextChange: (t) => { setLearnImportText(t); setLearnImportError(""); },
+          onConfirmLearnImport: confirmImportCourseLearnPack,
+          onRestoreTrash: restoreTrashCourse,
+          onOpenCheatForCourse: (cid) => openCheatForCourse(cid, "welcome"),
+          onShareCoursePack: shareCoursePack,
+          onShareCourseLearnPack: exportCourseLearnPack,
+        }) : null,
+
+        stage === "diag" ? h(BoardDiagView, {
+          draft, activeCourse, busy,
+          onSelectDiag: (qid, letter) => setDraft((prev) => prev ? Object.assign({}, prev, { answers: Object.assign({}, prev.answers, { [qid]: letter }) }) : prev),
+          onSubmitDiagnose: (d) => submitDiagnosisDraft(d, false),
+          onSkipFromDiag: (d) => submitDiagnosisDraft(d, true),
+          onRetryDiagnose: (d) => startDiagnose(d, d.replaceCourseId),
+          onRecallText: recallSetText, onRecallBucket: recallSetBucket, onRecallForgot: recallMarkForgot, onRecallRestFuzzy: recallRestFuzzy,
+          onBackWelcome: () => setStage("welcome"),
+          onReDiagnoseCourse: (c) => startDiagnose({ topic: c.topic, goal: c.goal, style: c.style, mode: c.mode }, c.offlineDemo ? null : c.id),
+        }) : null,
+
+        stage === "plan" ? h(BoardPlanView, {
+          course: activeCourse, busy, error: planError,
+          onMoveLesson: moveLesson, onRemoveLesson: removeLesson, onAddLesson: addLesson, onAdjustPlan: adjustPlan,
+          onConfirmPlan: confirmPlan,
+          onBackWelcome: () => setStage("welcome"),
+          onReDiagnoseCourse: (c) => startDiagnose({ topic: c.topic, goal: c.goal, style: c.style, mode: c.mode, diagPath: c.recallCourse ? "recall" : "fresh" }, c.offlineDemo ? null : c.id),
+          onSetLessonDay: moveLessonDay,
+          onRenameLesson: renameLessonTitle,
+          onToggleDeferLesson: toggleDeferLesson,
+          onIncludeAllDeferred: () => activeCourse && includeAllDeferred(activeCourse.id),
+          onAddSupplement: addSupplementLesson,
+          pendingAdjust, onApplyAdjust: applyPendingAdjust, onCancelAdjust: () => setPendingAdjust(null),
+          onOpenCheatSheet: () => activeCourse && openCheatForCourse(activeCourse.id, "plan"),
+          onExportPack: shareCoursePack,
+        }) : (stage === "plan" ? h("div", { className: "cwb-bt-card" }, "还没有待排的课程，请回首页输入主题。") : null),
+
+        (stage === "listen" || stage === "do") ? (
+          activeCourse && activeLesson ? h("div", { className: "cwb-bt-lesson-shell" },
+            h("aside", { className: "cwb-bt-side", "data-board-sidebar": "true" },
+              h("div", { className: "cwb-bt-side-title" },
+                h("span", null, `课程目录（${activeCourse.lessons.length} 节）`),
+                h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: () => setStage("plan") }, "路线"),
+              ),
+              h("div", { className: "cwb-bt-side-list" },
+                ...(() => {
+                  const items = [];
+                  const seenUnits = [];
+                  activeCourse.lessons.forEach((l, idx) => {
+                    if (!seenUnits.includes(l.unit)) {
+                      seenUnits.push(l.unit);
+                      items.push(h("div", { key: `u_${l.unit}_${idx}`, className: "cwb-bt-side-unit" }, l.unit));
+                    }
+                    const done = (activeCourse.completedLessonIds || []).includes(l.id);
+                    const isOn = activeLesson.id === l.id;
+                    items.push(h("button", {
+                      key: l.id, type: "button", className: `cwb-bt-side-item${isOn ? " is-active" : ""}${done ? " is-done" : ""}`,
+                      "data-side-lesson": l.id, title: l.question || l.title,
+                      onClick: () => openLessonIn(activeCourse.id, l.id, stage === "do" ? "do" : "listen"),
+                    }, h("span", { className: "cwb-bt-side-dot" }, done ? "✓" : String(idx + 1)), h("span", null, l.title)));
+                  });
+                  return items;
+                })(),
+              ),
+              activeCourse && activeLesson ? h(WbBoardLessonEvidenceBar, { course: activeCourse, lesson: activeLesson, progressInfo, onUncomplete: async (cid, lid, opts) => { uncommitLessonCompletion(cid, lid, opts); }, onConfirmLocal: (cid, lid) => { commitLessonCompletion(cid, lid, { skipEvent: true }); } }) : null,
+            ),
+            h(BoardLessonView, {
+              course: activeCourse, lesson: activeLesson, board: activeBoard,
+              boardLoading: Boolean(boardLoadingMap[activeLesson.id]), boardError: boardErrorMap[activeLesson.id] || "",
+              scopeMode: stage === "do" ? "do" : "listen",
+              llmAvailable: engine.llmAvailable, surface, onToggleSurface: () => {
+                const ns = surface === "dark" ? "paper" : "dark";
+                setSurface(ns);
+                try { window.localStorage.setItem("dsh-control-workbench.board-surface", ns); } catch { /* ignore */ }
+              },
+              jumpRequest, onAskAI: props.onAskAI,
+              onRetryBoard: (force) => ensureBoard(activeCourse.id, activeLesson.id, force !== false),
+              onLoadOfflineBoard: () => {
+                const sampleCourse = boardTutorSampleCourse("gd");
+                const sampleLesson = Object.assign({}, activeLesson, { title: activeLesson.title });
+                const b = boardTutorSampleBoardForLesson(Object.assign({}, sampleCourse, { demoKind: "gd" }), sampleLesson);
+                setStore((prev) => Object.assign({}, prev, {
+                  courses: prev.courses.map((c) => c.id === activeCourse.id ? Object.assign({}, c, { boards: Object.assign({}, c.boards, { [activeLesson.id]: Object.assign({}, b, { intro: "【示例板书 · 非 AI 生成】（用于展示白板交互，非本课 AI 备课结果）" }) }) }) : c),
+                }));
+                setBoardErrorMap((prev) => Object.assign({}, prev, { [activeLesson.id]: "" }));
+              },
+              onOpenLesson: (lid) => openLessonIn(activeCourse.id, lid, "listen"),
+              onGoStage,
+              onBackPlan: () => setStage("plan"),
+              onAddStuck: (sp) => addStuckToCourse(activeCourse.id, sp),
+              onPointTo: onPointToFromBoard,
+              onTouchStage: (flag) => touchStageFlag(activeCourse.id, flag),
+              onMarkLessonDone: handleMarkLessonDone,
+              onCompleteAndNext: () => completeLessonAndNext(activeCourse.id, activeLesson.id),
+              progressRef: boardRevealedProgressRef,
+              onCopyMarkdown: copyMarkdown,
+              busy, isPanelVisible: props.visible !== false,
+              skipPredictPref: Boolean(store.prefs && store.prefs.skipPredict),
+              onToggleSkipPredict: (val) => setStore((prev) => Object.assign({}, prev, { prefs: Object.assign({}, prev.prefs || {}, { skipPredict: Boolean(val) }) })),
+              onSetCoursePace: (v) => updateCourseLocal(activeCourse.id, (c) => Object.assign({}, c, { pace: v })),
+              onChangeCourseStyleMode: changeCourseStyleMode,
+              onReprepareLesson: (lid) => ensureBoard(activeCourse.id, lid, true),
+              onRestorePrevBoard: restorePrevBoard,
+              onOpenCheatSheet: () => openCheatForCourse(activeCourse.id, "listen"),
+              onApplyBoardFix: applyBoardFix,
+              onRevertBoardFix: revertBoardFix,
+              onRecordCheckAnswer: recordCheckAnswerForSrs,
+              onRecordExtraAnswer: recordExtraAnswerForSrs,
+              onFinishRecallLesson: finishRecallLesson,
+            }),
+          ) : h("div", { className: "cwb-bt-card" },
+            "当前还没有已选课程。",
+            h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm is-primary", style: { marginLeft: 10 }, onClick: () => setStage("welcome") }, "回首页选课"),
+          )
+        ) : null,
+
+        stage === "feynman" ? (
+          activeCourse && activeLesson ? h("div", { className: "cwb-bt-lesson-shell" },
+            h("aside", { className: "cwb-bt-side" },
+              h("div", { className: "cwb-bt-side-title" }, "当前这节课"),
+              h("div", { style: { fontSize: 13, fontWeight: 650, lineHeight: 1.4 } }, activeLesson.title),
+              h("div", { className: "cwb-bt-muted", style: { marginTop: 6 } }, activeLesson.goal || ""),
+              h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", style: { marginTop: 10, width: "100%" }, onClick: () => setStage("listen") }, "↩ 回到听课"),
+            ),
+            h(BoardFeynmanPanel, {
+              course: activeCourse, lesson: activeLesson, board: activeBoard,
+              pointerLabel, onAddStuck: (sp) => addStuckToCourse(activeCourse.id, sp),
+              onCompleteAndNext: () => completeLessonAndNext(activeCourse.id, activeLesson.id),
+              onFeynmanDone: (verdict, feynmanData, feynmanSpeech) => {
+                cwbEvidenceEmitLegacyFeynman(verdict, feynmanData, feynmanSpeech, activeCourse, activeLesson);
+                touchStageFlag(activeCourse.id, "feynman");
+                setToast(`导师已批改你的讲解（结论：${verdict}）。错误与漏讲已记入「回头补」。`);
+              },
+              onAskAI: props.onAskAI, onGoStage,
+            }),
+          ) : h("div", { className: "cwb-bt-card" }, "请先回首页选一门课，或进入「听课」。")
+        ) : null,
+
+        stage === "review" ? (
+          activeCourse ? h("div", { className: "cwb-bt-lesson-shell", "data-review-shell": "true" },
+            h("aside", { className: "cwb-bt-side", "data-board-sidebar": "true" },
+              h("div", { className: "cwb-bt-side-title" },
+                h("span", null, `课程目录（${activeCourse.lessons.length} 节）`),
+                h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm", onClick: () => setStage("plan") }, "路线"),
+              ),
+              h("div", { className: "cwb-bt-side-list" },
+                ...(() => {
+                  const items = [];
+                  const seenUnits = [];
+                  activeCourse.lessons.forEach((l, idx) => {
+                    if (!seenUnits.includes(l.unit)) {
+                      seenUnits.push(l.unit);
+                      items.push(h("div", { key: `ru_${l.unit}_${idx}`, className: "cwb-bt-side-unit" }, l.unit));
+                    }
+                    const done = (activeCourse.completedLessonIds || []).includes(l.id);
+                    const isOn = activeLesson && activeLesson.id === l.id;
+                    items.push(h("button", {
+                      key: l.id, type: "button", className: `cwb-bt-side-item${isOn ? " is-active" : ""}${done ? " is-done" : ""}`,
+                      "data-side-lesson": l.id, title: (l.question || l.title) + "（点击回这节听课）",
+                      onClick: () => openLessonIn(activeCourse.id, l.id, "listen"),
+                    }, h("span", { className: "cwb-bt-side-dot" }, done ? "✓" : String(idx + 1)), h("span", null, l.title)));
+                  });
+                  return items;
+                })(),
+              ),
+              h(WbBoardSidebarProgressBar, {
+                key: "bt-side-progress-ev", course: activeCourse, lesson: activeLesson || {}, progressInfo,
+                stuckCount: (activeCourse.stuckPoints || []).filter((s) => !s.resolvedByUser).length,
+                dueSrsCount: dueSrsItems.length,
+              }),
+              h(WbBoardLessonEvidenceBar, { course: activeCourse, lesson: activeLesson || {}, progressInfo, onUncomplete: async (cid, lid, opts) => { uncommitLessonCompletion(cid, lid, opts); }, onConfirmLocal: (cid, lid) => { commitLessonCompletion(cid, lid, { skipEvent: true }); } }),
+            ),
+            h("div", { style: { minWidth: 0, display: "flex", flexDirection: "column", gap: 10 } },
+              h(WbBoardGateStep6Card, { key: "ev-step6-gate-" + activeCourse.id + "-" + (activeLesson ? activeLesson.id : ""), course: activeCourse, lesson: activeLesson || null, board: activeBoard, onNavigateLesson: (lid, st) => openLessonIn(activeCourse.id, lid, st || "listen") }),
+              h(BoardPracticeHub, {
+              course: activeCourse, lesson: activeLesson, todayKey,
+              allSrs: store.srs || [], tab: practiceTab, onTabChange: setPracticeTab,
+              onJumpToStuck: jumpToStuck, onResolveStuck: resolveStuck, onQuizDone, onAskAI: props.onAskAI,
+              onGradeSrs: gradeSrsCard, onRecordExtraAnswer: recordExtraAnswerForSrs,
+              onGoLesson: () => openLessonIn(activeCourse.id, activeLesson.id, "listen"),
+              onCopyCheat: (md) => copyTextWithMsg(md, "已复制整门课小抄（含遮挡自测纯文本与考前这一页）。"),
+            }),
+            ),
+          ) : h("div", { className: "cwb-bt-card" },
+            "还没有选中的课程，所以也没有属于它的练习与复习清单。",
+            h("button", { type: "button", className: "cwb-bt-btn cwb-bt-btn-sm is-primary", style: { marginLeft: 10 }, onClick: () => setStage("welcome") }, "回首页"),
+          )
+        ) : null,
+
+        stage === "cheatsheet" ? (
+          cheatCourse ? h(BoardCheatSheetView, {
+            course: cheatCourse,
+            onBack: () => { setStage((cheatView && cheatView.backStage) || "welcome"); setCheatView(null); },
+            onGoLesson: () => { openLessonIn(cheatCourse.id, cheatCourse.activeLessonId || cheatCourse.lessons[0].id, "listen"); },
+            onCopy: (md) => copyTextWithMsg(md, "已复制整门课小抄（含遮挡自测纯文本与考前这一页）。"),
+          }) : h("div", { className: "cwb-bt-card" }, "还没有选中的课程，先回首页选一门。")
+        ) : null,
+
+        stage === "daily-review" ? h(BoardDailyReviewView, {
+          todayKey, items: reviewSessionItems, totalCount: (store.srs || []).length, resetNonce: dailyReviewResetNonce,
+          onGrade: gradeSrsCard,
+          onBack: () => setStage(reviewBackRef.current || "welcome"),
+        }) : null,
+      );
+    }
+    /* === BOARD TUTOR UI_B END === */
+    /* === BOARD TUTOR END === */
+
+    function BoardResumeDockCard(props) {
+      let summary = null;
+      try {
+        const raw = window.localStorage.getItem("dsh-control-workbench.board-tutor.v1");
+        summary = boardBuildResumeDockSummary(raw, boardLocalDayKey());
+      } catch { summary = null; }
+      if (!summary) return null;
+      const openBoard = (intent) => {
+        if (typeof props.onOpenBranch === "function") props.onOpenBranch("board", Object.assign({}, intent || {}));
+      };
+      const hasActionableCourse = summary.hasCourse && !summary.allDone;
+      return h("section", { className: "cwb-board-dock", "data-board-resume-dock": "true", "aria-label": "白板课程接力" },
+        h("div", { className: "cwb-board-dock-main" },
+          h("div", { className: "cwb-board-dock-kicker" }, "白板导师 · 接着上次进度（只读本机白板记录，不改学习台账与计划）"),
+          h("div", { className: "cwb-board-dock-title" },
+            summary.courseTitle,
+            summary.hasCourse ? h("span", { className: "cwb-board-dock-meta" }, `${summary.flowLabel} · 已学完 ${summary.doneCount}/${summary.total} 节`) : null,
+          ),
+          hasActionableCourse ? h("div", { className: "cwb-board-dock-sub" },
+            `上次停在第 ${summary.lessonIndex} 节「${summary.lessonTitle}」 · ${summary.resumeLabel}` + (summary.pendingStuckCount ? ` · 待考卡点 ${summary.pendingStuckCount} 处` : "")) : null,
+          summary.allDone && summary.hasCourse ? h("div", { className: "cwb-board-dock-sub" }, "这门课的路线已全部学完；复习旧题防回生或小抄自测可继续在这里接。") : null,
+        ),
+        h("div", { className: "cwb-board-dock-actions" },
+          hasActionableCourse ? h("button", {
+            type: "button", className: "cwb-board-dock-primary", "data-action": "dock-resume-course",
+            onClick: () => openBoard({ courseId: summary.courseId, targetStage: "resume" }),
+          }, "接着学这一节 →") : null,
+          summary.dueSrsCount > 0 ? h("button", {
+            type: "button", className: hasActionableCourse ? "cwb-board-dock-secondary" : "cwb-board-dock-primary", "data-action": "dock-open-srs",
+            onClick: () => openBoard({ action: "daily-review" }),
+          }, `今日到期回顾（${summary.dueSrsCount} 题）→`) : null,
+        ),
+      );
+    }
+
     function WbKnowledgeHub(props) {
       const p = props || {};
+      const evState = useCwbEvidence();
       const catalog = p.catalog || {};
       const resources = catalog.resources || {};
       const videos = Array.isArray(catalog.videos && catalog.videos.videos) ? catalog.videos.videos : [];
@@ -51292,7 +62368,21 @@ const overviewChoice = videoResumeChoice(videos);
       const vibeLessons = v65MergeVibeLessons(catalog.vibe && Array.isArray(catalog.vibe.lessons) ? catalog.vibe.lessons : [], v65ReadVibeStudio());
       const progress = vibeReadProgress();
       const weakTop = Array.isArray(p.weakPoints) ? p.weakPoints : [];
-      const points = v88CollectHubPoints(catalog, weakTop, p.activeSubject);
+      const baseHubPoints = v88CollectHubPoints(catalog, weakTop, p.activeSubject);
+      const hubEvMode = (evState.settings && evState.settings.mode) || "evidence";
+      const points = (() => {
+        const mbp = (evState.derived && evState.derived.masteryByKp) || {};
+        const merged = baseHubPoints.slice();
+        const normT = (s) => String(s || "").toLowerCase().replace(/\s+/g, "");
+        for (const k of Object.keys(mbp)) {
+          const m = mbp[k];
+          if (!m || !m.title) continue;
+          const subj = (m.path && m.path[0]) || "";
+          const exists = merged.some((it) => normT(it.title) === normT(m.title));
+          if (!exists) merged.push({ key: "evkp:" + m.kpKey, title: m.title, subject: subj || p.activeSubject || "证据知识点", kind: "knowledge-point", chapter: (m.path && m.path[1]) || "", status: m.levelLabel, fromEvidence: true });
+        }
+        return merged;
+      })();
       const [query, setQuery] = react.useState("");
       const [selectedKey, setSelectedKey] = react.useState("");
       const [wrongContent, setWrongContent] = react.useState("");
@@ -51326,6 +62416,7 @@ const overviewChoice = videoResumeChoice(videos);
       const hubTested = Boolean(hubStat && ((Number(hubStat.right) || 0) + (Number(hubStat.wrong) || 0)) > 0);
       const mastery = selected ? (hubTested ? `页内练习已作答：对 ${Number(hubStat.right) || 0} / 错 ${Number(hubStat.wrong) || 0}（自测记录，不等同于掌握）` : (selected.kind === "薄弱点" ? selected.status : (selected.lesson && progress && progress.completedAt && progress.completedAt[selected.lesson.id] ? "已完成微课" : "未测 / 无练习记录"))) : "";
       const openIntent = (id, intent) => { if (typeof p.onOpenBranch === "function") p.onOpenBranch(id, intent || null); };
+      const selMastery = selected ? (cwbEvFindKpForPoint(evState.derived.masteryByKp, { title: selected.title, subject: selected.subject }) || { level: 0, levelLabel: CWB_EV_LEVELS[0].label, confirmed: true }) : { level: 0, levelLabel: CWB_EV_LEVELS[0].label, confirmed: true };
       return h("section", { className: "cwb-v86-hub", "aria-label": "知识点中心" },
         h("header", { className: "cwb-v86-hub-head" },
           h("div", null,
@@ -51340,20 +62431,34 @@ const overviewChoice = videoResumeChoice(videos);
         ),
         filtered.length ? h("div", { className: "cwb-v86-hub-layout" },
           h("div", { className: "cwb-v86-hub-list", role: "list" },
-            filtered.map((item) => h("button", {
-              key: item.key, type: "button", role: "listitem",
-              className: `cwb-v86-hub-card${selected && selected.key === item.key ? " is-on" : ""}`,
-              "data-point-key": item.key,
-              onClick: () => setSelectedKey(item.key),
-            },
-              h("b", null, item.title),
-              h("span", null, `${item.subject} · ${item.kind === "vibe" ? "微课" : item.kind === "video" ? "网课" : item.kind === "map" ? "导图" : item.kind === "note" ? "笔记" : "薄弱点"}`),
-            )),
+            filtered.map((item) => {
+              const hm = cwbEvFindKpForPoint(evState.derived.masteryByKp, { title: item.title, subject: item.subject });
+              const hlv = hm ? hm.level : 0;
+              const hOk = hm ? hm.confirmed !== false : true;
+              return h("button", {
+                key: item.key, type: "button", role: "listitem",
+                className: `cwb-v86-hub-card${selected && selected.key === item.key ? " is-on" : ""}`,
+                "data-point-key": item.key,
+                "data-ev-kp-key": hm ? hm.kpKey : "",
+                "data-mastery-level": hubEvMode === "legacy" ? undefined : String(hlv),
+                "data-mastery-source": hubEvMode,
+                style: hubEvMode !== "legacy" ? { borderLeft: "3px solid " + (hOk ? cwbEvLevelColor(hlv) : "#f59e0b"), ...(hOk ? {} : { borderStyle: "dashed" }) } : undefined,
+                onClick: () => setSelectedKey(item.key),
+              },
+                h("b", null, item.title),
+                h("span", null, `${item.subject} · ${item.kind === "vibe" ? "微课" : item.kind === "video" ? "网课" : item.kind === "map" ? "导图" : item.kind === "note" ? "笔记" : item.kind === "knowledge-point" ? "证据节点" : "薄弱点"}`),
+                hubEvMode !== "legacy" ? h("span", { style: { fontSize: 11, fontWeight: 650, color: hOk ? cwbEvLevelColor(hlv) : "#d97706" } }, hOk ? ("五级 · " + CWB_EV_LEVELS[hlv].label) : "待确认 · 未计入") : null,
+              );
+            }),
           ),
           selected ? h("article", { className: "cwb-v86-hub-detail", "data-point": selected.key },
             h("span", { className: "cwb-v86-kicker" }, `${selected.subject} · ${selected.kind === "vibe" ? "微课" : selected.kind === "video" ? "网课" : selected.kind === "map" ? "导图" : selected.kind === "note" ? "笔记" : "薄弱点"}`),
             h("h3", null, selected.title),
-            h("p", { className: "cwb-v86-hub-mastery" }, `掌握状态：${mastery}`),
+            h("p", { className: "cwb-v86-hub-mastery", "data-hub-mastery-p": "true", "data-mastery-level": hubEvMode === "legacy" ? undefined : String(selMastery.level), "data-mastery-source": hubEvMode, style: hubEvMode !== "legacy" && !selMastery.confirmed ? { border: "1px dashed #f59e0b", padding: "4px 6px", borderRadius: 6 } : undefined },
+  hubEvMode === "legacy" ? `掌握状态：${mastery}` : (hubEvMode === "compare" ? `掌握状态：${mastery} ｜ 五级对照：${selMastery.confirmed ? selMastery.levelLabel : "待确认（未计入）"}` : `掌握状态（五级派生）：${selMastery.confirmed ? selMastery.levelLabel : "待确认（未计入统计）"}`),
+),
+            h(WbKpEvidenceTimeline, { key: "kp-evidence-timeline", point: { title: selected.title, subject: selected.subject, kind: selected.kind } }),
+            h("div", { style: { margin: "6px 0 10px" } }, h("button", { type: "button", "data-hub-board-entry": "true", style: { border: "1px solid rgba(217,119,6,.45)", background: "rgba(217,119,6,.12)", color: "inherit", borderRadius: 8, padding: "6px 11px", fontSize: 12.5, fontWeight: 650, cursor: "pointer" }, onClick: () => openIntent("board", { topic: selected.title }) }, "✎ 用白板导师学这个（摸底→排课→逐行板书）→")),
             h("div", { className: "cwb-v86-hub-sections" },
               h("div", null, h("b", null, "讲解"), lessonSteps.length
                 ? h("ul", null, lessonSteps.slice(0, 5).map((step, idx) => h("li", { key: idx }, String(step.title || step.name || step || "").slice(0, 100))))
@@ -51447,6 +62552,8 @@ const overviewChoice = videoResumeChoice(videos);
         minutes: 0, evidence: "", primaryLabel: "刷新今日数据",
       };
       const [detailOpen, setDetailOpen] = react.useState(false);
+      const evState = useCwbEvidence();
+      const evMasteryMode = (evState.settings && evState.settings.mode) || "evidence";
       const updatedAt = Number(state.updatedAt) || 0;
       const updatedDate = updatedAt ? new Date(updatedAt) : null;
       const updatedTime = updatedDate && !isNaN(updatedDate.getTime())
@@ -51459,6 +62566,7 @@ const overviewChoice = videoResumeChoice(videos);
       const evidence = metrics.evidence || {};
       const evKeys = ["mastery", "review_completion", "wrong_pass_rate", "coverage"];
       const evLabel = { mastery: "复习掌握项", review_completion: "复习完成率", wrong_pass_rate: "错题过关率", coverage: "考纲覆盖率" };
+      const cockpitFocusPoint = cwbEvPickSurfaceFocusPoint(evState.derived.masteryByKp, "");
       const evValue = (key) => {
         const item = evidence[key];
         if (item && item.value !== null && item.value !== undefined) {
@@ -51533,17 +62641,41 @@ const overviewChoice = videoResumeChoice(videos);
           h("button", { type: "button", className: `cwb-v86-loadbtn${reduced ? " is-on" : ""}`, onClick: () => { if (typeof p.onToggleLoad === "function") p.onToggleLoad(); } },
             reduced ? `↩ 取消降载（当前目标 ${targetGoal} 分钟）` : "⇩ 今天只做一半"),
         ),
-        h("div", { className: "cwb-v86-evidence", "aria-label": "学习证据指标" },
+        h("div", { className: "cwb-v86-evidence", "aria-label": "学习证据指标", "data-mastery-source": evMasteryMode },
           evKeys.map((key) => {
             const raw = evidence[key];
             const value = evValue(key);
             const sample = raw && raw.sample !== undefined ? raw.sample : 0;
-            return h("div", { key, className: "cwb-v86-ev", "data-evidence": key, title: evNote(key) },
+            const evC = (evState.derived && evState.derived.cockpit && evState.derived.cockpit[key]) || null;
+            const evValText = evC && evC.value !== null && evC.value !== undefined ? (evC.value + "%") : "—";
+            const legacyText = ready ? value : "—";
+            const showEv = evMasteryMode !== "legacy" && Boolean(evC);
+            const bigText = evMasteryMode === "legacy" ? legacyText : (showEv ? evValText : legacyText);
+            const noteText = evMasteryMode === "compare"
+              ? (`五级 ${showEv ? evValText : "—"} ｜ 旧 ${legacyText}`)
+              : (evMasteryMode === "evidence" && showEv ? ((evC.detail || evC.note || "事件重放")) : (ready ? `${evNote(key)}${sample ? ` · 样本 ${sample}` : ""}` : "读取中"));
+            return h("div", {
+              key, className: "cwb-v86-ev", "data-evidence": key,
+              title: evMasteryMode !== "legacy" && evC ? (evC.note || evC.detail || "") : evNote(key),
+              "data-mastery-source": evMasteryMode,
+              "data-ev-value": evC && evC.value !== null && evC.value !== undefined ? String(evC.value) : "",
+            },
               h("span", null, evLabel[key]),
-              h("b", null, ready ? value : "—"),
-              h("small", null, ready ? `${evNote(key)}${sample ? ` · 样本 ${sample}` : ""}` : "读取中"),
+              h("b", null, bigText),
+              h("small", null, noteText),
+              evMasteryMode !== "legacy"
+                ? h("button", {
+                    type: "button", "data-action": "cockpit-cell-evidence", "data-cockpit-key": key,
+                    style: { marginTop: 4, fontSize: 11, border: 0, background: "transparent", color: "inherit", textDecoration: "underline", cursor: "pointer", opacity: 0.8, padding: 0 },
+                    onClick: (e) => { e.stopPropagation(); cwbEvOpenMasteryModal({ scope: "cockpit-cell", metricKey: key, label: evLabel[key], legacyText: legacyText }); },
+                  }, "看支撑证据")
+                : null,
             );
           }),
+        ),
+        h("div", { className: "cwb-kp-focus-strip", "data-cockpit-kp-strip": "true", style: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, margin: "8px 0 2px", fontSize: 12 } },
+          h("span", { style: { opacity: 0.85 } }, "同一知识点五级对照（事件重放） · 当前焦点："),
+          h(WbKpLevelBadge, { point: cockpitFocusPoint, surface: "cockpit" }),
         ),
         h("details", { className: "cwb-v86-detail", open: detailOpen, onToggle: (event) => setDetailOpen(Boolean(event.currentTarget.open)) },
           h("summary", null, "查看今日口径、来源与次要统计"),
@@ -51595,8 +62727,9 @@ const overviewChoice = videoResumeChoice(videos);
         } catch { /* 忽略本机存储失败 */ }
         return WB_BRANCHES.some((item) => item.id === initialRef.current) ? initialRef.current : null;
       });
-      const [visited, setVisited] = react.useState(() => (initialRef.current === "home" || initialRef.current === "schedule" ? [] : [initialRef.current]));
+      const [visited, setVisited] = react.useState(() => (initialRef.current === "home" || initialRef.current === "schedule" || initialRef.current === "board" ? [] : [initialRef.current]));
       const [scheduleVisited, setScheduleVisited] = react.useState(initialRef.current === "schedule");
+      const [boardVisited, setBoardVisited] = react.useState(initialRef.current === "board");
       const [solo, setSolo] = react.useState(false);
       // 窄容器下顶栏分两行，标签横向滚动：切分支或进入独立窗口后把当前标签滚进可视区，避免顶部模块被挡住。
       react.useEffect(() => {
@@ -51792,8 +62925,26 @@ const overviewChoice = videoResumeChoice(videos);
         setScheduleVisited(true);
         setActive("schedule");
       };
+      const openBoard = () => {
+        rememberBranchScroll();
+        setMobileMini(false);
+        setBoardVisited(true);
+        setActive("board");
+        setSolo(false);
+      };
       const openCapsule = (item) => {
         if (!item || !item.branch) return;
+        if (item.branch === "board") {
+          rememberBranchScroll();
+          if (item.intent) {
+            setBranchIntents((prev) => ({ ...prev, board: { ...(typeof item.intent === "object" ? item.intent : { topic: String(item.intent) }), id: ((prev.board && prev.board.id) || 0) + 1 } }));
+          }
+          setBoardVisited(true);
+          setMobileMini(false);
+          setActive("board");
+          setSolo(false);
+          return;
+        }
         if (item.branch === "studyhub") {
           rememberBranchScroll();
           if (item.intent) {
@@ -52001,6 +63152,7 @@ const overviewChoice = videoResumeChoice(videos);
           run: () => openBranch(branch.id, false),
         })),
         { id: "go-schedule", group: "跳转", label: "课表日历", hint: "学期课表 · 考试倒数 · 日历待办", keywords: "课表 日历 schedule timetable 考试", run: openSchedule },
+        { id: "go-board-tutor", group: "跳转", label: "白板导师", hint: "摸底 → 排课 → 逐行板书 → 先猜后画 → 讲一遍 → 回头补", keywords: "白板导师 白板 board tutor grind 摸底 排课 讲一遍 回头补 圈选", run: () => openBranchWithIntent("board", null) },
         { id: "start-study", group: "动作", label: "开始学习", hint: "目标 → 精学 → 回忆 → 练习 → 复习", keywords: "start study 开始学习 流程 计划 自动打开 模块", run: openStudyFlow },
         { id: "open-learning-paths", group: "动作", label: "打开学习路径", hint: "把任务、资源、网课、微课和笔记串成有序路线", keywords: "path 学习路径 路线 目标 串联", run: requestLearningPaths },
         { id: "open-settings", group: "动作", label: "打开工作台设置", hint: "风格、布局、灯光、阅读与偏好备份", keywords: "settings 设置 偏好 风格 布局", run: () => setSettingsOpen(true) },
@@ -52033,8 +63185,19 @@ const overviewChoice = videoResumeChoice(videos);
         return () => window.removeEventListener("keydown", onKey);
       }, []);
 
-      const current = WB_BRANCHES.find((item) => item.id === active) || (active === "schedule" ? { id: "schedule", label: "课表日历" } : (active === "studyhub" ? { id: "studyhub", label: "学习" } : null));
+      const current = WB_BRANCHES.find((item) => item.id === active) || (active === "schedule" ? { id: "schedule", label: "课表日历" } : (active === "studyhub" ? { id: "studyhub", label: "学习" } : (active === "board" ? { id: "board", label: "白板导师" } : null)));
       const openBranchWithIntent = (id, intent) => {
+        if (id === "board") {
+          if (intent) {
+            const objIntent = typeof intent === "object" ? intent : { topic: String(intent) };
+            setBranchIntents((prev) => ({
+              ...prev,
+              board: { ...objIntent, id: ((prev.board && prev.board.id) || 0) + 1 },
+            }));
+          }
+          openBoard();
+          return;
+        }
         if (id === "schedule") {
           if (intent) {
             setBranchIntents((prev) => ({
@@ -52504,6 +63667,7 @@ const overviewChoice = videoResumeChoice(videos);
             onQuickMode: startQuickMode,
             onToggleLoad: toggleLoadState,
           }),
+          h(BoardResumeDockCard, { onOpenBranch: openBranchWithIntent }),
           h("details", {
             className: "cwb-wb-legacy",
             open: showLegacyHome,
@@ -52556,6 +63720,16 @@ const overviewChoice = videoResumeChoice(videos);
             onOpenBranch: openBranchWithIntent,
           })))
         : null;
+      const boardPane = boardVisited
+        ? h("div", { key: "board", id: "cwb-wb-panel-board", className: "cwb-wb-pane cwb-bt-pane", role: "tabpanel", "aria-label": "白板导师", hidden: active !== "board" },
+          h(CwbErrorBoundary, { label: "白板导师" }, h(BoardTutorPage, {
+            intent: branchIntents.board || null,
+            weakPoints: currentMetrics.weakAligned ? currentMetrics.weakTop : [],
+            activeSubject: currentMetrics.activeSubject,
+            onAskAI,
+            visible: active === "board",
+          })))
+        : null;
       const openStudyHub = () => {
         rememberBranchScroll();
         setMobileMini(false);
@@ -52565,6 +63739,7 @@ const overviewChoice = videoResumeChoice(videos);
       const primaryNavItems = [
         { id: "today", label: "今日", icon: "◉", active: active === "home", run: goHome },
         { id: "study", label: "学习", icon: "✦", active: active === "studyhub" || ["daily", "vibe", "videos", "english"].includes(active), run: openStudyHub },
+        { id: "board", label: "白板", icon: "✎", active: active === "board", run: openBoard },
         { id: "review", label: "复习", icon: "↻", active: active === "dashboard", run: () => openBranchWithIntent("dashboard", { target: "grid-ledger" }) },
         { id: "materials", label: "资料", icon: "◈", active: active === "resources", run: () => openBranch("resources", false) },
         { id: "plan", label: "计划", icon: "◷", active: active === "schedule", run: openSchedule },
@@ -52618,6 +63793,17 @@ const overviewChoice = videoResumeChoice(videos);
               onClick: openSchedule,
             }, h(WbScheduleIcon, { type: "calendar", size: 14 }), h("span", null, "课表日历")),
             WB_BRANCHES.slice(2).map(renderBranchTab),
+            h("button", {
+              key: "board",
+              id: "cwb-wb-tab-board",
+              type: "button",
+              className: `cwb-wb-tab cwb-bt-nav-tab${active === "board" ? " is-active" : ""}`,
+              role: "tab",
+              "aria-selected": active === "board",
+              "aria-controls": "cwb-wb-panel-board",
+              title: "白板导师：摸底 · 排课 · 逐行板书 · 圈哪讲哪 · 讲一遍 · 回头补",
+              onClick: openBoard,
+            }, h("span", { className: "cwb-wb-tab-glyph", "aria-hidden": "true" }, "✎"), h("span", null, "白板导师")),
           ),
           ),
           h("button", {
@@ -52693,8 +63879,10 @@ const overviewChoice = videoResumeChoice(videos);
           }) : null,
           active === "home" ? homeNode : null,
           panes,
+          h(WbMasteryEvidenceModalHost, { key: "ev-mastery-modal-host" }),
           schedulePane,
           studyHubPane,
+          boardPane,
           studyStarted ? h(WbStudyFlowBar, {
             started: studyStarted,
             completed: studyCompleted,

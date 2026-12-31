@@ -17,7 +17,7 @@
         tutor: true
         simlab: true
         model: true
-        pack: true
+        measurement: true
         kaoyan: true
         research: true
         web: true
